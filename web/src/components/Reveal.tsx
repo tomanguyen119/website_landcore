@@ -14,13 +14,16 @@ export function useScrollReveal(dep?: unknown) {
     const vh = window.innerHeight;
     const io = new IntersectionObserver(entries => {
       for (const e of entries) if (e.isIntersecting) { (e.target as HTMLElement).dataset.reveal = 'shown'; io.unobserve(e.target); }
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -4% 0px', threshold: 0 });
     for (const el of els) {
       if (el.getBoundingClientRect().top < vh * 0.95) { el.dataset.reveal = 'shown'; continue; }
       el.dataset.reveal = 'hidden';
       io.observe(el);
     }
-    return () => { io.disconnect(); els.forEach(el => { if (el.dataset.reveal === 'hidden') el.dataset.reveal = 'shown'; }); };
+    // Safety net: fast scrolling / anchor jumps must never leave blank areas.
+    const onJump = () => { for (const el of els) if (el.dataset.reveal === 'hidden' && el.getBoundingClientRect().top < window.innerHeight) el.dataset.reveal = 'shown'; };
+    window.addEventListener('scroll', onJump, { passive: true });
+    return () => { window.removeEventListener('scroll', onJump); io.disconnect(); els.forEach(el => { if (el.dataset.reveal === 'hidden') el.dataset.reveal = 'shown'; }); };
   }, [dep]);
 }
 

@@ -1,0 +1,364 @@
+{
+  "key": "villa-project-sales",
+  "published": "2026-11-18",
+  "topic": "real-estate-management",
+  "cover": "contractDetail",
+  "modules": [
+    "sales",
+    "contracts",
+    "handover"
+  ],
+  "related": [
+    "construction-milestones-collection",
+    "handover-checklist-inspection",
+    "floor-price-and-discount-authority"
+  ],
+  "vi": {
+    "slug": "ban-du-an-biet-thu-quy-trinh-rieng",
+    "title": "Bán dự án biệt thự: ít căn, giá trị lớn, quy trình riêng",
+    "description": "Đặc thù bán dự án biệt thự: dữ liệu riêng từng căn, tư vấn cá nhân hóa, đàm phán có thẩm quyền, gói hoàn thiện qua phụ lục và bàn giao chi tiết từng căn.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Một dự án biệt thự có thể chỉ vài chục đến vài trăm căn, nhưng giá trị mỗi giao dịch có thể bằng hàng chục căn hộ. Khách mua biệt thự thường là doanh nhân, gia đình có tài sản lớn hoặc nhà đầu tư dài hạn. Họ ra quyết định chậm, cần được tư vấn riêng, quan tâm tới từng chi tiết của lô đất và ngôi nhà, và kỳ vọng mức độ riêng tư cao. Áp dụng nguyên quy trình bán căn hộ số lượng lớn cho dự án biệt thự thường dẫn tới trải nghiệm kém và mất kiểm soát ở những điểm quan trọng."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày những đặc thù của bán dự án biệt thự và cách tổ chức vận hành tương ứng: dữ liệu từng căn, tư vấn và đàm phán, gói hoàn thiện và tùy chọn, thu tiền theo tiến độ xây dựng từng căn, bàn giao và bảo vệ thông tin khách hàng."
+      },
+      {
+        "type": "h2",
+        "text": "Mỗi căn biệt thự là một sản phẩm riêng"
+      },
+      {
+        "type": "p",
+        "text": "Trong dự án căn hộ, các căn cùng loại trên các tầng gần nhau gần như giống hệt. Trong dự án biệt thự, mỗi căn có diện tích đất, hình dạng lô, hướng, tầm nhìn, khoảng cách tới tiện ích và mật độ cây xanh khác nhau. Dữ liệu sản phẩm vì thế phải chi tiết hơn:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Diện tích đất, diện tích xây dựng, diện tích sàn, số tầng.",
+          "Hình dạng lô, mặt tiền, vị trí góc hay giữa dãy.",
+          "Hướng chính, tầm nhìn ra hồ, công viên, sân golf hay đường nội khu.",
+          "Mẫu thiết kế áp dụng và mức hoàn thiện cơ bản.",
+          "Tình trạng pháp lý của thửa đất và giấy tờ liên quan."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "villa-unit-data",
+          "kind": "tree",
+          "title": "Dữ liệu cần có cho mỗi căn biệt thự",
+          "caption": "Dữ liệu chi tiết từng căn là nền tảng cho định giá, tư vấn, hợp đồng và bàn giao; nên lấy từ một nguồn duy nhất đã xác minh.",
+          "alt": "Sơ đồ cây bốn nhánh: đất gồm diện tích, hình dạng lô, thửa đất; công trình gồm mẫu thiết kế, diện tích sàn, mức hoàn thiện; vị trí gồm hướng, tầm nhìn, góc; pháp lý gồm giấy chứng nhận, thời hạn, xác minh.",
+          "root": "Một căn biệt thự",
+          "children": [
+            {
+              "label": "Đất",
+              "children": [
+                "Diện tích, hình dạng lô",
+                "Số tờ, số thửa"
+              ]
+            },
+            {
+              "label": "Công trình",
+              "children": [
+                "Mẫu thiết kế",
+                "Diện tích sàn, số tầng",
+                "Mức hoàn thiện"
+              ]
+            },
+            {
+              "label": "Vị trí",
+              "children": [
+                "Hướng, tầm nhìn",
+                "Góc hay giữa dãy"
+              ]
+            },
+            {
+              "label": "Pháp lý",
+              "children": [
+                "Mục đích, thời hạn đất",
+                "Giấy tờ đã xác minh"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Giá từng căn nên được tính từ giá nền và các hệ số đã duyệt cho từng yếu tố, thay vì định giá cảm tính từng căn. Công thức có phiên bản giúp giải thích được vì sao căn này đắt hơn căn kia, điều mà khách biệt thự thường hỏi rất kỹ."
+      },
+      {
+        "type": "h2",
+        "text": "Tư vấn cá nhân hóa và đàm phán có thẩm quyền"
+      },
+      {
+        "type": "p",
+        "text": "Khách biệt thự thường đi qua nhiều buổi gặp, có khi kéo dài nhiều tháng, với sự tham gia của cả gia đình, luật sư hoặc cố vấn riêng. Mỗi buổi gặp nên được ghi nhận như một hoạt động có kết quả, để người phụ trách khác có thể tiếp nối khi cần và để quản lý biết giao dịch đang ở đâu."
+      },
+      {
+        "type": "p",
+        "text": "Đàm phán giá và điều khoản xảy ra thường xuyên hơn. Một chiết khấu nhỏ theo tỷ lệ cũng là số tiền lớn, vì vậy ma trận thẩm quyền chiết khấu, giá sàn và quy trình phê duyệt phải rõ ràng từ đầu. Các yêu cầu đặc biệt như điều chỉnh lịch thanh toán, gộp hai lô hay thay đổi mẫu thiết kế cần được xem xét bởi kinh doanh, kỹ thuật, tài chính và pháp chế trước khi trả lời khách."
+      },
+      {
+        "type": "h2",
+        "text": "Gói hoàn thiện và tùy chọn"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều dự án biệt thự cho khách lựa chọn giữa các mức hoàn thiện hoặc gói nâng cấp, như hoàn thiện mặt ngoài và thô bên trong, hoàn thiện cơ bản, hoặc hoàn thiện cao cấp, kèm các tùy chọn như hồ bơi, thang máy. Mỗi lựa chọn thay đổi giá trị hợp đồng, lịch thanh toán và cả nội dung bàn giao."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "villa-options",
+          "kind": "compare",
+          "title": "Tùy chọn ghi nhận thủ công và tùy chọn có kiểm soát",
+          "caption": "Mỗi tùy chọn làm thay đổi giá, lịch thanh toán và checklist bàn giao; ghi nhận qua phụ lục có duyệt giúp ba thứ luôn khớp nhau.",
+          "alt": "So sánh: ghi nhận thủ công qua email, giá cộng tay, bàn giao theo trí nhớ; có kiểm soát gồm danh mục tùy chọn có giá, phụ lục có duyệt, lịch thanh toán cập nhật, checklist bàn giao phản ánh tùy chọn.",
+          "left": {
+            "title": "Ghi nhận thủ công",
+            "items": [
+              "Thỏa thuận qua email, tin nhắn",
+              "Giá cộng tay vào hợp đồng",
+              "Lịch thanh toán không cập nhật",
+              "Bàn giao theo trí nhớ"
+            ]
+          },
+          "right": {
+            "title": "Có kiểm soát",
+            "items": [
+              "Danh mục tùy chọn có giá",
+              "Phụ lục được duyệt",
+              "Lịch thanh toán cập nhật",
+              "Checklist phản ánh tùy chọn"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc là mọi tùy chọn phải được ghi nhận bằng phụ lục hợp đồng có phê duyệt, với lịch thanh toán được cập nhật cho phần chưa thu. Checklist bàn giao của căn đó cũng phải phản ánh đúng các tùy chọn đã chọn."
+      },
+      {
+        "type": "h2",
+        "text": "Thu tiền theo tiến độ xây dựng từng căn"
+      },
+      {
+        "type": "p",
+        "text": "Với biệt thự bán khi chưa hoàn thành, tiến độ xây dựng có thể khác nhau giữa các căn hoặc các dãy. Đợt thanh toán gắn với mốc xây dựng cần được xác nhận theo đúng phạm vi: mốc của dãy nào, căn nào. Nếu xác nhận mốc chung cho cả phân khu trong khi một số căn chậm tiến độ, khách sẽ nhận thông báo thu tiền không đúng thực tế. Trần thu tiền theo Luật Kinh doanh bất động sản 2023 vẫn áp dụng cho nhà ở hình thành trong tương lai, kể cả với giao dịch giá trị lớn."
+      },
+      {
+        "type": "h2",
+        "text": "Bàn giao chi tiết và riêng tư"
+      },
+      {
+        "type": "p",
+        "text": "Bàn giao biệt thự là sự kiện quan trọng với khách, thường có cả gia đình tham dự. Mỗi căn nên có buổi bàn giao riêng với checklist chi tiết theo mẫu thiết kế và tùy chọn, ghi nhận lỗi tồn tại có ảnh và thời hạn khắc phục. Với khách là người nổi tiếng hoặc doanh nhân, thông tin cá nhân, giá giao dịch và lịch bàn giao cần được bảo vệ chặt chẽ: chỉ người có nhiệm vụ mới được xem đầy đủ, và mọi lần xem đều được ghi nhật ký."
+      },
+      {
+        "type": "p",
+        "text": "Sau bàn giao, chủ biệt thự thường có yêu cầu riêng về cảnh quan, hạ tầng nội khu và an ninh. Mỗi yêu cầu nên được ghi thành ticket có loại, mức ưu tiên và thời hạn phản hồi, để chất lượng hậu mãi tương xứng với giá trị sản phẩm."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ bán dự án biệt thự như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, sản phẩm có loại theo nhóm, trong đó có biệt thự, với trường tuỳ chỉnh cho các thuộc tính riêng; sổ thửa đất lưu thông tin pháp lý có xác minh bởi người thứ hai. Bộ máy công thức có phiên bản hỗ trợ tính giá theo hệ số; chiết khấu vượt thẩm quyền đi qua quy trình phê duyệt. Hoạt động tư vấn được ghi theo danh mục. Hợp đồng có phụ lục thay đổi giá và phương thức sau ký, chỉ xếp lại phần chưa thu. Mốc tiến độ được báo theo dự án hoặc phân khu và xác nhận bởi người thứ hai trước khi làm đến hạn đợt thu. Bàn giao có checklist có phiên bản, lỗi tồn tại có ảnh trước và sau, nghiệm thu bốn mắt. Thông tin cá nhân của khách được mã hóa, xem đầy đủ cần quyền, xác thực lại và lý do, có nhật ký."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Dự án biệt thự có cần quy trình bán riêng không?",
+        "a": "Nên có. Số căn ít nhưng mỗi căn khác nhau, giá trị lớn và thời gian ra quyết định dài; dữ liệu từng căn, tư vấn cá nhân hóa và thẩm quyền đàm phán cần được tổ chức khác dự án căn hộ."
+      },
+      {
+        "q": "Gói hoàn thiện nên được ghi nhận thế nào?",
+        "a": "Bằng phụ lục hợp đồng có phê duyệt, cập nhật lịch thanh toán cho phần chưa thu và phản ánh vào checklist bàn giao của căn đó."
+      },
+      {
+        "q": "Mốc xây dựng của biệt thự nên xác nhận theo phạm vi nào?",
+        "a": "Theo đúng phạm vi thực tế, như từng dãy hoặc từng căn khi tiến độ khác nhau, để đợt thu chỉ đến hạn với những căn đã đạt mốc."
+      }
+    ]
+  },
+  "en": {
+    "slug": "selling-villa-projects",
+    "title": "Selling Villa Projects: Few Units, High Value, Own Process",
+    "description": "What makes villa sales different: unit-level data, personal advice, negotiation within authority, finish packages via addenda and detailed handover.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "A villa project may have only a few dozen to a few hundred units, yet each deal can be worth as much as dozens of apartments. Villa buyers are often entrepreneurs, wealthy families or long-term investors. They decide slowly, need personal advice, care about every detail of the plot and house, and expect a high degree of privacy. Applying the high-volume apartment process to a villa project often leads to a poor experience and loss of control where it matters most."
+      },
+      {
+        "type": "p",
+        "text": "This article covers what is specific to villa sales and how to organise operations accordingly: unit-level data, advice and negotiation, finish packages and options, per-villa progress collection, handover and protecting buyer information."
+      },
+      {
+        "type": "h2",
+        "text": "Every villa is its own product"
+      },
+      {
+        "type": "p",
+        "text": "In an apartment project, units of the same type on nearby floors are almost identical. In a villa project, each unit has a different land area, plot shape, orientation, view, distance to amenities and greenery. Product data must therefore be more detailed:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Land area, footprint, floor area and number of floors.",
+          "Plot shape, frontage, corner or mid-row position.",
+          "Main orientation and views over a lake, park, golf course or internal road.",
+          "Applicable design model and base finish level.",
+          "Legal status of the land parcel and related documents."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "villa-unit-data",
+          "kind": "tree",
+          "title": "Data each villa needs",
+          "caption": "Detailed unit data underpins pricing, advice, contracts and handover; take it from a single verified source.",
+          "alt": "Tree with four branches: land with area, plot shape and parcel; building with design model, floor area and finish; position with orientation, view and corner; legal with certificate, term and verification.",
+          "root": "One villa",
+          "children": [
+            {
+              "label": "Land",
+              "children": [
+                "Area, plot shape",
+                "Map sheet and parcel"
+              ]
+            },
+            {
+              "label": "Building",
+              "children": [
+                "Design model",
+                "Floor area, floors",
+                "Finish level"
+              ]
+            },
+            {
+              "label": "Position",
+              "children": [
+                "Orientation, view",
+                "Corner or mid-row"
+              ]
+            },
+            {
+              "label": "Legal",
+              "children": [
+                "Land purpose, term",
+                "Verified documents"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Each villa's price should come from a base price and approved factors for each attribute, not a gut-feel price per unit. A versioned formula explains why one villa costs more than another, something villa buyers ask about in detail."
+      },
+      {
+        "type": "h2",
+        "text": "Personal advice and negotiation within authority"
+      },
+      {
+        "type": "p",
+        "text": "Villa buyers often go through many meetings over months, involving family, lawyers or private advisers. Log each meeting as an activity with an outcome so a colleague can take over when needed and managers know where the deal stands."
+      },
+      {
+        "type": "p",
+        "text": "Negotiation on price and terms is more frequent. A small percentage discount is still a large sum, so the discount authority matrix, floor prices and approval process must be clear from the start. Special requests such as a changed payment schedule, merging two plots or a different design model should be reviewed by sales, technical, finance and legal before answering."
+      },
+      {
+        "type": "h2",
+        "text": "Finish packages and options"
+      },
+      {
+        "type": "p",
+        "text": "Many villa projects let buyers choose finish levels or upgrade packages, such as finished exterior with basic interior, standard finish or premium finish, plus options like a pool or lift. Each choice changes the contract value, payment schedule and handover content."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "villa-options",
+          "kind": "compare",
+          "title": "Options recorded by hand versus under control",
+          "caption": "Each option changes price, payment schedule and handover checklist; recording it through an approved addendum keeps all three aligned.",
+          "alt": "Comparison: manual recording through email, prices added by hand, handover from memory; controlled with a priced option list, approved addendum, updated schedule and handover checklist reflecting options.",
+          "left": {
+            "title": "Recorded by hand",
+            "items": [
+              "Agreed by email or message",
+              "Price added by hand",
+              "Schedule not updated",
+              "Handover from memory"
+            ]
+          },
+          "right": {
+            "title": "Under control",
+            "items": [
+              "Priced option list",
+              "Approved addendum",
+              "Updated payment schedule",
+              "Checklist reflects options"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "Every option must be recorded through an approved contract addendum, with the payment schedule updated for the unpaid part. The villa's handover checklist must also reflect the chosen options."
+      },
+      {
+        "type": "h2",
+        "text": "Collecting by each villa's construction progress"
+      },
+      {
+        "type": "p",
+        "text": "For villas sold before completion, progress can differ between units or rows. Installments tied to construction milestones must be confirmed for the right scope: which row, which villa. Confirming a milestone for a whole zone while some villas lag means buyers receive payment calls that do not match reality. The collection caps of the 2023 Law on Real Estate Business still apply to off-plan housing, however large the deal."
+      },
+      {
+        "type": "h2",
+        "text": "Detailed, private handover"
+      },
+      {
+        "type": "p",
+        "text": "Villa handover is an important event for buyers, often attended by the whole family. Each villa deserves its own handover with a detailed checklist by design model and options, recording defects with photos and fix deadlines. For high-profile buyers, personal data, deal prices and handover schedules need strict protection: only those who need to see full details can, and every view is logged."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports villa sales"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, products are typed by group, including villas, with custom fields for specific attributes; the land parcel register holds legal data verified by a second person. The versioned formula engine supports factor-based pricing, and discounts beyond authority go through approval. Consultations are logged against lists. Contracts support addenda changing price or payment method after signing, rescheduling only the unpaid part. Construction milestones are reported per project or zone and confirmed by a second person before related installments fall due. Handover uses versioned checklists, defects with before and after photos and four-eyes acceptance. Customer personal data is encrypted; full view requires permission, re-authentication and a reason, and is logged."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does a villa project need its own sales process?",
+        "a": "It should. Units are few but each is different, deals are large and decisions take long; unit data, personal advice and negotiation authority need different organisation from apartment projects."
+      },
+      {
+        "q": "How should finish packages be recorded?",
+        "a": "Through an approved contract addendum that updates the payment schedule for the unpaid part and is reflected in that villa's handover checklist."
+      },
+      {
+        "q": "At what scope should villa milestones be confirmed?",
+        "a": "At the real scope, such as a row or a single villa when progress differs, so installments fall due only for villas that have reached the milestone."
+      }
+    ]
+  }
+}

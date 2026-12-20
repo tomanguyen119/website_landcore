@@ -1,0 +1,402 @@
+{
+  "key": "pink-book-issuance-tracking",
+  "published": "2026-08-06",
+  "topic": "real-estate-management",
+  "cover": "propertyStatus",
+  "modules": [
+    "legal",
+    "inventory",
+    "handover"
+  ],
+  "related": [
+    "property-status-lifecycle",
+    "handover-planning",
+    "legal-document-checklist-developers"
+  ],
+  "vi": {
+    "slug": "theo-doi-cap-giay-chung-nhan-cho-khach-mua-nha",
+    "title": "Theo dõi cấp giấy chứng nhận cho khách mua nhà sau bàn giao",
+    "description": "Cách chủ đầu tư theo dõi cấp giấy chứng nhận (sổ hồng) cho từng căn sau bàn giao: điều kiện dự án, hồ sơ từng căn, điểm nghẽn và chỉ số cần đo.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Với người mua nhà, nhận giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở, thường gọi là sổ hồng, là bước cuối cùng xác lập quyền sở hữu. Với chủ đầu tư, đây là nghĩa vụ kéo dài sau bàn giao, gắn với đợt thu cuối cùng và là một trong những nguồn khiếu nại phổ biến nhất của cư dân. Nhiều dự án bàn giao đúng hẹn nhưng chậm cấp giấy nhiều năm, và câu hỏi “sổ của tôi đến đâu rồi” trở thành câu hỏi bộ phận chăm sóc khách hàng không trả lời được."
+      },
+      {
+        "type": "p",
+        "text": "Nguyên nhân thường không nằm ở một hồ sơ cụ thể mà ở chỗ doanh nghiệp không có dữ liệu theo dõi tiến trình từng căn. Bài viết đề xuất cách tổ chức việc theo dõi cấp giấy chứng nhận như một quy trình có trạng thái, có người chịu trách nhiệm và có chỉ số đo."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao cấp giấy là việc của cả doanh nghiệp"
+      },
+      {
+        "type": "p",
+        "text": "Pháp luật về kinh doanh bất động sản và đất đai đặt trách nhiệm cho chủ đầu tư làm thủ tục để cơ quan có thẩm quyền cấp giấy chứng nhận cho người mua trong thời hạn luật định kể từ khi bàn giao, trừ trường hợp người mua tự nguyện làm thủ tục. Bên cạnh đó, theo Luật Kinh doanh bất động sản 2023, trước khi bên mua được cấp giấy chứng nhận, bên bán không được thu quá 95% giá trị hợp đồng. Nghĩa là phần còn lại của dòng tiền phụ thuộc trực tiếp vào tiến độ cấp giấy."
+      },
+      {
+        "type": "p",
+        "text": "Vì vậy, cấp giấy không chỉ là việc của phòng pháp lý. Tài chính cần biết khi nào thu được đợt cuối, chăm sóc khách hàng cần trả lời cư dân, ban điều hành cần nhìn thấy điểm nghẽn ở cấp dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Hai tầng điều kiện: dự án và từng căn"
+      },
+      {
+        "type": "p",
+        "text": "Tiến trình cấp giấy có hai tầng. Tầng dự án gồm những điều kiện chung mà chủ đầu tư phải hoàn tất trước khi hồ sơ từng căn có thể được xử lý, như hồ sơ hoàn thành công trình, nghiệm thu, các nghĩa vụ tài chính về đất của dự án. Tầng căn gồm hồ sơ riêng của từng người mua."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "certificate-layers",
+          "kind": "tree",
+          "title": "Hai tầng điều kiện cấp giấy chứng nhận",
+          "caption": "Ví dụ cấu trúc. Danh mục cụ thể tùy địa phương và loại dự án; điều kiện tầng dự án chưa xong thì hồ sơ từng căn không thể đi tiếp.",
+          "alt": "Sơ đồ cây: tầng dự án gồm hồ sơ hoàn thành công trình, nghiệm thu, nghĩa vụ tài chính về đất; tầng căn gồm biên bản bàn giao, hợp đồng và phụ lục, giấy tờ của người mua, nghĩa vụ tài chính của người mua.",
+          "root": "Cấp giấy chứng nhận",
+          "children": [
+            {
+              "label": "Tầng dự án",
+              "children": [
+                "Hồ sơ hoàn thành công trình",
+                "Nghiệm thu",
+                "Nghĩa vụ tài chính về đất"
+              ]
+            },
+            {
+              "label": "Tầng căn",
+              "children": [
+                "Biên bản bàn giao",
+                "Hợp đồng, phụ lục",
+                "Giấy tờ người mua",
+                "Nghĩa vụ của người mua"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Tách hai tầng giúp trả lời đúng câu hỏi của khách. Nếu điểm nghẽn ở tầng dự án, mọi căn trong dự án cùng chờ, và thông điệp cần thống nhất. Nếu điểm nghẽn ở tầng căn, ví dụ khách chưa nộp đủ giấy tờ, cần liên hệ riêng từng khách."
+      },
+      {
+        "type": "h2",
+        "text": "Các bước của một hồ sơ căn"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi căn nên có một trạng thái cấp giấy rõ ràng, cập nhật theo sự kiện thật, không theo ước đoán:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "certificate-stages",
+          "kind": "flow",
+          "title": "Các bước cấp giấy chứng nhận cho một căn",
+          "caption": "Mỗi bước có ngày bắt đầu và người phụ trách; thời gian nằm ở từng bước là dữ liệu để tìm điểm nghẽn.",
+          "alt": "Lưu đồ sáu bước: đã bàn giao, thu thập hồ sơ căn, đã nộp cơ quan có thẩm quyền, bổ sung theo yêu cầu, đã có giấy chứng nhận, đã giao khách và thu đợt cuối.",
+          "steps": [
+            {
+              "label": "Đã bàn giao",
+              "detail": "Biên bản hoàn tất"
+            },
+            {
+              "label": "Thu thập hồ sơ",
+              "detail": "Giấy tờ người mua"
+            },
+            {
+              "label": "Đã nộp hồ sơ",
+              "detail": "Ngày nộp, nơi nộp"
+            },
+            {
+              "label": "Bổ sung",
+              "detail": "Theo yêu cầu của cơ quan"
+            },
+            {
+              "label": "Đã có giấy",
+              "detail": "Số giấy, ngày cấp"
+            },
+            {
+              "label": "Giao khách",
+              "detail": "Thu đợt cuối theo hợp đồng"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Thu thập hồ sơ từ người mua"
+      },
+      {
+        "type": "p",
+        "text": "Đây thường là bước kéo dài nhất ngoài tầm kiểm soát của chủ đầu tư. Người mua cần cung cấp giấy tờ, thực hiện nghĩa vụ tài chính của mình theo quy định. Nên có danh mục giấy tờ chuẩn gửi khách ngay khi bàn giao, có hạn nộp và lịch nhắc. Mỗi lần liên hệ được ghi lại để khi khách khiếu nại chậm cấp giấy, doanh nghiệp chứng minh được phần chậm do đâu."
+      },
+      {
+        "type": "h3",
+        "text": "Nộp và bổ sung hồ sơ"
+      },
+      {
+        "type": "p",
+        "text": "Ghi nhận ngày nộp, cơ quan tiếp nhận, mã hồ sơ nếu có và mọi yêu cầu bổ sung. Yêu cầu bổ sung lặp lại theo cùng một lý do ở nhiều căn là dấu hiệu nên sửa danh mục hồ sơ chuẩn."
+      },
+      {
+        "type": "h3",
+        "text": "Giao giấy và đợt thu cuối"
+      },
+      {
+        "type": "p",
+        "text": "Khi nhận giấy, ghi số giấy, ngày cấp, rồi hẹn giao cho khách. Đợt thanh toán cuối theo hợp đồng thường gắn với thời điểm này; bộ phận thu tiền cần được thông báo ngay để phát hành phiếu báo đúng điều khoản."
+      },
+      {
+        "type": "h2",
+        "text": "Chỉ số cần theo dõi"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Số căn đã bàn giao nhưng chưa nộp hồ sơ, phân theo thời gian kể từ bàn giao.",
+          "Thời gian trung bình ở từng bước, theo dự án.",
+          "Số căn đang chờ khách bổ sung giấy tờ và số căn chờ cơ quan xử lý.",
+          "Giá trị đợt cuối chưa thu được do chưa có giấy chứng nhận.",
+          "Số yêu cầu, khiếu nại của khách liên quan đến giấy chứng nhận."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Chỉ số cuối cùng đặc biệt hữu ích: khi số khiếu nại tăng ở một dự án, đó thường là dấu hiệu của điểm nghẽn tầng dự án mà thông tin chưa được truyền tới khách."
+      },
+      {
+        "type": "h2",
+        "text": "Trả lời khách một cách nhất quán"
+      },
+      {
+        "type": "p",
+        "text": "Khi dữ liệu trạng thái từng căn có sẵn, bộ phận chăm sóc khách hàng có thể trả lời chính xác căn đang ở bước nào và đang chờ ai. Với điểm nghẽn tầng dự án, nên chuẩn bị thông điệp chung được pháp chế duyệt và cập nhật định kỳ, tránh mỗi nhân viên trả lời một kiểu."
+      },
+      {
+        "type": "p",
+        "text": "Với cư dân, sự minh bạch về tiến trình thường quan trọng không kém tốc độ. Một thông báo định kỳ cho biết dự án đang ở bước nào, đã hoàn tất việc gì và đang chờ cơ quan nào xử lý giúp giảm đáng kể số cuộc gọi hỏi lặp lại, và cho thấy chủ đầu tư đang chủ động thay vì né tránh."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ theo dõi cấp giấy ra sao"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, mỗi sản phẩm có chiều trạng thái Pháp lý độc lập với các chiều bán hàng, thanh toán, bàn giao; cập nhật trạng thái theo cấu hình có lý do bắt buộc, xác thực lại và lịch sử chỉ ghi thêm. LandCore chưa có luồng hồ sơ cấp giấy chứng nhận riêng cho từng căn; doanh nghiệp có thể khai báo trường tuỳ chỉnh trên sản phẩm (ngày nộp, số giấy, ngày cấp) và lập báo cáo bằng Report Studio trên bộ dữ liệu kho căn. Giấy tờ pháp lý tầng dự án được lưu với ngày hiệu lực và người thứ hai xác minh. Yêu cầu của khách về hồ sơ giấy tờ được ghi nhận thành ticket có loại, ưu tiên và SLA."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ai chịu trách nhiệm làm thủ tục cấp giấy chứng nhận cho người mua?",
+        "a": "Pháp luật đặt trách nhiệm làm thủ tục cho chủ đầu tư trong thời hạn luật định kể từ khi bàn giao, trừ khi người mua tự nguyện làm. Pháp chế cần xác nhận thời hạn và thủ tục hiện hành."
+      },
+      {
+        "q": "Vì sao cấp giấy ảnh hưởng tới dòng tiền?",
+        "a": "Theo Luật Kinh doanh bất động sản 2023, trước khi bên mua được cấp giấy chứng nhận, bên bán không được thu quá 95% giá trị hợp đồng, nên phần còn lại phụ thuộc vào tiến độ cấp giấy."
+      },
+      {
+        "q": "Nên theo dõi tiến trình cấp giấy ở mức nào?",
+        "a": "Ở cả hai tầng: điều kiện chung của dự án và trạng thái hồ sơ từng căn, mỗi bước có ngày và người phụ trách."
+      }
+    ]
+  },
+  "en": {
+    "slug": "tracking-property-certificates-after-handover",
+    "title": "Tracking Buyers' Property Certificates After Handover",
+    "description": "How developers track certificate issuance (the \"pink book\") per unit after handover: project conditions, unit files, stages, bottlenecks and metrics.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "For a home buyer, receiving the certificate of land use rights and home ownership, commonly called the pink book, is the final step that establishes ownership. For the developer it is an obligation that runs past handover, is tied to the final installment, and is one of the most common sources of resident complaints. Many projects hand over on time but take years to issue certificates, and \"where is my certificate\" becomes a question customer service cannot answer."
+      },
+      {
+        "type": "p",
+        "text": "The cause is usually not one file but the absence of data tracking each unit's progress. This article proposes managing certificate issuance as a process with statuses, owners and metrics."
+      },
+      {
+        "type": "h2",
+        "text": "Why certificates are everyone's business"
+      },
+      {
+        "type": "p",
+        "text": "Real estate business and land law make the developer responsible for carrying out the procedures for the competent authority to issue the buyer's certificate within the statutory period after handover, unless the buyer chooses to do it. In addition, under the Law on Real Estate Business 2023, the seller may not collect more than 95% of the contract value before the buyer receives the certificate. The rest of the cash flow therefore depends directly on certificate progress."
+      },
+      {
+        "type": "p",
+        "text": "So certificates are not only the legal department's job. Finance needs to know when the final installment can be collected, customer service must answer residents, and management needs to see project-level bottlenecks."
+      },
+      {
+        "type": "h2",
+        "text": "Two layers: project and unit"
+      },
+      {
+        "type": "p",
+        "text": "Issuance has two layers. The project layer covers common conditions the developer must complete before unit files can be processed, such as completion documents, acceptance and the project's land-related financial obligations. The unit layer covers each buyer's own file."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "certificate-layers",
+          "kind": "tree",
+          "title": "Two layers of certificate conditions",
+          "caption": "Example structure. Exact lists vary by locality and project type; until project-level conditions are met, unit files cannot progress.",
+          "alt": "Tree: the project layer includes completion documents, acceptance and land financial obligations; the unit layer includes handover minutes, contract and addenda, buyer documents and buyer obligations.",
+          "root": "Certificate issuance",
+          "children": [
+            {
+              "label": "Project layer",
+              "children": [
+                "Completion documents",
+                "Acceptance",
+                "Land financial obligations"
+              ]
+            },
+            {
+              "label": "Unit layer",
+              "children": [
+                "Handover minutes",
+                "Contract, addenda",
+                "Buyer documents",
+                "Buyer obligations"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Separating the layers lets you answer buyers correctly. If the bottleneck is at project level, every unit waits and the message must be consistent. If it is at unit level, for example missing buyer documents, contact each buyer individually."
+      },
+      {
+        "type": "h2",
+        "text": "Stages of a unit file"
+      },
+      {
+        "type": "p",
+        "text": "Each unit should have a clear certificate status, updated on real events, not estimates:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "certificate-stages",
+          "kind": "flow",
+          "title": "Certificate stages for one unit",
+          "caption": "Each stage has a start date and an owner; time spent per stage is the data for finding bottlenecks.",
+          "alt": "Six-step flow: handed over, collecting the unit file, filed with the authority, supplementing on request, certificate issued, delivered to the buyer with the final installment.",
+          "steps": [
+            {
+              "label": "Handed over",
+              "detail": "Minutes completed"
+            },
+            {
+              "label": "Collect file",
+              "detail": "Buyer documents"
+            },
+            {
+              "label": "Filed",
+              "detail": "Date and office"
+            },
+            {
+              "label": "Supplement",
+              "detail": "On the authority's request"
+            },
+            {
+              "label": "Certificate issued",
+              "detail": "Number, issue date"
+            },
+            {
+              "label": "Delivered",
+              "detail": "Final installment per contract"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Collecting documents from buyers"
+      },
+      {
+        "type": "p",
+        "text": "Often the longest stage and outside the developer's control. Buyers must provide documents and meet their own financial obligations. Send a standard document list at handover, with a deadline and reminders. Log every contact so that, if a buyer complains about delay, you can show where it came from."
+      },
+      {
+        "type": "h3",
+        "text": "Filing and supplementing"
+      },
+      {
+        "type": "p",
+        "text": "Record the filing date, receiving office, any file reference and every request for additional documents. Repeated requests for the same reason across units signal that the standard list should change."
+      },
+      {
+        "type": "h3",
+        "text": "Delivery and the final installment"
+      },
+      {
+        "type": "p",
+        "text": "When the certificate arrives, record its number and date, then arrange delivery. The contract's final installment is usually tied to this moment; notify collections immediately so the notice follows the contract terms."
+      },
+      {
+        "type": "h2",
+        "text": "Metrics to track"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Units handed over without a filed application, by time since handover.",
+          "Average time in each stage, by project.",
+          "Units waiting for buyer documents versus units waiting for the authority.",
+          "Value of final installments not yet collectible because certificates are pending.",
+          "Buyer requests and complaints about certificates."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The last is especially useful: rising complaints in one project usually signal a project-level bottleneck that has not been communicated to buyers."
+      },
+      {
+        "type": "h2",
+        "text": "Answering buyers consistently"
+      },
+      {
+        "type": "p",
+        "text": "With unit-level status data, customer service can say exactly which stage a unit is in and who it is waiting for. For project-level bottlenecks, prepare a common message approved by legal and update it periodically, so staff do not each answer differently."
+      },
+      {
+        "type": "p",
+        "text": "For residents, transparency about progress often matters as much as speed. A periodic update on which stage the project is at, what has been completed and which authority it is waiting for sharply reduces repeat calls and shows the developer is acting rather than avoiding the issue."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports certificate tracking"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, every unit has a Legal status dimension independent of the sales, payment and handover dimensions; configured status updates require a reason and re-authentication, with append-only history. LandCore does not yet have a dedicated per-unit certificate file workflow; companies can declare custom fields on units (filing date, certificate number, issue date) and report with Report Studio on the inventory dataset. Project-level legal documents are stored with validity dates and verified by a second person. Buyer requests about documents are logged as tickets with type, priority and SLA."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Who is responsible for the certificate procedure?",
+        "a": "The law places the procedure on the developer within the statutory period after handover, unless the buyer chooses to do it. Legal should confirm the current period and procedure."
+      },
+      {
+        "q": "Why do certificates affect cash flow?",
+        "a": "Under the Law on Real Estate Business 2023, the seller may not collect more than 95% of the contract value before the buyer receives the certificate, so the rest depends on issuance progress."
+      },
+      {
+        "q": "At what level should progress be tracked?",
+        "a": "At both layers: the project's common conditions and each unit's file status, with a date and owner for every stage."
+      }
+    ]
+  }
+}

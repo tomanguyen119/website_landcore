@@ -13,7 +13,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
     shot: 'inventoryProject', gallery: ['transactions', 'contracts', 'milestones'],
     metaTitle: 'Software for Real Estate Developers | LandCore',
     metaDescription: 'Software for real estate developers: land bank, legal sales gate, sales inventory, reservations, SPAs, scheduled collections and handover.',
-    heroTitle: 'Developers: know exactly where every unit stands in the project lifecycle.',
+    heroTitle: 'Know exactly where every unit stands in the project lifecycle.',
     heroLead: 'A project has hundreds to thousands of units, each moving through release, reservation, deposit, contract, instalments and handover. LandCore keeps all of it in one sales inventory and one unit record.',
     context: [
       'Several project companies and several release waves running in parallel',
@@ -78,7 +78,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
     shot: 'investmentCases', gallery: ['investmentAnalytics', 'parcelDetail', 'planActual'],
     metaTitle: 'Software for Real Estate Investment Companies | LandCore',
     metaDescription: 'Software for real estate investment companies: land bank, parcel legal verification, NPV/IRR investment cases, budgets by cost code, cash flow.',
-    heroTitle: 'Investment companies: appraise on verified data, follow through after the decision.',
+    heroTitle: 'Appraise on verified data, follow through after the decision.',
     heroLead: 'An investment company is only as good as its decisions. LandCore keeps the land bank, legal records and financial models in one versioned, approval-controlled system, then links them to budgets and cash flow once the project starts.',
     context: [
       'A portfolio of many parcels and opportunities under appraisal at once',
@@ -141,7 +141,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
     shot: 'agencyPortal', gallery: ['agencies', 'agencyContract', 'commission'],
     metaTitle: 'Real Estate Agency & Distributor Management Software | LandCore',
     metaDescription: 'Software for real estate agencies and distributors: distribution agreements, exclusive allocation, hold limits, commission statements, agency portal.',
-    heroTitle: 'Distributors: clear allocation, transparent commission, reconciliation without email.',
+    heroTitle: 'Clear allocation, transparent commission, reconciliation without email.',
     heroLead: 'The relationship between developer and distributor is recorded in LandCore as a distribution agreement, an inventory allocation and a commission policy. The agency sees its allocation, deals and statements on the agency portal.',
     context: [
       'A project may have several tier-1 agencies selling at the same time',
@@ -205,7 +205,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
     shot: 'leads', gallery: ['leadDetail', 'holds', 'dashSales'],
     metaTitle: 'Real Estate Brokerage Software & CRM | LandCore',
     metaDescription: 'Real estate brokerage software: campaign leads, de-duplicated CRM, reservations, policy-based quotations, deposits, staff commission, dashboards.',
-    heroTitle: 'Brokerages: every customer, every deal, every commission line traceable.',
+    heroTitle: 'Every customer, every deal, every commission line traceable.',
     heroLead: 'Project brokerage needs speed and discipline at the same time. LandCore gives brokers the real inventory and policy-correct quotations, and gives managers clear rules for customers, holds and commission.',
     context: [
       'Large teams with high staff turnover',
@@ -269,7 +269,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
     shot: 'tickets', gallery: ['handoverDetail', 'customerPortal', 'propertyStatus'],
     metaTitle: 'Handover & Customer Care Software for Real Estate | LandCore',
     metaDescription: 'Apartment handover and customer care software: eligibility checks, checklists, punch lists with photos, SLA tickets and a customer portal.',
-    heroTitle: 'After the sale: controlled handover and buyer requests with a deadline.',
+    heroTitle: 'Controlled handover and buyer requests with a deadline.',
     heroLead: 'Handover and customer care teams work on the same unit record that sales and finance keep up to date: contract, payments, legal status. Handover conditions and answers to buyers are therefore based on facts.',
     context: [
       'Hundreds of units handed over within a few weeks',
@@ -333,7 +333,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
     shot: 'parcels', gallery: ['projectStructure', 'legalDocuments', 'paymentPlans'],
     metaTitle: 'Industrial Real Estate Project Management Software | LandCore',
     metaDescription: 'Software for industrial real estate sold or transferred: land bank, legal, zones, lot inventory, contracts and collections. Leasing not supported.',
-    heroTitle: 'Industrial real estate: land bank, lots and cash flow in one system.',
+    heroTitle: 'Land bank, lots and cash flow in one system.',
     heroLead: 'For industrial projects whose model is to sell or transfer products, LandCore manages the land bank, zone structure, lot / factory inventory, contracts and payment schedules. Long-term leasing models need a separate assessment – see the scope section below.',
     context: [
       'Large land banks with several functional zones',
@@ -398,7 +398,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
     shot: 'properties', gallery: ['salesPolicies', 'promotions', 'contractDetail'],
     metaTitle: 'Commercial Real Estate Sales Management Software | LandCore',
     metaDescription: 'Sales software for commercial real estate – shophouses, officetels, condotels, retail: pricing, promotions, contracts, collections. No leasing.',
-    heroTitle: 'Commercial real estate: sell high-value products with flexible policies – under control.',
+    heroTitle: 'Sell high-value products with flexible policies – under control.',
     heroLead: 'Commercial products are high value, with complex sales policies, promotions and several payment methods. LandCore calculates prices in one place from approved rules and feeds them straight into contracts and collections.',
     context: [
       'Diverse products: shophouses, officetels, condotels, podium retail',
@@ -461,7 +461,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
     shot: 'inventoryGrid', gallery: ['quote', 'reminders', 'customerPortal'],
     metaTitle: 'Residential Project & Apartment Sales Software | LandCore',
     metaDescription: 'Software for residential projects: live inventory, reservations, quotations, SPAs, progress-based collections, SMS/Zalo reminders, handover.',
-    heroTitle: 'Residential: sell thousands of units, collect over years, hand over on time.',
+    heroTitle: 'Sell thousands of units, collect over years, hand over on time.',
     heroLead: 'Residential projects mean large inventories, many individual buyers and long payment lifecycles. LandCore automates the repetitive work – reminders, interest, document generation – and keeps the controls where they belong.',
     context: [
       'Large inventories released in several waves',

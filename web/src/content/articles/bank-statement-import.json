@@ -1,0 +1,309 @@
+{
+ "key": "bank-statement-import",
+ "published": "2026-07-21",
+ "topic": "real-estate-technology",
+ "cover": "cash",
+ "modules": [
+  "finance",
+  "accounting"
+ ],
+ "related": [
+  "receipt-confirmation-four-eyes",
+  "collection-by-installment",
+  "payables-three-way-match"
+ ],
+ "vi": {
+  "slug": "nhap-sao-ke-ngan-hang-csv-xlsx-khop-chung-tu",
+  "title": "Nhập sao kê ngân hàng CSV/XLSX: chuẩn bị tệp và khớp chứng từ",
+  "description": "Hướng dẫn kỹ thuật nhập sao kê ngân hàng dạng CSV, XLSX vào hệ thống quản trị bất động sản: chuẩn hóa cột, chống trùng dòng, gợi ý khớp, xử lý dòng không khớp.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Một dự án đang thu tiền theo tiến độ có thể nhận hàng trăm giao dịch chuyển khoản mỗi tuần vào nhiều tài khoản ngân hàng của nhiều pháp nhân. Kế toán phải trả lời được hai câu hỏi cho từng dòng tiền vào: tiền này của khách nào, cho đợt nào; và phiếu thu tương ứng đã được lập, xác nhận hay chưa. Làm việc này bằng mắt trên tệp sao kê in ra là nguồn sai sót lớn nhất của bộ phận thu tiền."
+   },
+   {
+    "type": "p",
+    "text": "Khi chưa có kết nối trực tiếp với ngân hàng, cách làm thực tế và an toàn là tải tệp sao kê từ ngân hàng điện tử rồi nhập vào hệ thống quản trị để đối chiếu. Bài viết này tập trung vào phần kỹ thuật của việc đó: chuẩn bị tệp, chống trùng, cơ chế gợi ý khớp và cách xử lý những dòng không khớp."
+   },
+   {
+    "type": "h2",
+    "text": "Vì sao nhập tệp thay vì kết nối API ngân hàng"
+   },
+   {
+    "type": "p",
+    "text": "Kết nối API ngân hàng nghe hấp dẫn nhưng đòi hỏi hợp đồng dịch vụ riêng với từng ngân hàng, mỗi ngân hàng một định dạng và chuẩn bảo mật, và chủ đầu tư thường có tài khoản ở nhiều ngân hàng. Nhập tệp có độ trễ vài giờ đến một ngày nhưng có ưu điểm rõ ràng: không cần mở kết nối từ ngân hàng vào hệ thống, kế toán kiểm soát được tệp nào đã nhập, và áp dụng được ngay cho mọi ngân hàng cho phép xuất sao kê."
+   },
+   {
+    "type": "h2",
+    "text": "Chuẩn bị tệp sao kê"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi ngân hàng xuất sao kê theo bố cục riêng. Trước khi nhập lần đầu, hãy thống nhất một cách chuẩn hóa cho từng ngân hàng và giữ nguyên trong suốt quá trình vận hành."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Chọn định dạng CSV hoặc XLSX gốc do ngân hàng xuất; không mở và lưu lại bằng công cụ khác vì dễ làm hỏng số tiền, ngày tháng hoặc mã giao dịch dài.",
+     "Xác định các cột bắt buộc: ngày giao dịch, số tiền ghi có hoặc ghi nợ, nội dung chuyển khoản, mã tham chiếu của ngân hàng; số dư sau giao dịch nếu có.",
+     "Thống nhất định dạng ngày (ngày/tháng/năm) và dấu thập phân; với tiền Việt Nam, kiểm tra số tiền không bị cắt phần nghìn.",
+     "Mỗi tệp chỉ chứa giao dịch của một tài khoản; đặt tên tệp theo tài khoản và khoảng ngày.",
+     "Lưu tệp gốc trong thư mục có phân quyền, vì sao kê chứa tên và số tài khoản của khách."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Chống trùng dòng khi nhập nhiều lần"
+   },
+   {
+    "type": "p",
+    "text": "Kế toán thường tải sao kê theo khoảng ngày chồng lên nhau để không bỏ sót giao dịch cuối ngày. Hệ thống phải nhận ra dòng đã nhập. Cách phổ biến là tính một “dấu vân tay” cho mỗi dòng từ tài khoản, ngày, số tiền, mã tham chiếu và nội dung; dòng có dấu vân tay đã tồn tại được bỏ qua, không tạo bản ghi mới. Nhờ vậy việc nhập lại cùng một tệp là an toàn."
+   },
+   {
+    "type": "h2",
+    "text": "Cơ chế gợi ý khớp"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "statement-matching",
+     "kind": "flow",
+     "title": "Từ dòng sao kê đến chứng từ đã khớp",
+     "caption": "Hệ thống chỉ gợi ý; kế toán xác nhận, chọn chứng từ khác, bỏ qua dòng hoặc hủy khớp có lý do. Mọi thao tác được ghi nhật ký.",
+     "alt": "Sơ đồ năm bước: tải tệp sao kê, bỏ qua dòng trùng theo dấu vân tay, hệ thống gợi ý chứng từ khớp, kế toán xác nhận hoặc chọn lại, dòng chưa khớp được xử lý riêng.",
+     "highlight": 3,
+     "steps": [
+      {
+       "label": "Tải tệp sao kê",
+       "detail": "CSV hoặc XLSX của một tài khoản"
+      },
+      {
+       "label": "Bỏ dòng trùng",
+       "detail": "Theo dấu vân tay của từng dòng"
+      },
+      {
+       "label": "Gợi ý khớp",
+       "detail": "Số tiền, ngày, nội dung chuyển khoản"
+      },
+      {
+       "label": "Kế toán xác nhận",
+       "detail": "Hoặc chọn chứng từ khác, bỏ qua"
+      },
+      {
+       "label": "Dòng chưa khớp",
+       "detail": "Theo dõi, lập chứng từ hoặc tra soát"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Gợi ý khớp dựa trên các dấu hiệu: số tiền trùng với một phiếu thu hoặc phiếu chi chưa khớp cùng tài khoản; ngày giao dịch gần ngày chứng từ; nội dung chuyển khoản chứa mã hợp đồng, mã căn hoặc tên khách. Nguyên tắc quan trọng là hệ thống chỉ gợi ý. Người dùng quyết định cuối cùng, vì cùng một số tiền có thể là của hai khách khác nhau trong cùng ngày."
+   },
+   {
+    "type": "h3",
+    "text": "Hướng dẫn khách ghi nội dung chuyển khoản"
+   },
+   {
+    "type": "p",
+    "text": "Tỷ lệ khớp phụ thuộc rất nhiều vào nội dung chuyển khoản. Thông báo thanh toán gửi khách nên ghi rõ cú pháp, ví dụ mã hợp đồng và số đợt, và nhắc khách dùng đúng cú pháp đó. Đây là biện pháp rẻ nhất để giảm thời gian đối chiếu."
+   },
+   {
+    "type": "h2",
+    "text": "Xử lý những dòng không khớp"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Khách chuyển gộp nhiều đợt: một dòng sao kê tương ứng một phiếu thu, phiếu thu được phân bổ vào nhiều đợt theo thứ tự quy định.",
+     "Khách chuyển thiếu hoặc thừa: lập phiếu thu đúng số tiền thực nhận, phần chênh xử lý theo chính sách công nợ, không làm tròn cho khớp.",
+     "Người khác chuyển hộ: xác minh với khách trước khi ghi nhận, lưu bằng chứng xác minh.",
+     "Tiền chưa xác định được chủ: để ở trạng thái chưa khớp, theo dõi riêng và tra soát với ngân hàng; không tạm ghi vào một khách bất kỳ.",
+     "Khớp nhầm: hủy khớp kèm lý do, không xóa dòng sao kê."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Kiểm soát và nhịp vận hành"
+   },
+   {
+    "type": "p",
+    "text": "Nên nhập sao kê ít nhất mỗi ngày làm việc trong giai đoạn thu tiền cao điểm. Người nhập và khớp sao kê không nên là người lập phiếu thu cho chính những giao dịch đó, và phiếu thu chỉ được coi là tiền đã về khi người thứ hai xác nhận. Cuối tháng, số dư tài khoản ngân hàng trên hệ thống phải bằng số dư cuối kỳ trên sao kê; số dòng chưa khớp và tuổi của chúng là chỉ số cần báo cáo cho kế toán trưởng."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ nhập sao kê như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Màn hình Quỹ và ngân hàng quản lý tài khoản tiền mặt, tài khoản ngân hàng theo pháp nhân và số dư.",
+     "Nhập sao kê CSV hoặc XLSX cho từng tài khoản; dòng trùng theo dấu vân tay được bỏ qua.",
+     "Hệ thống gợi ý chứng từ khớp; người dùng xác nhận, chọn chứng từ khác, bỏ qua dòng hoặc hủy khớp có lý do; có kiểm tra số tiền chứng từ và chứng từ đã khớp với dòng khác.",
+     "Phiếu thu do một người ghi và người thứ hai xác nhận; phân bổ tiền vào đợt theo quy tắc thứ tự phân bổ của doanh nghiệp.",
+     "LandCore chưa kết nối API ngân hàng, chưa có cổng thanh toán trực tuyến hay QR đối soát tự động: sao kê luôn do người dùng tải lên."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Nhập lại cùng một tệp sao kê có tạo dữ liệu trùng không?",
+    "a": "Không, nếu hệ thống chống trùng theo dấu vân tay từng dòng. Dòng đã nhập được bỏ qua, nên có thể tải sao kê theo khoảng ngày chồng lên nhau."
+   },
+   {
+    "q": "Hệ thống có tự lập phiếu thu từ sao kê không?",
+    "a": "Không nên. Sao kê dùng để đối chiếu với phiếu thu đã lập; việc ghi nhận tiền vẫn đi qua phiếu thu và xác nhận của người thứ hai."
+   },
+   {
+    "q": "Bao lâu nên nhập sao kê một lần?",
+    "a": "Mỗi ngày làm việc trong giai đoạn thu tiền cao điểm; tối thiểu mỗi tuần ở giai đoạn bình thường, và luôn trước khi chốt số cuối tháng."
+   }
+  ]
+ },
+ "en": {
+  "slug": "bank-statement-import-csv-xlsx-matching",
+  "title": "Importing CSV/XLSX bank statements: file preparation and matching",
+  "description": "A technical guide to importing CSV and XLSX bank statements into real estate software: column mapping, duplicate lines, suggested matches and unmatched items.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "A project collecting by instalment can receive hundreds of transfers a week into several bank accounts of several legal entities. For every inflow accounting must answer: whose money is this, for which instalment, and has the matching receipt been recorded and confirmed? Doing that by eye on printed statements is the biggest source of collection errors."
+   },
+   {
+    "type": "p",
+    "text": "Without a direct bank connection, the practical and safe approach is to download statements from online banking and import them for reconciliation. This article covers the technical side: preparing files, avoiding duplicates, suggested matching and handling what does not match."
+   },
+   {
+    "type": "h2",
+    "text": "Why file import rather than a bank API"
+   },
+   {
+    "type": "p",
+    "text": "Bank APIs sound attractive but require a separate service agreement per bank, each with its own format and security model, and developers usually bank with several. File import adds a few hours to a day of delay but opens no connection from the bank into your system, lets accounting control which files were imported and works with any bank that exports statements."
+   },
+   {
+    "type": "h2",
+    "text": "Preparing statement files"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Use the bank's original CSV or XLSX; re-saving in another tool easily corrupts amounts, dates or long reference numbers.",
+     "Identify required columns: transaction date, credit or debit amount, transfer description, bank reference; running balance if available.",
+     "Agree date format and decimal separator; check VND amounts are not truncated.",
+     "One account per file, named by account and date range.",
+     "Store originals in a restricted folder: statements contain buyers' names and account numbers."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Before the first import from a new bank, run a trial with one week of transactions and compare totals with the statement. Any difference at this stage usually reveals a column or format problem that would otherwise repeat every day."
+   },
+   {
+    "type": "h2",
+    "text": "Avoiding duplicate lines"
+   },
+   {
+    "type": "p",
+    "text": "Accountants often download overlapping date ranges so nothing late in the day is missed. The system computes a fingerprint for each line from account, date, amount, reference and description, and skips lines whose fingerprint already exists. Re-importing the same file is therefore safe."
+   },
+   {
+    "type": "h2",
+    "text": "How suggested matching works"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "statement-matching",
+     "kind": "flow",
+     "title": "From statement line to matched document",
+     "caption": "The system only suggests; accounting confirms, picks another document, skips the line or unmatches with a reason. Every action is logged.",
+     "alt": "Five steps: upload statement, skip duplicate lines by fingerprint, system suggests matching documents, accountant confirms or re-selects, unmatched lines handled separately.",
+     "highlight": 3,
+     "steps": [
+      {
+       "label": "Upload statement",
+       "detail": "CSV or XLSX for one account"
+      },
+      {
+       "label": "Skip duplicates",
+       "detail": "By each line's fingerprint"
+      },
+      {
+       "label": "Suggest matches",
+       "detail": "Amount, date, transfer description"
+      },
+      {
+       "label": "Accountant confirms",
+       "detail": "Or picks another document, or skips"
+      },
+      {
+       "label": "Unmatched lines",
+       "detail": "Track, record a document or query the bank"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Suggestions use signals such as an amount equal to an unmatched receipt or payment on the same account, a nearby date and a description containing a contract code, unit code or buyer name. The person decides, because the same amount can come from two buyers on the same day. Payment notices should tell buyers exactly what to write in the transfer description, such as contract code and instalment number; it is the cheapest way to raise the match rate."
+   },
+   {
+    "type": "h2",
+    "text": "Handling lines that do not match"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Several instalments in one transfer: one receipt allocated across instalments in the defined order.",
+     "Under- or over-payment: record the amount actually received and apply the receivables policy; never round to fit.",
+     "Paid by a third party: verify with the buyer first and keep the evidence.",
+     "Unknown payer: leave unmatched, track separately and query the bank; never park it on a random buyer.",
+     "Wrong match: unmatch with a reason; never delete the statement line."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Controls and rhythm"
+   },
+   {
+    "type": "p",
+    "text": "Import daily during peak collection. The person matching statements should not be the one who recorded those receipts, and a receipt only counts as cash once a second person confirms it. At month end the system's bank balance must equal the statement's closing balance, and the number and age of unmatched lines should be reported to the chief accountant."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports statement import"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "A Cash and bank screen for cash and bank accounts per legal entity and their balances.",
+     "CSV or XLSX statement import per account; duplicate lines are skipped by fingerprint.",
+     "Suggested matches that users confirm, change, skip or unmatch with a reason, with checks on amount and on documents already matched elsewhere.",
+     "Receipts recorded by one person and confirmed by another, allocated to instalments by the company's allocation-order rule.",
+     "No bank API, online payment gateway or automatic QR reconciliation: statements are always uploaded by users."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Does re-importing the same statement create duplicates?",
+    "a": "Not when lines are fingerprinted. Existing lines are skipped, so overlapping date ranges are fine."
+   },
+   {
+    "q": "Should the system create receipts from the statement automatically?",
+    "a": "No. The statement reconciles against receipts already recorded; cash is recognised through receipts confirmed by a second person."
+   },
+   {
+    "q": "How often should we import statements?",
+    "a": "Every working day during peak collection, at least weekly otherwise, and always before the month-end close."
+   }
+  ]
+ }
+}

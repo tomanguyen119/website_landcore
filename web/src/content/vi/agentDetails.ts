@@ -12,7 +12,7 @@ export interface AgentDetail {
 }
 export interface AgentDetailLabels {
   more: string; allAgents: string; scope: string; outOfScope: string; reads: string; tools: string; permissions: string; permissionsNote: string;
-  questions: string; questionsNote: string; limits: string; limitsLead: string; platformLimits: string[]; draft: string; level: string; levelNote: string;
+  questions: string; questionsNote: string; limits: string; limitsLead: string; platformLimits: string[]; platformTitle: string; draft: string; level: string; levelNote: string;
   dataScreen: string; dataScreenNote: string; related: string; others: string; memory: string; memoryText: string;
 }
 
@@ -22,6 +22,7 @@ export const agentDetailLabels: AgentDetailLabels = {
   permissionsNote: 'Người dùng cần ít nhất một quyền trong danh sách; dữ liệu trả về vẫn giới hạn trong quyền và phạm vi pháp nhân của họ.',
   questions: 'Câu hỏi ví dụ', questionsNote: 'Câu hỏi được định tuyến tới tác tử theo từ khóa và theo màn hình đang mở.',
   limits: 'Giới hạn & rào chắn', limitsLead: 'Rào chắn riêng của tác tử, cộng với rào chắn chung của nền tảng:',
+  platformTitle: 'Rào chắn chung của nền tảng',
   platformLimits: [
     'Không duyệt, ký, chi tiền, ghi sổ, xóa dữ liệu, đổi quyền hay xác nhận đủ điều kiện mở bán – yêu cầu như vậy bị từ chối trước khi gọi mô hình.',
     'Không tự đặt ra quy tắc pháp lý, thuế hay kế toán; quy tắc chưa cấu hình thì nói rõ là chưa có.',

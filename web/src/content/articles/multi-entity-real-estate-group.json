@@ -1,0 +1,384 @@
+{
+  "key": "multi-entity-real-estate-group",
+  "published": "2026-10-22",
+  "topic": "real-estate-management",
+  "cover": "orgChart",
+  "modules": [
+    "administration",
+    "accounting",
+    "analytics"
+  ],
+  "related": [
+    "portfolio-reporting-multi-project",
+    "role-based-access-real-estate",
+    "delegation-of-authority"
+  ],
+  "vi": {
+    "slug": "quan-tri-tap-doan-bat-dong-san-nhieu-phap-nhan",
+    "title": "Quản trị tập đoàn bất động sản nhiều pháp nhân",
+    "description": "Tập đoàn bất động sản nhiều pháp nhân cần tách dữ liệu nào, dùng chung gì, phân quyền ra sao và chuẩn bị gì cho giao dịch nội bộ, hợp nhất và báo cáo quản trị.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Ít chủ đầu tư bất động sản tầm trung trở lên chỉ có một pháp nhân. Mô hình phổ biến là một công ty mẹ nắm nhiều công ty dự án, mỗi công ty sở hữu một hoặc vài dự án, kèm theo công ty phân phối, công ty dịch vụ hoặc công ty quản lý. Cấu trúc này giúp tách rủi ro và thuận tiện khi huy động vốn, nhưng tạo ra thách thức vận hành: cùng một đội ngũ phải làm việc trên nhiều bộ sổ, nhiều tài khoản ngân hàng, nhiều mẫu hợp đồng mà ban điều hành vẫn cần một bức tranh chung."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đề xuất cách tổ chức dữ liệu và phân quyền cho tập đoàn nhiều pháp nhân: những gì bắt buộc phải tách, những gì nên dùng chung, cách xử lý giao dịch nội bộ và cách xây dựng báo cáo quản trị cấp tập đoàn."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao tập đoàn bất động sản có nhiều pháp nhân"
+      },
+      {
+        "type": "p",
+        "text": "Lý do thường gặp là mỗi dự án có cơ cấu vốn và đối tác riêng. Một dự án liên doanh với đối tác sở hữu quỹ đất, một dự án khác vay vốn ngân hàng với tài sản bảo đảm là chính dự án, một dự án có thể được chuyển nhượng toàn bộ trong tương lai. Đặt mỗi dự án trong một công ty riêng giúp tách nghĩa vụ tài chính, đơn giản hóa thẩm định của ngân hàng và nhà đầu tư, và thuận lợi khi thoái vốn."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "group-structure",
+          "kind": "tree",
+          "title": "Cấu trúc pháp nhân điển hình của tập đoàn bất động sản",
+          "caption": "Mỗi pháp nhân có sổ sách, tài khoản ngân hàng và hợp đồng riêng; tập đoàn cần dữ liệu tách bạch nhưng vẫn tổng hợp được theo cùng định nghĩa.",
+          "alt": "Sơ đồ cây tập đoàn bất động sản gồm công ty mẹ, các công ty dự án, công ty phân phối và công ty dịch vụ, mỗi nhánh liệt kê dữ liệu chính.",
+          "root": "Công ty mẹ",
+          "children": [
+            {
+              "label": "Công ty dự án A",
+              "children": [
+                "Quỹ đất, pháp lý",
+                "Bảng hàng, hợp đồng",
+                "Thu tiền, sổ cái"
+              ]
+            },
+            {
+              "label": "Công ty dự án B",
+              "children": [
+                "Quỹ đất, pháp lý",
+                "Bảng hàng, hợp đồng",
+                "Thu tiền, sổ cái"
+              ]
+            },
+            {
+              "label": "Công ty phân phối",
+              "children": [
+                "Đội kinh doanh",
+                "Hợp đồng phân phối",
+                "Hoa hồng"
+              ]
+            },
+            {
+              "label": "Công ty dịch vụ",
+              "children": [
+                "Bàn giao, chăm sóc",
+                "Mua sắm dùng chung"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Mặt trái là chi phí quản trị tăng theo số pháp nhân. Nếu mỗi công ty dùng một tệp Excel hoặc một phần mềm riêng, tập đoàn mất khả năng so sánh và tổng hợp, còn nhân sự kiêm nhiệm phải đăng nhập nhiều nơi và dễ ghi nhầm chứng từ sang pháp nhân khác."
+      },
+      {
+        "type": "h2",
+        "text": "Những gì bắt buộc phải tách theo pháp nhân"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Sổ sách kế toán, hệ thống tài khoản chi tiết, kỳ kế toán và việc khóa kỳ.",
+          "Tài khoản ngân hàng, sổ quỹ và phiếu thu, phiếu chi.",
+          "Hợp đồng mua bán, hợp đồng phân phối và hợp đồng với nhà cung cấp, vì bên ký là một pháp nhân cụ thể.",
+          "Dữ liệu khách hàng của từng pháp nhân, vì mỗi pháp nhân xử lý dữ liệu cá nhân theo mục đích và sự đồng ý riêng.",
+          "Người có thẩm quyền ký và hạn mức phê duyệt, thường khác nhau giữa các công ty."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điểm hay bị bỏ qua là dữ liệu khách hàng. Một khách mua ở hai dự án thuộc hai công ty khác nhau không có nghĩa mọi nhân viên của tập đoàn được xem toàn bộ hồ sơ. Kiểm tra trùng khách vẫn cần thiết, nhưng phải được thực hiện mà không làm lộ thông tin khách của pháp nhân khác cho người không có quyền."
+      },
+      {
+        "type": "h2",
+        "text": "Những gì nên dùng chung"
+      },
+      {
+        "type": "p",
+        "text": "Phần dùng chung tạo ra khả năng so sánh và giảm chi phí vận hành:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Danh mục: loại sản phẩm, nguồn lead, lý do hủy, loại giấy tờ pháp lý, đơn vị hành chính.",
+          "Định nghĩa chỉ số: doanh số ký, tỷ lệ quá hạn, số căn còn trống được tính giống nhau ở mọi công ty.",
+          "Khung vai trò và quy trình phê duyệt mẫu, mỗi pháp nhân chỉ điều chỉnh người duyệt và ngưỡng.",
+          "Mẫu hợp đồng và mẫu biểu chuẩn, có phiên bản và người duyệt."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc chung là dùng chung định nghĩa, tách riêng dữ liệu giao dịch. Khi định nghĩa đã thống nhất, việc tổng hợp lên cấp tập đoàn chỉ còn là phép cộng có kiểm soát."
+      },
+      {
+        "type": "h2",
+        "text": "Phân quyền theo pháp nhân và dự án"
+      },
+      {
+        "type": "p",
+        "text": "Trong tập đoàn, một người thường có vai trò khác nhau ở các pháp nhân: giám đốc tài chính tập đoàn xem mọi công ty, kế toán viên chỉ làm cho hai công ty dự án, trưởng phòng kinh doanh phụ trách một dự án của công ty A và một dự án của công ty B. Mô hình phân quyền cần kết hợp vai trò, pháp nhân và dự án, thay vì cấp quyền theo từng màn hình."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mỗi người dùng được gán vai trò trong phạm vi pháp nhân và dự án cụ thể.",
+          "Dữ liệu được lọc ở tầng cơ sở dữ liệu theo pháp nhân, không chỉ ẩn trên giao diện.",
+          "Thao tác trọng yếu như khóa kỳ, ghi sổ, mở bán yêu cầu xác thực lại và được ghi nhật ký.",
+          "Định kỳ rà soát quyền của nhân sự kiêm nhiệm hoặc đã chuyển công tác."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Giao dịch nội bộ và hợp nhất"
+      },
+      {
+        "type": "p",
+        "text": "Giao dịch giữa các công ty trong tập đoàn rất phổ biến: công ty mẹ cho công ty dự án vay, công ty dịch vụ thu phí quản lý, công ty phân phối nhận hoa hồng từ công ty dự án, một công ty chi hộ cho công ty khác. Mỗi giao dịch cần chứng từ ở cả hai phía và được đánh dấu là giao dịch nội bộ để loại trừ khi tổng hợp."
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo tài chính hợp nhất được lập theo Chuẩn mực kế toán Việt Nam số 25 và hướng dẫn tại Thông tư 202/2014/TT-BTC. Việc hợp nhất thường do bộ phận kế toán tập đoàn thực hiện trên công cụ riêng. Điều hệ thống vận hành cần đảm bảo là dữ liệu đầu vào sạch: mỗi pháp nhân khóa sổ đúng hạn, tài khoản nội bộ được đối chiếu hai chiều, mã đối tác nội bộ nhất quán."
+      },
+      {
+        "type": "h2",
+        "text": "Báo cáo quản trị cấp tập đoàn"
+      },
+      {
+        "type": "p",
+        "text": "Ban điều hành tập đoàn cần trả lời nhanh những câu hỏi như: tổng số căn còn trống và giá trị theo bảng giá, tổng nợ quá hạn, dự án nào chậm bàn giao, công ty nào vượt ngân sách. Báo cáo nên cho phép xem tổng và đi xuống từng pháp nhân, từng dự án, với cùng định nghĩa chỉ số. Mỗi người chỉ thấy số liệu trong phạm vi quyền của mình, kể cả khi dùng chung một bảng điều hành."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ tập đoàn nhiều pháp nhân thế nào"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đa doanh nghiệp và đa pháp nhân trên một nền tảng; dữ liệu được cách ly bằng Row-Level Security của SQL Server.",
+          "Dự án gắn với pháp nhân; phân quyền theo vai trò kết hợp phạm vi dự án; tách nhiệm vụ và kiểm soát bốn mắt ở chứng từ trọng yếu.",
+          "Hệ thống tài khoản, kỳ kế toán và khóa kỳ theo pháp nhân; bảng cân đối thử theo pháp nhân.",
+          "Kiểm tra trùng khách hàng không làm lộ khách của pháp nhân khác.",
+          "Bảng điều hành và dashboard động lọc theo pháp nhân, dự án và kỳ; số liệu hiển thị theo quyền người xem."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "LandCore không lập báo cáo tài chính hợp nhất và chưa hỗ trợ đa tiền tệ. Tập đoàn dùng dữ liệu đã tách bạch theo pháp nhân từ LandCore làm đầu vào cho quy trình hợp nhất hiện có."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên dùng một hệ thống cho mọi pháp nhân trong tập đoàn không?",
+        "a": "Thường là nên, nếu hệ thống cách ly được dữ liệu theo pháp nhân và phân quyền theo phạm vi. Dùng chung giúp thống nhất định nghĩa chỉ số và giảm số nơi nhân sự kiêm nhiệm phải làm việc."
+      },
+      {
+        "q": "Nhân viên công ty A có xem được khách hàng của công ty B không?",
+        "a": "Không nên, trừ khi có vai trò và lý do rõ ràng. Kiểm tra trùng khách vẫn thực hiện được mà không làm lộ hồ sơ khách của pháp nhân khác."
+      },
+      {
+        "q": "LandCore có lập báo cáo hợp nhất tập đoàn không?",
+        "a": "Không. LandCore quản lý dữ liệu và sổ cái theo từng pháp nhân, cung cấp báo cáo quản trị tổng hợp theo quyền; báo cáo tài chính hợp nhất được lập bằng quy trình kế toán riêng của tập đoàn."
+      },
+      {
+        "q": "Giao dịch nội bộ cần chuẩn bị gì để hợp nhất thuận lợi?",
+        "a": "Chứng từ ở cả hai phía, mã đối tác nội bộ thống nhất, tài khoản nội bộ đối chiếu hai chiều và khóa sổ đúng hạn ở từng pháp nhân."
+      }
+    ]
+  },
+  "en": {
+    "slug": "multi-entity-real-estate-group",
+    "title": "Managing a multi-entity real estate group",
+    "description": "What a multi-entity real estate group must separate, what to share, how to scope access and prepare intercompany data, consolidation and group reporting.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Few mid-sized or larger developers operate through a single legal entity. The common model is a parent company holding several project companies, each owning one or a few projects, plus a distribution company, a services company or a management company. The structure ring-fences risk and helps with fundraising, but creates an operational challenge: the same team works across many sets of books, bank accounts and contract templates, while leadership still needs one shared picture."
+      },
+      {
+        "type": "p",
+        "text": "This article proposes how to organise data and access for a multi-entity group: what must be separated, what should be shared, how to handle intercompany transactions and how to build group-level management reporting."
+      },
+      {
+        "type": "h2",
+        "text": "Why real estate groups have many legal entities"
+      },
+      {
+        "type": "p",
+        "text": "Typically each project has its own capital structure and partners. One project is a joint venture with a landowner, another is financed by a bank loan secured on the project itself, a third might be sold as a whole later. Holding each project in its own company separates financial obligations, simplifies due diligence by banks and investors, and makes exits easier."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "group-structure",
+          "kind": "tree",
+          "title": "Typical legal entity structure of a real estate group",
+          "caption": "Each entity has its own books, bank accounts and contracts; the group needs separated data that can still be aggregated under shared definitions.",
+          "alt": "Tree diagram of a real estate group with a parent company, project companies, a distribution company and a services company, each branch listing its main data.",
+          "root": "Parent company",
+          "children": [
+            {
+              "label": "Project company A",
+              "children": [
+                "Land bank, legal",
+                "Inventory, contracts",
+                "Collections, ledger"
+              ]
+            },
+            {
+              "label": "Project company B",
+              "children": [
+                "Land bank, legal",
+                "Inventory, contracts",
+                "Collections, ledger"
+              ]
+            },
+            {
+              "label": "Distribution company",
+              "children": [
+                "Sales team",
+                "Distribution contracts",
+                "Commissions"
+              ]
+            },
+            {
+              "label": "Services company",
+              "children": [
+                "Handover, care",
+                "Shared procurement"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The downside is that management overhead grows with every entity. If each company runs its own spreadsheet or software, the group loses comparability, and staff covering several companies log in to several places and can easily post a document to the wrong entity."
+      },
+      {
+        "type": "h2",
+        "text": "What must be separated by legal entity"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Accounting books, the detailed chart of accounts, periods and period locking.",
+          "Bank accounts, cash books, receipts and payments.",
+          "Sale contracts, distribution agreements and supplier contracts, because the signing party is a specific entity.",
+          "Each entity’s customer data, because each processes personal data under its own purposes and consents.",
+          "Signatories and approval limits, which usually differ between companies."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Customer data is often overlooked. A buyer in two projects owned by two companies does not mean every group employee may see the full profile. Duplicate checks are still needed, but must work without exposing another entity’s customers to people without access."
+      },
+      {
+        "type": "h2",
+        "text": "What should be shared"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Catalogues: product types, lead sources, cancellation reasons, legal document types, administrative units.",
+          "Metric definitions: contracted sales, overdue ratio and available units calculated the same way in every company.",
+          "A role framework and template approval workflows, with each entity adjusting only approvers and thresholds.",
+          "Standard contract templates and forms, versioned and approved."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The rule of thumb: share definitions, separate transaction data. Once definitions are aligned, rolling up to group level becomes a controlled sum."
+      },
+      {
+        "type": "h2",
+        "text": "Access by legal entity and project"
+      },
+      {
+        "type": "p",
+        "text": "In a group, one person often has different roles in different entities: the group CFO sees every company, an accountant works for two project companies, a sales manager covers one project in company A and one in company B. Access should combine role, entity and project rather than granting screen by screen."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Each user is assigned roles within specific entities and projects.",
+          "Data is filtered by entity at the database layer, not merely hidden in the interface.",
+          "Critical actions such as locking a period, posting or opening sales require re-authentication and are logged.",
+          "Access for staff covering several entities or changing roles is reviewed regularly."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Intercompany transactions and consolidation"
+      },
+      {
+        "type": "p",
+        "text": "Intercompany transactions are common: the parent lends to a project company, the services company charges management fees, the distribution company earns commission from a project company, one company pays on behalf of another. Each needs documents on both sides and an intercompany flag so it can be eliminated on aggregation."
+      },
+      {
+        "type": "p",
+        "text": "In Vietnam, consolidated financial statements follow Vietnamese Accounting Standard 25 and Circular 202/2014/TT-BTC. Consolidation is usually done by group accounting in a dedicated tool. What the operational system must guarantee is clean input: every entity closes on time, intercompany balances reconcile both ways and intercompany partner codes are consistent."
+      },
+      {
+        "type": "h2",
+        "text": "Group-level management reporting"
+      },
+      {
+        "type": "p",
+        "text": "Group leadership needs fast answers: total available units and their list-price value, total overdue receivables, which projects are late on handover, which company is over budget. Reports should show the total and drill down by entity and project with the same metric definitions, and each person sees only the figures within their access, even on a shared dashboard."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports multi-entity groups"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Multiple tenants and legal entities on one platform, with data isolated by SQL Server Row-Level Security.",
+          "Projects belong to legal entities; role-based access combined with project scope; segregation of duties and four-eyes control on critical documents.",
+          "Chart of accounts, periods and period locking per entity; trial balance by entity.",
+          "Duplicate customer checks that do not expose another entity’s customers.",
+          "Executive and dynamic dashboards filtered by entity, project and period, showing figures according to the viewer’s access."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "LandCore does not produce consolidated financial statements and does not yet support multiple currencies. Groups use LandCore’s entity-separated data as input to their existing consolidation process."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should every entity in the group use one system?",
+        "a": "Usually yes, provided the system isolates data by entity and scopes access. A shared system aligns metric definitions and reduces the number of places staff covering several entities must work."
+      },
+      {
+        "q": "Can staff of company A see company B’s customers?",
+        "a": "They should not, unless their role and purpose justify it. Duplicate checks can still run without exposing another entity’s customer profiles."
+      },
+      {
+        "q": "Does LandCore produce group consolidated statements?",
+        "a": "No. LandCore keeps data and ledgers by entity and provides access-aware management reporting; consolidated financial statements are prepared through the group’s own accounting process."
+      },
+      {
+        "q": "What do intercompany transactions need for smooth consolidation?",
+        "a": "Documents on both sides, consistent intercompany partner codes, balances reconciled both ways and an on-time close in every entity."
+      }
+    ]
+  }
+}

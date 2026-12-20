@@ -1,0 +1,372 @@
+{
+ "key": "guide-setting-up-price-list",
+ "published": "2026-11-18",
+ "topic": "guides",
+ "cover": "priceLists",
+ "modules": [
+  "pricing",
+  "inventory",
+  "legal"
+ ],
+ "related": [
+  "price-list-versioning",
+  "sales-gate-legal-readiness",
+  "payment-schedule-design"
+ ],
+ "vi": {
+  "slug": "huong-dan-lap-bang-gia-va-mo-ban",
+  "title": "Hướng dẫn lập bảng giá, trình duyệt và mở bán từng bước",
+  "description": "Hướng dẫn thao tác lập bảng giá bất động sản: chuẩn bị quy tắc thuế phí, tạo phiên bản, thêm căn, trình duyệt, mở bán và xử lý các lỗi thường gặp khi lập giá.",
+  "category": "Hướng dẫn thực hành",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Bảng giá là tài liệu được nhiều bộ phận dùng nhất trong một dự án: kinh doanh dùng để báo giá, đại lý dùng để tư vấn, kế toán dùng để lập lịch thu, ban điều hành dùng để theo dõi doanh thu dự kiến. Chỉ cần một đơn giá sai hoặc một quy tắc làm tròn khác nhau giữa hai bộ phận là đủ gây tranh chấp với khách hàng."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này là hướng dẫn thao tác chi tiết cho người lập giá: chuẩn bị gì trước, các bước tạo bảng giá và phiên bản, cách kiểm tra trước khi trình, điều kiện để mở bán và cách xử lý những lỗi hay gặp. Phần chiến lược định giá và quản lý phiên bản được bàn trong các bài viết riêng."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "price-list-setup",
+     "kind": "flow",
+     "title": "Từ bảng giá đến mở bán",
+     "caption": "Bảng giá là khung theo phạm vi; giá nằm trong phiên bản có ngày hiệu lực; phiên bản phải được người khác duyệt trước khi mở bán qua cổng bán hàng.",
+     "alt": "Sơ đồ sáu bước: tạo bảng giá theo phạm vi, tạo phiên bản có ngày hiệu lực, thêm căn và đơn giá, kiểm tra tổng quan và quy tắc, trình duyệt, mở bán khi cổng bán hàng đạt mức giữ chỗ.",
+     "highlight": 4,
+     "steps": [
+      {
+       "label": "Tạo bảng giá",
+       "detail": "Mã, tên, phân khu hoặc toàn dự án"
+      },
+      {
+       "label": "Tạo phiên bản",
+       "detail": "Hiệu lực từ, sao chép hoặc trống"
+      },
+      {
+       "label": "Thêm căn",
+       "detail": "Đơn giá/m² hoặc giá trọn gói"
+      },
+      {
+       "label": "Kiểm tra",
+       "detail": "Tổng quan, quy tắc đã dùng"
+      },
+      {
+       "label": "Trình duyệt",
+       "detail": "Số tiền khóa, người khác duyệt"
+      },
+      {
+       "label": "Mở bán",
+       "detail": "Cổng bán hàng từ mức giữ chỗ"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Bước 0: Kiểm tra điều kiện trước khi lập giá"
+   },
+   {
+    "type": "p",
+    "text": "Phần lớn lỗi khi lập giá không nằm ở bảng giá mà ở dữ liệu và quy tắc đầu vào. Trước khi bắt đầu, người lập giá cùng quản trị hệ thống kiểm tra danh sách sau."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Các quy tắc nghiệp vụ bắt buộc để tính giá đã được duyệt và có hiệu lực: thuế GTGT, kinh phí bảo trì, quy tắc làm tròn giá, và trần thu tiền theo tiến độ. Thiếu một quy tắc, hệ thống báo chưa cấu hình và không tính được giá.",
+     "Sản phẩm đã có đủ diện tích theo cơ sở tính giá của loại sản phẩm, ví dụ diện tích thông thủy cho căn hộ. Căn thiếu diện tích phải được bổ sung hoặc dùng giá trọn gói.",
+     "Quy trình phê duyệt cho bảng giá đã được định nghĩa, có người duyệt khác người lập.",
+     "Cổng bán hàng của phân khu đã hoặc sắp đạt mức giữ chỗ, nếu dự định mở bán ngay sau khi duyệt."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Bước 1: Tạo bảng giá"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Mở Bảng giá, chọn dự án, bấm Tạo bảng giá.",
+     "Nhập mã bảng giá và tên bảng giá theo quy ước đặt tên của doanh nghiệp, ví dụ gồm mã dự án và mã phân khu.",
+     "Chọn phạm vi là một phân khu cụ thể hoặc toàn dự án. Nên tách bảng giá theo phân khu khi các phân khu mở bán ở những thời điểm khác nhau."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Bảng giá chỉ là khung chứa. Bản thân giá nằm trong phiên bản, nên một bảng giá sẽ có nhiều phiên bản theo thời gian."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 2: Tạo phiên bản và thêm căn"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Chọn bảng giá, bấm Tạo phiên bản. Nhập ngày hiệu lực, chọn sao chép từ một phiên bản cũ hoặc bắt đầu từ phiên bản trống, ghi chú định giá.",
+     "Mở phiên bản, bấm Thêm căn và chọn các căn thuộc phạm vi.",
+     "Với căn tính theo diện tích, nhập đơn giá chưa VAT trên mét vuông; với căn bán trọn gói, nhập giá trọn gói chưa VAT.",
+     "Sửa đơn giá hoặc bỏ dòng khi cần. Nếu quy tắc thuế hoặc phí vừa đổi, bấm Tính lại."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Ghi chú định giá nên nêu căn cứ: phương án đầu tư nào, khảo sát thị trường nào, quyết định của ai. Người duyệt và kiểm toán về sau sẽ đọc phần này trước khi đọc con số."
+   },
+   {
+    "type": "h3",
+    "text": "Nhập giá cho nhiều căn"
+   },
+   {
+    "type": "p",
+    "text": "Khi bảng giá có hàng trăm căn, cách làm an toàn là sao chép từ phiên bản trước và chỉ sửa những căn thay đổi, thay vì nhập lại toàn bộ. Nếu là bảng giá đầu tiên, hãy chuẩn bị đơn giá theo nhóm căn trên bảng tính và đối chiếu từng nhóm sau khi nhập."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 3: Kiểm tra trước khi trình"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Xem phần Tổng quan của phiên bản: số căn, tổng giá trị trước và sau thuế, so với phương án đầu tư hoặc phiên bản trước.",
+     "Xem phần Quy tắc đã dùng để biết phiên bản quy tắc thuế, phí và làm tròn nào đã áp dụng.",
+     "Chọn ngẫu nhiên vài căn đại diện cho từng loại và tự tính lại bằng tay để đối chiếu.",
+     "Kiểm tra không có căn nào đang nằm trong một bảng giá khác đang chờ duyệt hoặc đang áp dụng, vì hệ thống sẽ báo xung đột."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Nên nhờ một người thứ hai ở phòng kinh doanh hoặc kế toán đọc phần tổng quan trước khi trình. Người đọc mới dễ phát hiện những lỗi gây hậu quả lớn nhất, như nhập đơn giá theo căn thay vì theo mét vuông, hoặc cả một tầng lấy giá từ nhầm phiên bản. Sửa một bản nháp rẻ hơn rất nhiều so với giải thích giá điều chỉnh cho khách hàng đã nhận báo giá."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 4: Trình duyệt và mở bán"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Bấm Trình duyệt. Từ thời điểm này số tiền trong phiên bản bị khóa; muốn sửa phải để người duyệt trả lại hoặc tạo phiên bản mới.",
+     "Người duyệt xử lý trong Hộp duyệt. Người lập không thể tự duyệt phiên bản của mình, và trợ lý AI không bao giờ duyệt thay con người.",
+     "Khi phiên bản đã được duyệt và cổng bán hàng của phân khu đạt mức giữ chỗ trở lên, mở phiên bản, bấm Mở bán, nhập lý do và xác nhận.",
+     "Các căn đủ điều kiện chuyển sang trạng thái mở bán. Nếu không căn nào đủ điều kiện, hệ thống báo lỗi và không chuyển căn nào."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Xử lý các lỗi thường gặp"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Chỉ sửa được phiên bản nháp: phiên bản đã trình hoặc đã duyệt không sửa đè; tạo phiên bản mới sao chép từ phiên bản đó.",
+     "Phiên bản chưa có dòng giá: thêm căn trước khi trình.",
+     "Căn thiếu diện tích hoặc giá trọn gói: bổ sung diện tích trên sản phẩm hoặc chuyển sang giá trọn gói.",
+     "Căn đang nằm trong bảng giá khác: bỏ căn khỏi bảng giá kia hoặc chờ quy trình duyệt kết thúc.",
+     "Không mở bán được: kiểm tra mức cổng bán hàng của phân khu và ngày hiệu lực của phiên bản.",
+     "Chưa cấu hình quy tắc: nhờ quản trị viên quy tắc lập và trình duyệt quy tắc còn thiếu."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ lập bảng giá như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Bảng giá theo phạm vi, phiên bản có ngày hiệu lực, sao chép từ phiên bản trước và ghi chú định giá.",
+     "Thuế GTGT, kinh phí bảo trì, làm tròn và trần thu tiền lấy từ quy tắc nghiệp vụ đã duyệt, hiển thị phiên bản quy tắc đã dùng.",
+     "Trình duyệt khóa số tiền; người lập không tự duyệt; mọi thao tác ghi nhật ký.",
+     "Mở bán kiểm tra cổng bán hàng và chuyển trạng thái căn theo nguyên tắc tất cả hoặc không."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Tại sao không sửa trực tiếp bảng giá đang áp dụng?",
+    "a": "Vì báo giá, giao dịch và lịch thu đã phát hành dựa trên phiên bản đó. Tạo phiên bản mới giữ được dấu vết khách nào được báo giá theo giá nào và tại sao giá thay đổi."
+   },
+   {
+    "q": "Nên tách bảng giá theo phân khu hay để chung toàn dự án?",
+    "a": "Tách theo phân khu khi các phân khu mở bán ở thời điểm khác nhau hoặc do các nhóm khác nhau phụ trách. Để chung khi dự án nhỏ và mở bán một lần."
+   },
+   {
+    "q": "Có thể mở bán khi phiên bản đã duyệt nhưng pháp lý chưa đủ không?",
+    "a": "Không. Mở bán yêu cầu cổng bán hàng của phân khu đạt mức giữ chỗ trở lên, và mức cổng chỉ đổi khi quyết định mở cổng được phê duyệt."
+   },
+   {
+    "q": "Ai nên duyệt bảng giá?",
+    "a": "Người có thẩm quyền về giá theo quy chế của doanh nghiệp, khác với người lập. Thông thường là giám đốc kinh doanh hoặc ban điều hành tùy quy mô thay đổi."
+   }
+  ]
+ },
+ "en": {
+  "slug": "guide-setting-up-price-list",
+  "title": "Guide: setting up a price list, approval and release",
+  "description": "How to set up a real estate price list: prepare tax and fee rules, create a version, add units, submit for approval, release units and fix common errors.",
+  "category": "Guides",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "The price list is the most widely used document in a project: sales quote from it, agencies advise from it, finance builds collection schedules from it and management tracks expected revenue from it. One wrong rate or a rounding rule applied differently by two teams is enough to cause a customer dispute."
+   },
+   {
+    "type": "p",
+    "text": "This is a hands-on guide for the person who prepares prices: what to check first, how to create the list and its versions, how to verify before submission, what release requires and how to fix common errors. Pricing strategy and versioning policy are covered in separate articles."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "price-list-setup",
+     "kind": "flow",
+     "title": "From price list to release",
+     "caption": "A price list is a scoped container; prices live in versions with an effective date; a version must be approved by someone else before release through the sales gate.",
+     "alt": "Six-step flow: create a scoped price list, create a version with an effective date, add units and rates, check the overview and rules used, submit for approval, release once the sales gate reaches the hold level.",
+     "highlight": 4,
+     "steps": [
+      {
+       "label": "Create list",
+       "detail": "Code, name, zone or whole project"
+      },
+      {
+       "label": "Create version",
+       "detail": "Effective date, copy or blank"
+      },
+      {
+       "label": "Add units",
+       "detail": "Rate per m² or lump sum"
+      },
+      {
+       "label": "Check",
+       "detail": "Overview, rules used"
+      },
+      {
+       "label": "Submit",
+       "detail": "Amounts locked, another approves"
+      },
+      {
+       "label": "Release",
+       "detail": "Sales gate at hold level or above"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Step 0: Check the prerequisites"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mandatory pricing rules are approved and effective: VAT, maintenance fund, price rounding and the progress payment cap. If one is missing, the system reports it as not configured and cannot price.",
+     "Units have the area required by their product type's pricing basis, such as net internal area for apartments; otherwise use a lump-sum price.",
+     "An approval workflow for price lists exists, with an approver other than the preparer.",
+     "The zone's sales gate is at, or about to reach, the hold level if release follows approval."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Step 1: Create the price list"
+   },
+   {
+    "type": "p",
+    "text": "Open Price lists, select the project and create a price list with a code and name that follow your naming convention. Choose a single zone or the whole project as scope; separate lists per zone work best when zones launch at different times. The list is only a container: prices live in its versions."
+   },
+   {
+    "type": "h2",
+    "text": "Step 2: Create a version and add units"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Create a version with an effective date, copying from a previous version or starting blank, and add a pricing note.",
+     "Add the units in scope.",
+     "Enter a rate per square metre excluding VAT for area-priced units, or a lump-sum price excluding VAT.",
+     "Edit or remove lines as needed and recalculate if tax or fee rules have changed."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "The pricing note should state the basis: which investment case, which market survey, whose decision. Approvers and auditors read it before the numbers. For large lists, copy the previous version and change only what moved."
+   },
+   {
+    "type": "h2",
+    "text": "Step 3: Verify before submitting"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Review the version overview: unit count and total value before and after tax, against the investment case or previous version.",
+     "Check the rules used, to confirm which tax, fee and rounding versions applied.",
+     "Recalculate a few representative units by hand.",
+     "Make sure no unit sits in another price list that is pending or active, which the system flags as a conflict."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Ask a second person from sales or finance to read the overview before you submit. A fresh pair of eyes catches the errors that matter most, such as a rate entered per unit instead of per square metre, or a whole floor priced from the wrong version. It is far cheaper to fix a draft than to explain a corrected price to a customer who has already received a quotation."
+   },
+   {
+    "type": "h2",
+    "text": "Step 4: Submit, approve and release"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Submit for approval; amounts are locked from this point.",
+     "The approver acts in the approvals inbox. Preparers cannot approve their own version, and the AI assistant never approves.",
+     "Once approved and with the zone's sales gate at hold level or above, open the version, choose Release, give a reason and confirm.",
+     "Eligible units move to on-sale. If none qualify, the system reports an error and moves nothing."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Fixing common errors"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Only drafts can be edited: create a new version copied from the submitted or approved one.",
+     "Empty version, missing area or lump sum, or a unit already in another list: add lines, complete the product data or resolve the other list first.",
+     "Release failed: check the zone's sales gate level and the version's effective date.",
+     "Rule not configured: ask the rules administrator to create and approve the missing rule."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports price list setup"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Scoped price lists with dated versions, copy-from-previous and pricing notes.",
+     "VAT, maintenance fund, rounding and payment caps from approved business rules, with the rule versions used shown.",
+     "Submission locks amounts, no self-approval, and every action is logged.",
+     "Release checks the sales gate and changes unit status on an all-or-nothing basis."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Why not edit the active price list directly?",
+    "a": "Quotations, transactions and schedules were issued from it. A new version preserves which customer was quoted at which price and why prices changed."
+   },
+   {
+    "q": "One price list per zone or one for the whole project?",
+    "a": "Per zone when zones launch at different times or are managed by different teams; one list when the project is small and launches at once."
+   },
+   {
+    "q": "Can we release an approved version before legal readiness?",
+    "a": "No. Release requires the zone's sales gate at hold level or above, and the gate changes only through an approved gate decision."
+   },
+   {
+    "q": "Who should approve price lists?",
+    "a": "Whoever holds pricing authority under company policy, other than the preparer, typically the sales director or management depending on the size of the change."
+   }
+  ]
+ }
+}

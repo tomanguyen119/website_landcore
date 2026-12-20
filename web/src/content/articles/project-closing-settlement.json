@@ -1,0 +1,412 @@
+{
+  "key": "project-closing-settlement",
+  "published": "2026-10-08",
+  "topic": "real-estate-management",
+  "cover": "planActual",
+  "modules": [
+    "operations",
+    "finance",
+    "investment"
+  ],
+  "related": [
+    "project-budget-control",
+    "payables-three-way-match",
+    "investment-feasibility-npv-irr"
+  ],
+  "vi": {
+    "slug": "quyet-toan-dong-du-an-bat-dong-san",
+    "title": "Quyết toán và đóng dự án bất động sản: danh mục việc cần làm",
+    "description": "Danh mục đóng dự án bất động sản: quyết toán nhà thầu, chốt chi phí, nghĩa vụ đất, khách hàng còn tồn, chuyển giao ban quản trị và so sánh với phương án.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Một dự án bất động sản hiếm khi kết thúc vào một ngày cụ thể. Căn cuối cùng được bàn giao, nhưng vẫn còn gói thầu chưa quyết toán, khoản bảo lãnh bảo hành chưa giải tỏa, vài khách chưa thanh toán đợt cuối, vài căn chưa có giấy chứng nhận, và một khoản trích trước giá vốn nằm trên sổ sách từ hai năm trước. Nếu không có kế hoạch đóng dự án, những đầu việc này kéo dài nhiều năm, đội ngũ chuyển sang dự án mới, người nắm hồ sơ nghỉ việc, và mỗi lần kiểm toán hỏi lại là một lần tìm kiếm mệt mỏi."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết đề xuất cách tổ chức việc đóng dự án như một dự án nhỏ có danh mục, người chịu trách nhiệm và mốc thời gian, chia theo năm luồng việc."
+      },
+      {
+        "type": "h2",
+        "text": "Năm luồng việc khi đóng dự án"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "closing-workstreams",
+          "kind": "tree",
+          "title": "Năm luồng việc khi đóng một dự án",
+          "caption": "Mỗi luồng có chủ trì riêng; dự án chỉ được coi là đóng khi cả năm luồng hoàn tất hoặc phần còn lại được chuyển giao có hồ sơ.",
+          "alt": "Sơ đồ cây năm luồng: nhà thầu và nhà cung cấp, chi phí và giá vốn, nghĩa vụ về đất và pháp lý, khách hàng, chuyển giao và lưu trữ; mỗi luồng có các đầu việc chính.",
+          "root": "Đóng dự án",
+          "children": [
+            {
+              "label": "Nhà thầu, nhà cung cấp",
+              "children": [
+                "Quyết toán hợp đồng",
+                "Bảo hành, giữ lại",
+                "Công nợ phải trả"
+              ]
+            },
+            {
+              "label": "Chi phí, giá vốn",
+              "children": [
+                "Chốt chi phí thực tế",
+                "Hoàn nhập, điều chỉnh trích trước"
+              ]
+            },
+            {
+              "label": "Đất và pháp lý",
+              "children": [
+                "Nghĩa vụ tài chính về đất",
+                "Hồ sơ hoàn thành công trình"
+              ]
+            },
+            {
+              "label": "Khách hàng",
+              "children": [
+                "Đợt thu cuối",
+                "Giấy chứng nhận",
+                "Hoàn tiền còn tồn"
+              ]
+            },
+            {
+              "label": "Chuyển giao, lưu trữ",
+              "children": [
+                "Ban quản trị",
+                "Hồ sơ dự án"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Luồng 1: nhà thầu và nhà cung cấp"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi hợp đồng thi công, tư vấn, cung cấp vật tư cần đi đến trạng thái cuối: đã quyết toán, đã thanh toán, đã giải tỏa hoặc còn giữ lại phần bảo hành với thời hạn rõ ràng. Lập danh sách tất cả hợp đồng của dự án với giá trị hợp đồng, giá trị đã nghiệm thu, đã thanh toán, còn giữ lại và tình trạng quyết toán. Đơn mua đã phát hành nhưng chưa nhận hàng cần được đóng hoặc hủy có lý do để không treo cam kết ngân sách. Công nợ phải trả còn số dư cần được đối chiếu với nhà cung cấp."
+      },
+      {
+        "type": "p",
+        "text": "Lỗi bàn giao thuộc trách nhiệm nhà thầu còn mở là căn cứ quan trọng khi quyết định giải tỏa khoản giữ lại."
+      },
+      {
+        "type": "h3",
+        "text": "Luồng 2: chi phí và giá vốn"
+      },
+      {
+        "type": "p",
+        "text": "Khi chi phí thực tế đã được chốt qua quyết toán, khoản trích trước giá vốn của các sản phẩm đã bán cần được so sánh với chi phí thực tế và điều chỉnh theo chính sách kế toán. Đây là thời điểm sự chênh lệch giữa dự toán và thực tế lộ ra rõ nhất. Nên chuẩn bị một bảng đối chiếu theo từng mã chi phí: ngân sách được duyệt cuối cùng, cam kết, thực tế, đã trích trước, chênh lệch, để giải trình với kiểm toán và ban điều hành."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "budget-final-variance",
+          "kind": "bars",
+          "title": "Ví dụ chênh lệch thực tế so với ngân sách theo nhóm chi phí",
+          "caption": "Số liệu minh họa, không phải dữ liệu thực. Bảng đối chiếu cuối dự án theo mã chi phí giúp giải trình khoản điều chỉnh trích trước và rút kinh nghiệm cho dự án sau.",
+          "alt": "Biểu đồ cột minh họa tỷ lệ chi phí thực tế so với ngân sách của năm nhóm: đất, hạ tầng, xây dựng, chi phí chung, bán hàng; xây dựng vượt nhiều nhất.",
+          "unit": "% ngân sách",
+          "note": "Ví dụ giả định",
+          "items": [
+            {
+              "label": "Đất",
+              "value": 101,
+              "tone": "muted"
+            },
+            {
+              "label": "Hạ tầng",
+              "value": 106
+            },
+            {
+              "label": "Xây dựng",
+              "value": 112,
+              "tone": "accent"
+            },
+            {
+              "label": "Chi phí chung",
+              "value": 97
+            },
+            {
+              "label": "Bán hàng",
+              "value": 104
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Luồng 3: đất và pháp lý"
+      },
+      {
+        "type": "p",
+        "text": "Các nghĩa vụ tài chính về đất cần được xác nhận đã hoàn tất, kể cả những khoản bổ sung có thể phát sinh khi cơ quan có thẩm quyền xác định lại. Hồ sơ hoàn thành công trình, nghiệm thu, các giấy phép và văn bản chấp thuận cần được tập hợp đầy đủ, vì chúng là điều kiện để cấp giấy chứng nhận cho người mua và để bàn giao cho ban quản trị."
+      },
+      {
+        "type": "h3",
+        "text": "Luồng 4: khách hàng"
+      },
+      {
+        "type": "p",
+        "text": "Luồng này thường kéo dài nhất. Danh sách cần rà gồm: căn chưa bàn giao và lý do, khách còn nợ đợt cuối, căn chưa có giấy chứng nhận, khoản hoàn tiền đã duyệt chưa chi, yêu cầu và khiếu nại còn mở, hợp đồng đang tranh chấp. Mỗi mục cần người chịu trách nhiệm và kế hoạch xử lý; những mục không thể xử lý trong thời gian đóng dự án được chuyển cho một bộ phận thường trực với hồ sơ đầy đủ."
+      },
+      {
+        "type": "p",
+        "text": "Căn chủ đầu tư còn giữ lại chưa bán cũng cần một quyết định: tiếp tục bán theo bảng giá nào, cho thuê hay chuyển thành tài sản khác, kèm cách phản ánh trên sổ sách."
+      },
+      {
+        "type": "h3",
+        "text": "Luồng 5: chuyển giao và lưu trữ"
+      },
+      {
+        "type": "p",
+        "text": "Với dự án nhà chung cư, việc chuyển giao cho ban quản trị gồm hồ sơ kỹ thuật, kinh phí bảo trì và các hợp đồng dịch vụ theo quy định. Toàn bộ hồ sơ dự án, từ pháp lý, hợp đồng mua bán, biên bản bàn giao đến hồ sơ quyết toán, cần được lưu trữ có cấu trúc để tra cứu được trong nhiều năm, không phụ thuộc vào ổ đĩa của một cá nhân."
+      },
+      {
+        "type": "h2",
+        "text": "Lập kế hoạch đóng dự án"
+      },
+      {
+        "type": "p",
+        "text": "Đóng dự án nên bắt đầu trước khi căn cuối cùng được bàn giao, khi phần lớn sản phẩm đã bàn giao và các gói thầu chính đã nghiệm thu. Chờ đến khi mọi việc xong mới lập kế hoạch là quá muộn: đội ngũ đã giải tán và hồ sơ đã phân tán."
+      },
+      {
+        "type": "p",
+        "text": "Một kế hoạch thực tế gồm: một người chủ trì đóng dự án có thẩm quyền yêu cầu các bộ phận, danh mục đầu việc của năm luồng với người chịu trách nhiệm và hạn, buổi rà soát định kỳ hai tuần một lần, và tiêu chí kết thúc rõ ràng cho từng luồng. Tiêu chí kết thúc giúp tránh tình trạng “gần xong” kéo dài vô thời hạn."
+      },
+      {
+        "type": "h2",
+        "text": "So sánh với phương án đầu tư ban đầu"
+      },
+      {
+        "type": "p",
+        "text": "Bước cuối, và thường bị bỏ qua, là so sánh kết quả thực tế với phương án đầu tư được duyệt: tổng mức đầu tư, doanh thu, tốc độ bán, dòng tiền, thời gian. Không nhằm quy trách nhiệm, mà để biết giả định nào sai lệch nhiều nhất và điều chỉnh cho phương án của dự án tiếp theo. Một buổi rà soát có biên bản với ban điều hành là đủ."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ đến đâu"
+      },
+      {
+        "type": "p",
+        "text": "LandCore không quản lý quyết toán hợp đồng thi công hay hồ sơ hoàn công. Năng lực hỗ trợ đóng dự án gồm: ngân sách theo mã chi phí có phiên bản, so sánh với cam kết để thấy khoản vượt, ngoài ngân sách hoặc chưa gắn mã; đơn mua, nhận hàng theo dòng, công nợ phải trả với đối chiếu ba chiều và tuổi nợ phải trả; dòng tiền kế hoạch – thực tế theo dự án; công nợ phải thu theo đợt và tuổi nợ; trạng thái bàn giao, pháp lý của từng căn và bộ đếm lỗi, khiếu nại đang mở; hồ sơ hoàn tiền; thư viện tài liệu có phiên bản; phương án đầu tư có snapshot đóng băng khi duyệt để đối chiếu với thực tế."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Khi nào một dự án bất động sản được coi là đóng?",
+        "a": "Khi năm luồng việc nhà thầu, chi phí, đất và pháp lý, khách hàng, chuyển giao và lưu trữ hoàn tất, hoặc phần còn lại được chuyển cho bộ phận thường trực với hồ sơ đầy đủ."
+      },
+      {
+        "q": "Trích trước giá vốn xử lý thế nào khi quyết toán?",
+        "a": "So sánh với chi phí thực tế đã chốt và điều chỉnh theo chính sách kế toán, kèm bảng đối chiếu theo mã chi phí để giải trình với kiểm toán."
+      },
+      {
+        "q": "Có cần so sánh với phương án đầu tư ban đầu không?",
+        "a": "Nên có. Việc so sánh cho biết giả định nào sai lệch nhiều nhất, giúp phương án của dự án sau sát thực tế hơn."
+      }
+    ]
+  },
+  "en": {
+    "slug": "closing-out-real-estate-project",
+    "title": "Closing Out a Real Estate Project: The Developer's Checklist",
+    "description": "A checklist for closing a property project: contractor settlements, final costs, land obligations, open buyer items, handover to the board and a final review.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "A property project rarely ends on a given day. The last unit is handed over, but some packages are unsettled, warranty retentions are not released, a few buyers have not paid the final installment, some units lack certificates, and a cost accrual from two years ago is still on the books. Without a close-out plan, these items drag on for years, the team moves to new projects, the person holding the files leaves, and every audit question becomes a search."
+      },
+      {
+        "type": "p",
+        "text": "This article proposes running close-out as a small project with a checklist, owners and dates, organised in five workstreams."
+      },
+      {
+        "type": "h2",
+        "text": "Five close-out workstreams"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "closing-workstreams",
+          "kind": "tree",
+          "title": "Five workstreams for closing a project",
+          "caption": "Each workstream has its own lead; the project is closed only when all five are complete or the remainder is handed over with full records.",
+          "alt": "Tree of five workstreams: contractors and suppliers, costs and cost of sales, land and legal, buyers, handover and archiving; each with its main tasks.",
+          "root": "Project close-out",
+          "children": [
+            {
+              "label": "Contractors, suppliers",
+              "children": [
+                "Contract settlement",
+                "Warranty retention",
+                "Payables"
+              ]
+            },
+            {
+              "label": "Costs, cost of sales",
+              "children": [
+                "Final actual costs",
+                "True-up of accruals"
+              ]
+            },
+            {
+              "label": "Land and legal",
+              "children": [
+                "Land obligations",
+                "Completion documents"
+              ]
+            },
+            {
+              "label": "Buyers",
+              "children": [
+                "Final installments",
+                "Certificates",
+                "Pending refunds"
+              ]
+            },
+            {
+              "label": "Handover, archive",
+              "children": [
+                "Owners' board",
+                "Project records"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Workstream 1: contractors and suppliers"
+      },
+      {
+        "type": "p",
+        "text": "Every construction, consulting and supply contract must reach a final state: settled, paid, released, or retention held with a clear expiry. List all project contracts with contract value, value accepted, paid, retained and settlement status. Purchase orders issued but not received should be closed or cancelled with a reason so they do not hold budget commitments. Payables with balances should be reconciled with suppliers."
+      },
+      {
+        "type": "p",
+        "text": "Open handover defects in a contractor's scope are important evidence when deciding whether to release retention."
+      },
+      {
+        "type": "h3",
+        "text": "Workstream 2: costs and cost of sales"
+      },
+      {
+        "type": "p",
+        "text": "Once actual costs are fixed through settlements, cost accruals for units already sold should be compared with actuals and adjusted under your accounting policy. This is when budget-versus-actual differences show most clearly. Prepare a reconciliation by cost code: final approved budget, commitments, actuals, accrued, variance, to explain to auditors and management."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "budget-final-variance",
+          "kind": "bars",
+          "title": "Example of actual versus budget by cost group",
+          "caption": "Illustrative figures, not real data. A final reconciliation by cost code supports the accrual true-up and lessons for the next project.",
+          "alt": "Illustrative bar chart of actual cost as a percentage of budget for five groups: land, infrastructure, construction, overheads and selling; construction overruns most.",
+          "unit": "% of budget",
+          "note": "Hypothetical example",
+          "items": [
+            {
+              "label": "Land",
+              "value": 101,
+              "tone": "muted"
+            },
+            {
+              "label": "Infrastructure",
+              "value": 106
+            },
+            {
+              "label": "Construction",
+              "value": 112,
+              "tone": "accent"
+            },
+            {
+              "label": "Overheads",
+              "value": 97
+            },
+            {
+              "label": "Selling",
+              "value": 104
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Workstream 3: land and legal"
+      },
+      {
+        "type": "p",
+        "text": "Confirm that land-related financial obligations are complete, including any additional amounts that may arise when the authority reassesses them. Gather completion documents, acceptance records, permits and approvals in full, as they are conditions for buyers' certificates and for handing over to the owners' board."
+      },
+      {
+        "type": "h3",
+        "text": "Workstream 4: buyers"
+      },
+      {
+        "type": "p",
+        "text": "Usually the longest. Review: units not handed over and why, buyers owing the final installment, units without certificates, approved refunds not yet paid, open requests and complaints, disputed contracts. Each needs an owner and plan; items that cannot be resolved within the close-out period go to a standing team with complete records."
+      },
+      {
+        "type": "p",
+        "text": "Units the developer still holds unsold also need a decision: keep selling at which price list, lease them or reclassify them, and how to reflect that in the books."
+      },
+      {
+        "type": "h3",
+        "text": "Workstream 5: handover and archiving"
+      },
+      {
+        "type": "p",
+        "text": "For apartment projects, the handover to the owners' board covers technical records, the maintenance fund and service contracts as regulated. All project records, from legal documents, sale contracts and handover minutes to settlement files, should be archived in a structure searchable for years, not on one person's drive."
+      },
+      {
+        "type": "h2",
+        "text": "Plan the close-out"
+      },
+      {
+        "type": "p",
+        "text": "Close-out should start before the last unit is handed over, once most units are delivered and the main packages accepted. Waiting until everything is finished is too late: the team has dispersed and records are scattered."
+      },
+      {
+        "type": "p",
+        "text": "A practical plan has a close-out lead with authority over departments, a task list across the five workstreams with owners and dates, a review every two weeks, and clear exit criteria for each workstream. Exit criteria prevent \"almost done\" from lasting forever."
+      },
+      {
+        "type": "h2",
+        "text": "Compare with the original investment case"
+      },
+      {
+        "type": "p",
+        "text": "The last step, often skipped, is comparing actual results with the approved investment case: total investment, revenue, sales pace, cash flow, timing. Not to assign blame, but to learn which assumptions were furthest off and adjust the next project's case. One minuted review with management is enough."
+      },
+      {
+        "type": "h2",
+        "text": "How far LandCore helps"
+      },
+      {
+        "type": "p",
+        "text": "LandCore does not manage construction contract settlement or as-built documentation. Capabilities that support close-out: versioned budgets by cost code compared with commitments to show overruns, out-of-budget or uncoded costs; purchase orders, line-level goods receipts, payables with three-way matching and payables aging; planned-versus-actual cash flow by project; installment receivables and aging; handover and legal status per unit with open defect and complaint counters; refund files; a versioned document library; and investment cases with a snapshot frozen at approval for comparison with actuals."
+      }
+    ],
+    "faq": [
+      {
+        "q": "When is a property project considered closed?",
+        "a": "When the five workstreams, contractors, costs, land and legal, buyers, and handover and archiving, are complete, or the remainder is handed to a standing team with full records."
+      },
+      {
+        "q": "How are cost accruals handled at settlement?",
+        "a": "Compare them with final actual costs and adjust under your accounting policy, with a reconciliation by cost code to explain to auditors."
+      },
+      {
+        "q": "Should results be compared with the original investment case?",
+        "a": "Yes. It shows which assumptions were furthest off and makes the next project's case more realistic."
+      }
+    ]
+  }
+}

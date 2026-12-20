@@ -4,7 +4,7 @@ export const compare = {
   metaTitle: 'Quản lý bất động sản bằng Excel hay phần mềm? LandCore so với bảng tính | LandCore',
   metaDescription: 'Quản lý giỏ hàng, giữ chỗ, hợp đồng, công nợ dự án bất động sản bằng Excel đến đâu là đủ? So sánh thẳng thắn bảng tính và LandCore, dấu hiệu nên chuyển và lộ trình chuyển đổi.',
   eyebrow: 'So sánh',
-  title: 'LandCore và bảng tính: khi nào doanh nghiệp bất động sản nên chuyển?',
+  title: 'LandCore và bảng tính: khi nào nên chuyển?',
   lead: 'Excel và Google Sheets linh hoạt, quen tay và đủ dùng ở giai đoạn đầu. Khi số dự án, số đại lý và số căn tăng lên, bảng hàng, giữ chỗ, hợp đồng và công nợ nằm rải rác ở nhiều file bắt đầu gây lệch số và rủi ro. Trang này so sánh thẳng thắn hai cách làm.',
 
   tableTitle: 'Bảng tính / phần mềm rời rạc và LandCore, theo từng việc',

@@ -1,0 +1,436 @@
+{
+  "key": "handover-notice-communication",
+  "published": "2026-08-20",
+  "topic": "real-estate-management",
+  "cover": "handoverPlans",
+  "modules": [
+    "handover",
+    "marketing",
+    "portals"
+  ],
+  "related": [
+    "handover-planning",
+    "payment-reminders-sms-zalo",
+    "customer-portal-transparency"
+  ],
+  "vi": {
+    "slug": "thong-bao-ban-giao-nha-truyen-thong-voi-khach",
+    "title": "Thông báo bàn giao nhà: kế hoạch truyền thông với khách hàng",
+    "description": "Lập kế hoạch thông báo bàn giao cho khách mua nhà: nội dung bắt buộc, thời điểm gửi, kênh liên lạc, đặt lịch, dời lịch, khách vắng mặt và lưu bằng chứng đã gửi.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Một đợt bàn giao suôn sẻ phụ thuộc rất nhiều vào cách chủ đầu tư thông báo cho khách. Thông báo đến muộn khiến khách không kịp thu xếp, thông báo thiếu thông tin khiến tổng đài quá tải với những câu hỏi giống nhau, còn thông báo không có bằng chứng gửi khiến doanh nghiệp lúng túng khi khách nói chưa từng nhận được. Trong khi đó, ngày thông báo bàn giao thường có ý nghĩa pháp lý và tài chính: nhiều hợp đồng tính thời hạn thanh toán đợt bàn giao hoặc thời hạn khách phải đến nhận nhà kể từ ngày thông báo."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết đề xuất cách xây dựng kế hoạch truyền thông bàn giao như một chuỗi có kịch bản, thay vì một lá thư gửi một lần."
+      },
+      {
+        "type": "h2",
+        "text": "Thông báo bàn giao là văn bản có hệ quả"
+      },
+      {
+        "type": "p",
+        "text": "Trước khi bàn đến kênh và thời điểm, cần nhìn nhận thông báo bàn giao chính thức là văn bản có hệ quả theo hợp đồng. Pháp chế nên rà soát hợp đồng mua bán để xác định rõ: thông báo phải gửi theo hình thức nào, tới địa chỉ nào, trước bao nhiêu ngày, và ngày nào được coi là ngày khách nhận thông báo. Những điều này quyết định khi nào đợt thanh toán gắn với bàn giao đến hạn và khi nào các điều khoản về việc khách không đến nhận nhà có thể áp dụng."
+      },
+      {
+        "type": "p",
+        "text": "Vì vậy, thông báo chính thức nên được tạo từ mẫu đã duyệt, dữ liệu trộn từ hợp đồng và lịch thanh toán, không soạn tay từng thư."
+      },
+      {
+        "type": "h2",
+        "text": "Nội dung một thông báo đầy đủ"
+      },
+      {
+        "type": "p",
+        "text": "Một thông báo tốt trả lời trước những câu hỏi khách sẽ gọi điện hỏi:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Căn được bàn giao, thời gian dự kiến và cách đặt lịch hẹn cụ thể.",
+          "Các khoản phải thanh toán trước hoặc khi bàn giao theo hợp đồng, số tiền, hạn và tài khoản nhận.",
+          "Giấy tờ khách cần mang theo, trường hợp ủy quyền cho người khác nhận thay.",
+          "Quy trình trong buổi bàn giao: kiểm tra hiện trạng, ghi nhận lỗi, ký biên bản, nhận chìa khóa và thẻ.",
+          "Đầu mối liên hệ và cách dời lịch nếu khách không đến được."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Chuẩn bị dữ liệu trước khi gửi"
+      },
+      {
+        "type": "p",
+        "text": "Thông báo chỉ tốt bằng dữ liệu liên lạc phía sau. Trước mỗi đợt, nên rà soát danh sách căn trong kế hoạch:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Địa chỉ nhận thông báo theo hợp đồng và các phụ lục mới nhất, đặc biệt với hợp đồng đã chuyển nhượng hoặc thay đổi đồng sở hữu.",
+          "Số điện thoại, tình trạng đồng ý nhận tin nhắn của từng khách.",
+          "Tình trạng công nợ: khách nào còn nợ quá hạn để bộ phận thu tiền liên hệ trước.",
+          "Tình trạng kiểm tra nội bộ của căn: căn nào còn lỗi chặn bàn giao thì chưa nên mời đặt lịch."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Một thông báo gửi sai người hoặc sai địa chỉ không chỉ gây phiền mà có thể làm mất hiệu lực của mốc thời hạn."
+      },
+      {
+        "type": "h2",
+        "text": "Chuỗi thông báo theo mốc thời gian"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "notice-timeline",
+          "kind": "flow",
+          "title": "Chuỗi thông báo trong một đợt bàn giao",
+          "caption": "Ví dụ mốc thời gian. Thời hạn của thông báo chính thức phải theo điều khoản hợp đồng; các tin nhắc chỉ gửi cho khách đã đồng ý nhận tin.",
+          "alt": "Lưu đồ sáu bước: thông báo sớm về kế hoạch, thông báo chính thức kèm khoản phải nộp, mời đặt lịch hẹn, nhắc trước ngày hẹn, buổi bàn giao, theo dõi sau bàn giao.",
+          "steps": [
+            {
+              "label": "Thông báo sớm",
+              "detail": "Kế hoạch dự kiến của đợt"
+            },
+            {
+              "label": "Thông báo chính thức",
+              "detail": "Theo hình thức trong hợp đồng"
+            },
+            {
+              "label": "Mời đặt lịch",
+              "detail": "Khung giờ, địa điểm"
+            },
+            {
+              "label": "Nhắc lịch hẹn",
+              "detail": "SMS, Zalo trước ngày hẹn"
+            },
+            {
+              "label": "Buổi bàn giao",
+              "detail": "Kiểm tra, biên bản"
+            },
+            {
+              "label": "Sau bàn giao",
+              "detail": "Lỗi tồn tại, hồ sơ cấp giấy"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Thông báo sớm"
+      },
+      {
+        "type": "p",
+        "text": "Vài tuần trước thông báo chính thức, một thông báo sớm cho biết đợt bàn giao sắp diễn ra giúp khách chuẩn bị tài chính cho đợt thanh toán và sắp xếp thời gian. Thông báo này không thay thế thông báo chính thức và nên ghi rõ như vậy."
+      },
+      {
+        "type": "h3",
+        "text": "Thông báo chính thức"
+      },
+      {
+        "type": "p",
+        "text": "Gửi theo đúng hình thức và địa chỉ trong hợp đồng, có lưu bằng chứng gửi. Thời điểm gửi được ghi nhận vào hồ sơ của căn vì là mốc tính các thời hạn liên quan."
+      },
+      {
+        "type": "h3",
+        "text": "Mời đặt lịch và nhắc hẹn"
+      },
+      {
+        "type": "p",
+        "text": "Khách đặt lịch trong các khung giờ do bộ phận bàn giao mở, dựa trên năng lực kiểm tra mỗi ngày. Một tin nhắc ngắn trước ngày hẹn giúp giảm tỷ lệ vắng mặt đáng kể. Tin nhắc qua SMS hoặc Zalo chỉ gửi cho khách đã đồng ý và tránh giờ nghỉ."
+      },
+      {
+        "type": "h2",
+        "text": "Dời lịch và khách vắng mặt"
+      },
+      {
+        "type": "p",
+        "text": "Dời lịch là chuyện bình thường, nhưng cần được ghi lại: ai đề nghị, lý do, hẹn đến ngày nào. Lịch dời do chủ đầu tư, ví dụ căn chưa khắc phục xong lỗi chặn bàn giao, khác về bản chất với lịch dời do khách, và có thể ảnh hưởng khác nhau tới các thời hạn trong hợp đồng."
+      },
+      {
+        "type": "p",
+        "text": "Với khách không đến và không phản hồi, cần một kịch bản: nhắc lại theo nhiều kênh, gửi văn bản theo hình thức hợp đồng, và chuyển pháp chế khi đến thời hạn hợp đồng quy định. Mỗi bước đều để lại bản ghi."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "reschedule-compare",
+          "kind": "compare",
+          "title": "Dời lịch do chủ đầu tư và dời lịch do khách",
+          "caption": "Hai loại dời lịch cần được phân biệt khi ghi nhận vì có thể ảnh hưởng khác nhau tới thời hạn thanh toán và nghĩa vụ trong hợp đồng.",
+          "alt": "So sánh hai cột: dời lịch do chủ đầu tư vì lỗi chặn bàn giao, năng lực kiểm tra, cần thông báo lại cho khách; dời lịch do khách theo đề nghị, ghi lý do, theo dõi thời hạn hợp đồng.",
+          "left": {
+            "title": "Do chủ đầu tư",
+            "items": [
+              "Căn còn lỗi chặn bàn giao",
+              "Thiếu năng lực kiểm tra trong ngày",
+              "Phải thông báo lại và xin lỗi khách"
+            ]
+          },
+          "right": {
+            "title": "Do khách",
+            "items": [
+              "Khách đề nghị bằng kênh đã thỏa thuận",
+              "Ghi lý do và ngày hẹn mới",
+              "Theo dõi thời hạn theo hợp đồng"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Một thông điệp, nhiều kênh"
+      },
+      {
+        "type": "p",
+        "text": "Khách nhận thông tin từ nhiều nguồn: thư, tin nhắn, nhân viên kinh doanh cũ, tổng đài, cổng khách hàng. Rủi ro lớn nhất là các nguồn nói khác nhau. Nên có một bộ câu hỏi thường gặp cho đợt bàn giao được duyệt trước, dùng chung cho tổng đài, nhân viên kinh doanh và chăm sóc khách hàng. Cổng khách hàng hiển thị lịch bàn giao giúp khách tự tra cứu thay vì gọi điện."
+      },
+      {
+        "type": "h3",
+        "text": "Đo hiệu quả truyền thông"
+      },
+      {
+        "type": "p",
+        "text": "Các chỉ số đơn giản: tỷ lệ khách đặt lịch trong thời hạn, tỷ lệ vắng mặt đúng ngày hẹn, số lần dời lịch theo nguyên nhân, số cuộc gọi hoặc yêu cầu liên quan đến bàn giao trong đợt. Khi tỷ lệ vắng mặt cao, cần xem lại tin nhắc; khi số câu hỏi cao, cần xem lại nội dung thông báo."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ truyền thông bàn giao ra sao"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, từng căn trong kế hoạch bàn giao đi qua các bước mời đăng ký lịch, hẹn lịch với ngày giờ và địa điểm, ghi nhận thông báo gồm kênh gửi, thời điểm gửi và bản thông báo đã gửi; có thao tác tạm hoãn với ngày hoãn đến và lý do, hoặc hủy lịch hẹn. Thông báo có thể tạo từ mẫu Word đã duyệt với dữ liệu trộn. Tin nhắn nhắc lịch bàn giao qua SMS brandname và Zalo OA chỉ gửi cho khách đã đồng ý, có giờ yên lặng. Cổng khách hàng hiển thị lịch bàn giao và lịch thanh toán. Đợt thanh toán gắn với bàn giao được cập nhật khi bàn giao hoàn tất."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Thông báo bàn giao có cần gửi theo hình thức trong hợp đồng không?",
+        "a": "Có. Thông báo chính thức nên gửi đúng hình thức, địa chỉ và thời hạn hợp đồng quy định, có lưu bằng chứng, vì ngày thông báo thường là mốc tính các thời hạn liên quan."
+      },
+      {
+        "q": "Có nên gửi tin nhắc qua Zalo, SMS cho mọi khách?",
+        "a": "Chỉ gửi cho khách đã đồng ý nhận tin và tránh giờ nghỉ; tin nhắc bổ trợ, không thay thế thông báo chính thức."
+      },
+      {
+        "q": "Vì sao phải phân biệt dời lịch do ai?",
+        "a": "Vì dời lịch do chủ đầu tư và do khách có thể ảnh hưởng khác nhau tới thời hạn thanh toán và nghĩa vụ trong hợp đồng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "handover-notice-buyer-communication-plan",
+    "title": "Handover Notices: A Communication Plan for Home Buyers",
+    "description": "Plan handover notices for buyers: required content, timing, channels, booking, rescheduling, no-shows and keeping proof that each notice was sent.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "A smooth handover wave depends heavily on how the developer communicates. Late notices leave buyers no time to prepare, incomplete notices flood the hotline with the same questions, and notices without proof of sending leave the company exposed when a buyer says they never received one. Meanwhile the notice date often has legal and financial weight: many contracts measure the payment deadline of the handover installment, or the time the buyer has to take possession, from the notice date."
+      },
+      {
+        "type": "p",
+        "text": "This article proposes building handover communication as a scripted sequence rather than one letter sent once."
+      },
+      {
+        "type": "h2",
+        "text": "The handover notice is a document with consequences"
+      },
+      {
+        "type": "p",
+        "text": "Before channels and timing, recognise the formal handover notice as a document with contractual consequences. Legal should review the sale contract to set out: the required form, address, notice period, and which date counts as the buyer's receipt. These decide when the handover-linked installment falls due and when clauses about buyers who fail to take possession may apply."
+      },
+      {
+        "type": "p",
+        "text": "So the formal notice should be generated from an approved template with data merged from the contract and schedule, not drafted letter by letter."
+      },
+      {
+        "type": "h2",
+        "text": "What a complete notice contains"
+      },
+      {
+        "type": "p",
+        "text": "A good notice answers the questions buyers would otherwise call about:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The unit, the expected period and exactly how to book an appointment.",
+          "Amounts payable before or at handover under the contract, with amount, deadline and receiving account.",
+          "Documents to bring, and what to do if someone receives the unit on the buyer's behalf.",
+          "What happens at the appointment: condition inspection, defect recording, signing the minutes, keys and cards.",
+          "A contact point and how to reschedule."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Prepare the data before sending"
+      },
+      {
+        "type": "p",
+        "text": "A notice is only as good as the contact data behind it. Before each wave, review the units in the plan:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The notice address under the contract and latest addenda, especially for transferred contracts or changed co-owners.",
+          "Phone numbers and each buyer's consent status for messages.",
+          "Balance status: which buyers are overdue, so collections can contact them first.",
+          "Internal inspection status: units with blocking defects should not be invited to book yet."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A notice sent to the wrong person or address is not just a nuisance; it can undermine the deadline it was meant to start."
+      },
+      {
+        "type": "h2",
+        "text": "A notice sequence by milestone"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "notice-timeline",
+          "kind": "flow",
+          "title": "Notice sequence for one handover wave",
+          "caption": "Example milestones. The formal notice period must follow the contract; reminders go only to buyers who have consented to messages.",
+          "alt": "Six-step flow: early notice of the plan, formal notice with amounts payable, invitation to book, reminder before the appointment, handover appointment, follow-up after handover.",
+          "steps": [
+            {
+              "label": "Early notice",
+              "detail": "Expected plan for the wave"
+            },
+            {
+              "label": "Formal notice",
+              "detail": "In the contract's form"
+            },
+            {
+              "label": "Invite to book",
+              "detail": "Time slots, location"
+            },
+            {
+              "label": "Reminder",
+              "detail": "SMS, Zalo before the date"
+            },
+            {
+              "label": "Handover",
+              "detail": "Inspection, minutes"
+            },
+            {
+              "label": "After handover",
+              "detail": "Defects, certificate file"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Early notice"
+      },
+      {
+        "type": "p",
+        "text": "A few weeks before the formal notice, an early message that a wave is coming helps buyers prepare for the payment and plan their time. It does not replace the formal notice and should say so."
+      },
+      {
+        "type": "h3",
+        "text": "Formal notice"
+      },
+      {
+        "type": "p",
+        "text": "Sent in the form and to the address in the contract, with proof of sending. The sending date is recorded on the unit file because it starts the related deadlines."
+      },
+      {
+        "type": "h3",
+        "text": "Booking and reminders"
+      },
+      {
+        "type": "p",
+        "text": "Buyers book within slots opened by the handover team based on daily inspection capacity. A short reminder before the appointment noticeably reduces no-shows. SMS or Zalo reminders go only to consenting buyers and avoid quiet hours."
+      },
+      {
+        "type": "h2",
+        "text": "Rescheduling and no-shows"
+      },
+      {
+        "type": "p",
+        "text": "Rescheduling is normal but must be recorded: who asked, why, and the new date. A reschedule by the developer, for example because a blocking defect is not fixed, differs in nature from one requested by the buyer and may affect contract deadlines differently."
+      },
+      {
+        "type": "p",
+        "text": "For buyers who neither attend nor respond, have a script: repeat reminders across channels, send a written notice in the contract's form, and refer to legal when the contractual period is reached. Every step leaves a record."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "reschedule-compare",
+          "kind": "compare",
+          "title": "Rescheduled by the developer vs by the buyer",
+          "caption": "Record the two types separately because they can affect payment deadlines and contractual obligations differently.",
+          "alt": "Two-column comparison: developer reschedules for blocking defects or capacity and must re-notify the buyer; buyer reschedules on request with a reason and the contract deadlines are tracked.",
+          "left": {
+            "title": "By the developer",
+            "items": [
+              "Unit still has a blocking defect",
+              "Not enough inspection capacity that day",
+              "Re-notify and apologise to the buyer"
+            ]
+          },
+          "right": {
+            "title": "By the buyer",
+            "items": [
+              "Requested through an agreed channel",
+              "Reason and new date recorded",
+              "Contract deadlines tracked"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "One message, many channels"
+      },
+      {
+        "type": "p",
+        "text": "Buyers hear from many sources: letters, messages, their former salesperson, the hotline, the customer portal. The biggest risk is that they say different things. Prepare an approved FAQ for the wave, shared by the hotline, sales and customer service. A customer portal showing the handover schedule lets buyers look things up instead of calling."
+      },
+      {
+        "type": "h3",
+        "text": "Measuring communication"
+      },
+      {
+        "type": "p",
+        "text": "Simple indicators: share of buyers booking within the deadline, no-show rate on appointment days, reschedules by cause, and the number of handover-related calls or requests in the wave. A high no-show rate points to reminders; many questions point to the notice content."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports handover communication"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, each unit in a handover plan moves through inviting the buyer to book, scheduling with date, time and location, and recording the notice with channel, sending time and the copy sent; appointments can be postponed with a new date and reason, or cancelled. Notices can be generated from approved Word templates with merged data. Handover reminders via SMS brandname and Zalo OA go only to consenting buyers and respect quiet hours. The customer portal shows the handover schedule and the payment schedule. The handover-linked installment is updated when handover is completed."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Must the handover notice follow the contract's form?",
+        "a": "Yes. Send the formal notice in the form, to the address and within the period the contract sets, with proof, because its date usually starts related deadlines."
+      },
+      {
+        "q": "Should every buyer get Zalo or SMS reminders?",
+        "a": "Only buyers who have consented, outside quiet hours; reminders support the formal notice but do not replace it."
+      },
+      {
+        "q": "Why record who caused a reschedule?",
+        "a": "Because developer-caused and buyer-caused reschedules can affect payment deadlines and contractual obligations differently."
+      }
+    ]
+  }
+}

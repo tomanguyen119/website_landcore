@@ -9,6 +9,13 @@ export const ui: UiStrings = {
   switchLabel: 'Switch to Vietnamese',
   skip: 'Skip to main content',
   shotPending: 'Screenshot being updated',
+  mobileShowcase: {
+    eyebrow: 'LandCore on mobile',
+    title: 'Approve, check inventory and customers from your phone',
+    lead: 'The LandCore web app adapts to any phone: managers approve on site, sales teams check live inventory and customer files while they are with the buyer.',
+    points: ['Approval inbox with full documents and history', 'Live inventory, updated in real time', 'Customer files, within each user’s permissions'],
+    note: 'Runs in the mobile browser, nothing to install. Native iOS / Android apps are on the roadmap.',
+  },
   nav: {
     home: 'Home', platform: 'Platform', solutions: 'Solutions', industries: 'Industries', features: 'Features', ai: 'AI Intelligence',
     resources: 'Resources', pricing: 'Pricing', about: 'About',
@@ -27,7 +34,7 @@ export const ui: UiStrings = {
   cta: {
     consult: 'Talk to an Expert', demo: 'Request a Demo', explore: 'Explore the Platform', details: 'Learn more', learnMore: 'Learn more',
     call: 'Call us', email: 'Email us', zalo: 'Chat on Zalo', readArticle: 'Read article', allArticles: 'All articles', backHome: 'Back to home',
-    allFeatures: 'See all features', pilot: 'Join the early adopter program',
+    allFeatures: 'See all features', pilot: 'Talk to an Expert',
   },
   pillars: {
     land: { name: 'Land & Planning', short: 'Land bank, legal, project structure, inventory' },
@@ -96,7 +103,7 @@ export const ui: UiStrings = {
     contactFallback: 'Send a request through the contact form – the LandCore team will get back to you.',
   },
   notFound: { title: 'Page not found', text: 'The page you are looking for does not exist or has moved. Try one of the shortcuts below.', meta: 'Page not found – LandCore', code: 'Error 404' },
-  mobileBar: { consult: 'Talk to us', demo: 'Request a Demo', call: 'Call' },
+  mobileBar: { consult: 'Talk to an Expert', demo: 'Request a Demo', call: 'Call' },
   dates: { locale: 'en-GB' },
 };
 
@@ -108,6 +115,11 @@ export const shotText: Record<ShotId, { alt: string; caption: string }> = {
   home: s('LandCore home screen with KPI cards for inventory, sales, CRM, collections and handover', 'Home – KPI cards filtered by the viewer’s permissions: inventory, sales, CRM, collections, handover'),
   dashExecutive: s('Executive dashboard for a real estate business in LandCore', 'Executive dashboard – inventory, signed sales, cash collected, overdue receivables by project'),
   dashSales: s('Sales dashboard with holds, deposits and signed contracts', 'Sales dashboard – holds, deposits, signed contracts and conversion rates'),
+  dashInventory: s('Inventory dashboard with unit status by project and sub-zone', 'Inventory – 366 units by sales status, project and sub-zone'),
+  dashCollection: s('Collections dashboard with receivables ageing and monthly cash-in', 'Collections & receivables – monthly cash-in, ageing, billed vs collected by instalment'),
+  dashAgency: s('Agency and commission dashboard by partner and project', 'Agencies & commission – commission by agency, channel transactions by project'),
+  dashMarketing: s('Marketing dashboard with leads by source and spend by campaign', 'Marketing & leads – leads by month and source, lead status, spend by campaign'),
+  dashCashflow: s('Cash-flow and budget dashboard: planned vs actual collections, procurement commitments', 'Cash flow & budget – planned vs actual collections, procurement commitments by cost code'),
   dashboardList: s('Dynamic dashboards shared by user and role', 'Dynamic dashboards – build widget grids, share with people, roles or departments'),
   approvals: s('LandCore central approval inbox', 'Approval inbox – documents awaiting approval, step, submitter, due time'),
   projects: s('Real estate project list in LandCore', 'Projects – legal entity, type, status, number of units'),

@@ -1,0 +1,464 @@
+{
+  "key": "internal-audit-real-estate",
+  "published": "2026-10-15",
+  "topic": "real-estate-management",
+  "cover": "auditLog",
+  "modules": [
+    "administration",
+    "analytics",
+    "finance"
+  ],
+  "related": [
+    "audit-trail-real-estate",
+    "role-based-access-real-estate",
+    "receipt-confirmation-four-eyes"
+  ],
+  "vi": {
+    "slug": "kiem-toan-noi-bo-doanh-nghiep-bat-dong-san",
+    "title": "Kiểm toán nội bộ doanh nghiệp BĐS: kế hoạch dựa trên rủi ro",
+    "description": "Kế hoạch kiểm toán nội bộ cho chủ đầu tư bất động sản: phạm vi, đánh giá rủi ro, kiểm tra trên dữ liệu hệ thống, chọn mẫu, báo cáo và theo dõi khắc phục.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Doanh nghiệp bất động sản có những đặc điểm khiến rủi ro kiểm soát nội bộ cao hơn nhiều ngành khác: giá trị mỗi giao dịch lớn, giá bán có nhiều tầng chiết khấu và khuyến mãi, tiền khách nộp trải dài nhiều năm, hoa hồng chi cho hàng chục đại lý, và chi phí xây dựng đi qua hàng trăm hợp đồng. Một sai sót hay gian lận nhỏ ở một khâu có thể nhân lên thành con số rất lớn. Kiểm toán nội bộ, dù do một bộ phận chuyên trách hay một nhóm kiêm nhiệm thực hiện, là tuyến phòng vệ thứ ba giúp ban điều hành biết các kiểm soát có thực sự hoạt động."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết đề xuất cách xây dựng kế hoạch kiểm toán nội bộ dựa trên rủi ro cho chủ đầu tư, và cách tận dụng dữ liệu hệ thống để kiểm tra toàn bộ thay vì chỉ chọn mẫu."
+      },
+      {
+        "type": "h2",
+        "text": "Xác định phạm vi kiểm toán"
+      },
+      {
+        "type": "p",
+        "text": "Bước đầu tiên là liệt kê các quy trình có thể kiểm toán. Với chủ đầu tư bất động sản, danh mục thường gồm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Định giá và chính sách bán hàng: bảng giá, chiết khấu, khuyến mãi, thẩm quyền duyệt.",
+          "Giữ chỗ, đặt cọc và hợp đồng: điều kiện mở bán, mức cọc, phụ lục, thẩm quyền ký.",
+          "Thu tiền và công nợ: phiếu thu, xác nhận, phân bổ, phạt, miễn phạt, hoàn tiền.",
+          "Đại lý và hoa hồng: hợp đồng phân phối, bảng kê, chi trả, thu hồi.",
+          "Mua sắm và thanh toán: nhà cung cấp, đơn mua, nhận hàng, đề nghị thanh toán.",
+          "Bàn giao và chăm sóc khách hàng: điều kiện bàn giao, lỗi, khiếu nại.",
+          "Pháp lý dự án: giấy tờ, hạn hiệu lực, cổng bán hàng.",
+          "Hệ thống và phân quyền: người dùng, vai trò, quyền trọng yếu, nhật ký."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Đánh giá rủi ro để chọn trọng tâm"
+      },
+      {
+        "type": "p",
+        "text": "Không thể kiểm toán mọi thứ mỗi năm. Mỗi quy trình được chấm theo hai trục: mức độ ảnh hưởng nếu kiểm soát thất bại và khả năng xảy ra, có tính đến thay đổi gần đây như dự án mới mở bán, chính sách mới, nhân sự mới hay hệ thống mới."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "risk-heatmap",
+          "kind": "matrix",
+          "title": "Ví dụ đánh giá rủi ro các quy trình",
+          "caption": "Ví dụ giả định. Mỗi doanh nghiệp tự chấm điểm theo bối cảnh của mình; quy trình ở mức cao được ưu tiên kiểm toán trong năm.",
+          "alt": "Ma trận sáu quy trình với cột ảnh hưởng, khả năng xảy ra và ưu tiên: chiết khấu và khuyến mãi, thu tiền và hoàn tiền, hoa hồng đại lý, mua sắm và thanh toán, phân quyền hệ thống, bàn giao.",
+          "corner": "Quy trình",
+          "columns": [
+            "Ảnh hưởng",
+            "Khả năng",
+            "Ưu tiên"
+          ],
+          "rows": [
+            {
+              "label": "Chiết khấu, khuyến mãi",
+              "cells": [
+                "Cao",
+                "Trung bình",
+                "Cao"
+              ]
+            },
+            {
+              "label": "Thu tiền, hoàn tiền",
+              "cells": [
+                "Cao",
+                "Trung bình",
+                "Cao"
+              ]
+            },
+            {
+              "label": "Hoa hồng đại lý",
+              "cells": [
+                "Trung bình",
+                "Cao",
+                "Cao"
+              ]
+            },
+            {
+              "label": "Mua sắm, thanh toán",
+              "cells": [
+                "Cao",
+                "Trung bình",
+                "Cao"
+              ]
+            },
+            {
+              "label": "Phân quyền hệ thống",
+              "cells": [
+                "Cao",
+                "Thấp",
+                "Trung bình"
+              ]
+            },
+            {
+              "label": "Bàn giao",
+              "cells": [
+                "Trung bình",
+                "Trung bình",
+                "Trung bình"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Kế hoạch năm nên được ban điều hành hoặc ủy ban kiểm toán phê duyệt, với một phần thời gian dự phòng cho các cuộc kiểm toán đột xuất khi có dấu hiệu bất thường."
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm tra trên toàn bộ dữ liệu thay vì chọn mẫu"
+      },
+      {
+        "type": "p",
+        "text": "Khi nghiệp vụ được thực hiện trên một hệ thống có nhật ký đầy đủ, kiểm toán nội bộ có thể chạy các phép kiểm tra trên toàn bộ tổng thể. Một số phép kiểm tra hữu ích:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giao dịch có tổng chiết khấu vượt thẩm quyền của người duyệt hoặc vượt trần khuyến mãi.",
+          "Phiếu thu được người lập tự xác nhận, hoặc người xác nhận là nhân viên bán hàng của giao dịch.",
+          "Phân bổ bị đảo nhiều lần trên cùng một khách, đặc biệt gần kỳ khóa sổ.",
+          "Thông báo phạt được miễn, tập trung theo người miễn hoặc theo nhân viên bán hàng.",
+          "Hoàn tiền có tài khoản nhận khác tài khoản của khách trong hồ sơ.",
+          "Nhà cung cấp đổi tài khoản ngân hàng ngay trước một khoản thanh toán lớn.",
+          "Người dùng có đồng thời quyền lập và quyền duyệt trên cùng loại chứng từ, hoặc tài khoản của nhân viên đã nghỉ vẫn hoạt động."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Mỗi kết quả bất thường không phải là sai phạm; nó là danh sách cần giải thích. Giá trị của cách làm này là độ phủ: không còn phụ thuộc vào việc mẫu được chọn có trúng hay không."
+      },
+      {
+        "type": "h2",
+        "text": "Chọn mẫu khi cần kiểm tra chứng từ gốc"
+      },
+      {
+        "type": "p",
+        "text": "Một số kiểm soát chỉ kiểm tra được bằng chứng từ: hợp đồng đã ký có khớp dữ liệu hệ thống không, biên bản bàn giao có chữ ký người có thẩm quyền không, hồ sơ pháp lý có bản gốc không. Với những kiểm soát này, chọn mẫu vẫn cần thiết. Nên kết hợp chọn mẫu ngẫu nhiên với chọn mẫu có chủ đích từ danh sách bất thường ở bước trên."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "audit-cycle",
+          "kind": "flow",
+          "title": "Chu trình một cuộc kiểm toán nội bộ",
+          "caption": "Phân tích dữ liệu đi trước để khoanh vùng; kiểm tra chứng từ tập trung vào chỗ bất thường; mọi phát hiện có người chịu trách nhiệm và hạn khắc phục.",
+          "alt": "Lưu đồ sáu bước: lập kế hoạch theo rủi ro, phân tích dữ liệu toàn bộ, chọn mẫu và kiểm tra chứng từ, thảo luận phát hiện với bộ phận, báo cáo và kế hoạch khắc phục, theo dõi khắc phục.",
+          "steps": [
+            {
+              "label": "Kế hoạch",
+              "detail": "Theo đánh giá rủi ro"
+            },
+            {
+              "label": "Phân tích dữ liệu",
+              "detail": "Toàn bộ tổng thể"
+            },
+            {
+              "label": "Kiểm tra chứng từ",
+              "detail": "Mẫu ngẫu nhiên và có chủ đích"
+            },
+            {
+              "label": "Thảo luận",
+              "detail": "Với bộ phận được kiểm toán"
+            },
+            {
+              "label": "Báo cáo",
+              "detail": "Phát hiện, mức độ, khắc phục"
+            },
+            {
+              "label": "Theo dõi",
+              "detail": "Đến khi đóng phát hiện"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Báo cáo và theo dõi khắc phục"
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo kiểm toán nên ngắn và có thứ tự ưu tiên: phát hiện, mức độ, nguyên nhân gốc, ý kiến của bộ phận, hành động khắc phục, người chịu trách nhiệm và hạn. Phần quan trọng nhất là theo dõi: mỗi quý, kiểm toán nội bộ báo cáo tình trạng các phát hiện còn mở. Một phát hiện được đóng khi kiểm toán đã kiểm tra lại, không phải khi bộ phận tự báo đã xong."
+      },
+      {
+        "type": "h2",
+        "text": "Quyền truy cập của kiểm toán nội bộ"
+      },
+      {
+        "type": "p",
+        "text": "Kiểm toán nội bộ cần quyền xem rộng nhưng không được có quyền thao tác. Nên cấu hình một vai trò chỉ xem theo phạm vi cần kiểm toán, có quyền truy cập nhật ký, và mọi lần xuất dữ liệu đều được ghi lại. Việc xem dữ liệu cá nhân của khách hàng vẫn phải tuân theo nguyên tắc tối thiểu cần thiết. Tính độc lập cũng cần được bảo vệ: người làm kiểm toán nội bộ không nên đồng thời giữ vai trò vận hành trong quy trình mình kiểm toán, kể cả khi doanh nghiệp còn nhỏ và nhân sự kiêm nhiệm."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ kiểm toán nội bộ ra sao"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, nhật ký hoạt động chỉ ghi thêm và che dữ liệu cá nhân; thao tác trọng yếu yêu cầu xác thực lại. Phân quyền theo vai trò có phạm vi dự án, cho phép cấu hình vai trò chỉ xem; hệ thống không cho thêm quyền trọng yếu vào vai trò đang được gán. Kiểm soát bốn mắt áp dụng cho phiếu thu, hợp đồng, bút toán, giấy tờ pháp lý, đơn mua; lịch sử phê duyệt lưu trên từng chứng từ. Quy tắc nghiệp vụ có quy trình lập và duyệt, kèm danh sách quy tắc bắt buộc còn thiếu. Report Studio có 16 bộ dữ liệu, xuất Excel, CSV được ghi nhật ký, phục vụ phân tích trên toàn bộ dữ liệu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kiểm toán nội bộ nên tập trung vào quy trình nào trước?",
+        "a": "Theo đánh giá rủi ro; với chủ đầu tư thường là chiết khấu và khuyến mãi, thu tiền và hoàn tiền, hoa hồng đại lý, mua sắm và thanh toán."
+      },
+      {
+        "q": "Có cần chọn mẫu khi đã có dữ liệu toàn bộ?",
+        "a": "Có, với những kiểm soát chỉ kiểm tra được bằng chứng từ gốc; nên kết hợp mẫu ngẫu nhiên với mẫu có chủ đích từ danh sách bất thường."
+      },
+      {
+        "q": "Khi nào một phát hiện kiểm toán được đóng?",
+        "a": "Khi kiểm toán nội bộ đã kiểm tra lại và xác nhận hành động khắc phục có hiệu quả, không phải khi bộ phận tự báo đã hoàn thành."
+      }
+    ]
+  },
+  "en": {
+    "slug": "internal-audit-real-estate-developer",
+    "title": "Internal Audit for Real Estate Developers: A Risk-Based Plan",
+    "description": "Building a risk-based internal audit plan for developers: scope, risk assessment, tests on full system data, sampling, reporting and following up remediation.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Real estate developers have traits that make internal control risk higher than in many industries: large transaction values, prices with layers of discounts and promotions, buyer payments spread over years, commission paid to dozens of agencies and construction costs flowing through hundreds of contracts. A small error or fraud at one step can multiply into a very large figure. Internal audit, whether a dedicated team or a part-time group, is the third line of defence that tells management whether controls actually work."
+      },
+      {
+        "type": "p",
+        "text": "This article proposes a risk-based internal audit plan for developers and how to use system data to test entire populations rather than only samples."
+      },
+      {
+        "type": "h2",
+        "text": "Define the audit universe"
+      },
+      {
+        "type": "p",
+        "text": "First list the auditable processes. For a developer they usually include:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Pricing and sales policy: price lists, discounts, promotions, approval authority.",
+          "Reservations, deposits and contracts: launch conditions, deposit amounts, addenda, signing authority.",
+          "Collections and receivables: receipts, confirmation, allocation, penalties, waivers, refunds.",
+          "Agencies and commission: distribution agreements, statements, payments, clawbacks.",
+          "Procurement and payments: suppliers, purchase orders, receipts, payment requests.",
+          "Handover and customer care: handover conditions, defects, complaints.",
+          "Project legal: documents, validity, sales gate.",
+          "Systems and access: users, roles, critical permissions, logs."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Assess risk to choose the focus"
+      },
+      {
+        "type": "p",
+        "text": "You cannot audit everything every year. Score each process on impact if the control fails and likelihood, considering recent changes such as new launches, new policies, new staff or new systems."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "risk-heatmap",
+          "kind": "matrix",
+          "title": "Example process risk assessment",
+          "caption": "Hypothetical example. Each company scores its own context; high-priority processes are audited within the year.",
+          "alt": "Matrix of six processes with impact, likelihood and priority: discounts and promotions, collections and refunds, agency commission, procurement and payments, system access, handover.",
+          "corner": "Process",
+          "columns": [
+            "Impact",
+            "Likelihood",
+            "Priority"
+          ],
+          "rows": [
+            {
+              "label": "Discounts, promotions",
+              "cells": [
+                "High",
+                "Medium",
+                "High"
+              ]
+            },
+            {
+              "label": "Collections, refunds",
+              "cells": [
+                "High",
+                "Medium",
+                "High"
+              ]
+            },
+            {
+              "label": "Agency commission",
+              "cells": [
+                "Medium",
+                "High",
+                "High"
+              ]
+            },
+            {
+              "label": "Procurement, payments",
+              "cells": [
+                "High",
+                "Medium",
+                "High"
+              ]
+            },
+            {
+              "label": "System access",
+              "cells": [
+                "High",
+                "Low",
+                "Medium"
+              ]
+            },
+            {
+              "label": "Handover",
+              "cells": [
+                "Medium",
+                "Medium",
+                "Medium"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The annual plan should be approved by management or the audit committee, with time reserved for ad hoc audits when red flags appear."
+      },
+      {
+        "type": "h2",
+        "text": "Test full populations, not just samples"
+      },
+      {
+        "type": "p",
+        "text": "When transactions run in a system with complete logs, internal audit can test whole populations. Useful tests:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Transactions whose total discount exceeds the approver's authority or the promotion cap.",
+          "Receipts confirmed by their preparer, or by the deal's salesperson.",
+          "Allocations reversed repeatedly for the same buyer, especially near period close.",
+          "Waived penalty notices, concentrated by waiver or by salesperson.",
+          "Refunds paid to an account different from the buyer's account on file.",
+          "Suppliers changing bank accounts just before a large payment.",
+          "Users who can both prepare and approve the same document type, or active accounts of staff who have left."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "An exception is not a violation; it is a list to be explained. The value is coverage: no longer depending on whether the sample happened to hit."
+      },
+      {
+        "type": "h2",
+        "text": "Sample where source documents must be checked"
+      },
+      {
+        "type": "p",
+        "text": "Some controls can only be tested against documents: does the signed contract match system data, are handover minutes signed by an authorised person, are original legal documents held? Sampling is still needed here. Combine random samples with targeted samples from the exception lists above."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "audit-cycle",
+          "kind": "flow",
+          "title": "The cycle of an internal audit",
+          "caption": "Data analysis comes first to focus effort; document testing targets exceptions; every finding has an owner and a deadline.",
+          "alt": "Six-step flow: risk-based planning, full-population data analysis, sampling and document testing, discussing findings with the department, report and remediation plan, follow-up.",
+          "steps": [
+            {
+              "label": "Plan",
+              "detail": "Based on risk assessment"
+            },
+            {
+              "label": "Analyse data",
+              "detail": "Whole population"
+            },
+            {
+              "label": "Test documents",
+              "detail": "Random and targeted samples"
+            },
+            {
+              "label": "Discuss",
+              "detail": "With the audited team"
+            },
+            {
+              "label": "Report",
+              "detail": "Findings, rating, actions"
+            },
+            {
+              "label": "Follow up",
+              "detail": "Until findings close"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Reporting and follow-up"
+      },
+      {
+        "type": "p",
+        "text": "Audit reports should be short and prioritised: finding, rating, root cause, management response, action, owner and deadline. The most important part is follow-up: each quarter, internal audit reports the status of open findings. A finding closes when audit has re-tested it, not when the department says it is done."
+      },
+      {
+        "type": "h2",
+        "text": "Internal audit's access"
+      },
+      {
+        "type": "p",
+        "text": "Internal audit needs broad view access but no ability to act. Configure a view-only role scoped to what is audited, with access to logs, and record every data export. Viewing customers' personal data still follows the minimum-necessary principle. Protect independence too: auditors should not also hold operating roles in the processes they audit, even in small companies with shared roles."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports internal audit"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, the activity log is append-only and masks personal data; critical actions require re-authentication. Role-based access with project scope allows view-only roles, and the system prevents adding critical permissions to roles already assigned. Four-eyes control applies to receipts, contracts, journals, legal documents and purchase orders, with approval history stored on each document. Business rules follow a prepare-and-approve process, with a list of mandatory rules still missing. Report Studio offers 16 datasets with logged Excel and CSV export for full-population analysis."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which processes should internal audit cover first?",
+        "a": "Follow the risk assessment; for developers this is usually discounts and promotions, collections and refunds, agency commission, and procurement and payments."
+      },
+      {
+        "q": "Is sampling still needed with full data?",
+        "a": "Yes, for controls that can only be tested against source documents; combine random samples with targeted ones from exception lists."
+      },
+      {
+        "q": "When is an audit finding closed?",
+        "a": "When internal audit has re-tested and confirmed the remediation works, not when the department reports it complete."
+      }
+    ]
+  }
+}

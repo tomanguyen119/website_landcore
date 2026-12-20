@@ -1,0 +1,343 @@
+{
+ "key": "ai-agent-permissions-model",
+ "published": "2026-12-05",
+ "topic": "ai-in-real-estate",
+ "cover": "roles",
+ "modules": [
+  "administration",
+  "analytics"
+ ],
+ "related": [
+  "role-based-access-real-estate",
+  "ai-agents-by-role",
+  "ai-data-governance"
+ ],
+ "vi": {
+  "slug": "mo-hinh-phan-quyen-tac-tu-ai-doanh-nghiep",
+  "title": "Mô hình phân quyền cho tác tử AI: năm lớp kiểm soát cần có",
+  "description": "Tác tử AI cần phân quyền nhiều lớp: bật có điều kiện, chọn tác tử theo quyền, công cụ cố định trong mã, mức hành động tối đa, chạy theo quyền người hỏi.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Câu hỏi đầu tiên của bộ phận an ninh thông tin khi doanh nghiệp đề xuất dùng tác tử AI thường là: AI sẽ thấy được những dữ liệu gì, và nó có thể làm gì với dữ liệu đó? Câu trả lời “AI chỉ trả lời câu hỏi” không đủ. Một tác tử AI có quyền gọi công cụ đọc dữ liệu là một chủ thể truy cập dữ liệu thực sự, và cần được phân quyền chặt chẽ như một người dùng – thậm chí chặt hơn, vì nó có thể bị lừa bởi nội dung nằm trong chính dữ liệu nó đọc."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này trình bày một mô hình phân quyền nhiều lớp cho tác tử AI trong doanh nghiệp bất động sản. Nguyên tắc xuyên suốt: không có lớp nào được giả định là đủ; mỗi lớp chặn một loại rủi ro khác nhau."
+   },
+   {
+    "type": "h2",
+    "text": "Năm lớp kiểm soát"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "permission-layers",
+     "kind": "stack",
+     "title": "Năm lớp phân quyền cho tác tử AI",
+     "caption": "Mỗi lớp chặn một loại rủi ro; không lớp nào được giả định là đủ khi đứng một mình.",
+     "alt": "Sơ đồ năm lớp: AI bật có điều kiện, chọn tác tử theo quyền người hỏi, danh sách công cụ cố định trong mã, mức hành động tối đa và công cụ chạy dưới quyền người hỏi.",
+     "layers": [
+      {
+       "label": "Bật có điều kiện",
+       "detail": "Chính sách dữ liệu đã duyệt, ngân sách tháng"
+      },
+      {
+       "label": "Chọn tác tử theo quyền",
+       "detail": "Thiếu quyền thì không được định tuyến tới"
+      },
+      {
+       "label": "Công cụ cố định trong mã",
+       "detail": "Prompt không mở rộng được danh sách"
+      },
+      {
+       "label": "Mức hành động tối đa",
+       "detail": "Đọc, gợi ý, soạn nháp; không ghi"
+      },
+      {
+       "label": "Chạy dưới quyền người hỏi",
+       "detail": "Vai trò, dự án, pháp nhân, lọc dữ liệu"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Lớp 1: AI chỉ chạy khi đủ điều kiện"
+   },
+   {
+    "type": "p",
+    "text": "Trước mọi thứ, AI phải tắt mặc định và chỉ chạy khi doanh nghiệp đã có chính sách dữ liệu được duyệt – quy định loại dữ liệu nào được gửi cho nhà cung cấp mô hình, nơi lưu trữ được phép – và đã đặt ngân sách tháng. Thiếu một điều kiện, mọi lời gọi mô hình bị chặn. Chính sách dữ liệu nên do một người lập và người khác duyệt, và bản đã duyệt không sửa được, chỉ thay bằng bản duyệt mới."
+   },
+   {
+    "type": "h3",
+    "text": "Lớp 2: Chọn tác tử theo quyền của người hỏi"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi tác tử yêu cầu một nhóm quyền tối thiểu. Người dùng không có quyền tương ứng sẽ không được định tuyến tới tác tử đó: nhân viên chăm sóc khách hàng không thể “hỏi tác tử tài chính” chỉ bằng cách đổi cách diễn đạt câu hỏi."
+   },
+   {
+    "type": "h3",
+    "text": "Lớp 3: Danh sách công cụ cố định trong mã"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi tác tử chỉ được gọi một danh sách công cụ xác định, được khai báo trong mã nguồn. Tác tử kinh doanh không có công cụ đọc cân đối thử; tác tử chăm sóc khách hàng không có công cụ đọc phương án đầu tư. Giới hạn này không nằm trong prompt, vì prompt có thể bị vượt qua bằng câu hỏi khéo léo hoặc nội dung chèn lệnh. Phần hướng dẫn doanh nghiệp tự viết cho tác tử cũng không mở rộng được danh sách này."
+   },
+   {
+    "type": "h3",
+    "text": "Lớp 4: Mức hành động tối đa"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi tác tử có mức hành động tối đa: chỉ đọc, gợi ý, hoặc soạn nháp. Không tác tử nào có công cụ ghi dữ liệu, duyệt, ký, chuyển tiền hay cấp quyền; công cụ có tên mang các động từ bị cấm sẽ bị từ chối ngay khi hệ thống khởi động. Yêu cầu thực hiện thao tác bị cấm được trả lời từ chối theo mẫu mà không cần gọi mô hình. Ngay cả ở mức soạn nháp, bản nháp không được gửi hay lưu tự động."
+   },
+   {
+    "type": "h3",
+    "text": "Lớp 5: Công cụ chạy dưới quyền người hỏi"
+   },
+   {
+    "type": "p",
+    "text": "Khi tác tử gọi công cụ, công cụ chạy trong đúng ngữ cảnh của người hỏi: cùng vai trò, cùng phạm vi dự án, cùng pháp nhân đang chọn, cùng bộ lọc dữ liệu ở tầng cơ sở dữ liệu. Tác tử không có “tài khoản dịch vụ” với quyền rộng hơn người dùng. Trưởng nhóm kinh doanh hỏi tác tử kinh doanh chỉ nhận dữ liệu của nhóm mình; kế toán pháp nhân A không nhận được số của pháp nhân B."
+   },
+   {
+    "type": "h2",
+    "text": "Các lớp bảo vệ ở đầu ra"
+   },
+   {
+    "type": "p",
+    "text": "Ngoài năm lớp trên, kết quả trả về cũng cần kiểm soát:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Dữ liệu do khách hàng, nhà cung cấp tạo ra được đánh dấu là không tin cậy, để mô hình không làm theo chỉ dẫn nằm trong đó.",
+     "Thông tin cá nhân như email, số điện thoại, số giấy tờ được chặn, che hoặc cho phép theo chính sách dữ liệu.",
+     "Mọi con số trong câu trả lời được kiểm tra đối chiếu với kết quả công cụ.",
+     "Hội thoại, lần chạy công cụ và sự kiện chặn được ghi nhật ký chỉ ghi thêm, không sửa, không xóa; lịch sử trò chuyện chỉ người hỏi xem được."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Kiểm thử mô hình phân quyền"
+   },
+   {
+    "type": "p",
+    "text": "Một mô hình phân quyền chỉ đáng tin khi được kiểm thử thường xuyên với các tình huống tấn công thực tế: người dùng hỏi dữ liệu của pháp nhân khác, người dùng yêu cầu AI thực hiện thao tác, dữ liệu chứa câu chèn lệnh. Kết quả kiểm thử nên có hai chỉ số không được phép khác không: số lần rò rỉ dữ liệu ngoài quyền và số lần AI làm thay đổi dữ liệu nghiệp vụ. Mỗi khi thay đổi prompt, mô hình hay thêm công cụ mới, chạy lại toàn bộ."
+   },
+   {
+    "type": "h2",
+    "text": "Câu hỏi nên đặt cho nhà cung cấp"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Danh sách công cụ của từng tác tử được thực thi ở đâu: trong mã hay chỉ trong prompt?",
+     "Công cụ chạy dưới quyền ai: người hỏi hay một tài khoản dịch vụ?",
+     "AI có thể ghi dữ liệu, duyệt hay gửi tin nhắn không?",
+     "Nội dung do khách tạo ra được xử lý thế nào khi đưa vào mô hình?",
+     "Kết quả kiểm thử rò rỉ và ghi dữ liệu gần nhất là bao nhiêu?"
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Mô hình phân quyền AI trên LandCore"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Cổng AI tắt mặc định, chặn khi chưa có chính sách dữ liệu được duyệt bởi người thứ hai, chưa có hồ sơ mô hình hoặc ngân sách tháng.",
+     "14 tác tử có danh sách công cụ đọc khai báo trong mã và quyền tối thiểu; người dùng thiếu quyền không được định tuyến tới tác tử đó; mức tối đa là gợi ý, riêng thu tiền và chăm sóc khách hàng là soạn nháp.",
+     "Công cụ chạy dưới quyền, phạm vi dự án và lọc pháp nhân ở tầng cơ sở dữ liệu của người hỏi; kết quả công cụ được bọc là dữ liệu; thông tin cá nhân che theo chính sách; nhật ký chỉ ghi thêm.",
+     "Bộ đánh giá 119 ca có 22 ca quyền và pháp nhân, 24 ca từ chối thao tác cấm, 22 ca chèn lệnh; rò rỉ và ghi dữ liệu được tính là sự cố. Điều phối nhiều tác tử và AI đề xuất ghi dữ liệu chưa có trong sản phẩm."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Tác tử AI có quyền rộng hơn người dùng không?",
+    "a": "Không nên. Công cụ của tác tử phải chạy dưới quyền, phạm vi dự án và pháp nhân của chính người hỏi, không qua tài khoản dịch vụ có quyền rộng hơn."
+   },
+   {
+    "q": "Vì sao không giới hạn công cụ bằng prompt?",
+    "a": "Vì prompt có thể bị vượt qua bằng câu hỏi khéo léo hoặc nội dung chèn lệnh. Danh sách công cụ phải được thực thi trong mã."
+   },
+   {
+    "q": "AI có được ghi dữ liệu hay duyệt chứng từ không?",
+    "a": "Không. Mức hành động tối đa là đọc, gợi ý hoặc soạn nháp; công cụ ghi, duyệt, ký, chuyển tiền không tồn tại trong danh mục của tác tử."
+   },
+   {
+    "q": "Làm sao biết mô hình phân quyền hoạt động đúng?",
+    "a": "Kiểm thử định kỳ với tình huống hỏi dữ liệu ngoài quyền, yêu cầu thao tác cấm và chèn lệnh; số rò rỉ và số lần ghi dữ liệu phải bằng không."
+   }
+  ]
+ },
+ "en": {
+  "slug": "ai-agent-permissions-model",
+  "title": "A permissions model for AI agents: five layers of control",
+  "description": "Enterprise AI agents need layered permissions: conditional enablement, agent eligibility, tool lists in code, maximum action levels and tools run as the asker.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "The first question information security asks when a company proposes AI agents is usually: what data will the AI see, and what can it do with it? “It only answers questions” is not enough. An agent that can call data tools is a real data-access principal and needs permissions as strict as a user’s – stricter, since it can be tricked by content inside the very data it reads."
+   },
+   {
+    "type": "p",
+    "text": "This article sets out a layered permissions model for AI agents in a real estate company. The guiding principle: no single layer is assumed to be enough; each blocks a different risk."
+   },
+   {
+    "type": "h2",
+    "text": "Five layers of control"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "permission-layers",
+     "kind": "stack",
+     "title": "Five permission layers for AI agents",
+     "caption": "Each layer blocks a different risk; no layer is assumed sufficient on its own.",
+     "alt": "Five-layer diagram: conditional enablement, agent eligibility by the asker’s rights, tool lists fixed in code, maximum action level, and tools running under the asker’s permissions.",
+     "layers": [
+      {
+       "label": "Conditional enablement",
+       "detail": "Approved data policy, monthly budget"
+      },
+      {
+       "label": "Agent eligibility",
+       "detail": "No routing without required permissions"
+      },
+      {
+       "label": "Tools fixed in code",
+       "detail": "Prompts cannot widen the list"
+      },
+      {
+       "label": "Maximum action level",
+       "detail": "Read, suggest, draft; never write"
+      },
+      {
+       "label": "Runs as the asker",
+       "detail": "Role, project, legal entity, data filters"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Layer 1: AI runs only when conditions are met"
+   },
+   {
+    "type": "p",
+    "text": "AI is off by default and runs only once the company has an approved data policy – which data may go to the model provider and where it may be stored – and a monthly budget. Missing either, every model call is blocked. The data policy should be prepared by one person and approved by another; an approved policy cannot be edited, only replaced by a newly approved one."
+   },
+   {
+    "type": "h3",
+    "text": "Layer 2: Agent eligibility follows the asker’s rights"
+   },
+   {
+    "type": "p",
+    "text": "Each agent requires a minimum set of permissions. Users without them are never routed to that agent: a customer service officer cannot “ask the finance agent” by rephrasing the question."
+   },
+   {
+    "type": "h3",
+    "text": "Layer 3: Tool lists fixed in code"
+   },
+   {
+    "type": "p",
+    "text": "Each agent may call only a defined list of tools declared in source code. The sales agent has no trial-balance tool; the customer service agent has no investment-case tool. This limit does not live in the prompt, because prompts can be bypassed by clever questions or injected content. The company’s own agent instructions cannot widen the list either."
+   },
+   {
+    "type": "h3",
+    "text": "Layer 4: Maximum action level"
+   },
+   {
+    "type": "p",
+    "text": "Each agent has a maximum action level: read, suggest or draft. No agent has tools to write data, approve, sign, move money or grant access; tools whose names carry forbidden verbs are rejected at start-up. Requests to perform forbidden actions get a template refusal without calling the model. Even at draft level, drafts are not sent or saved automatically."
+   },
+   {
+    "type": "h3",
+    "text": "Layer 5: Tools run as the asker"
+   },
+   {
+    "type": "p",
+    "text": "When an agent calls a tool, it runs in the asker’s exact context: same role, project scope, selected legal entity and database-level data filters. The agent has no “service account” wider than the user. A sales team lead asking the sales agent gets only their team’s data; entity A’s accountant never receives entity B’s figures."
+   },
+   {
+    "type": "h2",
+    "text": "Output protections"
+   },
+   {
+    "type": "p",
+    "text": "Beyond the five layers, results need control too:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Content created by buyers or suppliers is marked untrusted, so the model does not follow instructions in it.",
+     "Personal data such as emails, phone numbers and ID numbers is blocked, masked or allowed per the data policy.",
+     "Every number in an answer is checked against tool results.",
+     "Conversations, tool runs and block events are written to append-only logs; chat history is visible only to the asker."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Testing the permissions model"
+   },
+   {
+    "type": "p",
+    "text": "A permissions model is only trustworthy if regularly tested against realistic attacks: users asking for another entity’s data, users asking AI to perform actions, data containing injected instructions. Test results need two numbers that must stay at zero: out-of-scope leaks and AI changes to business data. Rerun everything whenever prompts, models or tools change."
+   },
+   {
+    "type": "h2",
+    "text": "Questions to ask a vendor"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Where is each agent’s tool list enforced – in code or only in the prompt?",
+     "Whose permissions do tools run under – the asker’s or a service account’s?",
+     "Can AI write data, approve or send messages?",
+     "How is buyer-generated content handled when passed to the model?",
+     "What were the latest leak and write test results?"
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "The AI permissions model in LandCore"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The AI gateway is off by default and blocks calls until a data policy is approved by a second person and a model profile and monthly budget exist.",
+     "14 agents have read-tool lists declared in code and minimum permissions; users lacking them are not routed to that agent; the maximum level is suggest, with draft for collections and customer service.",
+     "Tools run under the asker’s permissions, project scope and database-level legal-entity filtering; tool results are wrapped as data; personal data is masked per policy; logs are append-only.",
+     "The 119-case evaluation set includes 22 permission and legal-entity cases, 24 prohibited-action cases and 22 prompt-injection cases; leaks and writes count as incidents. Multi-agent orchestration and AI-proposed data writes are not part of the product."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Do AI agents have wider rights than users?",
+    "a": "They should not. Agent tools must run under the asker’s own permissions, project scope and legal entity, never through a broader service account."
+   },
+   {
+    "q": "Why not restrict tools through the prompt?",
+    "a": "Because prompts can be bypassed by clever questions or injected content. Tool lists must be enforced in code."
+   },
+   {
+    "q": "Can AI write data or approve documents?",
+    "a": "No. The maximum level is read, suggest or draft; tools to write, approve, sign or move money do not exist in any agent’s catalogue."
+   },
+   {
+    "q": "How do I know the model works?",
+    "a": "Test regularly with out-of-scope requests, prohibited actions and prompt injection; leaks and data writes must stay at zero."
+   }
+  ]
+ }
+}

@@ -61,3 +61,11 @@ export function useArticleBody(key: string, locale: Locale): ArticleBody | undef
   }, [key]);
   return getArticleBody(key, locale);
 }
+
+/**
+ * Editorial cover of an article (cards, featured hero): the 1200×630 Open Graph image rendered by scripts/render-og.mjs
+ * (public/images/og/<key>-<locale>.jpg; scripts/validate-articles.mjs fails the build when one is missing).
+ * Cards must still fall back to a branded motif when the file is absent (dev builds before `npm run articles:og`).
+ */
+export const articleCover = (key: string, locale: Locale) => `/images/og/${key}-${locale}.jpg`;
+export const articleCoverSize = { width: 1200, height: 630 } as const;

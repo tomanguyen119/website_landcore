@@ -1,0 +1,441 @@
+{
+  "key": "resident-request-handling",
+  "published": "2026-09-03",
+  "topic": "real-estate-management",
+  "cover": "customerPortal",
+  "modules": [
+    "handover",
+    "portals"
+  ],
+  "related": [
+    "after-sales-customer-service",
+    "customer-portal-transparency",
+    "handover-checklist-inspection"
+  ],
+  "vi": {
+    "slug": "yeu-cau-cu-dan-sau-ban-giao-phan-loai-dinh-tuyen",
+    "title": "Yêu cầu của cư dân sau bàn giao: phân loại và định tuyến đúng nơi",
+    "description": "Yêu cầu của cư dân sau bàn giao đến từ nhiều kênh và thuộc nhiều bên. Cách phân loại, định tuyến cho chủ đầu tư, nhà thầu, đơn vị vận hành và trả lời nhất quán.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Sau khi nhận nhà, cư dân liên hệ chủ đầu tư về đủ loại việc: cửa ban công bị kẹt, trần nhà thấm nước, hỏi tiến độ sổ hồng, thắc mắc phiếu báo đợt cuối, phàn nàn thang máy chờ lâu, xin bản sao hợp đồng. Mỗi yêu cầu thuộc trách nhiệm của một bên khác nhau: phòng chăm sóc khách hàng, kế toán, pháp lý, nhà thầu thi công hay đơn vị quản lý vận hành tòa nhà. Khi không có cách phân loại và định tuyến rõ ràng, yêu cầu bị chuyển qua lại, cư dân phải gọi nhiều lần và mỗi lần nghe một câu trả lời khác nhau."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết tập trung vào khâu đầu tiên và thường bị xem nhẹ nhất của chăm sóc sau bàn giao: tiếp nhận, phân loại và định tuyến yêu cầu tới đúng người chịu trách nhiệm."
+      },
+      {
+        "type": "h2",
+        "text": "Ai chịu trách nhiệm việc gì"
+      },
+      {
+        "type": "p",
+        "text": "Trước khi thiết kế quy trình, cần một ma trận trách nhiệm được các bên thống nhất. Ranh giới quan trọng nhất là giữa phần việc của chủ đầu tư với tư cách bên bán, phần việc của nhà thầu theo nghĩa vụ bảo hành công trình, và phần việc của đơn vị quản lý vận hành tòa nhà."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "responsibility-matrix",
+          "kind": "matrix",
+          "title": "Ví dụ ma trận trách nhiệm với yêu cầu của cư dân",
+          "caption": "Ví dụ giả định. Ranh giới thực tế phụ thuộc hợp đồng mua bán, hợp đồng thi công và hợp đồng quản lý vận hành của từng dự án.",
+          "alt": "Ma trận sáu loại yêu cầu: lỗi trong căn trong thời hạn bảo hành, hỏng hóc phần chung, thanh toán và công nợ, hợp đồng và giấy tờ, giấy chứng nhận, dịch vụ tòa nhà; cột tiếp nhận và xử lý.",
+          "corner": "Loại yêu cầu",
+          "columns": [
+            "Tiếp nhận",
+            "Xử lý chính"
+          ],
+          "rows": [
+            {
+              "label": "Lỗi trong căn",
+              "cells": [
+                "Chăm sóc khách hàng",
+                "Nhà thầu, kỹ thuật dự án"
+              ]
+            },
+            {
+              "label": "Phần sở hữu chung",
+              "cells": [
+                "Đơn vị vận hành",
+                "Đơn vị vận hành, nhà thầu"
+              ]
+            },
+            {
+              "label": "Thanh toán, công nợ",
+              "cells": [
+                "Chăm sóc khách hàng",
+                "Kế toán thu tiền"
+              ]
+            },
+            {
+              "label": "Hợp đồng, giấy tờ",
+              "cells": [
+                "Chăm sóc khách hàng",
+                "Pháp lý"
+              ]
+            },
+            {
+              "label": "Giấy chứng nhận",
+              "cells": [
+                "Chăm sóc khách hàng",
+                "Pháp lý dự án"
+              ]
+            },
+            {
+              "label": "Dịch vụ tòa nhà",
+              "cells": [
+                "Đơn vị vận hành",
+                "Đơn vị vận hành"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc nên áp dụng: cư dân chỉ cần nhớ một đầu mối, còn việc định tuyến là trách nhiệm của doanh nghiệp. Nếu yêu cầu thuộc đơn vị vận hành, bộ phận chăm sóc khách hàng chuyển tiếp và báo cho cư dân biết, thay vì bảo cư dân tự gọi số khác."
+      },
+      {
+        "type": "h3",
+        "text": "Vùng xám giữa các bên"
+      },
+      {
+        "type": "p",
+        "text": "Những yêu cầu khó nhất thường nằm ở vùng xám. Thấm trần căn tầng dưới có thể do lỗi chống thấm của căn tầng trên, do đường ống chung hoặc do cư dân phía trên tự cải tạo. Trước khi xác định được nguyên nhân, không bên nào muốn nhận trách nhiệm. Nên quy định rằng bộ phận tiếp nhận giữ quyền sở hữu yêu cầu cho đến khi có kết luận kỹ thuật, và cư dân không phải chờ các bên thống nhất mới được trả lời. Kết luận kỹ thuật cần được ghi lại cùng ảnh hiện trạng để dùng cho những trường hợp tương tự."
+      },
+      {
+        "type": "h2",
+        "text": "Danh mục phân loại: ít nhưng đủ"
+      },
+      {
+        "type": "p",
+        "text": "Phân loại là nền tảng của định tuyến và báo cáo. Danh mục quá chi tiết khiến nhân viên chọn sai hoặc chọn “Khác”; danh mục quá thô thì không định tuyến được. Cách làm thực tế là hai cấp: cấp một là loại yêu cầu theo bộ phận xử lý (thông tin, thanh toán, hợp đồng, hồ sơ giấy tờ, bàn giao, bảo hành, bảo trì, khiếu nại), cấp hai là phân loại chi tiết do doanh nghiệp khai báo, ví dụ bảo hành chia thành thấm, nứt, cửa, điện, nước."
+      },
+      {
+        "type": "p",
+        "text": "Mỗi yêu cầu nên gắn với căn cụ thể nếu liên quan. Gắn căn giúp người xử lý thấy ngay lịch sử: căn đã bàn giao ngày nào, có lỗi tồn tại nào lúc bàn giao, đã có yêu cầu tương tự trước đó không."
+      },
+      {
+        "type": "h2",
+        "text": "Kênh tiếp nhận và ghi nhận thống nhất"
+      },
+      {
+        "type": "p",
+        "text": "Cư dân dùng nhiều kênh: tổng đài, Zalo, email, đến quầy, gửi qua cổng khách hàng. Không cần ép mọi người dùng một kênh, nhưng mọi yêu cầu, từ bất kỳ kênh nào, phải được ghi thành một bản ghi trong cùng một hệ thống, có kênh nguồn. Yêu cầu nhận qua tin nhắn Zalo cá nhân của nhân viên mà không được ghi lại là yêu cầu sẽ bị quên."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "request-routing",
+          "kind": "flow",
+          "title": "Tiếp nhận và định tuyến một yêu cầu của cư dân",
+          "caption": "Mọi kênh đổ về một bản ghi; phân loại quyết định người xử lý và hạn xử lý; cư dân được báo tiến độ mà không cần gọi lại.",
+          "alt": "Lưu đồ sáu bước: yêu cầu đến từ nhiều kênh, ghi thành bản ghi gắn căn, phân loại hai cấp, định tuyến tới bộ phận chịu trách nhiệm, xử lý và trao đổi với cư dân, cư dân xác nhận và đóng.",
+          "steps": [
+            {
+              "label": "Nhiều kênh",
+              "detail": "Tổng đài, Zalo, cổng, quầy"
+            },
+            {
+              "label": "Ghi nhận",
+              "detail": "Một bản ghi, gắn căn"
+            },
+            {
+              "label": "Phân loại",
+              "detail": "Loại và phân loại chi tiết"
+            },
+            {
+              "label": "Định tuyến",
+              "detail": "Theo ma trận trách nhiệm"
+            },
+            {
+              "label": "Xử lý",
+              "detail": "Trao đổi, cập nhật tiến độ"
+            },
+            {
+              "label": "Đóng",
+              "detail": "Cư dân xác nhận kết quả"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Trao đổi nội bộ và trao đổi với cư dân"
+      },
+      {
+        "type": "p",
+        "text": "Một yêu cầu thường cần trao đổi giữa nhiều bộ phận: kỹ thuật hỏi nhà thầu, kế toán kiểm tra phiếu thu, pháp lý tra hồ sơ. Những trao đổi này cần nằm cùng chỗ với yêu cầu nhưng tách bạch với những gì gửi cư dân. Khi nhân viên phân biệt rõ ghi chú nội bộ và nội dung gửi khách, nguy cơ cư dân đọc được trao đổi nội bộ nhạy cảm giảm đi đáng kể."
+      },
+      {
+        "type": "p",
+        "text": "Với cư dân, điều họ cần nhất là biết yêu cầu đang ở đâu. Cổng khách hàng cho phép cư dân xem trạng thái và nội dung trả lời giúp giảm số cuộc gọi hỏi tiến độ."
+      },
+      {
+        "type": "h2",
+        "text": "Yêu cầu lặp lại là tín hiệu"
+      },
+      {
+        "type": "p",
+        "text": "Khi nhiều cư dân cùng một tòa gửi cùng một loại yêu cầu, đó không còn là chuyện từng căn. Nên rà soát hằng tuần các phân loại có số lượng tăng đột biến theo tòa hoặc loại căn, và chuyển cho ban quản lý dự án như một vấn đề chung. Một thông báo chủ động gửi toàn tòa thường hiệu quả hơn trả lời từng yêu cầu riêng lẻ."
+      },
+      {
+        "type": "h2",
+        "text": "Đo lường"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Số yêu cầu theo loại, theo dự án và tòa, theo tháng kể từ bàn giao.",
+          "Tỷ lệ yêu cầu phân loại “Khác”, chỉ báo danh mục chưa phù hợp.",
+          "Thời gian phản hồi và thời gian xử lý theo loại.",
+          "Tỷ lệ yêu cầu bị mở lại sau khi đóng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Các chỉ số này nên được xem theo thời gian kể từ bàn giao. Số yêu cầu thường cao trong vài tháng đầu rồi giảm dần; một dự án mà số yêu cầu không giảm là dấu hiệu chất lượng bàn giao hoặc khâu khắc phục lỗi có vấn đề."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ xử lý yêu cầu của cư dân ra sao"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, yêu cầu được ghi nhận thành ticket gắn khách hàng và căn, với loại (hỏi thông tin, thanh toán, hợp đồng, hồ sơ giấy tờ, bàn giao, bảo hành, khiếu nại, bảo trì, khác), phân loại chi tiết theo danh mục doanh nghiệp khai báo, ưu tiên và kênh. Hạn phản hồi và hạn xử lý tính theo quy tắc SLA. Trao đổi trên ticket tách ghi chú nội bộ và nội dung khách xem trên cổng; khách gửi và theo dõi yêu cầu qua cổng khách hàng. Ticket chỉ đóng khi khách xác nhận, số lần mở lại được đếm, và tác tử AI có thể soạn nháp câu trả lời để nhân viên kiểm tra. LandCore không quản lý vận hành tòa nhà và chưa có phân hệ bảo hành riêng."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Cư dân có phải liên hệ đúng bộ phận không?",
+        "a": "Không nên bắt cư dân tự tìm. Một đầu mối tiếp nhận, việc định tuyến tới bộ phận hay đơn vị chịu trách nhiệm là trách nhiệm của doanh nghiệp."
+      },
+      {
+        "q": "Nên phân loại yêu cầu chi tiết đến mức nào?",
+        "a": "Hai cấp là đủ: loại theo bộ phận xử lý và phân loại chi tiết do doanh nghiệp khai báo; theo dõi tỷ lệ “Khác” để điều chỉnh danh mục."
+      },
+      {
+        "q": "Yêu cầu nhận qua Zalo cá nhân của nhân viên xử lý thế nào?",
+        "a": "Phải được ghi thành bản ghi trong hệ thống với kênh nguồn, nếu không sẽ không được theo dõi hạn và dễ bị quên."
+      }
+    ]
+  },
+  "en": {
+    "slug": "resident-requests-after-handover-routing",
+    "title": "Resident Requests After Handover: Classify and Route Correctly",
+    "description": "Resident requests after handover come through many channels and belong to different parties. How to classify, route and answer them consistently.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "After moving in, residents contact the developer about everything: a sticking balcony door, a leaking ceiling, certificate progress, a question about the final payment notice, slow lifts, a copy of the contract. Each request belongs to a different party: customer service, accounting, legal, the construction contractor or the building management firm. Without clear classification and routing, requests bounce around, residents call repeatedly and hear different answers each time."
+      },
+      {
+        "type": "p",
+        "text": "This article focuses on the first and most overlooked step of after-handover care: receiving, classifying and routing requests to the right owner."
+      },
+      {
+        "type": "h2",
+        "text": "Who is responsible for what"
+      },
+      {
+        "type": "p",
+        "text": "Before designing the process, agree a responsibility matrix with all parties. The key boundaries lie between the developer's work as seller, the contractor's construction warranty obligations, and the building management firm's work."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "responsibility-matrix",
+          "kind": "matrix",
+          "title": "Example responsibility matrix for resident requests",
+          "caption": "Hypothetical example. Real boundaries depend on each project's sale contract, construction contract and building management contract.",
+          "alt": "Matrix of six request types: in-unit defects under warranty, common-area faults, payments and balances, contracts and documents, certificates, building services; columns show who receives and who resolves.",
+          "corner": "Request type",
+          "columns": [
+            "Received by",
+            "Resolved by"
+          ],
+          "rows": [
+            {
+              "label": "In-unit defect",
+              "cells": [
+                "Customer service",
+                "Contractor, project engineers"
+              ]
+            },
+            {
+              "label": "Common areas",
+              "cells": [
+                "Building manager",
+                "Building manager, contractor"
+              ]
+            },
+            {
+              "label": "Payments, balances",
+              "cells": [
+                "Customer service",
+                "Collections"
+              ]
+            },
+            {
+              "label": "Contract, documents",
+              "cells": [
+                "Customer service",
+                "Legal"
+              ]
+            },
+            {
+              "label": "Certificate",
+              "cells": [
+                "Customer service",
+                "Project legal"
+              ]
+            },
+            {
+              "label": "Building services",
+              "cells": [
+                "Building manager",
+                "Building manager"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The principle: residents remember one contact point, and routing is the company's job. If a request belongs to the building manager, customer service forwards it and tells the resident, rather than asking them to call another number."
+      },
+      {
+        "type": "h3",
+        "text": "The grey zones"
+      },
+      {
+        "type": "p",
+        "text": "The hardest requests sit in grey zones. A leak in a ceiling may come from the waterproofing of the unit above, a shared pipe or the upstairs owner's renovation. Until the cause is known, nobody wants responsibility. Rule that the receiving team owns the request until there is a technical conclusion, so the resident gets answers without waiting for the parties to agree. Record the conclusion with photos for similar cases later."
+      },
+      {
+        "type": "h2",
+        "text": "A taxonomy: few categories, but enough"
+      },
+      {
+        "type": "p",
+        "text": "Classification underpins routing and reporting. Too detailed and staff pick the wrong one or \"Other\"; too coarse and nothing can be routed. Use two levels: level one by handling department (information, payment, contract, documents, handover, warranty, maintenance, complaint), level two a company-defined detail, for example warranty split into leaks, cracks, doors, electrical, plumbing."
+      },
+      {
+        "type": "p",
+        "text": "Link each request to the unit where relevant. That shows the handler the history at once: handover date, defects outstanding at handover, earlier similar requests."
+      },
+      {
+        "type": "h2",
+        "text": "Channels and one record"
+      },
+      {
+        "type": "p",
+        "text": "Residents use the hotline, Zalo, email, the front desk and the customer portal. There is no need to force one channel, but every request, from any channel, must become a record in the same system with its source. A request received in a staff member's personal Zalo and never logged will be forgotten."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "request-routing",
+          "kind": "flow",
+          "title": "Receiving and routing a resident request",
+          "caption": "Every channel feeds one record; the category decides owner and deadline; residents see progress without calling back.",
+          "alt": "Six-step flow: request from many channels, logged as one record linked to the unit, two-level classification, routing to the responsible team, handling and updates to the resident, resident confirms and it is closed.",
+          "steps": [
+            {
+              "label": "Many channels",
+              "detail": "Hotline, Zalo, portal, desk"
+            },
+            {
+              "label": "Log",
+              "detail": "One record, linked to unit"
+            },
+            {
+              "label": "Classify",
+              "detail": "Type and detail"
+            },
+            {
+              "label": "Route",
+              "detail": "Per responsibility matrix"
+            },
+            {
+              "label": "Handle",
+              "detail": "Updates, conversation"
+            },
+            {
+              "label": "Close",
+              "detail": "Resident confirms"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Internal and resident-facing conversation"
+      },
+      {
+        "type": "p",
+        "text": "A request often needs several departments: engineering asks the contractor, accounting checks receipts, legal looks up documents. Those exchanges belong with the request but separate from what the resident sees. When staff clearly distinguish internal notes from customer-facing replies, the risk of residents reading sensitive internal discussion drops sharply."
+      },
+      {
+        "type": "p",
+        "text": "What residents want most is to know where their request stands. A customer portal showing status and replies reduces calls asking for updates."
+      },
+      {
+        "type": "h2",
+        "text": "Repeated requests are a signal"
+      },
+      {
+        "type": "p",
+        "text": "When many residents in one building send the same type of request, it is no longer about individual units. Review weekly the categories spiking by building or unit type and pass them to project management as a common issue. A proactive notice to the whole building usually works better than answering each request separately."
+      },
+      {
+        "type": "h2",
+        "text": "Measurement"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Requests by type, project and building, by month since handover.",
+          "Share classified as \"Other\", a sign the taxonomy needs work.",
+          "Response and resolution times by type.",
+          "Share of requests reopened after closure."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "View these by time since handover. Requests usually peak in the first months and then fall; a project where they do not fall signals problems with handover quality or defect fixing."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports resident requests"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, requests are logged as tickets linked to the customer and unit, with a type (information, payment, contract, documents, handover, warranty, complaint, maintenance, other), a detail category from a company-defined list, priority and channel. Response and resolution deadlines follow SLA rules. Ticket conversations separate internal notes from content the customer sees on the portal; customers submit and track requests through the customer portal. Tickets close only when the customer confirms, reopenings are counted, and an AI agent can draft replies for staff to review. LandCore does not run building operations and has no separate warranty module."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do residents need to contact the right department?",
+        "a": "No. Offer one contact point; routing to the responsible team or firm is the company's job."
+      },
+      {
+        "q": "How detailed should the taxonomy be?",
+        "a": "Two levels are enough: type by handling department and a company-defined detail; watch the share of \"Other\" to adjust the list."
+      },
+      {
+        "q": "What about requests received in a staff member's personal Zalo?",
+        "a": "Log them as records in the system with their source; otherwise deadlines are not tracked and they are easily forgotten."
+      }
+    ]
+  }
+}

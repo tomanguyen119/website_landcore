@@ -103,7 +103,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     metaTitle: 'Real Estate Investment Analysis & Land Bank Software | LandCore',
     metaDescription: 'Land bank and investment analysis for real estate investors: parcel legal verification, NPV, IRR, MIRR, payback, sensitivity and project budgets.',
     eyebrow: 'Solution for investors',
-    heroTitle: 'Investment decisions based on scenario cash flows – not on a single spreadsheet.',
+    heroTitle: 'Invest on scenario cash flows – not on a single spreadsheet.',
     heroLead: 'LandCore brings the land bank, parcel legal records and investment cases into one approval-controlled system. Once a case is approved, project budgets and cash flow are tracked against the same cost codes.',
     highlights: [
       'NPV, IRR, MIRR, discounted payback, peak funding requirement',
@@ -171,7 +171,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     metaTitle: 'Real Estate Agency & Distribution Management Software | LandCore',
     metaDescription: 'Agency management for real estate developers: distribution agreements, exclusive allocation, versioned commission, statements and an agency portal.',
     eyebrow: 'Distribution solution',
-    heroTitle: 'Run dozens of distribution agencies without overlapping inventory or commission disputes.',
+    heroTitle: 'Dozens of agencies – no overlapping inventory, no commission disputes.',
     heroLead: 'LandCore lets developers and master distributors manage their agency network on the same inventory data: who may sell which unit, how many concurrent holds they get, which commission policy applies and how much has been paid.',
     highlights: [
       'Approved distribution agreements, unit or zone allocation, exclusive or shared',
@@ -380,7 +380,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     metaTitle: 'Real Estate ERP for Enterprise Groups | LandCore',
     metaDescription: 'Real estate ERP for multi-entity groups: project-level access, four-eyes approvals, approved business rules, accounting, BI and governed AI.',
     eyebrow: 'Enterprise solution',
-    heroTitle: 'One operating system for a real estate group – many entities, one data model, tight control.',
+    heroTitle: 'One system for the whole group – many entities, one data model.',
     heroLead: 'LandCore is built for groups with a holding company, project companies and distribution companies: every document belongs to a legal entity, data access is scoped by project, critical transactions always need a second person, and executives see the whole group.',
     highlights: [
       'Multiple legal entities, group-wide view by permission',

@@ -1,0 +1,400 @@
+{
+ "key": "cash-flow-variance-analysis",
+ "published": "2026-08-05",
+ "topic": "business-intelligence",
+ "cover": "planActual",
+ "modules": [
+  "finance",
+  "analytics",
+  "investment"
+ ],
+ "related": [
+  "cash-flow-planning-developers",
+  "project-budget-control",
+  "investment-feasibility-npv-irr"
+ ],
+ "vi": {
+  "slug": "phan-tich-chenh-lech-dong-tien-ke-hoach-thuc-te",
+  "title": "Phân tích chênh lệch dòng tiền kế hoạch – thực tế cho chủ đầu tư",
+  "description": "Tách chênh lệch dòng tiền thành thời điểm, khối lượng, giá và hủy giao dịch để biết nguyên nhân thật. Phương pháp, ngưỡng giải trình và nhịp rà soát hằng tháng.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Cuối mỗi tháng, phòng tài chính của chủ đầu tư đều có một bảng so sánh dòng tiền kế hoạch và thực tế. Dòng cuối thường là một con số chênh lệch – thiếu 30 tỷ hoặc dư 12 tỷ – và một câu giải thích chung chung như “khách chậm thanh toán” hoặc “dời tiến độ thi công”. Con số đó đúng, nhưng chưa giúp ban điều hành ra quyết định, vì nó không cho biết phần nào sẽ tự về vào tháng sau và phần nào đã mất hẳn."
+   },
+   {
+    "type": "p",
+    "text": "Phân tích chênh lệch dòng tiền là kỹ thuật tách con số chênh lệch tổng thành các nguyên nhân có thể hành động được. Bài viết này trình bày cách tách cho cả dòng tiền thu và dòng tiền chi của một dự án bất động sản."
+   },
+   {
+    "type": "h2",
+    "text": "Vì sao chênh lệch tổng không đủ"
+   },
+   {
+    "type": "p",
+    "text": "Một khoản thiếu 30 tỷ tiền thu có thể đến từ ba tình huống rất khác nhau. Tình huống thứ nhất: một số khách thanh toán trễ vài tuần – tiền sẽ về tháng sau, chỉ cần quản lý thanh khoản ngắn hạn. Tình huống thứ hai: bán được ít căn hơn kế hoạch – tiền cọc và các đợt đầu không bao giờ xuất hiện, kế hoạch các tháng sau cũng phải giảm. Tình huống thứ ba: một số hợp đồng chấm dứt – không những mất tiền thu mà còn phát sinh tiền hoàn trả. Ba tình huống cần ba phản ứng khác nhau."
+   },
+   {
+    "type": "h2",
+    "text": "Bốn nhóm nguyên nhân của chênh lệch tiền thu"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "variance-tree",
+     "kind": "tree",
+     "title": "Tách chênh lệch tiền thu thành bốn nhóm nguyên nhân",
+     "caption": "Chênh lệch thời điểm thường tự cân bằng; chênh lệch khối lượng, giá và hủy làm thay đổi kế hoạch các tháng sau.",
+     "alt": "Sơ đồ cây: chênh lệch tiền thu chia thành bốn nhánh thời điểm, khối lượng, giá và chính sách, hủy và hoàn tiền, mỗi nhánh kèm ví dụ nguyên nhân cụ thể.",
+     "root": "Chênh lệch tiền thu",
+     "children": [
+      {
+       "label": "Thời điểm",
+       "children": [
+        "Khách trả trễ",
+        "Mốc xây dựng lùi"
+       ]
+      },
+      {
+       "label": "Khối lượng",
+       "children": [
+        "Ký ít hơn kế hoạch",
+        "Tiền cọc thiếu"
+       ]
+      },
+      {
+       "label": "Giá và chính sách",
+       "children": [
+        "Chiết khấu cao hơn",
+        "Cơ cấu PTTT khác"
+       ]
+      },
+      {
+       "label": "Hủy và hoàn tiền",
+       "children": [
+        "Hợp đồng chấm dứt",
+        "Khoản hoàn trả"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Thời điểm"
+   },
+   {
+    "type": "p",
+    "text": "Tiền vẫn sẽ về nhưng lệch tháng: khách trả trễ trong ân hạn hoặc quá hạn ngắn, đợt theo mốc xây dựng bị lùi do mốc chưa được xác nhận, khách trả sớm. Chênh lệch thời điểm thường tự cân bằng sau một đến hai kỳ."
+   },
+   {
+    "type": "h3",
+    "text": "Khối lượng"
+   },
+   {
+    "type": "p",
+    "text": "Số sản phẩm ký hợp đồng khác kế hoạch, kéo theo tiền cọc và các đợt đầu khác kế hoạch. Đây là chênh lệch có tính cộng dồn: thiếu khối lượng tháng này làm giảm tiền thu của nhiều tháng sau."
+   },
+   {
+    "type": "h3",
+    "text": "Giá và chính sách"
+   },
+   {
+    "type": "p",
+    "text": "Giá thực bán sau chiết khấu thấp hơn giá dùng khi lập kế hoạch, hoặc khách chọn phương thức thanh toán khác tỷ lệ dự kiến – ví dụ nhiều khách chọn thanh toán nhanh để hưởng chiết khấu, làm tiền về sớm nhưng tổng giá trị giảm."
+   },
+   {
+    "type": "h3",
+    "text": "Hủy và hoàn tiền"
+   },
+   {
+    "type": "p",
+    "text": "Hợp đồng chấm dứt làm mất toàn bộ dòng tiền còn lại của hợp đồng, đồng thời có thể phát sinh khoản hoàn trả. Nên tách riêng nhóm này vì nó ảnh hưởng cả dòng thu và dòng chi."
+   },
+   {
+    "type": "h2",
+    "text": "Cách tính từng phần"
+   },
+   {
+    "type": "p",
+    "text": "Phương pháp đơn giản nhất là đi từ chi tiết lên tổng. Với mỗi đợt thanh toán có trong kế hoạch tháng, phân loại kết quả thực tế: đã thu đúng tháng, thu tháng khác, chưa thu do đợt theo mốc chưa đến, chưa thu do quá hạn, mất do hợp đồng chấm dứt. Với dòng tiền từ hàng chưa bán, so số căn ký thực tế với số căn kế hoạch và nhân với mức thu bình quân của tháng đầu theo lịch thanh toán chuẩn."
+   },
+   {
+    "type": "p",
+    "text": "Cộng các phần lại phải ra đúng chênh lệch tổng. Nếu còn một phần không giải thích được, hãy ghi rõ là “chưa phân loại” thay vì phân bổ tùy ý vào các nhóm – phần này thường chỉ ra lỗi dữ liệu, ví dụ phiếu thu chưa được phân bổ vào đợt."
+   },
+   {
+    "type": "h2",
+    "text": "Phía dòng tiền chi"
+   },
+   {
+    "type": "p",
+    "text": "Dòng tiền chi của dự án có logic tương tự nhưng nguyên nhân khác:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Thời điểm: nhà thầu nghiệm thu chậm, đề nghị thanh toán chờ duyệt, hóa đơn chưa đủ điều kiện chi.",
+     "Khối lượng: khối lượng thi công thực tế khác kế hoạch.",
+     "Đơn giá: giá vật tư, phát sinh hợp đồng làm chi phí thay đổi.",
+     "Ngoài kế hoạch: khoản chi chưa có trong ngân sách hoặc chưa gắn mã chi phí."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Chênh lệch chi do thời điểm thường là tín hiệu quy trình (nghiệm thu, phê duyệt chậm); chênh lệch do đơn giá và ngoài kế hoạch là tín hiệu ngân sách cần xem lại."
+   },
+   {
+    "type": "h2",
+    "text": "Ngưỡng giải trình và nhịp rà soát"
+   },
+   {
+    "type": "p",
+    "text": "Không phải chênh lệch nào cũng cần giải trình chi tiết. Đặt ngưỡng theo giá trị tuyệt đối và theo tỷ lệ so với kế hoạch; chỉ các dòng vượt ngưỡng mới cần người phụ trách giải thích bằng văn bản. Ngưỡng do giám đốc tài chính quyết định và áp dụng nhất quán."
+   },
+   {
+    "type": "p",
+    "text": "Nhịp rà soát phù hợp: hằng tuần theo dõi vị thế tiền và các khoản lớn sắp đến hạn; hằng tháng chốt bảng chênh lệch theo bốn nhóm nguyên nhân sau khi kế toán đã xác nhận mọi phiếu thu, phiếu chi; hằng quý cập nhật kế hoạch các tháng còn lại dựa trên chênh lệch khối lượng và giá, vì đó là những chênh lệch không tự cân bằng."
+   },
+   {
+    "type": "h2",
+    "text": "Những lỗi thường gặp"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Cập nhật kế hoạch mỗi tháng bằng số thực tế rồi so sánh với chính kế hoạch đã sửa, khiến chênh lệch luôn gần bằng không. Hãy giữ phiên bản kế hoạch gốc để so sánh.",
+     "Gộp tiền thu từ hợp đồng đã ký và tiền thu dự báo từ hàng chưa bán vào một dòng.",
+     "Tính tiền thu theo ngày ghi sổ thay vì ngày tiền về tài khoản.",
+     "Bỏ qua tiền hoàn trả khi giải thích chênh lệch tiền thu."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ phân tích chênh lệch dòng tiền ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Màn hình dòng tiền kế hoạch – thực tế so sánh theo tháng; dòng tiền dự kiến tổng hợp từ lịch thanh toán còn phải thu và các nghĩa vụ chi đã cam kết.",
+     "Đợt thanh toán gắn ngày đến hạn hoặc mốc tiến độ; phiếu thu xác nhận bởi người thứ hai và phân bổ vào đợt, nên phân loại được thu đúng tháng, trễ hạn và chưa đến mốc.",
+     "Hủy giao dịch, hoàn tiền khách được ghi nhận qua quy trình có duyệt; ngân sách dự án theo mã chi phí so với cam kết cho biết khoản vượt hoặc ngoài ngân sách.",
+     "Kế hoạch và chỉ tiêu có phiên bản, giữ được kế hoạch gốc để so sánh; sổ quỹ và tài khoản ngân hàng nhập sao kê để đối chiếu tiền về."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Chênh lệch thời điểm có cần xử lý không?",
+    "a": "Thường chỉ cần quản lý thanh khoản ngắn hạn vì tiền sẽ về ở kỳ sau. Tuy nhiên nếu chênh lệch thời điểm kéo dài nhiều kỳ, đó có thể là dấu hiệu nợ quá hạn đang tích tụ."
+   },
+   {
+    "q": "Có nên cập nhật kế hoạch dòng tiền hằng tháng?",
+    "a": "Có thể lập dự báo cập nhật, nhưng luôn giữ phiên bản kế hoạch gốc đã duyệt để so sánh; nếu không, chênh lệch sẽ luôn gần bằng không."
+   },
+   {
+    "q": "Phần chênh lệch không giải thích được nên xử lý thế nào?",
+    "a": "Ghi riêng là chưa phân loại và tìm nguyên nhân, thường là lỗi dữ liệu như phiếu thu chưa phân bổ, thay vì phân bổ tùy ý vào các nhóm."
+   },
+   {
+    "q": "Ai nên chịu trách nhiệm giải trình chênh lệch?",
+    "a": "Mỗi nhóm nguyên nhân có người phụ trách: khối lượng thuộc kinh doanh, thời điểm thu thuộc thu tiền, chi phí thuộc dự án; giám đốc tài chính tổng hợp."
+   }
+  ]
+ },
+ "en": {
+  "slug": "cash-flow-variance-analysis-real-estate",
+  "title": "Cash-flow variance analysis for real estate developers",
+  "description": "Split cash-flow variance into timing, volume, price and cancellation effects to find the real cause: method, explanation thresholds and a monthly review rhythm.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "At the end of each month a developer’s finance team produces a plan-versus-actual cash-flow table. The bottom line is a variance – 30 billion short, 12 billion over – with a generic explanation such as “buyers paid late” or “construction slipped”. The number is right but does not help management decide, because it does not say which part will arrive next month and which part is gone."
+   },
+   {
+    "type": "p",
+    "text": "Cash-flow variance analysis splits the total into causes you can act on. This article shows how for both inflows and outflows of a real estate project."
+   },
+   {
+    "type": "h2",
+    "text": "Why the total variance is not enough"
+   },
+   {
+    "type": "p",
+    "text": "A 30-billion inflow shortfall can come from three very different situations. Some buyers paid a few weeks late: the money comes next month and only short-term liquidity needs managing. Fewer units sold than planned: those deposits and early instalments never appear, and later months must be cut too. Some contracts were terminated: inflows are lost and refunds may be due. Three situations, three responses."
+   },
+   {
+    "type": "h2",
+    "text": "Four causes of inflow variance"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "variance-tree",
+     "kind": "tree",
+     "title": "Splitting inflow variance into four causes",
+     "caption": "Timing variance usually reverses; volume, price and cancellation variance change the plan for later months.",
+     "alt": "Tree diagram: inflow variance splits into timing, volume, price and policy, and cancellations and refunds, each with example causes.",
+     "root": "Inflow variance",
+     "children": [
+      {
+       "label": "Timing",
+       "children": [
+        "Buyers pay late",
+        "Milestone slips"
+       ]
+      },
+      {
+       "label": "Volume",
+       "children": [
+        "Fewer units signed",
+        "Missing deposits"
+       ]
+      },
+      {
+       "label": "Price and policy",
+       "children": [
+        "Deeper discounts",
+        "Different plan mix"
+       ]
+      },
+      {
+       "label": "Cancellations",
+       "children": [
+        "Terminated contracts",
+        "Refunds due"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Timing"
+   },
+   {
+    "type": "p",
+    "text": "The money will arrive, just in another month: buyers paying late within grace or briefly overdue, milestone instalments pushed back because the milestone is not yet confirmed, or early payments. Timing variance usually reverses within one or two periods."
+   },
+   {
+    "type": "h3",
+    "text": "Volume"
+   },
+   {
+    "type": "p",
+    "text": "Units signed differ from plan, so deposits and early instalments differ. This variance compounds: a shortfall this month reduces inflows for many months."
+   },
+   {
+    "type": "h3",
+    "text": "Price and policy"
+   },
+   {
+    "type": "p",
+    "text": "Net prices after discounts are below planning prices, or the payment-plan mix differs – for example many buyers choose fast payment for a discount, bringing cash earlier but lowering total value."
+   },
+   {
+    "type": "h3",
+    "text": "Cancellations and refunds"
+   },
+   {
+    "type": "p",
+    "text": "A terminated contract loses all its remaining inflows and may trigger a refund. Keep it separate because it affects both inflows and outflows."
+   },
+   {
+    "type": "h2",
+    "text": "Calculating each part"
+   },
+   {
+    "type": "p",
+    "text": "The simplest method works bottom-up. For every instalment in the month’s plan, classify the outcome: collected in month, collected in another month, not yet due because the milestone has not been reached, unpaid and overdue, or lost through termination. For inflows from unsold stock, compare units signed with planned units and multiply by the average first-month collection under the standard payment plan."
+   },
+   {
+    "type": "p",
+    "text": "The parts must add up to the total. If something remains unexplained, label it “unclassified” rather than spreading it across groups – it usually points to data errors such as receipts not yet allocated to instalments."
+   },
+   {
+    "type": "h2",
+    "text": "The outflow side"
+   },
+   {
+    "type": "p",
+    "text": "Project outflows follow the same logic with different causes:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Timing: late contractor acceptance, payment requests awaiting approval, invoices not yet eligible for payment.",
+     "Volume: actual construction quantities differ from plan.",
+     "Unit cost: material prices or contract variations change costs.",
+     "Unplanned: spending outside the budget or without a cost code."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Timing variance on outflows usually signals a process issue (slow acceptance or approval); unit-cost and unplanned variance signal a budget that needs review."
+   },
+   {
+    "type": "h2",
+    "text": "Explanation thresholds and review rhythm"
+   },
+   {
+    "type": "p",
+    "text": "Not every variance needs a written explanation. Set thresholds in absolute value and as a percentage of plan; only lines above them need an owner’s explanation. The CFO sets the thresholds and applies them consistently."
+   },
+   {
+    "type": "p",
+    "text": "A workable rhythm: weekly, watch the cash position and large upcoming items; monthly, close the variance table by the four causes once accounting has confirmed all receipts and payments; quarterly, update the plan for the remaining months based on volume and price variance – the variances that do not reverse on their own."
+   },
+   {
+    "type": "h2",
+    "text": "Common mistakes"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Updating the plan monthly with actuals and comparing against the revised plan, so variance is always near zero. Keep the original plan version.",
+     "Mixing inflows from signed contracts with forecast inflows from unsold stock in one line.",
+     "Using posting date instead of value date for inflows.",
+     "Ignoring refunds when explaining inflow variance."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports cash-flow variance analysis"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The plan-versus-actual cash-flow screen compares by month; expected cash flow combines remaining payment schedules and committed outflow obligations.",
+     "Instalments carry due dates or construction milestones; receipts are confirmed by a second person and allocated to instalments, so on-time, late and not-yet-due amounts can be classified.",
+     "Cancellations and customer refunds go through approved processes; project budgets by cost code compared with commitments show overruns and off-budget spending.",
+     "Plans and targets are versioned, so the original plan is kept for comparison; cash books and bank accounts import statements to match actual receipts."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Does timing variance need action?",
+    "a": "Usually only short-term liquidity management, as the money arrives later. If timing variance persists across periods, it may signal growing overdue debt."
+   },
+   {
+    "q": "Should the cash-flow plan be updated monthly?",
+    "a": "You can maintain an updated forecast, but always keep the approved original plan for comparison; otherwise variance will always look close to zero."
+   },
+   {
+    "q": "What should I do with unexplained variance?",
+    "a": "Record it as unclassified and investigate – often data issues such as unallocated receipts – rather than spreading it across groups."
+   },
+   {
+    "q": "Who should explain variances?",
+    "a": "Each cause has an owner: volume belongs to sales, inflow timing to collections, costs to the project team; the CFO consolidates."
+   }
+  ]
+ }
+}

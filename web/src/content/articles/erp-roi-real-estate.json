@@ -1,0 +1,362 @@
+{
+ "key": "erp-roi-real-estate",
+ "published": "2026-10-09",
+ "topic": "real-estate-technology",
+ "cover": "dashExecutive",
+ "modules": [
+  "analytics",
+  "finance",
+  "sales"
+ ],
+ "related": [
+  "total-cost-of-ownership-erp",
+  "real-estate-kpi-framework",
+  "real-estate-erp-vs-spreadsheets"
+ ],
+ "vi": {
+  "slug": "do-luong-roi-erp-bat-dong-san",
+  "title": "Đo lường ROI của ERP bất động sản: khung lợi ích và công thức",
+  "description": "Khung đo lợi ích và ROI khi triển khai ERP bất động sản: đo nền trước khi chạy, năm nhóm lợi ích, công thức ROI, hoàn vốn, NPV và quy lợi ích thận trọng.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 6,
+  "body": [
+   {
+    "type": "p",
+    "text": "“Đầu tư hệ thống này thì bao lâu thu hồi vốn?” là câu hỏi mà mọi giám đốc tài chính sẽ đặt ra trước khi duyệt dự án ERP. Câu trả lời trung thực không phải một con số hứa hẹn trong tài liệu bán hàng, mà là một khung đo lường mà chính doanh nghiệp áp dụng: đo hiện trạng, xác định lợi ích nào có thể đo, tính bằng công thức minh bạch và kiểm chứng lại sau khi chạy thật."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này đưa ra khung đó cho doanh nghiệp bất động sản. Không có con số lợi ích mẫu nào ở đây, vì mức lợi ích phụ thuộc hoàn toàn vào hiện trạng, quy mô và mức độ thay đổi cách làm của từng doanh nghiệp. Chi phí trong công thức nên lấy từ bảng tổng chi phí sở hữu (TCO) đã lập riêng."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 0: đo nền trước khi chạy thật"
+   },
+   {
+    "type": "p",
+    "text": "Không có số nền thì không có ROI, chỉ có cảm nhận. Trước khi chạy thật ít nhất một đến hai tháng, chọn một số chỉ số và đo chúng theo cách làm hiện tại, ghi rõ nguồn và phương pháp đo để sau này đo lại theo đúng cách đó."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Thời gian: số giờ mỗi tháng cho chốt số thu tiền, lập báo cáo tháng, đối chiếu hoa hồng, tổng hợp bảng hàng.",
+     "Sai sót: số vụ bán trùng căn, chiết khấu vượt thẩm quyền, sai lịch thanh toán, chi hoa hồng sai phát hiện được trong năm.",
+     "Dòng tiền: dư nợ quá hạn bình quân, tỷ lệ quá hạn, số ngày từ khi tiền về đến khi phiếu thu được xác nhận.",
+     "Kinh doanh: tỷ lệ lead chưa liên hệ, tỷ lệ giữ chỗ chuyển sang đặt cọc.",
+     "Kiểm soát: số phát hiện của kiểm toán nội bộ hoặc kiểm toán độc lập liên quan quy trình bán hàng, thu tiền."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Năm nhóm lợi ích và cách quy ra tiền"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "roi-benefits",
+     "kind": "matrix",
+     "title": "Năm nhóm lợi ích và cách đo",
+     "caption": "Ví dụ minh họa: mỗi nhóm lợi ích gắn với một chỉ số đo được trước và sau, và một công thức quy đổi; nhóm chất lượng quyết định chỉ nên mô tả định tính.",
+     "alt": "Bảng năm nhóm lợi ích của ERP bất động sản gồm tiết kiệm thời gian, giảm sai sót, tăng tốc dòng tiền, tránh chi phí và chất lượng quyết định, kèm chỉ số và cách quy đổi.",
+     "corner": "Nhóm lợi ích",
+     "columns": [
+      "Chỉ số đo trước – sau",
+      "Cách quy đổi"
+     ],
+     "rows": [
+      {
+       "label": "Tiết kiệm thời gian",
+       "cells": [
+        "Giờ công mỗi tháng",
+        "Giờ giảm × đơn giá giờ công"
+       ]
+      },
+      {
+       "label": "Giảm sai sót, thất thoát",
+       "cells": [
+        "Số vụ và giá trị mỗi vụ",
+        "Số vụ giảm × thiệt hại bình quân"
+       ]
+      },
+      {
+       "label": "Tăng tốc dòng tiền",
+       "cells": [
+        "Dư nợ quá hạn bình quân",
+        "Dư nợ giảm × lãi vay × thời gian"
+       ]
+      },
+      {
+       "label": "Tránh chi phí",
+       "cells": [
+        "Công cụ, dịch vụ thay thế",
+        "Chi phí không còn phát sinh"
+       ]
+      },
+      {
+       "label": "Chất lượng quyết định",
+       "cells": [
+        "Độ trễ có số liệu",
+        "Mô tả định tính"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Tiết kiệm thời gian"
+   },
+   {
+    "type": "p",
+    "text": "Lợi ích = số giờ giảm mỗi tháng × đơn giá giờ công bình quân × 12. Lưu ý thận trọng: giờ tiết kiệm chỉ thành tiền khi được dùng cho việc khác có giá trị hoặc tránh được tuyển thêm người. Nếu không, hãy ghi nhận là năng lực giải phóng, không cộng vào ROI tài chính."
+   },
+   {
+    "type": "h3",
+    "text": "Giảm sai sót và thất thoát"
+   },
+   {
+    "type": "p",
+    "text": "Lợi ích = (số vụ năm nền − số vụ sau triển khai) × thiệt hại bình quân mỗi vụ. Thiệt hại gồm tiền bồi thường, chiết khấu vượt mức, hoa hồng chi sai không thu hồi được, phí xử lý tranh chấp. Chỉ tính những vụ có hồ sơ, không ước đoán."
+   },
+   {
+    "type": "h3",
+    "text": "Tăng tốc dòng tiền"
+   },
+   {
+    "type": "p",
+    "text": "Với chủ đầu tư dùng vốn vay, thu tiền đúng hạn hơn giảm nhu cầu vốn. Lợi ích ước tính = mức giảm dư nợ quá hạn bình quân × lãi suất vay vốn của doanh nghiệp × thời gian. Phần thu thêm được nhờ không bỏ sót phạt chậm thanh toán theo hợp đồng cũng có thể tính, nếu chính sách phạt được áp dụng nhất quán."
+   },
+   {
+    "type": "h3",
+    "text": "Tránh chi phí và chất lượng quyết định"
+   },
+   {
+    "type": "p",
+    "text": "Tránh chi phí gồm các công cụ, dịch vụ hoặc phần mềm rời rạc được thay thế. Chất lượng quyết định, như ban điều hành có số liệu bảng hàng theo thời gian thực thay vì chờ báo cáo tuần, rất có giá trị nhưng khó quy ra tiền; hãy mô tả định tính thay vì gán một con số tùy ý."
+   },
+   {
+    "type": "h2",
+    "text": "Công thức ROI, hoàn vốn và NPV"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "ROI trong kỳ đánh giá = (tổng lợi ích đã quy đổi − TCO) ÷ TCO.",
+     "Thời gian hoàn vốn = thời điểm lợi ích lũy kế bằng chi phí lũy kế; nên tính theo tháng vì chi phí dồn vào đầu kỳ còn lợi ích tăng dần.",
+     "NPV = tổng (lợi ích năm t − chi phí năm t) ÷ (1 + r) mũ t, với r là tỷ lệ chiết khấu doanh nghiệp dùng cho đầu tư.",
+     "Phân tích độ nhạy: tính lại ROI với lợi ích giảm một nửa và chi phí tăng thêm một phần; nếu dự án vẫn đáng làm, quyết định vững hơn."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Quy lợi ích cho đúng nguồn"
+   },
+   {
+    "type": "p",
+    "text": "Tỷ lệ quá hạn giảm có thể do thị trường tốt lên hoặc do chính sách thu tiền mới, không chỉ do phần mềm. Khi báo cáo ROI, nêu rõ những yếu tố khác cùng thay đổi trong kỳ, so sánh giữa dự án đã triển khai và chưa triển khai nếu có, và chỉ quy cho hệ thống phần lợi ích có cơ chế giải thích rõ ràng. Một ROI thận trọng được ban điều hành tin hơn một ROI đẹp."
+   },
+   {
+    "type": "h2",
+    "text": "Kiểm chứng sau chạy thật"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Đo lại các chỉ số nền sau ba, sáu và mười hai tháng, đúng phương pháp như lúc đo nền.",
+     "Cập nhật bảng ROI bằng số thực tế, giữ nguyên các giả định ban đầu để so sánh.",
+     "Phân tích chỗ lợi ích thấp hơn kỳ vọng: do hệ thống, do quy trình chưa thay đổi hay do người dùng chưa dùng đủ.",
+     "Báo cáo ban điều hành kèm hành động tiếp theo, không chỉ con số."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ đo lường lợi ích như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Bảng điều hành với 22 chỉ số định nghĩa trong mã, như tỷ lệ quá hạn, nợ quá hạn, lead chưa liên hệ, tỷ lệ giữ chỗ sang đặt cọc, giao dịch hủy, lỗi bàn giao đang mở; so với kỳ trước cùng độ dài.",
+     "Kế hoạch chỉ tiêu có phiên bản, duyệt bốn mắt, hiển thị mục tiêu, thực tế, phần trăm đạt và chênh lệch.",
+     "Report Studio với các bộ dữ liệu giao dịch, công nợ theo đợt, tuổi nợ, tiền đã thu, phễu marketing, hoa hồng để đo trước và sau.",
+     "Phân tích hiệu quả đầu tư tính NPV, IRR, thời gian hoàn vốn cho dự án bất động sản; cùng các khái niệm này áp dụng được cho bảng ROI của dự án phần mềm. LandCore không đưa ra cam kết ROI; con số do doanh nghiệp đo trên dữ liệu của mình."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Nhà cung cấp có nên cam kết ROI không?",
+    "a": "Một cam kết ROI chung chung không có giá trị vì lợi ích phụ thuộc hiện trạng và cách doanh nghiệp thay đổi quy trình. Điều nên yêu cầu là khung đo lường, chỉ số đo được và hỗ trợ đo nền."
+   },
+   {
+    "q": "Lợi ích khó định lượng có nên đưa vào không?",
+    "a": "Có, nhưng ở phần mô tả định tính, tách riêng khỏi ROI tài chính. Gán con số tùy ý làm giảm độ tin cậy của toàn bộ bảng tính."
+   },
+   {
+    "q": "Bao lâu sau chạy thật thì đo ROI?",
+    "a": "Đo sơ bộ sau ba tháng, đo chính thức sau mười hai tháng khi đã qua ít nhất một chu kỳ thu tiền và báo cáo năm."
+   }
+  ]
+ },
+ "en": {
+  "slug": "measuring-erp-roi-real-estate",
+  "title": "Measuring the ROI of a real estate ERP: benefits and formulas",
+  "description": "Measuring ERP benefits and ROI in real estate: a baseline before go-live, five benefit groups, ROI, payback and NPV formulas, and cautious attribution.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "“How long until this pays back?” is the question every CFO asks before approving an ERP project. The honest answer is not a figure from a sales brochure but a measurement framework the company applies itself: measure today, decide which benefits can be measured, calculate with transparent formulas and check again after go-live."
+   },
+   {
+    "type": "p",
+    "text": "This article sets out that framework for real estate companies. There are no sample benefit figures here, because benefits depend entirely on each company's starting point, scale and how far it changes the way it works. Costs should come from a separate total cost of ownership (TCO) model."
+   },
+   {
+    "type": "h2",
+    "text": "Step zero: measure the baseline"
+   },
+   {
+    "type": "p",
+    "text": "Without a baseline there is no ROI, only impressions. At least one to two months before go-live, measure a few indicators the current way and record the source and method so you can measure again the same way."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Time: hours per month for the collection close, monthly reports, commission reconciliation and inventory summaries.",
+     "Errors: units sold twice, discounts beyond authority, wrong schedules, commission paid in error, found during the year.",
+     "Cash: average overdue balance, overdue ratio, days from cash arrival to confirmed receipt.",
+     "Sales: share of uncontacted leads, hold-to-deposit conversion.",
+     "Control: internal or external audit findings on sales and collection processes."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Five benefit groups and how to value them"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "roi-benefits",
+     "kind": "matrix",
+     "title": "Five benefit groups and how to measure them",
+     "caption": "Illustrative example: each benefit group ties to a before-and-after metric and a valuation formula; decision quality is best described qualitatively.",
+     "alt": "Table of five ERP benefit groups in real estate: time savings, fewer errors, faster cash, avoided costs and decision quality, with metric and valuation method.",
+     "corner": "Benefit group",
+     "columns": [
+      "Before–after metric",
+      "Valuation"
+     ],
+     "rows": [
+      {
+       "label": "Time savings",
+       "cells": [
+        "Staff hours per month",
+        "Hours saved × hourly cost"
+       ]
+      },
+      {
+       "label": "Fewer errors, leakage",
+       "cells": [
+        "Incidents and value each",
+        "Fewer incidents × average loss"
+       ]
+      },
+      {
+       "label": "Faster cash",
+       "cells": [
+        "Average overdue balance",
+        "Reduction × borrowing rate × time"
+       ]
+      },
+      {
+       "label": "Avoided costs",
+       "cells": [
+        "Tools and services replaced",
+        "Costs no longer incurred"
+       ]
+      },
+      {
+       "label": "Decision quality",
+       "cells": [
+        "Delay before data is ready",
+        "Qualitative description"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Time savings = hours saved per month × average hourly cost × 12, but hours only become money if they are redeployed to valuable work or avoid hiring; otherwise record them as freed capacity, not financial ROI. Error reduction = (baseline incidents − incidents after) × documented average loss per incident, counting only recorded cases. Faster cash: for developers funded by debt, lower overdue balances reduce funding needs, so benefit ≈ reduction in average overdue balance × the company's borrowing rate × time; consistently applied contractual late penalties can be added. Avoided costs are tools or services retired. Decision quality, such as live inventory figures instead of weekly reports, is valuable but hard to price; describe it rather than inventing a number."
+   },
+   {
+    "type": "h2",
+    "text": "ROI, payback and NPV"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "ROI over the evaluation period = (total valued benefits − TCO) ÷ TCO.",
+     "Payback = the point where cumulative benefits equal cumulative costs; calculate monthly because costs are front-loaded and benefits ramp up.",
+     "NPV = sum of (benefit in year t − cost in year t) ÷ (1 + r) to the power t, with r your investment discount rate.",
+     "Sensitivity: recalculate with benefits halved and costs increased; if the project still makes sense, the decision is sturdier."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Attribute benefits honestly"
+   },
+   {
+    "type": "p",
+    "text": "A lower overdue ratio may come from a better market or a new collection policy, not just software. State other changes in the period, compare projects with and without the system where possible, and attribute only benefits with a clear mechanism. A cautious ROI is trusted more than a beautiful one."
+   },
+   {
+    "type": "p",
+    "text": "Present the result as a range rather than a single figure, with the assumptions beside it, and name the person accountable for each benefit line. Benefits without an owner rarely materialise."
+   },
+   {
+    "type": "h2",
+    "text": "Verify after go-live"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Re-measure the baseline indicators at three, six and twelve months using the same method.",
+     "Update the ROI model with actuals, keeping the original assumptions for comparison.",
+     "Analyse shortfalls: the system, unchanged processes or low adoption.",
+     "Report to management with next actions, not just numbers."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports benefit measurement"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "An executive dashboard with 22 KPIs defined in code, such as overdue ratio, overdue balance, uncontacted leads, hold-to-deposit rate, cancellations and open handover defects, compared with the previous period of equal length.",
+     "Versioned target plans with four-eyes approval showing target, actual, percent achieved and variance.",
+     "Report Studio datasets for transactions, instalments, receivable aging, receipts, the marketing funnel and commissions, for before-and-after measurement.",
+     "Investment analytics computing NPV, IRR and payback for property projects; the same concepts apply to a software ROI model. LandCore makes no ROI promise; the figures are measured by the company on its own data."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Should a vendor guarantee ROI?",
+    "a": "A generic ROI promise is worthless because benefits depend on your starting point and process changes. Ask instead for a measurement framework, measurable indicators and help with the baseline."
+   },
+   {
+    "q": "Should hard-to-quantify benefits be included?",
+    "a": "Yes, described qualitatively and kept apart from financial ROI. Arbitrary figures undermine the whole model."
+   },
+   {
+    "q": "When should ROI be measured after go-live?",
+    "a": "A first look after three months and a formal measurement after twelve, once at least one collection cycle and annual reporting have passed."
+   }
+  ]
+ }
+}

@@ -1,0 +1,368 @@
+{
+  "key": "land-cost-allocation-to-units",
+  "published": "2026-09-24",
+  "topic": "real-estate-management",
+  "cover": "parcels",
+  "modules": [
+    "inventory",
+    "accounting",
+    "investment"
+  ],
+  "related": [
+    "land-parcel-management",
+    "project-phase-subdivision-structure",
+    "real-estate-accounting-basics"
+  ],
+  "vi": {
+    "slug": "phan-bo-chi-phi-dat-cho-tung-san-pham",
+    "title": "Phân bổ chi phí đất cho từng sản phẩm bất động sản",
+    "description": "Cách phân bổ tiền sử dụng đất, tiền thuê đất và bồi thường cho từng căn, lô: xác định phần đất bán được, chọn cơ sở phân bổ, dự án hỗn hợp và khoản đất bổ sung.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Trong cơ cấu chi phí của một dự án bất động sản, chi phí đất thường là khoản lớn nhất và đến sớm nhất. Nó cũng là khoản khó phân bổ nhất: một thửa đất dự án được chia thành đường nội bộ, cây xanh, công trình công cộng, đất ở thấp tầng, khối chung cư nhiều tầng, mỗi phần có cách sử dụng và giá trị khác nhau. Phân bổ sai chi phí đất làm sai giá vốn, sai biên lợi nhuận từng sản phẩm, và trong một số trường hợp còn ảnh hưởng tới nghĩa vụ thuế."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết trình bày các nguyên tắc phân bổ chi phí đất cho từng sản phẩm từ góc độ quản trị dữ liệu. Cách hạch toán và cách xác định các khoản được trừ khi tính thuế cần theo quy định hiện hành và ý kiến của kiểm toán, tư vấn thuế."
+      },
+      {
+        "type": "h2",
+        "text": "Chi phí đất gồm những gì"
+      },
+      {
+        "type": "p",
+        "text": "Tùy hình thức giao đất, cho thuê đất và lịch sử của khu đất, chi phí đất của dự án có thể gồm tiền sử dụng đất hoặc tiền thuê đất nộp cho Nhà nước, chi phí bồi thường, hỗ trợ, tái định cư, chi phí nhận chuyển nhượng quyền sử dụng đất, và các chi phí liên quan như lệ phí, đo đạc. Luật Đất đai 2024 cùng các văn bản hướng dẫn quy định cách xác định nghĩa vụ tài chính về đất; với chủ đầu tư, điều quan trọng về vận hành là biết khoản nào đã chốt, khoản nào còn tạm tính và có thể thay đổi."
+      },
+      {
+        "type": "h2",
+        "text": "Bước một: xác định phần đất tạo ra sản phẩm"
+      },
+      {
+        "type": "p",
+        "text": "Không phải toàn bộ diện tích dự án tạo ra sản phẩm để bán. Trước khi phân bổ, cần tách diện tích dự án theo quy hoạch được duyệt thành các nhóm:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "land-use-split",
+          "kind": "tree",
+          "title": "Tách diện tích dự án trước khi phân bổ chi phí đất",
+          "caption": "Ví dụ cấu trúc theo quy hoạch được duyệt. Cách xử lý chi phí của phần đất không tạo sản phẩm bán cần kế toán trưởng quyết định và thống nhất với kiểm toán.",
+          "alt": "Sơ đồ cây: diện tích dự án chia thành đất tạo sản phẩm bán gồm đất ở thấp tầng, đất xây chung cư, đất thương mại; và đất không tạo sản phẩm bán gồm giao thông, cây xanh, công trình công cộng, phần bàn giao lại.",
+          "root": "Diện tích dự án",
+          "children": [
+            {
+              "label": "Đất tạo sản phẩm bán",
+              "children": [
+                "Đất ở thấp tầng",
+                "Đất xây chung cư",
+                "Đất thương mại, dịch vụ"
+              ]
+            },
+            {
+              "label": "Đất không tạo sản phẩm",
+              "children": [
+                "Giao thông nội bộ",
+                "Cây xanh, mặt nước",
+                "Công trình công cộng",
+                "Phần bàn giao lại"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Chi phí đất của phần không tạo sản phẩm bán, như đường nội bộ hay công viên phục vụ dự án, thường được coi là chi phí chung và phân bổ vào các sản phẩm bán được. Phần bàn giao lại cho Nhà nước hoặc phục vụ mục đích riêng có thể cần xử lý khác. Quyết định này nên có văn bản và được áp dụng từ đầu dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Bước hai: chọn cơ sở phân bổ theo loại sản phẩm"
+      },
+      {
+        "type": "p",
+        "text": "Cơ sở phân bổ phải phản ánh cách sản phẩm sử dụng đất:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đất nền, nhà phố, biệt thự: mỗi sản phẩm gắn với một lô đất cụ thể, nên phân bổ theo diện tích đất của lô, có thể kèm hệ số vị trí nếu doanh nghiệp chọn phân bổ theo giá trị.",
+          "Căn hộ chung cư: nhiều sản phẩm cùng sử dụng một khu đất, nên chi phí đất của khối được chia theo diện tích sàn của từng căn, không tính phần diện tích sử dụng chung.",
+          "Mặt bằng thương mại trong khối đế: tùy cách sở hữu và khai thác, có thể chia theo diện tích sàn như căn hộ hoặc theo hệ số riêng."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "allocation-basis",
+          "kind": "matrix",
+          "title": "Cơ sở phân bổ chi phí đất theo loại sản phẩm",
+          "caption": "Ví dụ định hướng. Doanh nghiệp cần chọn phương pháp, viết thành chính sách và áp dụng nhất quán; quy định thuế có thể có cách xác định riêng.",
+          "alt": "Ma trận ba loại sản phẩm: thấp tầng và đất nền phân bổ theo diện tích lô đất; căn hộ chung cư theo diện tích sàn căn hộ; thương mại khối đế theo diện tích sàn hoặc hệ số; cột dữ liệu cần có.",
+          "corner": "Loại sản phẩm",
+          "columns": [
+            "Cơ sở phân bổ",
+            "Dữ liệu cần có"
+          ],
+          "rows": [
+            {
+              "label": "Đất nền, thấp tầng",
+              "cells": [
+                "Diện tích lô đất",
+                "Số thửa, diện tích, mục đích"
+              ]
+            },
+            {
+              "label": "Căn hộ chung cư",
+              "cells": [
+                "Diện tích sàn căn hộ",
+                "Tổng sàn bán của khối"
+              ]
+            },
+            {
+              "label": "Thương mại khối đế",
+              "cells": [
+                "Sàn hoặc hệ số riêng",
+                "Cách sở hữu, khai thác"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Dự án hỗn hợp"
+      },
+      {
+        "type": "p",
+        "text": "Với dự án vừa có thấp tầng vừa có chung cư, cách làm phổ biến là phân bổ hai tầng: trước hết chia chi phí đất chung cho từng khu theo diện tích đất mà khu đó chiếm dụng, sau đó trong từng khu mới chia cho từng sản phẩm theo cơ sở phù hợp. Cách này tránh việc căn hộ tầng cao “gánh” chi phí đất của biệt thự hoặc ngược lại."
+      },
+      {
+        "type": "h2",
+        "text": "Khía cạnh thuế cần lưu ý"
+      },
+      {
+        "type": "p",
+        "text": "Trong thuế giá trị gia tăng đối với kinh doanh bất động sản, quy định cho phép trừ giá đất khi xác định giá tính thuế theo những điều kiện và cách tính nhất định, bao gồm cách xác định cho từng căn hộ trong nhà chung cư. Vì vậy, dữ liệu phân bổ chi phí đất cho từng sản phẩm không chỉ phục vụ kế toán quản trị mà còn có thể là đầu vào cho hóa đơn và kê khai. Doanh nghiệp cần tư vấn thuế xác nhận phương pháp phù hợp với quy định hiện hành và lưu đủ hồ sơ chứng minh."
+      },
+      {
+        "type": "h2",
+        "text": "Khi chi phí đất thay đổi sau khi đã bán"
+      },
+      {
+        "type": "p",
+        "text": "Chi phí đất không phải lúc nào cũng chốt trước khi bán. Nghĩa vụ tài chính về đất có thể được xác định lại, phát sinh khoản bổ sung, hoặc chi phí bồi thường của một phần diện tích hoàn tất muộn. Khi đó, phần chênh lệch phân bổ cho các sản phẩm đã bàn giao và đã ghi nhận giá vốn cần được xử lý theo chính sách kế toán, thường là ghi nhận ở kỳ phát sinh thay vì điều chỉnh lại các kỳ trước. Điều quan trọng về vận hành là hệ thống lưu được phiên bản của phép phân bổ: mỗi sản phẩm đã nhận bao nhiêu chi phí đất, theo phiên bản dự toán nào, tại thời điểm nào."
+      },
+      {
+        "type": "h2",
+        "text": "Dữ liệu là nền tảng"
+      },
+      {
+        "type": "p",
+        "text": "Mọi phương pháp phân bổ đều cần dữ liệu sạch: sổ thửa đất với diện tích, mục đích sử dụng và giấy tờ pháp lý; cấu trúc dự án đến từng khu, khối, tòa; danh sách sản phẩm với diện tích đất, diện tích sàn và loại sản phẩm. Chênh lệch giữa tổng diện tích trong sổ thửa và tổng diện tích theo danh sách sản phẩm là dấu hiệu cần rà soát trước khi phân bổ."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ đến đâu"
+      },
+      {
+        "type": "p",
+        "text": "LandCore không tự động phân bổ chi phí đất hay tính giá vốn. Phần LandCore hỗ trợ là dữ liệu nền: sổ thửa đất với số tờ, số thửa, diện tích, mục đích, thời hạn và giấy chứng nhận đính kèm, dữ liệu pháp lý được người thứ hai xác minh và phải xác minh lại khi sửa; cấu trúc dự án theo giai đoạn và cây phân khu, tòa; sản phẩm theo loại với chỉ tiêu diện tích; trường tuỳ chỉnh cho sản phẩm; ngân sách dự án theo mã chi phí có phiên bản; và Report Studio xuất danh sách sản phẩm với diện tích để làm đầu vào cho bảng phân bổ. Phương án đầu tư lưu chi phí đất dự kiến để đối chiếu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Căn hộ chung cư phân bổ chi phí đất theo cách nào?",
+        "a": "Thường theo diện tích sàn của từng căn trên tổng diện tích sàn bán của khối, không tính phần sử dụng chung; quy định thuế có thể có cách xác định riêng cần tư vấn thuế xác nhận."
+      },
+      {
+        "q": "Chi phí đất của đường nội bộ, công viên xử lý thế nào?",
+        "a": "Thường coi là chi phí chung phân bổ vào sản phẩm bán được; cách xử lý cụ thể cần kế toán trưởng quyết định và thống nhất với kiểm toán."
+      },
+      {
+        "q": "Tiền sử dụng đất bổ sung phát sinh sau khi đã bàn giao thì sao?",
+        "a": "Xử lý theo chính sách kế toán, thường ghi nhận ở kỳ phát sinh; cần lưu phiên bản phân bổ để biết mỗi sản phẩm đã nhận bao nhiêu chi phí đất."
+      }
+    ]
+  },
+  "en": {
+    "slug": "land-cost-allocation-property-units",
+    "title": "Allocating Land Costs to Individual Property Units",
+    "description": "How to allocate land use fees, land rent and compensation to each unit or plot: saleable land, the allocation basis, mixed-use projects and later land charges.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Land is usually the largest and earliest cost in a property project. It is also the hardest to allocate: a project site is split into internal roads, greenery, public facilities, low-rise plots and high-rise blocks, each used differently and worth differently. Wrong land allocation distorts cost of sales and unit margins and, in some cases, tax obligations."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out principles for allocating land costs to units from a data-management angle. Accounting treatment and tax deductions must follow current rules and the advice of your auditors and tax advisers."
+      },
+      {
+        "type": "h2",
+        "text": "What land cost includes"
+      },
+      {
+        "type": "p",
+        "text": "Depending on how the land was allocated or leased and its history, project land cost may include land use fees or land rent paid to the State, compensation, support and resettlement costs, the cost of acquiring land use rights, and related fees and surveys. The Land Law 2024 and implementing rules govern how land-related financial obligations are determined; operationally, the developer needs to know which amounts are final and which are provisional and may change."
+      },
+      {
+        "type": "h2",
+        "text": "Step one: identify land that creates products"
+      },
+      {
+        "type": "p",
+        "text": "Not all project land creates saleable products. Before allocating, split the site according to the approved plan:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "land-use-split",
+          "kind": "tree",
+          "title": "Splitting the site before allocating land cost",
+          "caption": "Example structure based on the approved plan. How to treat land that creates no saleable product should be decided by the chief accountant and agreed with the auditors.",
+          "alt": "Tree: project land splits into land creating saleable products (low-rise residential, apartment blocks, commercial) and land creating none (internal roads, greenery and water, public facilities, land returned).",
+          "root": "Project site",
+          "children": [
+            {
+              "label": "Creates products",
+              "children": [
+                "Low-rise residential",
+                "Apartment blocks",
+                "Commercial, services"
+              ]
+            },
+            {
+              "label": "Creates no products",
+              "children": [
+                "Internal roads",
+                "Greenery, water",
+                "Public facilities",
+                "Land returned"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Land cost for areas that create no saleable product but serve the project, such as internal roads or parks, is usually treated as common cost and allocated to saleable products. Land returned to the State or used for other purposes may need different treatment. Document the decision and apply it from the start."
+      },
+      {
+        "type": "h2",
+        "text": "Step two: choose the basis by product type"
+      },
+      {
+        "type": "p",
+        "text": "The basis should reflect how products use land:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Land plots, townhouses, villas: each product sits on a specific plot, so allocate by plot area, optionally with position coefficients if you allocate by value.",
+          "Apartments: many products share one site, so the block's land cost is divided by each unit's floor area, excluding common areas.",
+          "Podium retail: depending on ownership and use, by floor area like apartments or by a specific coefficient."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "allocation-basis",
+          "kind": "matrix",
+          "title": "Land cost allocation basis by product type",
+          "caption": "Indicative example. Choose a method, write it into policy and apply it consistently; tax rules may prescribe their own method.",
+          "alt": "Matrix of three product types: plots and low-rise by plot area; apartments by unit floor area; podium retail by floor area or coefficient; with the data each needs.",
+          "corner": "Product type",
+          "columns": [
+            "Allocation basis",
+            "Data needed"
+          ],
+          "rows": [
+            {
+              "label": "Plots, low-rise",
+              "cells": [
+                "Plot area",
+                "Parcel number, area, use"
+              ]
+            },
+            {
+              "label": "Apartments",
+              "cells": [
+                "Unit floor area",
+                "Block's saleable floor area"
+              ]
+            },
+            {
+              "label": "Podium retail",
+              "cells": [
+                "Floor area or coefficient",
+                "Ownership, use"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Mixed-use projects"
+      },
+      {
+        "type": "p",
+        "text": "For projects with both low-rise and apartments, a common approach is two-level allocation: first split common land cost between zones by the land each zone occupies, then within each zone allocate to products on the appropriate basis. This stops high-floor apartments carrying villa land cost or vice versa."
+      },
+      {
+        "type": "h2",
+        "text": "Tax considerations"
+      },
+      {
+        "type": "p",
+        "text": "For value added tax on real estate business, the rules allow the land price to be deducted when determining the taxable price under specific conditions and methods, including how to determine it for each apartment in a building. Unit-level land allocation data therefore serves not only management accounting but may also feed invoicing and tax filing. Have your tax adviser confirm a method consistent with current rules and keep the supporting records."
+      },
+      {
+        "type": "h2",
+        "text": "When land cost changes after sales"
+      },
+      {
+        "type": "p",
+        "text": "Land cost is not always final before sales. Land-related obligations may be reassessed, additional charges may arise, or compensation for part of the site may complete late. The difference attributable to units already handed over and expensed is treated under your accounting policy, typically recognised in the period it arises rather than restating prior periods. Operationally, keep versions of the allocation: how much land cost each unit received, under which budget version and when."
+      },
+      {
+        "type": "h2",
+        "text": "Data is the foundation"
+      },
+      {
+        "type": "p",
+        "text": "Every method needs clean data: a parcel register with area, land use and legal documents; the project structure down to zone, block and building; a product list with land area, floor area and type. A gap between total area in the parcel register and total area in the product list is a sign to review before allocating."
+      },
+      {
+        "type": "h2",
+        "text": "How far LandCore helps"
+      },
+      {
+        "type": "p",
+        "text": "LandCore does not allocate land cost or calculate cost of sales automatically. It supports the underlying data: a parcel register with sheet and parcel numbers, area, land use, term and attached certificate, with legal data verified by a second person and re-verified when edited; project structure by phase and a tree of subdivisions and buildings; products by type with area metrics; custom fields on products; versioned project budgets by cost code; and Report Studio exports of products with areas as input to an allocation schedule. Investment cases store expected land cost for comparison."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How is land cost allocated to apartments?",
+        "a": "Usually by each unit's floor area over the block's total saleable floor area, excluding common areas; tax rules may prescribe their own method, to be confirmed by your tax adviser."
+      },
+      {
+        "q": "What about land under internal roads and parks?",
+        "a": "It is usually common cost allocated to saleable products; the specific treatment should be set by the chief accountant and agreed with the auditors."
+      },
+      {
+        "q": "What if additional land charges arise after handover?",
+        "a": "Treat them under your accounting policy, typically in the period they arise, and keep allocation versions to know how much land cost each unit carried."
+      }
+    ]
+  }
+}

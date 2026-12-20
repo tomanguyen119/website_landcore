@@ -1,0 +1,442 @@
+{
+  "key": "off-plan-sales-process",
+  "published": "2026-06-03",
+  "topic": "real-estate-management",
+  "cover": "salesGate",
+  "modules": [
+    "sales",
+    "legal",
+    "finance"
+  ],
+  "related": [
+    "real-estate-business-law-2023",
+    "sales-gate-legal-readiness",
+    "construction-milestones-collection"
+  ],
+  "vi": {
+    "slug": "quy-trinh-ban-nha-o-hinh-thanh-trong-tuong-lai",
+    "title": "Bán nhà ở hình thành trong tương lai: quy trình 7 bước tuân thủ",
+    "description": "Quy trình bán nhà ở hình thành trong tương lai cho chủ đầu tư: đủ điều kiện mở bán, bảo lãnh, đặt cọc, hợp đồng, thu tiền theo tiến độ, bàn giao và cấp sổ.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Bán nhà ở hình thành trong tương lai là mô hình phổ biến nhất của các chủ đầu tư nhà ở tại Việt Nam: sản phẩm được bán khi dự án mới qua giai đoạn móng hoặc hạ tầng, và tiền của khách hàng trở thành một phần nguồn vốn xây dựng. Chính vì tiền đi trước sản phẩm, pháp luật đặt ra nhiều lớp bảo vệ người mua, và mỗi lớp lại tương ứng với một điểm kiểm soát trong vận hành của chủ đầu tư."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này không nhắc lại toàn bộ nội dung Luật Kinh doanh bất động sản 2023, mà sắp xếp các yêu cầu thành một quy trình vận hành bảy bước: mỗi bước ai chịu trách nhiệm, cần dữ liệu gì và dấu hiệu nào cho thấy bước đó chưa được kiểm soát. Nội dung mang tính tham khảo, không thay thế tư vấn pháp lý cho từng dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao bán hàng hình thành trong tương lai cần quy trình riêng?"
+      },
+      {
+        "type": "p",
+        "text": "Với nhà ở đã hoàn thành, người mua nhìn thấy sản phẩm và giao dịch thường kết thúc trong vài tuần. Với nhà ở hình thành trong tương lai, quan hệ giữa chủ đầu tư và khách hàng kéo dài từ một đến ba năm, đi qua nhiều mốc: đủ điều kiện mở bán, đặt cọc, ký hợp đồng, thanh toán nhiều đợt theo tiến độ xây dựng, bàn giao và cấp giấy chứng nhận. Ở mỗi mốc, một bộ phận khác nhau nắm dữ liệu: pháp chế giữ hồ sơ dự án, kinh doanh giữ giao dịch, tài chính giữ công nợ, ban dự án giữ tiến độ thi công."
+      },
+      {
+        "type": "p",
+        "text": "Rủi ro lớn nhất vì vậy không nằm ở một bước riêng lẻ mà ở chỗ nối giữa các bước. Một căn được nhận cọc khi phân khu chưa đủ điều kiện, một đợt thu được thông báo khi mốc xây dựng chưa được xác nhận, hay tổng tiền thu vượt trần trước bàn giao đều là lỗi nối, không phải lỗi của một cá nhân."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "off-plan-steps",
+          "kind": "flow",
+          "title": "Bảy bước bán nhà ở hình thành trong tương lai",
+          "caption": "Mỗi bước có một điều kiện đầu vào; bước sau chỉ bắt đầu khi điều kiện của bước trước đã được xác nhận.",
+          "alt": "Lưu đồ bảy bước rút gọn thành sáu ô: đủ điều kiện mở bán, bảo lãnh và công khai thông tin, giữ chỗ và đặt cọc, ký hợp đồng mua bán, thu tiền theo tiến độ, bàn giao và cấp giấy chứng nhận.",
+          "steps": [
+            {
+              "label": "Đủ điều kiện mở bán",
+              "detail": "Hồ sơ pháp lý đã xác minh"
+            },
+            {
+              "label": "Bảo lãnh, công khai",
+              "detail": "Trước khi bán"
+            },
+            {
+              "label": "Giữ chỗ, đặt cọc",
+              "detail": "Cọc trong trần cho phép"
+            },
+            {
+              "label": "Ký hợp đồng",
+              "detail": "Từ mẫu đã duyệt"
+            },
+            {
+              "label": "Thu theo tiến độ",
+              "detail": "Mốc xây dựng đã xác nhận"
+            },
+            {
+              "label": "Bàn giao, cấp sổ",
+              "detail": "Đợt cuối khi có sổ"
+            }
+          ],
+          "highlight": 0
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Bước 1–2: Đủ điều kiện mở bán, bảo lãnh và công khai thông tin"
+      },
+      {
+        "type": "p",
+        "text": "Theo Luật Kinh doanh bất động sản 2023, nhà ở hình thành trong tương lai chỉ được đưa vào kinh doanh khi có đủ hồ sơ pháp lý về đất, dự án, thiết kế, giấy phép xây dựng (khi thuộc diện phải có), đã nghiệm thu hạ tầng hoặc phần móng theo quy định, và có văn bản của cơ quan quản lý nhà ở cấp tỉnh xác nhận đủ điều kiện được bán. Chủ đầu tư nhà ở còn phải có bảo lãnh của ngân hàng thương mại cho nghĩa vụ tài chính đối với bên mua, và công khai thông tin về dự án theo quy định."
+      },
+      {
+        "type": "p",
+        "text": "Về vận hành, nên biến các yêu cầu trên thành một danh mục điều kiện theo từng phân khu hoặc từng tòa, không phải cho cả dự án. Mỗi giấy tờ có số hiệu, cơ quan cấp, ngày hiệu lực, tệp đính kèm và được một người thứ hai xác minh. Quyết định mở bán là một quyết định có phê duyệt, dựa trên danh mục đã đủ, chứ không phải một email thông báo của phòng kinh doanh."
+      },
+      {
+        "type": "h3",
+        "text": "Dấu hiệu bước này chưa được kiểm soát"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đại lý nhận được bảng giá trước khi pháp chế xác nhận phân khu đủ điều kiện.",
+          "Không ai trả lời nhanh được tòa nào đã có văn bản xác nhận đủ điều kiện bán.",
+          "Giấy tờ quan trọng chỉ nằm trong thư mục chung, không có người xác minh và ngày hết hạn."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Bước 3: Giữ chỗ và đặt cọc trong giới hạn luật cho phép"
+      },
+      {
+        "type": "p",
+        "text": "Luật Kinh doanh bất động sản 2023 chỉ cho phép thu tiền đặt cọc khi nhà ở đã đủ điều kiện đưa vào kinh doanh; tiền đặt cọc không quá 5% giá bán và thỏa thuận đặt cọc phải ghi rõ giá bán. Điều này khiến các hình thức “giữ chỗ có thu tiền” trước khi đủ điều kiện trở thành vùng rủi ro cần pháp chế xem xét rất kỹ."
+      },
+      {
+        "type": "p",
+        "text": "Cách an toàn là tách hai khái niệm. Giữ chỗ là thao tác nội bộ có thời hạn để tránh bán trùng căn, không gắn với dòng tiền. Đặt cọc chỉ được tạo khi cổng bán hàng của phân khu đã mở ở mức cho phép nhận cọc, số tiền cọc tính theo quy tắc của dự án và được kiểm tra với trần 5%."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 4: Hợp đồng mua bán và lịch thanh toán"
+      },
+      {
+        "type": "p",
+        "text": "Hợp đồng mua bán nhà ở hình thành trong tương lai phải tuân theo nội dung bắt buộc của pháp luật và các mẫu chủ đầu tư đã chuẩn hóa. Hai điểm vận hành quan trọng nhất là: hợp đồng được soạn từ dữ liệu giao dịch đã chốt (căn, giá, chính sách, bên mua) thay vì gõ lại; và lịch thanh toán trong hợp đồng phải tuân thủ trần thu tiền."
+      },
+      {
+        "type": "p",
+        "text": "Theo Luật Kinh doanh bất động sản 2023, lần thanh toán đầu tiên không quá 30% giá trị hợp đồng kể cả tiền đặt cọc, các lần tiếp theo phải phù hợp với tiến độ xây dựng, tổng số tiền thu trước khi bàn giao không quá 70% giá trị hợp đồng (50% nếu bên bán là doanh nghiệp có vốn đầu tư nước ngoài), và không quá 95% khi bên mua chưa được cấp giấy chứng nhận."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "off-plan-owners",
+          "kind": "matrix",
+          "title": "Ai giữ dữ liệu ở từng bước",
+          "caption": "Mỗi bước có một bộ phận chịu trách nhiệm chính và một người thứ hai xác nhận; dữ liệu đi tiếp sang bước sau thay vì được nhập lại.",
+          "alt": "Bảng: đủ điều kiện mở bán do pháp chế, ban điều hành duyệt; đặt cọc do kinh doanh, kế toán xác nhận tiền; hợp đồng do kinh doanh, pháp chế rà soát; thu theo tiến độ do ban dự án báo mốc, người thứ hai xác nhận.",
+          "corner": "Bước",
+          "columns": [
+            "Chịu trách nhiệm",
+            "Người xác nhận"
+          ],
+          "rows": [
+            {
+              "label": "Đủ điều kiện mở bán",
+              "cells": [
+                "Pháp chế",
+                "Ban điều hành duyệt"
+              ]
+            },
+            {
+              "label": "Đặt cọc",
+              "cells": [
+                "Kinh doanh",
+                "Kế toán xác nhận tiền"
+              ]
+            },
+            {
+              "label": "Hợp đồng mua bán",
+              "cells": [
+                "Kinh doanh",
+                "Pháp chế rà soát"
+              ]
+            },
+            {
+              "label": "Thu theo tiến độ",
+              "cells": [
+                "Ban dự án báo mốc",
+                "Người thứ hai xác nhận"
+              ]
+            },
+            {
+              "label": "Bàn giao",
+              "cells": [
+                "Ban bàn giao",
+                "Kiểm tra điều kiện 4 mắt"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Bước 5: Thu tiền theo tiến độ xây dựng"
+      },
+      {
+        "type": "p",
+        "text": "Đây là bước kéo dài nhất và dễ sai nhất. Đợt thanh toán gắn với mốc xây dựng, ví dụ hoàn thành sàn tầng 10 hoặc cất nóc, chỉ nên đến hạn khi mốc đó đã được ban dự án báo cáo kèm biên bản và được một người thứ hai xác nhận. Nếu kế toán tự đặt ngày đến hạn theo kế hoạch, khách hàng có thể nhận thông báo thu tiền cho một mốc chưa đạt, và đó là nguồn khiếu nại phổ biến."
+      },
+      {
+        "type": "p",
+        "text": "Song song, mỗi phiếu thu cần được kiểm tra với trần lũy kế của hợp đồng. Khi khách xin thanh toán sớm hoặc đổi phương thức thanh toán, lịch mới cũng phải được kiểm tra lại với trần, tính cả số tiền đã thu."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 6–7: Bàn giao và cấp giấy chứng nhận"
+      },
+      {
+        "type": "p",
+        "text": "Bàn giao chỉ nên thực hiện khi căn đủ điều kiện về kỹ thuật, nghĩa vụ tài chính đến thời điểm bàn giao và các điều kiện khác theo hợp đồng. Sau bàn giao, phần còn lại của giá trị hợp đồng (thường tối thiểu 5%) chỉ được thu khi bên mua được cấp giấy chứng nhận. Vì vậy, trạng thái pháp lý của từng căn sau bàn giao cần được theo dõi riêng, để đợt thu cuối không bị phát hành sớm và để khách hàng biết hồ sơ của mình đang ở đâu."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ quy trình bán hình thành trong tương lai như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore quản lý giấy tờ pháp lý theo dự án và phân khu với xác minh bốn mắt, và cổng bán hàng theo phân khu với bốn mức Đóng, Giữ chỗ, Đặt cọc, Ký hợp đồng; bán hàng và hợp đồng bị chặn khi cổng chưa đủ mức. Giữ chỗ được tuần tự hóa để chống bán trùng, đặt cọc chỉ tạo được khi cổng mở ở mức đặt cọc. Phương thức thanh toán có đợt theo mốc và kiểm tra trần thu tiền theo quy tắc doanh nghiệp cấu hình. Mốc tiến độ do công trường báo cáo và người thứ hai xác nhận mới làm đến hạn đợt thu. Phiếu thu do một người ghi, người khác xác nhận; bàn giao có kiểm tra điều kiện bốn mắt và chiều trạng thái Pháp lý trên từng căn."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chủ đầu tư được thu tối đa bao nhiêu trước khi bàn giao?",
+        "a": "Theo Luật Kinh doanh bất động sản 2023, tổng số tiền thu trước bàn giao không quá 70% giá trị hợp đồng, hoặc 50% nếu bên bán là doanh nghiệp có vốn đầu tư nước ngoài. Pháp chế nên xác nhận cách áp dụng cho từng dự án."
+      },
+      {
+        "q": "Có được nhận tiền giữ chỗ trước khi dự án đủ điều kiện bán không?",
+        "a": "Luật chỉ cho phép thu tiền đặt cọc khi nhà ở đã đủ điều kiện đưa vào kinh doanh. Mọi hình thức thu tiền trước thời điểm này cần pháp chế đánh giá cẩn thận; cách an toàn là giữ chỗ không gắn với dòng tiền."
+      },
+      {
+        "q": "Vì sao nên quản lý điều kiện mở bán theo phân khu thay vì theo dự án?",
+        "a": "Các tòa hoặc phân khu thường đủ điều kiện ở những thời điểm khác nhau. Quản lý theo phân khu giúp mở bán đúng phạm vi, không vô tình nhận cọc cho tòa chưa có văn bản xác nhận."
+      },
+      {
+        "q": "Đợt thu theo mốc xây dựng nên đến hạn khi nào?",
+        "a": "Khi mốc đã được báo cáo kèm biên bản và được một người thứ hai xác nhận, không phải theo ngày kế hoạch. Cách làm này giảm khiếu nại vì thông báo thu tiền sớm hơn tiến độ thực tế."
+      }
+    ]
+  },
+  "en": {
+    "slug": "off-plan-housing-sales-process-vietnam",
+    "title": "Selling Off-Plan Housing in Vietnam: A 7-Step Compliant Process",
+    "description": "The off-plan housing sales process for Vietnamese developers: eligibility, bank guarantee, deposits, contracts, progress-based collection, handover and title.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Selling housing before it is built is the dominant model for residential developers in Vietnam: units are sold once a project has passed its foundation or infrastructure stage, and buyers' money becomes part of the construction funding. Because the money arrives before the product, the law adds several layers of buyer protection, and each layer maps to a control point in the developer's operations."
+      },
+      {
+        "type": "p",
+        "text": "This article does not restate the whole 2023 Law on Real Estate Business. Instead, it arranges the requirements into a seven-step operating process: who owns each step, what data it needs and which signs show the step is not under control. It is for reference only and does not replace legal advice for a specific project."
+      },
+      {
+        "type": "h2",
+        "text": "Why off-plan sales need their own process"
+      },
+      {
+        "type": "p",
+        "text": "With completed housing, buyers see the product and the deal usually closes within weeks. With off-plan housing, the relationship lasts one to three years and passes through many milestones: eligibility for sale, deposit, contract, several installments tied to construction, handover and title certificate. At each milestone a different department holds the data: legal holds project files, sales holds the deal, finance holds receivables and the project team holds construction progress."
+      },
+      {
+        "type": "p",
+        "text": "The biggest risk is therefore not inside one step but at the joins between steps. A deposit taken while a zone is not yet eligible, an installment called before the construction milestone is confirmed, or total collections above the pre-handover cap are all joining errors rather than individual mistakes."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "off-plan-steps",
+          "kind": "flow",
+          "title": "Seven steps of selling off-plan housing",
+          "caption": "Each step has an entry condition; the next step starts only when the previous step's condition has been confirmed.",
+          "alt": "Flow of the seven steps condensed into six boxes: eligible for sale, guarantee and disclosure, hold and deposit, sale contract, progress-based collection, handover and title certificate.",
+          "steps": [
+            {
+              "label": "Eligible for sale",
+              "detail": "Legal files verified"
+            },
+            {
+              "label": "Guarantee, disclosure",
+              "detail": "Before selling"
+            },
+            {
+              "label": "Hold and deposit",
+              "detail": "Deposit within the cap"
+            },
+            {
+              "label": "Sign the contract",
+              "detail": "From an approved template"
+            },
+            {
+              "label": "Collect by progress",
+              "detail": "Milestone confirmed"
+            },
+            {
+              "label": "Handover and title",
+              "detail": "Last call on title"
+            }
+          ],
+          "highlight": 0
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Steps 1–2: Eligibility, guarantee and disclosure"
+      },
+      {
+        "type": "p",
+        "text": "Under the 2023 Law on Real Estate Business, off-plan housing may only be put on sale once the land, project, design and building permit files (where required) are in place, the infrastructure or foundations have been accepted as required, and the provincial housing authority has confirmed in writing that the housing is eligible for sale. Housing developers also need a commercial bank guarantee for their financial obligations to buyers and must publish project information as required."
+      },
+      {
+        "type": "p",
+        "text": "Operationally, turn these requirements into a checklist per zone or tower rather than per project. Each document has a number, issuing body, effective date, attachment and is verified by a second person. The decision to open sales is an approved decision based on a complete checklist, not an email from the sales team."
+      },
+      {
+        "type": "h3",
+        "text": "Signs this step is not under control"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Agencies receive price lists before legal confirms the zone is eligible.",
+          "Nobody can quickly say which towers have written confirmation of eligibility.",
+          "Key documents sit in a shared folder with no verifier and no expiry date."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Step 3: Holds and deposits within legal limits"
+      },
+      {
+        "type": "p",
+        "text": "The 2023 law only allows deposits once the housing is eligible for sale; the deposit may not exceed 5% of the sale price and the deposit agreement must state the price. That makes any paid \"booking\" before eligibility a risk area that legal should review carefully."
+      },
+      {
+        "type": "p",
+        "text": "The safe approach is to separate two ideas. A hold is an internal, time-limited step to prevent double-selling and carries no money. A deposit can only be created once the zone's sales gate is open at the deposit level, with the amount calculated from the project rule and checked against the 5% cap."
+      },
+      {
+        "type": "h2",
+        "text": "Step 4: The sale contract and payment schedule"
+      },
+      {
+        "type": "p",
+        "text": "Off-plan sale contracts must contain the mandatory content set by law and follow the developer's standard templates. Two operating points matter most: the contract is generated from the confirmed deal data (unit, price, policy, buyer) rather than retyped, and the payment schedule respects the collection caps."
+      },
+      {
+        "type": "p",
+        "text": "Under the 2023 law, the first payment may not exceed 30% of the contract value including the deposit, later payments must match construction progress, total collections before handover may not exceed 70% of the contract value (50% for a foreign-invested seller), and no more than 95% may be collected before the buyer receives the certificate."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "off-plan-owners",
+          "kind": "matrix",
+          "title": "Who owns the data at each step",
+          "caption": "Each step has a lead department and a second person who confirms; data flows into the next step instead of being re-entered.",
+          "alt": "Table: eligibility owned by legal, approved by management; deposit by sales, money confirmed by accounting; contract by sales, reviewed by legal; progress collection reported by the project team, confirmed by a second person.",
+          "corner": "Step",
+          "columns": [
+            "Owner",
+            "Confirmer"
+          ],
+          "rows": [
+            {
+              "label": "Eligible for sale",
+              "cells": [
+                "Legal",
+                "Management approves"
+              ]
+            },
+            {
+              "label": "Deposit",
+              "cells": [
+                "Sales",
+                "Accounting confirms cash"
+              ]
+            },
+            {
+              "label": "Sale contract",
+              "cells": [
+                "Sales",
+                "Legal reviews"
+              ]
+            },
+            {
+              "label": "Collect by progress",
+              "cells": [
+                "Project team reports",
+                "Second person confirms"
+              ]
+            },
+            {
+              "label": "Handover",
+              "cells": [
+                "Handover team",
+                "Four-eyes eligibility"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Step 5: Collecting by construction progress"
+      },
+      {
+        "type": "p",
+        "text": "This is the longest step and the easiest to get wrong. An installment tied to a construction milestone, such as completing the tenth-floor slab or topping out, should only fall due once the project team has reported the milestone with minutes and a second person has confirmed it. If accounting sets due dates from the plan, buyers may receive a payment call for a milestone not yet reached, a common source of complaints."
+      },
+      {
+        "type": "p",
+        "text": "Each receipt should also be checked against the contract's cumulative cap. When a buyer asks to pay early or change payment method, the new schedule must be rechecked against the caps, including money already collected."
+      },
+      {
+        "type": "h2",
+        "text": "Steps 6–7: Handover and title certificate"
+      },
+      {
+        "type": "p",
+        "text": "Handover should only happen when the unit is technically ready, the buyer's obligations up to handover are met and other contract conditions are satisfied. After handover, the remaining part of the contract value (usually at least 5%) may only be collected once the buyer receives the certificate. The legal status of each unit after handover therefore needs its own tracking, so the final call is not issued early and buyers know where their file stands."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports off-plan sales"
+      },
+      {
+        "type": "p",
+        "text": "LandCore manages legal documents per project and zone with four-eyes verification, and a sales gate per zone with four levels: Closed, Hold, Deposit and Contract; sales and contracts are blocked until the gate reaches the right level. Holds are serialised to prevent double-selling, and deposits can only be created when the gate is open at the deposit level. Payment methods support milestone installments and check collection caps using rules the company configures. Construction milestones reported by the site and confirmed by a second person make the related installments due. Receipts are recorded by one person and confirmed by another; handover includes four-eyes eligibility checks, and each unit carries a Legal status dimension."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How much can a developer collect before handover?",
+        "a": "Under the 2023 Law on Real Estate Business, no more than 70% of the contract value before handover, or 50% for a foreign-invested seller. Have legal confirm how it applies to each project."
+      },
+      {
+        "q": "Can money be collected for bookings before the project is eligible?",
+        "a": "The law only allows deposits once the housing is eligible for sale. Any collection before that point needs careful legal review; the safe approach is a hold with no money attached."
+      },
+      {
+        "q": "Why manage eligibility per zone rather than per project?",
+        "a": "Towers and zones often become eligible at different times. Managing per zone lets you open exactly the right scope and avoid deposits for towers without written confirmation."
+      },
+      {
+        "q": "When should a construction-linked installment fall due?",
+        "a": "When the milestone has been reported with minutes and confirmed by a second person, not on the planned date. This reduces complaints about payment calls ahead of real progress."
+      }
+    ]
+  }
+}

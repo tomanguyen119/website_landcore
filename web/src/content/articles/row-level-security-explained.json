@@ -1,0 +1,304 @@
+{
+ "key": "row-level-security-explained",
+ "published": "2026-09-07",
+ "topic": "real-estate-technology",
+ "cover": "roles",
+ "modules": [
+  "administration",
+  "crm",
+  "finance"
+ ],
+ "related": [
+  "role-based-access-real-estate",
+  "audit-trail-real-estate",
+  "personal-data-protection-real-estate"
+ ],
+ "vi": {
+  "slug": "row-level-security-la-gi-bao-ve-du-lieu-phap-nhan",
+  "title": "Row-level security là gì và vì sao quan trọng với dữ liệu BĐS",
+  "description": "Row-level security trong cơ sở dữ liệu là gì: ngữ cảnh phiên, điều kiện lọc và chặn ghi, tách tài khoản cơ sở dữ liệu, cách kiểm thử và những giới hạn cần biết.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Khi đánh giá phần mềm quản trị cho một tập đoàn bất động sản nhiều pháp nhân, bộ phận CNTT thường hỏi: “Dữ liệu của công ty dự án A có bị lộ sang công ty B không?”. Câu trả lời “ứng dụng đã phân quyền” chỉ đúng một nửa. Nửa còn lại nằm ở cơ sở dữ liệu, và kỹ thuật được dùng ở đó có tên là row-level security, viết tắt RLS."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này giải thích RLS bằng ngôn ngữ không chuyên: nó hoạt động thế nào, vì sao là lớp bảo vệ cần có chứ không phải tùy chọn, cách kiểm tra một nhà cung cấp có làm đúng không, và những giới hạn mà RLS không giải quyết thay cho phân quyền ứng dụng."
+   },
+   {
+    "type": "h2",
+    "text": "Vấn đề RLS giải quyết"
+   },
+   {
+    "type": "p",
+    "text": "Trong hầu hết phần mềm, dữ liệu của mọi pháp nhân nằm chung trong các bảng: một bảng khách hàng, một bảng hợp đồng, một bảng phiếu thu. Việc tách bạch phụ thuộc vào điều kiện lọc mà lập trình viên viết vào từng truy vấn. Một hệ thống ERP có hàng nghìn truy vấn; chỉ cần một báo cáo mới quên điều kiện, hoặc một lỗi cho phép người dùng đổi mã bản ghi trên đường dẫn, là dữ liệu của pháp nhân khác hiện ra."
+   },
+   {
+    "type": "p",
+    "text": "RLS chuyển trách nhiệm lọc từ từng truy vấn xuống chính cơ sở dữ liệu. Cơ sở dữ liệu được khai báo một chính sách: với mỗi bảng, chỉ trả về những dòng thuộc doanh nghiệp và pháp nhân của phiên làm việc hiện tại. Truy vấn có quên lọc thì cơ sở dữ liệu vẫn lọc."
+   },
+   {
+    "type": "h2",
+    "text": "RLS hoạt động như thế nào"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "rls-request",
+     "kind": "flow",
+     "title": "Đường đi của một truy vấn khi có row-level security",
+     "caption": "Ngữ cảnh được ứng dụng đặt một lần cho mỗi kết nối và không sửa được trong phiên; điều kiện lọc và chặn ghi do cơ sở dữ liệu áp dụng cho mọi truy vấn.",
+     "alt": "Sơ đồ năm bước: người dùng đăng nhập, ứng dụng kiểm tra quyền, đặt ngữ cảnh phiên chỉ đọc gồm doanh nghiệp và pháp nhân, cơ sở dữ liệu áp điều kiện lọc và chặn ghi, chỉ dòng hợp lệ được trả về.",
+     "highlight": 3,
+     "steps": [
+      {
+       "label": "Người dùng đăng nhập",
+       "detail": "Doanh nghiệp, pháp nhân được gán"
+      },
+      {
+       "label": "Ứng dụng kiểm quyền",
+       "detail": "Quyền chức năng, phạm vi dự án"
+      },
+      {
+       "label": "Đặt ngữ cảnh phiên",
+       "detail": "Chỉ đọc, không đổi được trong phiên"
+      },
+      {
+       "label": "Cơ sở dữ liệu lọc",
+       "detail": "Điều kiện lọc và chặn ghi trên mọi bảng"
+      },
+      {
+       "label": "Trả kết quả",
+       "detail": "Chỉ dòng thuộc ngữ cảnh"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Ngữ cảnh phiên"
+   },
+   {
+    "type": "p",
+    "text": "Khi ứng dụng mở kết nối cho một yêu cầu, nó ghi vào ngữ cảnh phiên của cơ sở dữ liệu các giá trị như mã doanh nghiệp, các pháp nhân người dùng được phép. Điểm then chốt: ngữ cảnh này được đặt ở chế độ chỉ đọc, nên kể cả khi có lỗi chèn câu lệnh, kẻ tấn công cũng không đổi được sang pháp nhân khác trong cùng phiên."
+   },
+   {
+    "type": "h3",
+    "text": "Điều kiện lọc và điều kiện chặn"
+   },
+   {
+    "type": "p",
+    "text": "Chính sách gồm hai loại điều kiện. Điều kiện lọc ẩn những dòng không thuộc ngữ cảnh khỏi mọi câu lệnh đọc, sửa, xóa. Điều kiện chặn ngăn việc ghi một dòng mới, hoặc sửa một dòng, sao cho nó thuộc về pháp nhân ngoài ngữ cảnh. Thiếu điều kiện chặn, một lỗi ứng dụng có thể “đẩy” dữ liệu sang công ty khác."
+   },
+   {
+    "type": "h2",
+    "text": "Tách tài khoản cơ sở dữ liệu"
+   },
+   {
+    "type": "p",
+    "text": "RLS chỉ hiệu quả khi ứng dụng kết nối bằng tài khoản không có quyền vượt qua chính sách. Nếu ứng dụng dùng tài khoản quản trị cơ sở dữ liệu cho tiện, mọi chính sách đều vô nghĩa. Một thiết kế đúng tách ít nhất bốn tài khoản:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tài khoản chạy ứng dụng: chỉ đọc ghi dữ liệu, không sửa cấu trúc bảng, luôn chịu RLS.",
+     "Tài khoản việc nền: chỉ bỏ qua lọc cho những việc hệ thống được đánh dấu rõ, ví dụ quét giữ chỗ hết hạn trên toàn hệ thống.",
+     "Tài khoản nâng cấp cấu trúc: có quyền cao nhưng chỉ dùng khi nâng cấp phiên bản, không dùng khi vận hành.",
+     "Tài khoản sao lưu: sao lưu được nhưng không đọc dữ liệu nghiệp vụ."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Hệ thống tốt còn tự kiểm tra: nếu tài khoản chạy ứng dụng bị cấp thừa quyền, trạng thái sức khỏe phải báo cấu hình sai để đơn vị vận hành sửa ngay."
+   },
+   {
+    "type": "h2",
+    "text": "Kiểm tra nhà cung cấp có làm đúng không"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Hỏi chính sách RLS áp dụng cho những bảng nào, theo những cột nào, có cả điều kiện chặn ghi không.",
+     "Hỏi ứng dụng kết nối bằng tài khoản nào, tài khoản đó có quyền quản trị không.",
+     "Trong kiểm thử, dùng tài khoản pháp nhân A gọi trực tiếp mã bản ghi của pháp nhân B: kết quả phải là “không tìm thấy”.",
+     "Thử tạo bản ghi gắn pháp nhân B khi đang ở ngữ cảnh pháp nhân A: phải bị từ chối.",
+     "Hỏi bộ kiểm thử tự động có kịch bản cách ly giữa doanh nghiệp và pháp nhân hay không."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Những gì RLS không làm thay"
+   },
+   {
+    "type": "p",
+    "text": "RLS trả lời câu hỏi “dòng này thuộc ai”, không trả lời “người này được làm gì”. Quyền chức năng như ai được duyệt chiết khấu, ai được xác nhận phiếu thu, phạm vi theo dự án trong một pháp nhân, nguyên tắc người lập khác người duyệt vẫn do ứng dụng kiểm tra phía máy chủ. RLS cũng không thay cho mã hóa thông tin cá nhân: người có quyền hợp lệ trong pháp nhân vẫn đọc được dữ liệu, nên các trường nhạy cảm cần thêm lớp mã hóa và quyền xem riêng. Về hiệu năng, các cột dùng trong điều kiện lọc cần được đánh chỉ mục phù hợp để chính sách không làm chậm truy vấn."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore dùng row-level security như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Cách ly doanh nghiệp và pháp nhân bằng row-level security của SQL Server; ngữ cảnh phiên được đặt chỉ đọc cho mỗi kết nối.",
+     "Trên SQL Server 2014, cơ chế được mô phỏng bằng view có WITH CHECK OPTION trên bảng ẩn với cùng hàm điều kiện và cùng bảo đảm cách ly; toàn bộ kiểm thử chạy ở cả hai chế độ.",
+     "Bốn tài khoản cơ sở dữ liệu tách quyền: chạy ứng dụng, việc nền, nâng cấp cấu trúc, sao lưu; kiểm tra sẵn sàng báo cấu hình sai khi tài khoản chạy ứng dụng thừa quyền.",
+     "Quyền chức năng, phạm vi dự án và tách nhiệm vụ được kiểm tra phía máy chủ, mặc định từ chối; thông tin cá nhân khách hàng mã hóa AES-GCM thêm một lớp.",
+     "Danh mục kiểm thử xâm nhập theo OWASP ASVS gợi ý kịch bản: token doanh nghiệp A đọc mã bản ghi doanh nghiệp B phải nhận kết quả không tìm thấy."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Có RLS rồi thì còn cần phân quyền trong ứng dụng không?",
+    "a": "Có. RLS phân tách dữ liệu theo doanh nghiệp và pháp nhân; quyền thao tác, phạm vi dự án và nguyên tắc bốn mắt vẫn do ứng dụng kiểm tra."
+   },
+   {
+    "q": "RLS có làm hệ thống chậm đi không?",
+    "a": "Có chi phí nhỏ cho mỗi truy vấn. Với chỉ mục phù hợp trên các cột dùng để lọc, ảnh hưởng thường không đáng kể so với lợi ích an toàn."
+   },
+   {
+    "q": "Phiên bản SQL Server cũ có dùng được RLS không?",
+    "a": "RLS gốc có từ SQL Server 2016. LandCore mô phỏng cơ chế tương đương trên SQL Server 2014 bằng view có kiểm tra điều kiện, với cùng bảo đảm cách ly."
+   }
+  ]
+ },
+ "en": {
+  "slug": "row-level-security-explained",
+  "title": "Row-level security explained for real estate data",
+  "description": "Row-level security in plain terms: session context, filter and block predicates, separate database logins, how to test a vendor, and what it does not replace.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "When evaluating management software for a multi-entity real estate group, IT usually asks whether project company A's data can leak to company B. “The application has permissions” is only half an answer. The other half lives in the database, in a technique called row-level security, or RLS."
+   },
+   {
+    "type": "p",
+    "text": "This article explains RLS in non-specialist terms: how it works, why it is a necessary layer rather than an option, how to check that a vendor does it properly, and what it does not do for you."
+   },
+   {
+    "type": "h2",
+    "text": "The problem RLS solves"
+   },
+   {
+    "type": "p",
+    "text": "In most software every entity's data shares the same tables: one customers table, one contracts table, one receipts table. Separation depends on the filter a developer writes into each query. An ERP has thousands of queries; one new report that forgets the filter, or a bug that lets a user change a record id in the address, and another entity's data appears. RLS moves filtering into the database itself: each table gets a policy that returns only rows belonging to the current session's company and legal entity, even when a query forgets to filter."
+   },
+   {
+    "type": "h2",
+    "text": "How RLS works"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "rls-request",
+     "kind": "flow",
+     "title": "The path of a query under row-level security",
+     "caption": "The application sets context once per connection and it cannot change within the session; filter and block predicates are applied by the database to every query.",
+     "alt": "Five steps: user signs in, application checks permissions, sets a read-only session context with tenant and legal entity, the database applies filter and block predicates, only valid rows are returned.",
+     "highlight": 3,
+     "steps": [
+      {
+       "label": "User signs in",
+       "detail": "Assigned tenant and legal entities"
+      },
+      {
+       "label": "Application checks",
+       "detail": "Functional permissions, project scope"
+      },
+      {
+       "label": "Session context set",
+       "detail": "Read-only for the session"
+      },
+      {
+       "label": "Database filters",
+       "detail": "Filter and block predicates on every table"
+      },
+      {
+       "label": "Results returned",
+       "detail": "Only rows in context"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "When the application opens a connection for a request it writes the tenant id and permitted legal entities into the database session context, in read-only mode, so even an injected statement cannot switch to another entity mid-session. The policy has two kinds of predicate. Filter predicates hide out-of-context rows from every read, update and delete. Block predicates stop inserting or updating a row so that it belongs to an entity outside the context; without them an application bug could push data into another company."
+   },
+   {
+    "type": "h2",
+    "text": "Separate database logins"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Runtime login: reads and writes data, cannot change the schema, always subject to RLS.",
+     "Background job login: bypasses filtering only for explicitly marked system jobs, such as expiring holds across the system.",
+     "Migration login: high privileges, used only during upgrades.",
+     "Backup login: can back up but cannot read business data."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "RLS only works if the application connects with a login that cannot bypass the policy; an application running as database administrator makes every policy meaningless. A good system also checks itself and reports a misconfiguration if the runtime login has excess rights."
+   },
+   {
+    "type": "h2",
+    "text": "Checking a vendor"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Which tables carry RLS policies, on which columns, and are there block predicates for writes?",
+     "Which login does the application use, and does it have admin rights?",
+     "In testing, call a record id of entity B while signed in to entity A: the answer must be “not found”.",
+     "Try to create a record for entity B while in entity A's context: it must be refused.",
+     "Does the automated test suite include tenant and entity isolation cases?"
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "What RLS does not replace"
+   },
+   {
+    "type": "p",
+    "text": "RLS answers “whose row is this”, not “what may this person do”. Who may approve discounts or confirm receipts, project scope within an entity and maker-checker rules are still checked by the application on the server. RLS does not replace encryption of personal data either: legitimate users in the entity can still read rows, so sensitive fields need encryption and a separate view permission. Columns used in predicates need suitable indexes so policies do not slow queries down."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore uses row-level security"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tenant and legal entity isolation with SQL Server row-level security; session context set read-only per connection.",
+     "On SQL Server 2014 the mechanism is emulated with WITH CHECK OPTION views over hidden tables, using the same predicate functions and isolation guarantees; the full test suite runs in both modes.",
+     "Four separated database logins: runtime, worker, migrator and backup; the readiness check reports a misconfiguration if the runtime login has excess rights.",
+     "Functional permissions, project scope and segregation of duties are checked server-side, deny by default; customer PII adds AES-GCM encryption on top.",
+     "The OWASP ASVS penetration test checklist includes the case of a tenant A token reading a tenant B record id, which must return not found."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "With RLS, do we still need application permissions?",
+    "a": "Yes. RLS separates data by tenant and entity; action permissions, project scope and four-eyes rules are still enforced by the application."
+   },
+   {
+    "q": "Does RLS slow the system down?",
+    "a": "It adds a small cost per query. With suitable indexes on the filtered columns the impact is usually negligible compared with the safety gained."
+   },
+   {
+    "q": "Can older SQL Server versions use RLS?",
+    "a": "Native RLS arrived in SQL Server 2016. LandCore emulates an equivalent mechanism on SQL Server 2014 with checked views and the same isolation guarantees."
+   }
+  ]
+ }
+}

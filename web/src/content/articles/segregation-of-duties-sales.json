@@ -1,0 +1,450 @@
+{
+  "key": "segregation-of-duties-sales",
+  "published": "2026-10-22",
+  "topic": "real-estate-management",
+  "cover": "roles",
+  "modules": [
+    "administration",
+    "sales",
+    "finance"
+  ],
+  "related": [
+    "role-based-access-real-estate",
+    "signing-authority-two-person",
+    "approval-workflow-design"
+  ],
+  "vi": {
+    "slug": "tach-biet-nhiem-vu-chu-trinh-ban-hang-bat-dong-san",
+    "title": "Tách biệt nhiệm vụ trong chu trình bán hàng bất động sản",
+    "description": "Ma trận tách biệt nhiệm vụ cho chu trình bán hàng bất động sản: các cặp việc không giao cho một người, kiểm soát bù đắp khi đội nhỏ và rà soát định kỳ.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Tách biệt nhiệm vụ là nguyên tắc kiểm soát nội bộ lâu đời nhất: không để một người tự mình thực hiện trọn vẹn một nghiệp vụ có rủi ro, từ khởi tạo đến phê duyệt và ghi nhận. Ai cũng đồng ý với nguyên tắc này, nhưng trong chu trình bán hàng bất động sản, việc áp dụng thường bị lỏng dần theo thời gian. Đội kinh doanh cần nhanh, trưởng phòng kiêm nhiều vai, quyền được cấp thêm “tạm thời” rồi không ai thu hồi. Đến khi có sự cố, doanh nghiệp mới phát hiện một người vừa đề xuất chiết khấu, vừa duyệt, vừa xác nhận tiền về."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết đưa ra một ma trận tách biệt nhiệm vụ cho chu trình bán hàng của chủ đầu tư, từ bảng giá đến hoa hồng, cùng các kiểm soát bù đắp khi đội ngũ còn nhỏ."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao chu trình bán hàng cần tách biệt nhiệm vụ"
+      },
+      {
+        "type": "p",
+        "text": "Trong bán hàng bất động sản, người có lợi ích trực tiếp từ giao dịch, tức nhân viên kinh doanh và đại lý, cũng là người gần khách và gần dữ liệu nhất. Họ có động lực để chốt giao dịch bằng mọi giá, đôi khi bằng chiết khấu ngoài chính sách, giữ căn cho người quen, hoặc báo khách đã cọc khi tiền chưa về. Tách biệt nhiệm vụ không xuất phát từ việc nghi ngờ con người, mà từ việc thiết kế để một người không bao giờ phải tự kiểm soát chính mình."
+      },
+      {
+        "type": "h2",
+        "text": "Ma trận các cặp nhiệm vụ xung đột"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sod-matrix",
+          "kind": "matrix",
+          "title": "Các cặp nhiệm vụ không nên do cùng một người thực hiện",
+          "caption": "Ví dụ ma trận. Doanh nghiệp điều chỉnh theo cơ cấu tổ chức, nhưng nên giữ nguyên tắc người có lợi ích từ giao dịch không xác nhận tiền và không duyệt ngoại lệ của chính mình.",
+          "alt": "Ma trận sáu nghiệp vụ với cột người khởi tạo và người không được kiêm: bảng giá, chiết khấu ngoài chính sách, phiếu thu, hợp đồng, hoa hồng, hoàn tiền.",
+          "corner": "Nghiệp vụ",
+          "columns": [
+            "Người khởi tạo",
+            "Không được kiêm"
+          ],
+          "rows": [
+            {
+              "label": "Bảng giá",
+              "cells": [
+                "Phòng kinh doanh lập",
+                "Duyệt, kích hoạt"
+              ]
+            },
+            {
+              "label": "Chiết khấu ngoại lệ",
+              "cells": [
+                "Nhân viên đề xuất",
+                "Duyệt đề xuất của mình"
+              ]
+            },
+            {
+              "label": "Phiếu thu",
+              "cells": [
+                "Kế toán ghi nhận",
+                "Xác nhận; người bán xác nhận"
+              ]
+            },
+            {
+              "label": "Hợp đồng",
+              "cells": [
+                "Pháp chế soạn",
+                "Duyệt; xác nhận đã ký"
+              ]
+            },
+            {
+              "label": "Hoa hồng",
+              "cells": [
+                "Kế toán lập bảng kê",
+                "Duyệt và chi"
+              ]
+            },
+            {
+              "label": "Hoàn tiền",
+              "cells": [
+                "Thu tiền lập hồ sơ",
+                "Duyệt và chi"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Bảng giá và chính sách"
+      },
+      {
+        "type": "p",
+        "text": "Người lập bảng giá không duyệt bảng giá của mình, và việc kích hoạt bảng giá theo ngày hiệu lực chỉ thực hiện sau khi được duyệt. Chính sách bán hàng và khuyến mãi theo cùng nguyên tắc. Đây là điểm kiểm soát gốc: nếu bảng giá bị sai, mọi giao dịch phía sau đều sai. Công thức tính giá, nếu có, cũng cần người lập và người duyệt khác nhau, vì sửa một công thức có thể thay đổi giá của hàng trăm căn cùng lúc."
+      },
+      {
+        "type": "h3",
+        "text": "Chiết khấu và ngoại lệ"
+      },
+      {
+        "type": "p",
+        "text": "Chiết khấu trong chính sách được hệ thống tính tự động; chiết khấu vượt chính sách phải đi qua quy trình duyệt theo thẩm quyền. Người đề xuất không duyệt đề xuất của chính mình, kể cả khi người đó là trưởng phòng có thẩm quyền duyệt cho người khác."
+      },
+      {
+        "type": "h3",
+        "text": "Tiền khách nộp"
+      },
+      {
+        "type": "p",
+        "text": "Đây là cặp quan trọng nhất: người ghi nhận phiếu thu và người xác nhận tiền đã về phải là hai người, và người xác nhận không được là nhân viên bán hàng của giao dịch. Phân bổ tay và đảo phân bổ cũng không do người bán thực hiện."
+      },
+      {
+        "type": "h3",
+        "text": "Hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Người soạn hợp đồng, người duyệt, người ký với tư cách đại diện chủ đầu tư và người xác nhận bản đã ký nên tách biệt. Thẩm quyền ký cần còn hiệu lực tại ngày ký."
+      },
+      {
+        "type": "h3",
+        "text": "Hoa hồng và hoàn tiền"
+      },
+      {
+        "type": "p",
+        "text": "Bảng kê hoa hồng do bộ phận tài chính lập từ dữ liệu giao dịch, không do đại lý hay nhân viên kinh doanh nhập. Duyệt chi và thực chi là hai bước của hai người. Hoàn tiền cho khách theo cùng logic: lập hồ sơ, duyệt, rồi chi qua đề nghị thanh toán với lần duyệt thứ hai."
+      },
+      {
+        "type": "h2",
+        "text": "Quản trị hệ thống cũng là một vai trò xung đột"
+      },
+      {
+        "type": "p",
+        "text": "Một xung đột thường bị bỏ quên là quản trị viên hệ thống. Người có quyền tạo người dùng và gán vai trò về lý thuyết có thể tự cấp cho mình mọi quyền. Vì vậy, quản trị viên không nên đồng thời giữ vai trò nghiệp vụ trọng yếu; việc gán quyền trọng yếu nên cần xác thực lại và được ghi nhật ký; và danh sách thay đổi phân quyền nên được người khác rà soát định kỳ."
+      },
+      {
+        "type": "h2",
+        "text": "Khi đội ngũ còn nhỏ: kiểm soát bù đắp"
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp mới hoặc dự án nhỏ có thể không đủ người để tách mọi cặp. Khi đó, thay vì bỏ qua nguyên tắc, hãy dùng kiểm soát bù đắp:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Rà soát sau: người cấp trên xem lại toàn bộ nghiệp vụ do một người vừa lập vừa duyệt trong tuần.",
+          "Báo cáo ngoại lệ: danh sách tự động các giao dịch có chiết khấu ngoại lệ, phiếu thu bị đảo, hoàn tiền.",
+          "Đối chiếu độc lập: người ngoài phòng kinh doanh đối chiếu sao kê ngân hàng với phiếu thu hằng tuần.",
+          "Luân chuyển: thay đổi người phụ trách định kỳ để giảm rủi ro thông đồng kéo dài."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sod-review-cycle",
+          "kind": "flow",
+          "title": "Chu trình rà soát phân quyền định kỳ",
+          "caption": "Rà soát phân quyền là một nghiệp vụ có chu kỳ, không phải việc làm một lần khi triển khai hệ thống.",
+          "alt": "Lưu đồ năm bước: xuất danh sách người dùng và vai trò, đối chiếu với ma trận tách biệt nhiệm vụ, trưởng bộ phận xác nhận nhu cầu, thu hồi quyền thừa và tài khoản không dùng, lưu biên bản rà soát.",
+          "steps": [
+            {
+              "label": "Xuất danh sách",
+              "detail": "Người dùng, vai trò, phạm vi"
+            },
+            {
+              "label": "Đối chiếu ma trận",
+              "detail": "Tìm cặp xung đột"
+            },
+            {
+              "label": "Xác nhận nhu cầu",
+              "detail": "Trưởng bộ phận"
+            },
+            {
+              "label": "Thu hồi",
+              "detail": "Quyền thừa, tài khoản cũ"
+            },
+            {
+              "label": "Lưu biên bản",
+              "detail": "Phục vụ kiểm toán"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Rà soát định kỳ"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi quý hoặc nửa năm, nên rà soát toàn bộ người dùng và vai trò theo ma trận: ai đang có cặp quyền xung đột, ai có quyền vượt nhu cầu công việc, tài khoản nào của người đã nghỉ hoặc chuyển bộ phận chưa bị khóa. Kết quả rà soát nên được trưởng bộ phận xác nhận và lưu lại làm bằng chứng cho kiểm toán."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ tách biệt nhiệm vụ ra sao"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, kiểm soát bốn mắt được áp dụng trong nghiệp vụ: người lập khác người xác nhận hoặc duyệt ở phiếu thu, hợp đồng, bút toán, giấy tờ pháp lý, đơn mua; người xác nhận phiếu thu không được là người bán; người lập và người bán của giao dịch không duyệt đề nghị hủy. Bảng giá, chính sách, khuyến mãi, công thức và quy tắc nghiệp vụ có bước duyệt trước khi hiệu lực. Phân quyền theo vai trò có phạm vi dự án; hệ thống không cho thêm quyền trọng yếu vào vai trò đang được gán; thao tác trọng yếu yêu cầu xác thực lại; xác thực hai lớp có thể bắt buộc theo vai trò; nhật ký hoạt động chỉ ghi thêm. Workflow phê duyệt có ngưỡng theo thẩm quyền, ủy quyền duyệt và lịch sử duyệt trên từng chứng từ."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Cặp nhiệm vụ nào quan trọng nhất trong bán hàng bất động sản?",
+        "a": "Ghi nhận và xác nhận tiền khách nộp: hai người khác nhau, và người xác nhận không phải nhân viên bán hàng của giao dịch."
+      },
+      {
+        "q": "Đội nhỏ không đủ người tách nhiệm vụ thì làm sao?",
+        "a": "Dùng kiểm soát bù đắp như rà soát sau của cấp trên, báo cáo ngoại lệ tự động, đối chiếu độc lập và luân chuyển người phụ trách."
+      },
+      {
+        "q": "Bao lâu nên rà soát phân quyền một lần?",
+        "a": "Thường mỗi quý hoặc nửa năm, và ngay khi có thay đổi tổ chức lớn; kết quả được trưởng bộ phận xác nhận và lưu làm bằng chứng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "segregation-of-duties-real-estate-sales",
+    "title": "Segregation of Duties in the Real Estate Sales Cycle",
+    "description": "A segregation-of-duties matrix for property sales: duty pairs that must not sit with one person, compensating controls for small teams and access reviews.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Segregation of duties is the oldest internal control principle: no one person should carry a risky transaction from initiation through approval to recording. Everyone agrees with it, yet in property sales it tends to loosen over time. Sales needs speed, managers hold several roles, \"temporary\" permissions are granted and never revoked. Only after an incident does the company discover one person proposed a discount, approved it and confirmed the money had arrived."
+      },
+      {
+        "type": "p",
+        "text": "This article offers a segregation-of-duties matrix for a developer's sales cycle, from price lists to commission, with compensating controls for small teams."
+      },
+      {
+        "type": "h2",
+        "text": "Why the sales cycle needs it"
+      },
+      {
+        "type": "p",
+        "text": "In property sales, the people with a direct interest in the deal, salespeople and agencies, are also closest to buyers and data. They are motivated to close at any cost, sometimes with off-policy discounts, holding units for friends, or reporting a deposit before the money arrives. Segregation of duties is not about distrust; it is designing so that no one has to control themselves."
+      },
+      {
+        "type": "h2",
+        "text": "The matrix of conflicting duties"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sod-matrix",
+          "kind": "matrix",
+          "title": "Duty pairs that should not sit with one person",
+          "caption": "Example matrix. Adapt it to your organisation, but keep the principle that those with an interest in the deal never confirm money or approve their own exceptions.",
+          "alt": "Matrix of six activities with columns for who initiates and what they must not also do: price lists, off-policy discounts, receipts, contracts, commission, refunds.",
+          "corner": "Activity",
+          "columns": [
+            "Initiated by",
+            "Must not also"
+          ],
+          "rows": [
+            {
+              "label": "Price list",
+              "cells": [
+                "Sales prepares",
+                "Approve, activate"
+              ]
+            },
+            {
+              "label": "Discount exception",
+              "cells": [
+                "Salesperson requests",
+                "Approve own request"
+              ]
+            },
+            {
+              "label": "Receipt",
+              "cells": [
+                "Accounting records",
+                "Confirm; seller confirms"
+              ]
+            },
+            {
+              "label": "Contract",
+              "cells": [
+                "Legal drafts",
+                "Approve; confirm signing"
+              ]
+            },
+            {
+              "label": "Commission",
+              "cells": [
+                "Finance prepares",
+                "Approve and pay"
+              ]
+            },
+            {
+              "label": "Refund",
+              "cells": [
+                "Collections prepares",
+                "Approve and pay"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Price lists and policies"
+      },
+      {
+        "type": "p",
+        "text": "Whoever prepares a price list does not approve it, and activation by effective date happens only after approval. Sales policies and promotions follow the same rule. This is the root control: if the price list is wrong, every transaction after it is wrong. Pricing formulas, where used, also need a separate preparer and approver, because one formula change can move the price of hundreds of units at once."
+      },
+      {
+        "type": "h3",
+        "text": "Discounts and exceptions"
+      },
+      {
+        "type": "p",
+        "text": "Discounts within policy are calculated by the system; discounts beyond policy go through approval by authority level. Requesters never approve their own requests, even managers who approve for others."
+      },
+      {
+        "type": "h3",
+        "text": "Buyer money"
+      },
+      {
+        "type": "p",
+        "text": "The most important pair: the person recording a receipt and the person confirming the money arrived must be different, and the confirmer must not be the deal's salesperson. Manual allocations and reversals are not done by the seller either."
+      },
+      {
+        "type": "h3",
+        "text": "Contracts"
+      },
+      {
+        "type": "p",
+        "text": "The drafter, the approver, the signatory for the developer and the person confirming the signed copy should be separate. Signing authority must be valid on the signing date."
+      },
+      {
+        "type": "h3",
+        "text": "Commission and refunds"
+      },
+      {
+        "type": "p",
+        "text": "Commission statements are prepared by finance from transaction data, not entered by agencies or salespeople. Approving payment and paying are two steps by two people. Refunds follow the same logic: prepare, approve, then pay through a payment request with a second approval."
+      },
+      {
+        "type": "h2",
+        "text": "System administration is a conflicting role too"
+      },
+      {
+        "type": "p",
+        "text": "An often-forgotten conflict is the system administrator. Whoever can create users and assign roles could in theory grant themselves anything. Administrators should not also hold critical business roles; assigning critical permissions should require re-authentication and be logged; and permission changes should be reviewed periodically by someone else."
+      },
+      {
+        "type": "h2",
+        "text": "Small teams: compensating controls"
+      },
+      {
+        "type": "p",
+        "text": "New companies or small projects may lack people to separate every pair. Rather than dropping the principle, use compensating controls:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "After-the-fact review: a superior reviews every transaction one person both prepared and approved that week.",
+          "Exception reports: automatic lists of exceptional discounts, reversed receipts and refunds.",
+          "Independent reconciliation: someone outside sales matches bank statements to receipts weekly.",
+          "Rotation: change responsibilities periodically to limit long-running collusion."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sod-review-cycle",
+          "kind": "flow",
+          "title": "The periodic access review cycle",
+          "caption": "Access review is a recurring process, not a one-off task at system go-live.",
+          "alt": "Five-step flow: export users and roles, compare with the segregation matrix, department heads confirm need, revoke excess rights and unused accounts, file the review record.",
+          "steps": [
+            {
+              "label": "Export list",
+              "detail": "Users, roles, scope"
+            },
+            {
+              "label": "Compare matrix",
+              "detail": "Find conflicting pairs"
+            },
+            {
+              "label": "Confirm need",
+              "detail": "Department heads"
+            },
+            {
+              "label": "Revoke",
+              "detail": "Excess rights, old accounts"
+            },
+            {
+              "label": "File record",
+              "detail": "Evidence for audit"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Periodic review"
+      },
+      {
+        "type": "p",
+        "text": "Each quarter or half-year, review all users and roles against the matrix: who holds conflicting pairs, who has more than their job needs, which accounts of leavers or movers are still active. Have department heads confirm the results and keep them as audit evidence."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports segregation of duties"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, four-eyes control is built into transactions: the preparer differs from the confirmer or approver for receipts, contracts, journals, legal documents and purchase orders; a receipt's confirmer cannot be the seller; the preparer and seller of a transaction cannot approve its cancellation. Price lists, policies, promotions, formulas and business rules are approved before taking effect. Role-based access is scoped by project; the system prevents adding critical permissions to roles already assigned; critical actions require re-authentication; two-factor authentication can be mandatory by role; and the activity log is append-only. Approval workflows support authority thresholds, delegation and approval history on each document."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which duty pair matters most in property sales?",
+        "a": "Recording and confirming buyer payments: two different people, and the confirmer is not the deal's salesperson."
+      },
+      {
+        "q": "What if a small team cannot separate duties?",
+        "a": "Use compensating controls: supervisor review, automatic exception reports, independent reconciliation and rotation."
+      },
+      {
+        "q": "How often should access be reviewed?",
+        "a": "Usually quarterly or half-yearly, and after major organisational changes; department heads confirm and the results are kept as evidence."
+      }
+    ]
+  }
+}

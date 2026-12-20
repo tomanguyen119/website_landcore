@@ -1,0 +1,375 @@
+{
+  "key": "management-fee-after-handover",
+  "published": "2026-08-27",
+  "topic": "real-estate-management",
+  "cover": "promotions",
+  "modules": [
+    "pricing",
+    "handover"
+  ],
+  "related": [
+    "promotion-budget-control",
+    "handover-planning",
+    "after-sales-customer-service"
+  ],
+  "vi": {
+    "slug": "phi-quan-ly-van-hanh-sau-ban-giao-chu-dau-tu",
+    "title": "Phí quản lý vận hành sau bàn giao: chủ đầu tư cần chuẩn bị gì",
+    "description": "Phí quản lý vận hành chung cư sau bàn giao từ góc nhìn chủ đầu tư: cam kết trong hợp đồng, ưu đãi miễn phí quản lý, thời điểm tính phí và chuyển giao.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Phí quản lý vận hành là khoản cư dân trả hằng tháng sau khi nhận nhà, nhưng các quyết định quan trọng về nó lại được đưa ra từ rất sớm, ngay khi chủ đầu tư soạn hợp đồng mua bán và thiết kế chính sách bán hàng. Mức phí dự kiến, thời điểm bắt đầu tính, ưu đãi “miễn phí quản lý một năm” hay “hai năm” đều là cam kết với khách hàng. Nếu không được quản lý từ đầu, chúng trở thành nguồn tranh chấp với cư dân và những khoản chi không có trong ngân sách."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết nhìn vào phí quản lý vận hành nhà chung cư từ góc độ chủ đầu tư: những cam kết nào cần ghi nhận, chi phí nào cần dự trù, và chuẩn bị gì cho giai đoạn chuyển giao. Nội dung mang tính tham khảo nghiệp vụ; khung giá, quy trình hội nghị nhà chung cư và trách nhiệm cụ thể cần đối chiếu Luật Nhà ở 2023 và quy định về quản lý, sử dụng nhà chung cư hiện hành."
+      },
+      {
+        "type": "h2",
+        "text": "Phân biệt các khoản cư dân phải trả"
+      },
+      {
+        "type": "p",
+        "text": "Khách mua căn hộ thường nhầm lẫn giữa các khoản, và nhân viên kinh doanh đôi khi cũng giải thích không thống nhất. Cần tách bạch ngay trong tài liệu bán hàng:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "resident-charges",
+          "kind": "matrix",
+          "title": "Các khoản liên quan đến căn hộ sau bàn giao",
+          "caption": "Ví dụ phân loại để thống nhất cách giải thích với khách. Cơ sở pháp lý và mức cụ thể cần pháp chế xác nhận theo quy định hiện hành.",
+          "alt": "Ma trận ba khoản: kinh phí bảo trì phần sở hữu chung thu một lần và bàn giao cho ban quản trị; phí quản lý vận hành thu định kỳ theo diện tích, chi cho vận hành; các khoản dịch vụ khác như gửi xe, điện nước theo sử dụng.",
+          "corner": "Khoản",
+          "columns": [
+            "Cách thu",
+            "Dùng cho",
+            "Ai quản lý"
+          ],
+          "rows": [
+            {
+              "label": "Kinh phí bảo trì",
+              "cells": [
+                "Một lần, theo giá bán",
+                "Bảo trì phần sở hữu chung",
+                "Ban quản trị sau khi lập"
+              ]
+            },
+            {
+              "label": "Phí quản lý vận hành",
+              "cells": [
+                "Định kỳ, theo diện tích",
+                "Vận hành tòa nhà hằng ngày",
+                "Đơn vị quản lý vận hành"
+              ]
+            },
+            {
+              "label": "Dịch vụ khác",
+              "cells": [
+                "Theo sử dụng",
+                "Gửi xe, điện, nước",
+                "Theo hợp đồng dịch vụ"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Kinh phí bảo trì phần sở hữu chung là khoản thu một lần, gắn với giá bán và phải được bàn giao theo quy định. Phí quản lý vận hành là khoản định kỳ, thường tính theo diện tích, chi cho bảo vệ, vệ sinh, vận hành thang máy, hệ thống kỹ thuật. Hai khoản này có bản chất và cách quản lý hoàn toàn khác nhau, không được dùng lẫn."
+      },
+      {
+        "type": "h2",
+        "text": "Cam kết trong hợp đồng mua bán"
+      },
+      {
+        "type": "p",
+        "text": "Hợp đồng mua bán căn hộ thường ghi mức phí quản lý vận hành dự kiến áp dụng cho giai đoạn trước khi hội nghị nhà chung cư được tổ chức, cùng nguyên tắc điều chỉnh. Mức này cần nằm trong khung giá do cơ quan có thẩm quyền ban hành nếu có, và phải được tính toán dựa trên chi phí vận hành thực tế dự kiến, không phải con số đặt ra cho dễ bán."
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp nên lưu mức phí dự kiến như một dữ liệu của dự án, có ngày hiệu lực, để mọi tài liệu bán hàng, báo giá và hợp đồng lấy cùng một nguồn. Khi mức dự kiến thay đổi giữa các đợt mở bán, khách ký ở đợt nào áp dụng mức nào phải truy được."
+      },
+      {
+        "type": "h2",
+        "text": "Ưu đãi miễn phí quản lý: một khoản chi có thật"
+      },
+      {
+        "type": "p",
+        "text": "“Miễn phí quản lý một năm” là ưu đãi phổ biến vì khách cảm nhận được ngay mà giá bán không đổi. Nhưng với chủ đầu tư, đây là một khoản chi có thật: ai đó vẫn phải trả cho đơn vị quản lý vận hành trong thời gian miễn phí, và người trả là chủ đầu tư."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "free-fee-cost",
+          "kind": "flow",
+          "title": "Từ ưu đãi miễn phí quản lý đến chi phí của dự án",
+          "caption": "Ưu đãi miễn phí quản lý cần ngân sách, số suất và cách ghi nhận chi phí ngay khi thiết kế, không phải khi hóa đơn của đơn vị vận hành đến.",
+          "alt": "Lưu đồ năm bước: thiết kế ưu đãi với số tháng và điều kiện, đặt ngân sách và số suất, áp dụng khi báo giá, ghi nhận nghĩa vụ theo căn, chi trả cho đơn vị vận hành sau bàn giao.",
+          "steps": [
+            {
+              "label": "Thiết kế ưu đãi",
+              "detail": "Số tháng, điều kiện áp dụng"
+            },
+            {
+              "label": "Ngân sách, số suất",
+              "detail": "Ước tính theo diện tích, mức phí"
+            },
+            {
+              "label": "Áp dụng",
+              "detail": "Khi báo giá, có kiểm soát trần"
+            },
+            {
+              "label": "Nghĩa vụ theo căn",
+              "detail": "Từ ngày bàn giao từng căn"
+            },
+            {
+              "label": "Chi trả",
+              "detail": "Cho đơn vị vận hành"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "p",
+        "text": "Cách quản lý tốt là ước tính chi phí ưu đãi ngay từ khi thiết kế: số tháng miễn phí nhân mức phí nhân diện tích dự kiến, nhân số suất. Ưu đãi cần ngân sách và số suất tối đa, có điều kiện áp dụng rõ ràng, và được ghi nhận theo từng căn khi khách nhận. Kế toán trưởng nên quyết định cách ghi nhận khoản chi này cùng kiểm toán, vì nó liên quan đến doanh thu và chi phí của giao dịch bán."
+      },
+      {
+        "type": "h2",
+        "text": "Thời điểm bắt đầu tính phí"
+      },
+      {
+        "type": "p",
+        "text": "Tranh chấp phổ biến nhất là khách bị tính phí quản lý khi chưa nhận nhà, hoặc ngược lại, khách nhận nhà từ lâu nhưng chưa ai thu phí. Cần quy định rõ trong hợp đồng và quy trình: phí bắt đầu từ ngày bàn giao thực tế ghi trên biên bản, hay từ ngày đến hạn nhận nhà theo thông báo dù khách không đến nhận. Dữ liệu ngày bàn giao của từng căn, cùng thời hạn ưu đãi miễn phí nếu có, là đầu vào bắt buộc để đơn vị quản lý vận hành lập danh sách thu."
+      },
+      {
+        "type": "p",
+        "text": "Với căn chủ đầu tư còn giữ lại chưa bán, phí quản lý vận hành của những căn này thường do chủ đầu tư chi trả như một chủ sở hữu. Khoản này hay bị bỏ quên trong ngân sách giai đoạn sau bàn giao, nhất là ở dự án còn tồn kho lớn."
+      },
+      {
+        "type": "h2",
+        "text": "Giai đoạn chuyển giao cho ban quản trị"
+      },
+      {
+        "type": "p",
+        "text": "Trước khi ban quản trị nhà chung cư được thành lập, chủ đầu tư thường chịu trách nhiệm tổ chức vận hành, trực tiếp hoặc thông qua đơn vị quản lý vận hành đủ điều kiện. Khi hội nghị nhà chung cư được tổ chức và ban quản trị được bầu, các trách nhiệm, hồ sơ và kinh phí được chuyển giao theo quy định. Để chuyển giao suôn sẻ, chủ đầu tư nên chuẩn bị từ sớm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Danh sách căn đã bàn giao với ngày bàn giao, diện tích, chủ sở hữu hiện hành.",
+          "Tình trạng thu kinh phí bảo trì của từng căn và khoản đã nộp vào tài khoản theo quy định.",
+          "Hồ sơ kỹ thuật, bảo hành thiết bị, hợp đồng dịch vụ đang chạy.",
+          "Danh sách yêu cầu, khiếu nại còn mở của cư dân."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ đến đâu"
+      },
+      {
+        "type": "p",
+        "text": "LandCore không phải phần mềm quản lý vận hành tòa nhà: không lập hóa đơn phí dịch vụ, điện nước hay quản lý cư dân hằng tháng. Phần LandCore hỗ trợ là giai đoạn của chủ đầu tư: bảng giá có phiên bản bao gồm phí bảo trì; khuyến mãi cấu hình được với loại ưu đãi miễn phí quản lý, điều kiện áp dụng, số suất, ngân sách và mô phỏng; biên bản bàn giao ghi ngày bàn giao, diện tích bàn giao, chỉ số điện nước và số thẻ ra vào; ticket chăm sóc khách hàng ghi nhận yêu cầu của cư dân theo loại; Report Studio xuất danh sách căn đã bàn giao để chia sẻ với đơn vị vận hành."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Phí quản lý vận hành khác kinh phí bảo trì thế nào?",
+        "a": "Kinh phí bảo trì là khoản thu một lần để bảo trì phần sở hữu chung và được bàn giao theo quy định; phí quản lý vận hành là khoản định kỳ chi cho vận hành tòa nhà hằng ngày."
+      },
+      {
+        "q": "Ưu đãi miễn phí quản lý có phải là chi phí của chủ đầu tư?",
+        "a": "Có. Trong thời gian miễn phí, chủ đầu tư vẫn phải trả cho đơn vị vận hành, nên cần ngân sách, số suất và cách ghi nhận chi phí do kế toán trưởng quyết định."
+      },
+      {
+        "q": "Phí quản lý bắt đầu tính từ khi nào?",
+        "a": "Theo điều khoản hợp đồng; doanh nghiệp cần quy định rõ tính từ ngày bàn giao thực tế hay ngày đến hạn nhận nhà, và có dữ liệu ngày bàn giao của từng căn."
+      }
+    ]
+  },
+  "en": {
+    "slug": "apartment-management-fee-after-handover",
+    "title": "Management Fees After Handover: What Developers Should Prepare",
+    "description": "Apartment management fees from the developer view: contract commitments, free-management incentives, when charging starts and the handover to the board.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "The management fee is something residents pay monthly after moving in, yet the key decisions about it are made early, when the developer drafts the sale contract and designs the sales policy. The expected fee, when it starts, incentives such as \"one year free management\" are all commitments to buyers. Unmanaged from the start, they become disputes with residents and costs nobody budgeted."
+      },
+      {
+        "type": "p",
+        "text": "This article looks at apartment management fees from the developer's side: which commitments to record, which costs to provide for and how to prepare for the transfer period. It is operational guidance; price frames, the apartment owners' conference procedure and specific responsibilities must be checked against the Housing Law 2023 and current regulations on apartment management and use."
+      },
+      {
+        "type": "h2",
+        "text": "Separate the charges residents pay"
+      },
+      {
+        "type": "p",
+        "text": "Buyers often confuse the charges, and salespeople sometimes explain them inconsistently. Separate them in the sales materials:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "resident-charges",
+          "kind": "matrix",
+          "title": "Charges related to an apartment after handover",
+          "caption": "Example classification to align how charges are explained to buyers. Legal basis and amounts should be confirmed by legal under current rules.",
+          "alt": "Matrix of three charges: maintenance fund paid once and transferred to the owners' board; management fee paid periodically by area for daily operations; other services such as parking and utilities by usage.",
+          "corner": "Charge",
+          "columns": [
+            "How charged",
+            "Used for",
+            "Managed by"
+          ],
+          "rows": [
+            {
+              "label": "Maintenance fund",
+              "cells": [
+                "Once, based on price",
+                "Common-area maintenance",
+                "Owners' board once formed"
+              ]
+            },
+            {
+              "label": "Management fee",
+              "cells": [
+                "Periodic, by area",
+                "Daily building operation",
+                "Building management firm"
+              ]
+            },
+            {
+              "label": "Other services",
+              "cells": [
+                "By usage",
+                "Parking, power, water",
+                "Per service contract"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The common-area maintenance fund is a one-off amount linked to the sale price and must be transferred as regulated. The management fee is periodic, usually by area, covering security, cleaning, lifts and building systems. The two differ completely in nature and management and must never be mixed."
+      },
+      {
+        "type": "h2",
+        "text": "Commitments in the sale contract"
+      },
+      {
+        "type": "p",
+        "text": "Sale contracts usually state the expected management fee for the period before the first owners' conference, plus adjustment principles. It must sit within any price frame issued by the competent authority and be based on realistic operating costs, not a number chosen to help sales."
+      },
+      {
+        "type": "p",
+        "text": "Store the expected fee as project data with an effective date, so sales materials, quotations and contracts draw on one source. When it changes between launch phases, it must be traceable which rate applies to whom."
+      },
+      {
+        "type": "h2",
+        "text": "Free-management incentives are a real cost"
+      },
+      {
+        "type": "p",
+        "text": "\"One year free management\" is popular because buyers feel it immediately while the price stays the same. For the developer it is a real cost: someone still pays the management firm during the free period, and that someone is the developer."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "free-fee-cost",
+          "kind": "flow",
+          "title": "From a free-management incentive to a project cost",
+          "caption": "A free-management incentive needs a budget, a quota and an accounting treatment when designed, not when the operator's invoice arrives.",
+          "alt": "Five-step flow: design the incentive with months and conditions, set budget and quota, apply at quotation, record the obligation per unit, pay the management firm after handover.",
+          "steps": [
+            {
+              "label": "Design incentive",
+              "detail": "Months, conditions"
+            },
+            {
+              "label": "Budget, quota",
+              "detail": "Estimate by area and fee"
+            },
+            {
+              "label": "Apply",
+              "detail": "At quotation, with caps"
+            },
+            {
+              "label": "Per-unit obligation",
+              "detail": "From each unit's handover"
+            },
+            {
+              "label": "Pay",
+              "detail": "To the management firm"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "p",
+        "text": "Estimate the cost when designing: free months times fee times expected area times number of slots. The incentive needs a budget and a maximum number of slots, clear conditions, and recording per unit when granted. The chief accountant should decide the accounting treatment with the auditors, since it affects revenue and cost of the sale."
+      },
+      {
+        "type": "h2",
+        "text": "When charging starts"
+      },
+      {
+        "type": "p",
+        "text": "The most common dispute is buyers charged before taking the unit, or the opposite, units handed over long ago with nobody collecting. Define in the contract and the process whether the fee starts on the actual handover date in the minutes, or on the date the buyer was due to take possession even if they did not come. Each unit's handover date, plus any free period, is mandatory input for the management firm's billing list."
+      },
+      {
+        "type": "p",
+        "text": "For units the developer still holds unsold, the developer usually pays their management fee as owner. This is often forgotten in the post-handover budget, especially in projects with large remaining inventory."
+      },
+      {
+        "type": "h2",
+        "text": "The transfer to the owners' board"
+      },
+      {
+        "type": "p",
+        "text": "Before the owners' board is formed, the developer is usually responsible for operating the building, directly or through a qualified management firm. Once the owners' conference elects a board, responsibilities, records and funds are transferred as regulated. Prepare early:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The list of handed-over units with handover date, area and current owner.",
+          "Maintenance fund collection status per unit and amounts deposited as required.",
+          "Technical files, equipment warranties and running service contracts.",
+          "Open resident requests and complaints."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How far LandCore helps"
+      },
+      {
+        "type": "p",
+        "text": "LandCore is not building operations software: it does not bill service fees or utilities or manage residents month to month. It supports the developer's part: versioned price lists including the maintenance fund; configurable promotions with a free-management benefit type, conditions, slots, budget and simulation; handover minutes recording the handover date, area, meter readings and access card numbers; customer service tickets for resident requests by type; and Report Studio exports of handed-over units to share with the management firm."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How does the management fee differ from the maintenance fund?",
+        "a": "The maintenance fund is a one-off amount for common-area maintenance transferred as regulated; the management fee is periodic and pays for daily building operation."
+      },
+      {
+        "q": "Is a free-management incentive a developer cost?",
+        "a": "Yes. The developer still pays the management firm during the free period, so it needs a budget, a quota and an accounting treatment decided by the chief accountant."
+      },
+      {
+        "q": "When does the management fee start?",
+        "a": "As the contract states; define whether it starts on the actual handover date or the due date to take possession, and keep each unit's handover date."
+      }
+    ]
+  }
+}

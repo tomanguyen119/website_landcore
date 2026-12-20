@@ -1,0 +1,390 @@
+{
+ "key": "price-per-square-meter-analysis",
+ "published": "2026-06-18",
+ "topic": "business-intelligence",
+ "cover": "priceLists",
+ "modules": [
+  "pricing",
+  "analytics",
+  "inventory"
+ ],
+ "related": [
+  "price-list-versioning",
+  "sales-policy-discounts",
+  "sensitivity-analysis-price-velocity"
+ ],
+ "vi": {
+  "slug": "phan-tich-gia-ban-tren-m2-bat-dong-san",
+  "title": "Phân tích giá bán trên m²: so sánh đúng cơ sở, tránh số ảo",
+  "description": "Giá/m² chỉ có ý nghĩa khi thống nhất cơ sở diện tích, giá niêm yết hay thực bán, có VAT hay không. Công thức, biến thể và cách đọc theo tầng, hướng, loại căn.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Giá trên mỗi mét vuông là con số được nhắc nhiều nhất khi nói về một dự án bất động sản: trong tài liệu bán hàng, trong báo cáo nghiên cứu thị trường, trong họp định giá. Nhưng cũng chính con số này gây tranh luận nhiều nhất, vì “giá/m²” có thể được tính theo ít nhất bốn cách khác nhau và cho ra kết quả chênh nhau đáng kể."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này giúp doanh nghiệp thống nhất định nghĩa giá/m² trong nội bộ, chọn đúng biến thể cho từng câu hỏi và tránh những so sánh sai thường gặp."
+   },
+   {
+    "type": "h2",
+    "text": "Bốn quyết định trước khi tính giá/m²"
+   },
+   {
+    "type": "h3",
+    "text": "Cơ sở diện tích"
+   },
+   {
+    "type": "p",
+    "text": "Căn hộ có thể tính theo diện tích thông thủy hoặc diện tích tim tường; nhà phố, biệt thự có thể tính theo diện tích đất hoặc diện tích sàn xây dựng. Hợp đồng mua bán căn hộ hiện nay thường dùng diện tích thông thủy làm căn cứ thanh toán, nhưng tài liệu thị trường vẫn có nơi dùng tim tường. Mỗi chỉ số giá/m² phải ghi rõ cơ sở diện tích; không bao giờ trộn hai cơ sở trong một phép chia."
+   },
+   {
+    "type": "h3",
+    "text": "Giá niêm yết hay giá thực bán"
+   },
+   {
+    "type": "p",
+    "text": "Giá niêm yết lấy từ bảng giá đang hiệu lực. Giá thực bán là giá trên hợp đồng sau chiết khấu, khuyến mãi. Chênh lệch giữa hai con số chính là mức chiết khấu bình quân – một chỉ số đáng theo dõi riêng."
+   },
+   {
+    "type": "h3",
+    "text": "Có gồm thuế giá trị gia tăng và phí bảo trì không"
+   },
+   {
+    "type": "p",
+    "text": "Mặc định nên tính trước thuế giá trị gia tăng và không gồm phí bảo trì, vì đây là các khoản không thuộc doanh thu bán hàng thuần. Nếu tài liệu bán hàng công bố giá gồm VAT, hãy tạo một biến thể riêng có tên rõ ràng."
+   },
+   {
+    "type": "h3",
+    "text": "Hàng nào được tính"
+   },
+   {
+    "type": "p",
+    "text": "Giá/m² của hàng còn trống phản ánh mức giá đang chào; giá/m² của hàng đã ký phản ánh mức giá thị trường đã chấp nhận. Hai con số trả lời hai câu hỏi khác nhau."
+   },
+   {
+    "type": "h2",
+    "text": "Công thức và các biến thể"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "price-m2-variants",
+     "kind": "matrix",
+     "title": "Các biến thể giá/m² và câu hỏi mỗi biến thể trả lời",
+     "caption": "Mọi biến thể đều là tổng giá trị chia tổng diện tích trên cùng một cơ sở diện tích, trước thuế giá trị gia tăng và không gồm phí bảo trì.",
+     "alt": "Bảng ba biến thể giá trên mét vuông: giá niêm yết của hàng còn trống, giá thực bán của hàng đã ký và mức chiết khấu trên mét vuông, kèm công thức và câu hỏi mỗi biến thể trả lời.",
+     "columns": [
+      "Công thức",
+      "Trả lời câu hỏi"
+     ],
+     "rows": [
+      {
+       "label": "Giá niêm yết/m² còn trống",
+       "cells": [
+        "Giá niêm yết / diện tích",
+        "Đang chào bán ở mức nào?"
+       ]
+      },
+      {
+       "label": "Giá thực bán/m² đã ký",
+       "cells": [
+        "Giá trị HĐ / diện tích đã ký",
+        "Thị trường chấp nhận mức nào?"
+       ]
+      },
+      {
+       "label": "Chiết khấu/m²",
+       "cells": [
+        "(Niêm yết − thực bán) / d.tích",
+        "Phải nhượng bao nhiêu?"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Điểm mấu chốt: giá/m² bình quân luôn phải tính bằng tổng giá trị chia tổng diện tích, không lấy trung bình cộng của giá/m² từng căn. Lấy trung bình cộng sẽ khiến căn nhỏ (thường có đơn giá cao) có trọng số ngang căn lớn, làm con số bình quân bị đẩy lên."
+   },
+   {
+    "type": "h2",
+    "text": "Hiệu ứng cơ cấu: khi giá/m² “tăng” mà không ai tăng giá"
+   },
+   {
+    "type": "p",
+    "text": "Giả sử tháng này dự án bán nhiều căn tầng cao, hướng đẹp hơn tháng trước. Giá/m² bình quân của hàng đã ký sẽ tăng dù bảng giá không đổi. Ngược lại, khi chỉ còn hàng tầng thấp, giá/m² của hàng còn trống giảm dù không có đợt giảm giá nào."
+   },
+   {
+    "type": "p",
+    "text": "Để tách hiệu ứng cơ cấu khỏi thay đổi giá thật, hãy so sánh giá/m² trong từng nhóm đồng nhất: cùng loại căn, cùng dải tầng, cùng hướng. Nếu trong từng nhóm giá không đổi mà con số tổng thay đổi, đó là do cơ cấu hàng bán, không phải do chính sách giá."
+   },
+   {
+    "type": "h2",
+    "text": "Đọc giá/m² theo tầng, hướng và loại sản phẩm"
+   },
+   {
+    "type": "p",
+    "text": "Một bảng phân tích hữu ích cho phòng kinh doanh thường có:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Giá niêm yết/m² theo dải tầng và hướng: kiểm tra bảng hệ số tầng, hướng có hợp lý không.",
+     "Giá thực bán/m² theo loại căn: nhóm nào phải chiết khấu nhiều để bán được.",
+     "Tốc độ bán theo từng ô giá: ô nào bán nhanh có thể còn dư địa tăng giá, ô nào bán chậm cần xem lại.",
+     "Chênh lệch giữa giá/m² niêm yết của hàng còn trống và giá/m² thực bán của hàng đã ký: khoảng cách lớn là tín hiệu bảng giá đang cao hơn mức thị trường chấp nhận."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Khi đặt cạnh số liệu thị trường bên ngoài, luôn kiểm tra nguồn đó dùng cơ sở diện tích và cơ sở thuế nào. So sánh giá thông thủy trước VAT của dự án mình với giá tim tường gồm VAT của dự án khác là so sánh sai."
+   },
+   {
+    "type": "h2",
+    "text": "Từ phân tích đến quyết định định giá đợt sau"
+   },
+   {
+    "type": "p",
+    "text": "Phân tích giá/m² có giá trị nhất khi được dùng trước mỗi lần điều chỉnh bảng giá hoặc mở đợt hàng mới. Một quy trình gọn thường gồm ba bước. Bước một, phòng kinh doanh lập bảng giá/m² thực bán và tốc độ bán theo từng nhóm sản phẩm của đợt trước. Bước hai, bộ phận định giá đề xuất hệ số tầng, hướng và mức giá nền mới, kèm giải thích cho từng thay đổi dựa trên số liệu. Bước ba, ban điều hành duyệt phiên bản bảng giá mới có ngày hiệu lực."
+   },
+   {
+    "type": "p",
+    "text": "Cách làm này giúp mọi lần điều chỉnh giá đều có lý do bằng số liệu, và sau vài đợt, doanh nghiệp tích lũy được hiểu biết về mức giá mà từng nhóm khách hàng chấp nhận. Kết hợp với phân tích độ nhạy giá bán và tốc độ bán, ban điều hành có thể thấy trước ảnh hưởng của quyết định giá lên doanh thu và dòng tiền của dự án."
+   },
+   {
+    "type": "h2",
+    "text": "Những sai lầm phổ biến"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Trộn diện tích thông thủy và tim tường trong cùng một báo cáo.",
+     "Lấy trung bình cộng đơn giá từng căn thay vì tổng giá trị chia tổng diện tích.",
+     "So sánh giá niêm yết của dự án mình với giá giao dịch của dự án khác.",
+     "Bỏ qua chiết khấu, khuyến mãi quy ra tiền khi tính giá thực bán.",
+     "Không ghi phiên bản bảng giá dùng để tính, nên không giải thích được vì sao số tháng này khác tháng trước."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ phân tích giá/m² ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mỗi sản phẩm lưu diện tích và loại sản phẩm; bảng giá có phiên bản, ngày hiệu lực và quy trình duyệt, nên biết chính xác giá niêm yết đang áp dụng.",
+     "Báo giá tính từ bảng giá, chính sách bán hàng, khuyến mãi, thuế giá trị gia tăng và lịch thanh toán; giá trị hợp đồng được chép từ báo giá đã chấp nhận, nên giá thực bán và mức chiết khấu có nguồn rõ ràng.",
+     "Công thức tính giá có thể cấu hình và lưu vết, thay cho bảng tính cá nhân.",
+     "Report Studio dùng bộ dữ liệu kho căn và sự kiện bán hàng để dựng bảng giá/m² theo tầng, hướng, loại căn bằng chỉ số tính toán; doanh nghiệp tự khai báo công thức theo cơ sở diện tích đã thống nhất."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Nên tính giá/m² theo diện tích thông thủy hay tim tường?",
+    "a": "Chọn theo căn cứ ghi trên hợp đồng mua bán của dự án và dùng nhất quán. Nếu cần so với nguồn dùng cơ sở khác, hãy quy đổi hoặc ghi chú rõ."
+   },
+   {
+    "q": "Vì sao giá/m² bình quân tăng dù không tăng giá?",
+    "a": "Thường do hiệu ứng cơ cấu: kỳ này bán nhiều sản phẩm có đơn giá cao hơn. Hãy so sánh trong từng nhóm đồng nhất để tách hiệu ứng này."
+   },
+   {
+    "q": "Giá/m² có nên gồm thuế giá trị gia tăng?",
+    "a": "Mặc định nên tính trước thuế và không gồm phí bảo trì. Nếu cần công bố giá gồm thuế, tạo biến thể riêng với tên rõ ràng."
+   },
+   {
+    "q": "Có thể lấy trung bình cộng giá/m² của các căn không?",
+    "a": "Không nên. Giá/m² bình quân phải bằng tổng giá trị chia tổng diện tích để căn lớn và căn nhỏ có trọng số đúng."
+   }
+  ]
+ },
+ "en": {
+  "slug": "price-per-square-meter-analysis",
+  "title": "Price per square metre analysis: compare on the same basis",
+  "description": "Price per m² only means something on a fixed basis: area type, list or net price, VAT or not. Formulas, variants and reading it by floor, view and unit type.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Price per square metre is the most quoted number about any real estate project – in sales kits, market reports and pricing meetings. It is also the most argued about, because “price per m²” can be calculated in at least four ways with noticeably different results."
+   },
+   {
+    "type": "p",
+    "text": "This article helps companies agree on one internal definition, pick the right variant for each question and avoid the usual wrong comparisons."
+   },
+   {
+    "type": "h2",
+    "text": "Four decisions before you divide"
+   },
+   {
+    "type": "h3",
+    "text": "Area basis"
+   },
+   {
+    "type": "p",
+    "text": "Apartments can be measured by net internal (carpet) area or gross area to wall centrelines; townhouses and villas by land area or built floor area. In Vietnam, apartment sale contracts commonly use net internal area as the payment basis, while some market sources still quote gross area. Every price-per-m² metric must state its area basis; never mix two bases in one division."
+   },
+   {
+    "type": "h3",
+    "text": "List or net price"
+   },
+   {
+    "type": "p",
+    "text": "List price comes from the active price list. Net price is the contract price after discounts and promotions. The gap between the two is the average discount – worth tracking in its own right."
+   },
+   {
+    "type": "h3",
+    "text": "VAT and maintenance fee"
+   },
+   {
+    "type": "p",
+    "text": "By default, calculate before VAT and excluding the maintenance fee, since neither is net sales revenue. If the sales kit quotes VAT-inclusive prices, create a separate, clearly named variant."
+   },
+   {
+    "type": "h3",
+    "text": "Which units"
+   },
+   {
+    "type": "p",
+    "text": "Price per m² of available units shows what you are asking; of signed units, what the market accepted. They answer different questions."
+   },
+   {
+    "type": "h2",
+    "text": "Formulas and variants"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "price-m2-variants",
+     "kind": "matrix",
+     "title": "Price-per-m² variants and the question each answers",
+     "caption": "Every variant is total value divided by total area on one area basis, before VAT and excluding the maintenance fee.",
+     "alt": "Table of three price-per-square-metre variants: list price of available units, net price of signed units and discount per square metre, with the formula and the question each answers.",
+     "columns": [
+      "Formula",
+      "Answers"
+     ],
+     "rows": [
+      {
+       "label": "List price/m², available",
+       "cells": [
+        "List value / area",
+        "What are we asking?"
+       ]
+      },
+      {
+       "label": "Net price/m², signed",
+       "cells": [
+        "Contract value / area signed",
+        "What does the market accept?"
+       ]
+      },
+      {
+       "label": "Discount/m²",
+       "cells": [
+        "(List − net) / area",
+        "How much do we concede?"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "The key rule: average price per m² is always total value divided by total area, never the simple mean of each unit’s price per m². A simple mean gives small units – usually with higher unit rates – the same weight as large ones and inflates the average."
+   },
+   {
+    "type": "h2",
+    "text": "Mix effects: when price per m² “rises” without a price change"
+   },
+   {
+    "type": "p",
+    "text": "Suppose more high-floor, better-view units sign this month than last. Average price per m² of signed units rises although the price list has not changed. Conversely, when only low floors remain, the available-stock figure drops without any price cut."
+   },
+   {
+    "type": "p",
+    "text": "To separate mix from genuine price change, compare within homogeneous groups: same unit type, floor band and orientation. If prices within each group are flat but the total moves, the cause is mix, not pricing."
+   },
+   {
+    "type": "h2",
+    "text": "Reading price per m² by floor, view and type"
+   },
+   {
+    "type": "p",
+    "text": "A useful sales analysis usually includes:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "List price per m² by floor band and orientation, to test the floor and view premiums.",
+     "Net price per m² by unit type, to see which groups need deep discounts to sell.",
+     "Sales speed per price cell: fast cells may have room to rise, slow ones need review.",
+     "The gap between list price per m² of available stock and net price per m² of signed stock; a wide gap signals a price list above what the market accepts."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "When placing your figures next to external market data, check that source’s area and tax basis. Comparing your net-area, pre-VAT price with another project’s gross-area, VAT-inclusive price is a false comparison."
+   },
+   {
+    "type": "h2",
+    "text": "From analysis to the next pricing decision"
+   },
+   {
+    "type": "p",
+    "text": "Price-per-m² analysis is most valuable right before a price-list change or a new release. A lean process has three steps: sales prepares net price per m² and sales speed by product group for the previous release; the pricing team proposes new floor and view factors and base prices, explaining each change with data; management approves a new price-list version with an effective date. Over several releases this builds real knowledge of what each buyer group accepts, and combined with price × velocity sensitivity analysis it shows the effect of pricing decisions on revenue and cash flow before they are made."
+   },
+   {
+    "type": "h2",
+    "text": "Common mistakes"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Mixing net internal and gross area in one report.",
+     "Averaging unit rates instead of dividing total value by total area.",
+     "Comparing your list prices with another project’s transaction prices.",
+     "Ignoring discounts and monetised promotions when calculating net price.",
+     "Not recording which price-list version was used, so month-to-month changes cannot be explained."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports price-per-m² analysis"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Each unit stores its area and product type; price lists are versioned, dated and approved, so the list price in force is always known.",
+     "Quotations are calculated from the price list, sales policy, promotions, VAT and payment plan; contract value is copied from the accepted quotation, so net price and discount have a clear source.",
+     "Pricing formulas are configurable and traceable instead of living in personal spreadsheets.",
+     "Report Studio uses the inventory and sales-event datasets to build price-per-m² tables by floor, view and type with calculated metrics; each company defines the formula on its agreed area basis."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Should price per m² use net internal or gross area?",
+    "a": "Use the basis written into the project’s sale contracts and apply it consistently. When comparing with sources on a different basis, convert or note it clearly."
+   },
+   {
+    "q": "Why does average price per m² rise without a price increase?",
+    "a": "Usually because of mix: more high-rate units sold this period. Compare within homogeneous groups to isolate it."
+   },
+   {
+    "q": "Should price per m² include VAT?",
+    "a": "By default, no – calculate before VAT and excluding maintenance fees. Create a separate, clearly named variant if you need VAT-inclusive figures."
+   },
+   {
+    "q": "Can I average the price per m² of individual units?",
+    "a": "No. Average price per m² must be total value divided by total area so that large and small units are weighted correctly."
+   }
+  ]
+ }
+}

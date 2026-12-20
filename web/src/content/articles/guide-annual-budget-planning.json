@@ -1,0 +1,376 @@
+{
+ "key": "guide-annual-budget-planning",
+ "published": "2026-12-12",
+ "topic": "guides",
+ "cover": "budgets",
+ "modules": [
+  "operations",
+  "analytics",
+  "finance"
+ ],
+ "related": [
+  "project-budget-control",
+  "cash-flow-planning-developers",
+  "sales-targets-vs-actual"
+ ],
+ "vi": {
+  "slug": "huong-dan-lap-ngan-sach-va-ke-hoach-nam",
+  "title": "Hướng dẫn lập ngân sách và kế hoạch năm cho chủ đầu tư BĐS",
+  "description": "Các bước lập ngân sách và kế hoạch năm: thống nhất giả định, lập chỉ tiêu kinh doanh, ngân sách dự án theo mã chi phí, dòng tiền, trình duyệt và theo dõi.",
+  "category": "Hướng dẫn thực hành",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Với chủ đầu tư bất động sản, kế hoạch năm không chỉ là một con số doanh thu. Nó là sự ăn khớp giữa ba thứ: bán được bao nhiêu căn với giá nào, chi bao nhiêu cho thi công và vận hành dự án, và dòng tiền giữa hai thứ đó có đủ để không phải vay thêm ngoài dự kiến. Khi ba phần này do ba phòng lập riêng trên ba bảng tính, chúng hiếm khi khớp nhau."
+   },
+   {
+    "type": "p",
+    "text": "Hướng dẫn này đưa ra quy trình lập kế hoạch năm theo từng bước, từ thống nhất giả định đến khi kế hoạch được duyệt và đưa vào theo dõi. Quy trình phù hợp để bắt đầu từ tháng thứ mười của năm trước để kịp duyệt trước ngày đầu năm."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "annual-plan-cycle",
+     "kind": "flow",
+     "title": "Chu trình lập ngân sách và kế hoạch năm",
+     "caption": "Kế hoạch kinh doanh và ngân sách dự án được lập trên cùng giả định, duyệt bốn mắt, rồi theo dõi so với thực tế và điều chỉnh bằng phiên bản mới.",
+     "alt": "Sơ đồ sáu bước lập ngân sách và kế hoạch năm: thống nhất giả định, lập chỉ tiêu kinh doanh, lập ngân sách dự án theo mã chi phí, dựng dòng tiền, trình duyệt, theo dõi và điều chỉnh.",
+     "highlight": 4,
+     "steps": [
+      {
+       "label": "Giả định",
+       "detail": "Tiến độ dự án, tốc độ bán, giá"
+      },
+      {
+       "label": "Chỉ tiêu",
+       "detail": "Theo chỉ số, phạm vi, kỳ"
+      },
+      {
+       "label": "Ngân sách dự án",
+       "detail": "Theo mã chi phí"
+      },
+      {
+       "label": "Dòng tiền",
+       "detail": "Thu theo lịch, chi đã cam kết"
+      },
+      {
+       "label": "Trình duyệt",
+       "detail": "Người lập không tự duyệt"
+      },
+      {
+       "label": "Theo dõi",
+       "detail": "So thực tế, phiên bản mới"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Bước 1: Thống nhất giả định chung"
+   },
+   {
+    "type": "p",
+    "text": "Mọi phần của kế hoạch phải dùng chung một bộ giả định. Người điều phối, thường là giám đốc tài chính, chủ trì một buổi làm việc với kinh doanh, phát triển dự án và kế toán để chốt bộ giả định này bằng văn bản."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tiến độ từng dự án: mốc pháp lý, mốc mở bán từng phân khu, mốc thi công và bàn giao.",
+     "Tốc độ bán và mặt bằng giá dự kiến cho từng phân khu đang và sẽ mở bán.",
+     "Phương thức thanh toán chủ đạo, vì nó quyết định tiền về theo tháng nào.",
+     "Các khoản chi lớn đã ký hợp đồng và các gói thầu dự kiến trong năm."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Nếu dự án có phương án đầu tư với các kịch bản cơ sở, lạc quan và bi quan, hãy dùng kịch bản cơ sở làm điểm xuất phát và ghi rõ những điểm kế hoạch năm khác với phương án."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 2: Lập kế hoạch chỉ tiêu kinh doanh"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Mở Kế hoạch chỉ tiêu, tạo kế hoạch theo mã, ví dụ gồm năm kế hoạch.",
+     "Thêm dòng cho từng chỉ số trong từ điển chỉ số, chọn phạm vi là pháp nhân hoặc dự án, chọn kỳ tháng, quý hoặc năm và nhập giá trị mục tiêu.",
+     "Với nhiều dòng, chuẩn bị trên tệp Excel hoặc CSV theo mẫu, dự án ghi theo mã, rồi nhập vào hệ thống.",
+     "Trình duyệt. Người lập không tự duyệt; khi phiên bản mới được duyệt, phiên bản cũ chuyển sang đã thay thế."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Chỉ chọn những chỉ số mà ban điều hành thực sự theo dõi, như doanh số hợp đồng, số căn bán, tiền thu. Một kế hoạch có quá nhiều chỉ tiêu khiến không chỉ tiêu nào được chú ý đúng mức."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 3: Lập ngân sách dự án theo mã chi phí"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Thống nhất danh mục mã chi phí dùng chung giữa ngân sách và đề nghị mua, đơn mua. Đây là điều kiện để so sánh ngân sách với cam kết về sau.",
+     "Mở Ngân sách dự án, chọn dự án, tạo phiên bản ngân sách mới với tên và ghi chú căn cứ.",
+     "Thêm dòng cho từng mã chi phí với nội dung và số tiền; mỗi mã chỉ xuất hiện một lần trong một phiên bản.",
+     "Lưu nháp, rà lại với ban quản lý dự án, rồi trình duyệt theo quy trình ngân sách."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Mỗi dự án chỉ có một phiên bản nháp hoặc chờ duyệt tại một thời điểm. Khi phiên bản mới được duyệt, nó thành phiên bản đang hiệu lực và phiên bản cũ được lưu lại là đã thay thế, nên luôn có thể so sánh ngân sách năm nay với năm trước."
+   },
+   {
+    "type": "p",
+    "text": "Ngân sách nên được lập từ dưới lên bởi ban quản lý dự án, dựa trên hợp đồng đã ký và kế hoạch đấu thầu, rồi được tài chính rà từ trên xuống so với phương án đầu tư. Những mã chi phí chênh lệch lớn so với phương án cần được giải trình ngay trong ghi chú của phiên bản, để người duyệt không phải hỏi lại."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 4: Dựng và kiểm tra dòng tiền"
+   },
+   {
+    "type": "p",
+    "text": "Dòng tiền là nơi kế hoạch kinh doanh và ngân sách gặp nhau. Màn hình dòng tiền dự kiến cho thấy theo tháng các khoản thu dự kiến từ lịch thanh toán đã có, các khoản chi đã cam kết qua đơn mua, chênh lệch và lũy kế."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Phần thu và chi đã có cơ sở hợp đồng được hệ thống tổng hợp sẵn; phần dự kiến từ doanh số mới và gói thầu chưa ký được bổ sung trên bảng tính kế hoạch theo cùng giả định ở bước 1.",
+     "Tìm những tháng lũy kế âm hoặc sát ngưỡng an toàn mà ban điều hành đặt ra.",
+     "Thử lại với giả định tốc độ bán thấp hơn để biết kế hoạch chịu được đến đâu.",
+     "Ghi rõ nhu cầu vốn bổ sung, nếu có, và thời điểm cần."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Bước 5: Duyệt và công bố"
+   },
+   {
+    "type": "p",
+    "text": "Kế hoạch chỉ tiêu và ngân sách dự án được duyệt qua quy trình phê duyệt với người duyệt khác người lập. Sau khi duyệt, công bố kế hoạch cho các phòng cùng bộ giả định đã chốt, để mọi người hiểu con số được xây dựng từ đâu."
+   },
+   {
+    "type": "p",
+    "text": "Nên tổ chức một buổi trình bày ngắn cho trưởng các phòng sau khi kế hoạch được duyệt: chỉ tiêu nào thuộc phòng nào, mốc nào quan trọng nhất trong năm, và kế hoạch sẽ được rà soát vào những thời điểm nào."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 6: Theo dõi và điều chỉnh trong năm"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Hằng tháng, bảng điều hành và báo cáo tự thiết kế hiện mục tiêu, thực tế, tỷ lệ đạt và chênh lệch cho các chỉ tiêu đã duyệt.",
+     "Bảng ngân sách so với cam kết mua hàng cảnh báo khi cam kết vượt ngân sách đã duyệt hoặc khi đơn mua dùng mã chi phí chưa có ngân sách.",
+     "Khi giả định thay đổi đáng kể, lập phiên bản mới cho kế hoạch hoặc ngân sách và trình duyệt lại, thay vì sửa ngầm con số.",
+     "Đánh giá lại toàn bộ kế hoạch ở cuối mỗi quý cùng báo cáo quản trị quý."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ lập kế hoạch năm như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Kế hoạch chỉ tiêu theo chỉ số, phạm vi và kỳ, nhập từ Excel hoặc CSV, có phiên bản và duyệt bốn mắt, so với thực tế trên bảng điều hành.",
+     "Ngân sách dự án theo mã chi phí, có phiên bản, trình duyệt, so sánh với cam kết mua hàng và cảnh báo vượt.",
+     "Dòng tiền dự kiến theo tháng từ lịch thanh toán và đơn mua đã cam kết.",
+     "Phương án đầu tư với kịch bản dòng tiền nhập từ Excel và các chỉ số hiệu quả đầu tư."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Nên bắt đầu lập kế hoạch năm từ khi nào?",
+    "a": "Thường từ tháng thứ mười của năm trước, để có thời gian thống nhất giả định, lập chi tiết, duyệt và công bố trước ngày đầu năm."
+   },
+   {
+    "q": "Kế hoạch kinh doanh và ngân sách dự án có cần lập cùng lúc không?",
+    "a": "Nên lập song song trên cùng bộ giả định. Lập riêng rẽ dễ dẫn đến dòng tiền không cân đối giữa thu từ bán hàng và chi cho thi công."
+   },
+   {
+    "q": "Điều chỉnh kế hoạch giữa năm thế nào cho đúng?",
+    "a": "Lập phiên bản mới và trình duyệt lại. Phiên bản cũ được lưu là đã thay thế, nên vẫn so sánh được kế hoạch ban đầu với kế hoạch điều chỉnh."
+   },
+   {
+    "q": "Dòng tiền dự kiến trên hệ thống đã đủ cho kế hoạch năm chưa?",
+    "a": "Nó tổng hợp các khoản đã có cơ sở như lịch thanh toán và đơn mua. Phần doanh số mới và gói thầu chưa ký cần bổ sung theo giả định kế hoạch."
+   }
+  ]
+ },
+ "en": {
+  "slug": "guide-annual-budget-planning",
+  "title": "Guide: annual budget and business planning for developers",
+  "description": "Steps for annual budgeting and planning: agree assumptions, set sales targets, build project budgets by cost code, model cash flow, approve and track the plan.",
+  "category": "Guides",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "For a real estate developer, the annual plan is more than a revenue figure. It must reconcile three things: how many units sell at what price, how much is spent on construction and operations, and whether the cash flow between them avoids unplanned borrowing. When three departments build these on three spreadsheets, they rarely agree."
+   },
+   {
+    "type": "p",
+    "text": "This guide sets out a step-by-step process from shared assumptions to an approved plan under tracking. Starting in the tenth month of the prior year usually leaves enough time to approve before the year begins."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "annual-plan-cycle",
+     "kind": "flow",
+     "title": "The annual budget and plan cycle",
+     "caption": "Sales targets and project budgets are built on the same assumptions, approved under four-eyes control, then tracked against actuals and revised through new versions.",
+     "alt": "Six-step flow of annual budgeting and planning: agree assumptions, set sales targets, build project budgets by cost code, build cash flow, submit for approval, track and revise.",
+     "highlight": 4,
+     "steps": [
+      {
+       "label": "Assumptions",
+       "detail": "Project timeline, sales pace, price"
+      },
+      {
+       "label": "Targets",
+       "detail": "By metric, scope and period"
+      },
+      {
+       "label": "Project budgets",
+       "detail": "By cost code"
+      },
+      {
+       "label": "Cash flow",
+       "detail": "Scheduled receipts, committed spend"
+      },
+      {
+       "label": "Approve",
+       "detail": "No self-approval"
+      },
+      {
+       "label": "Track",
+       "detail": "Against actuals, new versions"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Step 1: Agree shared assumptions"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Project timelines: legal milestones, launch dates per zone, construction and handover milestones.",
+     "Sales pace and expected price levels per zone.",
+     "The dominant payment plans, which determine when cash arrives.",
+     "Large signed contracts and packages expected to be tendered during the year."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "The finance director usually chairs this with sales, development and accounting and records the result in writing. Where an investment case has base, optimistic and pessimistic scenarios, start from the base case and note where the annual plan differs."
+   },
+   {
+    "type": "h2",
+    "text": "Step 2: Set sales targets"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Open Targets and create a plan with a code, for example including the plan year.",
+     "Add lines per metric from the metric dictionary, with scope (legal entity or project), period (month, quarter or year) and target value, or import them from an Excel or CSV template with projects by code.",
+     "Submit for approval. The preparer cannot approve, and once a new version is approved the previous one becomes superseded."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Keep to the metrics management actually follows, such as contracted sales, units sold and cash collected."
+   },
+   {
+    "type": "h2",
+    "text": "Step 3: Build project budgets by cost code"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Agree a single cost code catalogue shared by budgets, purchase requests and orders, so budgets can later be compared with commitments.",
+     "Open Project budgets, select the project and create a new budget version with a name and rationale.",
+     "Add one line per cost code with description and amount.",
+     "Save as draft, review with the project team and submit through the budget workflow."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Each project has only one draft or pending version at a time; approved versions become active and earlier ones are kept as superseded."
+   },
+   {
+    "type": "p",
+    "text": "Budgets work best built bottom-up by the project team from signed contracts and the tender plan, then reviewed top-down by finance against the investment case. Cost codes with large differences from the investment case should be explained in the version note so the approver does not need to ask."
+   },
+   {
+    "type": "h2",
+    "text": "Step 4: Build and test cash flow"
+   },
+   {
+    "type": "p",
+    "text": "The cash-flow forecast shows, by month, expected receipts from existing payment schedules, committed spend from purchase orders, the net and the cumulative position. New sales and untendered packages are added in the planning workbook using the same assumptions. Look for months where the cumulative position turns negative or nears the safety threshold set by management, retest with a slower sales pace and record any funding need and its timing."
+   },
+   {
+    "type": "h2",
+    "text": "Step 5: Approve and publish"
+   },
+   {
+    "type": "p",
+    "text": "Targets and budgets are approved through workflows with an approver other than the preparer, then published to departments together with the agreed assumptions so everyone understands where the numbers come from."
+   },
+   {
+    "type": "p",
+    "text": "A short briefing for department heads after approval helps: which targets belong to whom, which milestones matter most this year and when the plan will be reviewed."
+   },
+   {
+    "type": "h2",
+    "text": "Step 6: Track and revise during the year"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Monthly, dashboards and Report Studio show target, actual, achievement and variance for approved targets.",
+     "Budget versus purchase commitments flags overruns and orders on cost codes without a budget.",
+     "When assumptions change materially, create and approve a new version rather than quietly editing numbers.",
+     "Reassess the whole plan each quarter alongside the quarter-end management pack."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports annual planning"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Targets by metric, scope and period, imported from Excel or CSV, versioned and four-eyes approved, with plan versus actual.",
+     "Project budgets by cost code with versions, approval, comparison to commitments and overrun warnings.",
+     "A monthly cash-flow forecast from payment schedules and committed purchase orders.",
+     "Investment cases with cash-flow scenarios imported from Excel and investment return metrics."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "When should annual planning start?",
+    "a": "Usually in the tenth month of the prior year, leaving time to agree assumptions, detail the plan, approve and publish before the year begins."
+   },
+   {
+    "q": "Should sales targets and project budgets be built together?",
+    "a": "In parallel, on the same assumptions. Built separately, sales receipts and construction spend rarely balance."
+   },
+   {
+    "q": "How should the plan be revised mid-year?",
+    "a": "Create a new version and resubmit it. The old version is kept as superseded, so the original and revised plans can be compared."
+   },
+   {
+    "q": "Is the system's cash-flow forecast enough for the annual plan?",
+    "a": "It aggregates what already has a contractual basis, such as payment schedules and purchase orders. New sales and untendered packages must be added from the plan assumptions."
+   }
+  ]
+ }
+}

@@ -1,0 +1,382 @@
+{
+  "key": "sales-script-consistency",
+  "published": "2026-10-01",
+  "topic": "real-estate-management",
+  "cover": "documents",
+  "modules": [
+    "documents",
+    "brokers",
+    "pricing"
+  ],
+  "related": [
+    "broker-agency-management",
+    "price-list-versioning",
+    "document-management-real-estate"
+  ],
+  "vi": {
+    "slug": "thong-nhat-thong-tin-tu-van-bat-dong-san",
+    "title": "Thống nhất thông tin tư vấn bất động sản giữa nội bộ và đại lý",
+    "description": "Giữ thông tin tư vấn bất động sản nhất quán giữa nhân viên và đại lý: bộ thông tin chuẩn, hỏi đáp được duyệt, phiên bản tài liệu và điều không được cam kết.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Một dự án lớn có thể có vài trăm người cùng tư vấn: đội kinh doanh nội bộ, hàng chục đại lý phân phối, mỗi đại lý lại có nhiều nhân viên. Mỗi người nói về dự án theo cách hiểu của mình, dựa trên tài liệu nhận được vào những thời điểm khác nhau. Một khách hỏi cùng một câu ở ba đại lý có thể nhận ba câu trả lời khác nhau về tiến độ bàn giao, chính sách thanh toán hay thời điểm cấp giấy chứng nhận."
+      },
+      {
+        "type": "p",
+        "text": "Sự không nhất quán này không chỉ gây khó chịu. Khi một nhân viên hứa với khách điều mà hợp đồng không ghi, tranh chấp sẽ xuất hiện vào lúc bàn giao, và người chịu trách nhiệm cuối cùng vẫn là chủ đầu tư. Bài viết này trình bày cách tổ chức thông tin tư vấn để mọi người nói cùng một nội dung đã được duyệt."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao thông tin tư vấn dễ bị lệch?"
+      },
+      {
+        "type": "p",
+        "text": "Có ba nguyên nhân chính. Thứ nhất, thông tin dự án thay đổi liên tục: bảng giá ra phiên bản mới, chính sách bán hàng điều chỉnh theo đợt, tiến độ xây dựng cập nhật hằng tháng. Thứ hai, tài liệu được phát tán qua nhiều kênh không kiểm soát: nhóm chat, email, tệp đính kèm chuyển tiếp nhiều lần. Thứ ba, áp lực chốt khách khiến một số người tư vấn “làm đẹp” thông tin, đặc biệt về lợi nhuận đầu tư và thời hạn pháp lý."
+      },
+      {
+        "type": "p",
+        "text": "Luật Kinh doanh bất động sản 2023 yêu cầu doanh nghiệp kinh doanh bất động sản công khai thông tin về dự án và sản phẩm, và đặt ra yêu cầu đối với hoạt động môi giới. Thông tin sai lệch từ người tư vấn, dù là đại lý, vẫn có thể ảnh hưởng tới chủ đầu tư."
+      },
+      {
+        "type": "h2",
+        "text": "Bốn lớp thông tin tư vấn"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "messaging-layers",
+          "kind": "stack",
+          "title": "Bốn lớp thông tin tư vấn dự án",
+          "caption": "Lớp dưới là dữ liệu gốc có phiên bản; các lớp trên được xây từ dữ liệu gốc và phải cập nhật khi dữ liệu gốc thay đổi.",
+          "alt": "Sơ đồ bốn lớp từ dưới lên: dữ liệu gốc như bảng giá, chính sách, pháp lý; bộ thông tin chuẩn của dự án; hỏi đáp được pháp chế duyệt; kịch bản tư vấn cho nhân viên và đại lý.",
+          "layers": [
+            {
+              "label": "Kịch bản tư vấn",
+              "detail": "Cách trình bày cho từng nhóm khách"
+            },
+            {
+              "label": "Hỏi đáp được duyệt",
+              "detail": "Câu trả lời chuẩn cho câu hỏi thường gặp"
+            },
+            {
+              "label": "Bộ thông tin chuẩn",
+              "detail": "Tổng quan, sản phẩm, pháp lý, tiến độ"
+            },
+            {
+              "label": "Dữ liệu gốc có phiên bản",
+              "detail": "Bảng giá, chính sách, giấy tờ pháp lý"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Dữ liệu gốc có phiên bản"
+      },
+      {
+        "type": "p",
+        "text": "Bảng giá, chính sách bán hàng, khuyến mãi, phương thức thanh toán và tình trạng pháp lý là dữ liệu gốc. Mọi tài liệu tư vấn phải dẫn chiếu tới phiên bản cụ thể của dữ liệu gốc, có ngày hiệu lực. Khi dữ liệu gốc đổi phiên bản, các tài liệu dẫn chiếu tới phiên bản cũ phải được rà soát."
+      },
+      {
+        "type": "h3",
+        "text": "Bộ thông tin chuẩn"
+      },
+      {
+        "type": "p",
+        "text": "Một bộ thông tin chuẩn của dự án gồm tổng quan, chủ đầu tư, vị trí, quy mô, loại sản phẩm, tiện ích, tiến độ thực tế, tình trạng pháp lý được phép công bố. Bộ thông tin này do bộ phận marketing soạn, pháp chế duyệt và có một người chịu trách nhiệm cập nhật."
+      },
+      {
+        "type": "h3",
+        "text": "Hỏi đáp được duyệt"
+      },
+      {
+        "type": "p",
+        "text": "Danh sách câu hỏi thường gặp kèm câu trả lời chuẩn: khi nào bàn giao, khi nào cấp sổ, có được chuyển nhượng hợp đồng không, phí quản lý dự kiến, người nước ngoài có được mua không. Danh sách nên được bổ sung liên tục từ câu hỏi thực tế mà nhân viên nhận được."
+      },
+      {
+        "type": "h3",
+        "text": "Kịch bản tư vấn"
+      },
+      {
+        "type": "p",
+        "text": "Kịch bản hướng dẫn cách trình bày cho từng nhóm khách: người mua để ở, nhà đầu tư, khách mua lần đầu. Kịch bản không thay thế sự linh hoạt của nhân viên, nhưng bảo đảm các thông tin quan trọng không bị bỏ sót."
+      },
+      {
+        "type": "h2",
+        "text": "Những điều không được cam kết"
+      },
+      {
+        "type": "p",
+        "text": "Danh sách “không được nói” quan trọng không kém danh sách “nên nói”. Pháp chế nên ban hành danh sách này rõ ràng cho cả nội bộ và đại lý."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "say-dont-say",
+          "kind": "compare",
+          "title": "Nói theo thông tin đã duyệt và cam kết vượt phạm vi",
+          "caption": "Ví dụ để tham khảo. Mọi cam kết với khách phải có trong hợp đồng hoặc văn bản đã được duyệt; lời hứa miệng là nguồn tranh chấp.",
+          "alt": "So sánh: nói theo thông tin đã duyệt gồm tiến độ theo hợp đồng, chính sách đang hiệu lực, tình trạng pháp lý đã công bố; cam kết vượt phạm vi gồm hứa lợi nhuận, hứa ngày cấp sổ, hứa ưu đãi ngoài chính sách.",
+          "left": {
+            "title": "Theo thông tin đã duyệt",
+            "items": [
+              "Tiến độ theo hợp đồng mẫu",
+              "Chính sách đang hiệu lực",
+              "Pháp lý đã được công bố",
+              "Phí theo bảng giá hiện hành"
+            ]
+          },
+          "right": {
+            "title": "Cam kết vượt phạm vi",
+            "items": [
+              "Hứa mức lợi nhuận đầu tư",
+              "Hứa ngày cấp sổ cụ thể",
+              "Hứa ưu đãi ngoài chính sách",
+              "Hứa mua lại hoặc cho thuê lại"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Phân phối và thu hồi tài liệu"
+      },
+      {
+        "type": "p",
+        "text": "Tài liệu tư vấn nên được phân phối từ một nơi duy nhất, có phiên bản, thay vì gửi tệp qua nhóm chat. Khi bảng giá hay chính sách đổi, phiên bản cũ phải được đánh dấu hết hiệu lực và thông báo cho mọi người đã nhận. Với đại lý, nên dùng liên kết chia sẻ có thời hạn để tài liệu cũ không tiếp tục được lưu hành sau khi hết hiệu lực."
+      },
+      {
+        "type": "p",
+        "text": "Một nguyên tắc đơn giản: nếu khách cầm một tài liệu và hỏi “thông tin này còn đúng không”, nhân viên phải trả lời được trong vài giây dựa trên mã phiên bản in trên tài liệu."
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm tra và cải thiện"
+      },
+      {
+        "type": "p",
+        "text": "Thông tin nhất quán cần được kiểm tra định kỳ. Một số cách làm thực tế:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Kiểm tra kiến thức nhân viên và đại lý sau mỗi lần thay đổi lớn về chính sách.",
+          "Trưởng nhóm dự một số buổi tư vấn và góp ý theo kịch bản.",
+          "Rà soát khiếu nại của khách liên quan tới thông tin tư vấn, tìm nguồn gốc sai lệch.",
+          "Tổng hợp câu hỏi mới chưa có trong hỏi đáp và bổ sung hằng tuần trong giai đoạn mở bán."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cuối cùng, nên coi thông tin tư vấn là một phần của kiểm soát rủi ro, không chỉ là việc của marketing. Khi pháp chế, kinh doanh và marketing cùng chịu trách nhiệm về nội dung, doanh nghiệp giảm đáng kể nguy cơ tranh chấp phát sinh từ lời tư vấn, và đại lý cũng tự tin hơn khi trả lời khách."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ thống nhất thông tin tư vấn như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, bảng giá, chính sách bán hàng, khuyến mãi và phương thức thanh toán đều có phiên bản, được duyệt và kích hoạt theo ngày hiệu lực, nên báo giá luôn dùng phiên bản đang hiệu lực. Thư viện tài liệu lưu phiên bản chỉ ghi thêm, có mức mật, link tải có thời hạn và link chia sẻ ra ngoài có hạn dùng và giới hạn lượt tải. Đại lý xem giỏ hàng được phân kèm trạng thái trên cổng đại lý thay vì dựa vào bảng hàng gửi qua tin nhắn. Giấy tờ pháp lý được xác minh bốn mắt là nguồn cho thông tin pháp lý được công bố. Khi doanh nghiệp bật trợ lý AI, câu trả lời về dữ liệu được lấy theo quyền của người hỏi và hiển thị nguồn dữ liệu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ai nên chịu trách nhiệm bộ thông tin chuẩn của dự án?",
+        "a": "Bộ phận marketing soạn, pháp chế duyệt, và có một người được giao cập nhật khi dữ liệu gốc như bảng giá, chính sách hay tiến độ thay đổi."
+      },
+      {
+        "q": "Làm sao để đại lý không dùng tài liệu cũ?",
+        "a": "Phân phối tài liệu từ một nơi duy nhất có phiên bản, dùng liên kết chia sẻ có thời hạn, và thông báo khi phiên bản cũ hết hiệu lực."
+      },
+      {
+        "q": "Nhân viên có được hứa ngày cấp giấy chứng nhận cho khách không?",
+        "a": "Không nên hứa ngày cụ thể ngoài nội dung hợp đồng và thông tin đã được duyệt; mọi cam kết phải có trong văn bản."
+      }
+    ]
+  },
+  "en": {
+    "slug": "consistent-real-estate-sales-messaging",
+    "title": "Consistent Sales Messaging Across In-House Teams and Agencies",
+    "description": "Keeping real estate sales messaging consistent across staff and agencies: a standard fact set, approved answers, versioned materials and what never to promise.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "A large project may have several hundred people advising buyers: the in-house team, dozens of distribution agencies, each with many salespeople. Everyone describes the project in their own words, based on materials received at different times. A buyer asking the same question at three agencies may get three different answers about handover timing, payment policy or when the certificate will be issued."
+      },
+      {
+        "type": "p",
+        "text": "The inconsistency is more than an annoyance. When a salesperson promises something the contract does not say, a dispute surfaces at handover, and the developer is ultimately responsible. This article sets out how to organise sales information so everyone says the same approved thing."
+      },
+      {
+        "type": "h2",
+        "text": "Why sales messaging drifts"
+      },
+      {
+        "type": "p",
+        "text": "There are three main causes. First, project information changes constantly: new price list versions, policy adjustments by release, monthly progress updates. Second, materials spread through uncontrolled channels: chat groups, email, attachments forwarded many times. Third, pressure to close pushes some advisers to \"polish\" information, especially about investment returns and legal timelines."
+      },
+      {
+        "type": "p",
+        "text": "The 2023 Law on Real Estate Business requires real estate businesses to disclose project and product information and sets requirements for brokerage activities. Misleading information from an adviser, even an agency, can still affect the developer."
+      },
+      {
+        "type": "h2",
+        "text": "Four layers of sales information"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "messaging-layers",
+          "kind": "stack",
+          "title": "Four layers of project sales information",
+          "caption": "The bottom layer is versioned source data; the upper layers are built from it and must be updated when it changes.",
+          "alt": "Four layers from bottom to top: versioned source data such as price lists, policies and legal status; the project fact set; approved questions and answers; sales scripts for staff and agencies.",
+          "layers": [
+            {
+              "label": "Sales scripts",
+              "detail": "How to present to each buyer group"
+            },
+            {
+              "label": "Approved Q&A",
+              "detail": "Standard answers to common questions"
+            },
+            {
+              "label": "Project fact set",
+              "detail": "Overview, products, legal, progress"
+            },
+            {
+              "label": "Versioned source data",
+              "detail": "Price lists, policies, legal documents"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Versioned source data"
+      },
+      {
+        "type": "p",
+        "text": "Price lists, sales policies, promotions, payment methods and legal status are source data. Every sales material should refer to a specific version of that data with an effective date. When source data changes version, materials referring to the old version must be reviewed."
+      },
+      {
+        "type": "h3",
+        "text": "The project fact set"
+      },
+      {
+        "type": "p",
+        "text": "A standard fact set covers the overview, developer, location, scale, product types, amenities, actual progress and legal status approved for disclosure. Marketing drafts it, legal approves it and one person owns updates."
+      },
+      {
+        "type": "h3",
+        "text": "Approved questions and answers"
+      },
+      {
+        "type": "p",
+        "text": "A list of common questions with standard answers: when handover happens, when certificates are issued, whether contracts can be transferred, expected management fees, whether foreigners can buy. Keep adding to it from real questions staff receive."
+      },
+      {
+        "type": "h3",
+        "text": "Sales scripts"
+      },
+      {
+        "type": "p",
+        "text": "Scripts guide how to present to each group: owner-occupiers, investors, first-time buyers. They do not replace a salesperson's judgement but make sure key information is never left out."
+      },
+      {
+        "type": "h2",
+        "text": "What must never be promised"
+      },
+      {
+        "type": "p",
+        "text": "The \"do not say\" list matters as much as the \"do say\" list. Legal should issue it clearly to both staff and agencies."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "say-dont-say",
+          "kind": "compare",
+          "title": "Approved information versus out-of-scope promises",
+          "caption": "Example for reference. Every commitment to a buyer must be in the contract or an approved document; verbal promises are a source of disputes.",
+          "alt": "Comparison: approved information includes timelines per the contract, current policy, disclosed legal status; out-of-scope promises include guaranteed returns, specific certificate dates and incentives outside policy.",
+          "left": {
+            "title": "Approved information",
+            "items": [
+              "Timeline per contract template",
+              "Policy currently in force",
+              "Legal status as disclosed",
+              "Fees per current price list"
+            ]
+          },
+          "right": {
+            "title": "Out-of-scope promises",
+            "items": [
+              "Guaranteed investment returns",
+              "A specific certificate date",
+              "Incentives outside policy",
+              "Buy-back or leaseback promises"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Distributing and withdrawing materials"
+      },
+      {
+        "type": "p",
+        "text": "Distribute sales materials from a single versioned source rather than sending files through chat groups. When a price list or policy changes, mark the old version as expired and notify everyone who received it. For agencies, use time-limited share links so expired documents stop circulating."
+      },
+      {
+        "type": "p",
+        "text": "A simple test: if a buyer holds a document and asks whether it is still valid, the salesperson should answer in seconds from the version code printed on it."
+      },
+      {
+        "type": "h2",
+        "text": "Checking and improving"
+      },
+      {
+        "type": "p",
+        "text": "Consistency needs regular checks. Practical options:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Test staff and agency knowledge after every major policy change.",
+          "Team leads sit in on some consultations and give feedback against the script.",
+          "Review buyer complaints linked to sales information and trace where the error came from.",
+          "Collect new questions not yet in the Q&A and add them weekly during launch periods."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports consistent messaging"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, price lists, sales policies, promotions and payment methods are versioned, approved and activated by effective date, so quotations always use the version in force. The document library keeps append-only versions, security levels, short-lived download links and external share links with expiry and download limits. Agencies see their allocated units and status in the agency portal instead of relying on inventory sheets sent by message. Legal documents verified under four-eyes control are the source for disclosed legal information. When the company enables the AI assistant, answers about data respect the asker's permissions and show their data sources."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Who should own the project fact set?",
+        "a": "Marketing drafts it, legal approves it, and one named person updates it when source data such as price lists, policies or progress changes."
+      },
+      {
+        "q": "How do you stop agencies using outdated materials?",
+        "a": "Distribute from one versioned source, use time-limited share links and announce when old versions expire."
+      },
+      {
+        "q": "May salespeople promise a certificate date?",
+        "a": "They should not promise specific dates beyond the contract and approved information; every commitment must be in writing."
+      }
+    ]
+  }
+}

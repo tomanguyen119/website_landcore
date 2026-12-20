@@ -1,0 +1,406 @@
+{
+ "key": "kpi-dashboards-for-sales-managers",
+ "published": "2026-08-29",
+ "topic": "business-intelligence",
+ "cover": "dashSales",
+ "modules": [
+  "analytics",
+  "sales",
+  "crm"
+ ],
+ "related": [
+  "sales-team-management",
+  "sales-dashboard-metrics",
+  "lead-management-sla"
+ ],
+ "vi": {
+  "slug": "dashboard-kpi-cho-truong-phong-kinh-doanh",
+  "title": "Dashboard KPI cho trưởng phòng kinh doanh: thiết kế để hành động",
+  "description": "Dashboard cho trưởng phòng kinh doanh bất động sản khác dashboard điều hành: ưu tiên ngoại lệ cần xử lý trong ngày, phạm vi theo nhóm, mỗi ô gắn một hành động.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Dashboard điều hành trả lời câu hỏi của ban giám đốc: tháng này đạt bao nhiêu phần trăm kế hoạch, dự án nào chậm. Trưởng phòng hay trưởng nhóm kinh doanh có câu hỏi khác, cụ thể hơn và gấp hơn: sáng nay nhóm tôi cần xử lý việc gì, ai đang bị tồn việc, giao dịch nào sắp rơi. Một dashboard thiết kế cho ban giám đốc rồi “cho trưởng phòng xem chung” thường không trả lời được những câu hỏi này."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này đề xuất cách thiết kế dashboard KPI cho cấp quản lý kinh doanh trực tiếp – người điều phối đội ngũ hằng ngày – với nguyên tắc: mỗi ô trên dashboard phải dẫn tới một hành động."
+   },
+   {
+    "type": "h2",
+    "text": "Ba khác biệt so với dashboard điều hành"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Nhịp thời gian: theo ngày và tuần, không phải tháng và quý.",
+     "Phạm vi: chỉ nhóm hoặc phòng mình phụ trách, đến từng nhân viên.",
+     "Trọng tâm: ngoại lệ cần xử lý (việc quá hạn, sắp hết hạn) trước, kết quả tổng hợp sau."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Bố cục bốn vùng"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "manager-dashboard",
+     "kind": "matrix",
+     "title": "Bốn vùng của dashboard trưởng phòng kinh doanh",
+     "caption": "Mỗi vùng trả lời một câu hỏi và dẫn tới một hành động; vùng việc cần xử lý hôm nay đặt ở vị trí dễ thấy nhất.",
+     "alt": "Bảng bốn vùng dashboard: việc cần xử lý hôm nay, tiến độ so với chỉ tiêu, phễu của nhóm và theo nhân viên, mỗi vùng kèm chỉ số tiêu biểu và hành động.",
+     "columns": [
+      "Chỉ số tiêu biểu",
+      "Hành động"
+     ],
+     "rows": [
+      {
+       "label": "Việc cần xử lý hôm nay",
+       "cells": [
+        "Lead chưa liên hệ, giữ chỗ sắp hết",
+        "Phân việc trong ngày"
+       ]
+      },
+      {
+       "label": "Tiến độ so với chỉ tiêu",
+       "cells": [
+        "% đạt, phần còn thiếu",
+        "Điều chỉnh tốc độ"
+       ]
+      },
+      {
+       "label": "Phễu của nhóm",
+       "cells": [
+        "Giữ chỗ, cọc, ký trong tuần",
+        "Tìm bước yếu"
+       ]
+      },
+      {
+       "label": "Theo nhân viên",
+       "cells": [
+        "Lead, giao dịch đang mở",
+        "Cân bằng tải, kèm cặp"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Vùng 1: Việc cần xử lý hôm nay"
+   },
+   {
+    "type": "p",
+    "text": "Đây là vùng quan trọng nhất và nên nằm ở góc trên bên trái. Các chỉ số tiêu biểu: lead mới chưa được liên hệ, giữ chỗ sắp hết hạn trong 24–48 giờ, giao dịch đã đặt cọc nhưng quá hạn ký hợp đồng, báo giá chờ duyệt chiết khấu. Mỗi con số bấm vào phải ra danh sách cụ thể, không chỉ là số đếm."
+   },
+   {
+    "type": "h3",
+    "text": "Vùng 2: Tiến độ so với chỉ tiêu"
+   },
+   {
+    "type": "p",
+    "text": "Doanh số ký và số sản phẩm ký lũy kế tháng của nhóm so với chỉ tiêu đã duyệt, cùng tỷ lệ đạt và phần còn thiếu. Nên hiển thị thêm số ngày làm việc còn lại trong tháng để trưởng phòng ước lượng tốc độ cần thiết."
+   },
+   {
+    "type": "h3",
+    "text": "Vùng 3: Phễu của nhóm"
+   },
+   {
+    "type": "p",
+    "text": "Lead mới, lượt giữ chỗ, giao dịch đặt cọc, hợp đồng ký trong tuần; tỷ lệ giữ chỗ sang cọc. Ở cấp nhóm, phễu nhỏ nên dao động mạnh – hãy so sánh với bình quân bốn tuần gần nhất thay vì tuần trước."
+   },
+   {
+    "type": "h3",
+    "text": "Vùng 4: Theo nhân viên"
+   },
+   {
+    "type": "p",
+    "text": "Bảng xếp theo nhân viên: số lead đang phụ trách, lead chưa liên hệ, giao dịch đang mở, số hợp đồng ký trong tháng. Mục đích không phải để xếp hạng công khai mà để cân bằng tải: nhân viên giữ quá nhiều lead chưa liên hệ cần được chia bớt."
+   },
+   {
+    "type": "h3",
+    "text": "Chỉ số dẫn trước và chỉ số kết quả"
+   },
+   {
+    "type": "p",
+    "text": "Hợp đồng ký là chỉ số kết quả: khi nó xuất hiện trên dashboard thì đã quá muộn để thay đổi. Trưởng phòng cần thêm các chỉ số dẫn trước – những con số báo hiệu kết quả của hai đến bốn tuần sau. Trong bất động sản, chỉ số dẫn trước tiêu biểu là số lead được liên hệ trong ngày đầu, số lượt tham quan dự án đã thực hiện và số giữ chỗ còn hiệu lực. Nếu số lượt tham quan tuần này giảm một nửa, gần như chắc chắn số cọc của vài tuần tới sẽ giảm theo, và trưởng phòng còn thời gian để can thiệp. Một dashboard tốt cho cấp quản lý luôn đặt các chỉ số dẫn trước cạnh chỉ số kết quả."
+   },
+   {
+    "type": "h2",
+    "text": "Mỗi ô gắn một hành động"
+   },
+   {
+    "type": "p",
+    "text": "Trước khi đưa một chỉ số lên dashboard, hãy trả lời: khi con số này xấu đi, trưởng phòng sẽ làm gì? Nếu không có câu trả lời, chỉ số đó nên nằm trong báo cáo tham khảo. Một vài ví dụ:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Lead chưa liên hệ tăng: phân công lại lead, nhắc nhân viên phụ trách.",
+     "Giữ chỗ sắp hết hạn: gọi khách chốt cọc hoặc chủ động giải phóng căn cho khách khác.",
+     "Cọc quá hạn ký hợp đồng: kiểm tra hồ sơ khách, phối hợp pháp chế và kế toán.",
+     "Tỷ lệ giữ chỗ sang cọc giảm: xem lại chất lượng giữ chỗ, có thể siết điều kiện giữ chỗ."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Phạm vi dữ liệu theo người xem"
+   },
+   {
+    "type": "p",
+    "text": "Một nguyên tắc quan trọng: dashboard dùng chung một bố cục nhưng số liệu phải theo phạm vi của người xem. Trưởng nhóm A chỉ thấy lead và giao dịch của nhóm A; giám đốc kinh doanh thấy toàn phòng; nhân viên có thể dùng cùng bố cục để xem việc của chính mình. Nếu phạm vi được xử lý bằng cách lập nhiều bản dashboard cho từng nhóm, việc bảo trì sẽ nhanh chóng vượt tầm kiểm soát và rủi ro lộ dữ liệu tăng lên."
+   },
+   {
+    "type": "h2",
+    "text": "Những lỗi thường gặp"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Sao chép dashboard điều hành, chỉ đổi bộ lọc.",
+     "Quá nhiều biểu đồ, quá ít danh sách: trưởng phòng cần biết ai, căn nào, khách nào.",
+     "Không phân biệt số liệu tức thời và số liệu chốt kỳ, khiến tranh luận về con số trong họp sáng.",
+     "Dùng dashboard để xếp hạng công khai nhân viên, tạo áp lực sai hướng như giữ chỗ ảo để làm đẹp phễu."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Nhịp dùng dashboard trong tuần"
+   },
+   {
+    "type": "p",
+    "text": "Sáng mỗi ngày, trưởng nhóm xem vùng 1 trong mười phút và phân việc. Họp nhóm đầu tuần xem vùng 2 và 3: còn thiếu bao nhiêu so với chỉ tiêu, bước nào trong phễu đang yếu. Cuối tuần, trưởng phòng xem vùng 4 để cân bằng tải và lên kế hoạch kèm cặp nhân viên. Dashboard chỉ phát huy tác dụng khi gắn với nhịp này; nếu chỉ mở khi cấp trên hỏi, nó sẽ nhanh chóng bị bỏ quên."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ dashboard cho trưởng phòng kinh doanh ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Dashboard động cho phép dựng thẻ KPI so kỳ trước, biểu đồ và bảng trên các bộ dữ liệu của Report Studio; có mẫu “Kinh doanh” và “Marketing & lead” làm điểm khởi đầu.",
+     "Bố cục chia sẻ được theo người, vai trò hoặc phòng ban nhưng số liệu luôn theo quyền và phạm vi của người xem; đặt được làm trang chủ.",
+     "KPI có sẵn như lead mới, lead chưa liên hệ, lượt giữ chỗ, giao dịch đặt cọc, tỷ lệ giữ chỗ sang cọc, hợp đồng chờ ký; chỉ tiêu có phiên bản và hiển thị so với kế hoạch.",
+     "Giữ chỗ có thời hạn và tự hết hạn; quy tắc tự động hóa có thể gửi thông báo trong ứng dụng khi sự kiện xảy ra."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Dashboard của trưởng phòng kinh doanh nên có bao nhiêu chỉ số?",
+    "a": "Khoảng 10–15 chỉ số chia bốn vùng là đủ. Quan trọng hơn số lượng là mỗi chỉ số dẫn tới danh sách cụ thể và một hành động."
+   },
+   {
+    "q": "Có nên dùng dashboard để xếp hạng nhân viên công khai?",
+    "a": "Nên thận trọng. Xếp hạng công khai dễ tạo hành vi làm đẹp số liệu; dashboard nên dùng để cân bằng tải và kèm cặp."
+   },
+   {
+    "q": "Làm sao để mỗi trưởng nhóm chỉ thấy số của nhóm mình?",
+    "a": "Dùng chung một bố cục, còn số liệu lọc theo quyền và phạm vi của người xem, thay vì lập nhiều bản dashboard cho từng nhóm."
+   },
+   {
+    "q": "Dashboard này khác dashboard điều hành thế nào?",
+    "a": "Nhịp theo ngày và tuần, phạm vi theo nhóm, ưu tiên ngoại lệ cần xử lý; dashboard điều hành nhịp tháng, quý và tập trung vào kết quả tổng hợp."
+   }
+  ]
+ },
+ "en": {
+  "slug": "kpi-dashboards-for-sales-managers",
+  "title": "KPI dashboards for sales managers: designed for action",
+  "description": "A real estate sales manager’s dashboard differs from an executive one: exceptions to handle today, team-level scope, and every tile linked to an action.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "The executive dashboard answers management’s questions: what percentage of plan we reached this month and which project is behind. A sales manager or team lead asks something more specific and urgent: what does my team need to handle this morning, who is overloaded, which deal is about to slip? A dashboard designed for executives and “shared with managers” rarely answers these."
+   },
+   {
+    "type": "p",
+    "text": "This article proposes how to design KPI dashboards for front-line sales management – the people who run the team day to day – on one principle: every tile must lead to an action."
+   },
+   {
+    "type": "h2",
+    "text": "Three differences from an executive dashboard"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Cadence: days and weeks, not months and quarters.",
+     "Scope: only the team or department managed, down to each salesperson.",
+     "Focus: exceptions to handle (overdue, about to expire) first, aggregate results second."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "A four-zone layout"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "manager-dashboard",
+     "kind": "matrix",
+     "title": "Four zones of a sales manager dashboard",
+     "caption": "Each zone answers one question and leads to an action; the “to handle today” zone sits where it is seen first.",
+     "alt": "Table of four dashboard zones – to handle today, progress against target, team funnel and by salesperson – each with typical metrics and the resulting action.",
+     "columns": [
+      "Typical metrics",
+      "Action"
+     ],
+     "rows": [
+      {
+       "label": "To handle today",
+       "cells": [
+        "Uncontacted leads, expiring holds",
+        "Assign today’s work"
+       ]
+      },
+      {
+       "label": "Progress vs target",
+       "cells": [
+        "% achieved, remaining gap",
+        "Adjust pace"
+       ]
+      },
+      {
+       "label": "Team funnel",
+       "cells": [
+        "Holds, deposits, contracts",
+        "Find the weak stage"
+       ]
+      },
+      {
+       "label": "By salesperson",
+       "cells": [
+        "Leads, open deals",
+        "Balance load, coach"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Zone 1: To handle today"
+   },
+   {
+    "type": "p",
+    "text": "The most important zone, top left. Typical metrics: new leads not yet contacted, holds expiring within 24–48 hours, deposited deals past their contract-signing deadline, quotations awaiting discount approval. Each number must open a concrete list, not just a count."
+   },
+   {
+    "type": "h3",
+    "text": "Zone 2: Progress against target"
+   },
+   {
+    "type": "p",
+    "text": "Month-to-date contract value and units signed against the approved target, with % achieved and the gap. Show working days left so the manager can judge the pace needed."
+   },
+   {
+    "type": "h3",
+    "text": "Zone 3: Team funnel"
+   },
+   {
+    "type": "p",
+    "text": "New leads, holds, deposits and contracts this week, plus hold-to-deposit rate. At team level small funnels swing widely – compare with the four-week average rather than last week."
+   },
+   {
+    "type": "h3",
+    "text": "Zone 4: By salesperson"
+   },
+   {
+    "type": "p",
+    "text": "A table per salesperson: leads owned, uncontacted leads, open deals, contracts signed this month. The aim is not public ranking but load balancing: someone holding many uncontacted leads needs some reassigned."
+   },
+   {
+    "type": "h3",
+    "text": "Leading and lagging indicators"
+   },
+   {
+    "type": "p",
+    "text": "Signed contracts are a lagging indicator: by the time they appear it is too late to change them. Managers also need leading indicators that signal results two to four weeks ahead – in real estate, leads contacted on day one, completed site visits and active holds. If site visits halve this week, deposits will almost certainly fall in the weeks ahead, and there is still time to act. A good manager dashboard always places leading indicators next to results."
+   },
+   {
+    "type": "h2",
+    "text": "Every tile has an action"
+   },
+   {
+    "type": "p",
+    "text": "Before adding a metric, ask: when this gets worse, what will the manager do? If there is no answer, it belongs in a reference report. Examples:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Uncontacted leads rise: reassign leads and remind owners.",
+     "Holds about to expire: call the buyer to deposit or release the unit for others.",
+     "Deposits past signing deadline: check the buyer file with legal and accounting.",
+     "Hold-to-deposit rate falls: review hold quality and perhaps tighten hold conditions."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Data scope by viewer"
+   },
+   {
+    "type": "p",
+    "text": "One layout, but figures follow the viewer’s scope. Team lead A sees only team A’s leads and deals; the sales director sees the whole department; salespeople can use the same layout for their own work. Handling scope by cloning a dashboard per team quickly becomes unmaintainable and raises the risk of data exposure."
+   },
+   {
+    "type": "h2",
+    "text": "Common mistakes"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Copying the executive dashboard and changing the filter.",
+     "Too many charts, too few lists: managers need to know who, which unit, which buyer.",
+     "Not distinguishing live figures from period-closed figures, sparking arguments in the morning meeting.",
+     "Using the dashboard for public ranking, which encourages gaming such as fake holds to flatter the funnel."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "A weekly rhythm"
+   },
+   {
+    "type": "p",
+    "text": "Each morning the team lead spends ten minutes on zone 1 and assigns work. The Monday team meeting covers zones 2 and 3: the gap to target and the weak funnel stage. At the end of the week the manager reviews zone 4 to balance load and plan coaching. The dashboard only works when tied to this rhythm; opened only when a superior asks, it is soon forgotten."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports sales-manager dashboards"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Dynamic dashboards let you build KPI cards with prior-period comparison, charts and tables on Report Studio datasets; “Sales” and “Marketing & leads” templates are a starting point.",
+     "Layouts can be shared by person, role or department, but figures always follow the viewer’s permissions and scope; a dashboard can be set as the home page.",
+     "Built-in KPIs include new leads, uncontacted leads, holds created, deposits, hold-to-deposit rate and contracts awaiting signature; targets are versioned and shown versus plan.",
+     "Holds have time limits and expire automatically; automation rules can send in-app notifications when events occur."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many metrics should a sales manager’s dashboard have?",
+    "a": "About 10–15 across four zones. More important than the count is that each opens a concrete list and leads to an action."
+   },
+   {
+    "q": "Should the dashboard rank salespeople publicly?",
+    "a": "Be careful. Public ranking encourages gaming; use the dashboard for load balancing and coaching."
+   },
+   {
+    "q": "How does each team lead see only their team?",
+    "a": "Use one layout with figures filtered by the viewer’s permissions and scope, rather than cloning dashboards per team."
+   },
+   {
+    "q": "How does this differ from the executive dashboard?",
+    "a": "Daily and weekly cadence, team scope and exceptions first; the executive dashboard runs monthly and quarterly and focuses on aggregate results."
+   }
+  ]
+ }
+}

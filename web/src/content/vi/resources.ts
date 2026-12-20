@@ -94,6 +94,9 @@ export const resources = {
     downloadsTitle: 'Checklist tải về miễn phí',
     downloadsText: 'Các checklist PDF dùng được ngay cho buổi họp nội bộ – từ mở bán dự án đến chuyển dữ liệu sang ERP và bộ KPI điều hành.',
     downloadsCta: 'Xem tài liệu tải về',
+    browseTitle: 'Khám phá theo chủ đề', readArticle: 'Đọc bài viết', viewTopic: 'Xem chủ đề',
+    comingSoon: 'Câu chuyện khách hàng sẽ được công bố khi khách hàng đồng ý – không dùng logo hay số liệu minh họa.',
+    stats: { articles: 'bài viết chuyên môn', topics: 'chủ đề', downloads: 'checklist PDF miễn phí' },
   },
   featured: ['ai-in-real-estate-business', 'real-estate-kpi-framework', 'guide-launching-a-project-for-sale'],
   blog: {
@@ -105,16 +108,20 @@ export const resources = {
     filter: 'Lọc theo chủ đề',
     all: 'Tất cả',
     showing: '{n} bài viết',
+    shown: 'Đang hiển thị {shown}/{n} bài viết',
+    loadMore: 'Xem thêm bài viết',
+    search: 'Tìm bài viết', searchPlaceholder: 'Tìm theo tiêu đề hoặc nội dung…', noResults: 'Không tìm thấy bài viết phù hợp. Thử từ khóa khác hoặc chọn chủ đề khác.',
+    featured: 'Bài viết nổi bật', latest: 'Mới nhất', clear: 'Xóa tìm kiếm',
   },
-  topicPage: { eyebrow: 'Chủ đề', otherTopics: 'Chủ đề khác', articles: 'Bài viết trong chủ đề', demo: 'Đặt lịch demo' },
+  topicPage: { eyebrow: 'Chủ đề', otherTopics: 'Chủ đề khác', articles: 'Bài viết trong chủ đề', demo: 'Đăng ký Demo', comingSoonEyebrow: 'Sắp ra mắt' },
   article: {
     by: 'Tác giả', published: 'Ngày xuất bản', updated: 'Cập nhật', minutes: 'phút đọc', toc: 'Nội dung bài viết',
-    faq: 'Câu hỏi thường gặp', modules: 'Tính năng LandCore liên quan', related: 'Bài viết liên quan', moduleLink: 'Xem tính năng',
+    faq: 'Câu hỏi thường gặp', figure: 'Hình', back: 'Quay lại Blog', share: 'Chia sẻ', onThisPage: 'Trên trang này', modules: 'Tính năng LandCore liên quan', related: 'Bài viết liên quan', moduleLink: 'Xem tính năng',
     coverNote: 'Ảnh chụp màn hình LandCore với dữ liệu mẫu',
     cta: {
       eyebrow: 'Áp dụng trên LandCore',
       text: 'Xem cách tính năng “{module}” hỗ trợ nội dung trong bài viết này trên hệ thống thật, với dữ liệu mẫu.',
-      module: 'Xem tính năng', demo: 'Đặt lịch demo', quote: 'Nhận báo giá',
+      module: 'Xem tính năng', demo: 'Đăng ký Demo', quote: 'Nhận báo giá',
     },
   },
   downloads: {

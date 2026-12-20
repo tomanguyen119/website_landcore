@@ -22,7 +22,8 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = { modules: path.join(ROOT, 'public/images/modules'), mobile: path.join(ROOT, 'public/images/mobile'), shots: path.join(ROOT, 'public/images/screenshots') };
 const RAW = process.env.RAW_DIR || path.join(require('os').tmpdir(), 'landbase-capture-raw');
 const state = JSON.parse(fs.readFileSync(process.env.LB_STATE, 'utf8'));
-const S = state.capture || {};   // ids resolved by the seed (contract, customer … with the richest data)
+const S = state.capture || {};
+S.dashExecutive ??= S.dashExec;   // ids resolved by the seed (contract, customer … with the richest data)
 
 // shotFiles is parsed from src/content/shots.ts (single source of truth for ids → file names)
 const shotsTs = fs.readFileSync(path.join(ROOT, 'src/content/shots.ts'), 'utf8');
@@ -32,41 +33,46 @@ const P = state.projects;
 /** id → route (+ optional steps). `tab` clicks a tab / button by visible text; `scroll` scrolls the main area; `wait` = extra selector. */
 const SHOTS = {
   home: { path: '/app' },
-  dashExecutive: { path: () => `/app/dashboards/${S.dashExec}` },
-  dashSales: { path: () => `/app/dashboards/${S.dashSales}` },
+  dashExecutive: { path: () => `/app/dashboards/${S.dashExecutive}`, fit: 1.15 },
+  dashSales: { path: () => `/app/dashboards/${S.dashSales}`, fit: 1.15 },
+  dashInventory: { path: () => `/app/dashboards/${S.dashInventory}`, fit: 1.15 },
+  dashCollection: { path: () => `/app/dashboards/${S.dashCollection}`, fit: 1.15 },
+  dashAgency: { path: () => `/app/dashboards/${S.dashAgency}`, fit: 1.15 },
+  dashMarketing: { path: () => `/app/dashboards/${S.dashMarketing}`, fit: 1.15 },
+  dashCashflow: { path: () => `/app/dashboards/${S.dashCashflow}`, fit: 1.15 },
   dashboardList: { path: '/app/dashboards' },
-  approvals: { path: '/app/approvals' },
+  approvals: { path: '/app/approvals', steps: [{ text: 'Hợp đồng HD' }] },
   projects: { path: '/app/projects' },
   projectDetail: { path: `/app/projects/${P.SRR}` },
-  projectStructure: { path: `/app/projects/${P.SDG}`, tab: ['Cấu trúc', 'Phân khu'] },
-  projectForm: { path: `/app/projects/${P.HLV}`, tab: ['Thông tin', 'Chung'] },
-  milestones: { path: '/app/ops/milestones' },
-  inventoryGrid: { path: '/app/inventory' },
-  inventoryProject: { path: `/app/inventory/${P.SRR}` },
-  properties: { path: '/app/properties' },
+  projectStructure: { path: `/app/projects/${P.SDG}` },
+  projectForm: { path: `/app/projects/${P.HLV}` },
+  milestones: { path: '/app/ops/milestones', steps: [{ select: 'Saigon Riverside' }] },
+  inventoryGrid: { path: '/app/inventory', steps: [{ select: 'Saigon Riverside' }, { select: 'Tháp S1' }] },   // hero: one tower coloured by sales status (S1/S2 share unit numbers, so one tower at a time)
+  inventoryProject: { path: `/app/inventory/${P.SRR}`, steps: [{ select: 'Tháp S2' }] },   // one tower of the project
+  properties: { path: '/app/properties', steps: [{ select: 'Saigon Riverside' }] },
   propertyDetail: { path: () => `/app/properties/${S.property}` },
-  propertyStatus: { path: () => `/app/properties/${S.property}`, tab: ['Lịch sử', 'Lịch sử trạng thái'] },
+  propertyStatus: { path: () => `/app/properties/${S.propertyLowRise ?? 3}`, steps: [{ scroll: 250 }] },   // a sold SDG lot: status timeline
   propertyTypes: { path: '/app/property-types' },
   parcels: { path: '/app/land/parcels' },
-  parcelDetail: { path: '/app/land/parcels', click: 'tbody tr >> nth=0' },
-  adminUnits: { path: '/app/admin/admin-units' },
+  parcelDetail: { path: '/app/land/parcels', steps: [{ scroll: 600 }] },
+  adminUnits: { path: '/app/admin/admin-units', steps: [{ text: 'Thành phố Hà Nội' }] },
   legalDocuments: { path: '/app/legal-documents' },
   legalDocTypes: { path: '/app/legal-document-types' },
   salesGate: { path: '/app/sales-gate' },
-  priceLists: { path: '/app/price-lists' },
+  priceLists: { path: '/app/price-lists', steps: [{ select: 'Saigon Riverside' }, { text: 'Bảng giá Riverside Residences' }] },
   priceListVersion: { path: () => `/app/price-list-versions/${state.priceVersions?.SRR ?? 2}` },
-  salesPolicies: { path: '/app/sales-policies' },
-  promotions: { path: '/app/promotions' },
-  paymentPlans: { path: '/app/payment-plans' },
+  salesPolicies: { path: '/app/sales-policies', steps: [{ select: 'Saigon Riverside' }, { text: 'Ưu đãi đợt mở bán 3%' }] },
+  promotions: { path: '/app/promotions', steps: [{ select: 'Saigon Riverside' }, { text: 'Suất & ngân sách đã dùng' }] },
+  paymentPlans: { path: '/app/payment-plans', steps: [{ select: 'Saigon Riverside' }, { text: 'Thanh toán tiêu chuẩn theo tiến độ' }] },
   leads: { path: '/app/leads' },
   leadDetail: { path: () => `/app/leads/${S.lead}` },
   customers: { path: '/app/customers' },
-  customerDetail: { path: () => `/app/customers/${S.customer}` },
+  customerDetail: { path: () => `/app/customers/${S.customerRich ?? 74}` },
   crmDuplicates: { path: '/app/crm-duplicates' },
-  holds: { path: '/app/holds' },
+  holds: { path: '/app/holds', steps: [{ uncheck: 'Của tôi' }] },
   transactions: { path: '/app/transactions' },
-  transactionDetail: { path: () => `/app/transactions/${S.transaction}` },
-  quote: { path: () => `/app/transactions/${S.transaction}`, tab: ['Báo giá'] },
+  transactionDetail: { path: () => `/app/transactions/${S.transaction}`, steps: [{ scroll: 420 }] },
+  quote: { path: () => `/app/transactions/${S.quoteTx ?? 80}` },   // quotation accepted → deposit → schedule
   campaigns: { path: '/app/campaigns' },
   campaignDetail: { path: () => `/app/campaigns/${S.campaign}` },
   agencies: { path: '/app/agency' },
@@ -136,7 +142,7 @@ const TABLET = { 'landcore-home': 'home', 'landcore-inventory-grid': 'inventoryP
 
 /** --group <name>[,<name>] selects these ids ('desktop-1920' / 'tablet' are pseudo ids for the marketing extras). */
 const GROUPS = {
-  dashboard: ['home', 'dashExecutive', 'dashSales', 'dashboardList', 'approvals'],
+  dashboard: ['home', 'dashExecutive', 'dashSales', 'dashInventory', 'dashCollection', 'dashAgency', 'dashMarketing', 'dashCashflow', 'dashboardList', 'approvals'],
   projects: ['projects', 'projectDetail', 'projectStructure', 'projectForm', 'milestones'],
   inventory: ['inventoryGrid', 'inventoryProject', 'properties', 'propertyDetail', 'propertyStatus', 'propertyTypes', 'parcels', 'parcelDetail', 'adminUnits'],
   legal: ['legalDocuments', 'legalDocTypes', 'salesGate'],
@@ -175,7 +181,7 @@ async function login(page) {
 }
 
 async function settle(page) {
-  await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
+  await page.waitForLoadState('networkidle', { timeout: 4000 }).catch(() => {});   // the notification stream keeps one request open
   await page.addStyleTag({ content: HIDE_CSS }).catch(() => {});
   for (let i = 0; i < 40; i++) {
     const busy = await page.evaluate(() => !!document.querySelector('[aria-busy="true"], .animate-spin, .animate-pulse, [data-loading="true"]')).catch(() => false);
@@ -197,6 +203,26 @@ async function open(page, spec) {
     if (await tab.count()) { await tab.click(); await settle(page); break; }
   }
   if (spec.click) { const el = page.locator(spec.click).first(); if (await el.count()) { await el.click(); await settle(page); } }
+  // steps: { select: 'option text' } picks the first <select> offering that option; { text } clicks visible text;
+  // { css } clicks a selector; { uncheck: 'label' }; { scroll: px } scrolls the main scroll container
+  for (const s of spec.steps ?? []) {
+    if (s.select) {
+      const sels = page.locator('select');
+      for (let i = 0, n = await sels.count(); i < n; i++) {
+        const v = await sels.nth(i).evaluate((el, t) => [...el.options].find((o) => o.text.includes(t))?.value ?? null, s.select);
+        if (v !== null) { await sels.nth(i).selectOption(v); break; }
+      }
+    }
+    if (s.text) await page.getByText(s.text, { exact: !!s.exact }).nth(s.nth ?? 0).click();
+    if (s.css) await page.locator(s.css).nth(s.nth ?? 0).click();
+    if (s.uncheck) await page.getByLabel(s.uncheck).uncheck();
+    if (s.scroll) await page.evaluate((px) => {
+      const els = [...document.querySelectorAll('*')].filter((e) => e.scrollHeight > e.clientHeight + 20 && /(auto|scroll)/.test(getComputedStyle(e).overflowY));
+      const el = els.sort((a, b) => b.clientWidth * b.clientHeight - a.clientWidth * a.clientHeight)[0] || document.scrollingElement;
+      el.scrollBy(0, px);
+    }, s.scroll);
+    await settle(page);
+  }
   const problem = await page.evaluate(() => {
     const txt = document.body.innerText;
     if (/Không có dữ liệu|Chưa có dữ liệu|No data/i.test(txt) && !document.querySelector('tbody tr, svg.recharts-surface, canvas')) return 'empty';
@@ -230,6 +256,8 @@ async function save(buf, file, w, h) {
     if (spec.mobile || (only && !only.has(id))) continue;
     if (!shotFiles[id]) { report.push([id, 'not in shots.ts']); continue; }
     try {
+      // fit: render on a larger viewport (whole widget grid visible) and downscale to the target size – text stays sharp
+      await page.setViewportSize({ width: Math.round(1600 * (spec.fit ?? 1)), height: Math.round(1000 * (spec.fit ?? 1)) });
       const problem = await open(page, spec);
       const buf = await page.screenshot({ type: 'png' });
       fs.writeFileSync(path.join(RAW, `${id}.png`), buf);

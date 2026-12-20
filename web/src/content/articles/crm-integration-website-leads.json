@@ -1,0 +1,349 @@
+{
+ "key": "crm-integration-website-leads",
+ "published": "2026-07-05",
+ "topic": "real-estate-technology",
+ "cover": "leads",
+ "modules": [
+  "crm",
+  "marketing",
+  "administration"
+ ],
+ "related": [
+  "lead-management-sla",
+  "api-integration-real-estate",
+  "duplicate-customer-detection"
+ ],
+ "vi": {
+  "slug": "tich-hop-form-website-voi-crm-bat-dong-san",
+  "title": "Đưa lead từ form website vào CRM bất động sản không thất lạc",
+  "description": "Thiết kế luồng lead từ form website dự án vào CRM bất động sản: trường dữ liệu, đồng ý, khóa API, chống trùng, nguồn và chiến dịch, phân công và kiểm thử.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Website dự án thường là nguồn lead có chi phí thấp nhất của chủ đầu tư, nhưng cũng là nguồn hay thất lạc nhất. Form gửi về hộp thư chung, ai đó chép sang bảng tính, sáng hôm sau mới chia cho nhân viên kinh doanh. Đến lúc gọi lại, khách đã nói chuyện với ba sàn khác."
+   },
+   {
+    "type": "p",
+    "text": "Tích hợp form website thẳng vào CRM giải quyết vấn đề này, với điều kiện được thiết kế cẩn thận: dữ liệu đủ nhưng không thừa, có sự đồng ý của khách, không tạo lead trùng khi mạng chập chờn, gắn đúng nguồn và chiến dịch, và có người nhận ngay. Bài viết này đi qua từng điểm."
+   },
+   {
+    "type": "h2",
+    "text": "Luồng dữ liệu từ form đến nhân viên kinh doanh"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "lead-intake-flow",
+     "kind": "flow",
+     "title": "Luồng lead từ form website vào CRM",
+     "caption": "Máy chủ website, không phải trình duyệt của khách, gọi API của CRM bằng khóa riêng; CRM kiểm tra trùng, gắn nguồn và chiến dịch, rồi tính hạn liên hệ theo SLA.",
+     "alt": "Sơ đồ năm bước: khách gửi form có đồng ý, máy chủ website kiểm tra và gửi kèm khóa API, CRM tạo lead và chống trùng, phân công người phụ trách, nhân viên liên hệ trong SLA.",
+     "highlight": 2,
+     "steps": [
+      {
+       "label": "Khách gửi form",
+       "detail": "Họ tên, điện thoại, dự án quan tâm, đồng ý"
+      },
+      {
+       "label": "Máy chủ website",
+       "detail": "Kiểm tra, gửi kèm khóa API và khóa chống trùng"
+      },
+      {
+       "label": "CRM tạo lead",
+       "detail": "Gắn nguồn, chiến dịch; đánh dấu nghi trùng"
+      },
+      {
+       "label": "Phân công",
+       "detail": "Người phụ trách và hạn liên hệ"
+      },
+      {
+       "label": "Liên hệ",
+       "detail": "Ghi hoạt động, kết quả trong SLA"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Thiết kế form: ít trường, đúng trường"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi trường thêm vào form làm giảm tỷ lệ gửi. Form lead bất động sản chỉ cần đủ để liên hệ và phân loại; mọi thông tin khác được nhân viên bổ sung sau cuộc gọi đầu tiên."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Bắt buộc: họ tên, số điện thoại, dự án quan tâm (chọn từ danh sách, không gõ tự do).",
+     "Tùy chọn: thư điện tử, loại sản phẩm quan tâm, khung giờ thuận tiện để gọi, nội dung cần tư vấn.",
+     "Ô đồng ý xử lý dữ liệu cá nhân, ghi rõ mục đích liên hệ tư vấn; không đánh dấu sẵn.",
+     "Ô đồng ý nhận thông tin tiếp thị tách riêng, không gộp với ô trên.",
+     "Không thu số giấy tờ tùy thân, ngày sinh hay thu nhập ở bước này."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Kết nối an toàn: máy chủ gọi máy chủ"
+   },
+   {
+    "type": "p",
+    "text": "Khóa API của CRM tuyệt đối không được nằm trong mã JavaScript chạy trên trình duyệt của khách; ai mở công cụ phát triển cũng đọc được. Form gửi về máy chủ website, máy chủ website kiểm tra dữ liệu, chống spam, rồi mới gọi API của CRM kèm khóa được lưu trong cấu hình bí mật."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mỗi website hoặc landing page dùng một khóa riêng, gắn với đúng pháp nhân chủ đầu tư và đặt ngày hết hạn.",
+     "Khóa chỉ có quyền tạo lead, không đọc được danh sách khách hàng hay giao dịch.",
+     "Giới hạn tần suất gọi để một lỗi vòng lặp hoặc tấn công spam không làm ngập CRM.",
+     "Khi đổi nhà làm website hoặc nghi lộ khóa: tạo khóa mới, cập nhật website, thu hồi khóa cũ."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Khi CRM tạm thời không phản hồi"
+   },
+   {
+    "type": "p",
+    "text": "Tích hợp tốt phải tính đến lúc CRM bảo trì hoặc mạng gián đoạn. Nếu máy chủ website chỉ gọi một lần rồi bỏ qua lỗi, lead sẽ mất mà không ai biết. Cách làm an toàn là lưu bản ghi form vào hàng đợi trên máy chủ website trước, sau đó gửi sang CRM và chỉ đánh dấu hoàn tất khi nhận phản hồi thành công."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Gửi lại tự động với khoảng chờ tăng dần, luôn dùng lại đúng khóa chống trùng của lần gửi đầu.",
+     "Sau một số lần thất bại, cảnh báo cho người phụ trách marketing kèm danh sách lead đang chờ.",
+     "Không xóa bản ghi form trên website cho đến khi CRM xác nhận đã nhận.",
+     "Phân biệt lỗi tạm thời (mất kết nối, quá tải) với lỗi dữ liệu (thiếu trường bắt buộc, dự án không tồn tại); lỗi dữ liệu cần người sửa, gửi lại không giải quyết được."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Khách hàng không cần biết những chuyện này: màn hình cảm ơn hiển thị ngay khi máy chủ website đã lưu form, còn việc chuyển sang CRM diễn ra phía sau."
+   },
+   {
+    "type": "h2",
+    "text": "Chống trùng: hai tầng khác nhau"
+   },
+   {
+    "type": "h3",
+    "text": "Trùng do gửi lại"
+   },
+   {
+    "type": "p",
+    "text": "Mạng chập chờn khiến máy chủ website không nhận được phản hồi và gửi lại; khách bấm nút gửi hai lần. Cách xử lý là kèm một khóa chống trùng (idempotency key) duy nhất cho mỗi lần gửi form. CRM nhận lại cùng khóa thì trả về lead đã tạo thay vì tạo lead mới."
+   },
+   {
+    "type": "h3",
+    "text": "Trùng do cùng một người"
+   },
+   {
+    "type": "p",
+    "text": "Một khách có thể điền form ở hai dự án, hoặc đã là khách cũ. Không nên chặn cứng; CRM vẫn tạo lead nhưng đánh dấu nghi trùng theo số điện thoại, thư điện tử để người phụ trách quyết định gộp hay giữ riêng. Việc kiểm tra trùng không được để lộ thông tin khách thuộc pháp nhân khác."
+   },
+   {
+    "type": "h2",
+    "text": "Nguồn, chiến dịch và đo lường"
+   },
+   {
+    "type": "p",
+    "text": "Lead từ website cần mang theo nguồn (Website) và chiến dịch cụ thể để đo chi phí trên mỗi lead và tỷ lệ chuyển đổi. Máy chủ website có thể đọc tham số chiến dịch trên đường dẫn mà khách truy cập, đối chiếu sang mã chiến dịch trong CRM rồi gửi kèm. Chiến dịch nên được gắn ngay khi tạo lead và không đổi về sau, để số liệu marketing không bị sửa ngược."
+   },
+   {
+    "type": "h2",
+    "text": "Phân công, SLA và kiểm thử"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Khai báo SLA liên hệ lần đầu, ví dụ trong giờ làm việc tính theo phút hoặc giờ, và người nhận mặc định cho lead website của từng dự án.",
+     "Kiểm thử trên môi trường thử: gửi form đủ trường, thiếu trường, gửi hai lần cùng khóa, gửi trùng số điện thoại.",
+     "Kiểm tra lead xuất hiện đúng dự án, nguồn, chiến dịch; nghi trùng được đánh dấu.",
+     "Theo dõi tuần đầu: số lead website theo ngày so với số lần gửi form ghi nhận ở website; chênh lệch phải giải thích được.",
+     "Theo dõi chỉ số lead chưa liên hệ hằng ngày."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ tích hợp lead website như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "API tạo lead dùng khóa API đối tác gửi trong header X-Api-Key; khóa lưu dạng băm, có hạn dùng, giới hạn tần suất, gán vai trò tối thiểu và thu hồi được.",
+     "Mọi lệnh tạo bắt buộc kèm Idempotency-Key, gửi lại không tạo lead trùng.",
+     "Nguồn lead theo danh mục (Website, Facebook, Zalo, Google, TikTok, sự kiện, giới thiệu, đại lý, hotline…), chiến dịch gắn khi tạo và không đổi sau.",
+     "Màn hình nghi trùng, gộp khách thận trọng, không lộ khách pháp nhân khác; SLA liên hệ theo quy tắc CRM_LEAD_ASSIGNMENT và chỉ số lead chưa liên hệ trên bảng điều hành.",
+     "LandCore không kết nối trực tiếp Facebook Lead Ads, Zalo form hay Google Ads: các nguồn này đưa lead vào qua API hoặc nhập tay."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Có nên để form gửi thẳng từ trình duyệt vào CRM cho nhanh không?",
+    "a": "Không. Khóa API sẽ lộ trong mã trang. Hãy để máy chủ website nhận form rồi gọi CRM bằng khóa lưu trong cấu hình bí mật."
+   },
+   {
+    "q": "Khách điền form hai lần thì có hai lead không?",
+    "a": "Gửi lại cùng một lần điền form kèm cùng khóa chống trùng thì không. Khách điền hai lần riêng biệt thì CRM tạo lead và đánh dấu nghi trùng để người phụ trách xử lý."
+   },
+   {
+    "q": "Lead từ quảng cáo Facebook có tự vào CRM không?",
+    "a": "LandCore không kết nối trực tiếp với Facebook Lead Ads. Lead có thể đưa vào qua API bằng công cụ trung gian của doanh nghiệp hoặc nhập tay."
+   }
+  ]
+ },
+ "en": {
+  "slug": "website-form-to-real-estate-crm-integration",
+  "title": "Getting website form leads into a real estate CRM without losses",
+  "description": "Designing the lead flow from a project website form into a real estate CRM: fields, consent, API keys, duplicates, source and campaign, assignment, testing.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "The project website is often a developer's cheapest lead source and also the one that leaks most. Forms land in a shared mailbox, someone copies them into a spreadsheet and they are handed to sales the next morning. By the time someone calls, the buyer has spoken to three agencies."
+   },
+   {
+    "type": "p",
+    "text": "Feeding the form straight into the CRM fixes this if it is designed carefully: enough data but no more, the buyer's consent, no duplicates when the network hiccups, the right source and campaign, and an owner straight away."
+   },
+   {
+    "type": "h2",
+    "text": "From form to salesperson"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "lead-intake-flow",
+     "kind": "flow",
+     "title": "Lead flow from website form into the CRM",
+     "caption": "The website's server, not the visitor's browser, calls the CRM API with its own key; the CRM checks duplicates, tags source and campaign and sets the contact deadline.",
+     "alt": "Five steps: buyer submits a form with consent, the website server validates and sends with an API key, the CRM creates the lead and flags duplicates, an owner is assigned, the salesperson contacts within the SLA.",
+     "highlight": 2,
+     "steps": [
+      {
+       "label": "Buyer submits form",
+       "detail": "Name, phone, project of interest, consent"
+      },
+      {
+       "label": "Website server",
+       "detail": "Validates, sends with API key and idempotency key"
+      },
+      {
+       "label": "CRM creates lead",
+       "detail": "Source and campaign; possible duplicate flagged"
+      },
+      {
+       "label": "Assignment",
+       "detail": "Owner and contact deadline"
+      },
+      {
+       "label": "Contact",
+       "detail": "Activity and outcome within the SLA"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Form design: few fields, the right ones"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Required: name, phone number, project of interest chosen from a list.",
+     "Optional: email, product type, convenient call time, question.",
+     "An unticked consent box stating the purpose: contacting the buyer about the project.",
+     "A separate box for marketing consent, never bundled with the first.",
+     "No ID numbers, dates of birth or income at this stage."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Server-to-server, never from the browser"
+   },
+   {
+    "type": "p",
+    "text": "The CRM API key must never sit in JavaScript running in the visitor's browser, where anyone can read it. The form posts to the website's server, which validates and filters spam, then calls the CRM with a key held in secret configuration."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "One key per website or landing page, tied to the developer's legal entity, with an expiry date.",
+     "The key may only create leads; it cannot read customers or deals.",
+     "Rate limits so a loop or spam attack cannot flood the CRM.",
+     "When the web agency changes or a key may have leaked: issue a new key, update the site, revoke the old one."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "When the CRM is briefly unavailable"
+   },
+   {
+    "type": "p",
+    "text": "A good integration expects maintenance windows and network failures. Store each submission in a queue on the website server first, send it to the CRM and mark it done only on a successful response. Retry with increasing intervals using the original idempotency key, alert marketing after repeated failures, and separate temporary errors from data errors such as a missing project, which need a person to fix. The buyer simply sees the thank-you page once the website has saved the form."
+   },
+   {
+    "type": "h2",
+    "text": "Two kinds of duplicates"
+   },
+   {
+    "type": "p",
+    "text": "Retries: the website server gets no response and sends again, or the buyer double-clicks. Send a unique idempotency key with each submission; the CRM returns the existing lead instead of creating another. Same person: a buyer fills in forms for two projects or is already a customer. Do not hard-block; create the lead and flag a possible duplicate by phone or email so the owner can merge or keep it separate, without revealing customers of other legal entities."
+   },
+   {
+    "type": "h2",
+    "text": "Source, campaign and measurement"
+   },
+   {
+    "type": "p",
+    "text": "Website leads should carry the source (Website) and a specific campaign so cost per lead and conversion can be measured. The website server can read campaign parameters from the landing URL, map them to CRM campaign codes and send them along. Attach the campaign when the lead is created and never change it later, so marketing numbers cannot be rewritten."
+   },
+   {
+    "type": "h2",
+    "text": "Assignment, SLA and testing"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Define the first-contact SLA and a default owner for website leads per project.",
+     "Test on a staging environment: full form, missing fields, double send with the same key, duplicate phone number.",
+     "Check that leads land with the right project, source and campaign and that duplicates are flagged.",
+     "In week one, compare daily website leads in the CRM with form submissions logged by the website.",
+     "Watch the uncontacted-leads figure every day."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports website lead integration"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "A lead creation API using partner API keys in the X-Api-Key header; keys are stored hashed, expire, are rate-limited, carry minimal roles and can be revoked.",
+     "Every create call requires an Idempotency-Key, so retries never duplicate leads.",
+     "Lead sources from a catalogue (Website, Facebook, Zalo, Google, TikTok, events, referrals, agencies, hotline…); the campaign is set at creation and cannot change.",
+     "A possible-duplicates screen with careful merging that never exposes other legal entities' customers; first-contact SLA via the CRM_LEAD_ASSIGNMENT rule and an uncontacted-leads KPI.",
+     "LandCore does not connect directly to Facebook Lead Ads, Zalo forms or Google Ads: those leads arrive through the API or manual entry."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can the form post straight from the browser to the CRM?",
+    "a": "No. The API key would be exposed in the page code. Let the website server receive the form and call the CRM with a key stored as a secret."
+   },
+   {
+    "q": "If a buyer submits twice, do we get two leads?",
+    "a": "A retried submission with the same idempotency key does not. Two separate submissions create a lead flagged as a possible duplicate for the owner to handle."
+   },
+   {
+    "q": "Do Facebook ad leads flow into the CRM automatically?",
+    "a": "LandCore does not connect directly to Facebook Lead Ads. Such leads can be sent through the API by the company's own middleware or entered manually."
+   }
+  ]
+ }
+}

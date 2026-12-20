@@ -9,7 +9,8 @@ import { featuresOf } from './cards';
 import { Container, LinkButton } from './ui';
 import { LandGrid } from './motifs';
 
-/** Site footer. Contact details come ONLY from build-time env (config/site.ts); nothing is invented when they are missing. */
+/** Site footer. The CTA row hides itself when the page already ends with a CtaBand (index.css `body:has(#cta-band-title)`).
+ * Contact details come ONLY from build-time env (config/site.ts); nothing is invented when they are missing. */
 export function Footer() {
   const { c, path } = useLocale();
   const f = c.ui.footer;
@@ -29,7 +30,7 @@ export function Footer() {
             <p className="mt-6 font-sora text-[13px] font-semibold uppercase tracking-[0.22em] text-gold-300" lang="en">Plan. Develop. Operate. With AI.</p>
             <p className="mt-3 text-[15px] leading-relaxed text-white/70">{f.tagline}</p>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row">
+          <div className="lc-footer-cta flex flex-col gap-3 sm:flex-row">
             <LinkButton to={path('demo')} variant="primary" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>
             <LinkButton to={path('contact')} variant="white" event="click_consultation">{c.ui.cta.consult}</LinkButton>
           </div>

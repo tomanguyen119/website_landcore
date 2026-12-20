@@ -1,0 +1,410 @@
+{
+  "key": "second-phase-launch-planning",
+  "published": "2026-12-12",
+  "topic": "real-estate-management",
+  "cover": "investmentAnalytics",
+  "modules": [
+    "analytics",
+    "pricing",
+    "investment"
+  ],
+  "related": [
+    "guide-launching-a-project-for-sale",
+    "sensitivity-analysis-price-velocity",
+    "sales-targets-vs-actual"
+  ],
+  "vi": {
+    "slug": "ke-hoach-mo-ban-giai-doan-2-tu-du-lieu",
+    "title": "Lập kế hoạch mở bán giai đoạn 2 từ dữ liệu giai đoạn 1",
+    "description": "Dùng dữ liệu giai đoạn 1 để lập kế hoạch mở bán giai đoạn 2: tốc độ bán theo nhóm sản phẩm, mức chấp nhận giá, kênh hiệu quả, cơ cấu khách và kịch bản.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Giai đoạn 2 của một dự án thường được chuẩn bị trong áp lực: giai đoạn 1 vừa bán xong hoặc đang chậm lại, ban điều hành muốn giữ đà, đại lý muốn có hàng mới, và bộ phận tài chính cần dòng tiền cho phần xây dựng tiếp theo. Trong hoàn cảnh đó, nhiều quyết định được đưa ra theo cảm nhận: tăng giá vài phần trăm vì “giai đoạn 1 bán tốt”, giữ nguyên chính sách vì “khách đã quen”, chia giỏ cho đại lý như lần trước."
+      },
+      {
+        "type": "p",
+        "text": "Thực ra, giai đoạn 1 đã để lại một bộ dữ liệu quý cho chính dự án: nhóm sản phẩm nào bán nhanh, mức giá nào khách chấp nhận, kênh nào hiệu quả, khách là ai và thanh toán ra sao. Bài viết này trình bày cách khai thác dữ liệu đó để lập kế hoạch mở bán giai đoạn 2 có căn cứ."
+      },
+      {
+        "type": "h2",
+        "text": "Năm câu hỏi cần trả lời từ dữ liệu giai đoạn 1"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "phase-lessons",
+          "kind": "matrix",
+          "title": "Từ bài học giai đoạn 1 đến quyết định giai đoạn 2",
+          "caption": "Mỗi nhóm dữ liệu của giai đoạn 1 trả lời một câu hỏi và dẫn tới một quyết định cụ thể cho giai đoạn 2.",
+          "alt": "Bảng năm dòng: tốc độ bán theo nhóm sản phẩm dẫn tới cơ cấu sản phẩm; mức chiết khấu thực tế dẫn tới bước giá; hiệu quả kênh dẫn tới phân bổ đại lý; cơ cấu khách dẫn tới chính sách; hành vi thanh toán dẫn tới phương thức thanh toán.",
+          "corner": "Dữ liệu giai đoạn 1",
+          "columns": [
+            "Câu hỏi",
+            "Quyết định giai đoạn 2"
+          ],
+          "rows": [
+            {
+              "label": "Tốc độ theo nhóm SP",
+              "cells": [
+                "Nhóm nào bán nhanh?",
+                "Cơ cấu sản phẩm mở bán"
+              ]
+            },
+            {
+              "label": "Chiết khấu thực tế",
+              "cells": [
+                "Giá có bị ép?",
+                "Bước giá và giá sàn"
+              ]
+            },
+            {
+              "label": "Hiệu quả kênh",
+              "cells": [
+                "Kênh nào chuyển đổi tốt?",
+                "Phân bổ giỏ đại lý"
+              ]
+            },
+            {
+              "label": "Cơ cấu khách",
+              "cells": [
+                "Ai đang mua?",
+                "Chính sách, thông điệp"
+              ]
+            },
+            {
+              "label": "Hành vi thanh toán",
+              "cells": [
+                "Nợ quá hạn ở đâu?",
+                "Phương thức thanh toán"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Tốc độ bán theo nhóm sản phẩm"
+      },
+      {
+        "type": "p",
+        "text": "Thay vì nhìn tổng số căn đã bán, hãy xem tốc độ theo nhóm: loại căn, diện tích, dải tầng, hướng, vị trí. Nhóm bán hết trong vài tuần đầu cho thấy giá có thể đã thấp so với nhu cầu; nhóm còn tồn sau nhiều tháng cho thấy vấn đề về giá, sản phẩm hoặc cách tiếp cận. Đây là căn cứ để quyết định cơ cấu sản phẩm và hệ số giá cho giai đoạn 2."
+      },
+      {
+        "type": "h3",
+        "text": "Mức chấp nhận giá thực tế"
+      },
+      {
+        "type": "p",
+        "text": "Giá bảng không phản ánh mức giá khách thực sự chấp nhận. Cần xem giá thuần sau mọi ưu đãi, tỷ lệ giao dịch cần chiết khấu thêm và nhóm sản phẩm nào chiết khấu nhiều nhất. Nếu một nhóm luôn cần chiết khấu thêm để bán, tăng giá bảng của nhóm đó ở giai đoạn 2 sẽ chỉ làm tăng chiết khấu."
+      },
+      {
+        "type": "h3",
+        "text": "Hiệu quả kênh và đại lý"
+      },
+      {
+        "type": "p",
+        "text": "Tỷ lệ giữ chỗ thành đặt cọc, tỷ lệ hủy sau cọc và tỷ lệ bán trên số căn được giao của từng đại lý là căn cứ phân bổ giỏ hàng giai đoạn 2. Nguồn lead nào mang lại khách chất lượng cũng cho biết nên dồn ngân sách marketing vào đâu."
+      },
+      {
+        "type": "h3",
+        "text": "Cơ cấu khách"
+      },
+      {
+        "type": "p",
+        "text": "Tỷ lệ người mua để ở so với nhà đầu tư, tỷ lệ khách cũ quay lại, khu vực khách đến từ đâu: những thông tin này định hướng thông điệp và chính sách. Nếu giai đoạn 1 có tỷ lệ nhà đầu tư cao, doanh nghiệp cần tính tới khả năng căn giai đoạn 1 được rao bán lại cạnh tranh với giai đoạn 2."
+      },
+      {
+        "type": "h3",
+        "text": "Hành vi thanh toán"
+      },
+      {
+        "type": "p",
+        "text": "Công nợ quá hạn tập trung ở phương thức thanh toán nào, nhóm khách nào? Nếu một phương thức có đợt đầu thấp dẫn tới tỷ lệ quá hạn cao ở các đợt sau, giai đoạn 2 nên điều chỉnh cấu trúc đợt hoặc điều kiện áp dụng."
+      },
+      {
+        "type": "h2",
+        "text": "Xây kịch bản giá và tốc độ cho giai đoạn 2"
+      },
+      {
+        "type": "p",
+        "text": "Với các bài học trên, ban kinh doanh và đầu tư có thể xây vài kịch bản cho giai đoạn 2: giữ giá, tăng giá vừa phải, tăng giá mạnh, mỗi kịch bản với giả định tốc độ bán tương ứng dựa trên dữ liệu giai đoạn 1. Phân tích độ nhạy giá bán × tốc độ bán cho thấy tác động tới NPV, IRR và vốn đỉnh của dự án, giúp chọn kịch bản cân bằng giữa lợi nhuận và dòng tiền."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "phase2-scenarios",
+          "kind": "bars",
+          "title": "Ví dụ số tháng dự kiến bán hết theo kịch bản giá",
+          "caption": "Ví dụ giả định. Tăng giá kéo dài thời gian bán; kịch bản được chọn cần cân bằng lợi nhuận với nhu cầu dòng tiền cho xây dựng.",
+          "alt": "Biểu đồ cột ví dụ giả định số tháng dự kiến bán hết giai đoạn 2: giữ giá 8 tháng, tăng 5% là 11 tháng, tăng 10% là 16 tháng.",
+          "unit": "tháng",
+          "note": "Ví dụ giả định",
+          "items": [
+            {
+              "label": "Giữ giá",
+              "value": 8,
+              "tone": "muted"
+            },
+            {
+              "label": "Tăng 5%",
+              "value": 11,
+              "tone": "accent"
+            },
+            {
+              "label": "Tăng 10%",
+              "value": 16,
+              "tone": "base"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Thời điểm mở bán giai đoạn 2"
+      },
+      {
+        "type": "p",
+        "text": "Thời điểm cũng là một biến số cần dựa vào dữ liệu. Mở giai đoạn 2 khi giai đoạn 1 còn nhiều căn tồn có thể khiến hai giai đoạn cạnh tranh nhau và kéo giá xuống. Chờ quá lâu thì đại lý chuyển sang dự án khác và đà quan tâm của thị trường giảm. Một tín hiệu thực tế là tỷ lệ tồn của giai đoạn 1 ở các nhóm sản phẩm tương đồng với giai đoạn 2: khi nhóm đó gần hết, nhu cầu sẽ tự dịch chuyển sang giai đoạn mới. Điều kiện pháp lý của các tòa hoặc phân khu giai đoạn 2 vẫn là điều kiện tiên quyết, không phụ thuộc vào kế hoạch kinh doanh."
+      },
+      {
+        "type": "h2",
+        "text": "Truyền thông với khách giai đoạn 1"
+      },
+      {
+        "type": "p",
+        "text": "Khách đã mua ở giai đoạn 1 quan tâm sát sao tới giá giai đoạn 2. Tăng giá hợp lý củng cố niềm tin của họ; giảm giá hoặc chính sách ưu đãi lớn hơn có thể gây phản ứng. Nếu buộc phải điều chỉnh chính sách theo hướng có lợi hơn cho khách mới, doanh nghiệp nên chuẩn bị trước cách giải thích và cân nhắc chính sách cho khách cũ, chẳng hạn ưu đãi khi họ giới thiệu khách mới hoặc mua thêm."
+      },
+      {
+        "type": "h2",
+        "text": "Chỉ tiêu và theo dõi sau khi mở bán"
+      },
+      {
+        "type": "p",
+        "text": "Kế hoạch giai đoạn 2 nên được chuyển thành chỉ tiêu cụ thể theo tháng: số giữ chỗ, đặt cọc, hợp đồng, doanh số ký và tiền thu. Chỉ tiêu được duyệt và so sánh với thực hiện hằng tuần trong những tháng đầu. Khi thực tế lệch khỏi kịch bản đã chọn, doanh nghiệp có căn cứ để điều chỉnh sớm thay vì chờ đến cuối giai đoạn."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ lập kế hoạch giai đoạn 2 như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, dashboard và Report Studio với các bộ dữ liệu kho căn, sự kiện bán hàng, hợp đồng, đợt thanh toán, tuổi nợ phải thu, bán hàng theo đại lý, khuyến mãi và phễu marketing cho phép phân tích kết quả giai đoạn 1 theo nhóm sản phẩm, kênh và khách hàng. Phương án đầu tư hỗ trợ kịch bản cơ sở, lạc quan, bi quan với NPV, IRR, MIRR, hoàn vốn, hòa vốn, vốn đỉnh và độ nhạy giá bán × tốc độ bán, so sánh kịch bản và lưu snapshot khi duyệt. Bảng giá giai đoạn 2 được dựng từ công thức có phiên bản và mô phỏng. Kế hoạch, chỉ tiêu có phiên bản, duyệt bốn mắt và hiển thị so với kế hoạch trên dashboard. LandCore không cung cấp dữ liệu thị trường bên ngoài hay dự báo bằng học máy."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Dữ liệu nào của giai đoạn 1 quan trọng nhất để định giá giai đoạn 2?",
+        "a": "Tốc độ bán theo nhóm sản phẩm và giá thuần thực tế sau ưu đãi. Hai dữ liệu này cho biết nhóm nào có dư địa tăng giá và nhóm nào đang bị ép giá."
+      },
+      {
+        "q": "Có nên luôn tăng giá ở giai đoạn 2 không?",
+        "a": "Không nhất thiết. Nên xây vài kịch bản giá với giả định tốc độ bán từ dữ liệu thực tế, rồi chọn kịch bản cân bằng lợi nhuận và nhu cầu dòng tiền."
+      },
+      {
+        "q": "Khách giai đoạn 1 có bị ảnh hưởng bởi chính sách giai đoạn 2 không?",
+        "a": "Có. Giá và chính sách giai đoạn 2 ảnh hưởng tới niềm tin của khách cũ; nếu chính sách mới có lợi hơn, cần chuẩn bị cách giải thích và cân nhắc ưu đãi cho khách cũ."
+      }
+    ]
+  },
+  "en": {
+    "slug": "planning-second-phase-launch",
+    "title": "Planning a Second-Phase Launch with Phase One Data",
+    "description": "Using phase one data to plan a phase two launch: sales pace by product group, actual price acceptance, channel results, buyer mix and price scenarios.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Phase two is usually prepared under pressure: phase one has just sold out or is slowing, management wants to keep momentum, agencies want new stock and finance needs cash for the next stage of construction. In that setting many decisions are made on instinct: raise prices a few percent because \"phase one sold well\", keep the same policy because \"buyers are used to it\", allocate to agencies as last time."
+      },
+      {
+        "type": "p",
+        "text": "In fact, phase one leaves the project a valuable dataset: which products sold fast, what prices buyers accepted, which channels worked, who bought and how they paid. This article explains how to use that data to plan a phase two launch on solid ground."
+      },
+      {
+        "type": "h2",
+        "text": "Five questions phase one data should answer"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "phase-lessons",
+          "kind": "matrix",
+          "title": "From phase one lessons to phase two decisions",
+          "caption": "Each phase one dataset answers a question and leads to a specific decision for phase two.",
+          "alt": "Table of five rows: sales pace by product group leads to product mix; actual discounts lead to price steps; channel results lead to agency allocation; buyer mix leads to policy; payment behaviour leads to payment methods.",
+          "corner": "Phase one data",
+          "columns": [
+            "Question",
+            "Phase two decision"
+          ],
+          "rows": [
+            {
+              "label": "Pace by product group",
+              "cells": [
+                "Which groups sold fast?",
+                "Product mix to release"
+              ]
+            },
+            {
+              "label": "Actual discounts",
+              "cells": [
+                "Was price squeezed?",
+                "Price steps and floors"
+              ]
+            },
+            {
+              "label": "Channel results",
+              "cells": [
+                "Which channels converted?",
+                "Agency allocation"
+              ]
+            },
+            {
+              "label": "Buyer mix",
+              "cells": [
+                "Who is buying?",
+                "Policy and messaging"
+              ]
+            },
+            {
+              "label": "Payment behaviour",
+              "cells": [
+                "Where are arrears?",
+                "Payment methods"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Sales pace by product group"
+      },
+      {
+        "type": "p",
+        "text": "Instead of total units sold, look at pace by group: unit type, size, floor band, orientation, position. Groups that sold out in the first weeks suggest prices may have been low relative to demand; groups still unsold after months point to price, product or approach issues. This is the basis for phase two's product mix and price factors."
+      },
+      {
+        "type": "h3",
+        "text": "Actual price acceptance"
+      },
+      {
+        "type": "p",
+        "text": "List prices do not show what buyers really accepted. Look at net prices after all incentives, the share of deals needing extra discounts and which groups were discounted most. If a group always needed extra discounts to sell, raising its list price in phase two will only increase discounts."
+      },
+      {
+        "type": "h3",
+        "text": "Channel and agency results"
+      },
+      {
+        "type": "p",
+        "text": "Hold-to-deposit rates, cancellations after deposit and sales relative to allocated units for each agency guide phase two allocation. Lead sources that brought quality buyers show where to focus marketing budget."
+      },
+      {
+        "type": "h3",
+        "text": "Buyer mix"
+      },
+      {
+        "type": "p",
+        "text": "The share of owner-occupiers versus investors, returning buyers and where buyers come from all shape messaging and policy. If phase one had many investors, expect phase one units to be resold in competition with phase two."
+      },
+      {
+        "type": "h3",
+        "text": "Payment behaviour"
+      },
+      {
+        "type": "p",
+        "text": "Which payment methods and buyer groups carry the overdue balances? If a low first-payment method led to high arrears later, phase two should adjust the installment structure or eligibility."
+      },
+      {
+        "type": "h2",
+        "text": "Building price and pace scenarios"
+      },
+      {
+        "type": "p",
+        "text": "With these lessons, sales and investment teams can build a few phase two scenarios: hold price, moderate increase, strong increase, each with a pace assumption based on phase one data. Price × sales-velocity sensitivity shows the effect on the project's NPV, IRR and peak funding, helping choose a scenario that balances profit and cash flow."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "phase2-scenarios",
+          "kind": "bars",
+          "title": "Example months to sell out by price scenario",
+          "caption": "Hypothetical example. Higher prices lengthen the selling period; the chosen scenario must balance profit against cash needs for construction.",
+          "alt": "Hypothetical bar chart of expected months to sell out phase two: hold price 8 months, 5% increase 11 months, 10% increase 16 months.",
+          "unit": "months",
+          "note": "Hypothetical example",
+          "items": [
+            {
+              "label": "Hold price",
+              "value": 8,
+              "tone": "muted"
+            },
+            {
+              "label": "Up 5%",
+              "value": 11,
+              "tone": "accent"
+            },
+            {
+              "label": "Up 10%",
+              "value": 16,
+              "tone": "base"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Timing the phase two release"
+      },
+      {
+        "type": "p",
+        "text": "Timing should also rest on data. Opening phase two while phase one still has much unsold stock can make the two compete and pull prices down; waiting too long lets agencies move on and market interest fade. A practical signal is remaining phase one stock in product groups similar to phase two: when it is nearly gone, demand shifts naturally to the new phase. Legal eligibility of phase two towers or zones remains a precondition regardless of the sales plan."
+      },
+      {
+        "type": "h2",
+        "text": "Communicating with phase one buyers"
+      },
+      {
+        "type": "p",
+        "text": "Phase one buyers watch phase two pricing closely. A reasonable increase reinforces their confidence; price cuts or bigger incentives can cause backlash. If policy must become more generous for new buyers, prepare the explanation in advance and consider something for existing buyers, such as incentives for referrals or additional purchases."
+      },
+      {
+        "type": "h2",
+        "text": "Targets and tracking after launch"
+      },
+      {
+        "type": "p",
+        "text": "Turn the phase two plan into monthly targets: holds, deposits, contracts, contract value and cash collected. Approve the targets and compare them with actuals weekly in the first months. When reality drifts from the chosen scenario, the company has grounds to adjust early rather than at the end of the phase."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports phase two planning"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, dashboards and Report Studio, with inventory, sales events, contracts, installments, receivable aging, agency sales, promotions and marketing funnel datasets, let you analyse phase one by product group, channel and buyer. Investment cases support base, optimistic and pessimistic scenarios with NPV, IRR, MIRR, payback, break-even, peak funding and price × sales-velocity sensitivity, scenario comparison and a snapshot on approval. The phase two price list is built from versioned formulas with simulation. Plans and targets are versioned, approved under four-eyes control and shown against actuals on dashboards. LandCore does not provide external market data or machine-learning forecasts."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which phase one data matters most for phase two pricing?",
+        "a": "Sales pace by product group and actual net price after incentives. Together they show which groups can take a price rise and which are already under pressure."
+      },
+      {
+        "q": "Should prices always rise in phase two?",
+        "a": "Not necessarily. Build a few price scenarios with pace assumptions from real data and choose one that balances profit and cash needs."
+      },
+      {
+        "q": "Are phase one buyers affected by phase two policy?",
+        "a": "Yes. Phase two prices and policies affect existing buyers' confidence; if the new policy is more generous, prepare an explanation and consider incentives for existing buyers."
+      }
+    ]
+  }
+}

@@ -70,7 +70,7 @@ export function person(i) {
 export function log(...a) { console.log(...a); }
 
 /** Approves every pending workflow task of the given document type(s) in the inboxes of the given users (four-eyes: never the author). */
-export async function approveAll(users, docTypes, comment = 'Đồng ý.') {
+export async function approveAll(users, docTypes, comment = 'Đồng ý.', onlyDocumentId = null) {
   const types = Array.isArray(docTypes) ? docTypes : [docTypes];
   let n = 0;
   for (let round = 0; round < 4; round++) {
@@ -80,6 +80,7 @@ export async function approveAll(users, docTypes, comment = 'Đồng ý.') {
       for (const dt of types) {
         const r = await s.get(`/api/v1/wf/tasks?box=inbox&documentType=${dt}&pageSize=200`, { le: null });
         for (const t of r.items ?? r) {
+          if (onlyDocumentId != null && Number(t.documentId) !== Number(onlyDocumentId)) continue;
           const ok = await tryDo(`${u} approve ${dt} #${t.documentId}`, () => s.post(`/api/v1/wf/tasks/${t.taskId}/act`, { action: 'APPROVE', comment }, { le: null }));
           if (ok) { acted++; n++; }
         }

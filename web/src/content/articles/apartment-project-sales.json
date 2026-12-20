@@ -1,0 +1,378 @@
+{
+  "key": "apartment-project-sales",
+  "published": "2026-11-26",
+  "topic": "real-estate-management",
+  "cover": "inventoryGrid",
+  "modules": [
+    "inventory",
+    "pricing",
+    "sales"
+  ],
+  "related": [
+    "sales-inventory-management",
+    "unit-allocation-to-agencies",
+    "price-list-versioning"
+  ],
+  "vi": {
+    "slug": "ban-du-an-can-ho-chung-cu-quy-mo-lon",
+    "title": "Bán dự án căn hộ chung cư quy mô lớn: quỹ căn, giá, đợt mở",
+    "description": "Bán dự án căn hộ chung cư quy mô lớn: nhập quỹ căn hàng loạt, ma trận giá theo tầng và hướng, chia đợt mở theo tòa, chống bán trùng và bàn giao theo đợt.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Một dự án căn hộ chung cư có thể có vài nghìn căn, chia thành nhiều tòa, mỗi tòa vài chục tầng. Với quy mô đó, những việc tưởng đơn giản như nhập danh sách căn, tính giá từng căn hay cập nhật trạng thái trở thành bài toán dữ liệu thực sự. Một lỗi nhỏ trong hệ số tầng có thể làm sai giá hàng trăm căn; một bảng hàng cập nhật chậm vài phút trong ngày mở bán có thể dẫn tới hàng chục trường hợp tranh chấp căn."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tập trung vào những vấn đề vận hành đặc thù của dự án căn hộ quy mô lớn: xây dựng quỹ căn, định giá bằng ma trận hệ số, chia đợt mở bán, kiểm soát trong ngày mở bán và chuẩn bị cho giai đoạn bàn giao theo đợt. Các nguyên tắc chung về quản lý bảng hàng đã được trình bày trong bài viết riêng; ở đây chúng ta đi sâu vào khía cạnh quy mô."
+      },
+      {
+        "type": "h2",
+        "text": "Xây dựng quỹ căn từ dữ liệu thiết kế"
+      },
+      {
+        "type": "p",
+        "text": "Quỹ căn của dự án căn hộ nên được nhập hàng loạt từ dữ liệu thiết kế đã chốt, không nhập tay từng căn. Mỗi căn cần mã căn theo quy tắc thống nhất (tòa, tầng, vị trí), loại căn, diện tích thông thủy và diện tích tim tường, số phòng ngủ, hướng ban công, tầm nhìn, căn góc hay không. Quy trình nhập nên có bước xem trước và kiểm tra trước khi xác nhận: trùng mã, thiếu diện tích, loại căn không có trong danh mục."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "apartment-setup",
+          "kind": "flow",
+          "title": "Từ dữ liệu thiết kế đến quỹ căn mở bán",
+          "caption": "Quỹ căn được nhập hàng loạt có kiểm tra, định giá bằng công thức, rồi mới mở bán theo đợt khi cổng bán hàng đủ điều kiện.",
+          "alt": "Lưu đồ năm bước: chốt dữ liệu thiết kế theo tòa, nhập hàng loạt có xem trước và kiểm tra, định giá bằng ma trận hệ số, duyệt bảng giá theo đợt, mở bán khi cổng bán hàng đủ mức.",
+          "steps": [
+            {
+              "label": "Chốt dữ liệu thiết kế",
+              "detail": "Theo tòa, tầng, căn"
+            },
+            {
+              "label": "Nhập hàng loạt",
+              "detail": "Xem trước, kiểm tra lỗi"
+            },
+            {
+              "label": "Định giá bằng ma trận",
+              "detail": "Giá nền × hệ số"
+            },
+            {
+              "label": "Duyệt bảng giá đợt",
+              "detail": "Phiên bản có hiệu lực"
+            },
+            {
+              "label": "Mở bán theo đợt",
+              "detail": "Cổng bán hàng đủ mức"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "p",
+        "text": "Khi thiết kế điều chỉnh sau khi đã nhập, ví dụ gộp hai căn hoặc thay đổi diện tích, thay đổi cần đi qua quy trình có lý do và lịch sử, đặc biệt nếu căn đã có giao dịch."
+      },
+      {
+        "type": "h2",
+        "text": "Định giá bằng ma trận hệ số"
+      },
+      {
+        "type": "p",
+        "text": "Không ai định giá thủ công hàng nghìn căn. Phương pháp phổ biến là giá nền theo loại căn hoặc theo tòa, nhân với các hệ số: tầng, hướng, tầm nhìn, căn góc, diện tích. Ma trận hệ số là nơi chứa phần lớn quyết định kinh doanh về giá, nên cần được quản lý như một tài sản có phiên bản."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "floor-factors",
+          "kind": "matrix",
+          "title": "Ví dụ ma trận hệ số tầng và hướng",
+          "caption": "Ví dụ giả định. Hệ số nhân với giá nền theo loại căn; doanh nghiệp tự xác định dải tầng và mức hệ số theo thị trường của dự án.",
+          "alt": "Bảng ví dụ giả định hệ số theo dải tầng và hướng ban công: tầng thấp, tầng trung, tầng cao, tầng áp mái; hướng đông nam, tây bắc.",
+          "corner": "Dải tầng",
+          "columns": [
+            "Hướng đông nam",
+            "Hướng tây bắc"
+          ],
+          "rows": [
+            {
+              "label": "Tầng 3–8",
+              "cells": [
+                "1,00",
+                "0,97"
+              ]
+            },
+            {
+              "label": "Tầng 9–20",
+              "cells": [
+                "1,03",
+                "1,00"
+              ]
+            },
+            {
+              "label": "Tầng 21–30",
+              "cells": [
+                "1,05",
+                "1,02"
+              ]
+            },
+            {
+              "label": "Tầng áp mái",
+              "cells": [
+                "0,99",
+                "0,96"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Một số nguyên tắc khi quản lý ma trận:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mỗi thay đổi hệ số tạo phiên bản mới, được mô phỏng trên quỹ căn còn lại trước khi duyệt.",
+          "Mô phỏng cho thấy số căn bị ảnh hưởng, mức thay đổi bình quân và các căn thay đổi bất thường.",
+          "Giao dịch đã chốt giữ nguyên giá; hệ số mới chỉ áp dụng cho phiên bản bảng giá mới.",
+          "Làm tròn giá theo quy tắc thống nhất để tránh giá lẻ khó trình bày."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Chia đợt mở bán theo tòa và dải tầng"
+      },
+      {
+        "type": "p",
+        "text": "Mở bán toàn bộ cùng lúc hiếm khi là lựa chọn tốt. Chia đợt giúp kiểm soát nhịp bán, thử phản ứng thị trường và điều chỉnh giá cho đợt sau. Các cách chia phổ biến: theo tòa, theo dải tầng trong tòa, hoặc theo loại căn. Mỗi đợt cần được gắn với điều kiện pháp lý của tòa tương ứng, vì các tòa có thể đủ điều kiện bán vào những thời điểm khác nhau."
+      },
+      {
+        "type": "p",
+        "text": "Khi chia đợt, cần chú ý cơ cấu sản phẩm trong mỗi đợt. Nếu đợt đầu chỉ có căn đẹp, các đợt sau sẽ khó bán dù giá được điều chỉnh. Ngược lại, giữ lại toàn bộ căn đẹp cho đợt sau làm đợt đầu kém hấp dẫn. Với dự án có khách nước ngoài, hạn mức sở hữu theo từng tòa cũng phải được tính khi chia đợt."
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm soát trong ngày mở bán quy mô lớn"
+      },
+      {
+        "type": "p",
+        "text": "Ngày mở bán dự án căn hộ lớn có thể có hàng trăm giữ chỗ trong vài giờ. Ba điều kiện kỹ thuật bắt buộc: chỉ một giữ chỗ thắng cho mỗi căn, xử lý ở tầng cơ sở dữ liệu; hạn mức giữ chỗ theo nhân viên và đại lý; và bảng hàng cập nhật gần như tức thời cho mọi người. Bảng tổng hợp theo tòa, loại căn và trạng thái giúp phòng điều phối thấy ngay nhóm căn nào đang bán nhanh và nhóm nào đứng yên."
+      },
+      {
+        "type": "h2",
+        "text": "Chuẩn bị cho bàn giao theo đợt"
+      },
+      {
+        "type": "p",
+        "text": "Với hàng nghìn căn, bàn giao không thể làm một lần. Kế hoạch bàn giao theo tòa và theo tầng cần được chuẩn bị từ trước, dựa trên dữ liệu: căn nào đủ điều kiện tài chính, căn nào còn công nợ, căn nào có yêu cầu đặc biệt. Kinh phí bảo trì 2% thường được thu ở đợt gắn với bàn giao, nên danh sách căn chưa nộp đủ cần được chuẩn bị sớm. Chênh lệch diện tích thực tế so với hợp đồng, nếu có, phải được xử lý theo điều khoản hợp đồng, có phụ lục và có duyệt."
+      },
+      {
+        "type": "p",
+        "text": "Sau mỗi đợt bàn giao, số liệu lỗi tồn tại theo tòa và theo loại lỗi giúp ban dự án cải thiện cho các tòa tiếp theo, thay vì lặp lại cùng một lỗi ở hàng trăm căn."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ bán dự án căn hộ quy mô lớn như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, dự án có cấu trúc giai đoạn, cây phân khu và tòa; sản phẩm được nhập hàng loạt từ tệp với bước xem trước rồi xác nhận. Bảng hàng theo dự án hiển thị màu theo trạng thái, cùng bảng tổng hợp phân khu × loại × trạng thái. Bộ máy công thức có phiên bản, phê duyệt bốn mắt, mô phỏng và snapshot từng bước tính hỗ trợ định giá theo ma trận hệ số; bảng giá có phiên bản với thuế, kinh phí bảo trì và làm tròn theo quy tắc, kích hoạt theo ngày hiệu lực. Cổng bán hàng theo phân khu kiểm soát điều kiện mở bán. Giữ chỗ được tuần tự hóa ở cơ sở dữ liệu, có hạn mức theo nhân viên và đại lý. Kế hoạch bàn giao có duyệt và kiểm tra điều kiện bốn mắt, với điều kiện tài chính theo quy tắc cấu hình."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên nhập quỹ căn căn hộ bằng tay không?",
+        "a": "Không nên với dự án lớn. Nhập hàng loạt từ dữ liệu thiết kế đã chốt, có bước xem trước và kiểm tra lỗi, giúp tránh trùng mã và sai diện tích."
+      },
+      {
+        "q": "Thay đổi hệ số tầng có làm đổi giá các giao dịch đã chốt không?",
+        "a": "Không nên. Hệ số mới tạo phiên bản bảng giá mới cho căn còn lại; giao dịch đã chốt giữ nguyên giá."
+      },
+      {
+        "q": "Nên chia đợt mở bán căn hộ theo tiêu chí nào?",
+        "a": "Thường theo tòa, dải tầng hoặc loại căn, gắn với điều kiện pháp lý của từng tòa và giữ cơ cấu sản phẩm cân bằng giữa các đợt."
+      }
+    ]
+  },
+  "en": {
+    "slug": "selling-large-apartment-projects",
+    "title": "Selling Large Apartment Projects: Stock, Pricing and Releases",
+    "description": "Running sales for large apartment projects: bulk unit import, floor and orientation price matrices, releases by tower, no double-selling and phased handover.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "An apartment project can have thousands of units across several towers, each dozens of floors high. At that scale, seemingly simple tasks such as loading the unit list, pricing each unit or updating status become real data problems. A small error in a floor factor can misprice hundreds of units; an inventory view a few minutes out of date on launch day can lead to dozens of unit disputes."
+      },
+      {
+        "type": "p",
+        "text": "This article focuses on operating issues specific to large apartment projects: building the stock, pricing with factor matrices, splitting releases, control on launch day and preparing phased handover. General inventory principles are covered in a separate article; here the focus is scale."
+      },
+      {
+        "type": "h2",
+        "text": "Building the stock from design data"
+      },
+      {
+        "type": "p",
+        "text": "Load apartment stock in bulk from final design data, never unit by unit. Each unit needs a code following one convention (tower, floor, position), unit type, net and gross area, bedrooms, balcony orientation, view and whether it is a corner unit. The import should have a preview and checks before confirmation: duplicate codes, missing areas, unit types not in the list."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "apartment-setup",
+          "kind": "flow",
+          "title": "From design data to stock on sale",
+          "caption": "Stock is imported in bulk with checks, priced by formula, then released in rounds when the sales gate allows.",
+          "alt": "Five-step flow: finalise design data by tower, bulk import with preview and checks, price with a factor matrix, approve the release price list, release when the sales gate is open.",
+          "steps": [
+            {
+              "label": "Finalise design data",
+              "detail": "By tower, floor, unit"
+            },
+            {
+              "label": "Bulk import",
+              "detail": "Preview, error checks"
+            },
+            {
+              "label": "Price by matrix",
+              "detail": "Base price × factors"
+            },
+            {
+              "label": "Approve price list",
+              "detail": "Effective version"
+            },
+            {
+              "label": "Release in rounds",
+              "detail": "Sales gate open"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "p",
+        "text": "When design changes after import, such as merging two units or changing area, the change should follow a process with a reason and history, especially if the unit already has a deal."
+      },
+      {
+        "type": "h2",
+        "text": "Pricing with a factor matrix"
+      },
+      {
+        "type": "p",
+        "text": "Nobody prices thousands of units by hand. The common method is a base price by unit type or tower, multiplied by factors: floor, orientation, view, corner and size. The factor matrix holds most of the pricing decisions, so manage it as a versioned asset."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "floor-factors",
+          "kind": "matrix",
+          "title": "Example floor and orientation factor matrix",
+          "caption": "Hypothetical example. Factors multiply the base price by unit type; each company sets floor bands and factor levels for its own market.",
+          "alt": "Hypothetical table of factors by floor band and balcony orientation: low, middle, high and top floors; south-east and north-west orientation.",
+          "corner": "Floor band",
+          "columns": [
+            "South-east",
+            "North-west"
+          ],
+          "rows": [
+            {
+              "label": "Floors 3–8",
+              "cells": [
+                "1.00",
+                "0.97"
+              ]
+            },
+            {
+              "label": "Floors 9–20",
+              "cells": [
+                "1.03",
+                "1.00"
+              ]
+            },
+            {
+              "label": "Floors 21–30",
+              "cells": [
+                "1.05",
+                "1.02"
+              ]
+            },
+            {
+              "label": "Top floor",
+              "cells": [
+                "0.99",
+                "0.96"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Some principles for managing the matrix:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Every factor change creates a new version, simulated on remaining stock before approval.",
+          "Simulation shows how many units are affected, the average change and any unusual changes.",
+          "Closed deals keep their price; new factors apply only to the new price list version.",
+          "Round prices by one rule to avoid awkward figures."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Releasing by tower and floor band"
+      },
+      {
+        "type": "p",
+        "text": "Releasing everything at once is rarely wise. Rounds help control pace, test the market and adjust prices for the next round. Common splits are by tower, by floor band within a tower, or by unit type. Each round must be tied to the legal eligibility of its tower, since towers may become eligible at different times."
+      },
+      {
+        "type": "p",
+        "text": "Watch the product mix in each round. If the first round has only the best units, later rounds will struggle even with price changes. Holding all the best units back makes the first round unattractive. For projects with foreign buyers, the per-tower ownership cap must also be considered when planning rounds."
+      },
+      {
+        "type": "h2",
+        "text": "Control on a large launch day"
+      },
+      {
+        "type": "p",
+        "text": "A large apartment launch can see hundreds of holds in a few hours. Three technical conditions are essential: only one hold per unit wins, enforced in the database; hold limits per salesperson and agency; and an inventory view updated almost instantly for everyone. A summary by tower, unit type and status shows the control room which groups are selling fast and which are idle."
+      },
+      {
+        "type": "h2",
+        "text": "Preparing phased handover"
+      },
+      {
+        "type": "p",
+        "text": "With thousands of units, handover cannot happen at once. Plan handover by tower and floor in advance, using data: which units meet financial conditions, which have outstanding balances, which have special requests. The 2% maintenance fund is often collected with the handover installment, so prepare the list of units that have not paid in full early. Any difference between actual and contracted area must be handled under the contract terms, with an approved addendum."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports large apartment projects"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, projects have phases and a tree of zones and towers; products are imported in bulk from a file with a preview and confirmation step. The project inventory grid is colour-coded by status, with a summary by zone, type and status. The versioned formula engine, with four-eyes approval, simulation and step-by-step snapshots, supports factor-matrix pricing; versioned price lists include tax, maintenance fund and rounding by rule and activate by effective date. The sales gate per zone controls eligibility. Holds are serialised in the database with limits per salesperson and agency. Handover plans are approved, with four-eyes eligibility checks and financial conditions from configured rules."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should apartment stock be entered by hand?",
+        "a": "Not for large projects. Bulk import from final design data, with preview and error checks, avoids duplicate codes and wrong areas."
+      },
+      {
+        "q": "Does changing floor factors change prices of closed deals?",
+        "a": "It should not. New factors create a new price list version for remaining units; closed deals keep their price."
+      },
+      {
+        "q": "How should apartment releases be split?",
+        "a": "Usually by tower, floor band or unit type, tied to each tower's legal eligibility, with a balanced product mix across rounds."
+      }
+    ]
+  }
+}

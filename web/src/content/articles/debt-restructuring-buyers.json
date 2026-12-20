@@ -1,0 +1,458 @@
+{
+  "key": "debt-restructuring-buyers",
+  "published": "2026-07-09",
+  "topic": "real-estate-management",
+  "cover": "paymentPlans",
+  "modules": [
+    "finance",
+    "contracts",
+    "pricing"
+  ],
+  "related": [
+    "late-payment-penalties",
+    "cash-flow-planning-developers",
+    "receivables-aging-real-estate"
+  ],
+  "vi": {
+    "slug": "co-cau-lai-lich-thanh-toan-khach-mua-nha",
+    "title": "Cơ cấu lại lịch thanh toán cho khách mua nhà gặp khó khăn",
+    "description": "Khi khách mua bất động sản gặp khó khăn tài chính: phương án cơ cấu lại lịch thanh toán, tiêu chí xét duyệt, thẩm quyền và kiểm soát rủi ro cho chủ đầu tư.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Khi thị trường chững lại hoặc lãi suất tăng, chủ đầu tư thường nhận được ngày càng nhiều đề nghị từ khách hàng: xin giãn đợt thanh toán, xin giảm phạt, xin đổi sang phương thức chậm hơn. Từ chối tất cả có thể đẩy khách tới chỗ bỏ cọc, tranh chấp và để lại một căn phải bán lại trong thị trường khó. Chấp nhận tất cả thì dòng tiền dự án bị bào mòn và tạo tiền lệ khó kiểm soát. Cơ cấu lại lịch thanh toán là công cụ ở giữa, nhưng chỉ hiệu quả khi có tiêu chí rõ ràng và quy trình duyệt chặt chẽ."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết đề xuất cách tổ chức việc cơ cấu lại công nợ của khách mua nhà như một quy trình có kiểm soát, không phải những thỏa thuận riêng lẻ giữa nhân viên kinh doanh và khách."
+      },
+      {
+        "type": "h2",
+        "text": "Khi nào nên cân nhắc cơ cấu lại"
+      },
+      {
+        "type": "p",
+        "text": "Cơ cấu lại phù hợp khi khách có khó khăn tạm thời nhưng vẫn có khả năng và mong muốn tiếp tục hợp đồng. Một số dấu hiệu: khách có lịch sử thanh toán tốt trước đó, nguyên nhân khó khăn cụ thể và có thời hạn, khách chủ động liên hệ thay vì né tránh. Ngược lại, nếu khách đã chậm nhiều đợt liên tiếp và không có kế hoạch tài chính khả thi, giãn lịch chỉ làm vấn đề lớn hơn khi được xử lý muộn."
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp nên quyết định chính sách ở cấp ban điều hành: trong giai đoạn nào, cho dự án nào, có cho phép cơ cấu lại không và trong giới hạn nào. Nhân viên thu tiền chỉ áp dụng trong khuôn khổ đó."
+      },
+      {
+        "type": "h2",
+        "text": "Các phương án thường gặp"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "restructuring-options",
+          "kind": "matrix",
+          "title": "Các phương án cơ cấu lại và tác động",
+          "caption": "Ví dụ so sánh định tính. Mọi phương án làm thay đổi lịch hoặc giá trị đều cần kiểm tra lại trần thu tiền và lập phụ lục được duyệt.",
+          "alt": "Ma trận năm phương án: giãn một đợt, chia nhỏ đợt, đổi phương thức thanh toán, miễn hoặc giảm phạt, hỗ trợ vay ngân hàng; cột tác động dòng tiền và mức kiểm soát cần có.",
+          "corner": "Phương án",
+          "columns": [
+            "Tác động dòng tiền",
+            "Kiểm soát cần có"
+          ],
+          "rows": [
+            {
+              "label": "Giãn một đợt",
+              "cells": [
+                "Lùi một khoản thu",
+                "Phụ lục, duyệt cấp phòng"
+              ]
+            },
+            {
+              "label": "Chia nhỏ đợt",
+              "cells": [
+                "Thu rải nhiều kỳ",
+                "Phụ lục, kiểm tra trần"
+              ]
+            },
+            {
+              "label": "Đổi phương thức",
+              "cells": [
+                "Thay lịch phần chưa thu",
+                "So sánh trước sau, bốn mắt"
+              ]
+            },
+            {
+              "label": "Miễn, giảm phạt",
+              "cells": [
+                "Giảm thu nhập phạt",
+                "Thẩm quyền miễn riêng"
+              ]
+            },
+            {
+              "label": "Hỗ trợ vay",
+              "cells": [
+                "Tiền về từ ngân hàng",
+                "Theo dõi giải ngân"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Giãn hoặc chia nhỏ đợt"
+      },
+      {
+        "type": "p",
+        "text": "Đây là phương án đơn giản nhất: lùi ngày đến hạn của một đợt, hoặc chia một đợt lớn thành vài đợt nhỏ. Tổng giá trị hợp đồng không đổi, chỉ thời điểm thu thay đổi. Cần lưu ý rằng lịch mới phải được ký bằng phụ lục, chỉ xếp lại phần chưa thu, và số tiền đã thu không bị động chạm."
+      },
+      {
+        "type": "h3",
+        "text": "Đổi phương thức thanh toán"
+      },
+      {
+        "type": "p",
+        "text": "Khách chuyển từ phương thức thanh toán nhanh sang phương thức theo tiến độ, hoặc sang phương thức có hỗ trợ vay. Vì mỗi phương thức có thể gắn với mức giá hoặc chiết khấu khác nhau, đổi phương thức thường kéo theo thay đổi giá trị hợp đồng. Cần so sánh trước và sau để khách và người duyệt thấy rõ chênh lệch."
+      },
+      {
+        "type": "h3",
+        "text": "Miễn hoặc giảm phạt chậm thanh toán"
+      },
+      {
+        "type": "p",
+        "text": "Đôi khi điều khách cần không phải là giãn lịch mà là không bị cộng thêm phạt khi đã nỗ lực thanh toán. Miễn phạt nên là một thẩm quyền riêng, có lý do và giới hạn, không được gộp vào thao tác thu tiền thông thường."
+      },
+      {
+        "type": "h2",
+        "text": "Tiêu chí xét duyệt và hồ sơ"
+      },
+      {
+        "type": "p",
+        "text": "Để quyết định nhất quán, mỗi đề nghị cơ cấu lại nên có một bộ hồ sơ tối thiểu:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đề nghị bằng văn bản của khách, nêu lý do và phương án mong muốn.",
+          "Lịch sử thanh toán: số đợt đúng hạn, chậm, quá hạn hiện tại.",
+          "Tỷ lệ đã thanh toán so với giá trị hợp đồng và giai đoạn của căn.",
+          "Phương án đề xuất với lịch mới, so sánh với lịch cũ và kết quả kiểm tra trần thu tiền.",
+          "Tác động lên dòng tiền dự án theo tháng.",
+          "Ý kiến của bộ phận thu tiền và, khi cần, pháp chế."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "restructuring-flow",
+          "kind": "flow",
+          "title": "Quy trình xét duyệt cơ cấu lại lịch thanh toán",
+          "caption": "Thẩm quyền duyệt tăng theo mức độ thay đổi; người lập đề nghị không phải người duyệt, và lịch mới chỉ có hiệu lực khi phụ lục được ký.",
+          "alt": "Lưu đồ sáu bước: khách gửi đề nghị, thu tiền lập hồ sơ, mô phỏng lịch mới và kiểm tra trần, duyệt theo thẩm quyền, khách ký phụ lục, lịch mới có hiệu lực.",
+          "steps": [
+            {
+              "label": "Đề nghị của khách",
+              "detail": "Lý do, phương án mong muốn"
+            },
+            {
+              "label": "Lập hồ sơ",
+              "detail": "Lịch sử thanh toán, tỷ lệ đã thu"
+            },
+            {
+              "label": "Mô phỏng lịch mới",
+              "detail": "So sánh trước sau, kiểm tra trần"
+            },
+            {
+              "label": "Duyệt",
+              "detail": "Theo ngưỡng thẩm quyền"
+            },
+            {
+              "label": "Ký phụ lục",
+              "detail": "Ghi nhận ngày ký"
+            },
+            {
+              "label": "Lịch mới hiệu lực",
+              "detail": "Chỉ phần chưa thu"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Thẩm quyền và ngưỡng"
+      },
+      {
+        "type": "p",
+        "text": "Không phải đề nghị nào cũng cần lên tổng giám đốc. Có thể đặt ngưỡng: giãn một đợt dưới một số ngày nhất định do trưởng phòng thu tiền duyệt; chia nhỏ hoặc đổi phương thức do giám đốc tài chính duyệt; miễn phạt vượt một mức hoặc thay đổi giá trị hợp đồng lên ban điều hành. Điều quan trọng là người lập đề nghị, thường là nhân viên kinh doanh hoặc thu tiền, không được tự duyệt, và mọi quyết định đều để lại lịch sử."
+      },
+      {
+        "type": "h2",
+        "text": "Theo dõi sau cơ cấu lại"
+      },
+      {
+        "type": "p",
+        "text": "Một khoản đã cơ cấu lại cần được theo dõi chặt hơn khoản thông thường. Nên gắn nhãn để báo cáo tuổi nợ tách được nhóm này, và đo tỷ lệ khách thực hiện đúng lịch mới. Nếu tỷ lệ thấp, chính sách đang quá dễ dãi hoặc tiêu chí sàng lọc chưa đúng. Ngoài ra, kế hoạch dòng tiền của dự án phải được cập nhật ngay theo lịch mới, tránh việc báo cáo dòng tiền vẫn tính theo lịch cũ."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thỏa thuận miệng giữa nhân viên kinh doanh và khách, rồi bộ phận thu tiền vẫn gửi thông báo quá hạn theo lịch cũ, khiến khách phản ứng.",
+          "Sửa trực tiếp ngày đến hạn trên bảng tính hoặc hệ thống mà không có phụ lục, làm mất lịch sử và mất căn cứ khi tranh chấp.",
+          "Miễn phạt cho khách này nhưng không cho khách khác cùng hoàn cảnh, tạo cảm giác thiếu công bằng và dễ bị khiếu nại.",
+          "Không cập nhật kế hoạch dòng tiền, khiến ban điều hành đánh giá sai khả năng trả nợ vay hoặc thanh toán nhà thầu."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Mỗi sai lầm trên đều có cùng nguyên nhân: cơ cấu lại được coi là ngoại lệ xử lý ngoài hệ thống, thay vì một nghiệp vụ có quy trình."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ cơ cấu lại lịch thanh toán ra sao"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, đổi phương thức thanh toán sau ký đi qua đề nghị có so sánh trước và sau, kiểm tra trần thu tiền trên giá mới tính cả tiền đã thu, và duyệt bốn mắt. Sau khi duyệt, phụ lục được in từ mẫu, khi khách ký thì người dùng ghi nhận ngày ký và hệ thống cho xem trước các đợt đến hạn ngay; lịch mới chỉ xếp lại phần chưa thu, các đợt cũ chưa thu chuyển sang bị thay thế. Giá theo phương thức thanh toán có thể tính bằng công thức đã duyệt. Thông báo phạt chậm thanh toán có thể được miễn qua thao tác riêng. Dòng tiền dự kiến lấy từ lịch thanh toán hiện hành, và Report Studio cho phép lập báo cáo theo đợt thanh toán, tuổi nợ."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Cơ cấu lại lịch thanh toán có cần ký phụ lục không?",
+        "a": "Nên có. Lịch thanh toán là một phần của hợp đồng, nên thay đổi sau ký cần được thể hiện bằng phụ lục đã duyệt và có chữ ký của khách."
+      },
+      {
+        "q": "Giãn đợt có làm vượt trần thu tiền không?",
+        "a": "Giãn đợt thường làm chậm việc thu nên ít khi vượt trần, nhưng đổi phương thức hay thay đổi giá trị hợp đồng thì có thể. Mọi lịch mới nên được kiểm tra lại, tính cả tiền đã thu."
+      },
+      {
+        "q": "Ai nên duyệt đề nghị cơ cấu lại?",
+        "a": "Theo ngưỡng thẩm quyền do ban điều hành quy định; người lập đề nghị không tự duyệt, và mức thay đổi càng lớn thì cấp duyệt càng cao."
+      }
+    ]
+  },
+  "en": {
+    "slug": "restructuring-buyer-payment-schedules",
+    "title": "Restructuring Payment Schedules for Buyers in Difficulty",
+    "description": "When property buyers face financial difficulty: options to restructure the payment schedule, approval criteria, authority levels and risk controls.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "When the market slows or interest rates rise, developers receive more requests from buyers: to defer an installment, reduce penalties, or move to a slower payment plan. Refusing everything can push buyers to walk away from their deposit, start disputes and leave a unit to resell in a hard market. Accepting everything erodes project cash flow and sets precedents that are hard to control. Restructuring the schedule sits in between, but it only works with clear criteria and a tight approval process."
+      },
+      {
+        "type": "p",
+        "text": "This article proposes treating buyer debt restructuring as a controlled process, not a series of private deals between salespeople and buyers."
+      },
+      {
+        "type": "h2",
+        "text": "When to consider restructuring"
+      },
+      {
+        "type": "p",
+        "text": "Restructuring suits buyers with a temporary difficulty who are still able and willing to continue. Signs include a good payment history, a specific and time-bound cause, and a buyer who makes contact rather than avoiding it. Conversely, if a buyer has missed several consecutive installments without a credible financial plan, deferring only makes the problem bigger when it is finally addressed."
+      },
+      {
+        "type": "p",
+        "text": "Set the policy at management level: in which period, for which projects, whether restructuring is allowed and within what limits. Collections staff apply it within that frame."
+      },
+      {
+        "type": "h2",
+        "text": "Common options"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "restructuring-options",
+          "kind": "matrix",
+          "title": "Restructuring options and their effects",
+          "caption": "Qualitative example. Any option that changes the schedule or value should be re-checked against the payment caps and documented in an approved addendum.",
+          "alt": "Matrix of five options: defer one installment, split an installment, change payment method, waive or reduce penalties, bank loan support; columns show cash flow effect and controls needed.",
+          "corner": "Option",
+          "columns": [
+            "Cash flow effect",
+            "Controls needed"
+          ],
+          "rows": [
+            {
+              "label": "Defer one installment",
+              "cells": [
+                "Delays one receipt",
+                "Addendum, manager approval"
+              ]
+            },
+            {
+              "label": "Split an installment",
+              "cells": [
+                "Spreads over periods",
+                "Addendum, cap check"
+              ]
+            },
+            {
+              "label": "Change payment method",
+              "cells": [
+                "Reschedules unpaid part",
+                "Before/after, four eyes"
+              ]
+            },
+            {
+              "label": "Waive or cut penalty",
+              "cells": [
+                "Less penalty income",
+                "Separate waiver authority"
+              ]
+            },
+            {
+              "label": "Loan support",
+              "cells": [
+                "Cash from the bank",
+                "Track disbursement"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Deferring or splitting installments"
+      },
+      {
+        "type": "p",
+        "text": "The simplest option: move one installment's due date, or split a large installment into several smaller ones. Contract value is unchanged; only timing moves. The new schedule must be signed as an addendum, reschedule only the unpaid part, and leave amounts already collected untouched."
+      },
+      {
+        "type": "h3",
+        "text": "Changing the payment method"
+      },
+      {
+        "type": "p",
+        "text": "A buyer moves from a fast-payment plan to a progress-based plan, or to a plan with loan support. Because each method may carry a different price or discount, a change often alters the contract value. Show a before-and-after comparison so the buyer and the approver see the difference."
+      },
+      {
+        "type": "h3",
+        "text": "Waiving or reducing late-payment penalties"
+      },
+      {
+        "type": "p",
+        "text": "Sometimes what the buyer needs is not a deferral but relief from penalties after making a real effort to pay. Waivers should be a separate authority, with reasons and limits, never bundled into routine collection actions."
+      },
+      {
+        "type": "h2",
+        "text": "Approval criteria and file"
+      },
+      {
+        "type": "p",
+        "text": "To decide consistently, each request should have a minimum file:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The buyer's written request with the reason and the preferred option.",
+          "Payment history: installments on time, late, currently overdue.",
+          "Share of contract value already paid and the unit's stage.",
+          "The proposed new schedule, compared with the old one, with the payment-cap check result.",
+          "Monthly impact on project cash flow.",
+          "Opinions from collections and, where needed, legal."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "restructuring-flow",
+          "kind": "flow",
+          "title": "Approval process for restructuring a schedule",
+          "caption": "Approval authority rises with the size of the change; the requester is never the approver, and the new schedule applies only once the addendum is signed.",
+          "alt": "Six-step flow: buyer submits a request, collections builds the file, the new schedule is simulated and checked against caps, approval by authority level, buyer signs the addendum, new schedule takes effect.",
+          "steps": [
+            {
+              "label": "Buyer request",
+              "detail": "Reason, preferred option"
+            },
+            {
+              "label": "Build the file",
+              "detail": "History, share paid"
+            },
+            {
+              "label": "Simulate schedule",
+              "detail": "Before/after, cap check"
+            },
+            {
+              "label": "Approve",
+              "detail": "By authority threshold"
+            },
+            {
+              "label": "Sign addendum",
+              "detail": "Signing date recorded"
+            },
+            {
+              "label": "New schedule live",
+              "detail": "Unpaid part only"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Authority and thresholds"
+      },
+      {
+        "type": "p",
+        "text": "Not every request needs the CEO. Set thresholds: deferring one installment by less than a set number of days approved by the collections manager; splitting or changing method by the CFO; waivers above a limit or changes to contract value by management. The requester, usually sales or collections, never approves their own request, and every decision leaves a history."
+      },
+      {
+        "type": "h2",
+        "text": "Monitoring after restructuring"
+      },
+      {
+        "type": "p",
+        "text": "A restructured balance needs closer monitoring than a normal one. Tag it so aging reports can isolate this group, and measure the share of buyers who keep to the new schedule. If that share is low, the policy is too lenient or the screening criteria are wrong. Update the project cash flow plan immediately so it no longer uses the old schedule."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Verbal deals between a salesperson and the buyer, while collections keeps sending overdue notices on the old schedule.",
+          "Editing due dates directly in a spreadsheet or system without an addendum, losing the history and the evidence needed in a dispute.",
+          "Waiving penalties for one buyer but not another in the same situation, which feels unfair and invites complaints.",
+          "Not updating the cash flow plan, so management misjudges the ability to service loans or pay contractors."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "All of these share one cause: restructuring is treated as an exception handled outside the system rather than as a process."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports schedule restructuring"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, a post-signing payment method change goes through a request with a before-and-after comparison, a payment-cap check on the new price including money already collected, and four-eyes approval. Once approved, the addendum is printed from a template; when the buyer signs, the user records the signing date and the system previews installments that fall due immediately. The new schedule reschedules only the unpaid part and the old unpaid installments become superseded. Price by payment method can be calculated with an approved formula. Late-payment penalty notices can be waived through a separate action. Projected cash flow follows the current schedule, and Report Studio supports reporting by installment and aging."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does restructuring a schedule require an addendum?",
+        "a": "It should. The schedule is part of the contract, so post-signing changes should be documented in an approved addendum signed by the buyer."
+      },
+      {
+        "q": "Can deferring an installment breach the payment caps?",
+        "a": "Deferral usually slows collection, so it rarely breaches caps, but changing the method or contract value can. Check every new schedule, including money already collected."
+      },
+      {
+        "q": "Who should approve restructuring requests?",
+        "a": "Follow authority thresholds set by management; the requester never approves, and larger changes need higher approval."
+      }
+    ]
+  }
+}

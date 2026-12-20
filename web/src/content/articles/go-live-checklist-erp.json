@@ -1,0 +1,346 @@
+{
+ "key": "go-live-checklist-erp",
+ "published": "2026-10-25",
+ "topic": "real-estate-technology",
+ "cover": "rules",
+ "modules": [
+  "administration",
+  "sales",
+  "finance"
+ ],
+ "related": [
+  "erp-implementation-roadmap-real-estate",
+  "data-migration-excel-to-erp",
+  "guide-company-setup"
+ ],
+ "vi": {
+  "slug": "checklist-go-live-erp-bat-dong-san",
+  "title": "Checklist chạy thật (go-live) ERP bất động sản từ T-30 đến D+30",
+  "description": "Checklist trước, trong và sau ngày chạy thật ERP bất động sản: quy tắc, phê duyệt, quyền, dữ liệu, sao lưu, bảo mật, chạy thử đầu cuối và hỗ trợ sau go-live.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 6,
+  "body": [
+   {
+    "type": "p",
+    "text": "Ngày chạy thật là thời điểm doanh nghiệp ngừng dựa vào bảng tính và hồ sơ giấy, và bắt đầu tin vào số liệu trên hệ thống mới. Một ngày chạy thật suôn sẻ gần như không bao giờ là may mắn; nó là kết quả của một danh sách kiểm tra được đi qua từng mục, có người chịu trách nhiệm và có bằng chứng."
+   },
+   {
+    "type": "p",
+    "text": "Danh sách dưới đây được sắp theo mốc thời gian, từ ba mươi ngày trước đến ba mươi ngày sau ngày chạy thật, dành cho chủ đầu tư hoặc sàn phân phối đưa ERP vào vận hành. Hãy điều chỉnh theo quy mô, nhưng đừng bỏ qua nhóm mục nào."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "go-live-timeline",
+     "kind": "flow",
+     "title": "Các mốc kiểm tra quanh ngày chạy thật",
+     "caption": "Mỗi mốc kết thúc bằng một quyết định rõ: tiếp tục, điều chỉnh hoặc dời ngày. Cuộc họp go/no-go ở T-1 dựa trên bằng chứng của các mốc trước.",
+     "alt": "Sơ đồ sáu mốc: T-30 cấu hình và quyền, T-14 dữ liệu và chạy thử, T-7 vận hành và bảo mật, T-1 họp go hoặc no-go, ngày D chạy thật, D+7 đến D+30 hỗ trợ và ổn định.",
+     "highlight": 3,
+     "steps": [
+      {
+       "label": "T-30",
+       "detail": "Cấu hình, quy tắc, quyền"
+      },
+      {
+       "label": "T-14",
+       "detail": "Dữ liệu, chạy thử đầu cuối"
+      },
+      {
+       "label": "T-7",
+       "detail": "Vận hành, sao lưu, bảo mật"
+      },
+      {
+       "label": "T-1",
+       "detail": "Họp go/no-go"
+      },
+      {
+       "label": "Ngày D",
+       "detail": "Chốt số, mở hệ thống"
+      },
+      {
+       "label": "D+7 đến D+30",
+       "detail": "Hỗ trợ, ổn định, rút kinh nghiệm"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "T-30: cấu hình, quy tắc và quyền"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mọi pháp nhân đã khai báo đủ mã số thuế, tài khoản ngân hàng, thẩm quyền ký.",
+     "Danh sách quy tắc nghiệp vụ bắt buộc không còn mục thiếu cho từng pháp nhân và dự án: thuế, làm tròn, kinh phí bảo trì, trần thu tiền, giữ chỗ, đặt cọc, phân bổ tiền thu, đồng ý dữ liệu cá nhân.",
+     "Mỗi loại chứng từ sẽ dùng đều có quy trình phê duyệt đang hiệu lực và ít nhất một người duyệt khác người lập trong từng pháp nhân.",
+     "Có ít nhất hai quản trị viên, vì gán vai trò trọng yếu cần người thứ hai duyệt.",
+     "Vai trò đã định nghĩa theo vị trí; vai trò trọng yếu bật bắt buộc xác thực hai lớp.",
+     "Mẫu hợp đồng, mẫu tài liệu, phương thức thanh toán, bảng giá, chính sách bán hàng đã duyệt cho dự án chạy thật."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "T-14: dữ liệu và chạy thử đầu cuối"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Dữ liệu sản phẩm, khách hàng, giao dịch dở dang, công nợ đã chuyển đổi thử và đối chiếu: số căn theo trạng thái, tổng giá trị hợp đồng, dư nợ theo đợt khớp với nguồn cũ.",
+     "Chạy thử một vòng đầy đủ trên môi trường thử: lead, giữ chỗ, báo giá, đặt cọc, hợp đồng, phiếu thu, xác nhận, bút toán tự động.",
+     "Chạy thử các tình huống ngoại lệ: hủy giao dịch, đổi căn, chiết khấu vượt thẩm quyền, khách chuyển thiếu tiền.",
+     "Kiểm thử tích hợp: form website tạo lead, tin nhắn SMS hoặc Zalo gửi thử, xuất tệp cho phần mềm kế toán.",
+     "Người dùng chủ chốt ký xác nhận kết quả kiểm thử chấp nhận của bộ phận mình."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "T-7: vận hành, sao lưu và bảo mật"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Lịch sao lưu tự động đang chạy; đã có một bản sao lưu đầy đủ đẩy ra kho ngoài và một lần diễn tập khôi phục đạt.",
+     "Chứng chỉ HTTPS thật đã cài, có nhắc gia hạn; chỉ cổng web mở ra Internet.",
+     "Bí mật đã sinh mới cho môi trường thật, lưu kho bí mật và có bản sao trong két.",
+     "Giám sát và cảnh báo hoạt động: máy chủ ngừng, lỗi tăng, chậm, không có bản sao lưu mới.",
+     "Kiểm thử xâm nhập đã thực hiện, các phát hiện nghiêm trọng đã xử lý.",
+     "Toàn bộ người dùng đã được đào tạo theo vai trò và đạt bài thực hành; tài khoản được tạo với đúng phạm vi."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "T-1: họp go/no-go"
+   },
+   {
+    "type": "p",
+    "text": "Cuộc họp do giám đốc dự án chủ trì, có đại diện kinh doanh, tài chính, pháp chế, CNTT và nhà cung cấp. Mỗi nhóm mục ở trên được báo cáo là đạt hay chưa đạt kèm bằng chứng. Thống nhất trước các tiêu chí dừng, ví dụ đối chiếu công nợ chưa khớp hoặc chưa có diễn tập khôi phục đạt, để quyết định không bị cảm xúc chi phối."
+   },
+   {
+    "type": "p",
+    "text": "Cuộc họp cũng chốt kế hoạch quay lui: nếu ngày D gặp sự cố nghiêm trọng, quay về cách làm cũ trong bao lâu, dữ liệu phát sinh trong thời gian đó được ghi nhận ở đâu và nhập lại thế nào."
+   },
+   {
+    "type": "h2",
+    "text": "Ngày D: chốt số và mở hệ thống"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Chốt số liệu cuối trên hệ thống cũ tại một thời điểm thống nhất; khóa tệp cũ ở chế độ chỉ đọc.",
+     "Nhập phần dữ liệu phát sinh sau lần chuyển đổi cuối, đối chiếu lại các tổng.",
+     "Bật tài khoản người dùng, thông báo chính thức kênh hỗ trợ và người dùng chủ chốt từng bộ phận.",
+     "Theo dõi sát giờ đầu: đăng nhập, lỗi, giao dịch đầu tiên của mỗi bộ phận.",
+     "Cuối ngày: tổng kết vấn đề, phân loại mức độ, giao người xử lý."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "D+7 đến D+30: hỗ trợ và ổn định"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Họp ngắn hằng ngày trong tuần đầu, sau đó hằng tuần, rà danh sách vấn đề.",
+     "Theo dõi chỉ số sử dụng: số giao dịch trên hệ thống so với thực tế, phiếu thu chờ xác nhận, việc chờ duyệt quá hạn.",
+     "Đối chiếu số liệu cuối tháng đầu tiên giữa hệ thống, sao kê ngân hàng và sổ kế toán.",
+     "Thu hồi tài khoản, quyền tạm cấp trong giai đoạn chuyển đổi.",
+     "Buổi rút kinh nghiệm sau D+30 và cập nhật tài liệu vận hành."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ ngày chạy thật như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Màn hình quy tắc nghiệp vụ có danh sách quy tắc bắt buộc chưa cấu hình theo pháp nhân, dự án; thiếu quy tắc thì nghiệp vụ bị chặn với lỗi rõ ràng thay vì chạy bằng giá trị mặc định.",
+     "Quy trình phê duyệt cho 26 loại chứng từ; hệ thống báo khi một bước không có người duyệt hợp lệ khác người trình.",
+     "Hướng dẫn thiết lập ban đầu theo thứ tự từ pháp nhân đến đại lý, kế toán và kênh thông báo, kết thúc bằng vòng chạy thử từ lead đến bút toán tự động.",
+     "Runbook vận hành gồm cài đặt, sao lưu, diễn tập khôi phục, chứng chỉ, giám sát, xử lý sự cố và nâng cấp có quay lui.",
+     "Kiểm tra sẵn sàng của hệ thống báo trạng thái cơ sở dữ liệu, kho tệp, máy quét virus và phát hiện tài khoản cơ sở dữ liệu thừa quyền."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Có nên chạy thật nhiều dự án cùng lúc?",
+    "a": "Thường nên bắt đầu với một dự án hoặc một pháp nhân đại diện, ổn định một chu kỳ thu tiền rồi mở rộng. Rủi ro và khối lượng hỗ trợ được kiểm soát tốt hơn."
+   },
+   {
+    "q": "Chọn ngày chạy thật vào thời điểm nào?",
+    "a": "Tránh tuần mở bán, tuần chốt số cuối tháng và trước kỳ nghỉ dài. Đầu tháng sau khi đã chốt số tháng trước thường thuận lợi cho đối chiếu."
+   },
+   {
+    "q": "Khi nào thì nên dời ngày chạy thật?",
+    "a": "Khi một tiêu chí dừng đã thống nhất chưa đạt, ví dụ đối chiếu công nợ còn chênh lệch chưa giải thích, chưa có diễn tập khôi phục đạt hoặc người dùng chủ chốt chưa ký nghiệm thu."
+   }
+  ]
+ },
+ "en": {
+  "slug": "real-estate-erp-go-live-checklist",
+  "title": "Real estate ERP go-live checklist from T-30 to D+30",
+  "description": "Checks before, during and after a real estate ERP go-live: rules, approvals, permissions, data, backups, security, a dry run and post-go-live support.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Go-live is the moment a company stops relying on spreadsheets and paper files and starts trusting the numbers in the new system. A smooth go-live is almost never luck; it is a checklist worked through item by item, each with an owner and evidence."
+   },
+   {
+    "type": "p",
+    "text": "The list below runs from thirty days before to thirty days after go-live, for a developer or agency putting an ERP into operation. Adjust it to your scale, but do not skip a group."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "go-live-timeline",
+     "kind": "flow",
+     "title": "Checkpoints around go-live",
+     "caption": "Each checkpoint ends with a clear decision: continue, adjust or move the date. The go/no-go meeting at T-1 relies on evidence from earlier checkpoints.",
+     "alt": "Six checkpoints: T-30 configuration and permissions, T-14 data and dry run, T-7 operations and security, T-1 go/no-go meeting, day D go-live, D+7 to D+30 support and stabilisation.",
+     "highlight": 3,
+     "steps": [
+      {
+       "label": "T-30",
+       "detail": "Configuration, rules, permissions"
+      },
+      {
+       "label": "T-14",
+       "detail": "Data, end-to-end dry run"
+      },
+      {
+       "label": "T-7",
+       "detail": "Operations, backups, security"
+      },
+      {
+       "label": "T-1",
+       "detail": "Go/no-go meeting"
+      },
+      {
+       "label": "Day D",
+       "detail": "Cut-over, open the system"
+      },
+      {
+       "label": "D+7 to D+30",
+       "detail": "Support, stabilise, lessons learned"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "T-30: configuration, rules and permissions"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Every legal entity has its tax code, bank accounts and signing authority.",
+     "The required business rules list is empty for each entity and project: tax, rounding, maintenance fund, collection caps, holds, deposits, allocation order, personal data consent.",
+     "Every document type in use has an active approval workflow and at least one approver other than the preparer in each entity.",
+     "At least two administrators exist, because critical role assignments need a second approver.",
+     "Roles are defined by position; critical roles enforce two-factor authentication.",
+     "Contract and document templates, payment plans, price lists and sales policies are approved for the launch project."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "T-14: data and end-to-end dry run"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Units, customers, open deals and receivables trial-migrated and reconciled: units by status, total contract value and balances by instalment match the old source.",
+     "A full cycle on staging: lead, hold, quote, deposit, contract, receipt, confirmation, auto-posted entry.",
+     "Exceptions: cancellation, unit swap, discount above authority, short payment.",
+     "Integrations: website form creates a lead, SMS or Zalo test send, export file for accounting.",
+     "Key users sign off their department's acceptance tests."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "T-7: operations, backups and security"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Automatic backups running, one full backup offsite and one successful restore drill.",
+     "A real HTTPS certificate with a renewal reminder; only the web entry exposed.",
+     "Fresh production secrets in a secret store with a sealed copy.",
+     "Monitoring and alerts for outages, error spikes, slowness and missing backups.",
+     "Penetration test done and critical findings fixed.",
+     "All users trained by role and assessed; accounts created with the right scope."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "T-1: go/no-go meeting"
+   },
+   {
+    "type": "p",
+    "text": "The project director chairs, with sales, finance, legal, IT and the vendor. Each group above is reported as passed or not, with evidence. Agree stop criteria in advance, such as unreconciled receivables or no successful restore drill, so the decision is not emotional. Also confirm the fallback plan: if day D hits a serious problem, how long you revert to the old way, where transactions are recorded meanwhile and how they are re-entered."
+   },
+   {
+    "type": "h2",
+    "text": "Day D: cut-over and opening"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Freeze the old system at an agreed time; set old files to read-only.",
+     "Load data created since the last migration and reconcile totals again.",
+     "Enable user accounts and announce the support channel and key users.",
+     "Watch the first hours closely: sign-ins, errors, each department's first transaction.",
+     "At day end, list issues by severity with owners."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "D+7 to D+30: support and stabilisation"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Daily stand-ups in week one, weekly afterwards.",
+     "Usage indicators: transactions in the system versus reality, receipts awaiting confirmation, overdue approvals.",
+     "Reconcile the first month-end between the system, bank statements and the ledger.",
+     "Revoke temporary accounts and permissions from the transition.",
+     "A lessons-learned session after D+30 and updated operating documents."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports go-live"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The business rules screen lists required rules not yet configured per entity and project; missing rules block the process with a clear error instead of running on defaults.",
+     "Approval workflows for 26 document types; the system flags steps without a valid approver other than the submitter.",
+     "An initial setup guide in order from legal entities to agencies, accounting and messaging, ending with a dry run from lead to auto-posted entry.",
+     "An operations runbook for installation, backup, restore drills, certificates, monitoring, incidents and upgrades with rollback.",
+     "A readiness check reporting database, file store and malware scanner status and flagging over-privileged database logins."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Should we go live with several projects at once?",
+    "a": "Usually start with one representative project or entity, stabilise through one collection cycle, then expand. Risk and support load stay manageable."
+   },
+   {
+    "q": "When should go-live be scheduled?",
+    "a": "Avoid launch weeks, month-end close and the run-up to long holidays. Early in a month, after the previous month is closed, usually suits reconciliation."
+   },
+   {
+    "q": "When should we postpone?",
+    "a": "When an agreed stop criterion fails, such as unexplained receivable differences, no successful restore drill or key users not signing off."
+   }
+  ]
+ }
+}

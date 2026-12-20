@@ -1,0 +1,337 @@
+{
+ "key": "multi-tenant-architecture",
+ "published": "2026-08-30",
+ "topic": "real-estate-technology",
+ "cover": "orgChart",
+ "modules": [
+  "administration",
+  "accounting",
+  "analytics"
+ ],
+ "related": [
+  "portfolio-reporting-multi-project",
+  "role-based-access-real-estate",
+  "real-estate-accounting-basics"
+ ],
+ "vi": {
+  "slug": "kien-truc-da-doanh-nghiep-da-phap-nhan-bat-dong-san",
+  "title": "Kiến trúc đa doanh nghiệp, đa pháp nhân cho tập đoàn bất động sản",
+  "description": "Tập đoàn bất động sản nhiều công ty dự án nên tách dữ liệu theo doanh nghiệp, pháp nhân, dự án thế nào, xem toàn tập đoàn ra sao và chọn mô hình triển khai nào.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Hiếm có chủ đầu tư bất động sản nào chỉ có một pháp nhân. Một tập đoàn điển hình gồm công ty mẹ, vài công ty dự án được lập riêng cho từng dự án, một công ty phân phối và đôi khi một công ty quản lý vận hành. Mỗi pháp nhân có mã số thuế, tài khoản ngân hàng, người đại diện ký hợp đồng và sổ sách riêng. Nhưng ban điều hành lại muốn nhìn tất cả trên một màn hình."
+   },
+   {
+    "type": "p",
+    "text": "Mâu thuẫn giữa “tách bạch theo pháp nhân” và “nhìn chung toàn tập đoàn” là bài toán kiến trúc cốt lõi của phần mềm quản trị bất động sản. Bài viết này giải thích các tầng phân tách dữ liệu, cách xem hợp nhất mà không phá vỡ ranh giới, và những lựa chọn mô hình triển khai."
+   },
+   {
+    "type": "h2",
+    "text": "Ba tầng: doanh nghiệp, pháp nhân, dự án"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "tenant-hierarchy",
+     "kind": "tree",
+     "title": "Ba tầng phân tách dữ liệu trong một tập đoàn bất động sản",
+     "caption": "Doanh nghiệp (tenant) là ranh giới tuyệt đối; pháp nhân là ranh giới sổ sách và pháp lý; dự án là phạm vi công việc của từng nhóm người dùng.",
+     "alt": "Sơ đồ cây: một doanh nghiệp gồm công ty mẹ, hai công ty dự án và một công ty phân phối, mỗi pháp nhân có các dự án hoặc nghiệp vụ riêng.",
+     "root": "Doanh nghiệp (tenant)",
+     "children": [
+      {
+       "label": "Công ty mẹ",
+       "children": [
+        "Quỹ đất, đầu tư",
+        "Báo cáo toàn tập đoàn"
+       ]
+      },
+      {
+       "label": "Công ty dự án A",
+       "children": [
+        "Dự án A giai đoạn 1",
+        "Dự án A giai đoạn 2"
+       ]
+      },
+      {
+       "label": "Công ty dự án B",
+       "children": [
+        "Dự án B"
+       ]
+      },
+      {
+       "label": "Công ty phân phối",
+       "children": [
+        "Hợp đồng phân phối",
+        "Hoa hồng đại lý"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Doanh nghiệp (tenant)"
+   },
+   {
+    "type": "p",
+    "text": "Tenant là ranh giới tuyệt đối: dữ liệu của tập đoàn này không bao giờ được nhìn thấy từ tập đoàn khác, kể cả khi hai bên dùng chung một hệ thống phần mềm. Người dùng, vai trò, quy trình phê duyệt và danh mục riêng đều thuộc về một tenant."
+   },
+   {
+    "type": "h3",
+    "text": "Pháp nhân"
+   },
+   {
+    "type": "p",
+    "text": "Pháp nhân là ranh giới sổ sách và trách nhiệm pháp lý. Hợp đồng mua bán, phiếu thu, tài khoản ngân hàng, hệ thống tài khoản kế toán, thẩm quyền ký đều gắn với một pháp nhân cụ thể. Một phiếu thu của công ty dự án A không được phân bổ vào hợp đồng của công ty dự án B, dù cùng một khách hàng."
+   },
+   {
+    "type": "h3",
+    "text": "Dự án"
+   },
+   {
+    "type": "p",
+    "text": "Trong một pháp nhân, dự án là phạm vi công việc. Nhân viên kinh doanh dự án A giai đoạn 1 không cần thấy giỏ hàng giai đoạn 2. Phạm vi dự án giúp thu hẹp dữ liệu hiển thị theo đúng nhiệm vụ của từng người."
+   },
+   {
+    "type": "h2",
+    "text": "Cách ly dữ liệu phải nằm ở tầng nào"
+   },
+   {
+    "type": "p",
+    "text": "Cách đơn giản nhất là để ứng dụng tự thêm điều kiện “thuộc pháp nhân X” vào mọi truy vấn. Cách này hoạt động cho đến ngày một lập trình viên quên điều kiện trong một báo cáo mới. Thiết kế an toàn hơn là để cơ sở dữ liệu tự áp chính sách lọc theo ngữ cảnh phiên làm việc (row-level security): mỗi kết nối mang theo tenant và pháp nhân của người dùng, và cơ sở dữ liệu chỉ trả về những dòng hợp lệ, kể cả khi truy vấn quên lọc."
+   },
+   {
+    "type": "p",
+    "text": "Cơ chế chống trùng khách hàng cũng phải tôn trọng ranh giới này: hệ thống có thể biết số điện thoại đã tồn tại ở pháp nhân khác để cảnh báo, nhưng không được hiển thị thông tin khách đó cho người dùng không có quyền."
+   },
+   {
+    "type": "h2",
+    "text": "Xem toàn tập đoàn mà không phá ranh giới"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Ngữ cảnh làm việc: người dùng chọn một pháp nhân, hoặc chế độ toàn tập đoàn nếu được cấp quyền xem gộp.",
+     "Báo cáo gộp chỉ cộng những pháp nhân người xem có quyền; người chỉ thuộc một công ty dự án vẫn chỉ thấy công ty đó.",
+     "Thao tác ghi luôn gắn một pháp nhân cụ thể; không có “phiếu thu toàn tập đoàn”.",
+     "Chỉ tiêu, ngân sách, dòng tiền lập theo pháp nhân và dự án, rồi gộp lên khi báo cáo.",
+     "Hợp nhất báo cáo tài chính theo chuẩn kế toán là nghiệp vụ riêng của kế toán tập đoàn, khác với xem gộp số liệu vận hành."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Dữ liệu dùng chung và dữ liệu riêng"
+   },
+   {
+    "type": "p",
+    "text": "Không phải dữ liệu nào cũng thuộc một tenant. Danh mục đơn vị hành chính quốc gia, các giới hạn pháp lý chung như trần lãi chậm trả theo luật là dữ liệu dùng chung, do đơn vị vận hành hệ thống cập nhật theo ngày hiệu lực; doanh nghiệp chỉ đọc. Ngược lại, quy tắc nghiệp vụ, danh mục nguồn lead, mẫu hợp đồng là dữ liệu riêng của từng doanh nghiệp, có thể khác nhau giữa các pháp nhân và dự án."
+   },
+   {
+    "type": "h2",
+    "text": "Khi cơ cấu tập đoàn thay đổi"
+   },
+   {
+    "type": "p",
+    "text": "Cơ cấu pháp nhân của tập đoàn bất động sản thay đổi thường xuyên hơn người ta nghĩ: lập công ty dự án mới khi có quỹ đất mới, chuyển nhượng dự án cho đối tác, sáp nhập hai công ty con. Kiến trúc tốt phải chịu được những thay đổi này mà không phải sửa dữ liệu bằng tay."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Thêm pháp nhân mới chỉ là một thao tác quản trị: khai báo mã số thuế, tài khoản ngân hàng, thẩm quyền ký, rồi gán người dùng và vai trò.",
+     "Mọi chứng từ cũ giữ nguyên pháp nhân lúc phát sinh; không “chuyển” hợp đồng đã ký sang công ty khác bằng cách sửa trường pháp nhân.",
+     "Sửa thông tin pháp nhân như mã số thuế, tên giao dịch phải có xác thực lại và nhật ký trước – sau.",
+     "Quyền xem toàn tập đoàn được rà lại mỗi khi cơ cấu thay đổi, vì người được xem gộp sẽ tự động thấy pháp nhân mới."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Lựa chọn mô hình triển khai"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Triển khai riêng cho một tập đoàn: một cơ sở dữ liệu, một tenant, đặt trên máy chủ đám mây hoặc tại chỗ do doanh nghiệp chọn; kiểm soát tối đa, chi phí vận hành do doanh nghiệp chịu.",
+     "Nhiều tenant trên cùng hệ thống: phù hợp khi đơn vị vận hành phục vụ nhiều khách hàng; yêu cầu cách ly ở tầng cơ sở dữ liệu là bắt buộc.",
+     "Dù chọn mô hình nào, cấu trúc pháp nhân và dự án bên trong tenant vẫn như nhau, nên doanh nghiệp có thể chuyển mô hình mà không thiết kế lại dữ liệu."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore tổ chức đa doanh nghiệp, đa pháp nhân như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Một hệ thống phục vụ được nhiều doanh nghiệp; mỗi doanh nghiệp quản lý nhiều pháp nhân với mã số thuế, tài khoản ngân hàng, hệ thống tài khoản, thẩm quyền ký riêng.",
+     "Cách ly tenant và pháp nhân bằng row-level security của SQL Server theo ngữ cảnh phiên; trên SQL Server 2014 cơ chế được mô phỏng bằng view với cùng điều kiện lọc và cùng bảo đảm cách ly.",
+     "Phạm vi dữ liệu theo dự án qua thành viên dự án; ô chọn pháp nhân trên thanh đầu trang với chế độ toàn tập đoàn cho người có quyền xem gộp.",
+     "Báo cáo và bảng điều hành luôn tính theo quyền và phạm vi của người xem; chống trùng khách không lộ khách của pháp nhân khác.",
+     "Danh mục đơn vị hành chính và giới hạn pháp lý quốc gia dùng chung, có phiên bản theo ngày hiệu lực. LandCore chưa có nghiệp vụ hợp nhất báo cáo tài chính tập đoàn hay đa tiền tệ."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Một nhân viên làm việc cho hai công ty dự án thì sao?",
+    "a": "Người dùng được gán vào nhiều pháp nhân, mỗi pháp nhân có vai trò và phạm vi riêng. Khi làm việc, họ chọn pháp nhân trong ngữ cảnh để mọi thao tác ghi gắn đúng công ty."
+   },
+   {
+    "q": "Xem toàn tập đoàn có phải là hợp nhất báo cáo tài chính không?",
+    "a": "Không. Xem gộp là cộng số liệu vận hành như doanh số, công nợ của các pháp nhân được phép xem. Hợp nhất báo cáo tài chính cần loại trừ giao dịch nội bộ theo chuẩn kế toán, là nghiệp vụ riêng."
+   },
+   {
+    "q": "Vì sao không chỉ lọc dữ liệu trong ứng dụng là đủ?",
+    "a": "Vì chỉ một truy vấn quên điều kiện lọc là dữ liệu lộ sang pháp nhân khác. Row-level security ở cơ sở dữ liệu là lớp bảo vệ thứ hai không phụ thuộc vào việc lập trình viên nhớ lọc."
+   }
+  ]
+ },
+ "en": {
+  "slug": "multi-tenant-multi-entity-real-estate-architecture",
+  "title": "Multi-tenant, multi-entity architecture for real estate groups",
+  "description": "How a real estate group with many project companies should separate data by tenant, legal entity and project, view the whole group and choose a deployment.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Few developers have only one legal entity. A typical group has a parent company, several project companies set up one per project, a distribution company and sometimes an operations company. Each has its own tax code, bank accounts, authorised signatories and books. Yet management wants to see everything on one screen."
+   },
+   {
+    "type": "p",
+    "text": "The tension between strict separation by legal entity and a single group view is the core architectural problem of real estate management software. This article explains the layers of separation, how to consolidate views without breaking boundaries, and the deployment choices."
+   },
+   {
+    "type": "h2",
+    "text": "Three layers: tenant, legal entity, project"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "tenant-hierarchy",
+     "kind": "tree",
+     "title": "Three layers of data separation in a real estate group",
+     "caption": "The tenant is an absolute boundary; the legal entity is the accounting and legal boundary; the project is the working scope of each user group.",
+     "alt": "Tree: one tenant containing a parent company, two project companies and a distribution company, each with its own projects or functions.",
+     "root": "Tenant (company group)",
+     "children": [
+      {
+       "label": "Parent company",
+       "children": [
+        "Land bank, investment",
+        "Group-wide reporting"
+       ]
+      },
+      {
+       "label": "Project company A",
+       "children": [
+        "Project A phase 1",
+        "Project A phase 2"
+       ]
+      },
+      {
+       "label": "Project company B",
+       "children": [
+        "Project B"
+       ]
+      },
+      {
+       "label": "Distribution company",
+       "children": [
+        "Distribution contracts",
+        "Agency commissions"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "The tenant is an absolute boundary: one group's data is never visible from another, even on shared software. Users, roles, approval workflows and catalogues belong to a tenant. The legal entity is the accounting and legal boundary: sale contracts, receipts, bank accounts, the chart of accounts and signing authority all belong to a specific entity, and a receipt of project company A can never be allocated to a contract of project company B, even for the same buyer. Within an entity, the project is the working scope: a salesperson on phase 1 does not need phase 2's inventory."
+   },
+   {
+    "type": "h2",
+    "text": "Where isolation must live"
+   },
+   {
+    "type": "p",
+    "text": "The simplest approach is for the application to add “belongs to entity X” to every query. It works until a developer forgets the condition in a new report. A safer design lets the database apply a filtering policy from the session context, known as row-level security: every connection carries the user's tenant and entity, and the database returns only valid rows even when a query forgets to filter. Duplicate checks must respect the same boundary: the system may know a phone number exists in another entity in order to warn, but must not show that customer to someone without access."
+   },
+   {
+    "type": "h2",
+    "text": "A group view without breaking boundaries"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Working context: users pick one entity, or a group-wide mode if granted consolidated viewing.",
+     "Consolidated reports add up only entities the viewer may see.",
+     "Every write belongs to one specific entity; there is no “group receipt”.",
+     "Targets, budgets and cash flow are planned per entity and project, then rolled up.",
+     "Statutory financial consolidation is a separate accounting task, distinct from summing operating figures."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Shared versus tenant data"
+   },
+   {
+    "type": "p",
+    "text": "Some data belongs to no tenant. The national administrative unit catalogue and statutory limits such as the legal cap on late-payment interest are shared, maintained by the system operator by effective date and read-only for companies. Business rules, lead source catalogues and contract templates are tenant data and may differ between entities and projects."
+   },
+   {
+    "type": "h2",
+    "text": "When the group structure changes"
+   },
+   {
+    "type": "p",
+    "text": "Group structures change more often than expected: a new project company for new land, a project sold to a partner, two subsidiaries merged. Adding an entity should be an administrative task of declaring tax code, bank accounts and signing authority, then assigning users. Old documents keep the entity they were created in; a signed contract is never “moved” by editing its entity field. Edits to entity details such as tax codes need step-up and a before/after log, and group-wide viewing rights should be reviewed whenever the structure changes, because consolidated viewers automatically see new entities."
+   },
+   {
+    "type": "h2",
+    "text": "Deployment models"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Dedicated deployment for one group: one database and tenant, on a cloud server or on-premises; maximum control, with the group bearing operating costs.",
+     "Several tenants on one system: suits an operator serving many customers; database-level isolation is mandatory.",
+     "Either way the entity and project structure inside the tenant is the same, so a company can switch models without redesigning its data."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore organises tenants and entities"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "One system can serve several companies; each manages many legal entities with their own tax codes, bank accounts, charts of accounts and signing authority.",
+     "Tenant and entity isolation through SQL Server row-level security driven by session context; on SQL Server 2014 it is emulated with views using the same predicates and the same isolation guarantees.",
+     "Project scope through project membership; a legal entity selector in the header with a group-wide mode for users allowed consolidated views.",
+     "Reports and dashboards always follow the viewer's permissions and scope; duplicate checks never reveal other entities' customers.",
+     "Shared, effective-dated administrative units and statutory limits. LandCore does not yet provide group financial consolidation or multi-currency."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "What if an employee works for two project companies?",
+    "a": "They are assigned to both entities with separate roles and scopes, and choose the entity in their working context so every write lands in the right company."
+   },
+   {
+    "q": "Is the group-wide view the same as financial consolidation?",
+    "a": "No. It sums operating figures, such as sales and receivables, of the entities the viewer may see. Consolidation eliminates intra-group transactions under accounting standards and is a separate task."
+   },
+   {
+    "q": "Why is filtering in the application not enough?",
+    "a": "Because one query that forgets the filter exposes another entity's data. Database row-level security is a second layer that does not depend on developers remembering."
+   }
+  ]
+ }
+}

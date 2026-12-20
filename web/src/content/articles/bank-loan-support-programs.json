@@ -1,0 +1,380 @@
+{
+  "key": "bank-loan-support-programs",
+  "published": "2026-07-21",
+  "topic": "real-estate-management",
+  "cover": "promotions",
+  "modules": [
+    "pricing",
+    "finance",
+    "sales"
+  ],
+  "related": [
+    "promotion-budget-control",
+    "early-payment-discount-policy",
+    "sales-policy-discounts"
+  ],
+  "vi": {
+    "slug": "chuong-trinh-ho-tro-lai-suat-vay-mua-nha",
+    "title": "Hỗ trợ lãi suất vay mua nhà: quản lý cam kết và chi phí dài hạn",
+    "description": "Cách chủ đầu tư quản lý chương trình hỗ trợ lãi suất vay mua nhà: điều kiện, sổ cam kết theo hợp đồng, ước tính chi phí, đối soát ngân hàng và xử lý khi hủy.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Hỗ trợ lãi suất là chính sách bán hàng quen thuộc trong các giai đoạn thị trường cần kích cầu: chủ đầu tư phối hợp với ngân hàng cho khách vay mua nhà và chi trả thay khách phần lãi vay trong một khoảng thời gian, có khi kèm ân hạn nợ gốc. Với khách hàng, đây là cách giảm áp lực tài chính trong những năm đầu. Với chủ đầu tư, đây là một khoản chi phí bán hàng kéo dài nhiều năm sau khi hợp đồng đã ký."
+      },
+      {
+        "type": "p",
+        "text": "Khác với chiết khấu trực tiếp được trừ ngay vào giá, hỗ trợ lãi suất là một cam kết tài chính kéo dài, phụ thuộc vào số tiền ngân hàng giải ngân, lãi suất thả nổi và hành vi của khách. Vì thế, nhiều doanh nghiệp chỉ nhìn thấy chi phí thật của chương trình khi đã quá muộn để điều chỉnh. Bài viết này trình bày cách quản lý chương trình từ thiết kế đến tất toán."
+      },
+      {
+        "type": "h2",
+        "text": "Cấu trúc thường gặp của một chương trình"
+      },
+      {
+        "type": "p",
+        "text": "Chương trình hỗ trợ lãi suất thường gồm các thành phần sau, và mỗi thành phần cần được ghi rõ trong chính sách và trong thỏa thuận với khách hàng, ngân hàng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ngân hàng liên kết và sản phẩm vay áp dụng.",
+          "Tỷ lệ cho vay tối đa trên giá trị hợp đồng và đối tượng khách đủ điều kiện.",
+          "Thời gian hỗ trợ lãi suất, tính từ ngày giải ngân hoặc từ một mốc cụ thể.",
+          "Mức hỗ trợ: toàn bộ lãi, hoặc lãi đến một mức trần, phần vượt khách tự trả.",
+          "Ân hạn nợ gốc nếu có, và thời điểm khách bắt đầu tự trả.",
+          "Điều kiện chấm dứt hỗ trợ: khách trả nợ trước hạn, chuyển nhượng hợp đồng, vi phạm nghĩa vụ thanh toán, hủy giao dịch."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Thỏa thuận giữa chủ đầu tư, ngân hàng và khách hàng thường được lập thành văn bản riêng. Nội dung pháp lý của các văn bản này nên do pháp chế và ngân hàng thống nhất; bài viết không đưa ra tư vấn pháp lý."
+      },
+      {
+        "type": "h2",
+        "text": "Mức trần lãi suất hỗ trợ: điều khoản quan trọng nhất"
+      },
+      {
+        "type": "p",
+        "text": "Nếu cam kết hỗ trợ “toàn bộ lãi suất” trong khi khoản vay có lãi thả nổi, chủ đầu tư đang gánh rủi ro lãi suất thay khách và thay ngân hàng. Một mức trần, ví dụ chỉ hỗ trợ đến một tỷ lệ cố định mỗi năm, giúp giới hạn rủi ro và giúp ước tính chi phí đáng tin cậy hơn. Phần chênh lệch nếu lãi suất thực tế cao hơn trần cần được thông báo rõ với khách ngay từ đầu để tránh tranh chấp."
+      },
+      {
+        "type": "h2",
+        "text": "Sổ cam kết theo từng hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi giao dịch tham gia chương trình nên có một dòng cam kết riêng: khách hàng, căn, số tiền vay dự kiến, số tiền đã giải ngân, ngày bắt đầu và kết thúc hỗ trợ, mức trần, trạng thái. Sổ cam kết là căn cứ để ước tính nghĩa vụ còn lại và để đối soát với thông báo của ngân hàng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "support-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời một cam kết hỗ trợ lãi suất",
+          "caption": "Cam kết bắt đầu từ chính sách áp dụng cho giao dịch và chỉ kết thúc khi hết thời hạn hỗ trợ hoặc phát sinh điều kiện chấm dứt.",
+          "alt": "Lưu đồ sáu bước: áp dụng chính sách cho giao dịch, ký thỏa thuận ba bên, ngân hàng giải ngân, đối soát lãi hằng kỳ, chi trả cho ngân hàng, kết thúc hoặc chấm dứt hỗ trợ.",
+          "steps": [
+            {
+              "label": "Áp dụng chính sách",
+              "detail": "Trong suất và ngân sách"
+            },
+            {
+              "label": "Thỏa thuận ba bên",
+              "detail": "Chủ đầu tư, ngân hàng, khách"
+            },
+            {
+              "label": "Ngân hàng giải ngân",
+              "detail": "Theo đợt thanh toán"
+            },
+            {
+              "label": "Đối soát hằng kỳ",
+              "detail": "Thông báo lãi so với sổ"
+            },
+            {
+              "label": "Chi trả",
+              "detail": "Đề nghị thanh toán có duyệt"
+            },
+            {
+              "label": "Kết thúc, chấm dứt",
+              "detail": "Hết hạn hoặc phát sinh"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Ước tính chi phí: trước khi bán và trong suốt chương trình"
+      },
+      {
+        "type": "p",
+        "text": "Trước khi tung chương trình, ban tài chính nên ước tính chi phí theo vài kịch bản: tỷ lệ khách tham gia, tỷ lệ vay bình quân, lãi suất ở mức trần, thời gian hỗ trợ trung bình sau khi trừ các trường hợp trả nợ sớm. Con số này cần được so với các công cụ ưu đãi khác như chiết khấu trực tiếp, để quyết định công cụ nào hiệu quả hơn cho cùng một mục tiêu bán hàng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "support-cost",
+          "kind": "bars",
+          "title": "Ví dụ chi phí hỗ trợ lãi suất theo năm",
+          "caption": "Ví dụ giả định cho một nhóm hợp đồng: chi phí tăng theo tiến độ giải ngân rồi giảm dần khi thời hạn hỗ trợ kết thúc hoặc khách trả nợ sớm.",
+          "alt": "Biểu đồ cột ví dụ giả định chi phí hỗ trợ lãi suất theo năm: năm 1 là 6 tỷ, năm 2 là 14 tỷ, năm 3 là 11 tỷ, năm 4 là 3 tỷ đồng.",
+          "unit": "tỷ đồng",
+          "note": "Ví dụ giả định",
+          "items": [
+            {
+              "label": "Năm 1",
+              "value": 6,
+              "tone": "muted"
+            },
+            {
+              "label": "Năm 2",
+              "value": 14,
+              "tone": "accent"
+            },
+            {
+              "label": "Năm 3",
+              "value": 11,
+              "tone": "base"
+            },
+            {
+              "label": "Năm 4",
+              "value": 3,
+              "tone": "muted"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Trong suốt chương trình, ước tính nên được cập nhật hằng quý theo số liệu thực tế: số tiền đã giải ngân, lãi suất ngân hàng thông báo, số khách đã trả nợ trước hạn. Chi phí dự kiến của các năm sau cần được đưa vào kế hoạch dòng tiền của dự án, vì đây là khoản chi chắc chắn phát sinh dù dự án đã bán xong."
+      },
+      {
+        "type": "h2",
+        "text": "Đối soát và chi trả cho ngân hàng"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi kỳ, ngân hàng gửi thông báo số lãi cần chủ đầu tư thanh toán. Kế toán đối chiếu từng dòng với sổ cam kết: khách còn trong thời hạn hỗ trợ không, số dư nợ có khớp tiến độ giải ngân không, lãi suất có vượt trần không. Chỉ những dòng khớp mới được đưa vào đề nghị thanh toán; dòng chênh lệch được trao đổi lại với ngân hàng trước khi chi."
+      },
+      {
+        "type": "h2",
+        "text": "Khi khách hủy, chuyển nhượng hoặc trả nợ sớm"
+      },
+      {
+        "type": "p",
+        "text": "Các sự kiện này làm thay đổi cam kết, và nếu không được cập nhật kịp, doanh nghiệp có thể tiếp tục chi trả cho khoản vay đã tất toán. Quy trình hủy giao dịch, chuyển nhượng hợp đồng nên có bước kiểm tra cam kết hỗ trợ lãi suất và thông báo cho ngân hàng. Khách trả nợ trước hạn cần được ngân hàng thông báo, và sổ cam kết đóng dòng tương ứng."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ chương trình hỗ trợ lãi suất như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, khuyến mãi được cấu hình với điều kiện áp dụng và loại ưu đãi, trong đó có hỗ trợ lãi suất, với quy tắc cộng dồn, trần tổng, số suất và ngân sách chương trình, cùng chức năng mô phỏng trước khi áp dụng. Ưu đãi gắn với báo giá và giao dịch. Các khoản chi trả được lập qua đề nghị thanh toán có quy trình phê duyệt, phiếu chi do người thứ hai xác nhận, và được đưa vào dòng tiền kế hoạch so với thực tế. Hủy giao dịch đi qua quy trình duyệt. Report Studio với bộ dữ liệu khuyến mãi hỗ trợ theo dõi số giao dịch tham gia chương trình; doanh nghiệp có thể bổ sung trường tuỳ chỉnh để ghi thông tin khoản vay."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Vì sao nên đặt mức trần cho lãi suất hỗ trợ?",
+        "a": "Khoản vay thường có lãi thả nổi. Mức trần giúp chủ đầu tư giới hạn rủi ro lãi suất và ước tính chi phí đáng tin cậy hơn; phần vượt trần cần được thông báo rõ với khách từ đầu."
+      },
+      {
+        "q": "Chi phí hỗ trợ lãi suất nên được theo dõi như thế nào?",
+        "a": "Bằng sổ cam kết theo từng hợp đồng và ước tính cập nhật hằng quý theo số tiền đã giải ngân, lãi suất thực tế và số khách trả nợ sớm, đưa vào kế hoạch dòng tiền."
+      },
+      {
+        "q": "Khi khách trả nợ trước hạn, chủ đầu tư cần làm gì?",
+        "a": "Nhận thông báo từ ngân hàng, đóng dòng cam kết tương ứng và loại khoản đó khỏi các kỳ đối soát sau để không tiếp tục chi trả."
+      },
+      {
+        "q": "Có nên đối soát thông báo lãi của ngân hàng không?",
+        "a": "Nên. Mỗi dòng cần khớp thời hạn hỗ trợ, dư nợ và mức trần trong sổ cam kết trước khi đưa vào đề nghị thanh toán."
+      }
+    ]
+  },
+  "en": {
+    "slug": "mortgage-interest-support-programmes",
+    "title": "Mortgage Interest Support: Managing Commitments and Cost",
+    "description": "How developers manage mortgage interest support programmes: terms, a commitment register per contract, cost estimates, bank reconciliation and cancellations.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Interest support is a familiar sales policy whenever the market needs a push: the developer works with a bank to lend to buyers and pays the buyers' interest for a period, sometimes with a grace period on principal. For buyers, it eases the financial pressure of the first years. For developers, it is a sales cost that runs for years after the contract is signed."
+      },
+      {
+        "type": "p",
+        "text": "Unlike a direct discount deducted from the price, interest support is a long-running financial commitment that depends on how much the bank disburses, floating rates and buyer behaviour. Many companies only see the real cost when it is too late to adjust. This article covers how to manage a programme from design to close."
+      },
+      {
+        "type": "h2",
+        "text": "Typical programme structure"
+      },
+      {
+        "type": "p",
+        "text": "An interest support programme usually includes the following, each of which should be stated in the policy and in the agreements with buyer and bank:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The partner bank and loan product.",
+          "The maximum loan-to-value ratio and eligible buyers.",
+          "The support period, from disbursement or a specific milestone.",
+          "The level of support: all interest, or interest up to a cap with the buyer paying the rest.",
+          "Any grace period on principal and when the buyer starts paying.",
+          "Conditions that end support: early repayment, contract transfer, payment default, cancellation."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The agreement between developer, bank and buyer is usually a separate document. Its legal content should be settled by legal and the bank; this article is not legal advice."
+      },
+      {
+        "type": "h2",
+        "text": "The interest cap: the most important clause"
+      },
+      {
+        "type": "p",
+        "text": "Promising to cover \"all interest\" on a floating-rate loan means the developer carries the rate risk on behalf of buyer and bank. A cap, such as support only up to a fixed annual rate, limits that risk and makes cost estimates more reliable. Any difference if the actual rate exceeds the cap should be explained to buyers from the outset to avoid disputes."
+      },
+      {
+        "type": "h2",
+        "text": "A commitment register per contract"
+      },
+      {
+        "type": "p",
+        "text": "Each participating deal needs its own commitment line: buyer, unit, expected loan, amount disbursed, support start and end dates, cap and status. The register is the basis for estimating remaining obligations and reconciling bank notices."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "support-lifecycle",
+          "kind": "flow",
+          "title": "Life of an interest support commitment",
+          "caption": "A commitment starts when the policy is applied to a deal and ends only when the support period expires or an ending condition occurs.",
+          "alt": "Six-step flow: apply policy to the deal, sign the three-party agreement, bank disburses, reconcile interest each period, pay the bank, end or terminate support.",
+          "steps": [
+            {
+              "label": "Apply the policy",
+              "detail": "Within quota and budget"
+            },
+            {
+              "label": "Three-party agreement",
+              "detail": "Developer, bank, buyer"
+            },
+            {
+              "label": "Bank disburses",
+              "detail": "Along payment stages"
+            },
+            {
+              "label": "Reconcile each period",
+              "detail": "Bank notice vs register"
+            },
+            {
+              "label": "Pay the bank",
+              "detail": "Approved payment request"
+            },
+            {
+              "label": "End or terminate",
+              "detail": "Expiry or trigger event"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Estimating cost before and during the programme"
+      },
+      {
+        "type": "p",
+        "text": "Before launch, finance should estimate cost under several scenarios: participation rate, average loan ratio, rates at the cap, and average support period after early repayments. Compare the result with other incentives such as direct discounts to decide which tool works better for the same sales goal."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "support-cost",
+          "kind": "bars",
+          "title": "Example interest support cost by year",
+          "caption": "Hypothetical example for a group of contracts: cost rises with disbursement, then falls as support periods end or buyers repay early.",
+          "alt": "Hypothetical bar chart of interest support cost by year: year 1 VND 6 billion, year 2 VND 14 billion, year 3 VND 11 billion, year 4 VND 3 billion.",
+          "unit": "VND billion",
+          "note": "Hypothetical example",
+          "items": [
+            {
+              "label": "Year 1",
+              "value": 6,
+              "tone": "muted"
+            },
+            {
+              "label": "Year 2",
+              "value": 14,
+              "tone": "accent"
+            },
+            {
+              "label": "Year 3",
+              "value": 11,
+              "tone": "base"
+            },
+            {
+              "label": "Year 4",
+              "value": 3,
+              "tone": "muted"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "During the programme, update the estimate quarterly with actual disbursements, the rates the bank reports and early repayments. Expected costs for later years belong in the project cash-flow plan, because they will be paid even after the project is sold out."
+      },
+      {
+        "type": "h2",
+        "text": "Reconciling and paying the bank"
+      },
+      {
+        "type": "p",
+        "text": "Each period the bank sends a notice of interest the developer must pay. Accounting checks each line against the register: is the buyer still within the support period, does the balance match disbursements, is the rate within the cap. Only matching lines go into the payment request; differences are raised with the bank before paying."
+      },
+      {
+        "type": "h2",
+        "text": "When buyers cancel, transfer or repay early"
+      },
+      {
+        "type": "p",
+        "text": "These events change the commitment, and if the register is not updated the company may keep paying on a loan already settled. Cancellation and contract transfer processes should include a check of interest support commitments and a notice to the bank. Early repayments should be reported by the bank and the corresponding line closed."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports interest support programmes"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, promotions are configured with conditions and benefit types, including interest support, with stacking rules, a total cap, quotas and a programme budget, and can be simulated before use. Incentives are attached to the quotation and transaction. Payments are prepared as payment requests through an approval workflow, payment vouchers are confirmed by a second person, and amounts flow into the planned-versus-actual cash flow. Cancellations go through approval. Report Studio's promotions dataset helps track participating deals, and companies can add custom fields to record loan details."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Why cap the supported interest rate?",
+        "a": "Loans usually float. A cap limits the developer's rate risk and makes cost estimates more reliable; anything above the cap should be explained to buyers from the start."
+      },
+      {
+        "q": "How should interest support costs be tracked?",
+        "a": "With a commitment register per contract and a quarterly estimate updated for disbursements, actual rates and early repayments, fed into the cash-flow plan."
+      },
+      {
+        "q": "What should a developer do when a buyer repays early?",
+        "a": "Get the bank's notice, close the commitment line and remove it from later reconciliations so payments stop."
+      },
+      {
+        "q": "Should bank interest notices be reconciled?",
+        "a": "Yes. Each line should match the support period, balance and cap in the register before it goes into a payment request."
+      }
+    ]
+  }
+}

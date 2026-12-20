@@ -23,16 +23,19 @@ export interface AiBlock {
   shot?: ShotId; shotNote?: string; diagram?: string[];
   related: FeatureKey[];
 }
-export interface GovernanceItem { title: string; text: string; status: FeatureStatus }
+export type GovernancePhase = 'before' | 'during' | 'after';
+export interface GovernanceItem { title: string; text: string; status: FeatureStatus; phase: GovernancePhase }
 
 export interface AgentsContent {
   metaTitle: string; metaDescription: string; eyebrow: string; title: string; lead: string; intro: string;
   heroPoints: string[]; heroNote: string;
   blocksEyebrow: string; blocksTitle: string; blocksLead: string;
-  labels: { description: string; useCase: string; how: string; value: string; illustration: string; conceptual: string; conceptualNote: string; realShot: string; related: string; level: string; role: string; details: string };
+  labels: { description: string; useCase: string; how: string; value: string; illustration: string; conceptual: string; conceptualNote: string; realShot: string; related: string; level: string; role: string; details: string;
+    onPage: string; allGroups: string; agentCount: string; evalCaption: string };
   blocks: AiBlock[];
   flowTitle: string; flowLead: string; flow: { title: string; text: string }[];
   governanceEyebrow: string; governanceTitle: string; governanceLead: string; governance: GovernanceItem[];
+  governancePhases: Record<GovernancePhase, { title: string; text: string }>;
   levelsTitle: string; levelsLead: string; levels: Record<AgentLevel, { name: string; text: string }>;
   groupsEyebrow: string; groupsTitle: string; groupsLead: string; groups: AgentGroup[]; extraAgents: string;
   limitsTitle: string; limits: { text: string; status: FeatureStatus }[];
@@ -47,7 +50,7 @@ export const agents: AgentsContent = {
   metaTitle: 'AI Intelligence – trợ lý AI và 14 AI Agent cho doanh nghiệp bất động sản | LandCore',
   metaDescription: 'AI trong LandCore: trợ lý hỏi đáp trên dữ liệu doanh nghiệp, 14 AI Agent theo vai trò (điều hành, đầu tư, pháp lý, kinh doanh, thu tiền, CFO…), chạy đúng quyền người hỏi, chỉ đọc và gợi ý, có chính sách dữ liệu, ngân sách và kiểm tra số liệu.',
   eyebrow: 'AI Intelligence',
-  title: 'TRÍ TUỆ ĐỨNG SAU MỌI QUYẾT ĐỊNH BẤT ĐỘNG SẢN.',
+  title: 'Trí tuệ đứng sau mọi quyết định bất động sản',
   lead: 'LandCore kết nối dữ liệu kinh doanh, trí tuệ vận hành và năng lực AI để ban điều hành và từng phòng ban hỏi đúng câu, nhận câu trả lời có nguồn – trên chính dữ liệu dự án, giỏ hàng, hợp đồng, công nợ và tài chính của doanh nghiệp.',
   intro: 'AI trong LandCore được thiết kế theo nguyên tắc “đọc và gợi ý, con người quyết định”: mỗi câu trả lời lấy số liệu từ các công cụ đọc chạy bằng đúng quyền của người hỏi, đi qua một cổng AI duy nhất có chính sách dữ liệu và ngân sách, và không bao giờ tự ghi dữ liệu nghiệp vụ.',
   heroPoints: ['14 AI Agent theo vai trò, định tuyến tự động', 'Chạy bằng quyền và phạm vi pháp nhân của người hỏi', 'Tắt mặc định – bật khi chính sách dữ liệu được duyệt'],
@@ -60,6 +63,7 @@ export const agents: AgentsContent = {
     description: 'Mô tả', useCase: 'Tình huống sử dụng', how: 'Cách hoạt động', value: 'Giá trị mang lại', illustration: 'Minh họa',
     conceptual: 'Sơ đồ khái niệm', conceptualNote: 'Sơ đồ minh họa luồng xử lý – không phải ảnh chụp giao diện.', realShot: 'Ảnh chụp hệ thống thật',
     related: 'Phân hệ liên quan', level: 'Mức hành động', role: 'Vai trò', details: 'Xem chi tiết agent',
+    onPage: 'Năng lực AI', allGroups: 'Tất cả', agentCount: 'tác tử', evalCaption: 'Màn hình Chất lượng AI: kết quả bộ đánh giá 119 ca chạy qua API thật.',
   },
   blocks: [
     {
@@ -141,17 +145,22 @@ export const agents: AgentsContent = {
   governanceEyebrow: 'Quản trị AI',
   governanceTitle: 'AI có kiểm soát – trước khi bật, trong khi chạy và sau mỗi câu trả lời',
   governanceLead: 'Doanh nghiệp bất động sản làm việc với dữ liệu khách hàng, hợp đồng và dòng tiền. LandCore coi AI là một năng lực phải được quản trị như mọi quy trình trọng yếu khác.',
+  governancePhases: {
+    before: { title: 'Trước khi bật', text: 'Doanh nghiệp quyết định AI được làm gì, với dữ liệu nào và tốn bao nhiêu.' },
+    during: { title: 'Trong khi chạy', text: 'Mỗi lần gọi đều đúng quyền người hỏi và đã che dữ liệu nhạy cảm.' },
+    after: { title: 'Sau mỗi câu trả lời', text: 'Con số được đối chiếu, chi phí và nhật ký được ghi lại.' },
+  },
   governance: [
-    { title: 'Tắt mặc định', text: 'AI không hoạt động cho tới khi quản trị viên bật. Có công tắc tắt toàn bộ bất kỳ lúc nào.', status: 'live' },
-    { title: 'Chính sách dữ liệu phải được duyệt', text: 'Mỗi mức phân loại dữ liệu cần một chính sách được duyệt: nơi xử lý cho phép, cách xử lý dữ liệu cá nhân, ghi nội dung, thời gian lưu hội thoại. Chưa có chính sách thì không gửi.', status: 'live' },
-    { title: 'Ngân sách tháng', text: 'Chi phí ước tính được đặt trước trước mỗi lần gọi và quyết toán theo chi phí thật; vượt ngân sách thì dừng.', status: 'live' },
-    { title: 'Đúng quyền người hỏi', text: 'Công cụ chạy bằng quyền và phạm vi pháp nhân của người dùng; tác tử chỉ dùng công cụ của mình, được chặn trong mã.', status: 'live' },
-    { title: 'Che dữ liệu cá nhân', text: 'Email, số điện thoại, số CCCD / hộ chiếu được che hoặc chặn theo chính sách đã duyệt trước khi tới mô hình.', status: 'live' },
-    { title: 'Chống chèn lệnh', text: 'Dữ liệu công cụ và nội dung khách viết được rào là dữ liệu; cụm từ chèn lệnh điển hình bị gắn cờ.', status: 'live' },
-    { title: 'Kiểm tra nguồn gốc con số', text: 'Mỗi câu trả lời được đối chiếu tất định với dữ liệu công cụ; số không khớp hiện cảnh báo.', status: 'live' },
-    { title: 'Bộ đánh giá 119 ca', text: 'Định tuyến, quyền & pháp nhân, số liệu, từ chối, chèn lệnh – chạy qua API thật; yêu cầu rò rỉ / ghi dữ liệu bằng 0. Kết quả xem trên màn hình Chất lượng AI.', status: 'live' },
-    { title: 'Lời nhắc có phiên bản', text: 'Doanh nghiệp chỉnh tác tử bằng phiên bản nháp → xác nhận (có quyền riêng, xác thực lại); mỗi câu trả lời ghi phiên bản đã dùng.', status: 'live' },
-    { title: 'Chi phí & nhật ký', text: 'Chi phí theo tác tử, người dùng, pháp nhân, tính năng; nhật ký sử dụng chỉ ghi thêm.', status: 'live' },
+    { title: 'Tắt mặc định', text: 'AI không hoạt động cho tới khi quản trị viên bật. Có công tắc tắt toàn bộ bất kỳ lúc nào.', status: 'live', phase: 'before' },
+    { title: 'Chính sách dữ liệu phải được duyệt', text: 'Mỗi mức phân loại dữ liệu cần một chính sách được duyệt: nơi xử lý cho phép, cách xử lý dữ liệu cá nhân, ghi nội dung, thời gian lưu hội thoại. Chưa có chính sách thì không gửi.', status: 'live', phase: 'before' },
+    { title: 'Ngân sách tháng', text: 'Chi phí ước tính được đặt trước trước mỗi lần gọi và quyết toán theo chi phí thật; vượt ngân sách thì dừng.', status: 'live', phase: 'before' },
+    { title: 'Đúng quyền người hỏi', text: 'Công cụ chạy bằng quyền và phạm vi pháp nhân của người dùng; tác tử chỉ dùng công cụ của mình, được chặn trong mã.', status: 'live', phase: 'during' },
+    { title: 'Che dữ liệu cá nhân', text: 'Email, số điện thoại, số CCCD / hộ chiếu được che hoặc chặn theo chính sách đã duyệt trước khi tới mô hình.', status: 'live', phase: 'during' },
+    { title: 'Chống chèn lệnh', text: 'Dữ liệu công cụ và nội dung khách viết được rào là dữ liệu; cụm từ chèn lệnh điển hình bị gắn cờ.', status: 'live', phase: 'during' },
+    { title: 'Kiểm tra nguồn gốc con số', text: 'Mỗi câu trả lời được đối chiếu tất định với dữ liệu công cụ; số không khớp hiện cảnh báo.', status: 'live', phase: 'after' },
+    { title: 'Bộ đánh giá 119 ca', text: 'Định tuyến, quyền & pháp nhân, số liệu, từ chối, chèn lệnh – chạy qua API thật; yêu cầu rò rỉ / ghi dữ liệu bằng 0. Kết quả xem trên màn hình Chất lượng AI.', status: 'live', phase: 'after' },
+    { title: 'Lời nhắc có phiên bản', text: 'Doanh nghiệp chỉnh tác tử bằng phiên bản nháp → xác nhận (có quyền riêng, xác thực lại); mỗi câu trả lời ghi phiên bản đã dùng.', status: 'live', phase: 'before' },
+    { title: 'Chi phí & nhật ký', text: 'Chi phí theo tác tử, người dùng, pháp nhân, tính năng; nhật ký sử dụng chỉ ghi thêm.', status: 'live', phase: 'after' },
   ],
 
   levelsTitle: 'Ba mức hành động của AI Agent',
@@ -210,7 +219,7 @@ export const agents: AgentsContent = {
     { q: 'Chi phí AI được kiểm soát thế nào?', a: 'Bằng ngân sách tháng: chi phí ước tính được đặt trước trước mỗi lần gọi, vượt ngân sách thì dừng. Chi phí được thống kê theo tác tử, người dùng, pháp nhân và tính năng. Chi phí sử dụng AI là một hạng mục riêng trong báo giá.' },
     { q: 'Làm sao biết câu trả lời của AI có đúng số liệu?', a: 'Mỗi con số trong câu trả lời được đối chiếu tất định với dữ liệu công cụ đã đọc; số không khớp được cảnh báo ngay trên khung trợ lý. Số liệu công cụ AI được đối chiếu với view báo cáo và từ điển chỉ số.' },
   ],
-  banner: { title: 'Xem AI của LandCore trả lời trên dữ liệu của chính doanh nghiệp bạn', text: 'Buổi demo trình diễn trợ lý, các tác tử và màn hình quản trị AI trên hệ thống thật.', cta: 'Đặt lịch Demo AI' },
+  banner: { title: 'Xem AI của LandCore trả lời trên dữ liệu của chính doanh nghiệp bạn', text: 'Buổi demo trình diễn trợ lý, các tác tử và màn hình quản trị AI trên hệ thống thật.', cta: 'Đặt lịch Demo' },
   featureNames: {
     analytics: 'Báo cáo & phân tích', administration: 'Quản trị & bảo mật', finance: 'Tài chính & thu tiền', accounting: 'Kế toán', crm: 'CRM', marketing: 'Marketing',
     sales: 'Bán hàng', brokers: 'Đại lý & môi giới', inventory: 'Quỹ đất & giỏ hàng', handover: 'Bàn giao & CSKH', documents: 'Tài liệu & quy trình',

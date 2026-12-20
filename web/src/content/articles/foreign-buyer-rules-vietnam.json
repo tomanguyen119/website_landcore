@@ -1,0 +1,404 @@
+{
+  "key": "foreign-buyer-rules-vietnam",
+  "published": "2026-11-02",
+  "topic": "real-estate-management",
+  "cover": "inventoryProject",
+  "modules": [
+    "sales",
+    "inventory",
+    "crm"
+  ],
+  "related": [
+    "real-estate-business-law-2023",
+    "customer-qualification-criteria",
+    "personal-data-protection-real-estate"
+  ],
+  "vi": {
+    "slug": "nguoi-nuoc-ngoai-mua-nha-o-viet-nam-quy-trinh-ban",
+    "title": "Người nước ngoài mua nhà ở Việt Nam: quy định và quy trình bán",
+    "description": "Bán nhà ở cho người nước ngoài: đối tượng được sở hữu theo Luật Nhà ở 2023, hạn mức 30% mỗi tòa, thời hạn sở hữu, hồ sơ khách, thanh toán và theo dõi hạn mức.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Người nước ngoài là nhóm khách quan trọng với nhiều dự án căn hộ tại các đô thị lớn và khu vực ven biển. Họ thường có khả năng tài chính tốt và nhu cầu rõ ràng. Nhưng bán nhà ở cho người nước ngoài đòi hỏi chủ đầu tư nắm chắc một số giới hạn pháp lý riêng, đặc biệt là hạn mức số căn được bán trong mỗi tòa nhà. Vượt hạn mức, dù vô tình, có thể khiến khách không được cấp giấy chứng nhận và tạo ra tranh chấp khó giải quyết."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tóm tắt các quy định chính theo Luật Nhà ở 2023 dưới góc độ vận hành bán hàng, và đề xuất quy trình để chủ đầu tư kiểm soát hạn mức, hồ sơ khách và thanh toán. Nội dung mang tính tham khảo; từng giao dịch cần được pháp chế xác nhận theo quy định hiện hành."
+      },
+      {
+        "type": "h2",
+        "text": "Ai được sở hữu nhà ở tại Việt Nam?"
+      },
+      {
+        "type": "p",
+        "text": "Theo Luật Nhà ở 2023, tổ chức, cá nhân nước ngoài thuộc các đối tượng theo luật định được sở hữu nhà ở thương mại, gồm căn hộ chung cư và nhà ở riêng lẻ, trong dự án đầu tư xây dựng nhà ở, trừ dự án thuộc khu vực cần bảo đảm quốc phòng, an ninh. Cá nhân nước ngoài phải được phép nhập cảnh vào Việt Nam. Tổ chức nước ngoài cần thuộc các trường hợp được pháp luật cho phép, như doanh nghiệp có vốn đầu tư nước ngoài, chi nhánh, văn phòng đại diện của doanh nghiệp nước ngoài tại Việt Nam."
+      },
+      {
+        "type": "p",
+        "text": "Điều đầu tiên chủ đầu tư cần xác nhận là bản thân dự án có thuộc khu vực hạn chế hay không. Câu trả lời này nên được pháp chế xác nhận bằng văn bản và lưu cùng hồ sơ pháp lý của dự án trước khi chào bán cho khách nước ngoài."
+      },
+      {
+        "type": "h2",
+        "text": "Hạn mức sở hữu: điểm kiểm soát quan trọng nhất"
+      },
+      {
+        "type": "p",
+        "text": "Luật Nhà ở 2023 giới hạn tổ chức, cá nhân nước ngoài sở hữu không quá 30% tổng số căn hộ của một tòa nhà chung cư. Với nhà ở riêng lẻ, trong một khu vực có quy mô dân số tương đương một đơn vị hành chính cấp phường, người nước ngoài được sở hữu không quá 250 căn nhà. Hạn mức tính theo từng tòa, không theo toàn dự án."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "foreign-quota",
+          "kind": "matrix",
+          "title": "Ví dụ theo dõi hạn mức sở hữu nước ngoài theo tòa",
+          "caption": "Ví dụ giả định. Hạn mức 30% tính trên tổng số căn hộ của từng tòa; số đã dùng gồm cả giao dịch đang giữ chỗ và đặt cọc của khách nước ngoài.",
+          "alt": "Bảng ví dụ giả định ba tòa với tổng số căn, hạn mức 30%, số căn đã ký hoặc đặt cọc với khách nước ngoài và số còn lại.",
+          "corner": "Tòa",
+          "columns": [
+            "Tổng căn",
+            "Hạn mức 30%",
+            "Đã dùng",
+            "Còn lại"
+          ],
+          "rows": [
+            {
+              "label": "Tòa A",
+              "cells": [
+                "400",
+                "120",
+                "96",
+                "24"
+              ]
+            },
+            {
+              "label": "Tòa B",
+              "cells": [
+                "360",
+                "108",
+                "108",
+                "0"
+              ]
+            },
+            {
+              "label": "Tòa C",
+              "cells": [
+                "300",
+                "90",
+                "41",
+                "49"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Về vận hành, “đã dùng” không chỉ gồm hợp đồng đã ký mà nên tính cả giữ chỗ và đặt cọc đang hiệu lực của khách nước ngoài, để tránh tình huống nhiều đại lý cùng chốt khách nước ngoài khi hạn mức chỉ còn vài căn. Khi một tòa chạm hạn mức, mọi kênh bán phải được thông báo ngay."
+      },
+      {
+        "type": "h2",
+        "text": "Thời hạn sở hữu và giấy chứng nhận"
+      },
+      {
+        "type": "p",
+        "text": "Cá nhân nước ngoài được sở hữu nhà ở tối đa 50 năm kể từ ngày được cấp giấy chứng nhận, có thể được gia hạn theo quy định; thời hạn được ghi trên giấy chứng nhận. Trường hợp cá nhân nước ngoài kết hôn với công dân Việt Nam hoặc người Việt Nam định cư ở nước ngoài, quyền sở hữu có thể khác. Với tổ chức nước ngoài, thời hạn sở hữu không vượt quá thời hạn ghi trong giấy chứng nhận đầu tư hoặc giấy tờ tương đương."
+      },
+      {
+        "type": "p",
+        "text": "Nhân viên tư vấn cần trình bày các điểm này chính xác theo bộ hỏi đáp được pháp chế duyệt, không tự diễn giải, vì đây là câu hỏi mà khách nước ngoài gần như luôn đặt ra."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình bán cho khách nước ngoài"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "foreign-flow",
+          "kind": "flow",
+          "title": "Quy trình bán nhà ở cho khách nước ngoài",
+          "caption": "Kiểm tra điều kiện và hạn mức trước khi giữ chỗ giúp tránh chốt khách cho căn không thể bán cho người nước ngoài.",
+          "alt": "Lưu đồ năm bước: xác minh đối tượng và giấy tờ, kiểm tra hạn mức tòa trước khi giữ chỗ, giữ chỗ và đặt cọc, thanh toán theo quy định ngoại hối, ký hợp đồng và theo dõi đến cấp giấy chứng nhận.",
+          "steps": [
+            {
+              "label": "Xác minh đối tượng",
+              "detail": "Hộ chiếu, thị thực, tổ chức"
+            },
+            {
+              "label": "Kiểm tra hạn mức tòa",
+              "detail": "Trước khi giữ chỗ"
+            },
+            {
+              "label": "Giữ chỗ, đặt cọc",
+              "detail": "Tính vào hạn mức đã dùng"
+            },
+            {
+              "label": "Thanh toán",
+              "detail": "Qua tài khoản theo quy định"
+            },
+            {
+              "label": "Hợp đồng, cấp sổ",
+              "detail": "Theo dõi đến khi có GCN"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Hồ sơ khách hàng"
+      },
+      {
+        "type": "p",
+        "text": "Hồ sơ của khách cá nhân nước ngoài thường gồm hộ chiếu còn hiệu lực có dấu nhập cảnh hoặc giấy tờ chứng minh được phép nhập cảnh theo quy định. Các giấy tờ này là dữ liệu cá nhân cần được bảo vệ: lưu trữ có kiểm soát truy cập, chỉ người có nhiệm vụ mới được xem đầy đủ, và việc thu thập phải phù hợp với Luật Bảo vệ dữ liệu cá nhân."
+      },
+      {
+        "type": "h3",
+        "text": "Thanh toán"
+      },
+      {
+        "type": "p",
+        "text": "Thanh toán của khách nước ngoài phải tuân thủ quy định về quản lý ngoại hối và quy định thanh toán qua tổ chức tín dụng trong kinh doanh bất động sản. Bộ phận tài chính nên chuẩn bị hướng dẫn thanh toán riêng cho khách nước ngoài, được ngân hàng và pháp chế xác nhận, để tránh tiền về sai tài khoản hoặc sai nội dung."
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Theo dõi hạn mức trên một tệp tính riêng, không cập nhật theo thời gian thực khi có giữ chỗ mới.",
+          "Tính hạn mức trên toàn dự án thay vì từng tòa.",
+          "Không ghi nhận quốc tịch của đồng sở hữu, dẫn tới bỏ sót trong đếm hạn mức.",
+          "Tư vấn thời hạn sở hữu theo hiểu biết cá nhân, không theo nội dung được duyệt."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ngoài ra, với khách nước ngoài không thường trú tại Việt Nam, việc ủy quyền cho người khác thực hiện thủ tục, nhận thông báo và nhận bàn giao cần được chuẩn bị từ sớm, với giấy tờ ủy quyền hợp lệ theo quy định."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore không có chức năng hạn mức sở hữu nước ngoài dựng sẵn; doanh nghiệp có thể tổ chức việc theo dõi trên dữ liệu sẵn có. Giao dịch ghi nhận bên mua, đồng sở hữu và người bảo lãnh; trường tuỳ chỉnh cho phép ghi quốc tịch hoặc nhóm khách và lọc theo trường này. Bảng hàng và bảng tổng hợp theo phân khu, tòa và trạng thái, cùng Report Studio với bộ dữ liệu kho căn và sự kiện bán hàng, giúp đếm số căn đã dùng theo tòa. Giữ chỗ được tuần tự hóa và có hạn mức theo nhân viên, đại lý. Thông tin cá nhân và giấy tờ tùy thân được mã hóa, xem đầy đủ cần quyền, xác thực lại và lý do. Giấy tờ pháp lý của dự án được quản lý với xác minh bốn mắt."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Người nước ngoài được mua tối đa bao nhiêu căn hộ trong một tòa?",
+        "a": "Theo Luật Nhà ở 2023, tổ chức, cá nhân nước ngoài sở hữu không quá 30% tổng số căn hộ của một tòa nhà chung cư. Hạn mức tính theo từng tòa."
+      },
+      {
+        "q": "Cá nhân nước ngoài được sở hữu nhà ở trong bao lâu?",
+        "a": "Tối đa 50 năm kể từ ngày được cấp giấy chứng nhận và có thể được gia hạn theo quy định; một số trường hợp như kết hôn với công dân Việt Nam có quy định khác. Pháp chế nên xác nhận cho từng khách."
+      },
+      {
+        "q": "Có nên tính giữ chỗ vào hạn mức nước ngoài không?",
+        "a": "Nên tính cả giữ chỗ và đặt cọc đang hiệu lực của khách nước ngoài vào số đã dùng, để tránh chốt vượt hạn mức khi nhiều kênh cùng bán."
+      },
+      {
+        "q": "Mọi dự án đều được bán cho người nước ngoài không?",
+        "a": "Không. Dự án thuộc khu vực cần bảo đảm quốc phòng, an ninh không được bán cho người nước ngoài; chủ đầu tư cần pháp chế xác nhận trước khi chào bán."
+      }
+    ]
+  },
+  "en": {
+    "slug": "foreign-buyers-housing-vietnam",
+    "title": "Foreign Buyers of Housing in Vietnam: Rules and Sales Process",
+    "description": "Selling housing to foreigners in Vietnam: who may own under the 2023 Housing Law, the 30% per-building cap, ownership term, documents, payments and quotas.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Foreign buyers are an important group for many apartment projects in major cities and coastal areas. They often have strong finances and clear needs. But selling homes to foreigners requires developers to master some specific legal limits, above all the cap on units sold per building. Exceeding it, even by accident, can leave a buyer unable to get a certificate and create a hard-to-resolve dispute."
+      },
+      {
+        "type": "p",
+        "text": "This article summarises the main rules of the 2023 Law on Housing from a sales operations angle and proposes a process for controlling quotas, buyer documents and payments. It is for reference; each transaction should be confirmed by legal under current regulations."
+      },
+      {
+        "type": "h2",
+        "text": "Who may own housing in Vietnam?"
+      },
+      {
+        "type": "p",
+        "text": "Under the 2023 Law on Housing, eligible foreign organisations and individuals may own commercial housing, including apartments and individual houses, within housing investment projects, except projects in areas requiring national defence and security protection. Foreign individuals must be permitted to enter Vietnam. Foreign organisations must fall within cases the law allows, such as foreign-invested enterprises and branches or representative offices of foreign companies in Vietnam."
+      },
+      {
+        "type": "p",
+        "text": "The first thing a developer should confirm is whether the project itself lies in a restricted area. Legal should confirm this in writing and file it with the project's legal documents before offering units to foreign buyers."
+      },
+      {
+        "type": "h2",
+        "text": "The ownership cap: the key control point"
+      },
+      {
+        "type": "p",
+        "text": "The 2023 Law on Housing limits foreign ownership to no more than 30% of the apartments in one apartment building. For individual houses, foreigners may own no more than 250 houses in an area with a population equivalent to one ward-level administrative unit. The apartment cap applies per building, not per project."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "foreign-quota",
+          "kind": "matrix",
+          "title": "Example foreign ownership quota tracking by building",
+          "caption": "Hypothetical example. The 30% cap is calculated on each building's total apartments; units used include active holds and deposits by foreign buyers.",
+          "alt": "Hypothetical table of three buildings with total units, 30% quota, units signed or deposited with foreign buyers and units remaining.",
+          "corner": "Building",
+          "columns": [
+            "Total units",
+            "30% quota",
+            "Used",
+            "Remaining"
+          ],
+          "rows": [
+            {
+              "label": "Building A",
+              "cells": [
+                "400",
+                "120",
+                "96",
+                "24"
+              ]
+            },
+            {
+              "label": "Building B",
+              "cells": [
+                "360",
+                "108",
+                "108",
+                "0"
+              ]
+            },
+            {
+              "label": "Building C",
+              "cells": [
+                "300",
+                "90",
+                "41",
+                "49"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Operationally, \"used\" should include not only signed contracts but also active holds and deposits by foreign buyers, to avoid several agencies closing foreign buyers when only a few quota units remain. When a building reaches its cap, every sales channel must be told immediately."
+      },
+      {
+        "type": "h2",
+        "text": "Ownership term and certificate"
+      },
+      {
+        "type": "p",
+        "text": "Foreign individuals may own housing for up to 50 years from the date the certificate is issued, extendable as prescribed; the term is stated on the certificate. Different rules may apply when a foreign individual marries a Vietnamese citizen or an overseas Vietnamese. For foreign organisations, the term may not exceed the term in their investment certificate or equivalent document."
+      },
+      {
+        "type": "p",
+        "text": "Salespeople should explain these points exactly as in the legal-approved Q&A, not in their own words, because foreign buyers almost always ask."
+      },
+      {
+        "type": "h2",
+        "text": "The sales process for foreign buyers"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "foreign-flow",
+          "kind": "flow",
+          "title": "Selling housing to foreign buyers",
+          "caption": "Checking eligibility and quota before the hold avoids closing a buyer on a unit that cannot be sold to a foreigner.",
+          "alt": "Five-step flow: verify eligibility and documents, check the building quota before the hold, hold and deposit, payment under foreign exchange rules, contract and tracking until the certificate is issued.",
+          "steps": [
+            {
+              "label": "Verify eligibility",
+              "detail": "Passport, visa, entity"
+            },
+            {
+              "label": "Check building quota",
+              "detail": "Before the hold"
+            },
+            {
+              "label": "Hold, deposit",
+              "detail": "Counted as quota used"
+            },
+            {
+              "label": "Payment",
+              "detail": "Via accounts as required"
+            },
+            {
+              "label": "Contract, certificate",
+              "detail": "Tracked to issuance"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Buyer documents"
+      },
+      {
+        "type": "p",
+        "text": "Files for foreign individuals usually include a valid passport with an entry stamp or other proof of permitted entry. These documents are personal data that must be protected: stored with access control, viewed in full only by those who need to, and collected in line with the Law on Personal Data Protection."
+      },
+      {
+        "type": "h3",
+        "text": "Payments"
+      },
+      {
+        "type": "p",
+        "text": "Foreign buyers' payments must comply with foreign exchange rules and the requirement for real estate payments to go through credit institutions. Finance should prepare payment instructions for foreign buyers, confirmed by the bank and legal, to avoid money arriving in the wrong account or with the wrong reference."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tracking the quota in a separate spreadsheet that is not updated in real time as holds are placed.",
+          "Calculating the cap across the whole project instead of per building.",
+          "Not recording co-owners' nationality, so they are missed in the quota count.",
+          "Explaining the ownership term from personal understanding rather than approved content."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore helps"
+      },
+      {
+        "type": "p",
+        "text": "LandCore has no built-in foreign ownership quota feature; companies can organise tracking on existing data. Transactions record buyers, co-owners and guarantors; custom fields can hold nationality or buyer group and be used as list filters. The inventory grid and the summary by zone, building and status, together with Report Studio's inventory and sales events datasets, help count units used per building. Holds are serialised and limited per salesperson and agency. Personal data and ID documents are encrypted, and full view requires permission, re-authentication and a reason. Project legal documents are managed with four-eyes verification."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How many apartments in one building can foreigners buy?",
+        "a": "Under the 2023 Law on Housing, foreign organisations and individuals may own no more than 30% of the apartments in one apartment building. The cap applies per building."
+      },
+      {
+        "q": "How long can a foreign individual own a home?",
+        "a": "Up to 50 years from the certificate date, extendable as prescribed; some cases, such as marriage to a Vietnamese citizen, follow different rules. Legal should confirm for each buyer."
+      },
+      {
+        "q": "Should holds count against the foreign quota?",
+        "a": "Yes, count active holds and deposits by foreign buyers as used, to avoid exceeding the cap when several channels sell at once."
+      },
+      {
+        "q": "Can every project be sold to foreigners?",
+        "a": "No. Projects in areas requiring defence and security protection cannot be sold to foreigners; developers should have legal confirm before marketing."
+      }
+    ]
+  }
+}

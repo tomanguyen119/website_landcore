@@ -1,0 +1,379 @@
+{
+ "key": "ai-cost-control",
+ "published": "2026-09-16",
+ "topic": "ai-in-real-estate",
+ "cover": "aiAdmin",
+ "modules": [
+  "administration",
+  "analytics"
+ ],
+ "related": [
+  "ai-data-governance",
+  "ai-in-real-estate-business",
+  "ai-business-assistant-real-estate"
+ ],
+ "vi": {
+  "slug": "kiem-soat-chi-phi-ai-doanh-nghiep",
+  "title": "Kiểm soát chi phí AI trong doanh nghiệp: ngân sách, đo lường",
+  "description": "Chi phí AI tăng theo số lượt hỏi và dữ liệu gửi cho mô hình. Cách đặt ngân sách tháng, theo dõi theo tác tử, người dùng, pháp nhân và cắt phần lãng phí.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Khác với phần mềm tính phí theo số người dùng, chi phí của AI tạo sinh tăng theo mức sử dụng: mỗi câu hỏi, mỗi lần mô hình đọc dữ liệu và viết câu trả lời đều được tính tiền theo lượng token xử lý. Điều này có nghĩa là chi phí AI có thể tăng nhanh mà không ai để ý – một bộ phận hỏi nhiều hơn, một tác tử đọc nhiều dữ liệu hơn mức cần, hoặc một tích hợp chạy lặp lại do lỗi."
+   },
+   {
+    "type": "p",
+    "text": "Doanh nghiệp không cần sợ chi phí AI, nhưng cần kiểm soát nó như mọi khoản chi vận hành khác: có ngân sách, có người chịu trách nhiệm, có báo cáo theo đơn vị sử dụng và có các biện pháp cắt giảm phần lãng phí. Bài viết này trình bày cách làm cụ thể."
+   },
+   {
+    "type": "h2",
+    "text": "Chi phí AI đến từ đâu"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "ai-cost-drivers",
+     "kind": "tree",
+     "title": "Các yếu tố tạo chi phí AI và đòn bẩy kiểm soát",
+     "caption": "Chi phí mỗi lượt hỏi phụ thuộc dữ liệu gửi cho mô hình, số vòng gọi và mô hình được chọn; ngân sách tháng chặn tổng chi.",
+     "alt": "Sơ đồ cây chi phí AI gồm bốn nhánh: dữ liệu đầu vào, số vòng gọi mô hình, lựa chọn mô hình và ngân sách, mỗi nhánh kèm đòn bẩy kiểm soát như công cụ trả dữ liệu tổng hợp, định tuyến theo quy tắc, hồ sơ sử dụng và chặn trước khi gọi.",
+     "root": "Chi phí AI",
+     "children": [
+      {
+       "label": "Dữ liệu đầu vào",
+       "children": [
+        "Công cụ trả dữ liệu tổng hợp",
+        "Prompt ổn định, dùng bộ đệm"
+       ]
+      },
+      {
+       "label": "Số vòng gọi",
+       "children": [
+        "Định tuyến theo quy tắc",
+        "Từ chối cố định yêu cầu cấm"
+       ]
+      },
+      {
+       "label": "Lựa chọn mô hình",
+       "children": [
+        "Hồ sơ sử dụng theo tính năng",
+        "Mô hình dự phòng khi lỗi"
+       ]
+      },
+      {
+       "label": "Ngân sách tháng",
+       "children": [
+        "Giữ chỗ trước mỗi lượt gọi",
+        "Theo tác tử, người dùng"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Hiểu các yếu tố tạo chi phí là bước đầu để kiểm soát. Ba nhóm yếu tố chính:"
+   },
+   {
+    "type": "h3",
+    "text": "Lượng dữ liệu đầu vào"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi lượt hỏi, mô hình nhận prompt hệ thống, danh sách công cụ, ngữ cảnh màn hình, câu hỏi và kết quả các công cụ đọc dữ liệu. Kết quả công cụ thường là phần lớn nhất: một danh sách 500 giao dịch tốn nhiều hơn rất nhiều so với một bảng tổng hợp 10 dòng."
+   },
+   {
+    "type": "h3",
+    "text": "Số vòng gọi mô hình"
+   },
+   {
+    "type": "p",
+    "text": "Một câu hỏi phức tạp có thể cần mô hình gọi công cụ, đọc kết quả, gọi thêm công cụ khác rồi mới trả lời. Mỗi vòng là một lần tính phí."
+   },
+   {
+    "type": "h3",
+    "text": "Lựa chọn mô hình"
+   },
+   {
+    "type": "p",
+    "text": "Mô hình lớn hơn thường đắt hơn trên mỗi token. Không phải câu hỏi nào cũng cần mô hình mạnh nhất; việc chọn mô hình phù hợp với loại tác vụ ảnh hưởng trực tiếp đến chi phí."
+   },
+   {
+    "type": "h2",
+    "text": "Đặt ngân sách: chặn trước, không đếm sau"
+   },
+   {
+    "type": "p",
+    "text": "Nguyên tắc quan trọng nhất là ngân sách phải được thực thi trước khi gọi mô hình, không chỉ được báo cáo sau khi đã chi. Một cơ chế tốt giữ chỗ chi phí ước tính trước mỗi lượt gọi và quyết toán theo chi phí thực sau đó; khi ngân sách tháng đã hết, lượt gọi mới bị từ chối với thông báo rõ ràng thay vì âm thầm vượt chi."
+   },
+   {
+    "type": "p",
+    "text": "Ngân sách nên được đặt theo tháng cho toàn doanh nghiệp, do giám đốc tài chính hoặc người được ủy quyền phê duyệt. Doanh nghiệp chưa đặt ngân sách thì AI không nên chạy – đây là cách bảo đảm không có khoản chi nào phát sinh mà không ai quyết định."
+   },
+   {
+    "type": "h2",
+    "text": "Theo dõi chi phí theo đơn vị sử dụng"
+   },
+   {
+    "type": "p",
+    "text": "Con số tổng chi phí AI mỗi tháng chưa đủ để quản trị. Cần cắt theo:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tác tử: tác tử nào tiêu tốn nhiều nhất, có tương xứng với giá trị không.",
+     "Người dùng: phát hiện tài khoản dùng bất thường, hoặc người dùng cần hướng dẫn hỏi hiệu quả hơn.",
+     "Pháp nhân: phân bổ chi phí cho từng công ty dự án trong tập đoàn.",
+     "Tính năng: trợ lý hỏi đáp, soạn nháp, đánh giá chất lượng.",
+     "Mô hình: biết phần chi phí của từng mô hình để quyết định thay đổi hồ sơ sử dụng."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Báo cáo này nên được xem hằng tháng cùng báo cáo chi phí vận hành khác, với một người chịu trách nhiệm giải trình khi chi phí tăng bất thường."
+   },
+   {
+    "type": "h2",
+    "text": "Năm cách giảm chi phí không cần thiết"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Định tuyến bằng quy tắc trước: chọn tác tử bằng từ khóa, màn hình đang mở và nút hỏi nhanh thay vì gọi mô hình để phân loại câu hỏi.",
+     "Trả lời cố định cho yêu cầu bị cấm: khi người dùng yêu cầu AI duyệt, xóa hay chuyển tiền, hệ thống trả lời từ chối theo mẫu mà không cần gọi mô hình.",
+     "Công cụ trả về dữ liệu tổng hợp: thiết kế công cụ đọc trả về bảng tóm tắt và giới hạn số dòng, thay vì toàn bộ danh sách.",
+     "Giữ phần cố định của prompt ổn định: prompt hệ thống và danh sách công cụ không đổi giữa các lượt giúp tận dụng bộ nhớ đệm của nhà cung cấp mô hình.",
+     "Chọn mô hình theo hồ sơ sử dụng: cấu hình mô hình chính và mức suy luận phù hợp cho từng tính năng; chỉ dùng mô hình dự phòng khi mô hình chính lỗi tạm thời hoặc quá tải."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Đo giá trị, không chỉ đo chi phí"
+   },
+   {
+    "type": "p",
+    "text": "Chi phí chỉ có ý nghĩa khi đặt cạnh giá trị. Một số thước đo giá trị đơn giản: số câu hỏi được trả lời thay vì phải nhờ phòng khác trích số liệu, thời gian soạn tin nhắc nợ hay trả lời yêu cầu khách giảm bao nhiêu, tỷ lệ câu trả lời có số liệu khớp nguồn. Doanh nghiệp không cần tính lợi tích chính xác đến từng đồng, nhưng nên có câu trả lời cho câu hỏi “tác tử này có đáng tiền không” trước khi mở rộng cho thêm người dùng."
+   },
+   {
+    "type": "p",
+    "text": "Khi một tác tử có chi phí cao nhưng ít người dùng quay lại, đó là tín hiệu cần xem lại: câu hỏi của người dùng không nằm trong phạm vi công cụ, câu trả lời chưa đủ tốt, hoặc người dùng chưa được hướng dẫn."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore kiểm soát chi phí AI ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "AI tắt mặc định; mọi lời gọi mô hình đi qua cổng AI, bị chặn khi chưa có chính sách dữ liệu được duyệt hoặc chưa đặt ngân sách tháng.",
+     "Ngân sách tháng giữ chỗ trước mỗi lượt gọi và quyết toán theo chi phí thực; vượt ngân sách thì lượt gọi bị từ chối.",
+     "Chi phí theo tác tử, người dùng, pháp nhân, tính năng và mô hình hiển thị trên màn hình quản trị AI; đơn giá mô hình là dữ liệu cấu hình, không viết cứng trong mã.",
+     "Bộ định tuyến dựa trên quy tắc không tốn token; yêu cầu thao tác bị cấm được trả lời cố định không gọi mô hình; hồ sơ sử dụng gồm mô hình chính, mức suy luận và một mô hình dự phòng."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Chi phí AI được tính như thế nào?",
+    "a": "Phần lớn nhà cung cấp tính theo lượng token đầu vào và đầu ra của mỗi lần gọi mô hình. Dữ liệu gửi cho mô hình và số vòng gọi là hai yếu tố chính."
+   },
+   {
+    "q": "Điều gì xảy ra khi hết ngân sách AI tháng?",
+    "a": "Với cơ chế chặn trước, lượt gọi mới bị từ chối với thông báo rõ ràng cho tới khi ngân sách được điều chỉnh hoặc sang tháng mới."
+   },
+   {
+    "q": "Có cách nào giảm chi phí mà không giảm chất lượng?",
+    "a": "Có: định tuyến bằng quy tắc, trả lời cố định cho yêu cầu bị cấm, công cụ trả dữ liệu tổng hợp, giữ prompt ổn định để tận dụng bộ nhớ đệm và chọn mô hình theo tác vụ."
+   },
+   {
+    "q": "Ai nên chịu trách nhiệm chi phí AI?",
+    "a": "Ngân sách do giám đốc tài chính hoặc người được ủy quyền duyệt; quản trị viên AI theo dõi chi phí theo tác tử và người dùng, giải trình khi tăng bất thường."
+   }
+  ]
+ },
+ "en": {
+  "slug": "ai-cost-control-enterprise",
+  "title": "Controlling AI costs in the enterprise: budgets and tracking",
+  "description": "AI costs grow with questions asked and data sent to the model. How to set a monthly budget, track cost by agent, user and legal entity, and cut waste.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Unlike software priced per user, generative AI costs grow with usage: every question, every time the model reads data and writes an answer, is billed by the tokens processed. AI spend can therefore climb unnoticed – a department asks more, an agent reads more data than it needs, an integration loops because of a bug."
+   },
+   {
+    "type": "p",
+    "text": "Companies need not fear AI costs, but should control them like any operating expense: a budget, an owner, reports by unit of use and measures to cut waste. This article shows how."
+   },
+   {
+    "type": "h2",
+    "text": "Where AI costs come from"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "ai-cost-drivers",
+     "kind": "tree",
+     "title": "AI cost drivers and control levers",
+     "caption": "Cost per turn depends on data sent to the model, the number of rounds and the model chosen; the monthly budget caps total spend.",
+     "alt": "Tree of AI cost with four branches – input data, model rounds, model choice and budget – each with control levers such as summary tools, rule-first routing, usage profiles and pre-call blocking.",
+     "root": "AI cost",
+     "children": [
+      {
+       "label": "Input data",
+       "children": [
+        "Summary-returning tools",
+        "Stable prompts for caching"
+       ]
+      },
+      {
+       "label": "Model rounds",
+       "children": [
+        "Rule-first routing",
+        "Fixed refusals"
+       ]
+      },
+      {
+       "label": "Model choice",
+       "children": [
+        "Usage profile per feature",
+        "Fallback on errors"
+       ]
+      },
+      {
+       "label": "Monthly budget",
+       "children": [
+        "Reserve before each call",
+        "By agent and user"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Understanding cost drivers is the first step. There are three main groups:"
+   },
+   {
+    "type": "h3",
+    "text": "Input volume"
+   },
+   {
+    "type": "p",
+    "text": "Each turn, the model receives the system prompt, tool list, screen context, the question and the results of data tools. Tool results are usually the largest part: a list of 500 transactions costs far more than a 10-row summary."
+   },
+   {
+    "type": "h3",
+    "text": "Number of model rounds"
+   },
+   {
+    "type": "p",
+    "text": "A complex question may need the model to call a tool, read the result, call another tool and only then answer. Each round is billed."
+   },
+   {
+    "type": "h3",
+    "text": "Model choice"
+   },
+   {
+    "type": "p",
+    "text": "Larger models usually cost more per token. Not every question needs the strongest model; matching model to task directly affects cost."
+   },
+   {
+    "type": "h2",
+    "text": "Budgets: block before, don’t count after"
+   },
+   {
+    "type": "p",
+    "text": "The most important principle: the budget must be enforced before the model is called, not just reported after the money is spent. A good mechanism reserves the estimated cost before each call and settles at actual cost afterwards; once the monthly budget is used up, new calls are refused with a clear message instead of silently overspending."
+   },
+   {
+    "type": "p",
+    "text": "Set the budget monthly for the whole company, approved by the CFO or a delegate. If no budget is set, AI should not run – that guarantees no spend happens without someone deciding it."
+   },
+   {
+    "type": "h2",
+    "text": "Tracking cost by unit of use"
+   },
+   {
+    "type": "p",
+    "text": "A monthly total is not enough to manage. Break it down by:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Agent: which agents cost most and whether the value matches.",
+     "User: spot unusual accounts or users who need guidance to ask more efficiently.",
+     "Legal entity: allocate cost to each project company in a group.",
+     "Feature: Q&A assistant, drafting, quality evaluation.",
+     "Model: see each model’s share to decide on usage-profile changes."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Review this monthly alongside other operating costs, with an owner who explains unusual increases."
+   },
+   {
+    "type": "h2",
+    "text": "Five ways to cut unnecessary cost"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Rule-first routing: pick the agent from keywords, the open screen and quick-ask buttons instead of calling the model to classify questions.",
+     "Fixed answers to prohibited requests: when a user asks AI to approve, delete or transfer money, the system refuses with a template without calling the model.",
+     "Summary-returning tools: design read tools to return summaries and cap rows rather than full lists.",
+     "Stable fixed prompt parts: unchanged system prompts and tool lists across turns let the model provider’s cache work.",
+     "Usage profiles per feature: configure the main model and reasoning effort per feature; use the fallback model only when the main model has transient errors or is overloaded."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Measure value, not only cost"
+   },
+   {
+    "type": "p",
+    "text": "Cost only means something next to value. Simple value measures: questions answered without asking another department to extract figures, time saved drafting payment reminders or replies to customers, share of answers whose numbers match the source. You need not compute exact ROI, but you should be able to say whether an agent is worth its cost before rolling it out to more users."
+   },
+   {
+    "type": "p",
+    "text": "If an agent is expensive but few users return to it, review it: questions may fall outside its tools, answers may not be good enough, or users may need guidance."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore controls AI cost"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "AI is off by default; every model call passes through the AI gateway and is blocked until a data policy is approved and a monthly budget is set.",
+     "The monthly budget reserves cost before each call and settles at actual cost; calls beyond the budget are refused.",
+     "Cost by agent, user, legal entity, feature and model appears in AI administration; model prices are configuration data, not hard-coded.",
+     "Rule-first routing uses no tokens; prohibited action requests get fixed answers without calling the model; usage profiles hold a main model, reasoning effort and one fallback model."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How is AI cost calculated?",
+    "a": "Most providers bill by input and output tokens per model call. Data sent to the model and the number of rounds are the main drivers."
+   },
+   {
+    "q": "What happens when the monthly AI budget runs out?",
+    "a": "With pre-call enforcement, new calls are refused with a clear message until the budget is raised or the new month starts."
+   },
+   {
+    "q": "Can cost be cut without hurting quality?",
+    "a": "Yes: rule-first routing, fixed answers to prohibited requests, summary-returning tools, stable prompts for caching and matching models to tasks."
+   },
+   {
+    "q": "Who should own AI cost?",
+    "a": "The CFO or a delegate approves the budget; AI administrators track cost by agent and user and explain unusual increases."
+   }
+  ]
+ }
+}

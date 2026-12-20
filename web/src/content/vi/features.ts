@@ -32,7 +32,7 @@ export const featuresIndex: FeaturesIndexContent = {
     value: 'Giá trị', faq: 'Hỏi đáp', screensNote: 'Ảnh chụp trực tiếp từ hệ thống LandCore với dữ liệu demo – không phải ảnh minh họa.',
     flow: 'Quy trình trên LandCore', scope: 'Phạm vi & lưu ý', related: 'Phân hệ liên quan', pillar: 'Trụ cột',
     ctaTitle: 'Xem phân hệ này chạy trên dữ liệu của bạn', ctaText: 'Đội ngũ LandCore trình diễn trực tiếp trên hệ thống thật và tư vấn phạm vi triển khai phù hợp với dự án của doanh nghiệp.',
-    ctaContact: 'Trao đổi với chuyên gia', ctaDemo: 'Đặt lịch demo', viewAll: 'Tất cả tính năng', modules: 'phân hệ',
+    ctaContact: 'Trao đổi với chuyên gia', ctaDemo: 'Đăng ký Demo', viewAll: 'Tất cả tính năng', modules: 'phân hệ',
   },
 };
 
@@ -43,7 +43,7 @@ export const features: Record<FeatureKey, FeatureContent> = {
     metaTitle: 'Phần mềm quản lý dự án bất động sản – giai đoạn, phân khu | LandCore',
     metaDescription: 'LandCore Projects quản lý dự án bất động sản theo giai đoạn, phân khu, tòa; phân quyền dữ liệu theo dự án và mốc tiến độ thi công có xác nhận để kích hoạt đợt thu tiền.',
     eyebrow: 'LandCore Projects',
-    heroTitle: 'Mỗi dự án là một khung dữ liệu chuẩn cho bán hàng, pháp lý và tài chính.',
+    heroTitle: 'Mỗi dự án, một khung dữ liệu chuẩn cho cả doanh nghiệp.',
     heroLead: 'Khai báo dự án một lần – giai đoạn, phân khu, tòa, thành viên – rồi mọi giỏ hàng, giấy tờ, giao dịch, ngân sách và báo cáo đều gắn đúng dự án, đúng pháp nhân, đúng người được xem.',
     highlights: ['Cây phân khu / tòa không giới hạn cấp, chặn vòng lặp', 'Phạm vi dữ liệu theo dự án cho từng người dùng', 'Mốc tiến độ được xác nhận làm đến hạn đợt thu tiền'],
     overview: [
@@ -106,7 +106,7 @@ export const features: Record<FeatureKey, FeatureContent> = {
     metaTitle: 'Phần mềm quản lý giỏ hàng, bảng hàng bất động sản | LandCore',
     metaDescription: 'Quản lý giỏ hàng bất động sản theo thời gian thực: bảng hàng theo dự án, trạng thái căn 7 chiều, nhập sản phẩm hàng loạt, sổ thửa đất có xác minh pháp lý hai người.',
     eyebrow: 'LandCore Inventory',
-    heroTitle: 'Giỏ hàng luôn đúng – vì trạng thái căn chỉ được ghi bởi đúng nghiệp vụ.',
+    heroTitle: 'Giỏ hàng luôn đúng, vì trạng thái căn do nghiệp vụ ghi.',
     heroLead: 'Mỗi căn có 7 chiều trạng thái độc lập: bán hàng, thanh toán, xây dựng, bàn giao, pháp lý, khai thác, bảo hành. Giữ chỗ, đặt cọc, ký hợp đồng, thu tiền và bàn giao tự cập nhật – không ai sửa tay bảng Excel.',
     highlights: ['Bảng hàng màu theo trạng thái, tổng hợp phân khu × loại', 'Trạng thái 7 chiều, lịch sử chỉ ghi thêm', 'Thửa đất xác minh pháp lý bởi người thứ hai'],
     overview: [
@@ -296,7 +296,7 @@ export const features: Record<FeatureKey, FeatureContent> = {
     metaTitle: 'Quản lý bảng giá, chính sách bán hàng bất động sản | LandCore',
     metaDescription: 'LandCore Pricing: bảng giá có phiên bản và ngày hiệu lực, chính sách chiết khấu, khuyến mãi cộng dồn có trần, phương thức thanh toán kiểm trần thu theo luật, công thức giá có duyệt.',
     eyebrow: 'LandCore Pricing',
-    heroTitle: 'Giá, chiết khấu và lịch thanh toán – tính đúng một lần, giải thích được mọi lần.',
+    heroTitle: 'Giá bán tính đúng một lần, giải thích được mọi lần.',
     heroLead: 'Bảng giá có phiên bản và ngày hiệu lực, chính sách và khuyến mãi được duyệt, phương thức thanh toán kiểm trần thu tiền theo luật. Mỗi báo giá lưu lại công thức, đầu vào và từng bước tính để đối chiếu về sau.',
     highlights: ['Bảng giá phiên bản, duyệt và kích hoạt theo ngày hiệu lực', 'Khuyến mãi cộng dồn có trần tổng, suất và ngân sách', 'Công thức tính giá có phiên bản, mô phỏng và snapshot'],
     overview: [
@@ -361,7 +361,7 @@ export const features: Record<FeatureKey, FeatureContent> = {
     metaTitle: 'CRM bất động sản – quản lý lead, khách hàng, cơ hội | LandCore',
     metaDescription: 'LandCore CRM quản lý lead và khách hàng bất động sản: SLA liên hệ, cơ hội, lý do mất, chống trùng khách, mã hóa dữ liệu cá nhân và quản lý đồng ý theo Luật Bảo vệ dữ liệu cá nhân.',
     eyebrow: 'LandCore CRM',
-    heroTitle: 'Mỗi khách hàng là một hồ sơ duy nhất – được bảo vệ như tài sản của doanh nghiệp.',
+    heroTitle: 'Một khách hàng, một hồ sơ – được bảo vệ như tài sản doanh nghiệp.',
     heroLead: 'Lead từ mọi nguồn đổ về một nơi, được phân công và đo SLA liên hệ; khách hàng có hồ sơ duy nhất, dữ liệu cá nhân mã hóa, ai xem số điện thoại đầy đủ đều phải có quyền, lý do và để lại dấu vết.',
     highlights: ['SLA liên hệ lead, lý do mất có danh mục', 'PII mã hóa AES-GCM, xem đầy đủ cần lý do và audit', 'Chống trùng khách không lộ dữ liệu giữa pháp nhân'],
     overview: [
@@ -619,7 +619,7 @@ export const features: Record<FeatureKey, FeatureContent> = {
     metaTitle: 'Phần mềm quản lý hợp đồng mua bán bất động sản | LandCore',
     metaDescription: 'LandCore Contracts soạn hợp đồng mua bán từ giao dịch đã cọc, kiểm tra nhất quán, rà soát pháp lý, duyệt, ghi nhận ký hai người, phụ lục đổi phương thức và sinh tài liệu .docx.',
     eyebrow: 'LandCore Contracts',
-    heroTitle: 'Hợp đồng mua bán sinh ra từ dữ liệu giao dịch – không gõ lại, không lệch số.',
+    heroTitle: 'Hợp đồng sinh từ giao dịch – không gõ lại, không lệch số.',
     heroLead: 'Giá trị, bên mua, lịch thanh toán được chép từ báo giá đã chấp nhận; hệ thống chạy 10 kiểm tra nhất quán trước khi rà soát pháp lý và duyệt. Ký kết được ghi nhận bởi một người và xác nhận bởi người thứ hai.',
     highlights: ['Soạn HĐMB từ giao dịch đã đặt cọc', '10 kiểm tra nhất quán + rà soát pháp lý + duyệt', 'Sinh hợp đồng .docx từ mẫu Word, số tiền bằng chữ'],
     overview: [
@@ -682,7 +682,7 @@ export const features: Record<FeatureKey, FeatureContent> = {
     metaTitle: 'Quản lý thu tiền, công nợ khách hàng bất động sản | LandCore',
     metaDescription: 'LandCore Finance: phiếu thu xác nhận hai người, phân bổ đợt thanh toán, công nợ và tuổi nợ, nhắc hạn SMS/Zalo, phạt chậm thanh toán, công nợ phải trả, sổ quỹ, đối chiếu sao kê, dòng tiền.',
     eyebrow: 'LandCore Finance',
-    heroTitle: 'Mỗi đồng tiền vào – ra đều có người ghi, người xác nhận và đúng đợt thanh toán.',
+    heroTitle: 'Mỗi đồng tiền vào – ra đều có người ghi và người xác nhận.',
     heroLead: 'Phiếu thu do một người ghi, người thứ hai xác nhận; tiền được phân bổ vào đợt theo quy tắc doanh nghiệp đã duyệt; công nợ, tuổi nợ, nhắc hạn và phạt chậm trả chạy trên cùng dữ liệu – và phía chi cũng được kiểm soát như vậy.',
     highlights: ['Phiếu thu xác nhận hai người, phân bổ theo quy tắc', 'Nhắc hạn SMS / Zalo, phạt chậm trả có trần', 'Phải trả, phiếu chi, sổ quỹ, đối chiếu sao kê'],
     overview: [
@@ -1064,7 +1064,7 @@ export const features: Record<FeatureKey, FeatureContent> = {
     metaTitle: 'Quản lý mua sắm, ngân sách dự án & tài sản BĐS | LandCore',
     metaDescription: 'LandCore Operations: đề nghị mua có duyệt, đơn mua phát hành hai người, nhận hàng; ngân sách dự án theo mã chi phí so với cam kết; sổ tài sản, điều chuyển, thanh lý và khấu hao.',
     eyebrow: 'LandCore Operations',
-    heroTitle: 'Mọi khoản chi của dự án đều gắn ngân sách và có người chịu trách nhiệm.',
+    heroTitle: 'Mọi khoản chi đều gắn ngân sách và người chịu trách nhiệm.',
     heroLead: 'Đề nghị mua theo dự án và mã chi phí, duyệt qua workflow; đơn mua do người thứ hai phát hành; ngân sách có phiên bản được so với cam kết thực tế – vượt ngân sách, ngoài ngân sách, chưa gắn mã đều hiện rõ.',
     highlights: ['Ngân sách theo mã chi phí, so với cam kết đơn mua', 'Đơn mua phát hành bởi người thứ hai', 'Sổ tài sản, thanh lý qua workflow, khấu hao'],
     overview: [

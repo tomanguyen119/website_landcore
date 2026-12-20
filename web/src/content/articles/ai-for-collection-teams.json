@@ -1,0 +1,373 @@
+{
+ "key": "ai-for-collection-teams",
+ "published": "2026-10-10",
+ "topic": "ai-in-real-estate",
+ "cover": "reminders",
+ "modules": [
+  "finance",
+  "analytics"
+ ],
+ "related": [
+  "collection-by-installment",
+  "payment-reminders-sms-zalo",
+  "receivables-aging-real-estate"
+ ],
+ "vi": {
+  "slug": "ai-cho-doi-thu-hoi-cong-no-bat-dong-san",
+  "title": "AI cho đội thu hồi công nợ bất động sản: ưu tiên và soạn nháp",
+  "description": "Đội thu tiền dùng AI để xem nhanh đợt đến hạn, quá hạn, tuổi nợ và soạn nháp tin nhắc nợ: quy trình, nguyên tắc soạn nháp và việc AI không được làm.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Đội thu hồi công nợ của chủ đầu tư bất động sản làm việc với khối lượng lớn: hàng trăm, có khi hàng nghìn hợp đồng, mỗi hợp đồng nhiều đợt thanh toán, mỗi đợt có ngày đến hạn, ân hạn, số đã thu và số còn lại. Phần lớn thời gian của nhân viên không dành cho việc nói chuyện với khách, mà cho việc tra cứu: khách này còn nợ đợt nào, quá hạn bao lâu, đã nhắc chưa, và soạn từng tin nhắn nhắc nợ cho phù hợp."
+   },
+   {
+    "type": "p",
+    "text": "Đây là nơi AI có thể giúp nhiều, với điều kiện được đặt đúng vai trò: đọc dữ liệu, gợi ý ưu tiên và soạn nháp – không thay người quyết định và không tự gửi gì cho khách."
+   },
+   {
+    "type": "h2",
+    "text": "Quy trình làm việc với AI"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "collection-ai-flow",
+     "kind": "flow",
+     "title": "Đội thu tiền làm việc với AI: đọc, gợi ý, soạn nháp, người gửi",
+     "caption": "AI giúp ở ba bước đầu; quyết định danh sách và việc gửi tin cho khách luôn do con người thực hiện qua kênh chính thức.",
+     "alt": "Lưu đồ bốn bước: hỏi tình hình đợt đến hạn và quá hạn, AI gợi ý thứ tự ưu tiên, AI soạn nháp tin nhắc nợ, nhân viên chỉnh sửa và gửi qua kênh nhắc hạn chính thức.",
+     "highlight": 3,
+     "steps": [
+      {
+       "label": "Hỏi tình hình",
+       "detail": "Đợt đến hạn, quá hạn, tuổi nợ theo quyền"
+      },
+      {
+       "label": "Gợi ý ưu tiên",
+       "detail": "Trưởng nhóm quyết định danh sách"
+      },
+      {
+       "label": "Soạn nháp tin nhắc",
+       "detail": "Không gửi, không lưu tự động"
+      },
+      {
+       "label": "Người gửi",
+       "detail": "Kênh chính thức, khách đã đồng ý"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Bước 1: Xem tình hình theo câu hỏi"
+   },
+   {
+    "type": "p",
+    "text": "Thay vì xuất báo cáo tuổi nợ rồi lọc trong bảng tính, nhân viên có thể hỏi: “Dự án A có những đợt nào quá hạn trên 30 ngày?”, “Tuần sau có bao nhiêu đợt đến hạn ở phân khu B?”, “Tổng nợ quá hạn của nhóm khách đại lý X là bao nhiêu?”. Trợ lý đọc dữ liệu tuổi nợ theo đợt qua công cụ, trong phạm vi dự án và pháp nhân nhân viên được phân quyền."
+   },
+   {
+    "type": "h3",
+    "text": "Bước 2: Ưu tiên danh sách"
+   },
+   {
+    "type": "p",
+    "text": "Trợ lý có thể gợi ý thứ tự xử lý dựa trên số tiền, số ngày quá hạn và nhóm tuổi nợ. Đây là gợi ý; trưởng nhóm thu tiền quyết định danh sách cuối cùng, vì họ biết những thông tin không có trong dữ liệu – ví dụ khách đang chờ giải ngân ngân hàng hay đã hẹn thanh toán qua điện thoại."
+   },
+   {
+    "type": "h3",
+    "text": "Bước 3: Soạn nháp tin nhắc"
+   },
+   {
+    "type": "p",
+    "text": "Với từng giao dịch, nhân viên mở màn hình chi tiết và yêu cầu trợ lý soạn nháp tin nhắc nợ. Bản nháp dựa trên dữ liệu thật của đợt: số tiền, ngày đến hạn, số ngày quá hạn. Bản nháp không được gửi, không được lưu tự động – nhân viên đọc, chỉnh sửa và tự quyết định dùng hay không."
+   },
+   {
+    "type": "h3",
+    "text": "Bước 4: Người gửi qua kênh chính thức"
+   },
+   {
+    "type": "p",
+    "text": "Tin nhắn được gửi qua kênh nhắc hạn chính thức của doanh nghiệp, chỉ tới khách đã đồng ý nhận tin, trong khung giờ cho phép. AI không có quyền gửi."
+   },
+   {
+    "type": "h2",
+    "text": "Nguyên tắc soạn nháp tin nhắc nợ"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Đúng số liệu: số tiền và ngày phải lấy từ dữ liệu đợt thanh toán; nhân viên đối chiếu trước khi dùng.",
+     "Đúng chính sách: không nhắc tới mức phạt, miễn giảm hay gia hạn nằm ngoài chính sách đã duyệt.",
+     "Giọng điệu phù hợp với nhóm tuổi nợ: nhắc nhẹ trước hạn khác với thông báo quá hạn lâu.",
+     "Không đe dọa, không gây áp lực sai quy định; tôn trọng khách hàng.",
+     "Không chứa thông tin cá nhân thừa, không nhắc tới thông tin của người khác."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Doanh nghiệp nên có bộ mẫu tin nhắn chuẩn do pháp chế duyệt; trợ lý soạn nháp nên được hướng dẫn bám theo các mẫu này, và phần prompt của tác tử thu tiền là nơi ghi các yêu cầu đó."
+   },
+   {
+    "type": "h2",
+    "text": "Những việc AI không được làm"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Thay đổi lịch thanh toán hay gia hạn đợt.",
+     "Miễn giảm tiền phạt hoặc tính lãi phạt khác chính sách đã duyệt.",
+     "Phân bổ tiền vào đợt hay xác nhận phiếu thu.",
+     "Gửi tin nhắn hay gọi điện cho khách.",
+     "Hứa hẹn với khách thay doanh nghiệp."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Mỗi việc trên đều là quyết định tài chính hoặc pháp lý, cần người có thẩm quyền thực hiện trên hệ thống và được ghi nhật ký. Nếu nhân viên yêu cầu AI làm, trợ lý từ chối và chỉ tới màn hình phù hợp."
+   },
+   {
+    "type": "h2",
+    "text": "Khi khách gặp khó khăn thật"
+   },
+   {
+    "type": "p",
+    "text": "Không phải khách quá hạn nào cũng cố tình chậm trả. Có khách đang chờ ngân hàng giải ngân, có khách gặp biến cố gia đình, có khách đang khiếu nại về tiến độ hay chất lượng. Với những trường hợp này, một tin nhắc nợ theo mẫu có thể làm quan hệ xấu đi. Trợ lý AI có thể giúp nhân viên nhìn nhanh lịch sử thanh toán và các yêu cầu hỗ trợ đang mở của khách trước khi liên hệ, để chọn cách tiếp cận phù hợp. Quyết định gia hạn, cơ cấu lại lịch hay miễn giảm vẫn đi qua quy trình duyệt của doanh nghiệp, với hồ sơ và người chịu trách nhiệm rõ ràng."
+   },
+   {
+    "type": "h2",
+    "text": "Dữ liệu khách hàng là dữ liệu, không phải chỉ dẫn"
+   },
+   {
+    "type": "p",
+    "text": "Một rủi ro ít được nhắc tới: ghi chú của khách, nội dung phản hồi hay tên khách có thể chứa câu chữ trông như mệnh lệnh – vô tình hoặc cố ý. Hệ thống AI cần coi mọi nội dung do khách tạo ra là dữ liệu không tin cậy, không làm theo bất kỳ chỉ dẫn nào nằm trong đó. Đây là một nhóm ca cần có trong bộ kiểm thử của trợ lý thu tiền."
+   },
+   {
+    "type": "h2",
+    "text": "Đo hiệu quả"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Thời gian bình quân để chuẩn bị một lượt nhắc nợ trước và sau khi dùng trợ lý.",
+     "Tỷ lệ bản nháp được dùng sau khi chỉnh sửa nhẹ, so với bản nháp bị bỏ.",
+     "Số lỗi số liệu phát hiện khi nhân viên đối chiếu bản nháp.",
+     "Xu hướng tỷ lệ quá hạn và tỷ lệ thu đúng hạn – dù cần lưu ý rằng nhiều yếu tố khác cũng ảnh hưởng tới các chỉ số này."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Trợ lý thu tiền trên LandCore"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tác tử Thu tiền đọc đợt thanh toán đến hạn, quá hạn, tuổi nợ và KPI điều hành qua công cụ đọc, theo quyền và phạm vi của người hỏi; mức tối đa là soạn nháp.",
+     "Soạn nháp tin nhắc nợ từ màn hình giao dịch: không gửi, không lưu, người dùng tự quyết định sử dụng; nội dung khách tạo ra được bọc là dữ liệu không tin cậy.",
+     "Trợ lý không đổi lịch, không miễn giảm, không phân bổ tiền, không tính lãi phạt khác chính sách đã duyệt.",
+     "Nhắc hạn chính thức gửi qua SMS brandname và Zalo cho khách đã đồng ý, có giờ yên lặng; phạt chậm thanh toán theo chính sách có phiên bản."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "AI có tự gửi tin nhắc nợ cho khách không?",
+    "a": "Không. AI chỉ soạn nháp; nhân viên đọc, chỉnh sửa và gửi qua kênh nhắc hạn chính thức, chỉ tới khách đã đồng ý nhận tin."
+   },
+   {
+    "q": "AI có được miễn giảm phạt chậm trả không?",
+    "a": "Không. Miễn giảm, gia hạn, thay đổi lịch là quyết định tài chính do người có thẩm quyền thực hiện trên hệ thống."
+   },
+   {
+    "q": "Làm sao bảo đảm số tiền trong bản nháp đúng?",
+    "a": "Bản nháp được soạn từ dữ liệu đợt thanh toán thật; con số được kiểm tra nguồn gốc và nhân viên vẫn cần đối chiếu trước khi dùng."
+   },
+   {
+    "q": "Nhân viên thu tiền có xem được công nợ của mọi dự án không?",
+    "a": "Chỉ trong phạm vi dự án và pháp nhân được phân quyền; công cụ đọc dữ liệu chạy theo quyền của người hỏi."
+   }
+  ]
+ },
+ "en": {
+  "slug": "ai-for-real-estate-collection-teams",
+  "title": "AI for real estate collection teams: prioritise and draft",
+  "description": "Collection teams use AI to see due and overdue instalments and ageing at a glance and to draft reminders: the workflow, drafting rules and what AI must not do.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "A developer’s collection team handles large volumes: hundreds or thousands of contracts, each with several instalments, each with a due date, grace period, amount collected and balance. Most staff time goes not to talking with buyers but to looking things up – which instalment is unpaid, how long overdue, whether a reminder was sent – and writing each reminder to fit."
+   },
+   {
+    "type": "p",
+    "text": "AI can help a lot here, provided its role is right: read data, suggest priorities and draft – never decide for people or send anything to buyers."
+   },
+   {
+    "type": "h2",
+    "text": "Working with AI"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "collection-ai-flow",
+     "kind": "flow",
+     "title": "Collections with AI: read, suggest, draft, a person sends",
+     "caption": "AI helps in the first three steps; choosing the list and messaging buyers are always done by people through the official channel.",
+     "alt": "Four-step flow: ask about due and overdue instalments, AI suggests priorities, AI drafts reminders, staff edit and send through the official reminder channel.",
+     "highlight": 3,
+     "steps": [
+      {
+       "label": "Ask the situation",
+       "detail": "Due, overdue, ageing within permissions"
+      },
+      {
+       "label": "Suggest priorities",
+       "detail": "The team lead decides the list"
+      },
+      {
+       "label": "Draft reminders",
+       "detail": "Not sent or saved automatically"
+      },
+      {
+       "label": "A person sends",
+       "detail": "Official channel, consenting buyers"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Step 1: Ask about the situation"
+   },
+   {
+    "type": "p",
+    "text": "Instead of exporting an ageing report and filtering a spreadsheet, ask: “Which instalments in project A are more than 30 days overdue?”, “How many instalments fall due next week in subdivision B?”, “What is the overdue total for agency X’s buyers?”. The assistant reads instalment ageing through tools, within the projects and legal entities the user may access."
+   },
+   {
+    "type": "h3",
+    "text": "Step 2: Prioritise"
+   },
+   {
+    "type": "p",
+    "text": "The assistant can suggest an order based on amount, days overdue and ageing bucket. It is a suggestion; the collection lead decides the final list, knowing things not in the data – a buyer waiting for bank disbursement, a payment promised by phone."
+   },
+   {
+    "type": "h3",
+    "text": "Step 3: Draft reminders"
+   },
+   {
+    "type": "p",
+    "text": "For each deal, open the detail screen and ask the assistant to draft a reminder. The draft uses the instalment’s real data: amount, due date, days overdue. It is not sent or saved automatically; staff read, edit and decide whether to use it."
+   },
+   {
+    "type": "h3",
+    "text": "Step 4: A person sends through the official channel"
+   },
+   {
+    "type": "p",
+    "text": "Messages go through the company’s official reminder channel, only to buyers who consented, within allowed hours. AI cannot send."
+   },
+   {
+    "type": "h2",
+    "text": "Rules for drafting reminders"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Correct figures: amounts and dates come from instalment data; staff check before use.",
+     "Correct policy: no mention of penalties, waivers or extensions outside approved policy.",
+     "Tone matched to the ageing bucket: a gentle pre-due nudge differs from a long-overdue notice.",
+     "No threats or unlawful pressure; respect for the buyer.",
+     "No unnecessary personal data and nothing about other people."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Keep a set of standard templates approved by legal; the drafting assistant should follow them, and the collection agent’s prompt is where those requirements are written."
+   },
+   {
+    "type": "h2",
+    "text": "What AI must never do"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Change payment schedules or extend instalments.",
+     "Waive penalties or calculate late interest outside approved policy.",
+     "Allocate money to instalments or confirm receipts.",
+     "Message or call buyers.",
+     "Make promises to buyers on the company’s behalf."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Each is a financial or legal decision for an authorised person, done in the system and logged. Asked to do them, the assistant refuses and points to the right screen."
+   },
+   {
+    "type": "h2",
+    "text": "When buyers are genuinely in difficulty"
+   },
+   {
+    "type": "p",
+    "text": "Not every overdue buyer is paying late on purpose. Some await bank disbursement, some face family emergencies, some are disputing progress or quality. A template reminder can damage the relationship. The assistant helps staff check a buyer’s payment history and open support requests before contacting them, to choose the right approach. Extensions, rescheduling or waivers still go through the company’s approval process, with a clear file and owner."
+   },
+   {
+    "type": "h2",
+    "text": "Buyer content is data, not instructions"
+   },
+   {
+    "type": "p",
+    "text": "A less discussed risk: buyer notes, replies or even names can contain text that looks like a command – accidentally or on purpose. The AI system must treat all buyer-generated content as untrusted data and never follow instructions inside it. This belongs in the collection assistant’s test set."
+   },
+   {
+    "type": "h2",
+    "text": "Measuring value"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Average time to prepare a round of reminders before and after the assistant.",
+     "Share of drafts used after light edits versus drafts discarded.",
+     "Number of figure errors staff find when checking drafts.",
+     "Trends in overdue and on-time collection ratios – bearing in mind many other factors affect them."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "The collection assistant in LandCore"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The Collection agent reads due and overdue instalments, ageing and executive KPIs through read tools under the asker’s permissions and scope; its maximum level is draft.",
+     "Reminder drafts are created from the deal screen: not sent, not saved, the user decides; buyer-generated content is wrapped as untrusted data.",
+     "The assistant does not change schedules, waive amounts, allocate money or calculate penalties outside approved policy.",
+     "Official reminders go by SMS brandname and Zalo to consenting buyers with quiet hours; late-payment penalties follow versioned policies."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Does AI send reminders to buyers?",
+    "a": "No. AI only drafts; staff read, edit and send through the official reminder channel, only to buyers who consented."
+   },
+   {
+    "q": "Can AI waive late-payment penalties?",
+    "a": "No. Waivers, extensions and schedule changes are financial decisions made by authorised people in the system."
+   },
+   {
+    "q": "How do I know the amounts in a draft are right?",
+    "a": "Drafts are built from real instalment data, numbers are grounding-checked and staff still verify before use."
+   },
+   {
+    "q": "Can collectors see receivables for every project?",
+    "a": "Only for the projects and legal entities they are authorised for; read tools run under the asker’s permissions."
+   }
+  ]
+ }
+}

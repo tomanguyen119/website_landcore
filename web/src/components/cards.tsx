@@ -7,6 +7,8 @@ import { shotFiles, shotSize, shotSrc, shotSrcSet, type ShotId } from '../conten
 import type { FeatureStatus } from '../content/types';
 import { FeatureIcon, IndustryIcon, SolutionIcon } from './icons';
 import { StatusBadge } from './ui';
+import { MasterPlanLines } from './motifs';
+import { useShotStatus } from './Shot';
 
 /* ---------- Data access against the shared contracts (features are added by A2 / the integrator) ---------- */
 
@@ -76,17 +78,24 @@ export function IndustryCard({ k, index, dark = false }: { k: IndustryKey; index
   );
 }
 
+/** Article card. Cover = the editorial OG cover rendered for every article (`/images/og/<key>-<locale>.jpg`), falling back to
+ * the article's own cover; a missing file leaves the branded navy panel (error checked after hydration too). */
 export function ArticleCard({ k }: { k: ArticleKey }) {
   const { c, locale, path } = useLocale();
   const a = (c.articles as unknown as Record<string, ArticleLite | undefined>)[k];
+  const status = useShotStatus();
   if (!a) return null;
-  const cover = coverOf(a.cover);
+  const cover = { src: `/images/og/${k}-${locale}.jpg`, width: 1200, height: 630 } as { src: string; srcSet?: string; width: number; height: number };
+  const fallback = coverOf(a.cover);
   const topicLabel = (a.topic && (c.ui.topics as Record<string, string>)[a.topic]) || a.category;
   return (
     <Link to={path(`article:${k}`)} className="lc-card lc-card-hover group flex h-full flex-col overflow-hidden">
-      <span className="relative block aspect-[16/9] overflow-hidden bg-navy">
-        <span className="lc-grid-dark absolute inset-0" aria-hidden="true" />
-        {cover && <img onError={e => { e.currentTarget.style.display = 'none'; }} src={cover.src} srcSet={cover.srcSet} sizes="(min-width: 768px) 400px, 100vw" width={cover.width} height={cover.height} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-left-top transition duration-500 group-hover:scale-[1.02] relative" />}
+      <span className="on-dark relative isolate block aspect-[1200/630] overflow-hidden bg-navy-deep">
+        <span className="lc-grid-dark absolute inset-0 -z-10" aria-hidden="true" />
+        <MasterPlanLines className="absolute inset-0 -z-10 h-full w-full opacity-60" />
+        {!status.missing
+          ? <img ref={status.ref} onError={status.onError} src={cover.src} width={cover.width} height={cover.height} alt="" loading="lazy" decoding="async" className="relative h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]" />
+          : fallback && <img src={fallback.src} srcSet={fallback.srcSet} sizes="(min-width: 768px) 400px, 100vw" width={fallback.width} height={fallback.height} alt="" loading="lazy" decoding="async" onError={e => { e.currentTarget.style.display = 'none'; }} className="relative h-full w-full object-cover object-left-top" />}
       </span>
       <span className="flex flex-1 flex-col p-6">
         {topicLabel && <span className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-gold-700">{topicLabel}</span>}

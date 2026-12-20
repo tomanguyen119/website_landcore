@@ -39,6 +39,14 @@ export const form: typeof viForm = {
     summary: 'Please check the highlighted fields.', network: 'Your request could not be sent. Please check your connection and try again.',
     rateLimited: 'Too many requests. Please try again in a few minutes.', server: 'The system is busy. Please try again later.', invalid: 'Invalid value.',
   },
+  groups: { contact: 'Contact details', company: 'Company', needs: 'Your needs' },
+  selectAll: 'Select all', clearAll: 'Clear', selected: 'selected',
+  nextTitle: 'What happens next',
+  nextSteps: [
+    { title: 'You get a request code', text: 'Your request is recorded and its code is shown as soon as you submit.' },
+    { title: 'A specialist contacts you', text: 'A LandCore specialist gets in touch to understand your process, scale and modules of interest.' },
+    { title: 'Demo or proposal', text: 'A demo on the real system, a rollout proposal or a quote matching the agreed scope.' },
+  ],
   sending: 'Sending…',
   privacyNote: 'Your information is only used to contact you, is protected under personal data protection rules and is never shared with third parties.',
 };

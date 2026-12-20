@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Check, Info, Sparkles } from 'lucide-react';
-import { featureKeys, type FeatureKey, type PageDef } from '../i18n/routes';
+import { ArrowRight, Check, ChevronDown, Info, Sparkles } from 'lucide-react';
+import { featureKeys, type FeatureKey, type Locale, type PageDef } from '../i18n/routes';
 import { useLocale } from '../i18n/context';
 import { trailFor } from '../seo/head';
-import { isMobileShot } from '../content/shots';
+import { isMobileShot, type ShotId } from '../content/shots';
 import type { FeatureContent, FeaturePillar, FeaturesIndexContent, FeatureStatus } from '../content/types';
 import { ArrowLink, Eyebrow, LinkButton, Section, SectionHead, StatusBadge } from '../components/ui';
-import { BrowserFrame, Gallery, ShotFrame, ShotImage, useLightbox } from '../components/Shot';
+import { BrowserFrame, ShotFrame, ShotImage, useLightbox } from '../components/Shot';
 import { PageHero } from '../components/PageHero';
 import { CtaBand } from '../components/CtaBand';
 import { FeatureCard } from '../components/cards';
@@ -29,29 +29,64 @@ const cardShot = (f: FeatureContent) => f.shots.find(id => !isMobileShot(id)) ??
 
 /* ---------------------------------------------------------------- index ---------------------------------------------------------------- */
 
-function FeatureShotCard({ k }: { k: FeatureKey }) {
+/** Accent per brand pillar (rules, icon tiles, chips) – colour is never the only carrier of meaning. */
+export const pillarAccent: Record<FeaturePillar, { color: string; tile: string; text: string }> = {
+  land: { color: '#D4AF6B', tile: 'bg-gold/15 text-gold-700 ring-gold/35', text: 'text-gold-700' },
+  development: { color: '#5EC8E5', tile: 'bg-teal/15 text-teal-700 ring-teal/40', text: 'text-teal-700' },
+  enterprise: { color: '#6E8BD8', tile: 'bg-navy-50 text-navy-600 ring-navy-300/60', text: 'text-navy-600' },
+  ai: { color: '#5EC8E5', tile: 'bg-navy text-teal-300 ring-white/10', text: 'text-teal-700' },
+};
+
+/** Featured module of a pillar: wide split card, real screenshot on one side (alternating). */
+function FeatureSpotlight({ k, flip }: { k: FeatureKey; flip: boolean }) {
   const { ft, path, c } = useFeatureTexts();
   const f = ft.features[k];
+  const a = pillarAccent[f.pillar];
   return (
-    <Link to={path(`feature:${k}`)} className="lc-card lc-card-hover group flex h-full flex-col overflow-hidden" data-testid={`feature-card-${k}`}>
-      <span className="block overflow-hidden border-b border-line bg-offwhite px-4 pt-4">
-        <BrowserFrame className="!rounded-b-none !shadow-none transition duration-500 group-hover:-translate-y-0.5">
-          <span className="block aspect-[16/9] overflow-hidden">
-            <ShotImage id={cardShot(f)} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" className="object-cover object-left-top" />
-          </span>
+    <Link to={path(`feature:${k}`)} className="lc-card lc-card-hover group grid overflow-hidden lg:grid-cols-12" data-testid={`feature-card-${k}`}>
+      <span className={`relative block overflow-hidden bg-navy-deep p-5 sm:p-8 lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
+        <span className="lc-grid-dark pointer-events-none absolute inset-0 opacity-80" aria-hidden="true" />
+        <span className="absolute inset-x-0 top-0 h-1" style={{ background: a.color }} aria-hidden="true" />
+        <BrowserFrame dark className="relative transition duration-500 ease-brand group-hover:-translate-y-1">
+          <ShotImage id={cardShot(f)} sizes="(min-width: 1024px) 680px, 100vw" />
         </BrowserFrame>
       </span>
-      <span className="flex flex-1 flex-col p-6">
+      <span className="flex flex-col justify-center p-7 sm:p-10 lg:col-span-5">
         <span className="flex items-center gap-3">
-          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-navy text-gold-300"><FeatureIcon k={k} className="h-[18px] w-[18px]" /></span>
-          <span className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-gold-700">{f.product}</span>
+          <span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset ${a.tile}`}><FeatureIcon k={k} className="h-5 w-5" /></span>
+          <span className={`text-[12px] font-semibold uppercase tracking-[0.14em] ${a.text}`}>{f.product}</span>
         </span>
-        <span className="mt-4 font-display text-[19px] font-semibold leading-snug text-navy">{f.name}</span>
-        <span className="mt-2 flex-1 text-[14.5px] leading-relaxed text-ink-muted">{f.short}</span>
-        <span className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-semibold text-navy group-hover:text-gold-700">
+        <span className="mt-5 font-display text-display-sm font-semibold text-navy">{f.name}</span>
+        <span className="mt-3 text-[16px] leading-relaxed text-ink-muted">{f.short}</span>
+        <span className="mt-6 space-y-2.5">
+          {f.highlights.slice(0, 3).map(h => (
+            <span key={h} className="flex gap-2.5 text-[15px] leading-snug text-ink"><Check className={`mt-0.5 h-4 w-4 shrink-0 ${a.text}`} aria-hidden="true" />{h}</span>
+          ))}
+        </span>
+        <span className="mt-7 inline-flex items-center gap-1.5 text-[15px] font-semibold text-navy group-hover:text-gold-700">
           {c.ui.cta.details}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
         </span>
       </span>
+    </Link>
+  );
+}
+
+/** Compact module row (text-led; the screenshot lives on the module page). */
+function FeatureRow({ k }: { k: FeatureKey }) {
+  const { ft, path } = useFeatureTexts();
+  const f = ft.features[k];
+  const a = pillarAccent[f.pillar];
+  return (
+    <Link to={path(`feature:${k}`)} className="group flex h-full gap-4 rounded-xl bg-white p-5 ring-1 ring-inset ring-line transition duration-200 ease-brand hover:shadow-card hover:ring-navy/25 sm:p-6" data-testid={`feature-card-${k}`}>
+      <span className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg ring-1 ring-inset ${a.tile}`}><FeatureIcon k={k} className="h-5 w-5" /></span>
+      <span className="min-w-0 flex-1">
+        <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="font-display text-[17px] font-semibold leading-snug text-navy group-hover:text-navy-700">{f.name}</span>
+        </span>
+        <span className="mt-0.5 block text-[12px] font-semibold uppercase tracking-[0.12em] text-ink-soft">{f.product}</span>
+        <span className="mt-2 block text-[14.5px] leading-relaxed text-ink-muted">{f.short}</span>
+      </span>
+      <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-gold-700 opacity-60 transition group-hover:translate-x-0.5 group-hover:opacity-100" aria-hidden="true" />
     </Link>
   );
 }
@@ -63,52 +98,128 @@ export function FeaturesIndexPage({ page }: { page: PageDef }) {
   return (
     <>
       <PageHero trail={trailFor(page, locale)} eyebrow={ix.eyebrow} title={ix.title} lead={ix.lead}>
-        <nav aria-label={ix.labels.onThisPage} className="mt-8 flex flex-wrap gap-2.5">
+        <nav aria-label={ix.labels.onThisPage} className="mt-8 grid grid-cols-2 gap-2.5 lg:flex lg:flex-wrap">
           {ix.pillarOrder.map(p => (
-            <a key={p} href={`#pillar-${p}`} className="inline-flex items-center gap-2 rounded-full bg-white/[0.06] px-4 py-2 text-[14px] font-medium text-white/85 ring-1 ring-inset ring-white/15 transition hover:bg-white/10 hover:text-white">
-              <PillarIcon k={p} className="h-4 w-4 text-gold-300" />{ix.pillars[p].name}
-              <span className="text-white/45">{byPillar(p).length}</span>
+            <a key={p} href={`#pillar-${p}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/[0.06] px-3.5 py-2 text-[13px] font-medium sm:gap-2.5 sm:px-4 sm:text-[14px] text-white/85 ring-1 ring-inset ring-white/15 transition hover:bg-white/10 hover:text-white">
+              <span className="h-2 w-2 rounded-full" style={{ background: pillarAccent[p].color }} aria-hidden="true" />
+              {ix.pillars[p].name}
+              <span className="ml-auto text-white/50 lg:ml-0">{byPillar(p).length}</span>
             </a>
           ))}
         </nav>
       </PageHero>
 
-      {ix.pillarOrder.map((p, i) => (
-        <Section key={p} id={`pillar-${p}`} labelledBy={`h-pillar-${p}`} tone={i % 2 ? 'offwhite' : 'white'}>
-          <div className="mb-10 flex flex-col gap-6 sm:mb-12 md:flex-row md:items-end md:justify-between">
-            <div className="max-w-3xl">
-              <Eyebrow>{ix.labels.pillar} {String(i + 1).padStart(2, '0')} · {byPillar(p).length} {ix.labels.modules}</Eyebrow>
-              <h2 id={`h-pillar-${p}`} className="flex items-center gap-3 font-display text-display-md font-semibold text-navy">
-                <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-navy text-gold-300"><PillarIcon k={p} className="h-5 w-5" /></span>
-                {ix.pillars[p].name}
-              </h2>
-              <p className="mt-4 text-lg leading-relaxed text-ink-muted">{ix.pillars[p].text}</p>
-            </div>
-          </div>
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {byPillar(p).map(k => <li key={k}><FeatureShotCard k={k} /></li>)}
-            {p === 'ai' && (
-              <li>
-                <Link to={path('ai')} className="on-dark group relative flex h-full flex-col overflow-hidden rounded-xl bg-navy-deep p-7 text-white ring-1 ring-white/10 transition hover:ring-gold/50" data-testid="feature-card-ai">
-                  <span className="lc-grid-dark lc-fade-mask pointer-events-none absolute inset-0" aria-hidden="true" />
-                  <span className="relative inline-flex h-11 w-11 items-center justify-center rounded-lg bg-white/[0.06] text-gold-300 ring-1 ring-inset ring-white/10"><Sparkles className="h-5 w-5" aria-hidden="true" /></span>
-                  <span className="relative mt-6 font-display text-[22px] font-semibold">{ix.aiCard.title}</span>
-                  <span className="relative mt-3 flex-1 text-[15px] leading-relaxed text-white/75">{ix.aiCard.text}</span>
-                  <span className="relative mt-6 inline-flex items-center gap-1.5 text-[14px] font-semibold text-gold-300 group-hover:text-gold-200">
-                    {ix.aiCard.cta}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+      {ix.pillarOrder.map((p, i) => {
+        const keys = byPillar(p);
+        const [lead, ...rest] = keys;
+        return (
+          <Section key={p} id={`pillar-${p}`} labelledBy={`h-pillar-${p}`} tone={i % 2 ? 'offwhite' : 'white'}>
+            <div className="mb-10 sm:mb-12">
+              <div className="max-w-3xl">
+                <p className={`lc-overline mb-4 ${pillarAccent[p].text}`}>{ix.labels.pillar} {String(i + 1).padStart(2, '0')} · {keys.length} {ix.labels.modules}</p>
+                <h2 id={`h-pillar-${p}`} className="flex items-center gap-3.5 font-display text-display-md font-semibold text-navy">
+                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-navy text-white shadow-sm">
+                    <PillarIcon k={p} className="h-6 w-6" />
                   </span>
-                </Link>
-              </li>
+                  {ix.pillars[p].name}
+                </h2>
+                <p className="mt-4 text-lg leading-relaxed text-ink-muted">{ix.pillars[p].text}</p>
+              </div>
+            </div>
+            {lead && <FeatureSpotlight k={lead} flip={i % 2 === 1} />}
+            {rest.length > 0 && <ul className="mt-6 grid gap-4 md:grid-cols-2">{rest.map((k, j) => <li key={k} className={rest.length % 2 && j === rest.length - 1 ? 'md:col-span-2' : undefined}><FeatureRow k={k} /></li>)}</ul>}
+            {p === 'ai' && (
+              <Link to={path('ai')} className="on-dark group relative mt-6 flex flex-col gap-6 overflow-hidden rounded-xl bg-navy-deep p-7 text-white ring-1 ring-white/10 transition hover:ring-gold/50 sm:p-10 md:flex-row md:items-center" data-testid="feature-card-ai">
+                <span className="lc-grid-dark lc-fade-mask pointer-events-none absolute inset-0" aria-hidden="true" />
+                <span className="relative inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-gold-300 ring-1 ring-inset ring-white/10"><Sparkles className="h-6 w-6" aria-hidden="true" /></span>
+                <span className="relative flex-1">
+                  <span className="block font-display text-[24px] font-semibold">{ix.aiCard.title}</span>
+                  <span className="mt-2 block max-w-3xl text-[15.5px] leading-relaxed text-white/75">{ix.aiCard.text}</span>
+                </span>
+                <span className="relative inline-flex shrink-0 items-center gap-1.5 text-[15px] font-semibold text-gold-300 group-hover:text-gold-200">
+                  {ix.aiCard.cta}<ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </Link>
             )}
-          </ul>
-        </Section>
-      ))}
+          </Section>
+        );
+      })}
       <CtaBand />
     </>
   );
 }
 
 /* ---------------------------------------------------------------- detail ---------------------------------------------------------------- */
+
+/** Benefit-led section headlines (the generic label – "Chức năng", "Giá trị"… – stays as the eyebrow). */
+const HEADS: Record<Locale, { capabilities: string; useCases: string; screens: string; value: string; more: string; less: string }> = {
+  vi: {
+    capabilities: 'Năng lực của {product}, kèm trạng thái rõ ràng', useCases: '{name} trong công việc hằng ngày',
+    screens: 'Giao diện thật của {product}', value: 'Điều {product} thay đổi cho doanh nghiệp', more: 'Xem thêm {n} mục', less: 'Thu gọn',
+  },
+  en: {
+    capabilities: 'What {product} does – with honest status labels', useCases: '{name} in day-to-day work',
+    screens: '{product}, as it really looks', value: 'What {product} changes for the business', more: 'Show {n} more', less: 'Show less',
+  },
+};
+const fill = (t: string, f: FeatureContent) => t.replace('{product}', f.product).replace('{name}', f.name);
+
+/** Screenshot-led gallery: the first desktop screen large (paired with a phone capture when there is one), the rest in a 2-up grid. */
+function FeatureGallery({ ids }: { ids: ShotId[] }) {
+  const { openAt, node } = useLightbox(ids);
+  const desk = ids.filter(id => !isMobileShot(id));
+  const phone = ids.find(id => isMobileShot(id));
+  const [first, ...rest] = desk;
+  const at = (id: ShotId) => () => openAt(ids.indexOf(id));
+  return (
+    <>
+      {first && (
+        <div className={phone ? 'grid items-center gap-8 lg:grid-cols-[minmax(0,2.2fr)_minmax(0,1fr)]' : 'mx-auto max-w-5xl'}>
+          <ShotFrame id={first} caption dark onOpen={at(first)} sizes="(min-width: 1024px) 860px, 100vw" />
+          {phone && <ShotFrame id={phone} caption dark onOpen={at(phone)} className="mx-auto w-full max-w-[280px]" />}
+        </div>
+      )}
+      {!first && phone && <ShotFrame id={phone} caption dark onOpen={at(phone)} className="mx-auto w-full max-w-[280px]" />}
+      {rest.length > 0 && (
+        <div className={`mt-10 grid gap-8 md:grid-cols-2 ${rest.length % 3 === 0 ? 'lg:grid-cols-3' : ''}`}>
+          {rest.map(id => <ShotFrame key={id} id={id} caption dark onOpen={at(id)} sizes="(min-width: 768px) 600px, 100vw" />)}
+        </div>
+      )}
+      {node}
+    </>
+  );
+}
+
+/** Capability group card: at most 5 items visible, the rest behind a native disclosure (still in the HTML). */
+function CapabilityGroup({ g, more }: { g: FeatureContent['groups'][number]; more: string }) {
+  const items = g.items.map(itemOf);
+  const head = items.slice(0, 5);
+  const tail = items.slice(5);
+  const li = (it: ReturnType<typeof itemOf>) => (
+    <li key={it.text} className="flex gap-3 text-[15.5px] leading-relaxed text-ink">
+      <Check className={`mt-1 h-4 w-4 shrink-0 ${it.status === 'roadmap' ? 'text-ink-soft' : 'text-gold-700'}`} aria-hidden="true" />
+      <span className={it.status === 'roadmap' ? 'text-ink-muted' : undefined}>{it.text}{it.status && <> <StatusBadge status={it.status} className="ml-1 align-middle" /></>}</span>
+    </li>
+  );
+  return (
+    <div className="lc-card flex flex-col p-6 sm:p-7">
+      <div className="flex items-start justify-between gap-3">
+        <h3 className="font-display text-[19px] font-semibold leading-snug text-navy">{g.title}</h3>
+        {g.status && <StatusBadge status={g.status} />}
+      </div>
+      <ul className="mt-5 space-y-3">{head.map(li)}</ul>
+      {tail.length > 0 && (
+        <details className="group mt-3 [&_summary::-webkit-details-marker]:hidden">
+          <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md py-1 text-[14px] font-semibold text-navy hover:text-gold-700">
+            <ChevronDown className="h-4 w-4 transition group-open:rotate-180" aria-hidden="true" />{more.replace('{n}', String(tail.length))}
+          </summary>
+          <ul className="mt-3 space-y-3">{tail.map(li)}</ul>
+        </details>
+      )}
+    </div>
+  );
+}
+
 
 const anchors = ['overview', 'capabilities', 'use-cases', 'screens', 'value', 'faq'] as const;
 type Anchor = (typeof anchors)[number];
@@ -137,6 +248,7 @@ export function FeaturePage({ page }: { page: PageDef }) {
   const gallery = f.shots.length > 1 ? f.shots.slice(1) : f.shots;
   const shown: Anchor[] = anchors.filter(a => a !== 'faq' || f.faq.length > 0);
   const active = useActiveAnchor(shown);
+  const hd = HEADS[locale];
   const label: Record<Anchor, string> = { overview: L.overview, capabilities: L.capabilities, 'use-cases': L.useCases, screens: L.screens, value: L.value, faq: L.faq };
   const contactTo = `${path('contact')}?module=${f.key}`;
   const demoTo = `${path('demo')}?module=${f.key}`;
@@ -153,8 +265,8 @@ export function FeaturePage({ page }: { page: PageDef }) {
           ))}
         </ul>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-          <LinkButton to={demoTo} variant="primary" size="lg" event="click_demo" arrow>{L.ctaDemo}</LinkButton>
-          <LinkButton to={contactTo} variant="white" size="lg" event="click_consultation">{L.ctaContact}</LinkButton>
+          <LinkButton to={demoTo} variant="primary" size="lg" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>
+          <LinkButton to={contactTo} variant="white" size="lg" event="click_consultation">{c.ui.cta.consult}</LinkButton>
         </div>
       </PageHero>
 
@@ -173,7 +285,7 @@ export function FeaturePage({ page }: { page: PageDef }) {
               </li>
             ))}
           </ul>
-          <LinkButton to={contactTo} variant="navy" size="sm" className="ml-auto hidden shrink-0 md:inline-flex" event="click_consultation">{L.ctaContact}</LinkButton>
+          <LinkButton to={contactTo} variant="navy" size="sm" className="ml-auto hidden shrink-0 md:inline-flex" event="click_consultation">{c.ui.cta.consult}</LinkButton>
         </div>
       </nav>
 
@@ -206,39 +318,22 @@ export function FeaturePage({ page }: { page: PageDef }) {
 
       {/* Capabilities with statuses */}
       <Section id="capabilities" labelledBy="h-capabilities" tone="offwhite">
-        <SectionHead eyebrow={f.product} title={L.capabilities} id="h-capabilities" />
+        <SectionHead eyebrow={L.capabilities} title={fill(hd.capabilities, f)} id="h-capabilities" />
         <div className="grid gap-6 lg:grid-cols-2">
-          {f.groups.map(g => (
-            <div key={g.title} className="lc-card p-7">
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="font-display text-[18px] font-semibold text-navy">{g.title}</h3>
-                {g.status && <StatusBadge status={g.status} />}
-              </div>
-              <ul className="mt-5 space-y-3">
-                {g.items.map(raw => {
-                  const it = itemOf(raw);
-                  return (
-                    <li key={it.text} className="flex gap-3 text-[15px] leading-relaxed text-ink">
-                      <Check className={`mt-1 h-4 w-4 shrink-0 ${it.status === 'roadmap' ? 'text-ink-soft' : 'text-gold-700'}`} aria-hidden="true" />
-                      <span className={it.status === 'roadmap' ? 'text-ink-muted' : undefined}>{it.text}{it.status && <> <StatusBadge status={it.status} className="ml-1 align-middle" /></>}</span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          ))}
+          {f.groups.map(g => <CapabilityGroup key={g.title} g={g} more={hd.more} />)}
         </div>
         <p className="mt-6 flex items-center gap-2 text-sm text-ink-soft"><Info className="h-4 w-4" aria-hidden="true" />{c.ui.statusLegend}</p>
       </Section>
 
       {/* Use cases */}
       <Section id="use-cases" labelledBy="h-use-cases">
-        <SectionHead eyebrow={f.name} title={L.useCases} id="h-use-cases" />
+        <SectionHead eyebrow={L.useCases} title={fill(hd.useCases, f)} id="h-use-cases" />
         <ol className="grid gap-6 md:grid-cols-3">
           {f.useCases.map((u, i) => (
-            <li key={u.title} className="lc-card relative overflow-hidden p-7">
-              <span className="font-sora text-[40px] font-semibold leading-none text-cloud-300" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <h3 className="mt-4 font-display text-[18px] font-semibold text-navy">{u.title}</h3>
+            <li key={u.title} className="relative overflow-hidden rounded-xl bg-offwhite p-7 ring-1 ring-inset ring-line">
+              <span className="absolute inset-x-0 top-0 h-1" style={{ background: pillarAccent[f.pillar].color }} aria-hidden="true" />
+              <span className="inline-flex h-9 min-w-9 items-center justify-center rounded-full bg-navy px-2 font-sora text-[13px] font-semibold tabular text-gold-300" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3 className="mt-5 font-display text-[18px] font-semibold text-navy">{u.title}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{u.text}</p>
             </li>
           ))}
@@ -247,21 +342,28 @@ export function FeaturePage({ page }: { page: PageDef }) {
 
       {/* Real screens */}
       <Section id="screens" labelledBy="h-screens" tone="navy">
-        <SectionHead eyebrow={f.product} title={L.screens} lead={L.screensNote} id="h-screens" light />
-        <Gallery ids={gallery} dark />
+        <SectionHead eyebrow={L.screens} title={fill(hd.screens, f)} lead={L.screensNote} id="h-screens" light />
+        <FeatureGallery ids={gallery} />
       </Section>
 
       {/* Value */}
       <Section id="value" labelledBy="h-value">
-        <SectionHead eyebrow={f.product} title={L.value} id="h-value" />
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {f.value.map(v => (
-            <li key={v.title} className="rounded-xl border-t-2 border-gold bg-offwhite p-6 ring-1 ring-inset ring-line">
-              <h3 className="font-display text-[17px] font-semibold text-navy">{v.title}</h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{v.text}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.4fr)] lg:gap-16">
+          <div className="lg:sticky lg:top-[calc(var(--lc-header-h,72px)+80px)] lg:self-start">
+            <Eyebrow>{L.value}</Eyebrow>
+            <h2 id="h-value" className="font-display text-display-md font-semibold text-navy">{fill(hd.value, f)}</h2>
+            <p className="mt-5 text-[17px] leading-relaxed text-ink-muted">{f.heroLead}</p>
+          </div>
+          <ul className="grid gap-5 sm:grid-cols-2">
+            {f.value.map((v, i) => (
+              <li key={v.title} className="rounded-xl bg-offwhite p-6 ring-1 ring-inset ring-line">
+                <span className="font-sora text-[13px] font-semibold tabular text-gold-700" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <h3 className="mt-2 font-display text-[18px] font-semibold text-navy">{v.title}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{v.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
       {/* Scope notes + FAQ */}
@@ -314,8 +416,8 @@ export function FeaturePage({ page }: { page: PageDef }) {
             <p className="mt-4 text-lg leading-relaxed text-white/75">{L.ctaText}</p>
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-            <LinkButton to={demoTo} variant="primary" size="lg" event="click_demo" arrow>{L.ctaDemo}</LinkButton>
-            <LinkButton to={contactTo} variant="white" size="lg" event="click_consultation">{L.ctaContact}</LinkButton>
+            <LinkButton to={demoTo} variant="primary" size="lg" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>
+            <LinkButton to={contactTo} variant="white" size="lg" event="click_consultation">{c.ui.cta.consult}</LinkButton>
           </div>
         </div>
       </section>

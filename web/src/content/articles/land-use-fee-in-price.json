@@ -1,0 +1,368 @@
+{
+  "key": "land-use-fee-in-price",
+  "published": "2026-08-14",
+  "topic": "real-estate-management",
+  "cover": "parcelDetail",
+  "modules": [
+    "pricing",
+    "investment",
+    "inventory"
+  ],
+  "related": [
+    "land-law-2024-developers",
+    "vat-on-real-estate-sales",
+    "sensitivity-analysis-price-velocity"
+  ],
+  "vi": {
+    "slug": "tien-su-dung-dat-trong-gia-ban-bat-dong-san",
+    "title": "Tiền sử dụng đất trong giá bán: từ chi phí đất đến bảng giá",
+    "description": "Đưa tiền sử dụng đất vào giá bán bất động sản: định giá khi nghĩa vụ đất chưa chốt, phân bổ chi phí đất cho từng căn, thời hạn sử dụng đất và minh bạch.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Với phần lớn dự án nhà ở thương mại, tiền sử dụng đất là một trong những khoản chi phí lớn nhất, có khi chiếm tỷ trọng đáng kể trong tổng mức đầu tư. Thế nhưng ở nhiều doanh nghiệp, bảng giá bán được xây dựng chủ yếu từ giá thị trường của dự án lân cận, còn mối liên hệ giữa chi phí đất và giá từng căn chỉ nằm trong bảng tính của ban đầu tư. Khi nghĩa vụ tài chính về đất thay đổi, không ai trả lời nhanh được bảng giá hiện tại còn bảo đảm biên lợi nhuận hay không."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách đưa tiền sử dụng đất vào quá trình định giá một cách có hệ thống: định giá khi nghĩa vụ đất chưa được xác định chính thức, phân bổ chi phí đất cho từng sản phẩm, thể hiện phần giá trị đất và thời hạn sử dụng đất, và minh bạch với khách hàng. Nội dung mang tính tham khảo, không phải tư vấn pháp lý hay thuế."
+      },
+      {
+        "type": "h2",
+        "text": "Tiền sử dụng đất theo Luật Đất đai 2024: những điểm ảnh hưởng tới giá bán"
+      },
+      {
+        "type": "p",
+        "text": "Luật Đất đai 2024, có hiệu lực từ ngày 01/8/2024, bỏ khung giá đất và yêu cầu bảng giá đất do Ủy ban nhân dân cấp tỉnh xây dựng, công bố áp dụng từ ngày 01/01 hằng năm. Với dự án được giao đất, cho thuê đất, tiền sử dụng đất thường được tính theo giá đất cụ thể do cơ quan có thẩm quyền quyết định. Hệ quả là nghĩa vụ tài chính về đất có thể được chốt ở thời điểm khác với thời điểm doanh nghiệp lập phương án kinh doanh, và con số cuối cùng có thể khác dự kiến."
+      },
+      {
+        "type": "p",
+        "text": "Với vận hành bán hàng, điều này đặt ra hai yêu cầu: bảng giá phải được lập với giả định rõ ràng về chi phí đất, và khi chi phí đất được chốt, doanh nghiệp phải đánh giá lại được bảng giá một cách nhanh chóng. Pháp chế và ban đầu tư nên xác định cụ thể cách tính tiền sử dụng đất áp dụng cho từng dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Định giá khi nghĩa vụ đất chưa chốt"
+      },
+      {
+        "type": "p",
+        "text": "Khi tiền sử dụng đất chưa có quyết định chính thức, doanh nghiệp vẫn phải ra quyết định giá, đặc biệt nếu dự án đã đủ điều kiện bán ở các phần khác. Cách làm thận trọng là lập phương án đầu tư với nhiều kịch bản chi phí đất, ví dụ cơ sở, cao và rất cao, và xem bảng giá dự kiến còn đạt các ngưỡng hiệu quả nào ở từng kịch bản."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "land-cost-scenarios",
+          "kind": "matrix",
+          "title": "Ví dụ kiểm tra bảng giá theo kịch bản chi phí đất",
+          "caption": "Ví dụ giả định. Cùng một bảng giá, biên lợi nhuận gộp dự kiến thay đổi theo kịch bản tiền sử dụng đất; doanh nghiệp tự đặt ngưỡng chấp nhận.",
+          "alt": "Bảng ví dụ giả định ba kịch bản chi phí đất: cơ sở, cao, rất cao, với tiền sử dụng đất, biên lợi nhuận gộp dự kiến và kết luận về bảng giá.",
+          "corner": "Kịch bản",
+          "columns": [
+            "Tiền SDĐ",
+            "Biên gộp dự kiến",
+            "Kết luận"
+          ],
+          "rows": [
+            {
+              "label": "Cơ sở",
+              "cells": [
+                "420 tỷ",
+                "24%",
+                "Giữ bảng giá"
+              ]
+            },
+            {
+              "label": "Cao",
+              "cells": [
+                "510 tỷ",
+                "20%",
+                "Giữ, hạn chế ưu đãi"
+              ]
+            },
+            {
+              "label": "Rất cao",
+              "cells": [
+                "600 tỷ",
+                "15%",
+                "Xem lại giá đợt sau"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Kết quả của phân tích này nên được dùng để đặt giới hạn cho chính sách bán hàng. Nếu kịch bản cao có xác suất đáng kể, doanh nghiệp có thể giữ bảng giá nhưng thu hẹp ngân sách khuyến mãi, hoặc chỉ mở bán một phần quỹ căn trước khi nghĩa vụ đất được chốt."
+      },
+      {
+        "type": "h2",
+        "text": "Từ chi phí đất đến giá từng căn"
+      },
+      {
+        "type": "p",
+        "text": "Chi phí đất không chia đều cho mọi sản phẩm. Với dự án thấp tầng, chi phí đất gắn trực tiếp với diện tích đất của từng lô. Với căn hộ chung cư, chi phí đất thường được phân bổ theo diện tích sàn bán, sau đó điều chỉnh bằng hệ số vị trí, tầng, hướng. Cách phân bổ này cần được thống nhất giữa ban đầu tư, kinh doanh và kế toán, vì cùng một số liệu sẽ được dùng cho định giá, cho phần giá đất được trừ khi tính thuế giá trị gia tăng và cho báo cáo hiệu quả dự án."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "land-to-price",
+          "kind": "flow",
+          "title": "Từ chi phí đất đến bảng giá",
+          "caption": "Chi phí đất được phân bổ cho từng sản phẩm theo quy tắc đã thống nhất, rồi kết hợp với chi phí khác và hệ số thị trường để ra giá bán.",
+          "alt": "Lưu đồ năm bước: tiền sử dụng đất của dự án, phân bổ theo diện tích đất hoặc sàn bán, cộng chi phí xây dựng và chi phí khác, áp hệ số vị trí tầng hướng, ra phiên bản bảng giá được duyệt.",
+          "steps": [
+            {
+              "label": "Tiền SDĐ của dự án",
+              "detail": "Theo quyết định hoặc kịch bản"
+            },
+            {
+              "label": "Phân bổ cho sản phẩm",
+              "detail": "Theo diện tích đất hoặc sàn"
+            },
+            {
+              "label": "Cộng chi phí khác",
+              "detail": "Xây dựng, tài chính, bán hàng"
+            },
+            {
+              "label": "Áp hệ số thị trường",
+              "detail": "Vị trí, tầng, hướng"
+            },
+            {
+              "label": "Bảng giá được duyệt",
+              "detail": "Phiên bản có hiệu lực"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Thời hạn và hình thức sử dụng đất trên từng sản phẩm"
+      },
+      {
+        "type": "p",
+        "text": "Giá trị của một sản phẩm phụ thuộc vào thời hạn sử dụng đất (lâu dài hay có thời hạn), mục đích sử dụng và hình thức giao đất, cho thuê đất. Với dự án hỗn hợp có cả nhà ở và sản phẩm thương mại dịch vụ, các nhóm sản phẩm có thể có thời hạn khác nhau. Thông tin này nên được ghi trên từng sản phẩm hoặc thửa đất trong hệ thống, lấy từ giấy tờ pháp lý đã được xác minh, để nhân viên tư vấn và hợp đồng đều dùng cùng một nguồn."
+      },
+      {
+        "type": "h2",
+        "text": "Minh bạch với khách hàng"
+      },
+      {
+        "type": "p",
+        "text": "Khách hàng ngày càng quan tâm tới tình trạng pháp lý đất của dự án: đã hoàn thành nghĩa vụ tài chính về đất chưa, thời hạn sử dụng đất của sản phẩm là bao lâu, giấy chứng nhận sẽ được cấp theo hình thức nào. Luật Kinh doanh bất động sản 2023 yêu cầu công khai thông tin về dự án và sản phẩm theo quy định. Một bộ thông tin chuẩn, được pháp chế duyệt và cập nhật khi tình trạng thay đổi, giúp đội kinh doanh trả lời nhất quán thay vì mỗi người một cách."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Lập bảng giá chỉ từ giá thị trường, không kiểm tra lại với kịch bản chi phí đất.",
+          "Mỗi bộ phận dùng một cách phân bổ chi phí đất khác nhau cho định giá, thuế và báo cáo.",
+          "Nhân viên tư vấn thời hạn sử dụng đất theo hiểu biết cá nhân, không theo giấy tờ đã xác minh.",
+          "Khi nghĩa vụ đất được chốt, không đánh giá lại bảng giá và chính sách cho các đợt sau."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, sổ thửa đất lưu số tờ, số thửa, diện tích, mục đích, thời hạn sử dụng và giấy chứng nhận đính kèm, với xác minh pháp lý bởi người thứ hai; sửa dữ liệu pháp lý thì phải xác minh lại. Giấy tờ pháp lý của dự án được quản lý có hiệu lực và xác minh bốn mắt. Phương án đầu tư cho phép phân tích theo kịch bản cơ sở, lạc quan, bi quan với NPV, IRR, hòa vốn và độ nhạy giá bán × tốc độ bán. Bộ máy công thức có phiên bản hỗ trợ tính giá theo hệ số, và bảng giá có phiên bản được duyệt, kích hoạt theo ngày hiệu lực. LandCore không cung cấp dữ liệu giá đất bên ngoài hay bản đồ quy hoạch."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Khi chưa có quyết định tiền sử dụng đất, có nên mở bán không?",
+        "a": "Đây là quyết định kinh doanh và pháp lý cần pháp chế đánh giá điều kiện mở bán. Về định giá, nên kiểm tra bảng giá với nhiều kịch bản chi phí đất và đặt giới hạn cho chính sách ưu đãi."
+      },
+      {
+        "q": "Chi phí đất nên phân bổ cho từng căn hộ như thế nào?",
+        "a": "Thường theo diện tích sàn bán rồi điều chỉnh bằng hệ số vị trí, tầng, hướng. Quan trọng nhất là thống nhất một cách phân bổ cho định giá, thuế và báo cáo."
+      },
+      {
+        "q": "Thời hạn sử dụng đất có cần ghi trên từng sản phẩm không?",
+        "a": "Nên, nhất là với dự án hỗn hợp. Thông tin lấy từ giấy tờ đã xác minh giúp tư vấn và hợp đồng dùng cùng một nguồn."
+      }
+    ]
+  },
+  "en": {
+    "slug": "land-use-fees-in-unit-prices",
+    "title": "Land Use Fees in Unit Prices: From Land Cost to Price List",
+    "description": "Reflecting land use fees in property prices: pricing before land obligations are final, allocating land cost to units, land use terms and transparency.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "For most commercial housing projects, the land use fee is one of the largest costs, sometimes a significant share of total investment. Yet in many companies the price list is built mostly from market prices of nearby projects, while the link between land cost and unit prices lives only in the investment team's spreadsheet. When land obligations change, nobody can quickly say whether the current price list still protects the margin."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out how to bring land use fees into pricing systematically: pricing before the land obligation is final, allocating land cost to each product, showing land value and land use terms, and being transparent with buyers. It is for reference, not legal or tax advice."
+      },
+      {
+        "type": "h2",
+        "text": "Land use fees under the 2024 Land Law: what affects pricing"
+      },
+      {
+        "type": "p",
+        "text": "The 2024 Land Law, in force from 1 August 2024, removed the national land price frame and requires provincial people's committees to build land price tables applied from 1 January each year. For projects allocated or leased land, land use fees are typically based on a specific land price decided by the competent authority. As a result, the land obligation may be fixed at a different time from the business plan, and the final figure may differ from expectations."
+      },
+      {
+        "type": "p",
+        "text": "For sales operations this means two things: the price list must be built on a clear land cost assumption, and once the land cost is fixed the company must be able to reassess the price list quickly. Legal and the investment team should determine how land use fees apply to each project."
+      },
+      {
+        "type": "h2",
+        "text": "Pricing before the land obligation is final"
+      },
+      {
+        "type": "p",
+        "text": "When there is no final land fee decision, the company still has to set prices, especially if other parts of the project are eligible for sale. A prudent approach is to build the investment case with several land cost scenarios, for example base, high and very high, and check which return thresholds the planned price list still meets under each."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "land-cost-scenarios",
+          "kind": "matrix",
+          "title": "Example price list check by land cost scenario",
+          "caption": "Hypothetical example. With the same price list, expected gross margin changes with the land use fee scenario; each company sets its own acceptance threshold.",
+          "alt": "Hypothetical table of three land cost scenarios: base, high and very high, with land use fee, expected gross margin and conclusion on the price list.",
+          "corner": "Scenario",
+          "columns": [
+            "Land fee",
+            "Expected margin",
+            "Conclusion"
+          ],
+          "rows": [
+            {
+              "label": "Base",
+              "cells": [
+                "VND 420bn",
+                "24%",
+                "Keep price list"
+              ]
+            },
+            {
+              "label": "High",
+              "cells": [
+                "VND 510bn",
+                "20%",
+                "Keep, limit incentives"
+              ]
+            },
+            {
+              "label": "Very high",
+              "cells": [
+                "VND 600bn",
+                "15%",
+                "Revisit next release"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Use the result to set limits on sales policy. If the high scenario is reasonably likely, the company might keep the price list but shrink the promotion budget, or release only part of the stock before the land obligation is fixed."
+      },
+      {
+        "type": "h2",
+        "text": "From land cost to unit price"
+      },
+      {
+        "type": "p",
+        "text": "Land cost is not spread evenly. In low-rise projects, it is tied directly to each plot's land area. For apartments, land cost is usually allocated by saleable floor area and then adjusted with location, floor and orientation factors. Investment, sales and accounting should agree on the method, because the same figures feed pricing, deductible land value for VAT and project performance reports."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "land-to-price",
+          "kind": "flow",
+          "title": "From land cost to price list",
+          "caption": "Land cost is allocated to each product by an agreed rule, then combined with other costs and market factors to reach the sale price.",
+          "alt": "Five-step flow: project land use fee, allocation by land or saleable floor area, add construction and other costs, apply location, floor and orientation factors, approved price list version.",
+          "steps": [
+            {
+              "label": "Project land fee",
+              "detail": "Decision or scenario"
+            },
+            {
+              "label": "Allocate to products",
+              "detail": "By land or floor area"
+            },
+            {
+              "label": "Add other costs",
+              "detail": "Construction, finance, sales"
+            },
+            {
+              "label": "Apply market factors",
+              "detail": "Location, floor, view"
+            },
+            {
+              "label": "Approved price list",
+              "detail": "Effective version"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Land use term and form on each product"
+      },
+      {
+        "type": "p",
+        "text": "A product's value depends on its land use term (long-term or fixed-term), land use purpose and whether the land was allocated or leased. In mixed-use projects with housing and commercial products, product groups may have different terms. Record this on each product or land parcel in the system, taken from verified legal documents, so sales advice and contracts use the same source."
+      },
+      {
+        "type": "h2",
+        "text": "Transparency with buyers"
+      },
+      {
+        "type": "p",
+        "text": "Buyers increasingly ask about the project's land status: have land obligations been met, what is the land use term of the product, and how will the certificate be issued. The 2023 Law on Real Estate Business requires disclosure of project and product information as prescribed. A standard information set, approved by legal and updated when the status changes, helps the sales team answer consistently."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Building the price list only from market prices, without checking land cost scenarios.",
+          "Each department allocating land cost differently for pricing, tax and reporting.",
+          "Staff explaining land use terms from personal understanding rather than verified documents.",
+          "Not reassessing price list and policy for later releases once the land obligation is fixed."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore helps"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, the land parcel register holds map sheet and parcel numbers, area, purpose, land use term and attached certificates, with legal verification by a second person; editing legal data triggers re-verification. Project legal documents are tracked with validity and four-eyes verification. Investment cases support base, optimistic and pessimistic scenarios with NPV, IRR, break-even and price × sales-velocity sensitivity. The versioned formula engine supports factor-based pricing, and versioned price lists are approved and activated by effective date. LandCore does not provide external land price data or planning maps."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should a project go on sale before the land use fee is decided?",
+        "a": "That is a business and legal decision; legal must assess sale eligibility. For pricing, test the price list against several land cost scenarios and limit incentives accordingly."
+      },
+      {
+        "q": "How should land cost be allocated to apartments?",
+        "a": "Usually by saleable floor area, adjusted for location, floor and orientation. Most important is using one method for pricing, tax and reporting."
+      },
+      {
+        "q": "Should the land use term be recorded on each product?",
+        "a": "Yes, especially in mixed-use projects. Taking it from verified documents means advice and contracts use the same source."
+      }
+    ]
+  }
+}

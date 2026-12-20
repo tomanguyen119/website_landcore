@@ -1,0 +1,439 @@
+{
+  "key": "handover-defect-management",
+  "published": "2026-08-13",
+  "topic": "real-estate-management",
+  "cover": "handoverDetail",
+  "modules": [
+    "handover",
+    "analytics"
+  ],
+  "related": [
+    "handover-checklist-inspection",
+    "guide-preparing-handover-wave",
+    "project-budget-control"
+  ],
+  "vi": {
+    "slug": "quan-ly-loi-ban-giao-phan-tich-nguyen-nhan",
+    "title": "Quản lý lỗi bàn giao: từ danh sách sửa chữa đến phân tích gốc rễ",
+    "description": "Dùng dữ liệu lỗi bàn giao để nâng chất lượng: phân loại lỗi, thời gian khắc phục, nghiệm thu lại, phân tích theo hạng mục, tòa, nhà thầu và chi phí sửa.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Mỗi đợt bàn giao căn hộ để lại hàng trăm, có khi hàng nghìn lỗi tồn tại: vết nứt tường, gạch bộp, cửa kẹt, ổ điện không hoạt động, thấm trần. Hầu hết chủ đầu tư đã có checklist kiểm tra và danh sách lỗi để sửa. Nhưng ít doanh nghiệp khai thác được giá trị thứ hai của dữ liệu này: hiểu vì sao lỗi xảy ra, lỗi tập trung ở đâu, ai cần chịu trách nhiệm, và làm thế nào để đợt bàn giao sau ít lỗi hơn."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết không lặp lại cách thiết kế checklist kiểm tra, mà tập trung vào quản lý lỗi sau khi đã được ghi nhận: theo dõi khắc phục, đo lường và phân tích nguyên nhân gốc."
+      },
+      {
+        "type": "h2",
+        "text": "Ghi nhận lỗi đúng cách để phân tích được"
+      },
+      {
+        "type": "p",
+        "text": "Dữ liệu lỗi chỉ phân tích được khi được ghi nhận nhất quán. Nếu mỗi kỹ sư mô tả lỗi theo cách riêng trong một ô ghi chú, không có báo cáo nào tổng hợp được. Một bản ghi lỗi tốt cần có các trường có cấu trúc:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hạng mục theo danh mục chuẩn: kiến trúc, hoàn thiện, cửa, điện, nước, thiết bị.",
+          "Mức độ: nhẹ, trung bình, nghiêm trọng; và có phải lỗi chặn bàn giao hay không.",
+          "Vị trí trong căn theo danh mục: phòng khách, bếp, phòng ngủ, ban công, vệ sinh.",
+          "Ảnh hiện trạng khi phát hiện và ảnh sau khắc phục.",
+          "Nguồn phát hiện: kiểm tra nội bộ trước khi khách đến hay kiểm tra cùng khách."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hạng mục, mức độ và tính chặn nên được khóa sau khi ghi để tránh việc hạ mức độ cho đẹp báo cáo. Nếu ghi nhầm, cách sửa là hủy lỗi có lý do bởi người khác người ghi, không phải sửa đè."
+      },
+      {
+        "type": "h2",
+        "text": "Vòng đời khắc phục một lỗi"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "defect-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời khắc phục một lỗi bàn giao",
+          "caption": "Người báo đã sửa không tự nghiệm thu; lỗi chỉ đóng khi khách xác nhận, nhờ đó số lỗi đang mở phản ánh đúng thực tế.",
+          "alt": "Lưu đồ sáu bước: ghi nhận lỗi có ảnh, giao xử lý, bắt đầu sửa, báo đã sửa kèm ảnh sau, người khác nghiệm thu đạt hoặc không đạt, đóng lỗi khi khách xác nhận.",
+          "steps": [
+            {
+              "label": "Ghi nhận",
+              "detail": "Hạng mục, mức độ, ảnh"
+            },
+            {
+              "label": "Giao xử lý",
+              "detail": "Đội hoặc nhà thầu phụ trách"
+            },
+            {
+              "label": "Bắt đầu sửa",
+              "detail": "Ngày bắt đầu"
+            },
+            {
+              "label": "Báo đã sửa",
+              "detail": "Bắt buộc ảnh sau"
+            },
+            {
+              "label": "Nghiệm thu",
+              "detail": "Người khác người sửa"
+            },
+            {
+              "label": "Đóng lỗi",
+              "detail": "Khách xác nhận"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "p",
+        "text": "Điểm kiểm soát quan trọng nhất là nghiệm thu bởi người khác người báo đã sửa. Khi cùng một người vừa sửa vừa tự đánh dấu hoàn thành, tỷ lệ lỗi tái phát sau khi khách nhận nhà thường cao, và khách mất niềm tin vào cả quy trình. Nghiệm thu không đạt đưa lỗi quay lại bước sửa, và số lần không đạt là một chỉ số chất lượng đáng theo dõi."
+      },
+      {
+        "type": "h2",
+        "text": "Đo lường: bốn chỉ số cốt lõi"
+      },
+      {
+        "type": "p",
+        "text": "Ban quản lý dự án và ban điều hành nên xem bốn chỉ số theo từng đợt bàn giao:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Số lỗi trung bình trên mỗi căn, tách theo nguồn phát hiện. Lỗi do khách phát hiện nhiều hơn lỗi do kiểm tra nội bộ phát hiện là dấu hiệu kiểm tra nội bộ chưa kỹ.",
+          "Tỷ lệ căn có lỗi chặn bàn giao, vì đây là nguyên nhân trực tiếp làm lùi lịch hẹn.",
+          "Thời gian từ ghi nhận đến đóng lỗi, theo mức độ.",
+          "Tỷ lệ nghiệm thu không đạt lần đầu."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "defects-by-category",
+          "kind": "bars",
+          "title": "Ví dụ phân bố lỗi theo hạng mục trong một đợt bàn giao",
+          "caption": "Số liệu minh họa, không phải dữ liệu thực. Biểu đồ dạng này cho thấy nhanh hạng mục nào cần làm việc với đội thi công trước đợt sau.",
+          "alt": "Biểu đồ cột minh họa số lỗi theo sáu hạng mục: hoàn thiện cao nhất, sau đó cửa, nước, điện, kiến trúc và thiết bị.",
+          "unit": "lỗi",
+          "note": "Ví dụ giả định",
+          "items": [
+            {
+              "label": "Hoàn thiện",
+              "value": 420,
+              "tone": "accent"
+            },
+            {
+              "label": "Cửa",
+              "value": 260
+            },
+            {
+              "label": "Nước",
+              "value": 180
+            },
+            {
+              "label": "Điện",
+              "value": 150
+            },
+            {
+              "label": "Kiến trúc",
+              "value": 90
+            },
+            {
+              "label": "Thiết bị",
+              "value": 60,
+              "tone": "muted"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Phân tích nguyên nhân gốc"
+      },
+      {
+        "type": "p",
+        "text": "Khi đã có dữ liệu có cấu trúc, câu hỏi chuyển từ “còn bao nhiêu lỗi” sang “vì sao có lỗi”. Một số góc phân tích hữu ích:"
+      },
+      {
+        "type": "h3",
+        "text": "Theo hạng mục và vị trí"
+      },
+      {
+        "type": "p",
+        "text": "Nếu lỗi thấm tập trung ở khu vệ sinh của một loại căn, khả năng cao vấn đề nằm ở chi tiết thiết kế hoặc biện pháp thi công chống thấm của loại căn đó, không phải ở từng căn riêng lẻ."
+      },
+      {
+        "type": "h3",
+        "text": "Theo tòa, tầng và đợt thi công"
+      },
+      {
+        "type": "p",
+        "text": "Lỗi tập trung ở một số tầng thường gắn với một đội thi công hoặc một giai đoạn vật tư cụ thể. Đối chiếu với nhật ký thi công và hồ sơ nghiệm thu giúp tìm ra nguồn gốc."
+      },
+      {
+        "type": "h3",
+        "text": "Theo đơn vị thi công"
+      },
+      {
+        "type": "p",
+        "text": "Khi nhiều nhà thầu cùng thi công một hạng mục ở các tòa khác nhau, so sánh số lỗi trên mỗi căn giữa các nhà thầu là dữ liệu khách quan cho đánh giá nhà thầu và cho lựa chọn ở dự án sau."
+      },
+      {
+        "type": "h2",
+        "text": "Trách nhiệm chi phí khắc phục"
+      },
+      {
+        "type": "p",
+        "text": "Lỗi do nhà thầu gây ra thường thuộc trách nhiệm khắc phục của nhà thầu theo hợp đồng thi công. Khi chủ đầu tư phải tự sửa để kịp bàn giao, chi phí cần được ghi nhận và đối trừ với nhà thầu theo điều khoản hợp đồng. Muốn làm được, mỗi lỗi phải ghi rõ đơn vị chịu trách nhiệm và chi phí khắc phục nếu chủ đầu tư bỏ ra. Thiếu dữ liệu này, chi phí sửa lỗi lặng lẽ đội vào chi phí dự án. Trước khi quyết toán với nhà thầu, nên đối chiếu danh sách lỗi thuộc trách nhiệm của họ còn đang mở hoặc do chủ đầu tư đã tự khắc phục, để số tiền giữ lại hay đối trừ có căn cứ rõ ràng."
+      },
+      {
+        "type": "h2",
+        "text": "Khép vòng: từ dữ liệu lỗi đến đợt sau"
+      },
+      {
+        "type": "p",
+        "text": "Kết thúc mỗi đợt bàn giao, nên có một buổi rà soát ngắn giữa ban quản lý dự án, bộ phận bàn giao và đơn vị thi công: năm hạng mục lỗi nhiều nhất, nguyên nhân đã xác định, hành động phòng ngừa cho đợt sau và người chịu trách nhiệm. Checklist kiểm tra cũng nên được cập nhật thành phiên bản mới nếu phát hiện hạng mục kiểm tra còn thiếu."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ quản lý lỗi bàn giao ra sao"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, lỗi tồn tại được ghi nhận với hạng mục, mức độ, mô tả, vị trí, ảnh hiện trạng và đánh dấu lỗi chặn bàn giao; hạng mục, mức độ, tính chặn không sửa sau khi ghi, lỗi ghi nhầm do người khác hủy. Quy trình khắc phục gồm giao xử lý, bắt đầu sửa, báo đã sửa với ảnh sau khắc phục bắt buộc, người khác nghiệm thu đạt hoặc không đạt, đóng lỗi khi khách xác nhận. Kiểm tra theo checklist có phiên bản có thể sinh lỗi ngay từ hạng mục không đạt. Bảng điều hành có chỉ số lỗi bàn giao đang mở, sản phẩm có bộ đếm lỗi đang mở, và Report Studio có bộ dữ liệu bàn giao để phân tích theo dự án, hạng mục."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ai nên nghiệm thu lỗi đã khắc phục?",
+        "a": "Một người khác người báo đã sửa, để tránh tự đánh giá; nghiệm thu không đạt đưa lỗi quay lại bước sửa và được đếm làm chỉ số chất lượng."
+      },
+      {
+        "q": "Có nên cho sửa mức độ lỗi sau khi ghi nhận?",
+        "a": "Không nên. Khóa hạng mục, mức độ và tính chặn sau khi ghi giúp số liệu không bị điều chỉnh cho đẹp báo cáo; ghi nhầm thì hủy có lý do và ghi lại."
+      },
+      {
+        "q": "Dữ liệu lỗi giúp gì cho dự án sau?",
+        "a": "Cho biết hạng mục, vị trí, tòa và đơn vị thi công nào có nhiều lỗi nhất, làm căn cứ sửa thiết kế, biện pháp thi công, checklist và lựa chọn nhà thầu."
+      }
+    ]
+  },
+  "en": {
+    "slug": "handover-defect-management-root-cause",
+    "title": "Handover Defect Management: From Punch List to Root Cause",
+    "description": "Use handover defect data to improve quality: classify defects, measure fix times, re-inspect, analyse by category, building and contractor, assign cost.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Every handover wave leaves hundreds, sometimes thousands, of defects: cracked walls, hollow tiles, sticking doors, dead sockets, ceiling leaks. Most developers already have inspection checklists and punch lists. Few exploit the second value of this data: understanding why defects happen, where they cluster, who is accountable and how to make the next wave cleaner."
+      },
+      {
+        "type": "p",
+        "text": "This article does not repeat how to design an inspection checklist. It focuses on managing defects once recorded: tracking fixes, measuring and finding root causes."
+      },
+      {
+        "type": "h2",
+        "text": "Record defects so they can be analysed"
+      },
+      {
+        "type": "p",
+        "text": "Defect data can only be analysed if recorded consistently. If each engineer describes defects their own way in a notes field, no report can aggregate them. A good defect record has structured fields:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Category from a standard list: structure, finishing, doors, electrical, plumbing, equipment.",
+          "Severity: minor, moderate, severe; and whether it blocks handover.",
+          "Location in the unit from a list: living room, kitchen, bedroom, balcony, bathroom.",
+          "Photos when found and after the fix.",
+          "Source: internal pre-inspection or joint inspection with the buyer."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Category, severity and blocking flag should be locked once recorded to stop severity being downgraded for a nicer report. If recorded in error, another person cancels it with a reason rather than overwriting."
+      },
+      {
+        "type": "h2",
+        "text": "The life cycle of a defect fix"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "defect-lifecycle",
+          "kind": "flow",
+          "title": "Life cycle of a handover defect fix",
+          "caption": "Whoever reports a fix does not accept it; a defect closes only when the buyer confirms, so the open-defect count reflects reality.",
+          "alt": "Six-step flow: defect recorded with photos, assigned, fix started, fix reported with after photo, a different person accepts or rejects, defect closed when the buyer confirms.",
+          "steps": [
+            {
+              "label": "Record",
+              "detail": "Category, severity, photo"
+            },
+            {
+              "label": "Assign",
+              "detail": "Team or contractor"
+            },
+            {
+              "label": "Start fix",
+              "detail": "Start date"
+            },
+            {
+              "label": "Report fixed",
+              "detail": "After photo required"
+            },
+            {
+              "label": "Accept",
+              "detail": "Not the person who fixed"
+            },
+            {
+              "label": "Close",
+              "detail": "Buyer confirms"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "p",
+        "text": "The key control is acceptance by someone other than the person reporting the fix. When one person both fixes and marks complete, defects tend to recur after the buyer moves in, and buyers lose trust in the process. A failed acceptance sends the defect back, and the number of failures is a quality metric worth tracking."
+      },
+      {
+        "type": "h2",
+        "text": "Four core metrics"
+      },
+      {
+        "type": "p",
+        "text": "Project management and executives should review four metrics per handover wave:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Average defects per unit, split by source. More buyer-found than internally found defects signals weak internal inspection.",
+          "Share of units with blocking defects, the direct cause of rescheduled appointments.",
+          "Time from recording to closure, by severity.",
+          "First-time acceptance failure rate."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "defects-by-category",
+          "kind": "bars",
+          "title": "Example distribution of defects by category in one wave",
+          "caption": "Illustrative figures, not real data. A chart like this quickly shows which categories to raise with the construction team before the next wave.",
+          "alt": "Illustrative bar chart of defects across six categories: finishing highest, then doors, plumbing, electrical, structure and equipment.",
+          "unit": "defects",
+          "note": "Hypothetical example",
+          "items": [
+            {
+              "label": "Finishing",
+              "value": 420,
+              "tone": "accent"
+            },
+            {
+              "label": "Doors",
+              "value": 260
+            },
+            {
+              "label": "Plumbing",
+              "value": 180
+            },
+            {
+              "label": "Electrical",
+              "value": 150
+            },
+            {
+              "label": "Structure",
+              "value": 90
+            },
+            {
+              "label": "Equipment",
+              "value": 60,
+              "tone": "muted"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Root-cause analysis"
+      },
+      {
+        "type": "p",
+        "text": "With structured data, the question shifts from \"how many defects are left\" to \"why do we have them\". Useful angles:"
+      },
+      {
+        "type": "h3",
+        "text": "By category and location"
+      },
+      {
+        "type": "p",
+        "text": "If leaks cluster in the bathrooms of one unit type, the problem probably lies in that type's design detail or waterproofing method, not in individual units."
+      },
+      {
+        "type": "h3",
+        "text": "By building, floor and construction batch"
+      },
+      {
+        "type": "p",
+        "text": "Defects concentrated on certain floors often trace back to one crew or one batch of materials. Comparing with site records and acceptance documents helps find the source."
+      },
+      {
+        "type": "h3",
+        "text": "By contractor"
+      },
+      {
+        "type": "p",
+        "text": "When several contractors build the same item in different buildings, defects per unit by contractor is objective input for contractor evaluation and for selection on the next project."
+      },
+      {
+        "type": "h2",
+        "text": "Who pays for the fix"
+      },
+      {
+        "type": "p",
+        "text": "Defects caused by a contractor are usually the contractor's to fix under the construction contract. When the developer fixes them to meet a handover date, the cost should be recorded and recovered under the contract terms. That requires each defect to record the responsible party and any cost the developer incurred. Without it, fix costs quietly inflate project cost. Before settling with a contractor, reconcile the defects in their scope that are still open or were fixed by the developer, so any retention or offset is well founded."
+      },
+      {
+        "type": "h2",
+        "text": "Closing the loop"
+      },
+      {
+        "type": "p",
+        "text": "At the end of each wave, hold a short review with project management, the handover team and contractors: the top five defect categories, identified causes, preventive actions for the next wave and owners. Update the inspection checklist to a new version if missing check items were found."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports defect management"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, outstanding defects are recorded with category, severity, description, location, photos and a handover-blocking flag; category, severity and blocking cannot be edited afterwards, and erroneous entries are cancelled by someone else. The fix flow covers assignment, start, fix reported with a mandatory after photo, acceptance or rejection by a different person, and closure when the buyer confirms. Versioned checklist inspections can create defects directly from failed items. The executive dashboard shows open handover defects, each unit carries an open-defect counter, and Report Studio has a handover dataset for analysis by project and category."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Who should accept a fixed defect?",
+        "a": "Someone other than the person who reported the fix; a failed acceptance sends it back and counts as a quality metric."
+      },
+      {
+        "q": "Should severity be editable after recording?",
+        "a": "No. Locking category, severity and the blocking flag keeps the data honest; erroneous entries are cancelled with a reason and recorded again."
+      },
+      {
+        "q": "How does defect data help the next project?",
+        "a": "It shows which categories, locations, buildings and contractors produce most defects, informing design, construction methods, checklists and contractor selection."
+      }
+    ]
+  }
+}

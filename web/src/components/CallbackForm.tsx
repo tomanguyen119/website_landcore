@@ -43,10 +43,10 @@ export function CallbackForm({ placement, tone = 'dark' }: { placement: string; 
   }
 
   const dark = tone === 'dark';
-  const box = dark ? 'bg-white/10 ring-1 ring-white/20' : 'bg-white ring-1 ring-slate-200 shadow-card';
+  const box = dark ? 'bg-white/[0.06] ring-1 ring-white/15 backdrop-blur-sm' : 'bg-white ring-1 ring-line shadow-card';
   const txt = dark ? 'text-white' : 'text-ink';
   const sub = dark ? 'text-white/80' : 'text-ink-muted';
-  const input = (bad?: string) => `h-11 w-full rounded-lg border bg-white px-3.5 text-[15px] text-ink outline-none focus:ring-2 focus:ring-accent/40 ${bad ? 'border-red-500' : 'border-slate-300'}`;
+  const input = (bad?: string) => `h-11 w-full rounded-lg border bg-white px-3.5 text-[15px] text-ink outline-none focus:ring-2 focus:ring-gold/50 ${bad ? 'border-red-500' : 'border-line-strong'}`;
   const errCls = dark ? 'mt-1 text-[13px] font-semibold text-amber-200' : 'mt-1 text-[13px] font-medium text-red-700';
 
   if (code) {
@@ -59,7 +59,7 @@ export function CallbackForm({ placement, tone = 'dark' }: { placement: string; 
   }
   return (
     <form noValidate onSubmit={onSubmit} className={`rounded-2xl p-5 ${box}`} aria-labelledby={`${uid}-t`} data-testid={`callback-${placement}`}>
-      <p id={`${uid}-t`} className={`flex items-center gap-2 text-[15.5px] font-semibold ${txt}`}><PhoneCall className="h-5 w-5 text-accent" aria-hidden="true" />{t.title}</p>
+      <p id={`${uid}-t`} className={`flex items-center gap-2 text-[15.5px] font-semibold ${txt}`}><PhoneCall className="h-5 w-5 text-gold-300" aria-hidden="true" />{t.title}</p>
       <div className="mt-4 grid gap-3 sm:grid-cols-[1fr_1fr_auto]">
         <div>
           <label htmlFor={`${uid}-n`} className="sr-only">{t.name}</label>
@@ -73,7 +73,7 @@ export function CallbackForm({ placement, tone = 'dark' }: { placement: string; 
             className={input(err.phone)} aria-invalid={err.phone ? true : undefined} aria-describedby={err.phone ? `${uid}-ep` : undefined} />
           {err.phone && <p id={`${uid}-ep`} className={errCls}>{err.phone}</p>}
         </div>
-        <button type="submit" disabled={sending} className="h-11 whitespace-nowrap rounded-lg bg-accent px-5 text-[15px] font-semibold text-navy hover:bg-accent-600 disabled:opacity-70">
+        <button type="submit" disabled={sending} className="h-11 whitespace-nowrap rounded-lg bg-gold-sheen px-5 text-[15px] font-semibold text-navy hover:brightness-[1.06] disabled:opacity-70">
           {sending ? c.ui.form.sending : t.submit}
         </button>
       </div>
@@ -81,9 +81,9 @@ export function CallbackForm({ placement, tone = 'dark' }: { placement: string; 
         <input tabIndex={-1} autoComplete="off" name="website" aria-label={c.ui.form.fields.honeypot} value={hp} onChange={ev => setHp(ev.target.value)} />
       </div>
       <label className={`mt-3 flex cursor-pointer gap-2.5 text-[13.5px] leading-relaxed ${sub}`}>
-        <input type="checkbox" checked={consent} onChange={ev => setConsent(ev.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#FF8A00]"
+        <input type="checkbox" checked={consent} onChange={ev => setConsent(ev.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#D4AF6B]"
           aria-invalid={err.consent ? true : undefined} />
-        <span>{t.consent} <Link to={path('privacy')} target="_blank" className={`font-semibold underline ${dark ? 'text-white' : 'text-brand'}`}>{c.ui.form.fields.consentLink}</Link>.</span>
+        <span>{t.consent} <Link to={path('privacy')} target="_blank" className={`font-semibold underline ${dark ? 'text-white' : 'text-navy'}`}>{c.ui.form.fields.consentLink}</Link>.</span>
       </label>
       {err.consent && <p className={errCls}>{err.consent}</p>}
       {err.form && <p role="alert" className={errCls}>{err.form}</p>}

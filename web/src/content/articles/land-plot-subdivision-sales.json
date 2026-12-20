@@ -1,0 +1,368 @@
+{
+  "key": "land-plot-subdivision-sales",
+  "published": "2026-12-04",
+  "topic": "real-estate-management",
+  "cover": "parcels",
+  "modules": [
+    "inventory",
+    "legal",
+    "sales"
+  ],
+  "related": [
+    "land-parcel-management",
+    "land-bank-legal-tracking",
+    "sales-gate-legal-readiness"
+  ],
+  "vi": {
+    "slug": "ban-dat-nen-du-an-phap-ly-ha-tang-tung-lo",
+    "title": "Bán đất nền dự án: pháp lý, hạ tầng và quản lý từng lô",
+    "description": "Bán đất nền dự án cho chủ đầu tư: khu vực được phép, điều kiện hạ tầng, dữ liệu pháp lý từng lô, định giá theo vị trí và theo dõi cấp giấy chứng nhận.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Đất nền dự án là sản phẩm quen thuộc với nhiều chủ đầu tư khu đô thị, đặc biệt ở các địa phương đang mở rộng đô thị. So với căn hộ, đất nền có vẻ đơn giản hơn: không có tầng, không có hướng ban công, không có thiết kế nội thất. Nhưng chính vì sản phẩm là quyền sử dụng đất, mọi rủi ro pháp lý đều tập trung vào từng lô: lô có đủ điều kiện chuyển nhượng không, hạ tầng đã hoàn thành chưa, thông tin thửa đất có khớp hồ sơ không, và khi nào khách nhận được giấy chứng nhận."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày những điểm chủ đầu tư cần kiểm soát khi bán đất nền: khu vực và điều kiện được phép, quản lý dữ liệu pháp lý từng lô, gắn mở bán với tiến độ hạ tầng, định giá theo vị trí và theo dõi sau bán. Nội dung mang tính tham khảo; điều kiện cụ thể của từng dự án cần pháp chế xác nhận."
+      },
+      {
+        "type": "h2",
+        "text": "Khu vực và điều kiện được phép chuyển nhượng"
+      },
+      {
+        "type": "p",
+        "text": "Luật Kinh doanh bất động sản 2023 và Luật Đất đai 2024 quy định điều kiện để chủ đầu tư dự án chuyển nhượng quyền sử dụng đất đã có hạ tầng kỹ thuật cho cá nhân tự xây dựng nhà ở, và giới hạn khu vực được áp dụng hình thức này; ở nhiều đô thị lớn, việc phân lô bán nền bị hạn chế. Các điều kiện thường liên quan tới việc hoàn thành đầu tư hạ tầng kỹ thuật theo quy hoạch và tiến độ dự án, hoàn thành nghĩa vụ tài chính về đất, và có giấy chứng nhận quyền sử dụng đất của dự án."
+      },
+      {
+        "type": "p",
+        "text": "Vì vậy, trước khi xây dựng kế hoạch bán đất nền, chủ đầu tư cần pháp chế xác nhận bằng văn bản: dự án có thuộc khu vực được phép không, những phân khu nào đã đủ điều kiện, và điều kiện nào còn thiếu cho các phân khu còn lại."
+      },
+      {
+        "type": "h2",
+        "text": "Dữ liệu pháp lý của từng lô"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi lô đất nền tương ứng với một thửa đất có số tờ, số thửa, diện tích, mục đích sử dụng, thời hạn sử dụng. Dữ liệu này phải khớp với hồ sơ địa chính và giấy tờ pháp lý của dự án. Sai lệch nhỏ về diện tích hay số thửa giữa hợp đồng và hồ sơ có thể làm chậm việc cấp giấy chứng nhận cho khách nhiều tháng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "plot-data",
+          "kind": "matrix",
+          "title": "Dữ liệu cần kiểm soát cho mỗi lô đất nền",
+          "caption": "Mỗi nhóm dữ liệu có nguồn và người xác minh; sửa dữ liệu pháp lý sau khi xác minh cần được xác minh lại.",
+          "alt": "Bảng bốn nhóm dữ liệu của lô đất nền: định danh thửa, diện tích và kích thước, mục đích và thời hạn, tình trạng; với nguồn dữ liệu và người xác minh.",
+          "corner": "Nhóm dữ liệu",
+          "columns": [
+            "Nguồn",
+            "Người xác minh"
+          ],
+          "rows": [
+            {
+              "label": "Số tờ, số thửa",
+              "cells": [
+                "Hồ sơ địa chính dự án",
+                "Pháp chế"
+              ]
+            },
+            {
+              "label": "Diện tích, kích thước",
+              "cells": [
+                "Bản đồ phân lô được duyệt",
+                "Kỹ thuật và pháp chế"
+              ]
+            },
+            {
+              "label": "Mục đích, thời hạn",
+              "cells": [
+                "Giấy tờ pháp lý dự án",
+                "Pháp chế"
+              ]
+            },
+            {
+              "label": "Tranh chấp, hạn chế",
+              "cells": [
+                "Rà soát pháp lý",
+                "Người thứ hai"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc quan trọng là dữ liệu pháp lý của lô được nhập một lần, được người thứ hai xác minh, và mọi chỉnh sửa sau đó đều phải được xác minh lại. Lô có dấu hiệu tranh chấp hoặc vướng mắc cần được đánh dấu và khóa khỏi bảng hàng cho đến khi xử lý xong."
+      },
+      {
+        "type": "h2",
+        "text": "Gắn mở bán với tiến độ hạ tầng"
+      },
+      {
+        "type": "p",
+        "text": "Với đất nền, hạ tầng kỹ thuật là điều kiện cốt lõi. Phân khu nào hoàn thành hạ tầng và được nghiệm thu theo quy định thì mới nên mở bán, kể cả khi các phân khu khác đã bán tốt. Cách làm hiệu quả là quản lý điều kiện mở bán theo phân khu, với danh mục hồ sơ cụ thể: biên bản nghiệm thu hạ tầng, văn bản xác nhận đủ điều kiện, giấy tờ về nghĩa vụ tài chính."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "plot-release",
+          "kind": "flow",
+          "title": "Mở bán đất nền theo phân khu",
+          "caption": "Mỗi phân khu chỉ mở bán khi hạ tầng được nghiệm thu và hồ sơ pháp lý của phân khu đã được xác minh.",
+          "alt": "Lưu đồ năm bước: hoàn thành hạ tầng phân khu, nghiệm thu và lưu biên bản, xác minh hồ sơ pháp lý của phân khu, quyết định mở cổng bán hàng, bán theo lô và theo dõi cấp giấy chứng nhận.",
+          "steps": [
+            {
+              "label": "Hoàn thành hạ tầng",
+              "detail": "Theo quy hoạch phân khu"
+            },
+            {
+              "label": "Nghiệm thu",
+              "detail": "Biên bản được lưu"
+            },
+            {
+              "label": "Xác minh hồ sơ",
+              "detail": "Bốn mắt"
+            },
+            {
+              "label": "Mở cổng bán hàng",
+              "detail": "Quyết định có duyệt"
+            },
+            {
+              "label": "Bán và cấp sổ",
+              "detail": "Theo dõi từng lô"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Định giá đất nền theo vị trí"
+      },
+      {
+        "type": "p",
+        "text": "Giá lô đất nền phụ thuộc chủ yếu vào vị trí: lô góc, lô mặt đường chính, lô gần công viên hay trường học, lô hướng đẹp, kích thước mặt tiền và chiều sâu. Giống như shophouse, giá nên được tính từ giá nền theo trục đường nhân với các hệ số đã duyệt. Diện tích là yếu tố quan trọng nhất trong công thức, nên diện tích dùng để tính giá phải là diện tích đã xác minh, không phải diện tích dự kiến trong tài liệu marketing."
+      },
+      {
+        "type": "p",
+        "text": "Với đất nền, phần giá trị đất chiếm gần như toàn bộ giá bán, nên cách xác định nghĩa vụ thuế cũng khác với căn hộ. Kế toán thuế cần xác định cách áp dụng cho từng dự án trước khi lập bảng giá."
+      },
+      {
+        "type": "h2",
+        "text": "Khách mua đất nền và rủi ro sau bán"
+      },
+      {
+        "type": "p",
+        "text": "Khách mua đất nền có tỷ lệ nhà đầu tư thường cao. Điều này kéo theo nhu cầu chuyển nhượng lại trước khi nhận giấy chứng nhận, đề nghị gộp hoặc tách lô, và áp lực dòng tiền khi thị trường chậm lại. Chủ đầu tư cần quy trình rõ ràng cho từng tình huống, có phê duyệt và có lịch sử."
+      },
+      {
+        "type": "p",
+        "text": "Sau khi bán, điều khách quan tâm nhất là giấy chứng nhận. Trạng thái pháp lý của từng lô sau bán nên được theo dõi riêng: đã nộp hồ sơ, đang xử lý, đã cấp, đã bàn giao cho khách. Đợt thanh toán gắn với việc cấp giấy chứng nhận chỉ được phát hành khi giấy chứng nhận thực sự đã có."
+      },
+      {
+        "type": "p",
+        "text": "Với đề nghị gộp hoặc tách lô, cần đánh giá cả khía cạnh pháp lý lẫn tác động tới bảng giá, hợp đồng và lịch thanh toán; quyết định nên đi qua phê duyệt và được ghi lịch sử trên từng lô liên quan."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ bán đất nền như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, sổ thửa đất lưu số tờ, số thửa, diện tích, mục đích, thời hạn và giấy chứng nhận đính kèm, với xác minh pháp lý bởi người thứ hai; sửa dữ liệu pháp lý yêu cầu xác minh lại và có thể đánh dấu tranh chấp. Sản phẩm loại đất nền được quản lý theo dự án và phân khu, có thể khóa khỏi bảng hàng với lý do bắt buộc. Giấy tờ pháp lý của phân khu có xác minh bốn mắt, và cổng bán hàng theo phân khu chặn giao dịch khi chưa đủ điều kiện. Bộ máy công thức có phiên bản hỗ trợ tính giá theo hệ số vị trí. Mỗi sản phẩm có chiều trạng thái Pháp lý riêng để theo dõi sau bán. LandCore không có bản đồ phân lô hay GIS tương tác."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Mọi dự án đều được phân lô bán nền không?",
+        "a": "Không. Pháp luật giới hạn khu vực và điều kiện được chuyển nhượng quyền sử dụng đất đã có hạ tầng cho cá nhân tự xây nhà ở; chủ đầu tư cần pháp chế xác nhận dự án thuộc khu vực được phép."
+      },
+      {
+        "q": "Khi nào nên mở bán một phân khu đất nền?",
+        "a": "Khi hạ tầng của phân khu đã hoàn thành và được nghiệm thu theo quy định, hồ sơ pháp lý đã được xác minh và quyết định mở bán được phê duyệt."
+      },
+      {
+        "q": "Vì sao diện tích dùng để tính giá phải là diện tích đã xác minh?",
+        "a": "Vì giá đất nền phụ thuộc trực tiếp vào diện tích. Dùng diện tích dự kiến dễ dẫn tới chênh lệch với hồ sơ địa chính, gây tranh chấp và chậm cấp giấy chứng nhận."
+      }
+    ]
+  },
+  "en": {
+    "slug": "selling-serviced-land-plots",
+    "title": "Selling Serviced Land Plots: Legal Status, Infrastructure, Plots",
+    "description": "Managing serviced land plot sales: permitted areas, infrastructure conditions, legal data per plot, location-based pricing and tracking certificates after sale.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Serviced land plots are a familiar product for township developers, especially in provinces where cities are expanding. Compared with apartments, plots look simpler: no floors, no balcony orientation, no interior design. But because the product is a land use right, all the legal risk concentrates on each plot: is it eligible for transfer, is the infrastructure finished, does the parcel data match the files, and when will the buyer receive the certificate?"
+      },
+      {
+        "type": "p",
+        "text": "This article covers what developers need to control when selling land plots: permitted areas and conditions, legal data for each plot, tying releases to infrastructure progress, location-based pricing and post-sale tracking. It is for reference; each project's conditions should be confirmed by legal."
+      },
+      {
+        "type": "h2",
+        "text": "Permitted areas and transfer conditions"
+      },
+      {
+        "type": "p",
+        "text": "The 2023 Law on Real Estate Business and the 2024 Land Law set conditions for project developers to transfer serviced land use rights to individuals who build their own homes, and limit the areas where this is allowed; in many large cities, selling subdivided plots is restricted. Conditions typically concern completing technical infrastructure under the plan and project schedule, fulfilling land financial obligations and holding the project's land use right certificate."
+      },
+      {
+        "type": "p",
+        "text": "Before planning plot sales, developers should have legal confirm in writing whether the project is in a permitted area, which zones are already eligible and what is still missing for the others."
+      },
+      {
+        "type": "h2",
+        "text": "Legal data for each plot"
+      },
+      {
+        "type": "p",
+        "text": "Each plot corresponds to a land parcel with a map sheet number, parcel number, area, purpose and land use term. This data must match the cadastral records and project legal documents. Small differences in area or parcel number between the contract and the records can delay the buyer's certificate for months."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "plot-data",
+          "kind": "matrix",
+          "title": "Data to control for each land plot",
+          "caption": "Each data group has a source and a verifier; editing legal data after verification requires re-verification.",
+          "alt": "Table of four plot data groups: parcel identification, area and dimensions, purpose and term, status; with data source and verifier.",
+          "corner": "Data group",
+          "columns": [
+            "Source",
+            "Verifier"
+          ],
+          "rows": [
+            {
+              "label": "Map sheet, parcel no.",
+              "cells": [
+                "Project cadastral file",
+                "Legal"
+              ]
+            },
+            {
+              "label": "Area, dimensions",
+              "cells": [
+                "Approved subdivision plan",
+                "Technical and legal"
+              ]
+            },
+            {
+              "label": "Purpose, term",
+              "cells": [
+                "Project legal documents",
+                "Legal"
+              ]
+            },
+            {
+              "label": "Disputes, restrictions",
+              "cells": [
+                "Legal review",
+                "Second person"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The key principle is that each plot's legal data is entered once, verified by a second person, and any later edit must be verified again. Plots with signs of dispute or other issues should be flagged and locked out of the inventory until resolved."
+      },
+      {
+        "type": "h2",
+        "text": "Tie releases to infrastructure progress"
+      },
+      {
+        "type": "p",
+        "text": "For land plots, technical infrastructure is the core condition. Only release a zone once its infrastructure is complete and accepted as required, even if other zones are selling well. The effective approach is to manage sale eligibility per zone, with a specific document checklist: infrastructure acceptance minutes, confirmation of eligibility, evidence of land financial obligations."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "plot-release",
+          "kind": "flow",
+          "title": "Releasing land plots by zone",
+          "caption": "Each zone is released only when its infrastructure is accepted and its legal file has been verified.",
+          "alt": "Five-step flow: complete zone infrastructure, acceptance with minutes filed, verify the zone's legal file, decide to open the sales gate, sell by plot and track certificates.",
+          "steps": [
+            {
+              "label": "Infrastructure done",
+              "detail": "Per zone plan"
+            },
+            {
+              "label": "Acceptance",
+              "detail": "Minutes filed"
+            },
+            {
+              "label": "Verify the file",
+              "detail": "Four-eyes"
+            },
+            {
+              "label": "Open sales gate",
+              "detail": "Approved decision"
+            },
+            {
+              "label": "Sell and certify",
+              "detail": "Track each plot"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Pricing plots by location"
+      },
+      {
+        "type": "p",
+        "text": "Plot prices depend mainly on location: corner plots, main-road plots, plots near parks or schools, good orientation, frontage width and depth. As with shophouses, calculate price from a base price per street times approved factors. Area is the most important input, so the area used for pricing must be the verified area, not the estimate in marketing materials."
+      },
+      {
+        "type": "p",
+        "text": "For land plots, land value makes up almost all of the price, so tax treatment differs from apartments. Tax accounting should decide how it applies to each project before building the price list."
+      },
+      {
+        "type": "h2",
+        "text": "Plot buyers and post-sale risk"
+      },
+      {
+        "type": "p",
+        "text": "Plot buyers often include a high share of investors. That brings resale requests before certificates are issued, requests to merge or split plots and cash-flow pressure in a slowdown. Developers need a clear, approved and recorded process for each situation."
+      },
+      {
+        "type": "p",
+        "text": "After the sale, buyers care most about the certificate. Track each plot's legal status separately: file submitted, in process, issued, handed to the buyer. An installment tied to certificate issuance should be called only when the certificate actually exists."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports land plot sales"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, the land parcel register holds map sheet and parcel numbers, area, purpose, term and attached certificates, with legal verification by a second person; editing legal data requires re-verification, and parcels can be flagged as disputed. Land plot products are managed by project and zone and can be locked out of the inventory with a mandatory reason. Zone legal documents are verified under four-eyes control, and the sales gate per zone blocks deals until conditions are met. The versioned formula engine supports pricing by location factors. Each product has its own Legal status dimension for post-sale tracking. LandCore does not provide interactive subdivision maps or GIS."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can every project sell subdivided plots?",
+        "a": "No. The law limits the areas and conditions for transferring serviced land to individuals who build their own homes; developers need legal to confirm the project is in a permitted area."
+      },
+      {
+        "q": "When should a plot zone be released?",
+        "a": "When its infrastructure is complete and accepted as required, its legal file is verified and the release decision is approved."
+      },
+      {
+        "q": "Why must pricing use the verified area?",
+        "a": "Plot prices depend directly on area. Using estimated areas easily creates differences with cadastral records, leading to disputes and delayed certificates."
+      }
+    ]
+  }
+}

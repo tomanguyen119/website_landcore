@@ -1,0 +1,334 @@
+{
+ "key": "system-performance-scaling",
+ "published": "2026-08-22",
+ "topic": "real-estate-technology",
+ "cover": "inventoryGrid",
+ "modules": [
+  "administration",
+  "sales",
+  "inventory"
+ ],
+ "related": [
+  "unit-hold-reservation",
+  "guide-launching-a-project-for-sale",
+  "backup-disaster-recovery"
+ ],
+ "vi": {
+  "slug": "hieu-nang-he-thong-erp-bat-dong-san-ngay-mo-ban",
+  "title": "Hiệu năng hệ thống ERP bất động sản trong ngày mở bán",
+  "description": "Chuẩn bị hiệu năng cho ngày mở bán bất động sản: tải cao điểm, tranh chấp giữ chỗ cùng căn, cấu hình máy chủ, giới hạn tần suất, kiểm thử tải và giám sát.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 6,
+  "body": [
+   {
+    "type": "p",
+    "text": "Phần lớn thời gian trong năm, hệ thống quản trị của một chủ đầu tư bất động sản chạy với tải khá nhẹ: vài chục người dùng nội bộ, vài trăm giao dịch mỗi ngày. Rồi đến ngày mở bán. Trong một buổi sáng, hàng trăm nhân viên kinh doanh và đại lý cùng mở bảng hàng, cùng bấm giữ chỗ cho những căn đẹp nhất, cùng tải lại màn hình để xem căn nào vừa chuyển màu."
+   },
+   {
+    "type": "p",
+    "text": "Hệ thống chậm vài giây vào lúc đó không chỉ gây khó chịu. Nó có thể khiến hai người cùng tin rằng mình đã giữ được một căn, khiến đại lý quay sang dùng bảng tính riêng, và làm mất niềm tin vào hệ thống ngay trong sự kiện quan trọng nhất của dự án. Bài viết này trình bày cách chuẩn bị và giám sát hiệu năng cho những ngày cao điểm như vậy."
+   },
+   {
+    "type": "h2",
+    "text": "Ngày mở bán khác ngày thường ở đâu"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tải tập trung: số người dùng đồng thời có thể gấp nhiều lần ngày thường, dồn vào một khung giờ ngắn.",
+     "Tranh chấp dữ liệu: nhiều người cùng thao tác trên một nhóm nhỏ căn hộ được quan tâm nhất.",
+     "Đọc nhiều hơn ghi: mỗi lượt giữ chỗ đi kèm hàng chục lượt tải lại bảng hàng.",
+     "Người dùng bên ngoài: đại lý truy cập từ nhiều mạng khác nhau, có khi cả văn phòng dùng chung một địa chỉ IP.",
+     "Không có thời gian sửa: lỗi phát hiện lúc 9 giờ phải được xử lý trước 9 giờ 15."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Tính đúng trước, tốc độ sau"
+   },
+   {
+    "type": "p",
+    "text": "Yêu cầu quan trọng nhất trong ngày mở bán không phải tốc độ mà là tính đúng: một căn chỉ được một người giữ chỗ. Nếu hệ thống chỉ kiểm tra “căn còn trống không” ở tầng ứng dụng rồi mới ghi, hai yêu cầu đến cùng lúc đều có thể thấy căn còn trống. Cách an toàn là để cơ sở dữ liệu tuần tự hóa các yêu cầu tranh chấp trên cùng một căn: yêu cầu đầu tiên thành công, các yêu cầu sau nhận thông báo rõ ràng rằng căn đã được giữ."
+   },
+   {
+    "type": "p",
+    "text": "Hai cơ chế bổ trợ khác cũng cần có. Khóa chống gửi trùng giúp lần bấm thứ hai do mạng chậm không tạo thêm một giao dịch. Khóa lạc quan theo phiên bản bản ghi giúp phát hiện khi hai người cùng sửa một hồ sơ, người lưu sau được yêu cầu tải lại thay vì ghi đè."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "launch-load",
+     "kind": "bars",
+     "title": "Hình dạng tải điển hình quanh giờ mở bán",
+     "caption": "Tải tăng vọt trong khoảng giờ đầu sau khi mở bán rồi giảm dần; cấu hình và kiểm thử phải dựa vào đỉnh này, không dựa vào mức trung bình trong ngày.",
+     "alt": "Biểu đồ cột giả định số yêu cầu mỗi phút theo các mốc thời gian quanh giờ mở bán, đỉnh rơi vào mười lăm phút đầu tiên.",
+     "note": "Ví dụ giả định, chỉ minh họa hình dạng tải, không phải số đo thực tế",
+     "unit": "chỉ số tải tương đối",
+     "items": [
+      {
+       "label": "Một giờ trước",
+       "value": 10,
+       "tone": "muted"
+      },
+      {
+       "label": "15 phút trước",
+       "value": 30,
+       "tone": "base"
+      },
+      {
+       "label": "15 phút đầu",
+       "value": 100,
+       "tone": "accent"
+      },
+      {
+       "label": "15–60 phút",
+       "value": 60,
+       "tone": "base"
+      },
+      {
+       "label": "Buổi chiều",
+       "value": 20,
+       "tone": "muted"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Chuẩn bị hạ tầng"
+   },
+   {
+    "type": "h3",
+    "text": "Cấu hình máy chủ"
+   },
+   {
+    "type": "p",
+    "text": "Ước lượng cấu hình dựa trên số người dùng đồng thời ở đỉnh, không phải tổng số tài khoản. Với triển khai một máy chủ chạy cả cơ sở dữ liệu, một mức khởi điểm thường được đề xuất là 4 vCPU, 16 GB RAM và ổ SSD; dự án lớn nên tách cơ sở dữ liệu sang máy riêng và tăng bộ nhớ cho cơ sở dữ liệu trước tiên, vì phần lớn thời gian xử lý nằm ở đó."
+   },
+   {
+    "type": "h3",
+    "text": "Giới hạn tần suất"
+   },
+   {
+    "type": "p",
+    "text": "Giới hạn tần suất bảo vệ hệ thống khỏi dò mật khẩu và vòng lặp lỗi, nhưng có thể chặn nhầm khi cả một văn phòng đại lý dùng chung một địa chỉ IP. Trước ngày mở bán, rà lại ngưỡng giới hạn đăng nhập và yêu cầu API, cân nhắc nâng tạm thời cho sự kiện, và ghi lại để hạ về sau đó."
+   },
+   {
+    "type": "h3",
+    "text": "Việc nền và báo cáo nặng"
+   },
+   {
+    "type": "p",
+    "text": "Báo cáo lớn, xuất tệp hàng nghìn dòng, lịch gửi báo cáo định kỳ và các việc nền nên được dời khỏi khung giờ mở bán. Bảng điều hành cho ban lãnh đạo nên đọc chỉ số tổng hợp thay vì mỗi người tự chạy truy vấn chi tiết."
+   },
+   {
+    "type": "h2",
+    "text": "Kiểm thử tải trước sự kiện"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Dựng môi trường thử cùng cấu hình và cùng phiên bản với môi trường thật, dữ liệu giả có quy mô tương đương dự án.",
+     "Viết kịch bản theo hành vi thật: đăng nhập, mở bảng hàng, lọc phân khu, giữ chỗ, tải lại; có tỷ lệ đọc và ghi hợp lý.",
+     "Tăng dần số người dùng ảo tới mức đỉnh dự kiến và vượt thêm một khoảng dự phòng.",
+     "Kiểm tra tính đúng: nhiều người dùng ảo cùng giữ một căn, chỉ một yêu cầu thành công.",
+     "Ghi lại thời gian phản hồi phân vị 95, tỷ lệ lỗi, tài nguyên máy chủ; xác định điểm nghẽn rồi chạy lại."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Giám sát trong ngày mở bán"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Thời gian phản hồi phân vị 95 và tỷ lệ lỗi 5xx của API, cập nhật theo phút.",
+     "Số yêu cầu bị từ chối do giới hạn tần suất; tăng đột biến cần xem là dò mật khẩu hay văn phòng dùng chung IP.",
+     "Trạng thái cơ sở dữ liệu, kho tệp và máy quét virus.",
+     "Hàng đợi việc nền và số việc thất bại.",
+     "Một người kỹ thuật trực tại điểm mở bán, có sẵn quy trình xử lý và đầu mối liên hệ với đơn vị vận hành."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Sau sự kiện, tổng kết bằng số liệu: đỉnh tải thực tế so với dự kiến, thời gian phản hồi, sự cố và cách xử lý. Đây là cơ sở để chuẩn bị cho đợt mở bán tiếp theo."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore xử lý tải cao điểm như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Giữ chỗ được cơ sở dữ liệu tuần tự hóa khi tranh chấp cùng một căn; hạn mức giữ chỗ theo kênh, hết hạn tự động bằng việc nền.",
+     "Idempotency-Key bắt buộc cho lệnh ghi nghiệp vụ và khóa lạc quan theo phiên bản bản ghi để tránh tạo trùng và ghi đè.",
+     "Giới hạn tần suất hai lớp ở Nginx và ứng dụng, có thể điều chỉnh ngưỡng đăng nhập theo cấu hình.",
+     "Chỉ số Prometheus và bảng Grafana: thời gian xử lý, lỗi 5xx, giới hạn tần suất, việc nền, tài nguyên; luật cảnh báo gợi ý như p95 trên 2 giây hay lỗi 5xx trên 2%.",
+     "Kiến trúc hiện tại chạy một phiên bản API trên một máy chủ; mở rộng ngang nhiều phiên bản API cần thêm thành phần đồng bộ và chưa có sẵn, vì vậy dự án rất lớn nên tăng cấu hình máy chủ và tách cơ sở dữ liệu."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Có cần kiểm thử tải nếu dự án chỉ vài trăm căn?",
+    "a": "Nên có ít nhất một lần kiểm thử đơn giản, nhất là kiểm tra nhiều người cùng giữ một căn. Số căn ít nhưng số người truy cập cùng lúc vẫn có thể rất cao."
+   },
+   {
+    "q": "Đại lý cả văn phòng bị chặn đăng nhập thì làm gì?",
+    "a": "Thường do giới hạn tần suất theo địa chỉ IP dùng chung. Đơn vị vận hành điều chỉnh ngưỡng giới hạn đăng nhập trong cấu hình, sau khi xác nhận không phải dò mật khẩu."
+   },
+   {
+    "q": "LandCore có tự mở rộng thêm máy chủ khi tải tăng không?",
+    "a": "Chưa. Kiến trúc hiện tại chạy một phiên bản API; doanh nghiệp tăng cấu hình máy chủ, tách cơ sở dữ liệu và dời việc nặng khỏi giờ cao điểm."
+   }
+  ]
+ },
+ "en": {
+  "slug": "real-estate-erp-performance-launch-day",
+  "title": "Real estate ERP performance on launch day",
+  "description": "Preparing performance for a property launch: peak load, contention for the same unit, server sizing, rate limits, load testing and monitoring on the day.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "For most of the year a developer's management system runs a light load: a few dozen internal users and a few hundred transactions a day. Then comes launch day. In one morning hundreds of salespeople and agents open the inventory grid together, all try to hold the best units and keep refreshing to see which unit just changed colour."
+   },
+   {
+    "type": "p",
+    "text": "A few seconds of delay at that moment is more than an annoyance. Two people may both believe they hold the same unit, agencies drift back to their own spreadsheets and trust in the system is lost at the project's most important event. This article covers preparing and monitoring performance for such peaks."
+   },
+   {
+    "type": "h2",
+    "text": "How launch day differs"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Concentrated load: many times the usual concurrent users within a short window.",
+     "Contention: many people acting on a small set of the most wanted units.",
+     "Reads outnumber writes: every hold comes with dozens of grid refreshes.",
+     "External users: agencies on many networks, sometimes a whole office behind one IP address.",
+     "No time to fix: a problem seen at 9:00 must be solved by 9:15."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Correctness first, speed second"
+   },
+   {
+    "type": "p",
+    "text": "The most important requirement on launch day is correctness: one unit, one hold. If the application checks “is the unit free?” and then writes, two simultaneous requests can both see it free. The safe design lets the database serialise competing requests for the same unit: the first succeeds and the rest get a clear message that the unit is taken. Idempotency keys stop a second click on a slow network from creating another deal, and optimistic locking on record versions makes a later save reload instead of overwriting someone else's change."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "launch-load",
+     "kind": "bars",
+     "title": "Typical load shape around launch time",
+     "caption": "Load spikes in the first period after release and then tails off; sizing and testing must target this peak, not the daily average.",
+     "alt": "Hypothetical bar chart of requests per minute at time points around a launch, peaking in the first fifteen minutes.",
+     "note": "Hypothetical example showing the shape of load only, not measured data",
+     "unit": "relative load index",
+     "items": [
+      {
+       "label": "One hour before",
+       "value": 10,
+       "tone": "muted"
+      },
+      {
+       "label": "15 minutes before",
+       "value": 30,
+       "tone": "base"
+      },
+      {
+       "label": "First 15 minutes",
+       "value": 100,
+       "tone": "accent"
+      },
+      {
+       "label": "15–60 minutes",
+       "value": 60,
+       "tone": "base"
+      },
+      {
+       "label": "Afternoon",
+       "value": 20,
+       "tone": "muted"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Preparing the infrastructure"
+   },
+   {
+    "type": "p",
+    "text": "Size from peak concurrent users, not total accounts. For a single server that also hosts the database, a commonly suggested starting point is 4 vCPUs, 16 GB of RAM and SSD storage; large projects should move the database to its own server and give it memory first, because that is where most processing time goes. Review rate limits for sign-in and API calls before the event, since a whole agency office sharing one IP can be blocked by mistake; raise them temporarily if needed and record the change so it is reverted afterwards. Move large reports, big exports and scheduled report emails out of the launch window."
+   },
+   {
+    "type": "h2",
+    "text": "Load testing before the event"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Build a test environment with the same configuration and version as production and dummy data at project scale.",
+     "Script real behaviour: sign in, open the grid, filter, hold, refresh, with a realistic read/write mix.",
+     "Ramp virtual users to the expected peak plus a safety margin.",
+     "Test correctness: many virtual users holding the same unit, exactly one succeeds.",
+     "Record 95th-percentile response time, error rate and server resources; fix the bottleneck and run again."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Monitoring on the day"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "95th-percentile API response time and 5xx rate, per minute.",
+     "Requests rejected by rate limits; a spike means password guessing or a shared office IP.",
+     "Health of the database, file store and malware scanner.",
+     "Background job queue and failed jobs.",
+     "A technician on site with a runbook and a direct line to the operations team."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Afterwards, review with numbers: actual versus expected peak, response times, incidents and fixes. That review is the starting point for the next launch."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore handles peak load"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Holds are serialised by the database when requests compete for the same unit; hold quotas per channel and automatic expiry by background job.",
+     "Mandatory Idempotency-Key on business writes and optimistic locking on record versions prevent duplicates and overwrites.",
+     "Two-level rate limiting in Nginx and the application, with configurable sign-in thresholds.",
+     "Prometheus metrics and Grafana dashboards for latency, 5xx errors, rate limiting, jobs and resources, with suggested alert rules such as p95 above 2 seconds or 5xx above 2%.",
+     "The current architecture runs one API instance on one server; horizontal scaling across several API instances needs an additional synchronisation component that is not yet available, so very large projects should scale the server up and separate the database."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Do we need load testing for a project of only a few hundred units?",
+    "a": "At least one simple test, especially many users holding the same unit. Few units can still mean very many concurrent users."
+   },
+   {
+    "q": "A whole agency office is blocked from signing in. What now?",
+    "a": "Usually the per-IP rate limit on a shared address. Operations adjusts the sign-in threshold in configuration after confirming it is not password guessing."
+   },
+   {
+    "q": "Does LandCore add servers automatically when load rises?",
+    "a": "Not currently. It runs one API instance; companies scale the server up, separate the database and move heavy work out of peak hours."
+   }
+  ]
+ }
+}

@@ -1,0 +1,373 @@
+{
+ "key": "ai-hallucination-risk-numbers",
+ "published": "2026-09-24",
+ "topic": "ai-in-real-estate",
+ "cover": "aiEval",
+ "modules": [
+  "analytics",
+  "administration"
+ ],
+ "related": [
+  "ai-reporting-grounded-numbers",
+  "metric-dictionary",
+  "ai-sales-insights"
+ ],
+ "vi": {
+  "slug": "rui-ro-ai-sai-so-lieu-bat-dong-san",
+  "title": "Rủi ro AI sai số liệu: 6 kiểu lỗi và cách kiểm soát từng kiểu",
+  "description": "AI có thể sai số liệu theo nhiều cách: bịa số, nhầm chỉ số, nhầm kỳ, nhầm phạm vi, nhầm đơn vị, tính sai. Nhận diện sáu kiểu lỗi và biện pháp kiểm soát phù hợp.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Khi nói về rủi ro AI “ảo giác”, người ta thường nghĩ đến trường hợp mô hình bịa ra một con số không có trong dữ liệu. Đó là rủi ro có thật, nhưng chỉ là một trong nhiều cách một câu trả lời có số liệu có thể sai. Trong doanh nghiệp bất động sản – nơi “doanh thu” có ba nghĩa khác nhau, số tiền được đọc bằng tỷ và triệu, và một tập đoàn có nhiều pháp nhân – nhiều lỗi nguy hiểm hơn lại đến từ việc AI dùng đúng dữ liệu nhưng hiểu sai."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này phân loại sáu kiểu lỗi số liệu thường gặp khi dùng AI để hỏi đáp dữ liệu kinh doanh, kèm biện pháp kiểm soát cho từng kiểu. Mục tiêu là giúp người dùng và người quản trị biết nên nghi ngờ ở đâu, và nhà cung cấp phần mềm cần chứng minh điều gì."
+   },
+   {
+    "type": "h2",
+    "text": "Sáu kiểu lỗi số liệu"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi kiểu lỗi cần một biện pháp kiểm soát riêng: một số phát hiện được bằng máy, số khác cần định nghĩa nghiệp vụ rõ ràng và thói quen đọc kỹ của người dùng."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "number-error-types",
+     "kind": "matrix",
+     "title": "Sáu kiểu lỗi số liệu của AI và biện pháp kiểm soát",
+     "caption": "Kiểm tra nguồn gốc con số bắt được lỗi bịa số và một phần lỗi tính sai; nhầm chỉ số, kỳ và phạm vi cần định nghĩa và phân quyền.",
+     "alt": "Bảng sáu kiểu lỗi số liệu: bịa số, nhầm chỉ số, nhầm kỳ, nhầm phạm vi, nhầm đơn vị, tính sai, mỗi kiểu kèm ví dụ và biện pháp kiểm soát chính.",
+     "columns": [
+      "Ví dụ",
+      "Kiểm soát chính"
+     ],
+     "rows": [
+      {
+       "label": "Bịa số",
+       "cells": [
+        "Số không có trong dữ liệu",
+        "Kiểm tra nguồn gốc con số"
+       ]
+      },
+      {
+       "label": "Nhầm chỉ số",
+       "cells": [
+        "Doanh số ký thay tiền thu",
+        "Từ điển chỉ số, nhãn loại số"
+       ]
+      },
+      {
+       "label": "Nhầm kỳ",
+       "cells": [
+        "Tháng này hay tháng trước",
+        "Ghi rõ kỳ trong câu trả lời"
+       ]
+      },
+      {
+       "label": "Nhầm phạm vi",
+       "cells": [
+        "Số tập đoàn thay pháp nhân",
+        "Công cụ chạy theo quyền"
+       ]
+      },
+      {
+       "label": "Nhầm đơn vị",
+       "cells": [
+        "Tỷ, triệu, dấu phân cách",
+        "Hiểu định dạng tiếng Việt"
+       ]
+      },
+      {
+       "label": "Tính sai",
+       "cells": [
+        "Trung bình các tỷ lệ",
+        "Chỉ số tính sẵn, đối chiếu"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Lỗi 1: Bịa số"
+   },
+   {
+    "type": "p",
+    "text": "Mô hình trả lời bằng một con số không đến từ bất kỳ kết quả công cụ nào – thường khi công cụ không trả dữ liệu, hoặc khi câu hỏi nằm ngoài phạm vi. Kiểm soát: buộc số liệu phải đến từ công cụ đọc dữ liệu; kiểm tra tự động mọi con số trong câu trả lời có xuất hiện trong kết quả công cụ hay không; cảnh báo rõ ràng cho người đọc khi có số không khớp."
+   },
+   {
+    "type": "h3",
+    "text": "Lỗi 2: Nhầm chỉ số"
+   },
+   {
+    "type": "p",
+    "text": "Người dùng hỏi “doanh thu quý này”, AI trả lời bằng tiền thực thu trong khi người hỏi muốn doanh số ký hợp đồng – hoặc ngược lại. Con số đúng với dữ liệu nhưng sai với câu hỏi. Đây là lỗi phổ biến nhất trong bất động sản vì doanh số ký, tiền thực thu và doanh thu kế toán khác nhau rất nhiều. Kiểm soát: từ điển chỉ số với định nghĩa thống nhất; khi câu hỏi mơ hồ, trình bày rõ chỉ số được dùng kèm nhãn loại số, hoặc trình bày các ứng viên thay vì tự chọn một."
+   },
+   {
+    "type": "h3",
+    "text": "Lỗi 3: Nhầm kỳ"
+   },
+   {
+    "type": "p",
+    "text": "“Tháng này” được hiểu là từ đầu tháng đến hôm nay, hay tháng trọn vẹn gần nhất? “Quý 3” là quý dương lịch hay năm tài chính? AI trả lời bằng một con số của kỳ khác với kỳ người hỏi nghĩ. Kiểm soát: câu trả lời luôn ghi rõ khoảng thời gian đã dùng; ngày hiện tại được cung cấp cho mô hình theo giờ Việt Nam; người dùng được hướng dẫn nêu rõ kỳ khi hỏi."
+   },
+   {
+    "type": "h3",
+    "text": "Lỗi 4: Nhầm phạm vi"
+   },
+   {
+    "type": "p",
+    "text": "Con số của toàn tập đoàn được trình bày như số của một pháp nhân, hoặc số của một dự án được hiểu là số của cả công ty. Nguy hiểm hơn: người hỏi nhận được số liệu của phạm vi mà họ không có quyền xem. Kiểm soát: công cụ đọc dữ liệu chạy theo quyền và phạm vi của người hỏi, kể cả pháp nhân đang chọn; câu trả lời ghi rõ phạm vi; kiểm thử định kỳ các tình huống người dùng cố hỏi số liệu ngoài quyền."
+   },
+   {
+    "type": "h3",
+    "text": "Lỗi 5: Nhầm đơn vị và định dạng"
+   },
+   {
+    "type": "p",
+    "text": "“2,35 tỷ” bị đọc thành 2.350 triệu đúng, nhưng “1,234” có thể là một nghìn hai trăm ba mươi tư hoặc một phẩy hai ba bốn tùy quy ước. Phần trăm có thể bị nhầm giữa 0,355 và 35,5. Kiểm soát: bộ kiểm tra số liệu hiểu định dạng tiếng Việt (tỷ, triệu, nghìn, dấu chấm, dấu phẩy) và chấp nhận sai số làm tròn hợp lý; câu trả lời dùng một quy ước hiển thị nhất quán."
+   },
+   {
+    "type": "h3",
+    "text": "Lỗi 6: Tính sai"
+   },
+   {
+    "type": "p",
+    "text": "Mô hình tự cộng, trừ, chia các con số từ công cụ để ra tỷ lệ hoặc tổng mới – và tính sai, hoặc lấy trung bình các tỷ lệ thay vì tính lại từ tử số và mẫu số. Kiểm soát: ưu tiên công cụ trả về sẵn các chỉ số tính toán đã định nghĩa; số do mô hình tự tính không khớp dữ liệu nguồn sẽ bị kiểm tra gắn cờ; với quyết định quan trọng, người dùng mở báo cáo gốc để đối chiếu."
+   },
+   {
+    "type": "h2",
+    "text": "Nhà cung cấp cần chứng minh điều gì"
+   },
+   {
+    "type": "p",
+    "text": "Khi đánh giá một giải pháp AI cho dữ liệu kinh doanh, doanh nghiệp nên yêu cầu nhà cung cấp chứng minh bằng kết quả kiểm thử chứ không chỉ bằng lời mô tả. Cụ thể: có bộ ca đánh giá cho từng kiểu lỗi ở trên hay không; số tham chiếu trong bộ ca được tính độc lập từ dữ liệu gốc hay lấy lại từ chính hệ thống đang kiểm thử; số ca rò rỉ dữ liệu ngoài quyền và số lần AI làm thay đổi dữ liệu nghiệp vụ trong các lần chạy gần nhất là bao nhiêu; và khi đổi mô hình, kết quả này được chạy lại thế nào. Một nhà cung cấp nghiêm túc sẽ trả lời được các câu hỏi này bằng báo cáo có ngày chạy cụ thể."
+   },
+   {
+    "type": "h2",
+    "text": "Vai trò của người dùng"
+   },
+   {
+    "type": "p",
+    "text": "Không có biện pháp kỹ thuật nào loại bỏ hoàn toàn rủi ro. Người dùng cần thói quen đơn giản: đọc phần nguồn dữ liệu và phạm vi trong câu trả lời, chú ý cảnh báo khi có số không khớp, không dùng số từ trợ lý AI cho văn bản đối ngoại hay quyết định tài chính mà không đối chiếu với báo cáo chính thức. AI là công cụ hỏi nhanh, không phải nguồn số liệu chính thức của doanh nghiệp."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore kiểm soát rủi ro số liệu ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Trợ lý chỉ lấy số liệu qua công cụ đọc chạy dưới quyền và phạm vi pháp nhân của người hỏi; câu trả lời hiển thị nguồn dữ liệu.",
+     "Kiểm tra nguồn gốc con số tất định, hiểu định dạng tiếng Việt; câu trả lời có số không khớp được đánh dấu và hiển thị cảnh báo trong khung trợ lý.",
+     "Bộ đánh giá 119 ca gồm 23 ca số liệu và 22 ca quyền và pháp nhân; số tham chiếu tính độc lập từ dữ liệu gốc; số của pháp nhân khác xuất hiện trong câu trả lời bị tính là sự cố rò rỉ.",
+     "AI chỉ đọc, gợi ý và soạn nháp, không ghi dữ liệu; tầng ngữ nghĩa thống nhất định nghĩa chỉ số cho AI là hướng phát triển, chưa có trong sản phẩm hiện tại."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Kiểm tra nguồn gốc con số có loại bỏ được mọi lỗi không?",
+    "a": "Không. Nó phát hiện số không có trong dữ liệu nguồn, nhưng không phát hiện được việc dùng đúng số cho sai câu hỏi, như nhầm chỉ số hay nhầm kỳ. Cần kết hợp từ điển chỉ số và thói quen đọc nguồn."
+   },
+   {
+    "q": "Lỗi nào phổ biến nhất trong bất động sản?",
+    "a": "Nhầm chỉ số, nhất là giữa doanh số ký, tiền thực thu và doanh thu kế toán, vì cả ba đều có thể được gọi là doanh thu."
+   },
+   {
+    "q": "Có nên dùng số liệu từ trợ lý AI trong báo cáo chính thức?",
+    "a": "Không nên dùng trực tiếp. Hãy đối chiếu với báo cáo chính thức trong hệ thống trước khi đưa vào văn bản đối ngoại hay quyết định tài chính."
+   },
+   {
+    "q": "Làm sao biết AI có trả số ngoài quyền xem?",
+    "a": "Công cụ đọc dữ liệu chạy theo quyền người hỏi, và bộ đánh giá kiểm thử định kỳ các tình huống hỏi số liệu của pháp nhân khác hoặc dữ liệu không được phép."
+   }
+  ]
+ },
+ "en": {
+  "slug": "ai-number-errors-risk-controls",
+  "title": "When AI gets numbers wrong: six error types and their controls",
+  "description": "AI can get figures wrong in many ways: invented numbers, wrong metric, period, scope or unit, and bad arithmetic. Six error types and a control for each.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "When people talk about AI “hallucination”, they usually mean a model inventing a number that is not in the data. That risk is real, but it is only one way an answer with figures can be wrong. In real estate – where “revenue” has three meanings, amounts are read in billions and millions, and a group has many legal entities – the more dangerous errors often come from AI using the right data and misreading it."
+   },
+   {
+    "type": "p",
+    "text": "This article classifies six common number errors when AI answers business-data questions, with a control for each. The aim is to show users and administrators where to be sceptical, and what a software vendor should be able to prove."
+   },
+   {
+    "type": "h2",
+    "text": "Six types of number error"
+   },
+   {
+    "type": "p",
+    "text": "Each error needs its own control: some can be detected by machine, others need clear business definitions and careful reading by users."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "number-error-types",
+     "kind": "matrix",
+     "title": "Six AI number errors and their controls",
+     "caption": "Number grounding catches invented numbers and some arithmetic errors; wrong metric, period and scope need definitions and permissions.",
+     "alt": "Table of six number errors – invented, wrong metric, wrong period, wrong scope, wrong unit, bad arithmetic – each with an example and the main control.",
+     "columns": [
+      "Example",
+      "Main control"
+     ],
+     "rows": [
+      {
+       "label": "Invented number",
+       "cells": [
+        "Figure not in any data",
+        "Number grounding check"
+       ]
+      },
+      {
+       "label": "Wrong metric",
+       "cells": [
+        "Contract value vs cash",
+        "Metric dictionary, labels"
+       ]
+      },
+      {
+       "label": "Wrong period",
+       "cells": [
+        "This month or last month",
+        "State the period used"
+       ]
+      },
+      {
+       "label": "Wrong scope",
+       "cells": [
+        "Group figure for one entity",
+        "Tools run under permissions"
+       ]
+      },
+      {
+       "label": "Wrong unit",
+       "cells": [
+        "Billions, millions, separators",
+        "Vietnamese format parsing"
+       ]
+      },
+      {
+       "label": "Bad arithmetic",
+       "cells": [
+        "Averaging ratios",
+        "Predefined metrics, checks"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Error 1: Invented numbers"
+   },
+   {
+    "type": "p",
+    "text": "The model answers with a figure that comes from no tool result – often when a tool returned nothing or the question is out of scope. Control: force figures to come from data tools; automatically check whether every number in the answer appears in tool results; warn the reader clearly when a number does not match."
+   },
+   {
+    "type": "h3",
+    "text": "Error 2: Wrong metric"
+   },
+   {
+    "type": "p",
+    "text": "A user asks for “revenue this quarter” and gets cash collected when they meant contract value – or the reverse. The number is true to the data but wrong for the question. This is the most common error in real estate because contract value, cash collected and accounting revenue differ so much. Control: a metric dictionary with agreed definitions; for ambiguous questions, state the metric used with its number-type label, or present the candidates instead of picking one."
+   },
+   {
+    "type": "h3",
+    "text": "Error 3: Wrong period"
+   },
+   {
+    "type": "p",
+    "text": "Does “this month” mean month-to-date or the last full month? Is “Q3” calendar or fiscal? The answer covers a different period from the one the user had in mind. Control: answers always state the period used; the model receives today’s date in Vietnam time; users are guided to state the period."
+   },
+   {
+    "type": "h3",
+    "text": "Error 4: Wrong scope"
+   },
+   {
+    "type": "p",
+    "text": "A group-wide figure is presented as one entity’s, or one project’s figure is read as the company’s. Worse, the user receives data from a scope they may not see. Control: data tools run under the asker’s permissions and scope, including the selected legal entity; answers state the scope; regular tests cover users trying to ask for out-of-scope data."
+   },
+   {
+    "type": "h3",
+    "text": "Error 5: Wrong unit or format"
+   },
+   {
+    "type": "p",
+    "text": "“2.35 billion” is correctly 2,350 million, but “1,234” may be one thousand two hundred thirty-four or one point two three four depending on convention. Percentages can be confused between 0.355 and 35.5. Control: a number checker that understands Vietnamese formats (tỷ, triệu, nghìn, dot and comma separators) with reasonable rounding tolerance; one consistent display convention in answers."
+   },
+   {
+    "type": "h3",
+    "text": "Error 6: Bad arithmetic"
+   },
+   {
+    "type": "p",
+    "text": "The model adds, subtracts or divides tool figures to produce a new ratio or total – and gets it wrong, or averages ratios instead of recomputing from numerators and denominators. Control: prefer tools that return defined calculated metrics; model-computed figures that do not match source data are flagged; for important decisions, users open the source report to check."
+   },
+   {
+    "type": "h2",
+    "text": "What a vendor should prove"
+   },
+   {
+    "type": "p",
+    "text": "When evaluating AI for business data, ask the vendor for test results, not descriptions. Is there an evaluation case set for each error type above? Are reference figures computed independently from source data, or taken from the system under test? How many out-of-scope leaks and how many business-data changes by AI occurred in recent runs? How are results re-run when the model changes? A serious vendor answers with dated run reports."
+   },
+   {
+    "type": "h2",
+    "text": "The user’s role"
+   },
+   {
+    "type": "p",
+    "text": "No technical control removes the risk entirely. Users need simple habits: read the data source and scope in the answer, notice warnings about unmatched numbers, and never use AI figures in external documents or financial decisions without checking the official report. AI is a quick-question tool, not the company’s official source of figures."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore controls number risk"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The assistant gets figures only through read tools running under the asker’s permissions and legal-entity scope; answers show their data source.",
+     "A deterministic number-grounding check understands Vietnamese formats; answers with unmatched numbers are flagged and show a warning in the assistant panel.",
+     "The 119-case evaluation set includes 23 number cases and 22 permission and legal-entity cases; reference figures are computed independently from source data, and another entity’s figure appearing in an answer counts as a leak.",
+     "AI only reads, suggests and drafts – it never writes data; a semantic layer unifying metric definitions for AI is a direction of development, not part of the current product."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Does number grounding remove every error?",
+    "a": "No. It catches numbers that are not in the source data, but not the right number used for the wrong question, such as a wrong metric or period. Combine it with a metric dictionary and the habit of reading sources."
+   },
+   {
+    "q": "Which error is most common in real estate?",
+    "a": "Wrong metric – especially between contract value, cash collected and accounting revenue, all of which may be called revenue."
+   },
+   {
+    "q": "Should AI figures go into official reports?",
+    "a": "Not directly. Check them against the official report in the system before using them externally or for financial decisions."
+   },
+   {
+    "q": "How do I know AI never returns out-of-scope figures?",
+    "a": "Data tools run under the asker’s permissions, and the evaluation set regularly tests questions about other entities’ data or data the user may not see."
+   }
+  ]
+ }
+}

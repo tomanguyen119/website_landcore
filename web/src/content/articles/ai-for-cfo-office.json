@@ -1,0 +1,414 @@
+{
+ "key": "ai-for-cfo-office",
+ "published": "2026-10-26",
+ "topic": "ai-in-real-estate",
+ "cover": "cashFlow",
+ "modules": [
+  "finance",
+  "accounting",
+  "investment"
+ ],
+ "related": [
+  "cash-flow-planning-developers",
+  "investment-feasibility-npv-irr",
+  "ai-reporting-grounded-numbers"
+ ],
+ "vi": {
+  "slug": "ai-cho-van-phong-giam-doc-tai-chinh-bat-dong-san",
+  "title": "AI cho văn phòng giám đốc tài chính: hỏi nhanh, số có nguồn",
+  "description": "Giám đốc tài chính và kế toán dùng AI để hỏi nhanh vị thế tiền, công nợ, cân đối thử, ngân sách, phương án đầu tư – số liệu có nguồn, giới hạn rõ ràng.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Văn phòng giám đốc tài chính của một chủ đầu tư bất động sản nhận câu hỏi từ mọi phía: ban điều hành hỏi tiền còn bao nhiêu và đủ chi đến khi nào, ngân hàng hỏi tình hình thu tiền của dự án, giám đốc dự án hỏi ngân sách còn lại, hội đồng quản trị hỏi phương án đầu tư đang thế nào so với lúc duyệt. Mỗi câu hỏi thường cần một chuyên viên mở vài báo cáo, trích số liệu và ghép lại."
+   },
+   {
+    "type": "p",
+    "text": "Trợ lý AI có thể rút ngắn phần tra cứu này, nhưng với tài chính, yêu cầu về độ chính xác và phân quyền cao hơn mọi bộ phận khác. Bài viết này mô tả những việc AI làm được cho văn phòng giám đốc tài chính, những điều kiện cần có và những giới hạn phải giữ."
+   },
+   {
+    "type": "h2",
+    "text": "Năm nhóm câu hỏi phù hợp"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "cfo-questions",
+     "kind": "tree",
+     "title": "Năm nhóm câu hỏi của văn phòng giám đốc tài chính",
+     "caption": "Mỗi nhóm câu hỏi được trả lời từ dữ liệu đã ghi nhận qua công cụ đọc, theo quyền và phạm vi pháp nhân của người hỏi.",
+     "alt": "Sơ đồ cây năm nhóm câu hỏi tài chính: vị thế tiền và phải trả, phải thu, ngân sách và cam kết, phương án đầu tư, sổ cái, mỗi nhóm kèm nguồn dữ liệu.",
+     "root": "Câu hỏi tài chính",
+     "children": [
+      {
+       "label": "Tiền và phải trả",
+       "children": [
+        "Sổ quỹ, tài khoản",
+        "Tuổi nợ phải trả"
+       ]
+      },
+      {
+       "label": "Phải thu",
+       "children": [
+        "Đợt quá hạn",
+        "Nhóm tuổi nợ"
+       ]
+      },
+      {
+       "label": "Ngân sách",
+       "children": [
+        "So với cam kết",
+        "Khoản ngoài ngân sách"
+       ]
+      },
+      {
+       "label": "Đầu tư",
+       "children": [
+        "IRR, vốn đỉnh",
+        "Kịch bản đã duyệt"
+       ]
+      },
+      {
+       "label": "Sổ cái",
+       "children": [
+        "Cân đối thử",
+        "Hoa hồng phải trả"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Vị thế tiền và công nợ phải trả"
+   },
+   {
+    "type": "p",
+    "text": "“Số dư tiền theo tài khoản và pháp nhân hiện là bao nhiêu?”, “Công nợ phải trả nhà cung cấp, nhà thầu quá hạn trên 30 ngày là bao nhiêu?”. Trợ lý đọc từ sổ quỹ, tài khoản ngân hàng và công nợ phải trả đã ghi nhận."
+   },
+   {
+    "type": "h3",
+    "text": "Công nợ phải thu"
+   },
+   {
+    "type": "p",
+    "text": "“Nợ quá hạn của dự án A theo nhóm tuổi nợ?”. Dữ liệu đến từ đợt thanh toán và phiếu thu đã xác nhận, cùng nguồn với dashboard điều hành."
+   },
+   {
+    "type": "h3",
+    "text": "Ngân sách và cam kết"
+   },
+   {
+    "type": "p",
+    "text": "“Mã chi phí nào của dự án B đã vượt ngân sách hoặc có khoản chi ngoài ngân sách?”. Trợ lý đọc so sánh ngân sách với cam kết mua sắm theo phiên bản ngân sách đã duyệt."
+   },
+   {
+    "type": "h3",
+    "text": "Phương án đầu tư"
+   },
+   {
+    "type": "p",
+    "text": "“IRR và vốn đỉnh của phương án đã duyệt so với kịch bản bi quan?”. Trợ lý đọc kết quả phân tích hiệu quả đầu tư đã tính từ lịch dòng tiền người lập nhập, kèm trạng thái duyệt của phương án."
+   },
+   {
+    "type": "h3",
+    "text": "Sổ cái"
+   },
+   {
+    "type": "p",
+    "text": "“Cân đối thử tháng trước của pháp nhân C?”, “Hoa hồng phải trả đại lý theo bảng kê?”. Số liệu chỉ từ bút toán đã ghi sổ và bảng kê đã lập."
+   },
+   {
+    "type": "h2",
+    "text": "Điều kiện để số liệu đáng tin"
+   },
+   {
+    "type": "p",
+    "text": "Với văn phòng giám đốc tài chính, một con số sai có thể dẫn tới quyết định vay vốn hay chi tiền sai. Ba điều kiện cần có trước khi dùng AI cho tài chính:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Số liệu chỉ đến từ công cụ đọc dữ liệu đã ghi nhận, không từ trí nhớ của mô hình; mọi con số trong câu trả lời được kiểm tra đối chiếu với kết quả công cụ.",
+     "Mỗi câu trả lời nêu rõ kỳ, pháp nhân và loại số – thực tế, đã cam kết, kế hoạch hay dự báo.",
+     "Khi chỉ tiêu chưa có nguồn trong hệ thống, trợ lý nói rõ là chưa có, không thay bằng chỉ tiêu khác."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Điều kiện thứ ba đặc biệt quan trọng trong bất động sản. Nếu hệ thống chưa ghi nhận doanh thu kế toán theo bàn giao, giá vốn hay lợi nhuận thực tế, câu hỏi “lợi nhuận quý này” phải nhận được câu trả lời “chưa có nguồn số liệu”, chứ không phải một con số được ghép từ doanh số ký trừ chi phí."
+   },
+   {
+    "type": "h2",
+    "text": "Một ví dụ về câu hỏi mơ hồ"
+   },
+   {
+    "type": "p",
+    "text": "Khi giám đốc điều hành hỏi “quý này thu được bao nhiêu”, câu hỏi có ít nhất hai cách hiểu: tiền thực thu theo hợp đồng, hay tổng tiền đã thu gồm cả phí bảo trì và các khoản thu hộ. Trợ lý tốt không tự chọn một cách hiểu rồi trả lời như thể đó là con số duy nhất. Nó nêu rõ chỉ tiêu đã dùng, hoặc trình bày cả hai kèm định nghĩa ngắn để người hỏi chọn. Văn phòng tài chính nên thống nhất trước các định nghĩa này trong từ điển chỉ số, và đưa thuật ngữ nội bộ vào hướng dẫn của tác tử tài chính."
+   },
+   {
+    "type": "h2",
+    "text": "Phân quyền trong văn phòng tài chính"
+   },
+   {
+    "type": "p",
+    "text": "Không phải ai trong phòng tài chính cũng được xem mọi số liệu. Kế toán pháp nhân A không nên xem số dư tiền của pháp nhân B; chuyên viên công nợ phải thu không nhất thiết xem phương án đầu tư. Trợ lý AI phải tuân theo đúng phân quyền này – công cụ đọc dữ liệu chạy theo quyền, phạm vi dự án và pháp nhân của người hỏi. Những chỉ số được gắn nhãn nhạy cảm về tài chính chỉ hiển thị cho người có quyền tương ứng."
+   },
+   {
+    "type": "h2",
+    "text": "Những việc AI không làm"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Không lập, duyệt hay ghi sổ bút toán; định khoản chỉ theo quy tắc hạch toán doanh nghiệp đã cấu hình.",
+     "Không lập đề nghị thanh toán, không duyệt chi, không chuyển tiền.",
+     "Không tự đề xuất tài khoản kế toán ngoài quy tắc.",
+     "Không tính lại phương án đầu tư hay tự dự báo dòng tiền; chỉ thuật lại kết quả đã tính và giả định đã nhập.",
+     "Không đưa ra ý kiến về thuế hay chuẩn mực kế toán khi doanh nghiệp chưa cấu hình quy tắc."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Dùng AI trong nhịp làm việc của phòng tài chính"
+   },
+   {
+    "type": "p",
+    "text": "Hằng tuần, giám đốc tài chính có thể bắt đầu cuộc họp dòng tiền bằng vài câu hỏi cho trợ lý về vị thế tiền và các khoản lớn sắp phải trả, thay vì chờ chuyên viên tổng hợp. Trước kỳ báo cáo tháng, kế toán trưởng dùng trợ lý để rà nhanh ngân sách vượt và công nợ quá hạn, rồi mới mở báo cáo chi tiết. Số liệu đưa vào báo cáo chính thức vẫn lấy từ báo cáo hệ thống đã chốt, không sao chép từ câu trả lời của trợ lý."
+   },
+   {
+    "type": "h2",
+    "text": "Trợ lý tài chính trên LandCore"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tác tử CFO đọc cân đối thử, tuổi nợ phải thu theo đợt, so sánh ngân sách, phương án và phân tích đầu tư, bảng kê hoa hồng, tài sản, công nợ phải trả và vị thế tiền; tác tử Kế toán đọc cân đối thử, tài sản, công thức và ảnh chụp lần tính.",
+     "Trợ lý tài chính được hướng dẫn chỉ dùng số đã ghi nhận và nói rõ chỉ tiêu nào hệ thống chưa có, như doanh thu ghi nhận, giá vốn, lợi nhuận.",
+     "Mọi công cụ chạy theo quyền và phạm vi pháp nhân của người hỏi; con số được kiểm tra nguồn gốc; mức tối đa là gợi ý, không ghi dữ liệu.",
+     "LandCore chưa có báo cáo tài chính theo chuẩn mực kế toán dựng sẵn và chưa tự động ghi nhận doanh thu theo bàn giao; các số liệu này vẫn lấy từ hệ thống kế toán chính thức."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "AI có trả lời được câu hỏi về lợi nhuận dự án không?",
+    "a": "Chỉ khi hệ thống có nguồn số liệu tương ứng. Nếu doanh thu ghi nhận, giá vốn hay lợi nhuận chưa có trong hệ thống, trợ lý phải nói rõ là chưa có thay vì ghép số."
+   },
+   {
+    "q": "Kế toán pháp nhân này có xem được số của pháp nhân khác qua AI không?",
+    "a": "Không. Công cụ đọc dữ liệu chạy theo quyền và phạm vi pháp nhân của người hỏi."
+   },
+   {
+    "q": "AI có lập bút toán hay duyệt chi được không?",
+    "a": "Không. AI chỉ đọc và gợi ý; lập, duyệt, ghi sổ bút toán và duyệt chi đều do người có thẩm quyền thực hiện."
+   },
+   {
+    "q": "Có dùng số từ trợ lý cho báo cáo hội đồng quản trị được không?",
+    "a": "Không nên dùng trực tiếp. Báo cáo chính thức lấy từ báo cáo hệ thống đã chốt kỳ; trợ lý dùng để tra cứu và rà soát nhanh."
+   }
+  ]
+ },
+ "en": {
+  "slug": "ai-for-cfo-office-real-estate",
+  "title": "AI for the CFO office: quick questions, sourced numbers",
+  "description": "CFOs and accountants use AI to ask about cash position, payables, trial balance, budgets and investment cases – with sourced figures and clear limits.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "A developer’s CFO office fields questions from everywhere: management wants to know how much cash is left and how long it lasts, banks ask about project collections, project directors ask about remaining budget, the board asks how the investment case compares with approval. Each usually needs an analyst to open several reports, extract figures and stitch them together."
+   },
+   {
+    "type": "p",
+    "text": "An AI assistant can shorten that lookup, but in finance the demands on accuracy and permissions are higher than anywhere else. This article describes what AI can do for the CFO office, the conditions it needs and the limits to keep."
+   },
+   {
+    "type": "h2",
+    "text": "Five suitable question groups"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "cfo-questions",
+     "kind": "tree",
+     "title": "Five question groups for the CFO office",
+     "caption": "Each group is answered from recorded data through read tools, under the asker’s permissions and legal-entity scope.",
+     "alt": "Tree of five finance question groups – cash and payables, receivables, budgets and commitments, investment cases and general ledger – each with its data source.",
+     "root": "Finance questions",
+     "children": [
+      {
+       "label": "Cash and payables",
+       "children": [
+        "Cash books, accounts",
+        "Payables ageing"
+       ]
+      },
+      {
+       "label": "Receivables",
+       "children": [
+        "Overdue instalments",
+        "Ageing buckets"
+       ]
+      },
+      {
+       "label": "Budgets",
+       "children": [
+        "Versus commitments",
+        "Off-budget spend"
+       ]
+      },
+      {
+       "label": "Investment",
+       "children": [
+        "IRR, peak funding",
+        "Approved scenarios"
+       ]
+      },
+      {
+       "label": "General ledger",
+       "children": [
+        "Trial balance",
+        "Commission payable"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Cash position and payables"
+   },
+   {
+    "type": "p",
+    "text": "“What is the cash balance by account and legal entity?”, “How much do we owe suppliers and contractors more than 30 days overdue?”. The assistant reads recorded cash books, bank accounts and payables."
+   },
+   {
+    "type": "h3",
+    "text": "Receivables"
+   },
+   {
+    "type": "p",
+    "text": "“Overdue receivables for project A by ageing bucket?”. The data comes from instalments and confirmed receipts – the same source as the executive dashboard."
+   },
+   {
+    "type": "h3",
+    "text": "Budgets and commitments"
+   },
+   {
+    "type": "p",
+    "text": "“Which cost codes in project B are over budget or have off-budget spending?”. The assistant reads budget-versus-commitment comparisons for the approved budget version."
+   },
+   {
+    "type": "h3",
+    "text": "Investment cases"
+   },
+   {
+    "type": "p",
+    "text": "“IRR and peak funding of the approved case versus the pessimistic scenario?”. The assistant reads investment analytics computed from the cash-flow schedules the preparer entered, with the case’s approval status."
+   },
+   {
+    "type": "h3",
+    "text": "General ledger"
+   },
+   {
+    "type": "p",
+    "text": "“Last month’s trial balance for entity C?”, “Agency commission payable per statements?”. Figures come only from posted journals and prepared statements."
+   },
+   {
+    "type": "h2",
+    "text": "Conditions for trustworthy figures"
+   },
+   {
+    "type": "p",
+    "text": "In the CFO office a wrong number can lead to a wrong borrowing or payment decision. Three conditions must hold before using AI in finance:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Figures come only from tools reading recorded data, never from the model’s memory; every number in an answer is checked against tool results.",
+     "Each answer states the period, legal entity and number type – actual, confirmed, plan or forecast.",
+     "When a metric has no source in the system, the assistant says so and does not substitute another metric."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "The third matters especially in real estate. If the system does not yet record accounting revenue at handover, cost of sales or actual profit, “profit this quarter” must get “no data source yet”, not a figure stitched together from contract value minus costs."
+   },
+   {
+    "type": "h2",
+    "text": "An example of an ambiguous question"
+   },
+   {
+    "type": "p",
+    "text": "When the CEO asks “how much did we collect this quarter?”, there are at least two readings: contract cash collected, or all money collected including maintenance fees and pass-through items. A good assistant does not pick one and present it as the only number. It states the metric used, or shows both with short definitions so the asker can choose. Finance should agree these definitions in the metric dictionary and put internal terminology into the finance agent’s instructions."
+   },
+   {
+    "type": "h2",
+    "text": "Permissions inside finance"
+   },
+   {
+    "type": "p",
+    "text": "Not everyone in finance may see everything. Entity A’s accountant should not see entity B’s cash; a receivables officer need not see investment cases. The assistant must follow these permissions – tools run under the asker’s permissions, project scope and legal entity, and metrics labelled financially sensitive appear only to those with the matching right."
+   },
+   {
+    "type": "h2",
+    "text": "What AI does not do"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "It does not prepare, approve or post journals; postings follow only the company’s configured posting rules.",
+     "It does not raise payment requests, approve spending or move money.",
+     "It does not propose accounts outside the rules.",
+     "It does not recompute investment cases or forecast cash flow; it restates computed results and entered assumptions.",
+     "It gives no tax or accounting-standard opinions where the company has not configured rules."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "AI in the finance team’s rhythm"
+   },
+   {
+    "type": "p",
+    "text": "Each week the CFO can open the cash meeting with a few questions to the assistant about cash position and large upcoming payments, instead of waiting for an analyst’s summary. Before month-end reporting, the chief accountant uses it to scan budget overruns and overdue debt before opening detailed reports. Figures in official reports still come from closed system reports, not copied from assistant answers."
+   },
+   {
+    "type": "h2",
+    "text": "The finance assistant in LandCore"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The CFO agent reads the trial balance, instalment ageing, budget comparisons, investment cases and analytics, commission statements, assets, payables and cash position; the Accounting agent reads the trial balance, assets, formulas and calculation snapshots.",
+     "The finance assistant is instructed to use only recorded figures and to say which metrics the system does not yet have, such as recognised revenue, cost of sales and profit.",
+     "All tools run under the asker’s permissions and legal-entity scope; numbers are grounding-checked; the maximum level is suggest, with no data writes.",
+     "LandCore does not yet provide statutory financial statements or automatic revenue recognition at handover; those figures still come from the official accounting system."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can AI answer questions about project profit?",
+    "a": "Only if the system has the matching data source. If recognised revenue, cost of sales or profit are not in the system, the assistant must say so rather than stitch figures together."
+   },
+   {
+    "q": "Can one entity’s accountant see another entity’s figures through AI?",
+    "a": "No. Read tools run under the asker’s permissions and legal-entity scope."
+   },
+   {
+    "q": "Can AI post journals or approve payments?",
+    "a": "No. AI only reads and suggests; preparing, approving and posting journals and approving payments are done by authorised people."
+   },
+   {
+    "q": "Can assistant figures go into board reports?",
+    "a": "Not directly. Official reports use closed system reports; the assistant is for lookups and quick reviews."
+   }
+  ]
+ }
+}

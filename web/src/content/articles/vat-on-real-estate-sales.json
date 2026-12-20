@@ -1,0 +1,398 @@
+{
+  "key": "vat-on-real-estate-sales",
+  "published": "2026-07-29",
+  "topic": "real-estate-management",
+  "cover": "priceListVersion",
+  "modules": [
+    "pricing",
+    "finance",
+    "accounting"
+  ],
+  "related": [
+    "price-list-versioning",
+    "real-estate-accounting-basics",
+    "land-use-fee-in-price"
+  ],
+  "vi": {
+    "slug": "thue-gtgt-khi-ban-bat-dong-san",
+    "title": "Thuế GTGT khi bán bất động sản: giá tính thuế và cách thể hiện",
+    "description": "Thuế GTGT khi bán bất động sản dưới góc độ vận hành: giá tính thuế trừ giá đất, thể hiện trên bảng giá, báo giá, thuế từng đợt thu và khi chính sách đổi.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Thuế giá trị gia tăng là khoản xuất hiện trên mọi bảng giá, báo giá và hợp đồng mua bán bất động sản của chủ đầu tư, nhưng lại là nguồn sai lệch số liệu thường gặp giữa phòng kinh doanh và phòng kế toán. Kinh doanh báo cho khách một con số “đã gồm VAT”, kế toán tính thuế trên một cơ sở khác vì phải trừ giá đất, và khi khách nhận thông báo thu tiền từng đợt, các con số lại lệch nhau vài đồng do làm tròn."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này nhìn thuế giá trị gia tăng dưới góc độ vận hành bán hàng: giá tính thuế được xác định thế nào, nên thể hiện ra sao trên bảng giá và báo giá, thuế phân bổ vào các đợt thu ra sao, và cách xử lý khi chính sách thuế thay đổi. Bài viết không phải tư vấn thuế; mọi quy tắc cụ thể cần được kế toán thuế và đơn vị tư vấn của doanh nghiệp xác nhận theo văn bản hiện hành."
+      },
+      {
+        "type": "h2",
+        "text": "Giá tính thuế: vì sao không phải toàn bộ giá bán?"
+      },
+      {
+        "type": "p",
+        "text": "Luật Thuế giá trị gia tăng số 48/2024/QH15, có hiệu lực từ ngày 01/7/2025, tiếp tục quy định với hoạt động kinh doanh bất động sản, giá tính thuế là giá chuyển nhượng trừ đi giá đất được trừ để tính thuế. Lý do là chuyển quyền sử dụng đất thuộc đối tượng không chịu thuế giá trị gia tăng, nên phần giá trị đất trong giá bán không bị tính thuế lần nữa."
+      },
+      {
+        "type": "p",
+        "text": "Hệ quả vận hành là mỗi căn cần có hai con số tách biệt: phần giá trị đất được trừ và phần còn lại chịu thuế. Cách xác định giá đất được trừ (theo tiền sử dụng đất, tiền thuê đất đã nộp, phân bổ theo diện tích hay theo quy định cụ thể) phải tuân theo văn bản hướng dẫn và được kế toán thuế chốt trước khi lập bảng giá."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "vat-base",
+          "kind": "stack",
+          "title": "Cấu trúc giá bán một căn và cơ sở tính thuế",
+          "caption": "Minh họa khái niệm. Thuế giá trị gia tăng tính trên giá bán trừ giá đất được trừ; kinh phí bảo trì là khoản riêng theo quy định nhà ở.",
+          "alt": "Sơ đồ bốn lớp: giá bán chưa thuế gồm giá đất được trừ và phần chịu thuế; thuế giá trị gia tăng tính trên phần chịu thuế; kinh phí bảo trì là khoản riêng; tổng giá trị khách thanh toán.",
+          "layers": [
+            {
+              "label": "Giá đất được trừ",
+              "detail": "Không chịu thuế giá trị gia tăng"
+            },
+            {
+              "label": "Phần giá bán chịu thuế",
+              "detail": "Giá bán chưa thuế trừ giá đất được trừ"
+            },
+            {
+              "label": "Thuế giá trị gia tăng",
+              "detail": "Thuế suất áp dụng × phần chịu thuế"
+            },
+            {
+              "label": "Kinh phí bảo trì",
+              "detail": "Khoản riêng theo quy định nhà ở"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Thể hiện thuế trên bảng giá và báo giá"
+      },
+      {
+        "type": "p",
+        "text": "Bảng giá nội bộ nên lưu đầy đủ các thành phần: giá bán chưa thuế, giá đất được trừ, thuế giá trị gia tăng, kinh phí bảo trì (với căn hộ chung cư) và tổng giá trị. Tất cả được tính theo quy tắc thống nhất, không nhập tay từng ô. Bảng giá gửi khách và đại lý có thể rút gọn, nhưng phải nhất quán với bảng nội bộ."
+      },
+      {
+        "type": "h3",
+        "text": "Quy tắc làm tròn"
+      },
+      {
+        "type": "p",
+        "text": "Làm tròn là nguồn chênh lệch nhỏ nhưng gây khó chịu. Doanh nghiệp nên quyết định làm tròn ở bước nào (giá chưa thuế, thuế hay tổng), đến đơn vị nào, và áp dụng giống nhau trên bảng giá, báo giá, hợp đồng và lịch thanh toán. Quy tắc này nên được lưu như một quy tắc nghiệp vụ có phê duyệt, không nằm trong công thức riêng của từng nhân viên."
+      },
+      {
+        "type": "h3",
+        "text": "Chiết khấu và giá tính thuế"
+      },
+      {
+        "type": "p",
+        "text": "Chiết khấu, khuyến mãi có thể làm thay đổi giá tính thuế, tùy cách thể hiện trên hợp đồng và hóa đơn. Với mỗi loại ưu đãi, kế toán thuế cần xác định ưu đãi được trừ vào giá bán trước thuế hay xử lý theo cách khác, và quy tắc đó phải được phản ánh đúng trong công cụ tính báo giá."
+      },
+      {
+        "type": "h2",
+        "text": "Thuế theo từng đợt thu tiền"
+      },
+      {
+        "type": "p",
+        "text": "Với bất động sản bán theo tiến độ, thuế giá trị gia tăng thường được xác định theo từng lần thu tiền theo hợp đồng, nên mỗi đợt trong lịch thanh toán nên hiển thị cả phần trước thuế và phần thuế. Cách phân bổ giá đất được trừ vào từng đợt cũng cần được quy định rõ để tổng các đợt khớp đúng tổng hợp đồng. Hóa đơn được phát hành trên phần mềm hóa đơn điện tử của doanh nghiệp, dựa trên số liệu đợt thu đã được xác nhận."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "vat-installments",
+          "kind": "matrix",
+          "title": "Ví dụ thể hiện thuế trên lịch thanh toán",
+          "caption": "Ví dụ giả định với số tiền đã làm tròn. Mỗi đợt thể hiện phần trước thuế và phần thuế; tổng các đợt khớp tổng hợp đồng.",
+          "alt": "Bảng ví dụ giả định ba đợt thanh toán với cột trước thuế, thuế giá trị gia tăng và tổng; tổng ba đợt khớp giá trị hợp đồng.",
+          "corner": "Đợt",
+          "columns": [
+            "Trước thuế",
+            "Thuế GTGT",
+            "Tổng"
+          ],
+          "rows": [
+            {
+              "label": "Đợt 1",
+              "cells": [
+                "900 triệu",
+                "72 triệu",
+                "972 triệu"
+              ]
+            },
+            {
+              "label": "Đợt 2",
+              "cells": [
+                "1.200 triệu",
+                "96 triệu",
+                "1.296 triệu"
+              ]
+            },
+            {
+              "label": "Đợt 3",
+              "cells": [
+                "900 triệu",
+                "72 triệu",
+                "972 triệu"
+              ]
+            },
+            {
+              "label": "Cộng",
+              "cells": [
+                "3.000 triệu",
+                "240 triệu",
+                "3.240 triệu"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Trong ví dụ giả định trên, thuế 240 triệu đồng tương ứng thuế suất 10% trên phần chịu thuế 2.400 triệu đồng, sau khi trừ 600 triệu đồng giá đất được trừ, và được phân bổ theo tỷ lệ của từng đợt."
+      },
+      {
+        "type": "h2",
+        "text": "Khi chính sách thuế thay đổi"
+      },
+      {
+        "type": "p",
+        "text": "Chính sách thuế có thể thay đổi trong vòng đời một dự án kéo dài nhiều năm. Khi đó, doanh nghiệp cần trả lời ba câu hỏi: hợp đồng đã ký áp dụng thế nào cho các đợt chưa thu; bảng giá đang hiệu lực cần ra phiên bản mới từ ngày nào; báo giá đã gửi nhưng chưa chốt xử lý ra sao. Câu trả lời phụ thuộc quy định chuyển tiếp của văn bản mới và cần được kế toán thuế, pháp chế thống nhất."
+      },
+      {
+        "type": "p",
+        "text": "Về hệ thống, điều quan trọng là thay đổi được thực hiện bằng phiên bản mới có ngày hiệu lực, không sửa đè số liệu cũ. Giao dịch đã chốt giữ nguyên cơ sở tính đã dùng; các đợt cần điều chỉnh được xử lý qua phụ lục có phê duyệt."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai sót thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Bảng giá gửi đại lý ghi “giá đã gồm VAT” nhưng không thống nhất cách trừ giá đất với kế toán.",
+          "Mỗi nhân viên tự làm tròn trên báo giá, dẫn tới lệch vài đồng so với hợp đồng.",
+          "Chiết khấu được trừ sau thuế trên báo giá nhưng trước thuế trên hợp đồng.",
+          "Thay đổi thuế suất bằng cách sửa trực tiếp bảng giá đang dùng, mất dấu giá trị cũ."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ thể hiện thuế như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, bảng giá có phiên bản với thuế giá trị gia tăng, kinh phí bảo trì và làm tròn theo quy tắc doanh nghiệp khai báo, được duyệt và kích hoạt theo ngày hiệu lực. LandCore không cài sẵn thuế suất hay công thức pháp lý: các tham số này là quy tắc nghiệp vụ do doanh nghiệp cấu hình và phê duyệt; thiếu quy tắc thì hệ thống báo chưa cấu hình thay vì tự giả định. Báo giá tính từ bảng giá, chính sách, khuyến mãi, thuế và lịch thanh toán; giá đã chốt được chép vào giao dịch và hợp đồng. Bộ máy công thức có phiên bản, phê duyệt bốn mắt và lưu snapshot từng bước tính. LandCore không phát hành hóa đơn điện tử; hóa đơn được lập trên phần mềm hóa đơn của doanh nghiệp."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Vì sao giá tính thuế giá trị gia tăng khi bán bất động sản không phải toàn bộ giá bán?",
+        "a": "Vì chuyển quyền sử dụng đất không chịu thuế giá trị gia tăng; luật quy định giá tính thuế là giá chuyển nhượng trừ giá đất được trừ. Cách xác định giá đất được trừ cần kế toán thuế xác nhận theo văn bản hướng dẫn."
+      },
+      {
+        "q": "Thuế có cần thể hiện trên từng đợt thanh toán không?",
+        "a": "Nên thể hiện phần trước thuế và phần thuế của từng đợt, vì với bán theo tiến độ, nghĩa vụ thuế thường phát sinh theo từng lần thu tiền theo hợp đồng."
+      },
+      {
+        "q": "Khi thuế suất thay đổi, có sửa bảng giá đang dùng không?",
+        "a": "Không nên sửa đè. Hãy tạo phiên bản bảng giá mới có ngày hiệu lực; xử lý hợp đồng đã ký theo quy định chuyển tiếp do kế toán thuế và pháp chế thống nhất."
+      }
+    ]
+  },
+  "en": {
+    "slug": "vat-on-property-sales-vietnam",
+    "title": "VAT on Property Sales in Vietnam: Taxable Price and Presentation",
+    "description": "VAT on property sales from an operations angle: taxable price net of land value, presentation on price lists and quotes, VAT per installment and policy changes.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Value added tax appears on every price list, quotation and sale contract a developer issues, yet it is a frequent source of mismatches between sales and accounting. Sales quote a \"VAT-inclusive\" figure, accounting computes tax on a different base because land value must be deducted, and when buyers receive installment notices the amounts differ by a few dong because of rounding."
+      },
+      {
+        "type": "p",
+        "text": "This article looks at VAT from a sales operations angle: how the taxable price is set, how to present it on price lists and quotations, how tax is split across installments and how to handle changes in tax policy. It is not tax advice; specific rules should be confirmed by the company's tax accountants and advisers against current regulations."
+      },
+      {
+        "type": "h2",
+        "text": "Taxable price: why not the full sale price?"
+      },
+      {
+        "type": "p",
+        "text": "The Law on Value Added Tax No. 48/2024/QH15, in force from 1 July 2025, keeps the rule that for real estate business the taxable price is the transfer price minus the land value that may be deducted. The reason is that transfers of land use rights are not subject to VAT, so the land component of the price is not taxed again."
+      },
+      {
+        "type": "p",
+        "text": "Operationally, each unit needs two separate figures: the deductible land value and the remainder that is taxable. How deductible land value is determined (from land use fees or land rent paid, allocation by area, or other specific rules) must follow implementing guidance and be fixed by tax accounting before the price list is built."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "vat-base",
+          "kind": "stack",
+          "title": "Price structure of a unit and the VAT base",
+          "caption": "Conceptual illustration. VAT is charged on the sale price minus deductible land value; the maintenance fund is a separate amount under housing rules.",
+          "alt": "Four-layer diagram: sale price before tax made up of deductible land value and taxable part; VAT on the taxable part; maintenance fund as a separate item; total paid by the buyer.",
+          "layers": [
+            {
+              "label": "Deductible land value",
+              "detail": "Not subject to VAT"
+            },
+            {
+              "label": "Taxable part of price",
+              "detail": "Pre-tax price minus deductible land value"
+            },
+            {
+              "label": "VAT",
+              "detail": "Applicable rate × taxable part"
+            },
+            {
+              "label": "Maintenance fund",
+              "detail": "Separate amount under housing rules"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Presenting VAT on price lists and quotations"
+      },
+      {
+        "type": "p",
+        "text": "The internal price list should hold every component: pre-tax price, deductible land value, VAT, maintenance fund (for apartments) and total. All are calculated by one set of rules, never typed cell by cell. Price lists sent to buyers and agencies can be simpler but must match the internal one."
+      },
+      {
+        "type": "h3",
+        "text": "Rounding rules"
+      },
+      {
+        "type": "p",
+        "text": "Rounding causes small but irritating differences. Decide at which step to round (pre-tax price, tax or total), to what unit, and apply it the same way on price lists, quotations, contracts and payment schedules. Keep it as an approved business rule, not inside each employee's own formula."
+      },
+      {
+        "type": "h3",
+        "text": "Discounts and the taxable price"
+      },
+      {
+        "type": "p",
+        "text": "Discounts and promotions may change the taxable price depending on how they appear on the contract and invoice. For each type of incentive, tax accounting should decide whether it reduces the pre-tax price or is handled differently, and the quotation engine must reflect that rule."
+      },
+      {
+        "type": "h2",
+        "text": "VAT per installment"
+      },
+      {
+        "type": "p",
+        "text": "For units sold on a payment schedule, VAT is usually determined at each collection under the contract, so each installment should show both the pre-tax and the tax amount. How deductible land value is spread across installments should also be defined so the installments add up exactly to the contract total. Invoices are issued from the company's e-invoicing software based on confirmed installment data."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "vat-installments",
+          "kind": "matrix",
+          "title": "Example of VAT on a payment schedule",
+          "caption": "Hypothetical example with rounded amounts. Each installment shows its pre-tax and tax parts; installments add up to the contract total.",
+          "alt": "Hypothetical table of three installments with pre-tax, VAT and total columns; the three installments add up to the contract value.",
+          "corner": "Installment",
+          "columns": [
+            "Pre-tax",
+            "VAT",
+            "Total"
+          ],
+          "rows": [
+            {
+              "label": "Installment 1",
+              "cells": [
+                "VND 900m",
+                "VND 72m",
+                "VND 972m"
+              ]
+            },
+            {
+              "label": "Installment 2",
+              "cells": [
+                "VND 1,200m",
+                "VND 96m",
+                "VND 1,296m"
+              ]
+            },
+            {
+              "label": "Installment 3",
+              "cells": [
+                "VND 900m",
+                "VND 72m",
+                "VND 972m"
+              ]
+            },
+            {
+              "label": "Total",
+              "cells": [
+                "VND 3,000m",
+                "VND 240m",
+                "VND 3,240m"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "In this hypothetical example, VAT of VND 240 million is 10% of a taxable part of VND 2,400 million after deducting VND 600 million of land value, spread in proportion to each installment."
+      },
+      {
+        "type": "h2",
+        "text": "When tax policy changes"
+      },
+      {
+        "type": "p",
+        "text": "Tax policy can change during a project that runs for years. The company then needs to answer three questions: how signed contracts are treated for installments not yet collected; from what date the active price list needs a new version; and how quotations sent but not yet accepted are handled. The answers depend on the transitional rules of the new regulation and should be agreed by tax accounting and legal."
+      },
+      {
+        "type": "p",
+        "text": "In the system, the key is to make changes through a new version with an effective date rather than overwriting old figures. Closed deals keep the basis they used; installments that need adjustment are handled through an approved addendum."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Agency price lists say \"VAT included\" without agreeing the land deduction with accounting.",
+          "Each salesperson rounds on their own quotations, creating small differences from the contract.",
+          "Discounts deducted after tax on the quotation but before tax on the contract.",
+          "Changing the tax rate by editing the live price list, losing the old values."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore helps present VAT"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, price lists are versioned with VAT, maintenance fund and rounding under rules the company declares, approved and activated by effective date. LandCore ships no preset tax rates or legal formulas: these parameters are business rules the company configures and approves, and if a rule is missing the system reports it as not configured instead of assuming a value. Quotations are calculated from the price list, policies, promotions, tax and payment schedule, and the agreed price is copied into the transaction and contract. The formula engine is versioned, approved under four-eyes control and stores a snapshot of each calculation step. LandCore does not issue e-invoices; invoices are produced in the company's invoicing software."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Why isn't VAT on a property sale charged on the full price?",
+        "a": "Because transfers of land use rights are not subject to VAT; the law sets the taxable price as the transfer price minus deductible land value. Tax accounting should confirm how that land value is determined under current guidance."
+      },
+      {
+        "q": "Should VAT be shown on each installment?",
+        "a": "Yes, showing pre-tax and tax parts per installment helps, since for progress-based sales the tax obligation usually arises at each collection under the contract."
+      },
+      {
+        "q": "When the VAT rate changes, should the live price list be edited?",
+        "a": "No. Create a new price list version with an effective date, and treat signed contracts under the transitional rules agreed by tax accounting and legal."
+      }
+    ]
+  }
+}

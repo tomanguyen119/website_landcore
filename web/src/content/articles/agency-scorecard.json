@@ -1,0 +1,444 @@
+{
+ "key": "agency-scorecard",
+ "published": "2026-07-20",
+ "topic": "business-intelligence",
+ "cover": "agencies",
+ "modules": [
+  "brokers",
+  "analytics",
+  "sales"
+ ],
+ "related": [
+  "agency-sales-performance",
+  "agency-contract-allocation",
+  "commission-calculation"
+ ],
+ "vi": {
+  "slug": "the-diem-dai-ly-phan-phoi-bat-dong-san",
+  "title": "Thẻ điểm đại lý phân phối bất động sản: tiêu chí và trọng số",
+  "description": "Cách xây thẻ điểm đại lý bất động sản: chọn tiêu chí, chuẩn hóa để so sánh công bằng, đặt trọng số, xếp hạng theo quý và dùng kết quả để phân bổ giỏ hàng.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Hầu hết chủ đầu tư đều xếp hạng đại lý theo doanh số. Cách làm này đơn giản nhưng có hai hệ quả không mong muốn. Thứ nhất, đại lý lớn luôn đứng đầu dù được phân nhiều hàng nhất và có thể sử dụng giỏ hàng kém hiệu quả. Thứ hai, những hành vi gây tổn hại cho chủ đầu tư – giao dịch hủy nhiều, khách chậm thanh toán, tranh chấp hoa hồng – không xuất hiện trong bảng xếp hạng."
+   },
+   {
+    "type": "p",
+    "text": "Thẻ điểm đại lý (agency scorecard) giải quyết vấn đề này bằng cách đánh giá đại lý trên nhiều tiêu chí đã được chuẩn hóa, có trọng số thống nhất và công bố trước. Bài viết này đi sâu vào cách thiết kế thẻ điểm; phần đánh giá hiệu quả bán hàng theo phễu và ghi nhận doanh số theo sự kiện đã có trong bài riêng về đánh giá đại lý."
+   },
+   {
+    "type": "h2",
+    "text": "Thẻ điểm khác bảng xếp hạng doanh số ở đâu"
+   },
+   {
+    "type": "p",
+    "text": "Bảng xếp hạng doanh số trả lời câu hỏi “ai bán nhiều nhất”. Thẻ điểm trả lời câu hỏi “ai là đối tác tốt nhất để giao hàng tiếp”. Câu hỏi thứ hai bao gồm cả quy mô, hiệu quả sử dụng giỏ hàng, chất lượng giao dịch và mức độ tuân thủ. Vì vậy thẻ điểm là công cụ cho quyết định phân bổ hàng và gia hạn hợp đồng phân phối, không thay thế báo cáo doanh số."
+   },
+   {
+    "type": "h2",
+    "text": "Năm nhóm tiêu chí"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "scorecard-criteria",
+     "kind": "matrix",
+     "title": "Ví dụ thẻ điểm đại lý: tiêu chí, công thức, trọng số",
+     "caption": "Trọng số trong bảng chỉ là ví dụ minh họa; mỗi chủ đầu tư tự đặt theo giai đoạn dự án và công bố cho đại lý từ đầu kỳ.",
+     "alt": "Bảng năm tiêu chí thẻ điểm đại lý gồm quy mô, hiệu quả giỏ hàng, chất lượng giao dịch, tuân thủ và phối hợp, kèm công thức đo và trọng số ví dụ.",
+     "note": "Trọng số ví dụ, không phải khuyến nghị cố định",
+     "columns": [
+      "Đo bằng",
+      "Trọng số ví dụ"
+     ],
+     "rows": [
+      {
+       "label": "Quy mô",
+       "cells": [
+        "Doanh số ký trước VAT",
+        "25%"
+       ]
+      },
+      {
+       "label": "Hiệu quả giỏ hàng",
+       "cells": [
+        "Căn ký / căn được phân",
+        "25%"
+       ]
+      },
+      {
+       "label": "Chất lượng giao dịch",
+       "cells": [
+        "Tỷ lệ hủy, khách quá hạn",
+        "25%"
+       ]
+      },
+      {
+       "label": "Tuân thủ",
+       "cells": [
+        "Số vi phạm có bằng chứng",
+        "15%"
+       ]
+      },
+      {
+       "label": "Phối hợp",
+       "cells": [
+        "Bảng kê không khiếu nại",
+        "10%"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Quy mô"
+   },
+   {
+    "type": "p",
+    "text": "Doanh số ký trong kỳ theo giá trị trước thuế, sau chiết khấu. Đây là tiêu chí duy nhất thuận lợi cho đại lý lớn, nên trọng số không nên quá cao."
+   },
+   {
+    "type": "h3",
+    "text": "Hiệu quả giỏ hàng"
+   },
+   {
+    "type": "p",
+    "text": "Tỷ lệ bán hết của phần hàng được phân: số căn ký trên số căn được giao trong kỳ. Tiêu chí này đưa đại lý nhỏ và lớn về cùng thước đo."
+   },
+   {
+    "type": "h3",
+    "text": "Chất lượng giao dịch"
+   },
+   {
+    "type": "p",
+    "text": "Tỷ lệ hủy sau đặt cọc và sau ký hợp đồng của khách do đại lý mang về, cùng tỷ lệ khách quá hạn thanh toán. Giao dịch hủy khiến chủ đầu tư mất thời gian, mất cơ hội bán cho khách khác và phải xử lý hoàn tiền."
+   },
+   {
+    "type": "h3",
+    "text": "Tuân thủ"
+   },
+   {
+    "type": "p",
+    "text": "Số vi phạm chính sách bán hàng: chào giá sai bảng giá, cam kết ngoài chính sách, giữ chỗ quá hạn mức, hồ sơ khách thiếu. Tiêu chí này cần được ghi nhận có bằng chứng, không dựa trên ấn tượng."
+   },
+   {
+    "type": "h3",
+    "text": "Phối hợp"
+   },
+   {
+    "type": "p",
+    "text": "Tỷ lệ bảng kê hoa hồng được xác nhận không khiếu nại, thời gian phản hồi yêu cầu của chủ đầu tư. Một đại lý bán tốt nhưng thường xuyên khiếu nại bảng kê sai sẽ làm tăng chi phí đối soát."
+   },
+   {
+    "type": "h2",
+    "text": "Chuẩn hóa để so sánh công bằng"
+   },
+   {
+    "type": "p",
+    "text": "Các tiêu chí có đơn vị khác nhau – tỷ đồng, phần trăm, số lần – nên cần đưa về cùng thang điểm trước khi cộng. Hai cách phổ biến:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Thang theo ngưỡng: mỗi tiêu chí có các ngưỡng quy đổi ra điểm 1–5, do ban điều hành công bố đầu kỳ. Dễ hiểu, đại lý tự tính được điểm của mình.",
+     "Thang theo thứ hạng: điểm dựa trên vị trí của đại lý so với các đại lý khác trong cùng dự án. Công bằng khi thị trường biến động, nhưng đại lý khó tự dự đoán."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Dù chọn cách nào, chỉ so sánh đại lý trong cùng dự án hoặc cùng loại sản phẩm, và chỉ chấm các đại lý đã hoạt động đủ một khoảng thời gian tối thiểu. Đại lý mới nhận hàng hai tuần không nên bị xếp cuối vì tỷ lệ bán hết thấp."
+   },
+   {
+    "type": "h2",
+    "text": "Trọng số và chu kỳ chấm điểm"
+   },
+   {
+    "type": "p",
+    "text": "Điểm tổng là tổng điểm từng tiêu chí nhân trọng số. Trọng số phản ánh ưu tiên của chủ đầu tư ở từng giai đoạn: giai đoạn mở bán có thể ưu tiên quy mô và hiệu quả giỏ hàng, giai đoạn thu tiền và bàn giao có thể ưu tiên chất lượng giao dịch."
+   },
+   {
+    "type": "p",
+    "text": "Chấm điểm theo quý là nhịp phù hợp: đủ dài để số liệu ổn định, đủ ngắn để đại lý kịp cải thiện trước kỳ phân bổ sau. Trọng số, ngưỡng và công thức nên được công bố cho đại lý từ đầu kỳ và giữ nguyên trong kỳ; thay đổi giữa kỳ làm mất niềm tin vào thẻ điểm."
+   },
+   {
+    "type": "h2",
+    "text": "Dùng thẻ điểm để ra quyết định"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Phân bổ giỏ hàng kỳ sau: đại lý điểm cao được ưu tiên hàng mới hoặc mở rộng giỏ; đại lý điểm thấp kéo dài có thể bị thu hẹp.",
+     "Hạn mức giữ chỗ: điều chỉnh số căn đại lý được giữ cùng lúc theo điểm chất lượng giao dịch.",
+     "Chính sách hoa hồng: thưởng theo chỉ tiêu có thể gắn thêm điều kiện về tỷ lệ hủy.",
+     "Gia hạn hợp đồng phân phối: điểm thẻ là một đầu vào chính thức, ghi lại trong hồ sơ duyệt."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Thẻ điểm là công cụ hỗ trợ quyết định, không phải công thức tự động. Ban kinh doanh vẫn cần xem xét bối cảnh: đại lý được giao phân khu khó bán, đại lý gặp sự cố nhân sự tạm thời."
+   },
+   {
+    "type": "h2",
+    "text": "Những sai lầm thường gặp"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Quá nhiều tiêu chí khiến không ai hiểu vì sao điểm thay đổi; năm đến bảy tiêu chí là đủ.",
+     "Dùng số liệu tự báo cáo của đại lý thay vì dữ liệu giao dịch.",
+     "Không trừ giao dịch hủy đúng kỳ, khiến đại lý được cộng điểm cho doanh số sau đó bị hủy.",
+     "Không chia sẻ kết quả với đại lý, nên thẻ điểm không tạo ra thay đổi hành vi."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ thẻ điểm đại lý ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Đối tác đại lý được kích hoạt có kiểm soát bốn mắt; hợp đồng phân phối duyệt qua quy trình, giỏ căn hoặc phân khu được phân cho từng đại lý, giữ chỗ kênh đại lý có hạn mức.",
+     "Doanh số đại lý ghi theo sự kiện, giao dịch hủy ghi âm vào kỳ hủy; Report Studio có bộ dữ liệu doanh số đại lý và dòng hoa hồng để tính các tiêu chí.",
+     "Chính sách hoa hồng cấu hình được (phần trăm, cố định, bậc thang, thưởng chỉ tiêu, thu hồi khi hủy); đại lý xác nhận hoặc khiếu nại bảng kê trên cổng đại lý.",
+     "Thẻ điểm tổng hợp với trọng số do doanh nghiệp tự dựng bằng chỉ số tính toán trong Report Studio hoặc bảng tính từ dữ liệu xuất; LandCore không chấm điểm đại lý tự động."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Thẻ điểm đại lý nên có bao nhiêu tiêu chí?",
+    "a": "Năm đến bảy tiêu chí là đủ. Quá nhiều tiêu chí làm đại lý và quản lý khó hiểu vì sao điểm thay đổi."
+   },
+   {
+    "q": "Làm sao so sánh công bằng giữa đại lý lớn và nhỏ?",
+    "a": "Dùng tiêu chí hiệu quả như tỷ lệ bán hết của giỏ hàng được phân và tỷ lệ hủy, chuẩn hóa về cùng thang điểm và chỉ so sánh trong cùng dự án."
+   },
+   {
+    "q": "Bao lâu nên chấm điểm một lần?",
+    "a": "Theo quý là phổ biến: đủ dài để số liệu ổn định, đủ ngắn để đại lý cải thiện trước kỳ phân bổ hàng tiếp theo."
+   },
+   {
+    "q": "Có nên công bố trọng số cho đại lý?",
+    "a": "Có. Công bố tiêu chí, ngưỡng và trọng số từ đầu kỳ giúp đại lý hiểu kỳ vọng và tăng niềm tin vào kết quả."
+   }
+  ]
+ },
+ "en": {
+  "slug": "real-estate-agency-scorecard",
+  "title": "Real estate agency scorecards: criteria, scaling and weights",
+  "description": "How to build a real estate agency scorecard: choose criteria, normalise for fair comparison, set weights, score quarterly and use it to allocate stock.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Most developers rank agencies by sales. It is simple, but it has two side effects. Large agencies always come first even when they receive the most stock and use it poorly. And behaviour that hurts the developer – frequent cancellations, late-paying buyers, commission disputes – never shows in the ranking."
+   },
+   {
+    "type": "p",
+    "text": "An agency scorecard fixes this by rating agencies on several normalised criteria with agreed weights published in advance. This article focuses on scorecard design; funnel-based sales evaluation and event-based sales recognition are covered in our separate article on agency performance."
+   },
+   {
+    "type": "h2",
+    "text": "How a scorecard differs from a sales ranking"
+   },
+   {
+    "type": "p",
+    "text": "A sales ranking answers “who sold most?”. A scorecard answers “who is the best partner to give more stock to?” – covering scale, allocation efficiency, deal quality and compliance. It is a tool for allocation and contract-renewal decisions, not a replacement for sales reports."
+   },
+   {
+    "type": "h2",
+    "text": "Five groups of criteria"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "scorecard-criteria",
+     "kind": "matrix",
+     "title": "Example agency scorecard: criteria, measures, weights",
+     "caption": "Weights are illustrative only; each developer sets its own by project phase and publishes them to agencies at the start of the period.",
+     "alt": "Table of five agency scorecard criteria – scale, allocation efficiency, deal quality, compliance and cooperation – with how each is measured and an example weight.",
+     "note": "Example weights, not a fixed recommendation",
+     "columns": [
+      "Measured by",
+      "Example weight"
+     ],
+     "rows": [
+      {
+       "label": "Scale",
+       "cells": [
+        "Contract value before VAT",
+        "25%"
+       ]
+      },
+      {
+       "label": "Allocation efficiency",
+       "cells": [
+        "Units signed / allocated",
+        "25%"
+       ]
+      },
+      {
+       "label": "Deal quality",
+       "cells": [
+        "Cancellations, overdue buyers",
+        "25%"
+       ]
+      },
+      {
+       "label": "Compliance",
+       "cells": [
+        "Evidenced policy breaches",
+        "15%"
+       ]
+      },
+      {
+       "label": "Cooperation",
+       "cells": [
+        "Undisputed statements",
+        "10%"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Scale"
+   },
+   {
+    "type": "p",
+    "text": "Contract value signed in the period, before VAT and net of discounts. It is the only criterion that favours large agencies, so its weight should not be too high."
+   },
+   {
+    "type": "h3",
+    "text": "Allocation efficiency"
+   },
+   {
+    "type": "p",
+    "text": "Sell-through of allocated stock: units signed over units allocated in the period. It puts small and large agencies on the same footing."
+   },
+   {
+    "type": "h3",
+    "text": "Deal quality"
+   },
+   {
+    "type": "p",
+    "text": "Cancellation rates after deposit and after contract for the agency’s buyers, plus the share of its buyers overdue on payments. Cancellations cost the developer time, lost opportunities and refund work."
+   },
+   {
+    "type": "h3",
+    "text": "Compliance"
+   },
+   {
+    "type": "p",
+    "text": "Sales-policy breaches: quoting off the price list, promises outside policy, holds over the limit, incomplete buyer files. Record these with evidence, not impressions."
+   },
+   {
+    "type": "h3",
+    "text": "Cooperation"
+   },
+   {
+    "type": "p",
+    "text": "Share of commission statements confirmed without dispute and response time to developer requests. An agency that sells well but often disputes statements raises reconciliation costs."
+   },
+   {
+    "type": "h2",
+    "text": "Normalising for fair comparison"
+   },
+   {
+    "type": "p",
+    "text": "Criteria come in different units – billions of dong, percentages, counts – so convert them to one scale before adding. Two common methods:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Threshold scales: each criterion has thresholds mapped to 1–5 points, published at the start of the period. Easy to understand; agencies can compute their own score.",
+     "Rank scales: points based on an agency’s position among peers in the same project. Fair when the market moves, but harder for agencies to predict."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Either way, compare agencies only within the same project or product type, and only score agencies active for a minimum period. An agency two weeks into its allocation should not rank last for low sell-through."
+   },
+   {
+    "type": "h2",
+    "text": "Weights and scoring cycle"
+   },
+   {
+    "type": "p",
+    "text": "The total score is the sum of criterion scores times weights. Weights reflect the developer’s priorities by phase: launch may favour scale and allocation efficiency; collection and handover phases may favour deal quality."
+   },
+   {
+    "type": "p",
+    "text": "Quarterly scoring works well: long enough for stable data, short enough for agencies to improve before the next allocation. Publish weights, thresholds and formulas at the start and keep them fixed during the period; mid-period changes destroy trust."
+   },
+   {
+    "type": "h2",
+    "text": "Using the scorecard to decide"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Next allocation: high scorers get priority on new stock or larger allocations; persistent low scorers may be reduced.",
+     "Hold limits: adjust how many units an agency may hold at once based on deal quality.",
+     "Commission policy: target bonuses can carry a cancellation-rate condition.",
+     "Distribution contract renewal: the score is a formal input, recorded in the approval file."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "The scorecard supports decisions; it is not an automatic formula. Management still weighs context, such as an agency assigned a hard-to-sell subdivision or a temporary staffing problem."
+   },
+   {
+    "type": "h2",
+    "text": "Common mistakes"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Too many criteria, so nobody understands why scores move; five to seven are enough.",
+     "Using agency self-reported figures instead of transaction data.",
+     "Not booking cancellations in the right period, so agencies keep credit for sales later cancelled.",
+     "Not sharing results with agencies, so the scorecard changes no behaviour."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports agency scorecards"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Agency partners are activated under four-eyes control; distribution contracts are approved through workflow, units or subdivisions are allocated per agency and agency holds have limits.",
+     "Agency sales are event-based with cancellations booked negatively in the cancellation period; Report Studio provides agency-sales and commission-line datasets to compute criteria.",
+     "Commission policies are configurable (percentage, fixed, tiered, target bonus, clawback on cancellation); agencies confirm or dispute statements in the agency portal.",
+     "The weighted total score is built by each company with calculated metrics in Report Studio or a spreadsheet from exported data; LandCore does not score agencies automatically."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many criteria should an agency scorecard have?",
+    "a": "Five to seven. More makes it hard for agencies and managers to understand why scores change."
+   },
+   {
+    "q": "How do I compare large and small agencies fairly?",
+    "a": "Use efficiency criteria such as sell-through of allocated stock and cancellation rate, normalise to one scale and compare only within the same project."
+   },
+   {
+    "q": "How often should agencies be scored?",
+    "a": "Quarterly is common: long enough for stable data, short enough to improve before the next allocation."
+   },
+   {
+    "q": "Should weights be shared with agencies?",
+    "a": "Yes. Publishing criteria, thresholds and weights at the start of the period sets expectations and builds trust in the result."
+   }
+  ]
+ }
+}

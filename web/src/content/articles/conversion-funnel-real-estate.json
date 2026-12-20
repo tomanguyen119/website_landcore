@@ -1,0 +1,354 @@
+{
+ "key": "conversion-funnel-real-estate",
+ "published": "2026-07-12",
+ "topic": "business-intelligence",
+ "cover": "leads",
+ "modules": [
+  "crm",
+  "sales",
+  "marketing"
+ ],
+ "related": [
+  "lead-management-sla",
+  "marketing-campaign-cpl",
+  "customer-journey-real-estate"
+ ],
+ "vi": {
+  "slug": "pheu-chuyen-doi-bat-dong-san-cohort",
+  "title": "Phễu chuyển đổi bất động sản: đo theo cohort hay theo kỳ?",
+  "description": "Phễu chuyển đổi từ lead đến hợp đồng dễ cho số sai nếu trộn cách đo theo kỳ và theo cohort. Định nghĩa từng bước, công thức, cách chẩn đoán điểm rơi rụng.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Phễu chuyển đổi là biểu đồ quen thuộc nhất trong mọi báo cáo kinh doanh bất động sản: bao nhiêu lead, bao nhiêu khách đi xem dự án, bao nhiêu giữ chỗ, bao nhiêu đặt cọc, bao nhiêu ký hợp đồng. Nhưng đằng sau hình phễu gọn gàng đó thường là những tỷ lệ được tính theo các cách khác nhau mà người đọc không biết. Kết quả là tỷ lệ chuyển đổi có lúc vượt 100%, có lúc giảm đột ngột dù đội kinh doanh không làm gì khác."
+   },
+   {
+    "type": "p",
+    "text": "Nguyên nhân phổ biến nhất là trộn hai cách đo: theo kỳ và theo cohort. Bài viết này giải thích sự khác nhau, khi nào dùng cách nào và cách đọc phễu để tìm đúng điểm rơi rụng."
+   },
+   {
+    "type": "h2",
+    "text": "Các bước của phễu bất động sản"
+   },
+   {
+    "type": "p",
+    "text": "Một phễu đầy đủ cho chủ đầu tư hoặc sàn phân phối thường có sáu bước. Mỗi bước cần một sự kiện có ngày rõ ràng trong hệ thống, nếu không sẽ không đo được."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "funnel-steps",
+     "kind": "flow",
+     "title": "Sáu bước của phễu chuyển đổi bất động sản",
+     "caption": "Mỗi bước cần một sự kiện có ngày trong hệ thống. Hai bước đầu thuộc CRM, bốn bước sau thuộc giao dịch bán hàng.",
+     "alt": "Lưu đồ sáu bước: lead mới không trùng, đã liên hệ, tham quan dự án, giữ chỗ, đặt cọc và ký hợp đồng mua bán, mỗi bước kèm sự kiện ghi nhận.",
+     "highlight": 4,
+     "steps": [
+      {
+       "label": "Lead mới",
+       "detail": "Không tính lead trùng"
+      },
+      {
+       "label": "Đã liên hệ",
+       "detail": "Hoạt động gọi, nhắn, gặp đầu tiên"
+      },
+      {
+       "label": "Tham quan dự án",
+       "detail": "Hoạt động tham quan đã thực hiện"
+      },
+      {
+       "label": "Giữ chỗ",
+       "detail": "Lượt giữ chỗ được tạo"
+      },
+      {
+       "label": "Đặt cọc",
+       "detail": "Đã nhận đủ tiền cọc"
+      },
+      {
+       "label": "Ký hợp đồng",
+       "detail": "Hợp đồng mua bán đã ký"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Hai bước đầu thuộc phạm vi CRM và marketing; bốn bước sau thuộc giao dịch. Ranh giới này quan trọng vì dữ liệu thường nằm ở hai nơi: lead và hoạt động chăm sóc ở CRM, giữ chỗ, cọc và hợp đồng ở phân hệ bán hàng. Nếu hai nơi không nối được với nhau qua mã khách hàng, phễu sẽ bị đứt ở giữa."
+   },
+   {
+    "type": "h2",
+    "text": "Đo theo kỳ: nhanh nhưng dễ hiểu sai"
+   },
+   {
+    "type": "p",
+    "text": "Cách đo theo kỳ lấy số sự kiện của bước sau chia cho số sự kiện của bước trước trong cùng một khoảng thời gian. Ví dụ, tỷ lệ giữ chỗ sang đặt cọc của tháng 5 bằng số giao dịch đặt cọc trong tháng 5 chia cho số lượt giữ chỗ tạo trong tháng 5."
+   },
+   {
+    "type": "p",
+    "text": "Ưu điểm của cách này là đơn giản, số liệu của tháng đã qua không đổi. Nhược điểm là tử số và mẫu số không cùng một nhóm khách: nhiều khoản cọc tháng 5 đến từ giữ chỗ tháng 4. Trong tháng mở bán, số giữ chỗ tăng vọt nhưng cọc chưa kịp theo, tỷ lệ giảm; tháng sau, cọc về nhiều mà giữ chỗ mới ít, tỷ lệ tăng vọt, thậm chí trên 100%."
+   },
+   {
+    "type": "p",
+    "text": "Cách đo theo kỳ phù hợp cho các bước ngắn – ví dụ giữ chỗ sang đặt cọc khi thời hạn giữ chỗ chỉ vài ngày – và cho theo dõi vận hành hằng tuần."
+   },
+   {
+    "type": "h2",
+    "text": "Đo theo cohort: chậm nhưng đúng bản chất"
+   },
+   {
+    "type": "p",
+    "text": "Cách đo theo cohort cố định một nhóm đầu vào – ví dụ toàn bộ lead tạo trong tháng 3 – rồi đếm xem bao nhiêu trong nhóm đó đi tới từng bước sau, bất kể việc đó xảy ra vào tháng nào. Tỷ lệ chuyển đổi lead của cohort tháng 3 bằng số lead tháng 3 đã chuyển đổi chia cho số lead mới tháng 3, không tính lead trùng."
+   },
+   {
+    "type": "p",
+    "text": "Cách này trả lời đúng câu hỏi “trong 100 lead, bao nhiêu người mua”, nhưng có một đặc điểm cần nói rõ với người đọc: con số của cohort gần đây chưa “chín” và sẽ còn tăng khi khách quyết định muộn. Vì vậy, khi so sánh các cohort, hãy so ở cùng độ tuổi – ví dụ tỷ lệ sau 60 ngày kể từ khi tạo lead."
+   },
+   {
+    "type": "p",
+    "text": "Cách đo theo cohort phù hợp cho các bước dài, nhất là từ lead đến hợp đồng, và cho đánh giá chất lượng nguồn lead hoặc chiến dịch."
+   },
+   {
+    "type": "h2",
+    "text": "Quy tắc đặt tên để không lẫn lộn"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mỗi tỷ lệ ghi rõ là theo kỳ hay theo cohort ngay trong tên.",
+     "Tỷ lệ cohort ghi kèm độ tuổi quan sát, ví dụ “sau 60 ngày”.",
+     "Lead trùng không tính vào mẫu số; số lead trùng theo dõi riêng như một chỉ số chất lượng dữ liệu.",
+     "Giao dịch hủy không xóa khỏi bước đã đi qua; đếm riêng ở bước hủy để thấy rơi rụng sau cam kết."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Bổ sung thời gian giữa các bước"
+   },
+   {
+    "type": "p",
+    "text": "Tỷ lệ chuyển đổi chỉ cho biết bao nhiêu khách đi tiếp, không cho biết họ đi nhanh hay chậm. Hai chỉ số thời gian nên đặt cạnh phễu là thời gian phản hồi lead – số giờ từ khi lead được tạo đến hoạt động liên hệ đầu tiên – và chu kỳ bán – số ngày từ giữ chỗ đến ký hợp đồng của các giao dịch ký trong kỳ. Khi tỷ lệ không đổi nhưng chu kỳ kéo dài, dòng tiền cọc và tiền đợt một sẽ về chậm hơn kế hoạch dù số căn bán cuối cùng vẫn như dự kiến. Ngược lại, chu kỳ rút ngắn sau một thay đổi chính sách là bằng chứng chính sách đó có tác dụng, ngay cả trước khi tỷ lệ chuyển đổi thay đổi rõ rệt."
+   },
+   {
+    "type": "h2",
+    "text": "Chẩn đoán điểm rơi rụng"
+   },
+   {
+    "type": "p",
+    "text": "Khi phễu cho thấy một bước có tỷ lệ thấp, hãy cắt nhỏ theo các chiều sau trước khi kết luận:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Nguồn lead và chiến dịch: nhiều lead từ một chiến dịch rẻ nhưng không ai đi xem dự án là dấu hiệu lead kém chất lượng, không phải đội kinh doanh yếu.",
+     "Nhân viên hoặc đại lý phụ trách: khác biệt lớn giữa người phụ trách cùng nguồn lead cho thấy vấn đề về kỹ năng hoặc tải công việc.",
+     "Thời gian phản hồi lead đầu tiên: lead được liên hệ chậm thường chuyển đổi kém hơn; đây là lý do cần theo dõi lead chưa liên hệ.",
+     "Lý do mất: nếu lý do được ghi có cấu trúc, phân bổ lý do theo bước sẽ chỉ ra vấn đề về giá, sản phẩm hay pháp lý.",
+     "Sản phẩm và chính sách: tỷ lệ cọc sang ký hợp đồng thấp ở một phân khu có thể do điều kiện thanh toán không phù hợp."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ đo phễu chuyển đổi như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "CRM quản lý lead có chống trùng, gắn nguồn và chiến dịch, ghi hoạt động chăm sóc; dashboard có KPI lead mới và lead chưa liên hệ.",
+     "Giữ chỗ, đặt cọc, ký hợp đồng và hủy được ghi thành sự kiện có ngày; dashboard có tỷ lệ giữ chỗ sang cọc tính theo kỳ.",
+     "Report Studio có bộ dữ liệu lead, sự kiện bán hàng và phễu marketing để dựng phễu theo nguồn, chiến dịch, đại lý; marketing theo dõi chi phí mỗi lead và chi phí mỗi chuyển đổi.",
+     "Mẫu dashboard “Marketing & lead” và “Kinh doanh” là điểm khởi đầu, mỗi người xem số liệu theo quyền của mình."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Vì sao tỷ lệ chuyển đổi có lúc vượt 100%?",
+    "a": "Thường do đo theo kỳ: tử số gồm cả khách từ kỳ trước. Với các bước dài, hãy đo theo cohort để tử số và mẫu số cùng một nhóm khách."
+   },
+   {
+    "q": "Khi nào nên đo theo kỳ?",
+    "a": "Khi bước chuyển ngắn, như giữ chỗ sang đặt cọc trong vài ngày, hoặc khi cần theo dõi vận hành hằng tuần."
+   },
+   {
+    "q": "Tại sao tỷ lệ cohort tháng gần đây thấp?",
+    "a": "Vì cohort chưa đủ thời gian; khách quyết định muộn sẽ làm số tăng dần. Hãy so sánh các cohort ở cùng độ tuổi quan sát."
+   },
+   {
+    "q": "Lead trùng có tính vào phễu không?",
+    "a": "Không tính vào mẫu số chuyển đổi. Số lead trùng nên theo dõi riêng như chỉ số chất lượng dữ liệu và nguồn lead."
+   }
+  ]
+ },
+ "en": {
+  "slug": "real-estate-conversion-funnel-cohort",
+  "title": "Real estate conversion funnels: cohort or period measurement?",
+  "description": "A lead-to-contract funnel gives wrong numbers when period and cohort measures are mixed. Stage definitions, formulas and how to diagnose where deals drop out.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "The conversion funnel is the most familiar chart in real estate sales reporting: leads, site visits, holds, deposits, contracts. Behind the neat shape, though, are ratios calculated in different ways that readers cannot see. Conversion sometimes exceeds 100% or drops suddenly although the sales team did nothing differently."
+   },
+   {
+    "type": "p",
+    "text": "The most common cause is mixing two methods: period and cohort. This article explains the difference, when to use each and how to read the funnel to find the real drop-off."
+   },
+   {
+    "type": "h2",
+    "text": "Funnel stages in real estate"
+   },
+   {
+    "type": "p",
+    "text": "A complete funnel for a developer or distributor usually has six stages. Each needs a dated event in the system, or it cannot be measured."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "funnel-steps",
+     "kind": "flow",
+     "title": "Six stages of a real estate conversion funnel",
+     "caption": "Each stage needs a dated event in the system. The first two belong to CRM, the last four to sales transactions.",
+     "alt": "Six-step flow: new non-duplicate lead, contacted, site visit, hold, deposit and signed sale contract, each with the event that records it.",
+     "highlight": 4,
+     "steps": [
+      {
+       "label": "New lead",
+       "detail": "Duplicates excluded"
+      },
+      {
+       "label": "Contacted",
+       "detail": "First call, message or meeting"
+      },
+      {
+       "label": "Site visit",
+       "detail": "Completed visit activity"
+      },
+      {
+       "label": "Hold",
+       "detail": "Hold created"
+      },
+      {
+       "label": "Deposit",
+       "detail": "Full deposit received"
+      },
+      {
+       "label": "Contract",
+       "detail": "Sale contract signed"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "The first two stages belong to CRM and marketing; the last four to transactions. The boundary matters because the data often lives in two places – leads and activities in CRM, holds, deposits and contracts in sales. If the two are not linked by customer, the funnel breaks in the middle."
+   },
+   {
+    "type": "h2",
+    "text": "Period measurement: quick but easy to misread"
+   },
+   {
+    "type": "p",
+    "text": "Period measurement divides events at the later stage by events at the earlier stage in the same time window. May’s hold-to-deposit rate is deposits in May divided by holds created in May."
+   },
+   {
+    "type": "p",
+    "text": "It is simple and closed months never change. But numerator and denominator are not the same customers: many May deposits come from April holds. In a launch month holds spike before deposits catch up and the ratio falls; the next month deposits arrive while new holds are few, and the ratio jumps – even above 100%."
+   },
+   {
+    "type": "p",
+    "text": "Period measurement suits short stages, such as hold to deposit when holds last only days, and weekly operational tracking."
+   },
+   {
+    "type": "h2",
+    "text": "Cohort measurement: slower but true to the question"
+   },
+   {
+    "type": "p",
+    "text": "Cohort measurement fixes an input group – all leads created in March – and counts how many reach each later stage, whenever that happens. March cohort lead conversion is March leads converted divided by new March leads, excluding duplicates."
+   },
+   {
+    "type": "p",
+    "text": "It answers “out of 100 leads, how many bought?”, but recent cohorts are not yet mature and will rise as late deciders convert. Compare cohorts at the same age, such as conversion after 60 days."
+   },
+   {
+    "type": "p",
+    "text": "Cohorts suit long stages, especially lead to contract, and evaluating lead sources and campaigns."
+   },
+   {
+    "type": "h2",
+    "text": "Naming rules that prevent confusion"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Every ratio says in its name whether it is period or cohort.",
+     "Cohort ratios state the observation age, such as “after 60 days”.",
+     "Duplicate leads stay out of the denominator and are tracked separately as a data-quality metric.",
+     "Cancelled deals are not removed from stages already passed; count them at a separate cancellation stage."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Add time between stages"
+   },
+   {
+    "type": "p",
+    "text": "Conversion says how many customers move on, not how fast. Two time metrics belong next to the funnel: lead response time – hours from lead creation to first contact – and sales cycle – days from hold to signed contract for deals signed in the period. If rates hold steady but the cycle lengthens, deposits and first instalments arrive later than planned even if final unit sales match. A shorter cycle after a policy change is evidence that the policy works, even before conversion visibly moves."
+   },
+   {
+    "type": "h2",
+    "text": "Diagnosing drop-off"
+   },
+   {
+    "type": "p",
+    "text": "When a stage converts poorly, slice it before drawing conclusions:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Lead source and campaign: many cheap leads that never visit signal poor lead quality, not a weak sales team.",
+     "Owner or agency: large differences between owners on the same source point to skills or workload.",
+     "First response time: leads contacted late usually convert worse, which is why uncontacted leads are tracked.",
+     "Loss reason: structured reasons by stage show whether price, product or legal issues dominate.",
+     "Product and policy: low deposit-to-contract conversion in one subdivision may reflect unsuitable payment terms."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports funnel measurement"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "CRM manages leads with duplicate checks, source and campaign tagging and activity logging; the dashboard shows new and uncontacted leads.",
+     "Holds, deposits, contract signings and cancellations are dated events; the dashboard includes the period hold-to-deposit rate.",
+     "Report Studio offers lead, sales-event and marketing-funnel datasets to build funnels by source, campaign and agency; marketing tracks cost per lead and cost per conversion.",
+     "The “Marketing & leads” and “Sales” dashboard templates are a starting point, and every viewer sees numbers within their own permissions."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Why does conversion sometimes exceed 100%?",
+    "a": "Usually because of period measurement: the numerator includes customers from earlier periods. For long stages, measure by cohort so numerator and denominator are the same customers."
+   },
+   {
+    "q": "When should I use period measurement?",
+    "a": "For short stages, such as hold to deposit within days, or for weekly operational tracking."
+   },
+   {
+    "q": "Why are recent cohort rates low?",
+    "a": "The cohort has not had enough time; late deciders will raise the figure. Compare cohorts at the same observation age."
+   },
+   {
+    "q": "Do duplicate leads count in the funnel?",
+    "a": "Not in the conversion denominator. Track duplicates separately as a data-quality and source-quality metric."
+   }
+  ]
+ }
+}

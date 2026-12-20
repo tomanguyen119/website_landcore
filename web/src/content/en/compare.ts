@@ -5,7 +5,7 @@ export const compare: CompareContent = {
   metaTitle: 'Managing real estate in Excel or software? LandCore vs spreadsheets | LandCore',
   metaDescription: 'How far can spreadsheets take a real estate business for inventory, holds, contracts and receivables? An honest comparison of spreadsheets and LandCore, the signs it is time to switch, and a migration path.',
   eyebrow: 'Compare',
-  title: 'LandCore vs spreadsheets: when should a real estate business switch?',
+  title: 'LandCore vs spreadsheets: when is it time to switch?',
   lead: 'Excel and Google Sheets are flexible, familiar and good enough at the start. As projects, agencies and units grow, inventory, holds, contracts and receivables spread across many files start to drift apart and create risk. This page compares both approaches honestly.',
 
   tableTitle: 'Spreadsheets / disconnected tools vs LandCore, task by task',

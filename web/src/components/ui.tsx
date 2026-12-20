@@ -9,6 +9,8 @@ import { track } from '../lib/analytics';
  * LandCore UI primitives (LANDCORE-DESIGN-SYSTEM.md).
  * Section tones: white | offwhite (alias canvas) | cloud | navy (dark, land-grid texture).
  * Buttons: primary (gold) | navy | outline | ghost | white (outline on dark). `accent` is an alias of primary.
+ * `outline`, `ghost` and `link` are context-aware: inside any `.on-dark` surface (dark PageHero, navy Section, CtaBand, footer)
+ * they switch to white text + white ring automatically (index.css `.lc-btn-ctx`), unless wrapped in `.on-light` (white card).
  */
 
 export const Container = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
@@ -60,10 +62,10 @@ const variants: Record<Variant, string> = {
   primary: 'bg-gold-sheen text-navy shadow-gold hover:brightness-[1.06] active:brightness-95',
   accent: 'bg-gold-sheen text-navy shadow-gold hover:brightness-[1.06] active:brightness-95',
   navy: 'bg-navy text-white shadow-sm hover:bg-navy-800',
-  outline: 'bg-white/0 text-navy ring-1 ring-inset ring-navy/20 hover:ring-navy/50 hover:bg-navy-50',
-  ghost: 'text-navy hover:bg-navy-50',
+  outline: 'lc-btn-ctx lc-btn-outline bg-white/0 text-navy ring-1 ring-inset ring-navy/20 hover:ring-navy/50 hover:bg-navy-50',
+  ghost: 'lc-btn-ctx text-navy hover:bg-navy-50',
   white: 'text-white ring-1 ring-inset ring-white/30 hover:bg-white/10 hover:ring-white/60',
-  link: 'text-navy underline-offset-4 hover:underline !px-0 !h-auto',
+  link: 'lc-btn-ctx text-navy underline-offset-4 hover:underline !px-0 !h-auto',
 };
 const sizeCls = { sm: 'h-9 px-4 text-[14px]', md: 'h-11 px-5 text-[15px]', lg: 'h-[52px] px-7 text-[15.5px]' } as const;
 

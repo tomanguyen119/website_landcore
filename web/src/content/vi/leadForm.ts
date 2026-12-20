@@ -38,6 +38,14 @@ export const form = {
     summary: 'Vui lòng kiểm tra các trường được đánh dấu.', network: 'Không gửi được yêu cầu. Vui lòng kiểm tra kết nối và thử lại.',
     rateLimited: 'Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút.', server: 'Hệ thống đang bận. Vui lòng thử lại sau.', invalid: 'Giá trị không hợp lệ.',
   },
+  groups: { contact: 'Thông tin liên hệ', company: 'Doanh nghiệp', needs: 'Nhu cầu' },
+  selectAll: 'Chọn tất cả', clearAll: 'Bỏ chọn', selected: 'đã chọn',
+  nextTitle: 'Sau khi gửi yêu cầu',
+  nextSteps: [
+    { title: 'Nhận mã yêu cầu', text: 'Hệ thống ghi nhận và hiển thị mã yêu cầu ngay sau khi gửi.' },
+    { title: 'Chuyên viên liên hệ', text: 'Chuyên viên LandCore liên hệ để làm rõ quy trình, quy mô và phân hệ quan tâm.' },
+    { title: 'Demo hoặc đề xuất', text: 'Buổi demo trên hệ thống thật, đề xuất lộ trình hoặc báo giá theo đúng phạm vi đã thống nhất.' },
+  ],
   sending: 'Đang gửi…',
   privacyNote: 'Thông tin chỉ dùng để liên hệ tư vấn, được bảo vệ theo quy định về bảo vệ dữ liệu cá nhân và không chia sẻ cho bên thứ ba.',
 };

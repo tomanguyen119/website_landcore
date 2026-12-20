@@ -1,0 +1,433 @@
+{
+ "key": "vendor-selection-rfp-real-estate-software",
+ "published": "2026-09-23",
+ "topic": "real-estate-technology",
+ "cover": "home",
+ "modules": [
+  "administration",
+  "projects",
+  "sales"
+ ],
+ "related": [
+  "choosing-real-estate-software",
+  "erp-implementation-roadmap-real-estate",
+  "real-estate-erp-guide"
+ ],
+ "vi": {
+  "slug": "ho-so-moi-thau-rfp-phan-mem-bat-dong-san",
+  "title": "Lập hồ sơ RFP và chấm điểm nhà cung cấp phần mềm bất động sản",
+  "description": "Chọn nhà cung cấp phần mềm bất động sản bằng hồ sơ RFP: cấu trúc hồ sơ, kịch bản nghiệp vụ, bảng chấm điểm có trọng số, demo theo kịch bản, điều khoản hợp đồng.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 6,
+  "body": [
+   {
+    "type": "p",
+    "text": "Chọn phần mềm quản trị cho một chủ đầu tư bất động sản là quyết định gắn bó nhiều năm, ảnh hưởng đến cách hàng trăm người làm việc mỗi ngày. Vậy mà nhiều doanh nghiệp vẫn chọn sau vài buổi demo do nhà cung cấp tự dẫn dắt, so sánh bằng ấn tượng và báo giá. Kết quả thường là phát hiện khoảng trống lớn ở tháng thứ ba của dự án triển khai."
+   },
+   {
+    "type": "p",
+    "text": "Hồ sơ yêu cầu đề xuất (RFP – Request for Proposal) giúp biến quá trình chọn lựa thành một quy trình có cấu trúc: mọi nhà cung cấp trả lời cùng một bộ câu hỏi, được kiểm chứng bằng cùng kịch bản và được chấm theo cùng một thang điểm. Bài viết này hướng dẫn lập RFP và tổ chức đánh giá cho phần mềm bất động sản."
+   },
+   {
+    "type": "h2",
+    "text": "Quy trình lựa chọn tổng thể"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "rfp-process",
+     "kind": "flow",
+     "title": "Sáu bước lựa chọn nhà cung cấp phần mềm",
+     "caption": "Kịch bản nghiệp vụ được viết trước khi gặp nhà cung cấp và dùng xuyên suốt: trong hồ sơ RFP, trong demo và trong thử nghiệm thực tế.",
+     "alt": "Sơ đồ sáu bước: xác định phạm vi và rủi ro, viết kịch bản nghiệp vụ, phát hành RFP, demo theo kịch bản, thử nghiệm và tham chiếu, đàm phán hợp đồng.",
+     "highlight": 1,
+     "steps": [
+      {
+       "label": "Phạm vi và rủi ro",
+       "detail": "Mục tiêu, phân hệ, ba rủi ro lớn nhất"
+      },
+      {
+       "label": "Kịch bản nghiệp vụ",
+       "detail": "10–15 tình huống thật của doanh nghiệp"
+      },
+      {
+       "label": "Phát hành RFP",
+       "detail": "Cùng câu hỏi, cùng hạn trả lời"
+      },
+      {
+       "label": "Demo theo kịch bản",
+       "detail": "Doanh nghiệp dẫn, không phải nhà cung cấp"
+      },
+      {
+       "label": "Thử nghiệm, tham chiếu",
+       "detail": "Dữ liệu mẫu, kiểm chứng bằng chứng"
+      },
+      {
+       "label": "Hợp đồng",
+       "detail": "Phạm vi, dữ liệu, chuyển đổi, rút lui"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Cấu trúc một hồ sơ RFP"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Giới thiệu doanh nghiệp: mô hình kinh doanh, số pháp nhân, số dự án đang bán và sắp bán, loại sản phẩm, kênh phân phối, số người dùng dự kiến theo nhóm.",
+     "Mục tiêu và phạm vi: các phân hệ cần có ngay, các phân hệ giai đoạn sau, hệ thống hiện có cần giữ hoặc thay.",
+     "Kịch bản nghiệp vụ: mô tả tình huống, yêu cầu nhà cung cấp giải thích cách hệ thống xử lý và trạng thái hiện tại của chức năng.",
+     "Yêu cầu kiểm soát và bảo mật: phân quyền theo pháp nhân và dự án, nguyên tắc bốn mắt, nhật ký, mã hóa dữ liệu cá nhân, xác thực hai lớp.",
+     "Yêu cầu kỹ thuật: mô hình triển khai, cơ sở dữ liệu, sao lưu và khôi phục, tích hợp, xuất dữ liệu.",
+     "Triển khai và hỗ trợ: phương pháp, nhân sự, đào tạo, chuyển đổi dữ liệu, hỗ trợ sau chạy thật.",
+     "Thương mại: cấu trúc chi phí theo các hạng mục, không chỉ tổng giá.",
+     "Thể thức trả lời: mẫu bảng trả lời, hạn nộp, đầu mối hỏi đáp."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Viết kịch bản nghiệp vụ thay cho danh sách tính năng"
+   },
+   {
+    "type": "p",
+    "text": "Danh sách hàng trăm dòng “có quản lý hợp đồng không” chỉ nhận được hàng trăm chữ “có”. Kịch bản thì khác: nó buộc nhà cung cấp chỉ ra cách làm cụ thể. Một kịch bản tốt mô tả tình huống có điều kiện, ngoại lệ và người tham gia, lấy từ thực tế của chính doanh nghiệp."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Hai đại lý cùng giữ chỗ một căn trong cùng một phút vào ngày mở bán.",
+     "Khách đổi từ phương thức trả chậm sang trả nhanh sau khi đã ký hợp đồng; giá và lịch thanh toán thay đổi thế nào, ai duyệt.",
+     "Khách chuyển khoản gộp hai đợt, thiếu một khoản nhỏ; hệ thống phân bổ ra sao.",
+     "Hủy giao dịch đã đặt cọc: hoa hồng đại lý đã ghi nhận được thu hồi thế nào.",
+     "Kế toán trưởng nghỉ phép hai tuần: các phiếu chờ duyệt được xử lý ra sao.",
+     "Một nhân viên chuyển từ công ty dự án A sang công ty dự án B."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Yêu cầu nhà cung cấp gắn trạng thái cho từng câu trả lời: đã có và đang dùng, có một phần, cần tùy biến, hoặc nằm trong lộ trình. Câu trả lời mơ hồ được tính là chưa có."
+   },
+   {
+    "type": "h2",
+    "text": "Bảng chấm điểm"
+   },
+   {
+    "type": "p",
+    "text": "Thống nhất bảng chấm điểm và trọng số trước khi mở hồ sơ trả lời, để tránh điều chỉnh tiêu chí theo nhà cung cấp mình thích. Trọng số phản ánh ưu tiên của doanh nghiệp; mỗi doanh nghiệp sẽ có bộ trọng số khác nhau."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "rfp-scorecard",
+     "kind": "matrix",
+     "title": "Khung bảng chấm điểm nhà cung cấp",
+     "caption": "Ví dụ minh họa: mỗi nhóm tiêu chí được chấm dựa trên bằng chứng cụ thể; trọng số do hội đồng đánh giá thống nhất trước khi mở hồ sơ.",
+     "alt": "Bảng năm nhóm tiêu chí chấm điểm nhà cung cấp gồm nghiệp vụ, kiểm soát, kỹ thuật, triển khai và chi phí, với bằng chứng cần yêu cầu và cách kiểm chứng.",
+     "corner": "Nhóm tiêu chí",
+     "columns": [
+      "Bằng chứng yêu cầu",
+      "Cách kiểm chứng"
+     ],
+     "rows": [
+      {
+       "label": "Nghiệp vụ",
+       "cells": [
+        "Trả lời từng kịch bản",
+        "Demo trên kịch bản"
+       ]
+      },
+      {
+       "label": "Kiểm soát, bảo mật",
+       "cells": [
+        "Tài liệu phân quyền, nhật ký",
+        "Thử tự duyệt, thử đọc chéo"
+       ]
+      },
+      {
+       "label": "Kỹ thuật, dữ liệu",
+       "cells": [
+        "Kiến trúc, sao lưu, xuất dữ liệu",
+        "Xem runbook, diễn tập"
+       ]
+      },
+      {
+       "label": "Triển khai",
+       "cells": [
+        "Kế hoạch, nhân sự, tài liệu",
+        "Gặp đội triển khai thật"
+       ]
+      },
+      {
+       "label": "Chi phí",
+       "cells": [
+        "Bảng chi phí theo hạng mục",
+        "Tính tổng chi phí nhiều năm"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Tổ chức hội đồng đánh giá"
+   },
+   {
+    "type": "p",
+    "text": "Hội đồng nên gồm đại diện kinh doanh, tài chính – kế toán, pháp chế, CNTT và một thành viên ban điều hành làm chủ tịch. Mỗi thành viên chấm độc lập phần thuộc chuyên môn của mình trước khi họp tổng hợp, để tránh ý kiến của người có chức vụ cao nhất chi phối cả hội đồng. Ghi lại lý do của từng điểm số; biên bản này rất hữu ích khi cần giải thích quyết định với hội đồng quản trị hoặc khi đàm phán hợp đồng."
+   },
+   {
+    "type": "h2",
+    "text": "Demo, thử nghiệm và tham chiếu"
+   },
+   {
+    "type": "p",
+    "text": "Trong buổi demo, doanh nghiệp dẫn dắt theo kịch bản, không để nhà cung cấp trình bày slide. Mời người dùng chính của từng bộ phận tham gia và chấm điểm ngay sau phần liên quan. Với hai nhà cung cấp cuối cùng, cân nhắc một đợt thử nghiệm ngắn với dữ liệu mẫu của một dự án: nhập sản phẩm, lập bảng giá, chạy một vòng giữ chỗ đến phiếu thu. Khi liên hệ tham chiếu, hỏi những câu cụ thể: triển khai mất bao lâu so với kế hoạch, điều gì không như kỳ vọng, đội hỗ trợ phản hồi thế nào."
+   },
+   {
+    "type": "h2",
+    "text": "Những điều khoản hợp đồng không nên bỏ qua"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Phạm vi chức năng gắn với danh sách kịch bản và trạng thái đã cam kết, không chỉ tên phân hệ.",
+     "Quyền sở hữu dữ liệu và định dạng xuất toàn bộ dữ liệu khi chấm dứt hợp đồng.",
+     "Mô hình triển khai, nơi đặt dữ liệu, trách nhiệm sao lưu và khôi phục.",
+     "Tiêu chí nghiệm thu từng giai đoạn triển khai.",
+     "Chi phí phát sinh: thêm người dùng, thêm pháp nhân, tùy biến, nâng cấp phiên bản."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore tham gia quy trình đánh giá như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Trạng thái chức năng được công bố rõ: đã có, có một phần, hoặc thuộc lộ trình; những gì chưa có như chữ ký số, kết nối API ngân hàng, SSO được nói thẳng.",
+     "Demo theo kịch bản của doanh nghiệp trên dữ liệu mẫu, gồm giữ chỗ tranh chấp, duyệt chiết khấu, xác nhận phiếu thu bốn mắt.",
+     "Tài liệu hướng dẫn người dùng theo phân hệ, runbook vận hành và danh mục kiểm thử bảo mật theo OWASP ASVS để đội CNTT của doanh nghiệp đánh giá.",
+     "Triển khai được trên máy chủ đám mây hoặc tại chỗ bằng Docker, hoặc Windows Server với IIS và SQL Server; dữ liệu xuất được ra Excel, CSV qua Report Studio có ghi nhật ký."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Nên mời bao nhiêu nhà cung cấp tham gia RFP?",
+    "a": "Thường từ ba đến năm nhà cung cấp cho vòng hồ sơ, rút còn hai hoặc ba cho demo theo kịch bản và một hoặc hai cho thử nghiệm."
+   },
+   {
+    "q": "Có nên chọn nhà cung cấp có giá thấp nhất?",
+    "a": "Chỉ khi so sánh trên cùng phạm vi và tổng chi phí nhiều năm, gồm triển khai, đào tạo, vận hành và thời gian của nhân sự nội bộ. Giá bản quyền thấp không có nghĩa tổng chi phí thấp."
+   },
+   {
+    "q": "Câu trả lời “sẽ có trong phiên bản sau” được chấm thế nào?",
+    "a": "Chấm như chưa có, trừ khi được cam kết trong hợp đồng với thời hạn và tiêu chí nghiệm thu cụ thể."
+   }
+  ]
+ },
+ "en": {
+  "slug": "rfp-vendor-selection-real-estate-software",
+  "title": "Writing an RFP and scoring real estate software vendors",
+  "description": "Selecting real estate software with an RFP: document structure, business scenarios, a weighted scorecard, scenario-led demos and the contract terms to secure.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Choosing management software for a developer is a commitment of many years that shapes how hundreds of people work every day. Yet many companies still decide after a few vendor-led demos, comparing impressions and quotes, and discover major gaps in month three of the implementation."
+   },
+   {
+    "type": "p",
+    "text": "A Request for Proposal (RFP) turns selection into a structured process: every vendor answers the same questions, is tested against the same scenarios and is scored on the same scale. This article explains how to write one and run the evaluation for real estate software."
+   },
+   {
+    "type": "h2",
+    "text": "The overall process"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "rfp-process",
+     "kind": "flow",
+     "title": "Six steps to select a software vendor",
+     "caption": "Business scenarios are written before meeting vendors and used throughout: in the RFP, in demos and in hands-on trials.",
+     "alt": "Six steps: define scope and risks, write business scenarios, issue the RFP, scenario-led demos, trial and references, contract negotiation.",
+     "highlight": 1,
+     "steps": [
+      {
+       "label": "Scope and risks",
+       "detail": "Goals, modules, top three risks"
+      },
+      {
+       "label": "Business scenarios",
+       "detail": "10–15 real situations of your company"
+      },
+      {
+       "label": "Issue the RFP",
+       "detail": "Same questions, same deadline"
+      },
+      {
+       "label": "Scenario-led demo",
+       "detail": "You lead, not the vendor"
+      },
+      {
+       "label": "Trial, references",
+       "detail": "Sample data, evidence checked"
+      },
+      {
+       "label": "Contract",
+       "detail": "Scope, data, migration, exit"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Structure of an RFP"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Company profile: business model, legal entities, projects selling and planned, product types, channels, expected users by group.",
+     "Goals and scope: modules needed now and later, systems to keep or replace.",
+     "Business scenarios, each asking how the system handles it and the current status of the feature.",
+     "Control and security requirements: entity and project scoping, four-eyes, audit trail, personal data encryption, 2FA.",
+     "Technical requirements: deployment, database, backup and restore, integration, data export.",
+     "Implementation and support: method, staff, training, data migration, post-go-live support.",
+     "Commercials: cost broken down by category, not just a total.",
+     "Response format: answer template, deadline, contact for questions."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Scenarios instead of feature lists"
+   },
+   {
+    "type": "p",
+    "text": "A list of hundreds of “do you manage contracts?” lines collects hundreds of “yes” answers. Scenarios force vendors to show how. Good ones come from your own reality: two agencies holding the same unit in the same minute on launch day; a buyer switching from deferred to accelerated payment after signing; a combined transfer for two instalments that is slightly short; cancelling a deposited deal and clawing back agency commission; the chief accountant away for two weeks with approvals pending; an employee moving between project companies. Ask vendors to label each answer as live, partial, needs customisation or roadmap, and score vague answers as not available."
+   },
+   {
+    "type": "h2",
+    "text": "The scorecard"
+   },
+   {
+    "type": "p",
+    "text": "Agree the scorecard and weights before opening responses, so criteria are not bent towards a favourite. Weights reflect your priorities and will differ between companies."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "rfp-scorecard",
+     "kind": "matrix",
+     "title": "A vendor scorecard framework",
+     "caption": "Illustrative example: each criterion group is scored on concrete evidence; weights are agreed by the evaluation panel before responses are opened.",
+     "alt": "Table of five criterion groups: business fit, control and security, technical and data, implementation and cost, with the evidence to request and how to verify it.",
+     "corner": "Criterion group",
+     "columns": [
+      "Evidence to request",
+      "How to verify"
+     ],
+     "rows": [
+      {
+       "label": "Business fit",
+       "cells": [
+        "Answer to each scenario",
+        "Demo on the scenario"
+       ]
+      },
+      {
+       "label": "Control, security",
+       "cells": [
+        "Permission and audit docs",
+        "Try self-approval, cross-reads"
+       ]
+      },
+      {
+       "label": "Technical, data",
+       "cells": [
+        "Architecture, backup, export",
+        "Read runbook, watch a drill"
+       ]
+      },
+      {
+       "label": "Implementation",
+       "cells": [
+        "Plan, staff, documentation",
+        "Meet the actual team"
+       ]
+      },
+      {
+       "label": "Cost",
+       "cells": [
+        "Cost by category",
+        "Multi-year total cost"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "The evaluation panel"
+   },
+   {
+    "type": "p",
+    "text": "Include sales, finance and accounting, legal, IT and an executive as chair. Each member scores their own area independently before the consolidation meeting, so the most senior voice does not steer everyone. Record the reason for every score; the record helps when explaining the decision to the board and during contract negotiation."
+   },
+   {
+    "type": "h2",
+    "text": "Demos, trials and references"
+   },
+   {
+    "type": "p",
+    "text": "In the demo, you lead with your scenarios; no slide decks. Invite key users from each department to score their part immediately. For the final two vendors, consider a short trial with one project's sample data: import units, build a price list, run one cycle from hold to receipt. When calling references, ask specific questions: how long implementation took against plan, what fell short, how support responds."
+   },
+   {
+    "type": "h2",
+    "text": "Contract terms not to skip"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Functional scope tied to the scenario list and committed statuses, not just module names.",
+     "Data ownership and the export format for all data on termination.",
+     "Deployment model, data location and responsibility for backup and restore.",
+     "Acceptance criteria for each implementation phase.",
+     "Additional costs: more users, more legal entities, customisation, upgrades."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore takes part in an evaluation"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Feature status is published plainly as live, partial or roadmap; gaps such as digital signatures, bank API connections and SSO are stated openly.",
+     "Demos follow your scenarios on sample data, including contended holds, discount approval and four-eyes receipt confirmation.",
+     "Module user guides, an operations runbook and an OWASP ASVS security checklist for your IT team to review.",
+     "Deployment on a cloud server or on-premises with Docker, or on Windows Server with IIS and SQL Server; data can be exported to Excel or CSV through Report Studio with every export logged."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many vendors should we invite?",
+    "a": "Usually three to five for the written round, two or three for scenario demos and one or two for a trial."
+   },
+   {
+    "q": "Should we pick the cheapest vendor?",
+    "a": "Only when comparing the same scope and multi-year total cost, including implementation, training, operations and internal staff time. A low licence price does not mean a low total cost."
+   },
+   {
+    "q": "How do we score “coming in the next version”?",
+    "a": "As not available, unless it is committed in the contract with a date and acceptance criteria."
+   }
+  ]
+ }
+}

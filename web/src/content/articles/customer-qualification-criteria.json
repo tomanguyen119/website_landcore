@@ -1,0 +1,461 @@
+{
+  "key": "customer-qualification-criteria",
+  "published": "2026-08-22",
+  "topic": "real-estate-management",
+  "cover": "customerDetail",
+  "modules": [
+    "crm",
+    "sales"
+  ],
+  "related": [
+    "real-estate-crm-guide",
+    "lead-management-sla",
+    "lead-scoring-real-estate"
+  ],
+  "vi": {
+    "slug": "tieu-chi-danh-gia-khach-hang-tiem-nang-bat-dong-san",
+    "title": "Tiêu chí đánh giá khách hàng tiềm năng bất động sản",
+    "description": "Tiêu chí đánh giá khách hàng tiềm năng bất động sản: nhu cầu, khả năng tài chính, thời điểm mua, người quyết định, điều kiện pháp lý và cách ghi nhận trên CRM.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Đội kinh doanh bất động sản luôn có nhiều lead hơn thời gian. Một nhân viên có thể nhận vài chục lead mỗi tuần từ quảng cáo, sự kiện, đại lý và giới thiệu, nhưng chỉ một phần nhỏ trong số đó thật sự có nhu cầu, có khả năng tài chính và sẵn sàng mua trong thời gian dự án đang bán. Nếu không có tiêu chí đánh giá chung, mỗi nhân viên tự phán đoán theo cảm giác: người thì theo đuổi mọi lead, người thì bỏ sớm những khách chỉ cần thêm thông tin."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đề xuất một bộ tiêu chí đánh giá khách hàng tiềm năng phù hợp với đặc thù bất động sản Việt Nam, cách đặt câu hỏi trong buổi tư vấn đầu tiên và cách ghi nhận kết quả để quản lý có thể dùng được."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao cần tiêu chí đánh giá thống nhất?"
+      },
+      {
+        "type": "p",
+        "text": "Đánh giá khách hàng tiềm năng không nhằm loại bỏ khách, mà để phân bổ thời gian đúng chỗ và để mọi người dùng chung một ngôn ngữ. Khi trưởng nhóm hỏi “tuần này có bao nhiêu khách nóng”, câu trả lời phải dựa trên cùng một định nghĩa. Khi lead được chuyển từ nhân viên này sang nhân viên khác, người nhận phải hiểu ngay khách đang ở đâu mà không cần gọi lại từ đầu."
+      },
+      {
+        "type": "p",
+        "text": "Tiêu chí thống nhất còn giúp đo lường. Doanh nghiệp có thể so sánh tỷ lệ khách đạt tiêu chí theo nguồn, theo chiến dịch, theo đại lý, từ đó biết kênh nào mang lại khách chất lượng chứ không chỉ khách nhiều."
+      },
+      {
+        "type": "h2",
+        "text": "Năm nhóm tiêu chí cho khách mua bất động sản"
+      },
+      {
+        "type": "p",
+        "text": "Các khung đánh giá phổ biến trong bán hàng doanh nghiệp như nhu cầu, ngân sách, thẩm quyền, thời điểm có thể áp dụng cho bất động sản, nhưng cần bổ sung những yếu tố đặc thù."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "qualification-tree",
+          "kind": "tree",
+          "title": "Năm nhóm tiêu chí đánh giá khách hàng tiềm năng",
+          "caption": "Mỗi nhóm có vài câu hỏi cụ thể; câu trả lời được ghi thành trường dữ liệu có danh mục, không chỉ là ghi chú tự do.",
+          "alt": "Sơ đồ cây năm nhánh: nhu cầu, khả năng tài chính, thời điểm, người quyết định, điều kiện pháp lý; mỗi nhánh có các câu hỏi con như mục đích mua, nguồn tiền, thời gian dự kiến, đồng sở hữu, quốc tịch.",
+          "root": "Khách hàng tiềm năng",
+          "children": [
+            {
+              "label": "Nhu cầu",
+              "children": [
+                "Mua để ở hay đầu tư",
+                "Loại sản phẩm, diện tích",
+                "Khu vực quan tâm"
+              ]
+            },
+            {
+              "label": "Khả năng tài chính",
+              "children": [
+                "Khoảng ngân sách",
+                "Tiền sẵn có hay vay",
+                "Phù hợp lịch thanh toán"
+              ]
+            },
+            {
+              "label": "Thời điểm",
+              "children": [
+                "Dự kiến mua khi nào",
+                "Đang so sánh dự án khác"
+              ]
+            },
+            {
+              "label": "Người quyết định",
+              "children": [
+                "Ai cùng quyết định",
+                "Đồng sở hữu dự kiến"
+              ]
+            },
+            {
+              "label": "Điều kiện pháp lý",
+              "children": [
+                "Quốc tịch, cư trú",
+                "Đối tượng được mua"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Nhu cầu"
+      },
+      {
+        "type": "p",
+        "text": "Khách mua để ở hay để đầu tư, loại sản phẩm nào, diện tích và số phòng ngủ ra sao, ưu tiên vị trí nào. Sự phù hợp giữa nhu cầu và quỹ căn hiện có là tiêu chí đầu tiên: một khách rất sẵn sàng mua nhưng cần căn bốn phòng ngủ trong khi dự án chỉ còn căn một phòng ngủ thì chưa phải khách tiềm năng của dự án này."
+      },
+      {
+        "type": "h3",
+        "text": "Khả năng tài chính"
+      },
+      {
+        "type": "p",
+        "text": "Không nên hỏi thẳng thu nhập, nhưng có thể hỏi khoảng ngân sách, dự kiến dùng vốn tự có hay vay ngân hàng, và khả năng đáp ứng lịch thanh toán của dự án. Khách cần vay có thể được giới thiệu chương trình liên kết ngân hàng sớm, thay vì phát hiện vướng mắc khi đã đặt cọc."
+      },
+      {
+        "type": "h3",
+        "text": "Thời điểm"
+      },
+      {
+        "type": "p",
+        "text": "Khách dự kiến ra quyết định trong bao lâu, đang so sánh với dự án nào, có sự kiện nào thúc đẩy như kết hôn, con đi học, bán căn cũ. Thời điểm giúp sắp xếp thứ tự chăm sóc và thời gian liên hệ lại."
+      },
+      {
+        "type": "h3",
+        "text": "Người quyết định"
+      },
+      {
+        "type": "p",
+        "text": "Trong bất động sản, người liên hệ đầu tiên thường không phải người quyết định duy nhất. Vợ chồng, cha mẹ, đối tác góp vốn đều có thể tham gia. Biết sớm ai cùng quyết định giúp mời đúng người đến buổi xem nhà mẫu và chuẩn bị thông tin bên mua, đồng sở hữu cho hợp đồng."
+      },
+      {
+        "type": "h3",
+        "text": "Điều kiện pháp lý"
+      },
+      {
+        "type": "p",
+        "text": "Với khách là người nước ngoài hoặc tổ chức, cần xác định sớm khách có thuộc đối tượng được mua loại sản phẩm này hay không, và hạn mức sở hữu còn bao nhiêu. Phát hiện muộn vấn đề này gây mất thời gian cho cả hai bên."
+      },
+      {
+        "type": "h2",
+        "text": "Ghi nhận kết quả đánh giá trên CRM"
+      },
+      {
+        "type": "p",
+        "text": "Câu trả lời nên được ghi thành trường dữ liệu có danh mục: mục đích mua, khoảng ngân sách, hình thức tài chính, thời điểm dự kiến. Ghi chú tự do vẫn cần, nhưng không thể tổng hợp hay lọc được. Một số nguyên tắc ghi nhận:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ghi ngay sau buổi tư vấn, không để đến cuối tuần.",
+          "Phân biệt thông tin khách tự nói và đánh giá của nhân viên.",
+          "Không thu thập thông tin cá nhân vượt quá mục đích tư vấn; với thông tin nhạy cảm, cần có sự đồng ý của khách theo quy định bảo vệ dữ liệu cá nhân.",
+          "Cập nhật khi khách thay đổi nhu cầu, vì đánh giá có giá trị theo thời điểm."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Từ tiêu chí đến hành động"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "qualification-actions",
+          "kind": "matrix",
+          "title": "Ví dụ hành động theo mức đánh giá",
+          "caption": "Ví dụ giả định. Mỗi mức đánh giá đi kèm hành động và nhịp liên hệ cụ thể, để đánh giá có tác dụng thật với công việc hằng ngày.",
+          "alt": "Bảng ví dụ giả định ba mức đánh giá: sẵn sàng, đang cân nhắc, chưa phù hợp, với điều kiện, hành động tiếp theo và nhịp liên hệ.",
+          "corner": "Mức",
+          "columns": [
+            "Điều kiện",
+            "Hành động",
+            "Nhịp liên hệ"
+          ],
+          "rows": [
+            {
+              "label": "Sẵn sàng",
+              "cells": [
+                "Đạt cả năm nhóm",
+                "Mời xem nhà, báo giá",
+                "2–3 ngày"
+              ]
+            },
+            {
+              "label": "Đang cân nhắc",
+              "cells": [
+                "Thiếu thời điểm",
+                "Gửi thông tin chọn lọc",
+                "1–2 tuần"
+              ]
+            },
+            {
+              "label": "Chưa phù hợp",
+              "cells": [
+                "Nhu cầu không khớp",
+                "Ghi lý do, chờ đợt sau",
+                "Theo đợt mở bán"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Khách “chưa phù hợp” không phải khách mất. Nếu lý do là dự án chưa có sản phẩm phù hợp, khách có thể trở thành nguồn khách quý cho đợt mở bán sau hoặc dự án khác của doanh nghiệp, miễn là lý do được ghi nhận rõ."
+      },
+      {
+        "type": "h2",
+        "text": "Đánh giá lại theo thời gian"
+      },
+      {
+        "type": "p",
+        "text": "Đánh giá khách hàng tiềm năng không phải việc làm một lần. Nhu cầu và hoàn cảnh của khách thay đổi: khách được duyệt khoản vay, bán xong căn nhà cũ, hoặc ngược lại gặp khó khăn tài chính. Quỹ căn của dự án cũng thay đổi theo từng tuần. Vì vậy, nên đặt nhịp đánh giá lại cho các nhóm khách, ví dụ khách đang cân nhắc được xem lại sau mỗi lần liên hệ có kết quả, và khách chưa phù hợp được rà soát khi dự án mở đợt mới hoặc khi doanh nghiệp có dự án khác phù hợp."
+      },
+      {
+        "type": "p",
+        "text": "Trưởng nhóm có thể dùng kết quả đánh giá để kèm cặp nhân viên mới: so sánh cách hai nhân viên đánh giá cùng loại khách, xem ai thường xếp khách vào mức sẵn sàng quá sớm và dẫn đến tỷ lệ giữ chỗ thấp. Đây là cách biến bộ tiêu chí thành công cụ đào tạo, không chỉ là thủ tục ghi chép."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ đánh giá khách hàng tiềm năng như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, lead có máy trạng thái, SLA liên hệ và có thể chuyển đổi thành khách hàng và cơ hội; hoạt động tư vấn được ghi với loại và kết quả theo danh mục. Doanh nghiệp có thể bổ sung trường tuỳ chỉnh và danh mục động cho các tiêu chí đánh giá, lọc theo trường tuỳ chỉnh trong danh sách. Thông tin cá nhân của khách được mã hóa, xem đầy đủ cần quyền, xác thực lại và lý do; đồng ý xử lý dữ liệu cá nhân được ghi theo mục đích. Cơ hội đóng thua có lý do hai cấp. Report Studio với bộ dữ liệu lead giúp so sánh chất lượng khách theo nguồn và chiến dịch."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên hỏi thu nhập của khách trong buổi tư vấn đầu tiên không?",
+        "a": "Không nên hỏi trực tiếp. Hãy hỏi khoảng ngân sách, dự kiến dùng vốn tự có hay vay và khả năng theo lịch thanh toán, đủ để đánh giá mà không gây khó chịu."
+      },
+      {
+        "q": "Khách chưa đạt tiêu chí có nên bỏ qua không?",
+        "a": "Không. Hãy ghi rõ lý do và hẹn thời điểm liên hệ lại; khách chưa phù hợp hôm nay có thể phù hợp với đợt mở bán sau hoặc dự án khác."
+      },
+      {
+        "q": "Tiêu chí đánh giá nên ghi dưới dạng nào trên CRM?",
+        "a": "Nên là trường dữ liệu có danh mục để tổng hợp và lọc được, kèm ghi chú tự do cho chi tiết."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-buyer-qualification-criteria",
+    "title": "Real Estate Buyer Qualification Criteria: A Practical Set",
+    "description": "A practical buyer qualification set for real estate: need, financial capacity, timing, decision-makers, legal eligibility, and how to record results in a CRM.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Real estate sales teams always have more leads than time. A salesperson may receive dozens of leads a week from ads, events, agencies and referrals, but only a small share truly have a need, the financial capacity and the readiness to buy while the project is on sale. Without shared criteria, each salesperson judges by instinct: some chase every lead, others drop buyers who just needed more information."
+      },
+      {
+        "type": "p",
+        "text": "This article proposes a qualification set suited to real estate in Vietnam, how to ask the questions in the first consultation and how to record the result so managers can use it."
+      },
+      {
+        "type": "h2",
+        "text": "Why shared criteria matter"
+      },
+      {
+        "type": "p",
+        "text": "Qualification is not about rejecting buyers but about spending time in the right place and giving everyone a common language. When a team lead asks how many hot prospects there are this week, the answer must rest on one definition. When a lead moves from one salesperson to another, the new owner should see at once where the buyer stands."
+      },
+      {
+        "type": "p",
+        "text": "Shared criteria also make measurement possible. The company can compare the share of qualified buyers by source, campaign and agency, and learn which channels bring quality rather than just volume."
+      },
+      {
+        "type": "h2",
+        "text": "Five groups of criteria for property buyers"
+      },
+      {
+        "type": "p",
+        "text": "Common B2B qualification frameworks such as need, budget, authority and timing apply to real estate, but they need property-specific additions."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "qualification-tree",
+          "kind": "tree",
+          "title": "Five groups of buyer qualification criteria",
+          "caption": "Each group has a few specific questions; answers are recorded as fields with fixed lists, not just free-text notes.",
+          "alt": "Tree with five branches: need, financial capacity, timing, decision-makers and legal eligibility, each with sub-questions such as purpose, source of funds, expected timing, co-owners and nationality.",
+          "root": "Qualified prospect",
+          "children": [
+            {
+              "label": "Need",
+              "children": [
+                "Live in or invest",
+                "Product type, size",
+                "Preferred location"
+              ]
+            },
+            {
+              "label": "Financial capacity",
+              "children": [
+                "Budget range",
+                "Own funds or loan",
+                "Fits payment schedule"
+              ]
+            },
+            {
+              "label": "Timing",
+              "children": [
+                "When they plan to buy",
+                "Comparing other projects"
+              ]
+            },
+            {
+              "label": "Decision-makers",
+              "children": [
+                "Who else decides",
+                "Expected co-owners"
+              ]
+            },
+            {
+              "label": "Legal eligibility",
+              "children": [
+                "Nationality, residence",
+                "Eligible to buy"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Need"
+      },
+      {
+        "type": "p",
+        "text": "Is the buyer purchasing to live in or to invest, what product, what size and bedroom count, which location? Fit between need and available stock is the first criterion: a buyer ready to purchase a four-bedroom unit is not a prospect for a project with only one-bedroom units left."
+      },
+      {
+        "type": "h3",
+        "text": "Financial capacity"
+      },
+      {
+        "type": "p",
+        "text": "Avoid asking about income directly; ask about the budget range, whether they will use their own funds or a loan, and whether the project's payment schedule suits them. Buyers who need a loan can be introduced to partner bank programmes early, rather than discovering problems after the deposit."
+      },
+      {
+        "type": "h3",
+        "text": "Timing"
+      },
+      {
+        "type": "p",
+        "text": "When will the buyer decide, which projects are they comparing, and is there a trigger such as marriage, a child starting school or selling a current home? Timing sets the order of follow-up and the next contact date."
+      },
+      {
+        "type": "h3",
+        "text": "Decision-makers"
+      },
+      {
+        "type": "p",
+        "text": "In real estate the first contact is often not the only decision-maker. Spouses, parents or co-investors may be involved. Knowing early who decides helps invite the right people to the show unit and prepare buyer and co-owner details for the contract."
+      },
+      {
+        "type": "h3",
+        "text": "Legal eligibility"
+      },
+      {
+        "type": "p",
+        "text": "For foreign individuals or organisations, establish early whether they are eligible to buy this type of product and how much ownership quota remains. Discovering this late wastes everyone's time."
+      },
+      {
+        "type": "h2",
+        "text": "Recording qualification in the CRM"
+      },
+      {
+        "type": "p",
+        "text": "Answers should be recorded as fields with fixed lists: purpose, budget range, financing, expected timing. Free-text notes still help but cannot be summarised or filtered. Some principles:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Record straight after the consultation, not at the end of the week.",
+          "Separate what the buyer said from the salesperson's assessment.",
+          "Do not collect personal data beyond the consultation purpose; sensitive data needs consent under data protection rules.",
+          "Update when needs change, because qualification is a snapshot in time."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "From criteria to action"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "qualification-actions",
+          "kind": "matrix",
+          "title": "Example actions by qualification level",
+          "caption": "Hypothetical example. Each level has a specific next action and contact rhythm, so qualification actually shapes daily work.",
+          "alt": "Hypothetical table of three levels: ready, considering and not a fit, with conditions, next action and contact rhythm.",
+          "corner": "Level",
+          "columns": [
+            "Condition",
+            "Action",
+            "Contact rhythm"
+          ],
+          "rows": [
+            {
+              "label": "Ready",
+              "cells": [
+                "Meets all five groups",
+                "Show unit, quotation",
+                "2–3 days"
+              ]
+            },
+            {
+              "label": "Considering",
+              "cells": [
+                "Timing unclear",
+                "Send selected information",
+                "1–2 weeks"
+              ]
+            },
+            {
+              "label": "Not a fit",
+              "cells": [
+                "Need does not match",
+                "Record reason, wait",
+                "Next release"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "A buyer who is \"not a fit\" is not a lost buyer. If the reason is that the project has no suitable product yet, they may become a valuable prospect for the next release or another project, provided the reason is recorded clearly."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports buyer qualification"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, leads have a status lifecycle and contact SLA and can be converted into customers and opportunities; consultations are logged as activities with types and outcomes from lists. Companies can add custom fields and dynamic lists for qualification criteria and filter lists by custom fields. Customer personal data is encrypted, and full view requires permission, re-authentication and a reason; consent to data processing is recorded by purpose. Lost opportunities carry two-level loss reasons. Report Studio's leads dataset helps compare prospect quality by source and campaign."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should salespeople ask about income in the first meeting?",
+        "a": "Not directly. Ask about budget range, own funds or loan, and fit with the payment schedule; that is enough to qualify without discomfort."
+      },
+      {
+        "q": "Should unqualified buyers be dropped?",
+        "a": "No. Record the reason and a date to follow up; a buyer who is not a fit today may suit a later release or another project."
+      },
+      {
+        "q": "How should criteria be stored in a CRM?",
+        "a": "As fields with fixed lists so they can be summarised and filtered, with free-text notes for detail."
+      }
+    ]
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "key": "lead-sources-real-estate",
+  "published": "2026-08-30",
+  "topic": "real-estate-management",
+  "cover": "leads",
+  "modules": [
+    "crm",
+    "marketing",
+    "analytics"
+  ],
+  "related": [
+    "marketing-campaign-cpl",
+    "lead-management-sla",
+    "customer-qualification-criteria"
+  ],
+  "vi": {
+    "slug": "nguon-lead-bat-dong-san-phan-loai-do-chat-luong",
+    "title": "Nguồn lead bất động sản: phân loại, gắn nguồn và đo chất lượng",
+    "description": "Quản lý nguồn lead bất động sản: danh mục nguồn hai cấp, gắn nguồn ngay khi tạo lead, xử lý lead trùng nhiều nguồn và đo chất lượng theo nguồn thay vì số lượng.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Hỏi một phòng kinh doanh bất động sản “khách mua căn tháng này đến từ đâu”, câu trả lời thường là một bức tranh mờ: một phần từ quảng cáo mạng xã hội, một phần từ sự kiện, một phần “khách quen giới thiệu”, phần còn lại không rõ. Khi nguồn lead không được ghi nhận nhất quán, doanh nghiệp không biết nên tăng ngân sách cho kênh nào, cắt kênh nào, và đại lý nào thật sự mang khách đến."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tập trung vào một câu hỏi tưởng đơn giản: làm sao để mỗi lead có một nguồn đúng, và dùng dữ liệu nguồn để đánh giá chất lượng kênh. Chi phí trên mỗi lead và hiệu quả từng chiến dịch được bàn trong bài viết riêng về đo hiệu quả marketing."
+      },
+      {
+        "type": "h2",
+        "text": "Nguồn lead khác chiến dịch như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Nguồn trả lời câu hỏi khách đến qua kênh nào: website, mạng xã hội, công cụ tìm kiếm, sự kiện, hotline, đại lý, giới thiệu. Chiến dịch trả lời câu hỏi khách đến nhờ hoạt động marketing cụ thể nào: chiến dịch mở bán tòa B tháng 9, chương trình khách hàng thân thiết quý IV. Một lead có một nguồn và có thể gắn với một chiến dịch. Nhầm lẫn hai khái niệm này khiến danh mục nguồn phình ra thành hàng trăm giá trị không tổng hợp được."
+      },
+      {
+        "type": "h2",
+        "text": "Xây danh mục nguồn hai cấp"
+      },
+      {
+        "type": "p",
+        "text": "Danh mục nguồn nên có hai cấp: nhóm nguồn ổn định và nguồn chi tiết có thể bổ sung. Nhóm nguồn dùng cho báo cáo lãnh đạo; nguồn chi tiết dùng cho người vận hành kênh."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "lead-source-tree",
+          "kind": "tree",
+          "title": "Ví dụ danh mục nguồn lead hai cấp",
+          "caption": "Nhóm nguồn giữ ổn định để báo cáo so sánh qua các kỳ; nguồn chi tiết có thể bổ sung khi doanh nghiệp mở kênh mới.",
+          "alt": "Sơ đồ cây năm nhóm nguồn: trực tuyến, sự kiện, đại lý, giới thiệu, trực tiếp; mỗi nhóm có nguồn chi tiết như website, mạng xã hội, sự kiện mở bán, đại lý phân phối, khách cũ giới thiệu, hotline.",
+          "root": "Nguồn lead",
+          "children": [
+            {
+              "label": "Trực tuyến",
+              "children": [
+                "Website dự án",
+                "Mạng xã hội",
+                "Công cụ tìm kiếm"
+              ]
+            },
+            {
+              "label": "Sự kiện",
+              "children": [
+                "Sự kiện mở bán",
+                "Hội chợ, triển lãm"
+              ]
+            },
+            {
+              "label": "Đại lý",
+              "children": [
+                "Đại lý phân phối",
+                "Sàn liên kết"
+              ]
+            },
+            {
+              "label": "Giới thiệu",
+              "children": [
+                "Khách cũ giới thiệu",
+                "Nhân viên giới thiệu"
+              ]
+            },
+            {
+              "label": "Trực tiếp",
+              "children": [
+                "Hotline",
+                "Khách đến văn phòng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Một số nguyên tắc khi xây danh mục:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mỗi giá trị có định nghĩa rõ, ví dụ “sự kiện mở bán” chỉ dành cho khách đăng ký hoặc check-in tại sự kiện.",
+          "Không có giá trị “khác” ở cấp nhóm; nếu có quá nhiều lead “khác” ở cấp chi tiết, đó là tín hiệu danh mục cần bổ sung.",
+          "Chỉ quản trị viên được thêm giá trị mới, để tránh trùng lặp như “Facebook”, “FB”, “facebook ads”."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Gắn nguồn ngay khi tạo lead"
+      },
+      {
+        "type": "p",
+        "text": "Nguồn phải được ghi tại thời điểm lead đi vào hệ thống, không phải khi nhân viên nhớ ra. Với lead từ website hoặc từ hệ thống của đối tác, nguồn nên được truyền tự động cùng dữ liệu khi lead được đẩy vào qua kết nối API. Với lead nhập tay, trường nguồn là bắt buộc và chọn từ danh mục."
+      },
+      {
+        "type": "h3",
+        "text": "Lead trùng đến từ nhiều nguồn"
+      },
+      {
+        "type": "p",
+        "text": "Một khách có thể để lại thông tin trên website, sau đó gọi hotline và tiếp tục được đại lý giới thiệu. Doanh nghiệp cần một quy tắc ghi nhận nguồn thống nhất, phổ biến là ghi nhận nguồn đầu tiên trong một khoảng thời gian nhất định, và lưu các lần tiếp xúc sau như hoạt động. Quy tắc này phải được thông báo cho đại lý, vì nó ảnh hưởng tới việc xác định khách thuộc về ai và hoa hồng."
+      },
+      {
+        "type": "h2",
+        "text": "Đo chất lượng theo nguồn, không chỉ số lượng"
+      },
+      {
+        "type": "p",
+        "text": "Một nguồn mang về nhiều lead chưa chắc là nguồn tốt. Chất lượng nên được đo bằng tỷ lệ chuyển đổi qua các bước của phễu, tính trên cùng một kỳ."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "source-quality",
+          "kind": "matrix",
+          "title": "Ví dụ đánh giá chất lượng theo nhóm nguồn",
+          "caption": "Ví dụ giả định. Nguồn có nhiều lead nhất không nhất thiết mang lại nhiều giao dịch nhất; tỷ lệ chuyển đổi cho thấy chất lượng thật.",
+          "alt": "Bảng ví dụ giả định bốn nhóm nguồn: trực tuyến, sự kiện, đại lý, giới thiệu, với số lead, tỷ lệ liên hệ được, tỷ lệ thành giữ chỗ và số đặt cọc.",
+          "corner": "Nhóm nguồn",
+          "columns": [
+            "Lead",
+            "Liên hệ được",
+            "Thành giữ chỗ",
+            "Đặt cọc"
+          ],
+          "rows": [
+            {
+              "label": "Trực tuyến",
+              "cells": [
+                "1.200",
+                "62%",
+                "4%",
+                "21"
+              ]
+            },
+            {
+              "label": "Sự kiện",
+              "cells": [
+                "300",
+                "90%",
+                "15%",
+                "28"
+              ]
+            },
+            {
+              "label": "Đại lý",
+              "cells": [
+                "450",
+                "85%",
+                "12%",
+                "35"
+              ]
+            },
+            {
+              "label": "Giới thiệu",
+              "cells": [
+                "80",
+                "95%",
+                "30%",
+                "16"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Trong ví dụ giả định trên, nhóm trực tuyến có nhiều lead nhất nhưng tỷ lệ thành giữ chỗ thấp nhất, trong khi nhóm giới thiệu ít lead nhưng tỷ lệ chuyển đổi cao vượt trội. Kết luận đúng không phải là cắt kênh trực tuyến, mà là xem xét chi phí và công sức xử lý trên mỗi giao dịch, đồng thời đầu tư thêm cho chương trình giới thiệu."
+      },
+      {
+        "type": "h2",
+        "text": "Những bẫy dữ liệu thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tính chuyển đổi trên lead chưa trừ trùng, làm tỷ lệ của nguồn có nhiều lead trùng thấp giả tạo.",
+          "So sánh nguồn trong kỳ quá ngắn, khi lead của kênh có chu kỳ quyết định dài chưa kịp chuyển đổi.",
+          "Nhân viên đổi nguồn của lead sau khi đã giao dịch để hưởng chính sách thưởng theo kênh.",
+          "Gộp lead của nhiều dự án khi so sánh nguồn, dù mỗi dự án có tệp khách khác nhau."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Nguồn đại lý và nguồn giới thiệu: hai trường hợp cần quy tắc riêng"
+      },
+      {
+        "type": "p",
+        "text": "Lead do đại lý mang đến thường được đăng ký với chủ đầu tư để xác lập quyền chăm sóc khách. Quy tắc cần rõ: thời hạn bảo lưu quyền của đại lý với một khách là bao lâu, điều gì xảy ra nếu khách tự liên hệ trực tiếp với chủ đầu tư, và xử lý thế nào khi hai đại lý cùng đăng ký một khách. Nếu những quy tắc này chỉ được thỏa thuận miệng, tranh chấp về khách và hoa hồng gần như chắc chắn xảy ra."
+      },
+      {
+        "type": "p",
+        "text": "Lead giới thiệu từ khách cũ hoặc nhân viên cần ghi nhận người giới thiệu ngay khi tạo lead, vì đây là căn cứ để áp dụng chính sách ưu đãi hoặc thưởng giới thiệu. Người giới thiệu nên được liên kết với hồ sơ khách hàng hiện có thay vì chỉ ghi tên vào ghi chú, để tránh nhầm lẫn khi có nhiều khách trùng tên."
+      },
+      {
+        "type": "p",
+        "text": "Với cả hai trường hợp, lịch sử thay đổi nguồn và người phụ trách phải được lưu lại, kèm người thực hiện và lý do."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ quản lý nguồn lead như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, lead được nhập idempotent qua API với khóa API đối tác hoặc nhập tay, với nguồn chọn từ danh mục do doanh nghiệp quản lý (website, mạng xã hội, Zalo, công cụ tìm kiếm, sự kiện, giới thiệu, đại lý, hotline và các giá trị khác). Lead có thể gắn với chiến dịch; hệ thống tính chi phí trên lead, chi phí trên chuyển đổi và tỷ lệ ngân sách theo chiến dịch. Chống trùng khách hàng giúp số liệu không bị đếm lặp. Bộ dữ liệu lead và phễu marketing trong Report Studio, cùng mẫu dashboard Marketing và lead, hỗ trợ so sánh chất lượng theo nguồn. LandCore không kết nối trực tiếp với nền tảng quảng cáo; lead từ các kênh này đi vào qua API hoặc nhập."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nguồn lead và chiến dịch khác nhau thế nào?",
+        "a": "Nguồn là kênh khách đến, như website hay đại lý; chiến dịch là hoạt động marketing cụ thể. Một lead có một nguồn và có thể gắn với một chiến dịch."
+      },
+      {
+        "q": "Khách đến từ nhiều kênh thì ghi nhận nguồn nào?",
+        "a": "Doanh nghiệp nên chọn một quy tắc thống nhất, phổ biến là nguồn đầu tiên trong một khoảng thời gian, ghi các lần tiếp xúc sau thành hoạt động và thông báo quy tắc cho đại lý."
+      },
+      {
+        "q": "Làm sao biết nguồn nào chất lượng?",
+        "a": "So sánh tỷ lệ chuyển đổi qua các bước phễu trên lead đã trừ trùng, trong cùng kỳ và cùng dự án, thay vì chỉ so số lượng lead."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-lead-sources-quality",
+    "title": "Real Estate Lead Sources: Taxonomy, Attribution and Quality",
+    "description": "Managing real estate lead sources: a two-level source list, tagging sources at lead creation, handling multi-source duplicates and judging quality, not volume.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Ask a real estate sales team where this month's buyers came from and the answer is usually blurry: some from social ads, some from events, some \"referred by a friend\", the rest unknown. When lead sources are not recorded consistently, the company cannot tell which channel deserves more budget, which to cut, and which agencies really bring buyers."
+      },
+      {
+        "type": "p",
+        "text": "This article focuses on one seemingly simple question: how to give every lead the right source, and how to use source data to judge channel quality. Cost per lead and campaign effectiveness are covered in a separate article on marketing measurement."
+      },
+      {
+        "type": "h2",
+        "text": "How does a lead source differ from a campaign?"
+      },
+      {
+        "type": "p",
+        "text": "A source answers which channel the buyer came through: website, social media, search, event, hotline, agency, referral. A campaign answers which marketing activity brought them: the September tower B launch, the Q4 loyalty programme. A lead has one source and may be linked to one campaign. Confusing the two makes the source list balloon into hundreds of values that cannot be summarised."
+      },
+      {
+        "type": "h2",
+        "text": "Build a two-level source list"
+      },
+      {
+        "type": "p",
+        "text": "The list should have two levels: stable source groups and detailed sources that can be added. Groups serve management reporting; detailed sources serve channel managers."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "lead-source-tree",
+          "kind": "tree",
+          "title": "Example two-level lead source list",
+          "caption": "Source groups stay stable for period-to-period comparison; detailed sources can be added when the company opens a new channel.",
+          "alt": "Tree with five source groups: online, events, agencies, referrals and direct, each with detailed sources such as website, social media, launch event, distribution agency, customer referral and hotline.",
+          "root": "Lead source",
+          "children": [
+            {
+              "label": "Online",
+              "children": [
+                "Project website",
+                "Social media",
+                "Search"
+              ]
+            },
+            {
+              "label": "Events",
+              "children": [
+                "Launch event",
+                "Fairs, exhibitions"
+              ]
+            },
+            {
+              "label": "Agencies",
+              "children": [
+                "Distribution agency",
+                "Partner exchange"
+              ]
+            },
+            {
+              "label": "Referrals",
+              "children": [
+                "Customer referral",
+                "Staff referral"
+              ]
+            },
+            {
+              "label": "Direct",
+              "children": [
+                "Hotline",
+                "Walk-in"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Some principles:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Each value has a clear definition; \"launch event\" is only for buyers who registered or checked in at the event.",
+          "No \"other\" at group level; many \"other\" leads at detail level signal the list needs new values.",
+          "Only administrators add values, to avoid duplicates such as \"Facebook\", \"FB\" and \"facebook ads\"."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Tag the source when the lead is created"
+      },
+      {
+        "type": "p",
+        "text": "The source must be recorded when the lead enters the system, not when someone remembers. For leads from the website or partner systems, pass the source automatically with the data when the lead is pushed in through an API connection. For manually entered leads, the source field is mandatory and chosen from the list."
+      },
+      {
+        "type": "h3",
+        "text": "Duplicate leads from several sources"
+      },
+      {
+        "type": "p",
+        "text": "A buyer may fill in a website form, then call the hotline and later be introduced by an agency. The company needs one attribution rule, commonly the first source within a set period, with later contacts logged as activities. The rule must be shared with agencies because it affects who owns the buyer and who earns commission."
+      },
+      {
+        "type": "h2",
+        "text": "Judge sources by quality, not volume"
+      },
+      {
+        "type": "p",
+        "text": "A source that brings many leads is not necessarily a good one. Measure quality with conversion through the funnel stages over the same period."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "source-quality",
+          "kind": "matrix",
+          "title": "Example quality assessment by source group",
+          "caption": "Hypothetical example. The source with the most leads does not necessarily produce the most deals; conversion rates show real quality.",
+          "alt": "Hypothetical table of four source groups: online, events, agencies and referrals, with leads, contact rate, hold rate and deposits.",
+          "corner": "Source group",
+          "columns": [
+            "Leads",
+            "Contacted",
+            "To hold",
+            "Deposits"
+          ],
+          "rows": [
+            {
+              "label": "Online",
+              "cells": [
+                "1,200",
+                "62%",
+                "4%",
+                "21"
+              ]
+            },
+            {
+              "label": "Events",
+              "cells": [
+                "300",
+                "90%",
+                "15%",
+                "28"
+              ]
+            },
+            {
+              "label": "Agencies",
+              "cells": [
+                "450",
+                "85%",
+                "12%",
+                "35"
+              ]
+            },
+            {
+              "label": "Referrals",
+              "cells": [
+                "80",
+                "95%",
+                "30%",
+                "16"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "In this hypothetical example, online brings the most leads but the lowest hold rate, while referrals bring few leads with far higher conversion. The right conclusion is not to cut online, but to look at cost and handling effort per deal and invest more in referral programmes."
+      },
+      {
+        "type": "h2",
+        "text": "Common data traps"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Calculating conversion on leads before de-duplication, which makes sources with many duplicates look worse.",
+          "Comparing sources over too short a period, before long-cycle channels have converted.",
+          "Salespeople changing a lead's source after the deal to qualify for channel bonuses.",
+          "Mixing projects when comparing sources, although each project has a different buyer base."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports lead source management"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, leads are imported idempotently through the API with partner API keys or entered manually, with the source chosen from a company-managed list (website, social media, Zalo, search, events, referrals, agencies, hotline and more). Leads can be linked to campaigns, with cost per lead, cost per conversion and budget share calculated per campaign. Duplicate customer detection keeps counts clean. Report Studio's leads and marketing funnel datasets, together with the Marketing and leads dashboard template, help compare quality by source. LandCore does not connect directly to ad platforms; leads from those channels come in through the API or import."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How is a lead source different from a campaign?",
+        "a": "The source is the channel, such as the website or an agency; the campaign is a specific marketing activity. A lead has one source and may be linked to one campaign."
+      },
+      {
+        "q": "Which source counts when a buyer arrives through several channels?",
+        "a": "Choose one rule, commonly the first source within a set period, log later contacts as activities and share the rule with agencies."
+      },
+      {
+        "q": "How do you tell which source is better?",
+        "a": "Compare funnel conversion on de-duplicated leads, in the same period and project, rather than lead volume alone."
+      }
+    ]
+  }
+}

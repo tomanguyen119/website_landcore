@@ -1,0 +1,406 @@
+{
+  "key": "bank-guarantee-off-plan",
+  "published": "2026-06-17",
+  "topic": "real-estate-management",
+  "cover": "legalDocuments",
+  "modules": [
+    "legal",
+    "contracts",
+    "documents"
+  ],
+  "related": [
+    "sales-gate-legal-readiness",
+    "real-estate-business-law-2023",
+    "legal-document-checklist-developers"
+  ],
+  "vi": {
+    "slug": "bao-lanh-ngan-hang-nha-o-hinh-thanh-trong-tuong-lai",
+    "title": "Bảo lãnh ngân hàng khi bán nhà ở hình thành trong tương lai",
+    "description": "Quản lý bảo lãnh ngân hàng cho dự án bán nhà ở hình thành trong tương lai: hợp đồng bảo lãnh, thư bảo lãnh từng khách, hạn hiệu lực và đối chiếu định kỳ.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Với dự án nhà ở hình thành trong tương lai, bảo lãnh ngân hàng là một trong những điều kiện mà chủ đầu tư phải hoàn tất trước khi bán. Nhiều doanh nghiệp coi đây là việc của phòng tài chính làm việc với ngân hàng một lần lúc mở bán, sau đó chỉ cần lưu hồ sơ. Thực tế, bảo lãnh là một nghĩa vụ đi theo từng hợp đồng mua bán, có số tiền, có thời hạn hiệu lực và có thể phải gia hạn khi tiến độ bàn giao thay đổi. Quản lý lỏng lẻo dẫn tới những tình huống khó xử: khách hỏi thư bảo lãnh mà không ai tìm thấy, thư hết hiệu lực trước khi bàn giao, hay số tiền bảo lãnh không theo kịp số tiền khách đã nộp."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết mô tả cách tổ chức dữ liệu và quy trình để quản lý bảo lãnh một cách có hệ thống. Nội dung mang tính tham khảo nghiệp vụ; điều kiện, phạm vi và thủ tục bảo lãnh cụ thể cần đối chiếu Luật Kinh doanh bất động sản 2023, văn bản hướng dẫn của Ngân hàng Nhà nước và hợp đồng với ngân hàng."
+      },
+      {
+        "type": "h2",
+        "text": "Bảo lãnh để làm gì"
+      },
+      {
+        "type": "p",
+        "text": "Theo Luật Kinh doanh bất động sản 2023, chủ đầu tư dự án nhà ở hình thành trong tương lai phải được một ngân hàng đủ năng lực bảo lãnh nghĩa vụ tài chính đối với bên mua trước khi bán. Mục đích là bảo vệ người mua: nếu chủ đầu tư không bàn giao nhà theo đúng tiến độ đã cam kết và bên mua có yêu cầu, bên bảo lãnh có trách nhiệm hoàn lại số tiền bên mua đã ứng trước và các khoản tiền khác theo thỏa thuận."
+      },
+      {
+        "type": "p",
+        "text": "Về mặt vận hành, điều này tạo ra hai tầng hồ sơ cần quản lý: hợp đồng bảo lãnh giữa chủ đầu tư và ngân hàng ở cấp dự án, và văn bản bảo lãnh mà ngân hàng phát hành cho từng bên mua ở cấp hợp đồng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "guarantee-structure",
+          "kind": "tree",
+          "title": "Hai tầng hồ sơ bảo lãnh của một dự án",
+          "caption": "Hợp đồng bảo lãnh cấp dự án là điều kiện mở bán; thư bảo lãnh từng khách gắn với từng hợp đồng mua bán và phải theo dõi đến khi hết nghĩa vụ.",
+          "alt": "Sơ đồ cây: dự án có hợp đồng bảo lãnh với ngân hàng gồm hạn mức, thời hạn, điều kiện; dưới đó là thư bảo lãnh từng khách gồm số thư, số tiền, hiệu lực, tình trạng giao khách.",
+          "root": "Dự án nhà ở",
+          "children": [
+            {
+              "label": "Hợp đồng bảo lãnh",
+              "children": [
+                "Ngân hàng bảo lãnh",
+                "Hạn mức, phạm vi",
+                "Thời hạn, gia hạn"
+              ]
+            },
+            {
+              "label": "Thư bảo lãnh từng khách",
+              "children": [
+                "Số thư, ngày phát hành",
+                "Hợp đồng mua bán gắn kèm",
+                "Hiệu lực, giao khách"
+              ]
+            },
+            {
+              "label": "Theo dõi định kỳ",
+              "children": [
+                "Đối chiếu với ngân hàng",
+                "Cảnh báo sắp hết hạn"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Bảo lãnh cấp dự án là điều kiện mở bán"
+      },
+      {
+        "type": "p",
+        "text": "Hợp đồng bảo lãnh với ngân hàng nên nằm trong danh mục hồ sơ bắt buộc trước khi mở bán, cùng các giấy tờ pháp lý khác của dự án. Khi lưu hồ sơ này, cần ghi nhận đủ các thông tin dùng cho kiểm soát về sau: ngân hàng bảo lãnh, số và ngày hợp đồng, phạm vi (dự án, giai đoạn hay tòa nào), hạn mức nếu có, thời hạn hiệu lực, điều kiện phát hành thư cho từng khách và đầu mối liên hệ."
+      },
+      {
+        "type": "p",
+        "text": "Hồ sơ nên được một người chuẩn bị và người thứ hai xác minh với bản gốc. Nếu phạm vi bảo lãnh chỉ áp dụng cho một số tòa hoặc giai đoạn, cổng bán hàng của phần còn lại không nên được mở dựa trên hồ sơ này."
+      },
+      {
+        "type": "h2",
+        "text": "Thư bảo lãnh cho từng khách hàng"
+      },
+      {
+        "type": "p",
+        "text": "Sau khi ký hợp đồng mua bán, ngân hàng phát hành văn bản bảo lãnh cho bên mua theo thủ tục đã thỏa thuận. Đây là điểm dễ bị bỏ sót nhất vì liên quan đến ba bên và thường được xử lý bằng email, bảng tính. Mỗi thư nên được theo dõi như một bản ghi gắn với hợp đồng mua bán:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Số thư, ngày phát hành, số tiền hoặc phạm vi bảo lãnh, thời hạn hiệu lực.",
+          "Ngày gửi yêu cầu phát hành tới ngân hàng và ngày nhận thư, để đo thời gian xử lý.",
+          "Ngày giao thư cho khách và cách giao, có xác nhận.",
+          "Trạng thái: chờ phát hành, đã phát hành, đã giao khách, đã gia hạn, hết nghĩa vụ."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Danh sách hợp đồng đã ký nhưng chưa có thư bảo lãnh sau một số ngày nhất định nên được rà hằng tuần. Đây là chỉ báo sớm của tắc nghẽn với ngân hàng và cũng là nguồn khiếu nại tiềm ẩn."
+      },
+      {
+        "type": "h2",
+        "text": "Thời hạn hiệu lực và gia hạn"
+      },
+      {
+        "type": "p",
+        "text": "Thời hạn bảo lãnh thường gắn với tiến độ bàn giao đã cam kết. Khi kế hoạch bàn giao lùi, rủi ro thư bảo lãnh hết hiệu lực trước khi nghĩa vụ chấm dứt là có thật. Nên đặt cảnh báo trước một khoảng thời gian đủ dài để làm việc với ngân hàng, và khi điều chỉnh kế hoạch bàn giao thì rà ngay danh sách thư bảo lãnh của các căn bị ảnh hưởng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "guarantee-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời thư bảo lãnh của một hợp đồng",
+          "caption": "Mỗi bước có người chịu trách nhiệm và ngày ghi nhận; danh sách quá hạn ở từng bước là công cụ quản lý chính.",
+          "alt": "Lưu đồ sáu bước: ký hợp đồng mua bán, gửi yêu cầu phát hành, ngân hàng phát hành thư, giao thư cho khách, theo dõi hiệu lực và gia hạn, hết nghĩa vụ khi bàn giao.",
+          "steps": [
+            {
+              "label": "Ký hợp đồng",
+              "detail": "Hợp đồng đã xác nhận ký"
+            },
+            {
+              "label": "Yêu cầu phát hành",
+              "detail": "Gửi ngân hàng kèm hồ sơ"
+            },
+            {
+              "label": "Thư được phát hành",
+              "detail": "Số thư, số tiền, hiệu lực"
+            },
+            {
+              "label": "Giao khách",
+              "detail": "Có xác nhận đã nhận"
+            },
+            {
+              "label": "Theo dõi, gia hạn",
+              "detail": "Khi tiến độ bàn giao đổi"
+            },
+            {
+              "label": "Hết nghĩa vụ",
+              "detail": "Theo điều kiện trong thư"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Đối chiếu định kỳ với ngân hàng"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi quý, nên đối chiếu danh sách thư bảo lãnh nội bộ với số liệu của ngân hàng: số lượng thư đang hiệu lực, tổng số tiền bảo lãnh, các thư sắp hết hạn. Song song, so sánh với dữ liệu thu tiền: hợp đồng nào khách đã nộp nhiều hơn phạm vi bảo lãnh đang ghi nhận, hợp đồng nào đã hủy hoặc thanh lý mà thư chưa được xử lý theo thỏa thuận. Phí bảo lãnh cũng nên được theo dõi theo dự án để phản ánh đúng vào chi phí."
+      },
+      {
+        "type": "h2",
+        "text": "Những câu hỏi nên chốt với pháp chế"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thư bảo lãnh được phát hành ở thời điểm nào so với ngày ký hợp đồng, và ai chịu trách nhiệm gửi yêu cầu.",
+          "Phạm vi bảo lãnh tính theo số tiền khách đã ứng trước hay theo một mức cố định trong thư.",
+          "Cách xử lý khi hợp đồng chuyển nhượng, đổi căn hoặc thanh lý.",
+          "Mẫu thông báo cho khách khi thư được gia hạn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Trả lời rõ những câu hỏi này và đưa vào quy trình nội bộ giúp tránh mỗi dự án làm một kiểu."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ quản lý hồ sơ bảo lãnh ra sao"
+      },
+      {
+        "type": "p",
+        "text": "LandCore không có phân hệ quản lý thư bảo lãnh chuyên biệt hay kết nối với ngân hàng. Doanh nghiệp có thể dùng các năng lực sẵn có: hợp đồng bảo lãnh lưu như giấy tờ pháp lý của dự án hoặc phân khu với số hiệu, cơ quan cấp, ngày hiệu lực, ngày hết hạn và tệp scan, được người thứ hai xác minh, có bộ lọc giấy tờ sắp hết hạn; danh mục hồ sơ của cổng bán hàng khai báo theo quy tắc nên có thể đưa bảo lãnh vào điều kiện mở bán. Bản thư bảo lãnh từng khách có thể lưu trong thư viện tài liệu có phân loại, phiên bản và mức mật; các thông tin như số thư, ngày hiệu lực, trạng thái giao khách có thể khai báo thành trường tuỳ chỉnh trên hợp đồng để lọc và lập báo cáo trong Report Studio."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Bảo lãnh ngân hàng có phải điều kiện bắt buộc trước khi bán nhà ở hình thành trong tương lai?",
+        "a": "Theo Luật Kinh doanh bất động sản 2023, chủ đầu tư phải được ngân hàng đủ năng lực bảo lãnh nghĩa vụ tài chính đối với bên mua trước khi bán. Trường hợp áp dụng cụ thể cần pháp chế xác nhận."
+      },
+      {
+        "q": "Khi nào bên mua được ngân hàng hoàn tiền theo bảo lãnh?",
+        "a": "Khi chủ đầu tư không bàn giao nhà theo tiến độ đã cam kết và bên mua có yêu cầu, theo điều kiện trong văn bản bảo lãnh và quy định hiện hành."
+      },
+      {
+        "q": "Cần theo dõi những gì cho từng thư bảo lãnh?",
+        "a": "Số thư, ngày phát hành, phạm vi hoặc số tiền, hiệu lực, ngày giao khách và trạng thái, gắn với hợp đồng mua bán tương ứng."
+      },
+      {
+        "q": "Khi tiến độ bàn giao lùi thì cần làm gì?",
+        "a": "Rà ngay thư bảo lãnh của các căn bị ảnh hưởng, làm việc với ngân hàng để gia hạn trước khi hết hiệu lực và thông báo cho khách theo mẫu đã duyệt."
+      }
+    ]
+  },
+  "en": {
+    "slug": "bank-guarantee-off-plan-housing-vietnam",
+    "title": "Bank Guarantees for Off-Plan Housing Sales in Vietnam",
+    "description": "Managing bank guarantees for off-plan housing: the project guarantee agreement, each buyer's guarantee letter, validity dates and periodic reconciliation.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "For off-plan housing projects, a bank guarantee is one of the conditions a developer must meet before selling. Many companies treat it as a one-off task for the finance team at launch, after which the paperwork is simply filed. In practice the guarantee is an obligation attached to every sale and purchase agreement, with an amount, a validity period and possible extensions when handover moves. Loose management leads to awkward situations: a buyer asks for their guarantee letter and nobody can find it, a letter expires before handover, or the guaranteed amount lags behind what the buyer has paid."
+      },
+      {
+        "type": "p",
+        "text": "This article describes how to organise data and process to manage guarantees systematically. It is operational guidance; specific conditions, scope and procedures must be checked against the Law on Real Estate Business 2023, State Bank guidance and your agreement with the bank."
+      },
+      {
+        "type": "h2",
+        "text": "What the guarantee is for"
+      },
+      {
+        "type": "p",
+        "text": "Under the Law on Real Estate Business 2023, a developer of off-plan housing must have its financial obligations to buyers guaranteed by a qualified bank before selling. The purpose is buyer protection: if the developer fails to hand over on the committed schedule and the buyer so requests, the guarantor must refund the money the buyer paid in advance and other amounts as agreed."
+      },
+      {
+        "type": "p",
+        "text": "Operationally this creates two layers of records: the guarantee agreement between developer and bank at project level, and the guarantee the bank issues to each buyer at contract level."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "guarantee-structure",
+          "kind": "tree",
+          "title": "Two layers of guarantee records in a project",
+          "caption": "The project-level agreement is a launch condition; each buyer's letter is tied to one sale contract and tracked until the obligation ends.",
+          "alt": "Tree: the project has a guarantee agreement with the bank covering limit, scope and term; below it, buyer guarantee letters with number, amount, validity and delivery status; plus periodic monitoring.",
+          "root": "Off-plan project",
+          "children": [
+            {
+              "label": "Guarantee agreement",
+              "children": [
+                "Guaranteeing bank",
+                "Limit and scope",
+                "Term and extensions"
+              ]
+            },
+            {
+              "label": "Buyer guarantee letters",
+              "children": [
+                "Letter number, issue date",
+                "Linked sale contract",
+                "Validity, delivery"
+              ]
+            },
+            {
+              "label": "Periodic monitoring",
+              "children": [
+                "Reconcile with the bank",
+                "Expiry alerts"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "The project guarantee is a launch condition"
+      },
+      {
+        "type": "p",
+        "text": "The guarantee agreement with the bank belongs in the mandatory document list before launch, alongside the project's other legal documents. Record everything needed for later control: guaranteeing bank, agreement number and date, scope (whole project, phase or building), any limit, validity, conditions for issuing buyer letters and the bank contact."
+      },
+      {
+        "type": "p",
+        "text": "One person should prepare the record and a second verify it against the original. If the guarantee covers only certain buildings or phases, the sales gate for the rest should not open on the strength of this document."
+      },
+      {
+        "type": "h2",
+        "text": "Guarantee letters for each buyer"
+      },
+      {
+        "type": "p",
+        "text": "After the sale contract is signed, the bank issues a guarantee to the buyer under the agreed procedure. This is the step most easily missed because three parties are involved and it is often handled by email and spreadsheets. Track each letter as a record linked to the contract:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Letter number, issue date, amount or scope, validity.",
+          "Date the issuance request was sent to the bank and date the letter was received, to measure turnaround.",
+          "Date and method of delivery to the buyer, with acknowledgement.",
+          "Status: awaiting issuance, issued, delivered, extended, obligation ended."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Review weekly the list of signed contracts without a letter after a set number of days. It is an early indicator of a bottleneck with the bank and a latent source of complaints."
+      },
+      {
+        "type": "h2",
+        "text": "Validity and extensions"
+      },
+      {
+        "type": "p",
+        "text": "Guarantee validity is usually tied to the committed handover schedule. When handover slips, the risk of letters expiring before the obligation ends is real. Set alerts far enough ahead to work with the bank, and when the handover plan changes, review the letters for the affected units immediately."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "guarantee-lifecycle",
+          "kind": "flow",
+          "title": "Life cycle of a buyer's guarantee letter",
+          "caption": "Each step has an owner and a recorded date; the overdue list at each step is the main management tool.",
+          "alt": "Six-step flow: sale contract signed, issuance requested, bank issues the letter, letter delivered to the buyer, validity monitored and extended, obligation ends at handover.",
+          "steps": [
+            {
+              "label": "Contract signed",
+              "detail": "Signing confirmed"
+            },
+            {
+              "label": "Request issuance",
+              "detail": "Sent to the bank with documents"
+            },
+            {
+              "label": "Letter issued",
+              "detail": "Number, amount, validity"
+            },
+            {
+              "label": "Delivered to buyer",
+              "detail": "With acknowledgement"
+            },
+            {
+              "label": "Monitor, extend",
+              "detail": "When handover timing changes"
+            },
+            {
+              "label": "Obligation ends",
+              "detail": "Per the letter's conditions"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Periodic reconciliation with the bank"
+      },
+      {
+        "type": "p",
+        "text": "Each quarter, reconcile your internal list with the bank's records: number of live letters, total guaranteed amount, letters nearing expiry. In parallel, compare with collections data: which contracts have buyers who paid more than the recorded guarantee scope, and which were cancelled or terminated while their letter has not been handled as agreed. Track guarantee fees by project so they are reflected correctly in project costs."
+      },
+      {
+        "type": "h2",
+        "text": "Questions to settle with legal"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "When the letter is issued relative to contract signing, and who sends the request.",
+          "Whether the guarantee scope follows the amount paid in advance or a fixed amount in the letter.",
+          "How to handle contract transfers, unit swaps and terminations.",
+          "The buyer notice template when a letter is extended."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Answering these and building them into internal procedure prevents every project doing it differently."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports guarantee records"
+      },
+      {
+        "type": "p",
+        "text": "LandCore has no dedicated guarantee-letter module and no connection to banks. Companies can use existing capabilities: the guarantee agreement is stored as a project or subdivision legal document with number, issuer, effective and expiry dates and a scanned file, verified by a second person, with a filter for documents nearing expiry; the sales gate's required document list is declared by rule, so the guarantee can be made a launch condition. Each buyer's letter can be stored in the document library with type, versions and confidentiality level; details such as letter number, validity and delivery status can be declared as custom fields on the contract for filtering and reporting in Report Studio."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is a bank guarantee mandatory before selling off-plan housing?",
+        "a": "Under the Law on Real Estate Business 2023, the developer must have its financial obligations to buyers guaranteed by a qualified bank before selling. Legal should confirm how it applies to your case."
+      },
+      {
+        "q": "When does the bank refund the buyer under the guarantee?",
+        "a": "When the developer fails to hand over on the committed schedule and the buyer requests it, under the conditions of the guarantee and current regulations."
+      },
+      {
+        "q": "What should be tracked for each letter?",
+        "a": "Letter number, issue date, scope or amount, validity, delivery date and status, linked to the corresponding sale contract."
+      },
+      {
+        "q": "What should happen when handover is delayed?",
+        "a": "Review the letters for affected units, work with the bank to extend them before expiry and notify buyers using an approved template."
+      }
+    ]
+  }
+}

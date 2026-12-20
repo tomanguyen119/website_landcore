@@ -1,0 +1,325 @@
+{
+ "key": "custom-fields-governance",
+ "published": "2026-08-14",
+ "topic": "real-estate-technology",
+ "cover": "projectDetail",
+ "modules": [
+  "administration",
+  "crm",
+  "contracts"
+ ],
+ "related": [
+  "business-rules-configuration",
+  "personal-data-protection-real-estate",
+  "self-service-report-studio"
+ ],
+ "vi": {
+  "slug": "quan-tri-truong-du-lieu-tuy-chinh",
+  "title": "Quản trị trường dữ liệu tùy chỉnh: linh hoạt mà không hỗn loạn",
+  "description": "Quản trị trường dữ liệu tùy chỉnh trong phần mềm bất động sản: khi nào nên thêm, chọn kiểu, ràng buộc, phạm vi, dữ liệu nhạy cảm, khóa sau ký, dọn trường thừa.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Không phần mềm nào có sẵn mọi trường dữ liệu một doanh nghiệp bất động sản cần. Dự án này cần ghi “mã quy hoạch nội bộ”, dự án kia cần “view hồ bơi có hay không”, phòng kinh doanh muốn theo dõi “khách quan tâm vay ngân hàng nào”. Trường dữ liệu tùy chỉnh cho phép thêm những thông tin này mà không cần lập trình."
+   },
+   {
+    "type": "p",
+    "text": "Nhưng chính sự dễ dàng đó là rủi ro. Sau một năm, nhiều hệ thống có hàng chục trường tùy chỉnh trùng ý nghĩa, một nửa không ai điền, vài trường chứa số giấy tờ tùy thân không được mã hóa. Bài viết này đưa ra cách quản trị để trường tùy chỉnh phục vụ nghiệp vụ thay vì làm bẩn dữ liệu."
+   },
+   {
+    "type": "h2",
+    "text": "Khi nào nên thêm trường tùy chỉnh"
+   },
+   {
+    "type": "p",
+    "text": "Trước khi thêm, trả lời ba câu hỏi. Thông tin này đã có trường chuẩn chưa, chỉ là đặt tên khác? Ai sẽ dùng nó để quyết định gì, trong báo cáo nào? Ai chịu trách nhiệm điền và giữ nó đúng? Nếu không trả lời được câu thứ hai và thứ ba, đó thường là trường sẽ bị bỏ trống."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "custom-field-decision",
+     "kind": "flow",
+     "title": "Quy trình thêm một trường tùy chỉnh",
+     "caption": "Mỗi trường mới bắt đầu từ một nhu cầu báo cáo hoặc quyết định cụ thể, được quản trị viên khai báo với kiểu và ràng buộc phù hợp, rồi được rà lại định kỳ.",
+     "alt": "Sơ đồ năm bước: nêu nhu cầu và người dùng, kiểm tra trường chuẩn đã có, chọn kiểu và ràng buộc, khai báo phạm vi và mức nhạy cảm, rà soát mức sử dụng sau ba tháng.",
+     "highlight": 1,
+     "steps": [
+      {
+       "label": "Nêu nhu cầu",
+       "detail": "Ai dùng, để quyết định gì"
+      },
+      {
+       "label": "Kiểm tra trường chuẩn",
+       "detail": "Tránh tạo trùng ý nghĩa"
+      },
+      {
+       "label": "Chọn kiểu, ràng buộc",
+       "detail": "Chọn một thay cho văn bản tự do"
+      },
+      {
+       "label": "Phạm vi, nhạy cảm",
+       "detail": "Dự án, loại sản phẩm, mục đích xử lý"
+      },
+      {
+       "label": "Rà soát",
+       "detail": "Xem mức sử dụng sau ba tháng"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Chọn kiểu dữ liệu đúng ngay từ đầu"
+   },
+   {
+    "type": "p",
+    "text": "Kiểu dữ liệu quyết định trường đó có lọc, nhóm và tính toán được hay không. Sai lầm phổ biến nhất là dùng văn bản tự do cho mọi thứ."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Thông tin có tập giá trị cố định (hướng view, kênh biết đến dự án, ngân hàng tài trợ): dùng Chọn một hoặc Chọn nhiều, không dùng văn bản.",
+     "Số lượng, diện tích phụ: kiểu Số, đặt số chữ số thập phân, giá trị nhỏ nhất và lớn nhất.",
+     "Số tiền: kiểu Tiền, để báo cáo cộng được.",
+     "Ngày: kiểu Ngày, không gõ “tháng 3/2026” vào ô văn bản.",
+     "Người phụ trách: kiểu Người dùng nội bộ để còn đổi được khi nhân viên nghỉ.",
+     "Văn bản chỉ dành cho ghi chú thật sự tự do; đặt độ dài tối đa và mẫu kiểm tra nếu có định dạng."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Đổi kiểu sau khi trường đã có dữ liệu gần như luôn gây mất dữ liệu, vì vậy hệ thống tốt sẽ chặn việc này. Nếu chọn sai, cách đúng là tạo trường mới và ngừng dùng trường cũ."
+   },
+   {
+    "type": "h2",
+    "text": "Phạm vi: không phải trường nào cũng áp dụng cho mọi dự án"
+   },
+   {
+    "type": "p",
+    "text": "Trường “số chỗ đỗ ô tô kèm theo” có ý nghĩa với biệt thự nhưng vô nghĩa với đất nền. Giới hạn trường theo dự án hoặc loại sản phẩm giúp biểu mẫu gọn, người nhập không phải lướt qua hàng loạt ô không liên quan, và báo cáo không bị nhiễu bởi giá trị trống."
+   },
+   {
+    "type": "h2",
+    "text": "Dữ liệu cá nhân và trường nhạy cảm"
+   },
+   {
+    "type": "p",
+    "text": "Đây là điểm quản trị quan trọng nhất. Số căn cước, hộ chiếu, số tài khoản ngân hàng, số thẻ không bao giờ được lưu trong trường tùy chỉnh, vì những trường này không được mã hóa và bảo vệ như trường thông tin cá nhân chuẩn của CRM. Hệ thống nên chặn khai báo những trường như vậy."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Trường liên quan đến người cụ thể nhưng không phải định danh (ví dụ nghề nghiệp, mức quan tâm vay) cần đánh dấu nhạy cảm và ghi mục đích xử lý.",
+     "Chỉ người có quyền riêng mới xem, sửa giá trị trường nhạy cảm.",
+     "Trường nhạy cảm không được đưa vào báo cáo tự phục vụ hay gửi cho trợ lý AI.",
+     "Mọi thay đổi định nghĩa trường được ghi nhật ký kiểm toán."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Trường trên hợp đồng: khóa sau khi ký"
+   },
+   {
+    "type": "p",
+    "text": "Thông tin bổ sung trên hợp đồng mua bán, như mã hồ sơ vay hay ghi chú điều khoản đặc biệt, phải bất biến sau khi hợp đồng đã ký. Thay đổi lúc đó đi qua phụ lục hợp đồng có duyệt, không sửa trực tiếp trên hồ sơ. Khi khai báo trường cho hợp đồng, hãy bật tùy chọn khóa sau ký cho những trường mang ý nghĩa pháp lý."
+   },
+   {
+    "type": "h2",
+    "text": "Trường tùy chỉnh trong báo cáo"
+   },
+   {
+    "type": "p",
+    "text": "Lý do chính để thêm trường thường là để báo cáo. Vì vậy, hãy thử báo cáo ngay sau khi khai báo: tạo vài bản ghi mẫu, mở công cụ báo cáo tự phục vụ, nhóm và lọc theo trường mới. Nếu trường là văn bản tự do, bạn sẽ thấy ngay vì sao nó khó dùng: “Vietcombank”, “VCB” và “vietcombank” thành ba nhóm khác nhau. Trường chọn một với danh sách lựa chọn chuẩn giải quyết triệt để vấn đề này."
+   },
+   {
+    "type": "p",
+    "text": "Ngoài ra, ghi rõ trong mô tả trường báo cáo nào đang dùng nó. Khi muốn ngừng dùng trường, quản trị viên biết cần báo cho ai và báo cáo nào phải sửa theo."
+   },
+   {
+    "type": "h2",
+    "text": "Dọn dẹp định kỳ"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mỗi quý, xem số bản ghi có giá trị của từng trường; trường dưới vài phần trăm sau ba tháng là ứng viên ngừng dùng.",
+     "Gộp các trường trùng ý nghĩa bằng cách chọn một trường chuẩn, ngừng dùng các trường còn lại.",
+     "Lựa chọn đang được dùng chỉ ngừng dùng, không xóa, để dữ liệu cũ vẫn đọc được.",
+     "Mã trường không đổi và không dùng lại cho ý nghĩa khác.",
+     "Cập nhật hướng dẫn nhập ngay trên trường, vì người dùng đọc ở đó chứ không đọc tài liệu riêng."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore quản lý trường tùy chỉnh như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Trường tùy chỉnh cho dự án, sản phẩm, khách hàng, lead và hợp đồng với 9 kiểu: văn bản ngắn, văn bản dài, số, tiền VND, ngày, có/không, chọn một, chọn nhiều, người dùng nội bộ.",
+     "Ràng buộc bắt buộc, số chữ số thập phân, nhỏ nhất, lớn nhất, độ dài tối đa, mẫu kiểm tra định sẵn (số điện thoại Việt Nam, thư điện tử, đường dẫn web, chỉ chữ số, mã); giới hạn theo dự án hoặc loại sản phẩm.",
+     "Chặn khai báo số giấy tờ tùy thân, tài khoản ngân hàng, số thẻ; trường nhạy cảm cần quyền riêng, ghi mục đích xử lý và không bao giờ gửi cho AI.",
+     "Mã trường bất biến, không đổi kiểu khi đã có dữ liệu, lựa chọn đang dùng chỉ ngừng dùng; trường hợp đồng có thể khóa sau khi ký.",
+     "Cột số bản ghi có giá trị để rà mức sử dụng; trường không nhạy cảm dùng được để lọc trên danh sách và làm cột lọc, nhóm trong Report Studio."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Có giới hạn số trường tùy chỉnh nên tạo không?",
+    "a": "Không có con số chuẩn. Nguyên tắc là mỗi trường phải có người dùng và mục đích rõ ràng; rà mức sử dụng định kỳ và ngừng dùng trường ít được điền."
+   },
+   {
+    "q": "Có thể lưu số căn cước khách hàng vào trường tùy chỉnh không?",
+    "a": "Không. Thông tin định danh phải nằm trong trường thông tin cá nhân chuẩn của CRM, nơi được mã hóa và kiểm soát quyền xem; LandCore chặn khai báo trường như vậy."
+   },
+   {
+    "q": "Chọn sai kiểu dữ liệu thì sửa thế nào?",
+    "a": "Nếu trường chưa có dữ liệu thì sửa được. Nếu đã có, tạo trường mới đúng kiểu, chuyển thông tin cần thiết và ngừng dùng trường cũ."
+   }
+  ]
+ },
+ "en": {
+  "slug": "custom-fields-governance",
+  "title": "Governing custom fields: flexibility without chaos",
+  "description": "Governing custom fields in real estate software: when to add one, data types, constraints, scope, sensitive data, locking after signing, retiring unused fields.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "No software ships with every field a real estate company needs. One project wants an internal zoning code, another wants “pool view: yes or no”, sales wants to track which bank a buyer is considering for a mortgage. Custom fields add this information without programming."
+   },
+   {
+    "type": "p",
+    "text": "That ease is also the risk. After a year many systems carry dozens of overlapping custom fields, half of them never filled in, and a few holding ID numbers that are not encrypted. This article explains how to govern custom fields so they serve the business instead of polluting the data."
+   },
+   {
+    "type": "h2",
+    "text": "When to add a custom field"
+   },
+   {
+    "type": "p",
+    "text": "Ask three questions first. Does a standard field already hold this under another name? Who will use it to decide what, in which report? Who is responsible for filling it in and keeping it right? If you cannot answer the last two, the field will probably stay empty."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "custom-field-decision",
+     "kind": "flow",
+     "title": "Adding a custom field",
+     "caption": "Every new field starts from a concrete reporting or decision need, is set up by an administrator with the right type and constraints, and is reviewed periodically.",
+     "alt": "Five steps: state the need and users, check for an existing standard field, choose type and constraints, set scope and sensitivity, review usage after three months.",
+     "highlight": 1,
+     "steps": [
+      {
+       "label": "State the need",
+       "detail": "Who uses it, to decide what"
+      },
+      {
+       "label": "Check standard fields",
+       "detail": "Avoid duplicate meanings"
+      },
+      {
+       "label": "Type and constraints",
+       "detail": "Pick-lists instead of free text"
+      },
+      {
+       "label": "Scope, sensitivity",
+       "detail": "Projects, product types, purpose"
+      },
+      {
+       "label": "Review",
+       "detail": "Check usage after three months"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Pick the right data type from the start"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Fixed sets of values (view, how the buyer heard of the project, financing bank): single or multi select, not text.",
+     "Quantities and secondary areas: number, with decimals and min/max.",
+     "Amounts: money, so reports can add them up.",
+     "Dates: date, never “March 2026” typed into text.",
+     "Owners: internal user, so it can be reassigned when someone leaves.",
+     "Text only for genuinely free notes, with a maximum length and a validation pattern where there is a format."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Changing the type of a field that already has data almost always loses data, so a good system blocks it. If you chose wrong, create a new field and retire the old one."
+   },
+   {
+    "type": "h2",
+    "text": "Scope, sensitive data and contracts"
+   },
+   {
+    "type": "p",
+    "text": "“Included parking spaces” matters for villas, not land plots. Limiting fields to projects or product types keeps forms short and reports free of blanks. Personal identifiers such as ID, passport, bank account and card numbers must never live in custom fields, which are not encrypted and protected like the CRM's standard personal data fields; the system should refuse them. Person-related fields that are not identifiers, such as occupation, should be marked sensitive with a stated processing purpose, visible only with a dedicated permission, excluded from self-service reports and never sent to an AI assistant."
+   },
+   {
+    "type": "p",
+    "text": "Extra information on a sale contract, such as a loan file number, must not change after signing; changes then go through an approved addendum. Enable lock-after-signing for fields with legal meaning."
+   },
+   {
+    "type": "h2",
+    "text": "Custom fields in reports"
+   },
+   {
+    "type": "p",
+    "text": "Most fields exist for reporting, so test the report right after creating one: add a few sample records, open the self-service report builder and group and filter by the new field. A free-text field shows its weakness at once, as “Vietcombank”, “VCB” and “vietcombank” become three groups; a single-select field with a standard option list solves that. Note in the field description which reports use it, so the administrator knows whom to tell before retiring it."
+   },
+   {
+    "type": "h2",
+    "text": "Periodic clean-up"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Each quarter, check how many records have a value; fields barely used after three months are candidates for retirement.",
+     "Merge overlapping fields by choosing one standard field and retiring the rest.",
+     "Options in use are deactivated, never deleted, so old data stays readable.",
+     "Field codes never change and are never reused for another meaning.",
+     "Keep entry guidance on the field itself, where users actually read it."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore handles custom fields"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Custom fields on projects, units, customers, leads and contracts, with nine types: short text, long text, number, VND money, date, yes/no, single select, multi select and internal user.",
+     "Required, decimals, minimum, maximum, maximum length and predefined patterns (Vietnamese phone, email, web address, digits only, code); scoping by project or product type.",
+     "ID, bank account and card numbers are refused; sensitive fields need a dedicated permission and a stated purpose and are never sent to AI.",
+     "Permanent field codes, no type changes once data exists, options deactivated rather than deleted; contract fields can lock after signing.",
+     "A usage count per field; non-sensitive fields can filter list screens and be grouped or filtered in Report Studio."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is there a limit on how many custom fields to create?",
+    "a": "There is no standard number. Each field needs a clear user and purpose; review usage regularly and retire fields that are rarely filled in."
+   },
+   {
+    "q": "Can we store a buyer's ID number in a custom field?",
+    "a": "No. Identifiers belong in the CRM's standard personal data fields, which are encrypted and permission-controlled; LandCore refuses such custom fields."
+   },
+   {
+    "q": "How do we fix a field created with the wrong type?",
+    "a": "If it has no data yet, edit it. Otherwise create a new field with the right type, move what is needed and retire the old one."
+   }
+  ]
+ }
+}

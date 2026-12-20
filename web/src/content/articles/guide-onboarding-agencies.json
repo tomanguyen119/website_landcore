@@ -1,0 +1,360 @@
+{
+  "key": "guide-onboarding-agencies",
+  "published": "2026-11-26",
+  "topic": "guides",
+  "cover": "agencies",
+  "modules": [
+    "brokers",
+    "portals",
+    "sales"
+  ],
+  "related": [
+    "broker-agency-management",
+    "agency-contract-allocation",
+    "commission-calculation"
+  ],
+  "vi": {
+    "slug": "huong-dan-dua-dai-ly-moi-vao-ban-hang",
+    "title": "Hướng dẫn đưa đại lý phân phối mới vào bán hàng",
+    "description": "Hướng dẫn từng bước đưa đại lý phân phối mới vào bán hàng: thẩm định hồ sơ, kích hoạt đối tác, hợp đồng phân phối, phân giỏ hàng, hoa hồng và cổng đại lý.",
+    "category": "Hướng dẫn thực hành",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Trước mỗi đợt mở bán, chủ đầu tư thường bổ sung vài đại lý phân phối mới. Áp lực thời gian khiến bước này hay bị làm tắt: gửi bảng hàng qua nhóm chat, thỏa thuận hoa hồng bằng email, hợp đồng phân phối ký sau khi đại lý đã có khách. Hệ quả xuất hiện vài tuần sau: hai đại lý cùng chào một căn, tranh chấp khách trùng, bảng kê hoa hồng không khớp, khoản chi bị chặn vì thiếu hóa đơn."
+      },
+      {
+        "type": "p",
+        "text": "Hướng dẫn này mô tả quy trình đưa một đại lý mới vào bán hàng theo sáu bước, với người chịu trách nhiệm và điều kiện hoàn thành của từng bước. Thời gian thực hiện phụ thuộc vào tốc độ đại lý cung cấp hồ sơ, nhưng nên hoàn tất trước ngày mở bán ít nhất một tuần."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "agency-onboarding",
+          "kind": "flow",
+          "title": "Sáu bước đưa một đại lý mới vào bán hàng",
+          "caption": "Mỗi bước có người chịu trách nhiệm và điều kiện hoàn thành rõ ràng; đại lý chỉ được giữ chỗ khi hợp đồng phân phối đã duyệt và giỏ hàng đã phân.",
+          "alt": "Lưu đồ sáu bước: thẩm định hồ sơ, kích hoạt đối tác, hợp đồng phân phối, phân giỏ hàng, chính sách hoa hồng, cấp tài khoản cổng đại lý.",
+          "steps": [
+            {
+              "label": "Thẩm định hồ sơ",
+              "detail": "Pháp nhân, chứng chỉ, thuế, ngân hàng"
+            },
+            {
+              "label": "Kích hoạt đối tác",
+              "detail": "Người lập khác người duyệt"
+            },
+            {
+              "label": "Hợp đồng phân phối",
+              "detail": "Duyệt qua quy trình phê duyệt"
+            },
+            {
+              "label": "Phân giỏ hàng",
+              "detail": "Căn, phân khu, độc quyền, hạn mức giữ chỗ"
+            },
+            {
+              "label": "Chính sách hoa hồng",
+              "detail": "Mức, giai đoạn ghi nhận, thu hồi"
+            },
+            {
+              "label": "Tài khoản cổng",
+              "detail": "Xác thực hai lớp, đào tạo"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Chuẩn bị trước khi bắt đầu"
+      },
+      {
+        "type": "p",
+        "text": "Phòng kinh doanh và pháp chế nên thống nhất danh mục hồ sơ tối thiểu cho đại lý, áp dụng như nhau cho mọi đối tác:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giấy chứng nhận đăng ký doanh nghiệp có ngành nghề kinh doanh dịch vụ bất động sản phù hợp.",
+          "Danh sách nhân sự môi giới tham gia dự án kèm chứng chỉ hành nghề, vì Luật Kinh doanh bất động sản 2023 yêu cầu cá nhân môi giới có chứng chỉ và hành nghề trong doanh nghiệp.",
+          "Thông tin thuế và tài khoản ngân hàng nhận hoa hồng, đứng tên pháp nhân đại lý.",
+          "Đầu mối phụ trách: người ký hợp đồng, người đối chiếu hoa hồng, người dùng cổng đại lý."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Danh mục này nên được ban hành chính thức và cập nhật khi quy định thay đổi. Pháp chế là người xác nhận yêu cầu pháp lý; hướng dẫn này không thay thế ý kiến tư vấn pháp lý."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 1 và 2: Thẩm định hồ sơ, kích hoạt đối tác"
+      },
+      {
+        "type": "p",
+        "text": "Nhân viên phát triển kênh tạo hồ sơ đối tác, đính kèm tài liệu và ghi nhận kết quả kiểm tra. Một người khác, thường là trưởng phòng kinh doanh hoặc pháp chế, rà soát và kích hoạt. Nguyên tắc người lập khác người duyệt giúp ngăn việc đưa đối tác chưa đủ điều kiện vào hệ thống chỉ vì áp lực doanh số."
+      },
+      {
+        "type": "p",
+        "text": "Điều kiện hoàn thành: đối tác ở trạng thái đã kích hoạt, hồ sơ đính kèm đầy đủ, thông tin tài khoản ngân hàng đã được xác nhận."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 3 và 4: Hợp đồng phân phối và phân giỏ hàng"
+      },
+      {
+        "type": "p",
+        "text": "Hợp đồng phân phối quy định phạm vi sản phẩm, thời hạn, trách nhiệm, quy trình xử lý khách trùng và chính sách hoa hồng áp dụng. Hợp đồng nên đi qua quy trình phê duyệt với người duyệt theo giá trị và mức độ độc quyền."
+      },
+      {
+        "type": "p",
+        "text": "Sau khi hợp đồng được duyệt, phân giỏ hàng cụ thể cho đại lý: những căn hoặc phân khu nào, có độc quyền hay không, hạn mức số căn được giữ chỗ cùng lúc. Phân giỏ rõ ràng là cách hiệu quả nhất để tránh hai đại lý cùng chào một căn."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Không gửi bảng hàng tổng qua nhóm chat; mỗi đại lý chỉ thấy phần giỏ được phân.",
+          "Hạn mức giữ chỗ theo đại lý tránh việc một đối tác giữ quá nhiều căn rồi không chuyển thành cọc.",
+          "Thay đổi giỏ hàng giữa đợt bán cần lý do và thông báo cho đại lý liên quan."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Bước 5: Thiết lập chính sách hoa hồng"
+      },
+      {
+        "type": "p",
+        "text": "Chính sách hoa hồng cần trả lời: mức hoa hồng theo phần trăm, số tiền cố định hay bậc thang; thưởng khi đạt chỉ tiêu; trần nếu có; giai đoạn ghi nhận như đặt cọc, ký hợp đồng, đạt tỷ lệ thanh toán hay bàn giao; và cách thu hồi khi giao dịch bị hủy. Chính sách nên có phiên bản, để giao dịch ký trong tháng này vẫn tính theo đúng chính sách đang hiệu lực khi ký."
+      },
+      {
+        "type": "p",
+        "text": "Thống nhất trước với kế toán về bảng kê theo kỳ, hóa đơn giá trị gia tăng của đại lý và quy tắc không chi khi thiếu hóa đơn. Làm rõ từ đầu giúp tránh tranh luận ở cuối tháng."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 6: Cấp tài khoản cổng và đào tạo"
+      },
+      {
+        "type": "p",
+        "text": "Cấp tài khoản cổng đại lý cho đầu mối, bật xác thực hai lớp và tổ chức một buổi hướng dẫn ngắn. Nội dung nên gồm: cách xem giỏ hàng được phân và trạng thái căn, cách theo dõi giao dịch qua đại lý, cách xác nhận hoặc khiếu nại bảng kê hoa hồng, và kênh liên hệ khi cần giữ chỗ."
+      },
+      {
+        "type": "h2",
+        "text": "Theo dõi trong 30 ngày đầu"
+      },
+      {
+        "type": "p",
+        "text": "Một tháng sau khi đại lý bắt đầu bán, nên rà soát nhanh các chỉ số: số lượt giữ chỗ, tỷ lệ giữ chỗ chuyển thành đặt cọc, số giao dịch hủy, khiếu nại khách trùng và tình trạng đối chiếu hoa hồng. Đại lý giữ chỗ nhiều nhưng tỷ lệ chuyển cọc thấp có thể cần giảm hạn mức; đại lý bán tốt có thể được mở thêm giỏ hàng."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ quy trình này thế nào"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hồ sơ đối tác với kích hoạt bốn mắt; hợp đồng phân phối duyệt qua quy trình phê duyệt.",
+          "Phân giỏ căn hoặc phân khu cho đại lý, có thể độc quyền; giữ chỗ kênh đại lý có hạn mức theo từng đại lý.",
+          "Chính sách hoa hồng có phiên bản: phần trăm, cố định, bậc thang, thưởng chỉ tiêu, trần; giai đoạn ghi nhận; thu hồi khi hủy; bảng kê theo kỳ.",
+          "Hồ sơ thuế người nhận, chặn chi khi thiếu hóa đơn, bút toán hoa hồng nháp cho kế toán.",
+          "Cổng đại lý: xem hợp đồng phân phối, giỏ hàng được phân kèm trạng thái, giao dịch qua đại lý, xác nhận hoặc khiếu nại bảng kê; xác thực hai lớp."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hiện đại lý chưa tự giữ chỗ hay đặt cọc trên cổng; yêu cầu giữ chỗ được bộ phận bán hàng ghi nhận trong hệ thống theo hạn mức của đại lý."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên cho đại lý xem toàn bộ bảng hàng không?",
+        "a": "Không nên. Mỗi đại lý chỉ nên thấy phần giỏ hàng được phân trong hợp đồng phân phối. Điều này giảm tranh chấp và giúp chủ đầu tư kiểm soát tốc độ bán theo từng kênh."
+      },
+      {
+        "q": "Hoa hồng nên ghi nhận ở giai đoạn nào?",
+        "a": "Tùy thỏa thuận: đặt cọc, ký hợp đồng, đạt tỷ lệ thanh toán hoặc bàn giao, có thể chia nhiều giai đoạn. Cần quy định rõ cách thu hồi khi giao dịch bị hủy."
+      },
+      {
+        "q": "Đại lý có tự giữ chỗ trên cổng LandCore được không?",
+        "a": "Chưa. Cổng đại lý hiện dùng để xem giỏ hàng, giao dịch và bảng kê hoa hồng; giữ chỗ cho kênh đại lý được ghi nhận bởi bộ phận bán hàng theo hạn mức."
+      },
+      {
+        "q": "Cần làm gì nếu đại lý giữ chỗ nhiều nhưng ít chuyển thành cọc?",
+        "a": "Rà soát tỷ lệ giữ chỗ chuyển cọc theo đại lý, trao đổi nguyên nhân và cân nhắc giảm hạn mức giữ chỗ hoặc thu hẹp giỏ hàng được phân."
+      }
+    ]
+  },
+  "en": {
+    "slug": "guide-onboarding-agencies",
+    "title": "Guide: onboarding a new distribution agency for sales",
+    "description": "Step-by-step guide to onboarding a distribution agency: vetting, partner activation, distribution agreement, inventory allocation, commission and portal.",
+    "category": "Guides",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Before every sales launch, developers usually add a few new distribution agencies. Time pressure makes this step a shortcut: inventory sent over a chat group, commission agreed by email, the distribution agreement signed after the agency already has buyers. The fallout appears weeks later: two agencies pitch the same unit, duplicate-customer disputes, commission statements that do not reconcile, payouts blocked for missing invoices."
+      },
+      {
+        "type": "p",
+        "text": "This guide describes onboarding a new agency in six steps, with an owner and a completion condition for each. Duration depends on how quickly the agency provides documents, but aim to finish at least a week before launch."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "agency-onboarding",
+          "kind": "flow",
+          "title": "Six steps to bring a new agency into sales",
+          "caption": "Each step has an owner and a clear completion condition; holds for an agency start only once its distribution agreement is approved and inventory allocated.",
+          "alt": "Six-step flow: vet documents, activate the partner, distribution agreement, allocate inventory, commission policy, issue agency portal accounts.",
+          "steps": [
+            {
+              "label": "Vet documents",
+              "detail": "Entity, licences, tax, bank details"
+            },
+            {
+              "label": "Activate partner",
+              "detail": "Preparer differs from approver"
+            },
+            {
+              "label": "Distribution agreement",
+              "detail": "Approved through the workflow"
+            },
+            {
+              "label": "Allocate inventory",
+              "detail": "Units, zones, exclusivity, hold quota"
+            },
+            {
+              "label": "Commission policy",
+              "detail": "Rates, earning stages, clawback"
+            },
+            {
+              "label": "Portal accounts",
+              "detail": "Two-factor authentication, training"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Preparation"
+      },
+      {
+        "type": "p",
+        "text": "Sales and legal should agree a minimum document list for agencies, applied equally to every partner:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Business registration covering real estate services.",
+          "A list of brokers working on the project with their practising certificates, since Vietnam’s 2023 Law on Real Estate Business requires individual brokers to be certified and to work within a firm.",
+          "Tax details and a bank account for commission, in the agency’s legal name.",
+          "Contacts: contract signatory, commission reconciliation contact, agency portal users."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Publish the list formally and update it when regulations change. Legal confirms the legal requirements; this guide is not legal advice."
+      },
+      {
+        "type": "h2",
+        "text": "Steps 1 and 2: vet documents and activate the partner"
+      },
+      {
+        "type": "p",
+        "text": "A channel development officer creates the partner profile, attaches documents and records the checks. Someone else, usually the head of sales or legal, reviews and activates it. Separating preparer and approver prevents an unqualified partner from being added under sales pressure."
+      },
+      {
+        "type": "p",
+        "text": "Done when: the partner is active, documents are complete and bank details are confirmed."
+      },
+      {
+        "type": "h2",
+        "text": "Steps 3 and 4: distribution agreement and inventory allocation"
+      },
+      {
+        "type": "p",
+        "text": "The distribution agreement sets product scope, term, responsibilities, how duplicate customers are handled and the commission policy that applies. It should go through an approval workflow with approvers based on value and exclusivity."
+      },
+      {
+        "type": "p",
+        "text": "Once approved, allocate specific inventory to the agency: which units or zones, whether exclusive, and how many units it may hold at once. Clear allocation is the most effective way to stop two agencies pitching the same unit."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Do not send the full inventory over chat; each agency sees only its allocation.",
+          "Per-agency hold quotas stop one partner from holding too many units that never convert to deposits.",
+          "Changing an allocation mid-launch needs a reason and a notice to the agencies concerned."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Step 5: set up the commission policy"
+      },
+      {
+        "type": "p",
+        "text": "The policy must state the rate as a percentage, fixed amount or tiers; target bonuses; any cap; the earning stage such as deposit, contract, a payment threshold or handover; and clawback on cancellation. Version the policy so a deal signed this month is calculated under the policy in force at signing."
+      },
+      {
+        "type": "p",
+        "text": "Agree with accounting up front on periodic statements, the agency’s VAT invoice and the rule of no payout without an invoice. Clarity now prevents arguments at month end."
+      },
+      {
+        "type": "h2",
+        "text": "Step 6: portal accounts and training"
+      },
+      {
+        "type": "p",
+        "text": "Issue agency portal accounts to the contacts, enable two-factor authentication and run a short session covering: viewing allocated inventory and unit status, tracking deals through the agency, confirming or disputing commission statements, and who to contact for holds."
+      },
+      {
+        "type": "h2",
+        "text": "Review after the first 30 days"
+      },
+      {
+        "type": "p",
+        "text": "A month in, review holds, hold-to-deposit conversion, cancellations, duplicate-customer complaints and commission reconciliation status. An agency with many holds but low conversion may need a smaller quota; a strong performer may earn more inventory."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports this process"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Partner profiles with four-eyes activation; distribution agreements approved through workflow.",
+          "Unit or zone allocation per agency, optionally exclusive; agency-channel holds with per-agency quotas.",
+          "Versioned commission policies: percentage, fixed, tiered, target bonus, cap; earning stages; clawback; periodic statements.",
+          "Recipient tax profiles, payout blocked without an invoice, draft commission journals for accounting.",
+          "Agency portal: approved distribution agreements, allocated inventory with status, deals through the agency, statement confirmation or dispute; two-factor authentication."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Agencies cannot yet place holds or deposits on the portal themselves; hold requests are recorded by the sales team within the agency’s quota."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should agencies see the full inventory?",
+        "a": "No. Each agency should see only the allocation in its distribution agreement. This reduces disputes and lets the developer control sales pace by channel."
+      },
+      {
+        "q": "At which stage should commission be earned?",
+        "a": "By agreement: deposit, contract signing, a payment threshold or handover, possibly split across stages. Define clawback on cancellation clearly."
+      },
+      {
+        "q": "Can agencies place holds on the LandCore portal?",
+        "a": "Not yet. The agency portal is for viewing allocations, deals and commission statements; agency-channel holds are recorded by the sales team within quota."
+      },
+      {
+        "q": "What if an agency holds many units but few convert to deposits?",
+        "a": "Review hold-to-deposit conversion by agency, discuss the causes and consider reducing its hold quota or narrowing its allocation."
+      }
+    ]
+  }
+}

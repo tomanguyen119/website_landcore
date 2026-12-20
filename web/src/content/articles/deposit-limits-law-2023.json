@@ -1,0 +1,366 @@
+{
+  "key": "deposit-limits-law-2023",
+  "published": "2026-06-10",
+  "topic": "real-estate-management",
+  "cover": "salesGate",
+  "modules": [
+    "sales",
+    "legal",
+    "finance"
+  ],
+  "related": [
+    "deposit-process-control",
+    "real-estate-business-law-2023",
+    "unit-hold-reservation"
+  ],
+  "vi": {
+    "slug": "tien-giu-cho-dat-coc-luat-kinh-doanh-bat-dong-san-2023",
+    "title": "Giữ chỗ hay đặt cọc: ranh giới theo Luật Kinh doanh BĐS 2023",
+    "description": "Phân biệt đăng ký quan tâm, giữ chỗ và đặt cọc trước khi dự án đủ điều kiện kinh doanh; giới hạn tiền cọc và cách thiết kế giai đoạn tiền mở bán an toàn.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Trước mỗi đợt mở bán, áp lực “chốt khách” luôn rất lớn. Đội kinh doanh và đại lý muốn có danh sách khách cam kết càng sớm càng tốt, còn khách muốn được ưu tiên chọn căn. Trên thị trường từng phổ biến nhiều cách gọi khác nhau cho khoản tiền khách nộp sớm: tiền giữ chỗ, tiền thiện chí, phí booking, đặt chỗ hoàn lại. Tên gọi khác nhau, nhưng câu hỏi pháp lý giống nhau: chủ đầu tư hoặc đơn vị phân phối có được thu tiền gắn với một sản phẩm khi sản phẩm đó chưa đủ điều kiện đưa vào kinh doanh hay không."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này nhìn vào ranh giới giữa đăng ký quan tâm, giữ chỗ và đặt cọc theo Luật Kinh doanh bất động sản 2023, và cách thiết kế giai đoạn tiền mở bán để vừa giữ được nhu cầu, vừa không tạo rủi ro pháp lý. Nội dung mang tính tham khảo nghiệp vụ, không thay thế ý kiến của luật sư hoặc bộ phận pháp chế."
+      },
+      {
+        "type": "h2",
+        "text": "Luật nói gì về tiền đặt cọc"
+      },
+      {
+        "type": "p",
+        "text": "Với nhà ở, công trình xây dựng hình thành trong tương lai, Luật Kinh doanh bất động sản 2023 quy định chủ đầu tư chỉ được thỏa thuận, thu tiền đặt cọc khi nhà ở, công trình đã đủ điều kiện đưa vào kinh doanh theo luật. Thỏa thuận đặt cọc phải ghi rõ giá bán, cho thuê mua và diện tích. Mức đặt cọc không vượt quá 5% giá bán, cho thuê mua. Tiền đặt cọc được tính vào lần thanh toán đầu tiên, và lần này không vượt 30% giá trị hợp đồng."
+      },
+      {
+        "type": "p",
+        "text": "Ba yêu cầu này có hệ quả trực tiếp cho vận hành: phải biết chính xác từ ngày nào sản phẩm đủ điều kiện, phải có giá bán đã duyệt trước khi nhận cọc, và số tiền cọc phải được tính và kiểm tra theo quy tắc chứ không do nhân viên tự điền."
+      },
+      {
+        "type": "h2",
+        "text": "Ranh giới giữa ba khái niệm"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều tranh chấp bắt nguồn từ việc ba hoạt động khác nhau bị gộp làm một. Nên tách bạch ngay trong quy trình và trong cách gọi tên trên hệ thống."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "pre-sale-stages",
+          "kind": "stack",
+          "title": "Ba mức cam kết trước hợp đồng mua bán",
+          "caption": "Mức càng cao thì điều kiện pháp lý càng chặt. Chỉ mức đặt cọc gắn với tiền và chỉ được thực hiện khi sản phẩm đủ điều kiện kinh doanh.",
+          "alt": "Ngăn xếp ba lớp: đăng ký quan tâm không gắn căn và không thu tiền; giữ chỗ gắn căn, có thời hạn, khi cổng bán hàng cho phép; đặt cọc có thỏa thuận, giá, diện tích, tiền qua tài khoản, chỉ khi đủ điều kiện.",
+          "layers": [
+            {
+              "label": "Đăng ký quan tâm",
+              "detail": "Thông tin khách, nhu cầu; không gắn căn, không thu tiền"
+            },
+            {
+              "label": "Giữ chỗ",
+              "detail": "Gắn một căn, có thời hạn, theo mức cổng bán hàng"
+            },
+            {
+              "label": "Đặt cọc",
+              "detail": "Thỏa thuận có giá, diện tích; chỉ khi đủ điều kiện"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Đăng ký quan tâm"
+      },
+      {
+        "type": "p",
+        "text": "Đây là việc ghi nhận khách hàng, nhu cầu, ngân sách, loại sản phẩm quan tâm. Không gắn với một căn cụ thể và không phát sinh nghĩa vụ tiền. Ở giai đoạn này, việc quan trọng nhất là ghi nhận đồng ý xử lý dữ liệu cá nhân và nguồn khách để tránh tranh chấp giữa các đại lý sau này."
+      },
+      {
+        "type": "h3",
+        "text": "Giữ chỗ"
+      },
+      {
+        "type": "p",
+        "text": "Giữ chỗ là việc tạm khóa một sản phẩm cho một khách trong thời gian ngắn, thường để khách cân nhắc báo giá. Theo cách thiết kế an toàn, giữ chỗ là một thao tác quản lý bảng hàng, có thời hạn và hạn mức, chỉ được thực hiện khi doanh nghiệp đã quyết định mở cổng bán hàng ở mức cho phép giữ chỗ. Nếu giữ chỗ đi kèm thu tiền, doanh nghiệp cần pháp chế đánh giá rõ bản chất khoản tiền đó trước khi áp dụng."
+      },
+      {
+        "type": "h3",
+        "text": "Đặt cọc"
+      },
+      {
+        "type": "p",
+        "text": "Đặt cọc là cam kết có tiền, có thỏa thuận bằng văn bản ghi giá và diện tích, và chỉ được thực hiện khi sản phẩm đủ điều kiện kinh doanh. Mọi khoản tiền gắn với một căn cụ thể trước thời điểm đó, dù mang tên gì, đều cần được pháp chế xem xét kỹ vì có thể bị coi là thu tiền trái quy định."
+      },
+      {
+        "type": "h2",
+        "text": "Thiết kế giai đoạn tiền mở bán an toàn"
+      },
+      {
+        "type": "p",
+        "text": "Giai đoạn từ khi công bố dự án đến khi đủ điều kiện kinh doanh có thể kéo dài nhiều tháng. Thay vì thu tiền sớm, doanh nghiệp có thể giữ nhu cầu bằng các công cụ không gắn với tiền:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Danh sách đăng ký quan tâm có phân loại theo nhu cầu, ngân sách, loại sản phẩm, có thời điểm đăng ký để làm căn cứ thứ tự ưu tiên nếu chính sách cho phép.",
+          "Quy tắc phân bổ khách cho đại lý được công bố trước, để đại lý không phải dùng “tiền giữ chỗ” làm bằng chứng sở hữu khách.",
+          "Lịch dự kiến mở bán và danh mục hồ sơ pháp lý còn thiếu, để đội kinh doanh trả lời khách nhất quán.",
+          "Bảng giá và chính sách được chuẩn bị song song nhưng chỉ kích hoạt khi cổng bán hàng mở."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Đại lý và dòng tiền của khách"
+      },
+      {
+        "type": "p",
+        "text": "Một rủi ro đáng chú ý là tiền của khách đi qua đại lý hoặc nhân viên môi giới thay vì vào thẳng tài khoản của chủ đầu tư. Luật yêu cầu thanh toán trong giao dịch của doanh nghiệp kinh doanh bất động sản qua tài khoản tại tổ chức tín dụng, và hợp đồng phân phối nên quy định rõ đại lý có được thu hộ hay không. Nguyên tắc an toàn là tiền cọc vào thẳng tài khoản của chủ đầu tư đã công bố, với nội dung chuyển khoản theo mã giao dịch, và trạng thái “đã cọc” chỉ được ghi nhận khi người thứ hai xác nhận tiền đã về."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "deposit-before-after",
+          "kind": "compare",
+          "title": "Trước và sau khi sản phẩm đủ điều kiện kinh doanh",
+          "caption": "Ranh giới là thời điểm sản phẩm đủ điều kiện đưa vào kinh doanh, được xác nhận bằng hồ sơ pháp lý, không phải ngày sự kiện mở bán.",
+          "alt": "So sánh hai cột: trước khi đủ điều kiện chỉ đăng ký quan tâm, chưa kích hoạt giá, không thu tiền gắn căn; sau khi đủ điều kiện được giữ chỗ, đặt cọc theo thỏa thuận có giá và diện tích, tiền qua tài khoản chủ đầu tư.",
+          "left": {
+            "title": "Chưa đủ điều kiện",
+            "items": [
+              "Ghi nhận đăng ký quan tâm và đồng ý dữ liệu",
+              "Chuẩn bị bảng giá, chưa kích hoạt",
+              "Không thu tiền gắn với căn cụ thể"
+            ]
+          },
+          "right": {
+            "title": "Đã đủ điều kiện",
+            "items": [
+              "Mở cổng bán hàng theo mức đã duyệt",
+              "Đặt cọc có thỏa thuận ghi giá, diện tích",
+              "Tiền vào tài khoản chủ đầu tư, xác nhận hai người"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm soát số tiền cọc"
+      },
+      {
+        "type": "p",
+        "text": "Khi đã đủ điều kiện, phần việc còn lại là bảo đảm số tiền cọc đúng. Nên khai báo quy tắc tính cọc cho từng dự án hoặc loại sản phẩm, ví dụ một tỷ lệ trên giá bán hoặc một số tiền cố định, và kiểm tra tự động với trần 5% giá bán. Nếu cọc chia thành nhiều đợt, tổng các đợt vẫn phải trong giới hạn. Khi giá bán thay đổi trước ký hợp đồng do áp dụng chính sách hoặc khuyến mãi, cần tính lại để chắc chắn khoản cọc đã thu vẫn không vượt trần trên giá mới."
+      },
+      {
+        "type": "p",
+        "text": "Cũng nên lưu ý rằng các quy định trên áp dụng cho nhà ở, công trình xây dựng hình thành trong tương lai. Với sản phẩm có sẵn, quyền sử dụng đất nền hay các loại hình khác, điều kiện và giới hạn có thể khác; pháp chế cần xác nhận quy tắc riêng cho từng loại."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore tách bạch giữ chỗ và đặt cọc như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, cổng bán hàng theo phân khu có bốn mức Đóng, Giữ chỗ, Đặt cọc, Ký hợp đồng, mở hoặc thu hẹp qua quy trình duyệt sau khi hồ sơ pháp lý được người thứ hai xác minh. Giữ chỗ là thao tác khóa căn có thời hạn, hạn mức và gia hạn theo quy tắc, yêu cầu khách đã có đồng ý xử lý dữ liệu. Đặt cọc chỉ lập được khi cổng ở mức Đặt cọc, sau khi khách chấp nhận báo giá từ bảng giá đã duyệt; số tiền cọc và hạn nộp lấy theo quy tắc, không nhập tay. Tiền cọc chỉ ghi nhận qua phiếu thu do một người ghi và người thứ hai xác nhận. Thỏa thuận đặt cọc có thể tạo từ mẫu Word đã duyệt với dữ liệu trộn từ giao dịch."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chủ đầu tư được nhận đặt cọc tối đa bao nhiêu?",
+        "a": "Với nhà ở, công trình hình thành trong tương lai, không quá 5% giá bán, cho thuê mua và chỉ khi đã đủ điều kiện đưa vào kinh doanh. Pháp chế nên xác nhận cách áp dụng cho từng dự án."
+      },
+      {
+        "q": "Thu “tiền giữ chỗ hoàn lại” trước khi đủ điều kiện có an toàn không?",
+        "a": "Khoản tiền gắn với một căn cụ thể trước khi đủ điều kiện có thể bị coi là thu tiền trái quy định dù mang tên gì. Doanh nghiệp cần ý kiến pháp chế trước khi áp dụng bất kỳ hình thức nào."
+      },
+      {
+        "q": "Đại lý có được nhận tiền cọc của khách không?",
+        "a": "Nên quy định trong hợp đồng phân phối. Cách an toàn là khách chuyển thẳng vào tài khoản chủ đầu tư đã công bố, và chỉ ghi nhận đã cọc khi tiền được xác nhận."
+      },
+      {
+        "q": "Giữ chỗ khác đặt cọc ở điểm nào?",
+        "a": "Giữ chỗ là khóa căn có thời hạn để khách cân nhắc; đặt cọc là cam kết có tiền, có thỏa thuận ghi giá và diện tích, chỉ khi sản phẩm đủ điều kiện kinh doanh."
+      }
+    ]
+  },
+  "en": {
+    "slug": "reservation-vs-deposit-real-estate-business-law-2023",
+    "title": "Reservation or Deposit: The Line Under Vietnam's 2023 Law",
+    "description": "Separating expressions of interest, reservations and deposits before a project is eligible for sale, the deposit cap, and a safe pre-launch design.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Before every launch the pressure to lock in buyers is intense. Sales teams and agencies want a committed list as early as possible, and buyers want priority to choose units. The market has used many names for money paid early: reservation money, goodwill money, booking fees, refundable bookings. The names differ, but the legal question is the same: may a developer or distributor collect money tied to a specific unit before that unit is eligible to be put into business?"
+      },
+      {
+        "type": "p",
+        "text": "This article looks at the line between registering interest, reserving a unit and taking a deposit under Vietnam's Law on Real Estate Business 2023, and how to design the pre-launch phase to keep demand without creating legal risk. It is operational guidance, not a substitute for advice from lawyers or your legal team."
+      },
+      {
+        "type": "h2",
+        "text": "What the law says about deposits"
+      },
+      {
+        "type": "p",
+        "text": "For off-plan housing and buildings, the 2023 Law allows the developer to agree and collect a deposit only once the housing or building is eligible to be put into business under the law. The deposit agreement must state the sale or lease-purchase price and the area. The deposit may not exceed 5% of that price, and it counts towards the first payment, which may not exceed 30% of the contract value."
+      },
+      {
+        "type": "p",
+        "text": "These rules have direct operational consequences: you must know exactly from which date a product is eligible, you must have an approved price before taking a deposit, and the deposit amount must be calculated and checked by rule rather than typed in by staff."
+      },
+      {
+        "type": "h2",
+        "text": "The line between three concepts"
+      },
+      {
+        "type": "p",
+        "text": "Many disputes start because three different activities are treated as one. Separate them in the process and in the names used in your system."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "pre-sale-stages",
+          "kind": "stack",
+          "title": "Three levels of commitment before the contract",
+          "caption": "The higher the level, the stricter the legal conditions. Only the deposit involves money, and only once the product is eligible for sale.",
+          "alt": "Three-layer stack: expression of interest with no unit and no money; reservation of one unit for a limited time when the sales gate allows; deposit with an agreement stating price and area, paid to the developer's account, only once eligible.",
+          "layers": [
+            {
+              "label": "Expression of interest",
+              "detail": "Buyer details and needs; no unit, no money"
+            },
+            {
+              "label": "Reservation",
+              "detail": "One unit, time-limited, per the sales gate level"
+            },
+            {
+              "label": "Deposit",
+              "detail": "Agreement with price and area; only once eligible"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Expression of interest"
+      },
+      {
+        "type": "p",
+        "text": "Recording the buyer, needs, budget and product type of interest. It is not tied to a unit and creates no payment obligation. The key tasks here are recording consent to personal data processing and the lead source, to avoid disputes between agencies later."
+      },
+      {
+        "type": "h3",
+        "text": "Reservation"
+      },
+      {
+        "type": "p",
+        "text": "A reservation temporarily locks one unit for one buyer, usually while they consider a quotation. In a safe design it is an inventory action with a time limit and a quota, allowed only once the company has opened the sales gate to the reservation level. If a reservation involves money, have legal assess the nature of that payment before using it."
+      },
+      {
+        "type": "h3",
+        "text": "Deposit"
+      },
+      {
+        "type": "p",
+        "text": "A deposit is a commitment with money and a written agreement stating price and area, made only when the product is eligible. Any money tied to a specific unit before then, whatever it is called, should be reviewed carefully by legal because it may be treated as an unlawful collection."
+      },
+      {
+        "type": "h2",
+        "text": "Designing a safe pre-launch phase"
+      },
+      {
+        "type": "p",
+        "text": "The period between announcing a project and eligibility can last months. Instead of collecting early, keep demand with tools that involve no money:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "An interest list classified by need, budget and product type, timestamped so it can support a priority order if your policy allows.",
+          "Lead allocation rules for agencies published in advance, so agencies do not need reservation money as proof that a buyer is theirs.",
+          "An expected launch timeline and a list of outstanding legal documents, so sales answers buyers consistently.",
+          "Price lists and policies prepared in parallel but activated only when the sales gate opens."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Agencies and buyers' money"
+      },
+      {
+        "type": "p",
+        "text": "A notable risk is buyer money passing through an agency or broker instead of going straight to the developer. The law requires payments in transactions of real estate businesses to go through accounts at credit institutions, and the distribution agreement should state whether agencies may collect on the developer's behalf. The safe principle: deposits go directly to the developer's published account, referenced by transaction code, and \"deposited\" is recorded only when a second person confirms the money has arrived."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "deposit-before-after",
+          "kind": "compare",
+          "title": "Before and after a product is eligible for sale",
+          "caption": "The line is the date the product becomes eligible, evidenced by legal documents, not the date of the launch event.",
+          "alt": "Two-column comparison: before eligibility only interest registration, price lists not active, no money tied to a unit; after eligibility reservations and deposits with an agreement stating price and area, paid to the developer and confirmed by two people.",
+          "left": {
+            "title": "Not yet eligible",
+            "items": [
+              "Record interest and data consent",
+              "Prepare price lists, not active",
+              "No money tied to a specific unit"
+            ]
+          },
+          "right": {
+            "title": "Eligible",
+            "items": [
+              "Open the sales gate at the approved level",
+              "Deposit agreement stating price and area",
+              "Money to developer account, two-person check"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Controlling the deposit amount"
+      },
+      {
+        "type": "p",
+        "text": "Once eligible, the remaining job is getting the amount right. Declare a deposit rule per project or product type, such as a percentage of price or a fixed amount, and check it automatically against the 5% cap. If the deposit is split into installments, the total must still stay within the limit. If the price changes before the contract because of a policy or promotion, recalculate to make sure the deposit already collected is still within the cap on the new price."
+      },
+      {
+        "type": "p",
+        "text": "Note also that these rules apply to off-plan housing and buildings. For completed products, land plots or other product types, conditions and limits may differ; legal should confirm a rule for each type."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore separates reservations and deposits"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, the sales gate for each subdivision has four levels: Closed, Reservation, Deposit and Contract signing, opened or narrowed through an approval workflow after legal documents are verified by a second person. A reservation locks a unit for a limited time, with quotas and extensions set by rule, and requires the buyer's data-processing consent. A deposit can only be created when the gate is at the Deposit level, after the buyer accepts a quotation from an approved price list; the amount and due date come from the rule, not manual entry. Deposit money is recorded only through a receipt entered by one person and confirmed by a second. Deposit agreements can be generated from an approved Word template merged with transaction data."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the maximum deposit a developer may take?",
+        "a": "For off-plan housing and buildings, no more than 5% of the sale or lease-purchase price, and only once the product is eligible for sale. Legal should confirm how it applies to each project."
+      },
+      {
+        "q": "Is a \"refundable reservation fee\" before eligibility safe?",
+        "a": "Money tied to a specific unit before eligibility may be treated as an unlawful collection whatever it is called. Get legal advice before using any such arrangement."
+      },
+      {
+        "q": "May an agency receive a buyer's deposit?",
+        "a": "Set this in the distribution agreement. The safe approach is for buyers to pay the developer's published account directly, with the deposit recorded only once confirmed."
+      },
+      {
+        "q": "How does a reservation differ from a deposit?",
+        "a": "A reservation locks a unit for a limited time while the buyer decides; a deposit is a commitment with money and an agreement stating price and area, only once the product is eligible."
+      }
+    ]
+  }
+}

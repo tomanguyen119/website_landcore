@@ -1,0 +1,404 @@
+{
+ "key": "generative-ai-marketing-real-estate",
+ "published": "2026-11-27",
+ "topic": "ai-in-real-estate",
+ "cover": "campaigns",
+ "modules": [
+  "marketing",
+  "legal",
+  "crm"
+ ],
+ "related": [
+  "marketing-campaign-cpl",
+  "personal-data-protection-real-estate",
+  "sales-gate-legal-readiness"
+ ],
+ "vi": {
+  "slug": "ai-tao-sinh-trong-marketing-bat-dong-san",
+  "title": "AI tạo sinh trong marketing bất động sản: nhanh nhưng phải đúng",
+  "description": "AI tạo sinh giúp marketing bất động sản viết nội dung, tạo ảnh nhanh hơn, nhưng sai thông tin dự án, lộ dữ liệu khách là rủi ro lớn. Quy trình kiểm soát cần có.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Đội marketing của các chủ đầu tư và sàn bất động sản là một trong những nhóm dùng AI tạo sinh sớm nhất: viết bài đăng mạng xã hội, kịch bản video, mô tả sản phẩm, tiêu đề quảng cáo, thậm chí ảnh phối cảnh minh họa. Tốc độ sản xuất nội dung tăng rõ rệt. Nhưng bất động sản là lĩnh vực mà một câu sai về pháp lý dự án, một con số sai về giá hay tiến độ có thể dẫn đến khiếu nại, tranh chấp và rủi ro pháp lý cho doanh nghiệp."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này bàn về cách dùng AI tạo sinh trong marketing bất động sản một cách có kiểm soát: dùng ở đâu, rủi ro nằm ở đâu và quy trình duyệt nội dung cần có. Lưu ý: đây là công cụ AI tạo nội dung nói chung mà đội marketing dùng; LandCore không có tính năng tạo nội dung marketing bằng AI."
+   },
+   {
+    "type": "h2",
+    "text": "AI tạo sinh giúp được gì cho marketing"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Lên ý tưởng và dàn ý cho bài viết, chiến dịch, kịch bản video.",
+     "Viết nhiều phiên bản tiêu đề, mô tả ngắn để thử nghiệm.",
+     "Chuyển giọng văn cho từng kênh: trang web, mạng xã hội, tin nhắn.",
+     "Dịch và bản địa hóa nội dung cho khách nước ngoài, với người duyệt thông thạo ngôn ngữ.",
+     "Tạo ảnh minh họa phong cách sống, không gian chung, dùng cho mục đích gợi cảm hứng."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Điểm chung: AI tạo sinh giỏi về hình thức, cấu trúc và tốc độ. Nó không biết – và không được phép tự “biết” – sự thật về dự án của bạn."
+   },
+   {
+    "type": "h2",
+    "text": "Bốn nhóm rủi ro chính"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "genai-risks",
+     "kind": "matrix",
+     "title": "Bốn rủi ro của AI tạo sinh trong marketing bất động sản",
+     "caption": "Mỗi rủi ro có một biện pháp kiểm soát chính; thông tin dự án luôn lấy từ nguồn đã duyệt, không để AI tự điền.",
+     "alt": "Bảng bốn rủi ro: sai thông tin dự án, quảng bá sản phẩm chưa đủ điều kiện, lộ dữ liệu khách hàng, hình ảnh gây hiểu nhầm, kèm ví dụ và biện pháp kiểm soát.",
+     "columns": [
+      "Ví dụ",
+      "Kiểm soát"
+     ],
+     "rows": [
+      {
+       "label": "Sai thông tin dự án",
+       "cells": [
+        "Tiện ích, giá, tiến độ sai",
+        "Nguồn sự thật, kiểm tra"
+       ]
+      },
+      {
+       "label": "Sản phẩm chưa đủ điều kiện",
+       "cells": [
+        "Quảng bá phân khu chưa mở",
+        "Trạng thái cổng mở bán"
+       ]
+      },
+      {
+       "label": "Lộ dữ liệu khách",
+       "cells": [
+        "Dán danh sách vào AI ngoài",
+        "Chỉ công cụ đã duyệt"
+       ]
+      },
+      {
+       "label": "Hình ảnh gây hiểu nhầm",
+       "cells": [
+        "Ảnh AI như ảnh thật",
+        "Ghi chú ảnh minh họa"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Sai thông tin dự án"
+   },
+   {
+    "type": "p",
+    "text": "Mô hình ngôn ngữ có thể viết trôi chảy những điều không đúng: tiện ích chưa có trong quy hoạch, tiến độ chưa được xác nhận, mức giá “chỉ từ” không có trong bảng giá, cam kết lợi nhuận cho thuê. Mọi thông tin dự án trong nội dung quảng cáo phải khớp với hồ sơ pháp lý, bảng giá và chính sách bán hàng đã duyệt."
+   },
+   {
+    "type": "h3",
+    "text": "Quảng bá sản phẩm chưa đủ điều kiện"
+   },
+   {
+    "type": "p",
+    "text": "Nội dung chỉ được giới thiệu những sản phẩm, phân khu đã đủ điều kiện đưa vào kinh doanh theo quy định. Đội marketing cần biết trạng thái pháp lý mới nhất của từng phân khu trước khi viết, chứ không dựa vào bản tin cũ."
+   },
+   {
+    "type": "h3",
+    "text": "Lộ dữ liệu khách hàng"
+   },
+   {
+    "type": "p",
+    "text": "Dán danh sách khách hàng, lịch sử giao dịch hay thông tin liên hệ vào một công cụ AI công cộng để “cá nhân hóa nội dung” có thể vi phạm quy định về bảo vệ dữ liệu cá nhân và chính sách của doanh nghiệp. Chỉ dùng công cụ AI đã được doanh nghiệp duyệt, với dữ liệu đã được ẩn danh khi cần."
+   },
+   {
+    "type": "h3",
+    "text": "Hình ảnh gây hiểu nhầm"
+   },
+   {
+    "type": "p",
+    "text": "Ảnh do AI tạo có thể trông như ảnh thật của dự án. Ảnh minh họa phải được ghi chú rõ là minh họa, không được dùng thay ảnh thực tế hay phối cảnh chính thức, và không mô tả những gì dự án không có."
+   },
+   {
+    "type": "h2",
+    "text": "Quy trình kiểm soát nội dung"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Nguồn sự thật: trước khi viết, marketing lấy thông tin dự án từ hệ thống quản trị – trạng thái pháp lý phân khu, bảng giá đang hiệu lực, chính sách bán hàng, khuyến mãi còn suất.",
+     "Soạn có hỗ trợ AI: dùng AI cho dàn ý, câu chữ, phiên bản; mọi con số và cam kết nhập tay từ nguồn sự thật, không để AI tự điền.",
+     "Kiểm tra thông tin: người phụ trách dự án đối chiếu mọi chi tiết về sản phẩm, giá, tiến độ, tiện ích.",
+     "Duyệt pháp chế: nội dung có nhắc tới pháp lý, giá, chính sách thanh toán, cam kết phải qua pháp chế.",
+     "Lưu bản đã đăng: lưu nội dung và ngày đăng để đối chiếu khi có khiếu nại."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Quy trình này nên được viết thành quy định nội bộ, áp dụng cả cho đại lý phân phối khi họ dùng AI để làm nội dung về dự án."
+   },
+   {
+    "type": "h2",
+    "text": "Đại lý phân phối và nội dung do AI hỗ trợ"
+   },
+   {
+    "type": "p",
+    "text": "Rủi ro lớn thường không nằm ở đội marketing của chủ đầu tư, mà ở hàng chục đại lý và hàng trăm môi giới cùng làm nội dung về một dự án. Mỗi người dùng một công cụ AI khác nhau, với thông tin lấy từ những nguồn khác nhau. Chủ đầu tư nên cung cấp cho đại lý một bộ thông tin chuẩn có ngày cập nhật – mô tả dự án, tiện ích đã được phê duyệt, bảng giá hiệu lực, chính sách đang áp dụng – và đưa yêu cầu tuân thủ nội dung vào hợp đồng phân phối. Vi phạm về nội dung nên được ghi nhận như một tiêu chí khi đánh giá đại lý."
+   },
+   {
+    "type": "h2",
+    "text": "Đo hiệu quả nội dung đúng cách"
+   },
+   {
+    "type": "p",
+    "text": "Nội dung nhanh hơn chỉ có giá trị nếu mang về khách hàng phù hợp. Gắn mỗi chiến dịch với nguồn lead, đo chi phí mỗi lead, chi phí mỗi chuyển đổi và tỷ lệ lead đi tới tham quan dự án. Nếu nội dung do AI hỗ trợ tăng số lead nhưng tỷ lệ chuyển đổi giảm, có thể nội dung đang thu hút sai đối tượng hoặc hứa hẹn quá mức so với thực tế dự án."
+   },
+   {
+    "type": "h2",
+    "text": "Những điều không nên làm"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Để AI tự viết thông tin pháp lý, giá, tiến độ, chính sách thanh toán.",
+     "Dùng ảnh AI như ảnh thực tế dự án.",
+     "Dán dữ liệu khách hàng vào công cụ AI công cộng.",
+     "Bỏ qua bước duyệt vì “AI viết rất chuyên nghiệp”."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ marketing có trách nhiệm ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Cổng bán hàng cho biết phân khu nào đã đủ điều kiện pháp lý để mở bán; bảng giá có phiên bản, ngày hiệu lực và quy trình duyệt; chính sách bán hàng và khuyến mãi có hạn mức, là nguồn sự thật cho nội dung.",
+     "Chiến dịch theo dự án, chi phí theo hóa đơn, lead gắn chiến dịch; đo chi phí mỗi lead, chi phí mỗi chuyển đổi và phần trăm ngân sách đã dùng.",
+     "Tin nhắn tự động qua SMS và Zalo chỉ gửi tới khách đã đồng ý, có giờ yên lặng; dữ liệu cá nhân được phân quyền và che trong nhật ký.",
+     "LandCore không tạo nội dung marketing bằng AI; trợ lý AI của LandCore chỉ đọc dữ liệu nghiệp vụ, gợi ý và soạn nháp trong phạm vi được cấu hình."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Có nên dùng AI để viết nội dung quảng cáo dự án không?",
+    "a": "Có thể dùng cho ý tưởng, câu chữ và phiên bản, nhưng mọi thông tin về pháp lý, giá, tiến độ, tiện ích phải lấy từ nguồn đã duyệt và qua kiểm tra trước khi đăng."
+   },
+   {
+    "q": "Ảnh do AI tạo có dùng cho quảng cáo được không?",
+    "a": "Chỉ như ảnh minh họa, ghi chú rõ ràng; không dùng thay ảnh thực tế hay phối cảnh chính thức và không mô tả điều dự án không có."
+   },
+   {
+    "q": "Dán danh sách khách hàng vào công cụ AI để cá nhân hóa có được không?",
+    "a": "Không nên với công cụ chưa được duyệt. Việc này có thể vi phạm quy định về bảo vệ dữ liệu cá nhân và chính sách của doanh nghiệp."
+   },
+   {
+    "q": "LandCore có tạo nội dung marketing bằng AI không?",
+    "a": "Không. LandCore cung cấp nguồn sự thật như trạng thái pháp lý, bảng giá, chính sách và đo hiệu quả chiến dịch; việc tạo nội dung dùng công cụ khác có kiểm soát."
+   }
+  ]
+ },
+ "en": {
+  "slug": "generative-ai-real-estate-marketing",
+  "title": "Generative AI in real estate marketing: fast but accurate",
+  "description": "Generative AI helps real estate marketers write copy and images faster, but wrong project facts and leaked buyer data are serious risks. The controls you need.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Marketing teams at developers and agencies were among the first to adopt generative AI: social posts, video scripts, unit descriptions, ad headlines, even illustrative renderings. Output speed rises noticeably. But in real estate, one wrong sentence about a project’s legal status, or a wrong price or timeline, can lead to complaints, disputes and legal exposure."
+   },
+   {
+    "type": "p",
+    "text": "This article covers using generative AI in real estate marketing with control: where it helps, where the risks are and what content approval process you need. Note: this is about general content-generation tools marketing teams use; LandCore has no AI marketing-content feature."
+   },
+   {
+    "type": "h2",
+    "text": "What generative AI does well for marketing"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Ideas and outlines for articles, campaigns and video scripts.",
+     "Many variants of headlines and short descriptions for testing.",
+     "Adapting tone per channel: website, social media, messaging.",
+     "Translating and localising content for foreign buyers, with a fluent reviewer.",
+     "Lifestyle and shared-space illustrations for inspiration."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "In short, generative AI is good at form, structure and speed. It does not know – and must not be left to “know” – the facts of your project."
+   },
+   {
+    "type": "h2",
+    "text": "Four main risk groups"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "genai-risks",
+     "kind": "matrix",
+     "title": "Four generative AI risks in real estate marketing",
+     "caption": "Each risk has a main control; project facts always come from approved sources, never filled in by AI.",
+     "alt": "Table of four risks – wrong project facts, promoting ineligible units, leaking buyer data, misleading images – with examples and controls.",
+     "columns": [
+      "Example",
+      "Control"
+     ],
+     "rows": [
+      {
+       "label": "Wrong project facts",
+       "cells": [
+        "Wrong amenity, price, date",
+        "Source of truth, fact check"
+       ]
+      },
+      {
+       "label": "Ineligible units",
+       "cells": [
+        "Advertising unreleased area",
+        "Sales-gate status"
+       ]
+      },
+      {
+       "label": "Leaked buyer data",
+       "cells": [
+        "Lists pasted into public AI",
+        "Approved tools only"
+       ]
+      },
+      {
+       "label": "Misleading images",
+       "cells": [
+        "AI image shown as real",
+        "Label as illustration"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Wrong project facts"
+   },
+   {
+    "type": "p",
+    "text": "Language models can fluently write things that are untrue: amenities not in the master plan, unconfirmed timelines, “from” prices not on the price list, promised rental yields. Every project fact in advertising must match the legal file, price list and approved sales policy."
+   },
+   {
+    "type": "h3",
+    "text": "Promoting units not yet eligible"
+   },
+   {
+    "type": "p",
+    "text": "Content may only feature units and subdivisions already eligible for sale under the rules. Marketing must know the latest legal status of each subdivision before writing, not rely on an old brief."
+   },
+   {
+    "type": "h3",
+    "text": "Leaking buyer data"
+   },
+   {
+    "type": "p",
+    "text": "Pasting customer lists, transaction history or contact details into a public AI tool to “personalise content” can breach personal-data protection rules and company policy. Use only company-approved AI tools, with data anonymised where needed."
+   },
+   {
+    "type": "h3",
+    "text": "Misleading images"
+   },
+   {
+    "type": "p",
+    "text": "AI images can look like real project photos. Label illustrations as illustrations, never use them in place of real photos or official renderings, and never depict what the project does not have."
+   },
+   {
+    "type": "h2",
+    "text": "A content control process"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Source of truth: before writing, marketing takes project facts from the management system – subdivision legal status, active price list, sales policy, remaining promotion quota.",
+     "AI-assisted drafting: use AI for outlines, wording and variants; type every number and commitment from the source of truth – never let AI fill them in.",
+     "Fact check: the project owner verifies every detail on product, price, timeline and amenities.",
+     "Legal review: content mentioning legal status, prices, payment terms or commitments goes through legal.",
+     "Archive what was published, with dates, for reference if complaints arise."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Write this as an internal rule and apply it to distribution agencies too when they use AI for content about your project."
+   },
+   {
+    "type": "h2",
+    "text": "Agencies and AI-assisted content"
+   },
+   {
+    "type": "p",
+    "text": "The biggest risk is often not the developer’s marketing team but dozens of agencies and hundreds of brokers writing about the same project, each with a different AI tool and different sources. Give agencies a standard, dated information pack – project description, approved amenities, active price list, current policies – and put content-compliance requirements into the distribution contract. Record content breaches as a criterion in agency evaluations."
+   },
+   {
+    "type": "h2",
+    "text": "Measuring content properly"
+   },
+   {
+    "type": "p",
+    "text": "Faster content only matters if it brings the right buyers. Tie each campaign to lead sources and measure cost per lead, cost per conversion and the share of leads that visit the site. If AI-assisted content raises lead volume but conversion falls, it may be attracting the wrong audience or over-promising."
+   },
+   {
+    "type": "h2",
+    "text": "What not to do"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Let AI write legal status, prices, timelines or payment terms.",
+     "Use AI images as real project photos.",
+     "Paste buyer data into public AI tools.",
+     "Skip review because “the AI writes so professionally”."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports responsible marketing"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The sales gate shows which subdivisions are legally eligible for release; price lists are versioned, dated and approved; sales policies and promotions have quotas – the source of truth for content.",
+     "Campaigns by project, costs by invoice and leads tagged to campaigns; cost per lead, cost per conversion and budget used are measured.",
+     "Automated SMS and Zalo messages go only to consenting buyers, with quiet hours; personal data is permission-controlled and masked in logs.",
+     "LandCore does not generate marketing content with AI; its AI assistant only reads business data, suggests and drafts within configured limits."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Should AI write project advertising?",
+    "a": "It can help with ideas, wording and variants, but every fact on legal status, price, timeline and amenities must come from approved sources and be checked before publishing."
+   },
+   {
+    "q": "Can AI-generated images be used in ads?",
+    "a": "Only as clearly labelled illustrations – never in place of real photos or official renderings, and never showing what the project lacks."
+   },
+   {
+    "q": "Can we paste customer lists into AI tools to personalise content?",
+    "a": "Not into unapproved tools. It may breach personal-data protection rules and company policy."
+   },
+   {
+    "q": "Does LandCore generate marketing content with AI?",
+    "a": "No. LandCore provides the source of truth – legal status, price lists, policies – and campaign measurement; content creation uses other, controlled tools."
+   }
+  ]
+ }
+}

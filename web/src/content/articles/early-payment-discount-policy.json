@@ -1,0 +1,348 @@
+{
+  "key": "early-payment-discount-policy",
+  "published": "2026-07-13",
+  "topic": "real-estate-management",
+  "cover": "paymentPlans",
+  "modules": [
+    "pricing",
+    "finance",
+    "contracts"
+  ],
+  "related": [
+    "payment-schedule-design",
+    "sales-policy-discounts",
+    "collection-by-installment"
+  ],
+  "vi": {
+    "slug": "chiet-khau-thanh-toan-som-bat-dong-san",
+    "title": "Chiết khấu thanh toán sớm bất động sản: thiết kế và kiểm soát",
+    "description": "Thiết kế chiết khấu thanh toán sớm khi bán bất động sản: phương thức thanh toán nhanh, trả trước hạn giữa chừng, mức ưu đãi hợp lý và trần thu tiền.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Chiết khấu thanh toán sớm là một trong những công cụ bán hàng phổ biến nhất của chủ đầu tư: khách trả tiền nhanh hơn lịch chuẩn thì được giảm giá. Với khách hàng có sẵn tiền, đây là lợi ích rõ ràng. Với chủ đầu tư, đây là cách huy động dòng tiền rẻ hơn vay ngân hàng. Nhưng nếu thiết kế thiếu cẩn trọng, chiết khấu thanh toán sớm có thể đắt hơn chi phí vốn thực tế, vượt trần thu tiền theo luật, hoặc gây tranh cãi khi khách đổi ý giữa chừng."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này phân tích hai hình thức thanh toán sớm, cách xác định mức ưu đãi hợp lý, các giới hạn pháp lý cần tôn trọng và cách vận hành khi khách muốn trả trước trong quá trình thực hiện hợp đồng. Nội dung mang tính tham khảo; các phương án cụ thể nên được pháp chế và kế toán xác nhận."
+      },
+      {
+        "type": "h2",
+        "text": "Hai hình thức thanh toán sớm"
+      },
+      {
+        "type": "p",
+        "text": "Hình thức thứ nhất là phương thức thanh toán nhanh được chọn ngay từ đầu. Khách chọn giữa lịch thanh toán chuẩn theo tiến độ và một lịch dồn tiền sớm hơn, mỗi lịch có mức giá tương ứng. Ưu đãi gắn với phương thức và được thể hiện trong báo giá, hợp đồng."
+      },
+      {
+        "type": "p",
+        "text": "Hình thức thứ hai là trả trước hạn trong quá trình thực hiện hợp đồng. Khách đang theo lịch chuẩn muốn thanh toán một hoặc nhiều đợt sau trước ngày đến hạn, và chủ đầu tư có chính sách ưu đãi cho phần trả sớm, thường tính theo số ngày trả trước."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "early-pay-forms",
+          "kind": "compare",
+          "title": "Phương thức thanh toán nhanh và trả trước hạn giữa chừng",
+          "caption": "Hai hình thức có cách tính ưu đãi, thời điểm quyết định và chứng từ khác nhau; nên có chính sách riêng cho từng hình thức.",
+          "alt": "So sánh: phương thức thanh toán nhanh chọn khi báo giá, ưu đãi gắn với giá, thể hiện trong hợp đồng; trả trước hạn giữa chừng phát sinh sau khi ký, ưu đãi theo số ngày trả sớm, cần phụ lục hoặc xác nhận.",
+          "left": {
+            "title": "Thanh toán nhanh từ đầu",
+            "items": [
+              "Chọn khi báo giá",
+              "Ưu đãi gắn với giá bán",
+              "Lịch thanh toán cố định",
+              "Thể hiện ngay trong hợp đồng"
+            ]
+          },
+          "right": {
+            "title": "Trả trước hạn giữa chừng",
+            "items": [
+              "Phát sinh sau khi ký",
+              "Ưu đãi theo số ngày trả sớm",
+              "Phải kiểm tra lại trần thu",
+              "Cần phụ lục hoặc xác nhận"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Mức ưu đãi bao nhiêu là hợp lý?"
+      },
+      {
+        "type": "p",
+        "text": "Cách tiếp cận đơn giản nhất là so sánh ưu đãi với chi phí vốn mà doanh nghiệp tiết kiệm được. Nếu một khoản tiền được nhận sớm 12 tháng và chi phí vốn thay thế của doanh nghiệp (ví dụ lãi vay dự án) là một tỷ lệ nhất định mỗi năm, thì giá trị của việc nhận sớm xấp xỉ khoản tiền đó nhân với tỷ lệ chi phí vốn. Ưu đãi vượt quá giá trị này nghĩa là doanh nghiệp đang trả cho khách nhiều hơn chi phí đi vay."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: một khoản 2 tỷ đồng được trả sớm trung bình 10 tháng, chi phí vốn thay thế giả định 9% mỗi năm. Giá trị tiết kiệm xấp xỉ 2 tỷ × 9% × 10/12, tức khoảng 150 triệu đồng. Nếu ưu đãi tương ứng là 5% trên 2 tỷ, tức 100 triệu đồng, doanh nghiệp vẫn có lợi về chi phí vốn; nếu ưu đãi là 9%, tức 180 triệu đồng, doanh nghiệp đang trả cao hơn chi phí vốn."
+      },
+      {
+        "type": "p",
+        "text": "Ngoài chi phí vốn, nhiều chủ đầu tư còn cân nhắc yếu tố rủi ro: tiền đã thu thì không còn rủi ro khách chậm trả. Đây là lý do một số dự án chấp nhận ưu đãi cao hơn chi phí vốn, nhưng quyết định đó nên được đưa ra có chủ ý, với con số cụ thể."
+      },
+      {
+        "type": "h2",
+        "text": "Giới hạn trần thu tiền: điểm hay bị bỏ qua"
+      },
+      {
+        "type": "p",
+        "text": "Với nhà ở hình thành trong tương lai, Luật Kinh doanh bất động sản 2023 giới hạn lần thanh toán đầu không quá 30% giá trị hợp đồng kể cả tiền đặt cọc, tổng số tiền thu trước khi bàn giao không quá 70% (50% nếu bên bán là doanh nghiệp có vốn đầu tư nước ngoài), và không quá 95% khi bên mua chưa được cấp giấy chứng nhận. Các đợt tiếp theo phải phù hợp với tiến độ xây dựng."
+      },
+      {
+        "type": "p",
+        "text": "Điều này có nghĩa là một phương thức “thanh toán nhanh” không thể dồn tiền vượt các mốc trần trên. Mọi chương trình thanh toán sớm cho sản phẩm hình thành trong tương lai đều cần được kiểm tra với trần lũy kế, tính cả số tiền đã thu. Các cấu trúc nhằm vượt trần bằng hình thức khác, như ký thêm thỏa thuận vay hoặc góp vốn với khách, là vùng rủi ro pháp lý cao cần pháp chế đánh giá rất thận trọng."
+      },
+      {
+        "type": "h2",
+        "text": "Vận hành khi khách muốn trả trước giữa chừng"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "prepay-flow",
+          "kind": "flow",
+          "title": "Xử lý đề nghị trả trước hạn",
+          "caption": "Đề nghị trả trước đi qua tính thử, kiểm tra trần và phê duyệt; chỉ phần chưa thu được xếp lại, phần đã thu giữ nguyên.",
+          "alt": "Lưu đồ năm bước: khách đề nghị trả trước, tính thử ưu đãi theo chính sách, kiểm tra trần thu tiền lũy kế, phê duyệt và lập phụ lục, thu tiền và phân bổ vào các đợt.",
+          "steps": [
+            {
+              "label": "Khách đề nghị",
+              "detail": "Số tiền, đợt muốn trả"
+            },
+            {
+              "label": "Tính thử ưu đãi",
+              "detail": "Theo chính sách hiện hành"
+            },
+            {
+              "label": "Kiểm tra trần thu",
+              "detail": "Tính cả tiền đã thu"
+            },
+            {
+              "label": "Duyệt, lập phụ lục",
+              "detail": "So sánh trước và sau"
+            },
+            {
+              "label": "Thu và phân bổ",
+              "detail": "Theo thứ tự đã quy định"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "p",
+        "text": "Một số nguyên tắc giúp tránh tranh chấp:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chỉ xếp lại phần chưa thu; các đợt đã thanh toán và phân bổ giữ nguyên.",
+          "Mức ưu đãi tính theo chính sách đang hiệu lực tại thời điểm đề nghị, không theo trí nhớ của nhân viên.",
+          "Bảng so sánh lịch trước và sau được gửi cho khách trước khi ký phụ lục.",
+          "Tiền trả trước chỉ được ghi nhận ưu đãi khi phiếu thu được xác nhận, không dựa trên lời hứa chuyển khoản."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Theo dõi chi phí của chương trình thanh toán sớm"
+      },
+      {
+        "type": "p",
+        "text": "Ưu đãi thanh toán sớm là một khoản giảm doanh thu có thật, nên được theo dõi như mọi chương trình ưu đãi khác. Báo cáo định kỳ nên cho thấy số giao dịch chọn phương thức thanh toán nhanh, tổng giá trị ưu đãi, số tiền thu sớm so với lịch chuẩn và thời gian thu sớm bình quân. Từ đó, ban tài chính so sánh được chi phí ưu đãi với chi phí vốn tiết kiệm và điều chỉnh chính sách cho các đợt mở bán sau. Cách ghi nhận kế toán của khoản ưu đãi nên được kế toán trưởng thống nhất từ đầu."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ chính sách thanh toán sớm như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, mỗi phương thức thanh toán là một mẫu lịch thanh toán gồm các đợt theo ngày hoặc theo mốc, gắn với chính sách phạt chậm thanh toán và được kiểm tra trần thu tiền theo quy tắc doanh nghiệp cấu hình. Giá theo phương thức thanh toán được tính bằng công thức có phiên bản, phê duyệt và mô phỏng. Khuyến mãi có thể đặt điều kiện thanh toán nhanh, với quy tắc cộng dồn và trần tổng. Khi khách đổi phương thức thanh toán, hệ thống so sánh lịch trước và sau, kiểm tra lại trần tính cả số đã thu, yêu cầu duyệt bốn mắt và lập phụ lục chỉ xếp lại phần chưa thu. Phiếu thu do một người ghi và người thứ hai xác nhận."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chiết khấu thanh toán sớm có được vượt trần thu tiền trước bàn giao không?",
+        "a": "Không. Với nhà ở hình thành trong tương lai, mọi lịch thanh toán, kể cả phương thức thanh toán nhanh, vẫn phải nằm trong các mốc trần theo Luật Kinh doanh bất động sản 2023. Pháp chế nên xác nhận từng phương án."
+      },
+      {
+        "q": "Làm sao biết mức ưu đãi thanh toán sớm có đắt không?",
+        "a": "So sánh giá trị ưu đãi với chi phí vốn tiết kiệm được, xấp xỉ bằng số tiền nhận sớm nhân tỷ lệ chi phí vốn và thời gian nhận sớm. Ưu đãi cao hơn mức này là đang trả nhiều hơn chi phí đi vay."
+      },
+      {
+        "q": "Khách trả trước giữa chừng thì các đợt đã thu có bị tính lại không?",
+        "a": "Không nên. Chỉ phần chưa thu được xếp lại theo phụ lục; các đợt đã thanh toán và phân bổ giữ nguyên để số liệu công nợ không bị xáo trộn."
+      }
+    ]
+  },
+  "en": {
+    "slug": "early-payment-discount-real-estate",
+    "title": "Early Payment Discounts in Real Estate: Design and Control",
+    "description": "Designing early payment discounts in property sales: fast-payment plans, mid-contract prepayment, sizing the incentive and respecting collection caps.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Early payment discounts are one of developers' most common sales tools: buyers who pay faster than the standard schedule get a lower price. For buyers with cash, the benefit is obvious. For developers, it is a way to raise funds more cheaply than a bank loan. Designed carelessly, though, an early payment discount can cost more than the real cost of capital, breach legal collection caps, or cause disputes when buyers change their minds halfway through."
+      },
+      {
+        "type": "p",
+        "text": "This article looks at two forms of early payment, how to size a sensible incentive, the legal limits to respect and how to handle buyers who want to prepay during the contract. It is for reference; specific schemes should be confirmed by legal and accounting."
+      },
+      {
+        "type": "h2",
+        "text": "Two forms of early payment"
+      },
+      {
+        "type": "p",
+        "text": "The first is a fast-payment plan chosen at the start. The buyer chooses between the standard progress-based schedule and a front-loaded schedule, each with its own price. The incentive is tied to the payment method and shown on the quotation and contract."
+      },
+      {
+        "type": "p",
+        "text": "The second is prepayment during the contract. A buyer on the standard schedule wants to pay one or more later installments before they fall due, and the developer offers an incentive on the early amount, usually based on the number of days paid early."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "early-pay-forms",
+          "kind": "compare",
+          "title": "Fast-payment plans versus mid-contract prepayment",
+          "caption": "The two forms differ in how the incentive is calculated, when it is decided and the documents needed; each deserves its own policy.",
+          "alt": "Comparison: a fast-payment plan is chosen at quotation, the incentive is in the price and the contract; mid-contract prepayment arises after signing, the incentive depends on days paid early and needs an addendum or confirmation.",
+          "left": {
+            "title": "Fast-payment plan",
+            "items": [
+              "Chosen at quotation",
+              "Incentive built into price",
+              "Fixed payment schedule",
+              "Shown in the contract"
+            ]
+          },
+          "right": {
+            "title": "Mid-contract prepayment",
+            "items": [
+              "Arises after signing",
+              "Incentive by days paid early",
+              "Caps must be rechecked",
+              "Needs addendum or confirmation"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "How large should the incentive be?"
+      },
+      {
+        "type": "p",
+        "text": "The simplest approach is to compare the incentive with the cost of capital saved. If an amount is received 12 months early and the company's alternative cost of capital (for example its project loan rate) is a given rate per year, the value of receiving early is roughly that amount times the rate. An incentive above this value means the company is paying buyers more than it would pay to borrow."
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: VND 2 billion paid on average 10 months early, with an assumed alternative cost of capital of 9% a year. The saving is roughly 2 billion × 9% × 10/12, about VND 150 million. An incentive of 5%, or VND 100 million, still saves money; an incentive of 9%, or VND 180 million, costs more than borrowing."
+      },
+      {
+        "type": "p",
+        "text": "Many developers also weigh risk: money already collected carries no late-payment risk. That is why some projects accept incentives above the cost of capital, but the decision should be deliberate and based on numbers."
+      },
+      {
+        "type": "h2",
+        "text": "Collection caps: the point often missed"
+      },
+      {
+        "type": "p",
+        "text": "For off-plan housing, the 2023 Law on Real Estate Business limits the first payment to 30% of the contract value including the deposit, total collections before handover to 70% (50% for a foreign-invested seller), and collections before the buyer receives the certificate to 95%. Later installments must match construction progress."
+      },
+      {
+        "type": "p",
+        "text": "A \"fast-payment\" plan therefore cannot front-load money beyond these caps. Every early payment scheme for off-plan units must be checked against cumulative caps, including money already collected. Structures designed to get around the caps in another form, such as side loan or capital contribution agreements with buyers, carry high legal risk and need very careful legal review."
+      },
+      {
+        "type": "h2",
+        "text": "Handling mid-contract prepayment"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "prepay-flow",
+          "kind": "flow",
+          "title": "Handling a prepayment request",
+          "caption": "The request goes through a trial calculation, a cap check and approval; only the unpaid part is rescheduled, while paid installments stay unchanged.",
+          "alt": "Five-step flow: buyer requests prepayment, trial calculation of the incentive under policy, check cumulative collection caps, approve and prepare an addendum, collect and allocate to installments.",
+          "steps": [
+            {
+              "label": "Buyer request",
+              "detail": "Amount, installments"
+            },
+            {
+              "label": "Trial calculation",
+              "detail": "Under the current policy"
+            },
+            {
+              "label": "Check caps",
+              "detail": "Including amounts paid"
+            },
+            {
+              "label": "Approve, addendum",
+              "detail": "Before vs after view"
+            },
+            {
+              "label": "Collect, allocate",
+              "detail": "In the defined order"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "p",
+        "text": "A few principles prevent disputes:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Reschedule only the unpaid part; paid and allocated installments stay as they are.",
+          "The incentive follows the policy in force at the time of the request, not a salesperson's memory.",
+          "A before-and-after schedule comparison is sent to the buyer before the addendum is signed.",
+          "The incentive applies only once the receipt is confirmed, not on a promise to transfer."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Track the cost of the programme"
+      },
+      {
+        "type": "p",
+        "text": "Early payment incentives are a real reduction in revenue and should be tracked like any other incentive programme. Regular reports should show how many deals chose fast payment, the total incentive value, the amount collected ahead of the standard schedule and the average time gained. Finance can then compare incentive cost with capital cost saved and adjust the policy for later releases. The accounting treatment should be agreed with the chief accountant at the outset."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports early payment policies"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, each payment method is a payment schedule template with date-based or milestone-based installments, linked to a late payment policy and checked against collection caps using rules the company configures. Price by payment method is calculated with versioned formulas that are approved and can be simulated. Promotions can be conditioned on fast payment, with stacking rules and a total cap. When a buyer changes payment method, the system compares the schedules before and after, rechecks caps including amounts collected, requires four-eyes approval and creates an addendum that reschedules only the unpaid part. Receipts are recorded by one person and confirmed by a second."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can an early payment discount go beyond the pre-handover collection cap?",
+        "a": "No. For off-plan housing, every schedule, including fast-payment plans, must stay within the caps of the 2023 Law on Real Estate Business. Have legal confirm each scheme."
+      },
+      {
+        "q": "How do you know whether an early payment incentive is too expensive?",
+        "a": "Compare it with the cost of capital saved, roughly the amount received early times the cost of capital rate and the time gained. An incentive above that costs more than borrowing."
+      },
+      {
+        "q": "Are installments already paid recalculated when a buyer prepays?",
+        "a": "They should not be. Only the unpaid part is rescheduled through an addendum; paid and allocated installments stay unchanged so receivables remain clear."
+      }
+    ]
+  }
+}

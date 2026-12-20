@@ -1,0 +1,440 @@
+{
+  "key": "sales-inventory-lock-rules",
+  "published": "2026-06-27",
+  "topic": "real-estate-management",
+  "cover": "propertyStatus",
+  "modules": [
+    "inventory",
+    "sales",
+    "administration"
+  ],
+  "related": [
+    "sales-inventory-management",
+    "property-status-lifecycle",
+    "unit-hold-reservation"
+  ],
+  "vi": {
+    "slug": "quy-tac-khoa-quy-can-bat-dong-san",
+    "title": "Khóa quỹ căn bất động sản: khi nào giữ lại, ai được khóa và mở",
+    "description": "Quy tắc khóa quỹ căn bất động sản: các lý do giữ căn ngoài bán hàng, thẩm quyền khóa và mở khóa, thời hạn, rà soát định kỳ và dấu hiệu lạm dụng cần theo dõi.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Trong bảng hàng của hầu hết dự án luôn có một nhóm căn không mở bán dù dự án đã đủ điều kiện: căn chủ đầu tư giữ lại cho đối tác, căn đang chờ điều chỉnh thiết kế, căn có vướng mắc pháp lý, căn dành cho đợt sau. Việc giữ lại này hoàn toàn chính đáng. Vấn đề là ở nhiều doanh nghiệp, căn bị khóa chỉ được đánh dấu bằng một màu trong tệp bảng hàng, không ai biết khóa vì lý do gì, ai khóa và đến khi nào mở."
+      },
+      {
+        "type": "p",
+        "text": "Khi quỹ căn bị khóa không được quản trị, hai rủi ro xuất hiện. Thứ nhất, căn đẹp bị khóa “tạm” rồi được mở riêng cho người quen, làm mất công bằng với khách hàng và đại lý. Thứ hai, căn bị khóa bị quên, nằm ngoài bảng hàng suốt nhiều tháng trong khi doanh nghiệp thiếu sản phẩm để bán. Bài viết này đề xuất một bộ quy tắc khóa quỹ căn rõ ràng."
+      },
+      {
+        "type": "h2",
+        "text": "Khóa quỹ căn khác giữ chỗ như thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Giữ chỗ gắn với một khách hàng cụ thể, do nhân viên hoặc đại lý thực hiện, có thời hạn ngắn và mục tiêu là đặt cọc. Khóa quỹ căn là quyết định của doanh nghiệp đưa căn ra khỏi phạm vi bán hàng vì một lý do nội bộ, không gắn với khách nào, và thường kéo dài hơn. Nhầm lẫn hai khái niệm này dẫn tới việc dùng “giữ chỗ không tên” để khóa căn, khiến số liệu giữ chỗ và tỷ lệ chuyển đổi bị méo."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "lock-vs-hold",
+          "kind": "compare",
+          "title": "Giữ chỗ và khóa quỹ căn",
+          "caption": "Hai thao tác cùng làm căn tạm ngừng bán, nhưng khác nhau về mục đích, người thực hiện, thời hạn và cách đo lường.",
+          "alt": "So sánh: giữ chỗ gắn với khách, do nhân viên hoặc đại lý thực hiện, thời hạn ngắn, mục tiêu đặt cọc; khóa quỹ căn là quyết định của doanh nghiệp, có lý do bắt buộc, cần thẩm quyền và rà soát định kỳ.",
+          "left": {
+            "title": "Giữ chỗ",
+            "items": [
+              "Gắn với một khách hàng",
+              "Nhân viên hoặc đại lý thực hiện",
+              "Thời hạn ngắn, tự hết hạn",
+              "Mục tiêu là đặt cọc"
+            ]
+          },
+          "right": {
+            "title": "Khóa quỹ căn",
+            "items": [
+              "Quyết định nội bộ, không gắn khách",
+              "Người có thẩm quyền thực hiện",
+              "Lý do và hạn rà soát bắt buộc",
+              "Mở khóa cũng cần lý do"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Các lý do khóa căn nên được chuẩn hóa"
+      },
+      {
+        "type": "p",
+        "text": "Lý do khóa không nên là ô văn bản tự do. Một danh mục lý do giúp tổng hợp và kiểm soát, ví dụ:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chủ đầu tư giữ lại theo thỏa thuận với đối tác, cổ đông hoặc bên góp vốn.",
+          "Chờ đợt mở bán sau theo kế hoạch kinh doanh.",
+          "Vướng mắc pháp lý hoặc đang chờ điều chỉnh giấy tờ.",
+          "Thay đổi thiết kế, diện tích hoặc công năng chưa được duyệt.",
+          "Căn mẫu, căn dùng làm văn phòng bán hàng.",
+          "Căn có sự cố kỹ thuật cần khắc phục trước khi bán."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Mỗi lý do có thể gắn với một vai trò được phép khóa và một thời hạn rà soát mặc định. Căn khóa vì vướng mắc pháp lý do pháp chế quản lý; căn giữ cho đợt sau do giám đốc kinh doanh quản lý; căn mẫu do ban dự án quản lý."
+      },
+      {
+        "type": "h2",
+        "text": "Thẩm quyền khóa và mở khóa"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc quan trọng nhất: mở khóa phải được kiểm soát chặt như khóa. Rủi ro lớn thường nằm ở thao tác mở khóa căn đẹp vào một thời điểm “thuận tiện” cho một khách nhất định. Một số quy tắc nên áp dụng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chỉ vai trò được giao mới được khóa hoặc mở khóa, theo phạm vi dự án.",
+          "Mỗi lần khóa hoặc mở khóa phải ghi lý do; thao tác trọng yếu yêu cầu xác thực lại.",
+          "Lịch sử khóa và mở khóa chỉ ghi thêm, không sửa, không xóa.",
+          "Căn vừa mở khóa trở về trạng thái mở bán chung, không chuyển thẳng cho một nhân viên hay đại lý.",
+          "Khóa hàng loạt nhiều căn nên đi qua phê duyệt."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Rà soát định kỳ quỹ căn bị khóa"
+      },
+      {
+        "type": "p",
+        "text": "Căn bị khóa cần có ngày rà soát. Đến hạn, người phụ trách phải quyết định gia hạn có lý do hoặc mở khóa. Báo cáo quỹ căn bị khóa nên được xem trong cuộc họp kinh doanh hằng tháng, với các thông tin: số căn bị khóa theo lý do, giá trị theo bảng giá hiện hành, thời gian đã khóa và người chịu trách nhiệm."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "lock-review",
+          "kind": "matrix",
+          "title": "Ví dụ báo cáo quỹ căn bị khóa",
+          "caption": "Ví dụ giả định. Báo cáo theo lý do giúp lãnh đạo thấy phần giá trị đang nằm ngoài bảng hàng và ai chịu trách nhiệm mở lại.",
+          "alt": "Bảng ví dụ giả định bốn lý do khóa: giữ cho đợt sau, vướng pháp lý, căn mẫu, giữ cho đối tác, với số căn, thời gian khóa trung bình và người phụ trách.",
+          "corner": "Lý do",
+          "columns": [
+            "Số căn",
+            "Đã khóa TB",
+            "Phụ trách"
+          ],
+          "rows": [
+            {
+              "label": "Giữ cho đợt sau",
+              "cells": [
+                "24",
+                "45 ngày",
+                "Giám đốc kinh doanh"
+              ]
+            },
+            {
+              "label": "Vướng pháp lý",
+              "cells": [
+                "6",
+                "80 ngày",
+                "Pháp chế"
+              ]
+            },
+            {
+              "label": "Căn mẫu",
+              "cells": [
+                "2",
+                "210 ngày",
+                "Ban dự án"
+              ]
+            },
+            {
+              "label": "Giữ cho đối tác",
+              "cells": [
+                "5",
+                "120 ngày",
+                "Ban điều hành"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Dấu hiệu lạm dụng cần theo dõi"
+      },
+      {
+        "type": "p",
+        "text": "Dữ liệu lịch sử giúp phát hiện các mẫu bất thường mà nếu chỉ nhìn bảng hàng sẽ không thấy:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Căn được mở khóa rồi có giữ chỗ trong vòng vài phút, lặp lại nhiều lần với cùng một người.",
+          "Tỷ lệ căn đẹp bị khóa cao hơn hẳn tỷ lệ chung của dự án.",
+          "Căn bị khóa nhiều lần với lý do khác nhau mà không có văn bản kèm theo.",
+          "Căn khóa quá hạn rà soát nhưng không có quyết định gia hạn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Không phải mọi trường hợp trên đều là sai phạm, nhưng mỗi trường hợp nên có lời giải thích. Kiểm toán nội bộ có thể dùng danh sách này làm điểm xuất phát."
+      },
+      {
+        "type": "h2",
+        "text": "Minh bạch với đại lý và khách hàng đến đâu?"
+      },
+      {
+        "type": "p",
+        "text": "Đại lý và khách hàng không cần biết lý do nội bộ của từng căn bị khóa, nhưng cần nhận được thông tin nhất quán. Trên bảng hàng dành cho đại lý, căn bị khóa nên hiển thị đơn giản là không mở bán, giống nhau ở mọi kênh, thay vì lúc hiện là đã giữ chỗ, lúc hiện là đã bán. Khi một khách hỏi về căn cụ thể, nhân viên chỉ cần trả lời căn hiện chưa mở bán và ghi nhận nhu cầu của khách để liên hệ khi căn được mở lại."
+      },
+      {
+        "type": "p",
+        "text": "Cách làm này có hai lợi ích. Doanh nghiệp không phải giải thích các thỏa thuận nội bộ với bên ngoài, và khi căn được mở khóa, danh sách khách đã quan tâm trở thành nguồn khách ưu tiên được xử lý theo quy tắc chung, không phải theo quan hệ cá nhân. Với căn khóa vì vướng mắc pháp lý, thông tin công khai cũng phải nhất quán với nội dung công khai về dự án theo quy định, để tránh hiểu nhầm rằng căn đã đủ điều kiện bán."
+      },
+      {
+        "type": "h3",
+        "text": "Ví dụ một vòng mở khóa"
+      },
+      {
+        "type": "p",
+        "text": "Giả sử giám đốc kinh doanh quyết định mở 12 căn giữ cho đợt sau. Người phụ trách tạo đề nghị mở khóa hàng loạt kèm lý do, đề nghị được phê duyệt, các căn trở về trạng thái mở bán chung cùng lúc và đại lý thấy thay đổi trên bảng hàng. Không có căn nào được mở trước cho một người riêng."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ khóa quỹ căn như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, căn có trạng thái kinh doanh nằm trong mô hình bảy chiều trạng thái độc lập; mọi thay đổi trạng thái đi qua một đường ghi duy nhất ở cơ sở dữ liệu, lịch sử chỉ ghi thêm. Khóa và mở khóa căn bắt buộc có lý do; cập nhật trạng thái thủ công theo cấu hình yêu cầu xác thực lại. Phân quyền theo vai trò và phạm vi dự án quyết định ai được thao tác. Bảng tổng hợp quỹ căn theo phân khu, loại và trạng thái cùng Report Studio với bộ dữ liệu kho căn giúp rà soát quỹ căn bị khóa định kỳ; nhật ký kiểm toán hỗ trợ tra cứu khi cần."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên dùng giữ chỗ để khóa căn cho chủ đầu tư không?",
+        "a": "Không nên. Giữ chỗ gắn với khách và tự hết hạn; dùng nó để khóa căn làm méo số liệu giữ chỗ và chuyển đổi. Hãy dùng thao tác khóa riêng có lý do và thẩm quyền."
+      },
+      {
+        "q": "Ai nên được quyền mở khóa căn?",
+        "a": "Vai trò quản lý lý do khóa đó, trong phạm vi dự án được giao, với lý do bắt buộc và xác thực lại. Căn mở khóa nên trở về bảng hàng chung, không chuyển thẳng cho một người."
+      },
+      {
+        "q": "Bao lâu nên rà soát quỹ căn bị khóa?",
+        "a": "Mỗi căn có ngày rà soát theo lý do khóa, và toàn bộ quỹ căn bị khóa nên được xem trong cuộc họp kinh doanh hằng tháng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "locking-real-estate-units-out-of-sale",
+    "title": "Locking Units Out of Sale: When, Who and How to Release Them",
+    "description": "Rules for locking real estate units out of sale: standard reasons, authority to lock and release, review dates, regular reporting and warning signs of misuse.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Most projects have a group of units that are not on sale even when the project is eligible: units the developer keeps for partners, units awaiting design changes, units with legal issues or units reserved for a later release. Keeping them back is perfectly legitimate. The problem is that in many companies a locked unit is just a coloured cell in the inventory file, and nobody knows why it was locked, by whom or until when."
+      },
+      {
+        "type": "p",
+        "text": "Unmanaged locked stock creates two risks. First, good units are locked \"temporarily\" and then released quietly for someone's contact, which is unfair to buyers and agencies. Second, locked units are forgotten and stay off the inventory for months while the business is short of product. This article proposes a clear set of locking rules."
+      },
+      {
+        "type": "h2",
+        "text": "How does a lock differ from a hold?"
+      },
+      {
+        "type": "p",
+        "text": "A hold is tied to a specific buyer, placed by a salesperson or agency, lasts a short time and aims at a deposit. A lock is a company decision to take a unit out of sale for an internal reason, not tied to any buyer, and usually lasts longer. Mixing them up leads to \"anonymous holds\" used as locks, which distorts hold counts and conversion rates."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "lock-vs-hold",
+          "kind": "compare",
+          "title": "Holds versus locks",
+          "caption": "Both take a unit off sale for a while, but they differ in purpose, who acts, duration and how they are measured.",
+          "alt": "Comparison: a hold is tied to a buyer, placed by staff or agencies, short and aimed at a deposit; a lock is a company decision with a mandatory reason, requires authority and regular review.",
+          "left": {
+            "title": "Hold",
+            "items": [
+              "Tied to one buyer",
+              "Placed by staff or an agency",
+              "Short, expires automatically",
+              "Aims at a deposit"
+            ]
+          },
+          "right": {
+            "title": "Lock",
+            "items": [
+              "Internal decision, no buyer",
+              "Placed by an authorised role",
+              "Reason and review date required",
+              "Release also needs a reason"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Standardise lock reasons"
+      },
+      {
+        "type": "p",
+        "text": "The lock reason should not be free text. A list of reasons supports reporting and control, for example:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Kept by the developer under an agreement with a partner, shareholder or co-investor.",
+          "Reserved for a later release under the sales plan.",
+          "Legal issue or documents awaiting amendment.",
+          "Design, area or use change not yet approved.",
+          "Show unit or sales office.",
+          "Technical defect to fix before sale."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Each reason can map to a role allowed to lock and a default review period. Legal owns locks for legal issues; the sales director owns units reserved for later releases; the project team owns show units."
+      },
+      {
+        "type": "h2",
+        "text": "Authority to lock and release"
+      },
+      {
+        "type": "p",
+        "text": "The most important principle is that releasing must be controlled as tightly as locking. The biggest risk is usually a good unit released at a \"convenient\" moment for a particular buyer. Rules worth applying:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Only the assigned role may lock or release, within its project scope.",
+          "Every lock and release needs a reason; sensitive actions require re-authentication.",
+          "Lock history is append-only, never edited or deleted.",
+          "A released unit returns to general sale, not directly to one salesperson or agency.",
+          "Bulk locks of many units should go through approval."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Review locked stock regularly"
+      },
+      {
+        "type": "p",
+        "text": "Every locked unit needs a review date. When it arrives, the owner must either extend the lock with a reason or release the unit. The locked stock report should be part of the monthly sales meeting, showing locked units by reason, value at the current price list, time locked and the person responsible."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "lock-review",
+          "kind": "matrix",
+          "title": "Example locked stock report",
+          "caption": "Hypothetical example. Reporting by reason shows management how much value sits outside the inventory and who is responsible for releasing it.",
+          "alt": "Hypothetical table of four lock reasons: later release, legal issue, show unit, kept for partner, with unit count, average time locked and owner.",
+          "corner": "Reason",
+          "columns": [
+            "Units",
+            "Avg. locked",
+            "Owner"
+          ],
+          "rows": [
+            {
+              "label": "Later release",
+              "cells": [
+                "24",
+                "45 days",
+                "Sales director"
+              ]
+            },
+            {
+              "label": "Legal issue",
+              "cells": [
+                "6",
+                "80 days",
+                "Legal"
+              ]
+            },
+            {
+              "label": "Show unit",
+              "cells": [
+                "2",
+                "210 days",
+                "Project team"
+              ]
+            },
+            {
+              "label": "Kept for partner",
+              "cells": [
+                "5",
+                "120 days",
+                "Management"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Warning signs of misuse"
+      },
+      {
+        "type": "p",
+        "text": "History data reveals patterns you cannot see on the inventory grid:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A unit is released and held within minutes, repeatedly by the same person.",
+          "The share of premium units that are locked is far above the project average.",
+          "A unit is locked several times with different reasons and no supporting document.",
+          "Locks pass their review date with no extension decision."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Not every case is wrongdoing, but each should have an explanation. Internal audit can use this list as a starting point."
+      },
+      {
+        "type": "h2",
+        "text": "How transparent to be with agencies and buyers"
+      },
+      {
+        "type": "p",
+        "text": "Agencies and buyers do not need the internal reason for each lock, but they should get consistent information. On the agency view, a locked unit should simply show as not on sale, the same on every channel, rather than sometimes held and sometimes sold. When a buyer asks about a specific unit, staff can say it is not yet on sale and record the buyer's interest for follow-up when it is released."
+      },
+      {
+        "type": "p",
+        "text": "This has two benefits. The company does not have to explain internal arrangements externally, and when the unit is released the list of interested buyers becomes a priority source handled under general rules rather than personal relationships."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports unit locks"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, sales status is one of seven independent status dimensions on each unit; every status change goes through a single write path in the database, and history is append-only. Locking and releasing a unit require a reason, and configured manual status updates require re-authentication. Role-based access with project scope decides who may act. The inventory summary by zone, type and status, together with Report Studio's inventory dataset, supports regular review of locked stock, and the audit log helps when a question arises."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should holds be used to lock units for the developer?",
+        "a": "No. Holds are tied to buyers and expire; using them as locks distorts hold and conversion data. Use a separate lock with a reason and authority."
+      },
+      {
+        "q": "Who should be allowed to release a lock?",
+        "a": "The role that owns that lock reason, within its project scope, with a mandatory reason and re-authentication. Released units should go back to general sale, not to one person."
+      },
+      {
+        "q": "How often should locked stock be reviewed?",
+        "a": "Each unit has a review date based on its lock reason, and the whole locked stock should be reviewed at the monthly sales meeting."
+      }
+    ]
+  }
+}

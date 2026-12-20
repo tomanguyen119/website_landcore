@@ -1,0 +1,442 @@
+{
+  "key": "spa-liquidation-termination",
+  "published": "2026-07-30",
+  "topic": "real-estate-management",
+  "cover": "refunds",
+  "modules": [
+    "contracts",
+    "finance",
+    "brokers"
+  ],
+  "related": [
+    "customer-refund-process",
+    "cancel-and-unit-swap",
+    "late-payment-penalties"
+  ],
+  "vi": {
+    "slug": "cham-dut-thanh-ly-hop-dong-mua-ban-bat-dong-san",
+    "title": "Chấm dứt, thanh lý hợp đồng mua bán BĐS đã ký: quy trình chuẩn",
+    "description": "Chấm dứt và thanh lý hợp đồng mua bán bất động sản đã ký: căn cứ chấm dứt, bảng quyết toán với khách, hoàn tiền, hoa hồng, mở bán lại căn và ghi nhận đúng kỳ.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Hủy một giao dịch khi khách mới đặt cọc đã đủ phức tạp. Chấm dứt một hợp đồng mua bán đã ký, khi khách đã nộp nhiều đợt, đại lý đã nhận hoa hồng, có thể có ngân hàng cho vay và thư bảo lãnh, phức tạp hơn nhiều. Đây là nghiệp vụ hiếm gặp so với ký mới, nhưng mỗi trường hợp lại có giá trị lớn, liên quan nhiều bộ phận và có nguy cơ tranh chấp cao. Vì hiếm, nhiều doanh nghiệp không có quy trình chuẩn, và mỗi lần xử lý là một lần làm lại từ đầu."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết mô tả khung quy trình chấm dứt và thanh lý hợp đồng mua bán đã ký từ góc độ vận hành. Căn cứ và hệ quả pháp lý của từng trường hợp phụ thuộc điều khoản hợp đồng và quy định pháp luật, cần pháp chế quyết định."
+      },
+      {
+        "type": "h2",
+        "text": "Ba nhóm căn cứ chấm dứt"
+      },
+      {
+        "type": "p",
+        "text": "Cách xử lý tài chính khác nhau rất nhiều tùy căn cứ chấm dứt, nên bước đầu tiên luôn là xác định và ghi nhận đúng căn cứ."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "termination-grounds",
+          "kind": "matrix",
+          "title": "Căn cứ chấm dứt và hệ quả thường gặp",
+          "caption": "Ví dụ định tính. Mức phạt, bồi thường và cách hoàn tiền phụ thuộc điều khoản hợp đồng đã ký và ý kiến pháp chế cho từng trường hợp.",
+          "alt": "Ma trận ba căn cứ chấm dứt: hai bên thỏa thuận, bên mua vi phạm nghĩa vụ thanh toán, chủ đầu tư vi phạm; cột hồ sơ cần có, xử lý tài chính và rủi ro chính.",
+          "corner": "Căn cứ",
+          "columns": [
+            "Hồ sơ cần có",
+            "Xử lý tài chính",
+            "Rủi ro chính"
+          ],
+          "rows": [
+            {
+              "label": "Hai bên thỏa thuận",
+              "cells": [
+                "Đề nghị, thỏa thuận",
+                "Theo thỏa thuận và hợp đồng",
+                "Thỏa thuận ngoài chính sách"
+              ]
+            },
+            {
+              "label": "Bên mua vi phạm",
+              "cells": [
+                "Chuỗi thông báo đúng hạn",
+                "Phạt theo hợp đồng, hoàn phần dư",
+                "Thiếu bằng chứng thông báo"
+              ]
+            },
+            {
+              "label": "Chủ đầu tư vi phạm",
+              "cells": [
+                "Yêu cầu của khách",
+                "Hoàn tiền, bồi thường",
+                "Uy tín, bảo lãnh"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Hai bên thỏa thuận chấm dứt"
+      },
+      {
+        "type": "p",
+        "text": "Khách muốn rút lui và chủ đầu tư đồng ý. Hệ quả tài chính do hai bên thỏa thuận trong khuôn khổ hợp đồng: khoản giữ lại, khoản hoàn trả, thời hạn hoàn. Rủi ro chính là thỏa thuận ngoài chính sách, chẳng hạn hoàn nhiều hơn mức được phép, nên cần ngưỡng thẩm quyền rõ ràng."
+      },
+      {
+        "type": "h3",
+        "text": "Bên mua vi phạm nghĩa vụ thanh toán"
+      },
+      {
+        "type": "p",
+        "text": "Khách chậm thanh toán kéo dài và chủ đầu tư thực hiện quyền chấm dứt theo hợp đồng. Trường hợp này đòi hỏi hồ sơ chặt chẽ nhất: các thông báo đã gửi đúng hình thức, đúng thời hạn hợp đồng quy định. Nếu chuỗi thông báo có lỗ hổng, quyết định chấm dứt có thể bị khách phản đối."
+      },
+      {
+        "type": "h3",
+        "text": "Chủ đầu tư vi phạm"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ chậm bàn giao quá thời hạn cam kết. Khách có thể có quyền chấm dứt và yêu cầu hoàn tiền cùng các khoản bồi thường theo hợp đồng, và với nhà ở hình thành trong tương lai, có thể yêu cầu ngân hàng bảo lãnh thực hiện nghĩa vụ. Đây là trường hợp ban điều hành cần theo dõi sát vì ảnh hưởng tới uy tín dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Bảng quyết toán với khách hàng"
+      },
+      {
+        "type": "p",
+        "text": "Trung tâm của thanh lý là một bảng quyết toán rõ ràng, được duyệt trước khi trình khách. Bảng này nên được lập từ dữ liệu hệ thống, gồm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tổng số tiền khách đã nộp và đã được xác nhận, theo từng lần.",
+          "Các khoản phạt chậm thanh toán đã phát sinh và đã phát hành, cùng các khoản đã miễn.",
+          "Khoản phạt vi phạm hoặc bồi thường theo điều khoản hợp đồng, có trích dẫn điều khoản.",
+          "Các khoản khấu trừ khác nếu hợp đồng cho phép.",
+          "Số tiền hoàn trả hoặc số tiền khách còn phải trả, thời hạn và tài khoản nhận."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Mỗi con số cần truy được về nguồn: phiếu thu nào, thông báo phạt nào, điều khoản nào. Một bảng quyết toán gõ tay trên bảng tính, khi bị khách chất vấn, rất khó bảo vệ."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình thanh lý từng bước"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "termination-flow",
+          "kind": "flow",
+          "title": "Quy trình chấm dứt và thanh lý hợp đồng đã ký",
+          "caption": "Căn chỉ mở bán lại khi thanh lý hoàn tất; mọi đảo ngược được ghi ở kỳ chấm dứt, không sửa số liệu các kỳ đã báo cáo.",
+          "alt": "Lưu đồ sáu bước: đề nghị chấm dứt có căn cứ, khóa căn ở trạng thái đang thanh lý, lập bảng quyết toán, duyệt theo thẩm quyền, ký biên bản thanh lý và hoàn tiền, mở bán lại và đảo doanh số, hoa hồng.",
+          "steps": [
+            {
+              "label": "Đề nghị chấm dứt",
+              "detail": "Căn cứ, hồ sơ"
+            },
+            {
+              "label": "Khóa căn",
+              "detail": "Trạng thái đang thanh lý"
+            },
+            {
+              "label": "Bảng quyết toán",
+              "detail": "Từ dữ liệu hệ thống"
+            },
+            {
+              "label": "Duyệt",
+              "detail": "Pháp chế, tài chính, điều hành"
+            },
+            {
+              "label": "Biên bản, hoàn tiền",
+              "detail": "Chi qua đề nghị thanh toán"
+            },
+            {
+              "label": "Đóng hồ sơ",
+              "detail": "Mở bán lại, đảo doanh số"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Khóa căn trong thời gian xử lý"
+      },
+      {
+        "type": "p",
+        "text": "Từ khi đề nghị chấm dứt được lập đến khi thanh lý xong, căn không được mở bán lại. Nếu đội kinh doanh thấy căn “trống” trên bảng hàng và nhận cọc của khách mới trong khi thanh lý chưa xong, rủi ro bán trùng là rất thực tế. Nên có một trạng thái riêng cho căn đang thanh lý."
+      },
+      {
+        "type": "h3",
+        "text": "Hoàn tiền có kiểm soát"
+      },
+      {
+        "type": "p",
+        "text": "Khoản hoàn trả đi qua hồ sơ hoàn tiền có duyệt, sau đó chi qua đề nghị thanh toán với lần duyệt thứ hai. Tổng hoàn không được vượt số tiền đã thu đã xác nhận. Nếu khách vay ngân hàng, cần phối hợp với ngân hàng cho vay về thứ tự hoàn trả theo thỏa thuận ba bên nếu có."
+      },
+      {
+        "type": "h2",
+        "text": "Hoa hồng, doanh số và ghi nhận đúng kỳ"
+      },
+      {
+        "type": "p",
+        "text": "Chấm dứt hợp đồng kéo theo các điều chỉnh ở bộ phận khác: hoa hồng đã chi cho đại lý có thể phải thu hồi theo chính sách; doanh số ký của kỳ chấm dứt giảm tương ứng. Nguyên tắc quan trọng là ghi nhận đảo ngược ở kỳ chấm dứt, không sửa lại số liệu của kỳ đã báo cáo. Báo cáo kinh doanh tháng trước vẫn đúng với những gì đã xảy ra trong tháng đó."
+      },
+      {
+        "type": "p",
+        "text": "Về kế toán, cách hạch toán khoản giữ lại, khoản phạt và hoàn trả cần kế toán trưởng xác định và thống nhất với kiểm toán, đặc biệt khi doanh thu của căn đã được ghi nhận."
+      },
+      {
+        "type": "h2",
+        "text": "Mở bán lại căn"
+      },
+      {
+        "type": "p",
+        "text": "Khi thanh lý hoàn tất, căn quay lại bảng hàng theo chính sách mở bán lại của doanh nghiệp: ngay lập tức hay chờ duyệt, theo bảng giá hiện hành hay bảng giá riêng. Chính sách này nên được quyết định trước, không xử lý theo từng căn. Với căn đã có lỗi bàn giao hoặc đã có người ở, cần kiểm tra hiện trạng trước khi đưa lại vào bảng hàng."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ đến đâu"
+      },
+      {
+        "type": "p",
+        "text": "LandCore hiện hỗ trợ hủy giao dịch và đổi căn có duyệt ở giai đoạn trước ký hợp đồng; luồng chấm dứt, thanh lý hợp đồng đã ký trọn gói chưa phải chức năng dựng sẵn, cần trao đổi khi triển khai. Các năng lực liên quan đã có: hồ sơ hoàn tiền khách hàng với số tiền do người dùng nhập, tổng hoàn không vượt số đã thu được xác nhận, duyệt qua quy trình rồi chi qua đề nghị thanh toán duyệt lần hai; chính sách hoa hồng có cơ chế thu hồi khi hủy; thông báo phạt chậm thanh toán được lập, duyệt, phát hành hoặc miễn; văn bản tạo từ mẫu Word đã duyệt; trạng thái căn có lịch sử chỉ ghi thêm và khóa có lý do."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Khi chấm dứt hợp đồng, có sửa lại doanh số các tháng trước không?",
+        "a": "Không nên. Doanh số và hoa hồng được đảo ở kỳ chấm dứt; số liệu các kỳ đã báo cáo giữ nguyên để phản ánh đúng những gì đã xảy ra."
+      },
+      {
+        "q": "Căn đang thanh lý có được nhận cọc của khách mới không?",
+        "a": "Không nên. Căn cần ở trạng thái riêng cho đến khi thanh lý hoàn tất, sau đó mới mở bán lại theo chính sách đã duyệt."
+      },
+      {
+        "q": "Bảng quyết toán khi thanh lý gồm những gì?",
+        "a": "Số tiền khách đã nộp được xác nhận, phạt chậm thanh toán, khoản phạt vi phạm hoặc bồi thường theo hợp đồng, khấu trừ khác nếu có và số hoàn trả hoặc còn phải trả."
+      }
+    ]
+  },
+  "en": {
+    "slug": "terminating-signed-property-sale-contracts",
+    "title": "Terminating a Signed Property Sale Contract: A Standard Process",
+    "description": "Terminating a signed property sale contract: grounds, the settlement statement, refunds, commission clawback, re-release and recording in the right period.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Cancelling a deal when the buyer has only paid a deposit is complicated enough. Terminating a signed sale contract, when the buyer has paid several installments, the agency has been paid commission, and there may be a lending bank and a guarantee letter, is much harder. It is rare compared with new sales, but each case is high-value, involves many departments and carries high dispute risk. Because it is rare, many companies have no standard process and start from scratch each time."
+      },
+      {
+        "type": "p",
+        "text": "This article outlines a termination and settlement process for signed contracts from an operational view. The grounds and legal consequences of each case depend on the contract terms and the law, and should be decided by legal."
+      },
+      {
+        "type": "h2",
+        "text": "Three groups of grounds"
+      },
+      {
+        "type": "p",
+        "text": "Financial treatment differs greatly by ground, so the first step is always to identify and record the right one."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "termination-grounds",
+          "kind": "matrix",
+          "title": "Grounds for termination and typical consequences",
+          "caption": "Qualitative example. Penalties, compensation and refunds depend on the signed contract terms and legal advice in each case.",
+          "alt": "Matrix of three grounds: mutual agreement, buyer payment default, developer default; columns show documents needed, financial treatment and main risk.",
+          "corner": "Ground",
+          "columns": [
+            "Documents needed",
+            "Financial treatment",
+            "Main risk"
+          ],
+          "rows": [
+            {
+              "label": "Mutual agreement",
+              "cells": [
+                "Request, agreement",
+                "Per agreement and contract",
+                "Deals outside policy"
+              ]
+            },
+            {
+              "label": "Buyer default",
+              "cells": [
+                "Timely notice chain",
+                "Contract penalty, refund rest",
+                "Weak notice evidence"
+              ]
+            },
+            {
+              "label": "Developer default",
+              "cells": [
+                "Buyer claim",
+                "Refund, compensation",
+                "Reputation, guarantee"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Mutual agreement"
+      },
+      {
+        "type": "p",
+        "text": "The buyer wants out and the developer agrees. The financial outcome is agreed within the contract's frame: amount retained, amount refunded, refund timing. The main risk is deals outside policy, such as refunding more than allowed, so authority thresholds must be clear."
+      },
+      {
+        "type": "h3",
+        "text": "Buyer payment default"
+      },
+      {
+        "type": "p",
+        "text": "The buyer is late for a long period and the developer exercises its contractual right to terminate. This needs the strongest file: notices sent in the form and within the periods the contract requires. Gaps in the notice chain let the buyer challenge the termination."
+      },
+      {
+        "type": "h3",
+        "text": "Developer default"
+      },
+      {
+        "type": "p",
+        "text": "For example, handover is delayed beyond the committed date. The buyer may be entitled to terminate and claim a refund and compensation under the contract and, for off-plan housing, may call on the bank guarantee. Management should follow these cases closely because they affect the project's reputation."
+      },
+      {
+        "type": "h2",
+        "text": "The settlement statement"
+      },
+      {
+        "type": "p",
+        "text": "At the heart of termination is a clear settlement statement, approved before it is presented to the buyer. Build it from system data, including:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Total paid by the buyer and confirmed, payment by payment.",
+          "Late-payment penalties incurred and issued, and any waived.",
+          "Contractual penalties or compensation, citing the clause.",
+          "Other deductions if the contract allows.",
+          "Amount to refund or still owed by the buyer, with timing and receiving account."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Every figure must be traceable to its source. A hand-typed spreadsheet statement is hard to defend when the buyer questions it."
+      },
+      {
+        "type": "h2",
+        "text": "Step by step"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "termination-flow",
+          "kind": "flow",
+          "title": "Terminating and settling a signed contract",
+          "caption": "The unit is re-released only once settlement is complete; reversals are recorded in the termination period without changing periods already reported.",
+          "alt": "Six-step flow: termination request with grounds, unit locked as under settlement, settlement statement prepared, approval by authority, settlement minutes signed and refund paid, unit re-released and sales and commission reversed.",
+          "steps": [
+            {
+              "label": "Termination request",
+              "detail": "Grounds, documents"
+            },
+            {
+              "label": "Lock the unit",
+              "detail": "Status: under settlement"
+            },
+            {
+              "label": "Settlement statement",
+              "detail": "From system data"
+            },
+            {
+              "label": "Approve",
+              "detail": "Legal, finance, management"
+            },
+            {
+              "label": "Minutes, refund",
+              "detail": "Paid via payment request"
+            },
+            {
+              "label": "Close the file",
+              "detail": "Re-release, reverse sales"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Lock the unit while processing"
+      },
+      {
+        "type": "p",
+        "text": "From the termination request until settlement, the unit must not be re-released. If sales sees the unit as available and takes a new deposit before settlement, the double-sale risk is real. Use a distinct status for units under settlement."
+      },
+      {
+        "type": "h3",
+        "text": "Controlled refunds"
+      },
+      {
+        "type": "p",
+        "text": "The refund goes through an approved refund file, then is paid through a payment request with a second approval. Total refunds may not exceed confirmed collections. If the buyer has a bank loan, coordinate with the lender on the order of repayment under any tripartite agreement."
+      },
+      {
+        "type": "h2",
+        "text": "Commission, sales and the right period"
+      },
+      {
+        "type": "p",
+        "text": "Termination triggers adjustments elsewhere: commission paid to the agency may have to be clawed back under the policy; signed sales in the termination period fall accordingly. Record reversals in the termination period rather than restating periods already reported. Last month's sales report remains true to what happened that month."
+      },
+      {
+        "type": "p",
+        "text": "In accounting, the treatment of amounts retained, penalties and refunds should be set by the chief accountant and agreed with the auditors, especially when revenue for the unit has already been recognised."
+      },
+      {
+        "type": "h2",
+        "text": "Re-releasing the unit"
+      },
+      {
+        "type": "p",
+        "text": "Once settled, the unit returns to inventory under the company's re-release policy: immediately or after approval, at the current price list or a specific one. Decide the policy in advance, not unit by unit."
+      },
+      {
+        "type": "h2",
+        "text": "How far LandCore helps"
+      },
+      {
+        "type": "p",
+        "text": "LandCore currently supports approved cancellations and unit swaps before the sale contract is signed; an end-to-end termination and settlement flow for signed contracts is not yet a ready-made feature and should be discussed during implementation. Related capabilities that exist: customer refund files with the amount entered by the user, total refunds capped at confirmed collections, approval through a workflow and payment through a payment request with a second approval; commission policies with clawback on cancellation; late-payment penalty notices prepared, approved, issued or waived; documents generated from approved Word templates; and unit status with append-only history and locking with a reason."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should prior months' sales be restated after a termination?",
+        "a": "No. Sales and commission are reversed in the termination period; reported periods stay unchanged to reflect what actually happened."
+      },
+      {
+        "q": "Can a unit under settlement take a new buyer's deposit?",
+        "a": "It should not. Keep the unit in a distinct status until settlement is complete, then re-release it under the approved policy."
+      },
+      {
+        "q": "What goes into the settlement statement?",
+        "a": "Confirmed payments by the buyer, late-payment penalties, contractual penalties or compensation, other permitted deductions, and the amount to refund or still owed."
+      }
+    ]
+  }
+}

@@ -1,0 +1,416 @@
+{
+  "key": "contract-transfer-assignment",
+  "published": "2026-07-23",
+  "topic": "real-estate-management",
+  "cover": "transactionDetail",
+  "modules": [
+    "contracts",
+    "crm",
+    "finance"
+  ],
+  "related": [
+    "sale-purchase-contract-management",
+    "duplicate-customer-detection",
+    "customer-portal-transparency"
+  ],
+  "vi": {
+    "slug": "chuyen-nhuong-hop-dong-mua-ban-nha-o-hinh-thanh-trong-tuong-lai",
+    "title": "Chuyển nhượng hợp đồng mua bán nhà ở: chủ đầu tư kiểm soát gì",
+    "description": "Khi khách chuyển nhượng hợp đồng mua nhà ở hình thành trong tương lai: điều kiện cần kiểm tra, hồ sơ xác nhận, đổi bên mua và giữ nguyên lịch sử thu tiền.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Trong một dự án bán theo tiến độ, không ít khách hàng chuyển nhượng hợp đồng mua bán cho người khác trước khi nhận nhà: nhà đầu tư thứ cấp chốt lời, gia đình điều chỉnh tài sản, khách gặp khó khăn cần bán lại. Với chủ đầu tư, mỗi lần chuyển nhượng là một nghiệp vụ nhiều bước: kiểm tra điều kiện, xác nhận văn bản chuyển nhượng, cập nhật bên mua trên mọi hồ sơ liên quan và bảo đảm rằng lịch sử thanh toán không bị đứt gãy."
+      },
+      {
+        "type": "p",
+        "text": "Khi việc này được xử lý thủ công, các lỗi điển hình xuất hiện: thông báo thanh toán vẫn gửi cho người cũ, cổng khách hàng vẫn mở cho người đã chuyển nhượng, hoặc tệ hơn, giao dịch cũ bị hủy và một giao dịch mới được tạo, làm mất dấu số tiền đã thu. Bài viết đề xuất cách tổ chức nghiệp vụ chuyển nhượng từ góc độ chủ đầu tư."
+      },
+      {
+        "type": "h2",
+        "text": "Khung pháp lý cần nắm"
+      },
+      {
+        "type": "p",
+        "text": "Luật Kinh doanh bất động sản 2023 cho phép bên mua nhà ở hình thành trong tương lai chuyển nhượng hợp đồng mua bán khi hồ sơ đề nghị cấp giấy chứng nhận chưa được nộp cho cơ quan nhà nước có thẩm quyền. Việc chuyển nhượng được lập thành văn bản theo quy định và có xác nhận của chủ đầu tư. Các yêu cầu chi tiết về mẫu văn bản, công chứng hoặc chứng thực, nghĩa vụ thuế của bên chuyển nhượng do văn bản hướng dẫn và pháp luật liên quan quy định; doanh nghiệp cần pháp chế cập nhật theo quy định hiện hành."
+      },
+      {
+        "type": "p",
+        "text": "Với chủ đầu tư, điều quan trọng là xác định rõ vai trò của mình: kiểm tra và xác nhận, không phải bên tham gia giao dịch giữa hai người mua. Quy trình nội bộ phải chứng minh được rằng việc xác nhận dựa trên hồ sơ đầy đủ và điều kiện đã kiểm tra."
+      },
+      {
+        "type": "h2",
+        "text": "Điều kiện chủ đầu tư nên kiểm tra"
+      },
+      {
+        "type": "p",
+        "text": "Ngoài điều kiện luật định, chủ đầu tư thường đặt thêm các điều kiện nội bộ để bảo vệ quyền lợi của mình. Các điều kiện này cần được viết thành chính sách, công bố cho khách và áp dụng nhất quán."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "transfer-checks",
+          "kind": "tree",
+          "title": "Các nhóm điều kiện trước khi xác nhận chuyển nhượng",
+          "caption": "Ví dụ cấu trúc. Điều kiện nội bộ như không có nợ quá hạn hay phí chuyển nhượng cần được quy định trong chính sách và hợp đồng, không áp dụng tùy trường hợp.",
+          "alt": "Sơ đồ cây bốn nhóm điều kiện: pháp lý gồm hồ sơ cấp giấy chứng nhận chưa nộp và văn bản đúng quy định; tài chính gồm không nợ quá hạn và phí chuyển nhượng; bên nhận gồm định danh, chống trùng, đồng ý dữ liệu; hồ sơ liên quan gồm bảo lãnh và cổng khách hàng.",
+          "root": "Xác nhận chuyển nhượng",
+          "children": [
+            {
+              "label": "Pháp lý",
+              "children": [
+                "Hồ sơ cấp sổ chưa nộp",
+                "Văn bản đúng quy định",
+                "Nghĩa vụ thuế bên bán"
+              ]
+            },
+            {
+              "label": "Tài chính",
+              "children": [
+                "Không nợ quá hạn",
+                "Phí chuyển nhượng nếu có",
+                "Xác nhận công nợ"
+              ]
+            },
+            {
+              "label": "Bên nhận",
+              "children": [
+                "Định danh đầy đủ",
+                "Kiểm tra trùng khách",
+                "Đồng ý xử lý dữ liệu"
+              ]
+            },
+            {
+              "label": "Hồ sơ liên quan",
+              "children": [
+                "Thư bảo lãnh",
+                "Cổng khách hàng",
+                "Hồ sơ cấp giấy"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Tình trạng tài chính của hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều chủ đầu tư yêu cầu hợp đồng không có đợt quá hạn trước khi xác nhận chuyển nhượng. Dù áp dụng điều kiện nào, nên lập một văn bản xác nhận công nợ tại ngày chuyển nhượng, ghi rõ số đã thu, các đợt còn lại và nghĩa vụ mà bên nhận sẽ kế thừa. Văn bản này là căn cứ để tránh tranh chấp giữa bên chuyển nhượng và bên nhận về sau."
+      },
+      {
+        "type": "h3",
+        "text": "Định danh và dữ liệu của bên nhận"
+      },
+      {
+        "type": "p",
+        "text": "Bên nhận chuyển nhượng phải được định danh đầy đủ như một khách hàng mới: giấy tờ tùy thân, thông tin liên hệ, đồng ý xử lý dữ liệu cá nhân theo mục đích. Trước khi tạo hồ sơ, cần kiểm tra trùng để tránh một người có nhiều hồ sơ khách, và thận trọng với dữ liệu cá nhân của cả hai bên trong suốt quá trình."
+      },
+      {
+        "type": "h2",
+        "text": "Giữ nguyên giao dịch, thay đổi bên mua"
+      },
+      {
+        "type": "p",
+        "text": "Về mặt dữ liệu, cách làm đúng là giữ nguyên giao dịch, hợp đồng, lịch thanh toán và lịch sử phân bổ; chỉ thay đổi bên mua với ngày hiệu lực rõ ràng. Bên cũ có hiệu lực đến ngày chuyển nhượng, bên mới có hiệu lực từ ngày đó. Như vậy, mọi phiếu thu trước ngày chuyển nhượng vẫn gắn với người đã nộp, còn các đợt sau thuộc về người nhận."
+      },
+      {
+        "type": "p",
+        "text": "Cách làm sai là hủy giao dịch cũ và tạo giao dịch mới. Khi đó, số tiền đã thu phải được chuyển bằng các bút toán điều chỉnh, căn có thể bị ghi nhận hủy rồi bán lại, doanh số và hoa hồng bị tính sai."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "transfer-flow",
+          "kind": "flow",
+          "title": "Quy trình chuyển nhượng phía chủ đầu tư",
+          "caption": "Giao dịch và lịch sử thu tiền giữ nguyên; chỉ bên mua thay đổi theo ngày hiệu lực, kéo theo cập nhật các hồ sơ liên quan.",
+          "alt": "Lưu đồ sáu bước: nhận đề nghị, kiểm tra điều kiện, xác nhận công nợ tại ngày chuyển nhượng, duyệt và xác nhận văn bản, đổi bên mua theo ngày hiệu lực, cập nhật hồ sơ liên quan.",
+          "steps": [
+            {
+              "label": "Nhận đề nghị",
+              "detail": "Hai bên cùng nộp hồ sơ"
+            },
+            {
+              "label": "Kiểm tra điều kiện",
+              "detail": "Pháp lý, tài chính, bên nhận"
+            },
+            {
+              "label": "Xác nhận công nợ",
+              "detail": "Tại ngày chuyển nhượng"
+            },
+            {
+              "label": "Duyệt, xác nhận",
+              "detail": "Người khác người lập"
+            },
+            {
+              "label": "Đổi bên mua",
+              "detail": "Theo ngày hiệu lực"
+            },
+            {
+              "label": "Cập nhật liên quan",
+              "detail": "Cổng, thông báo, bảo lãnh"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Những hồ sơ phải cập nhật sau chuyển nhượng"
+      },
+      {
+        "type": "p",
+        "text": "Danh sách này thường bị bỏ sót một phần:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quyền truy cập cổng khách hàng: thu hồi của người cũ, cấp cho người mới.",
+          "Danh sách nhận phiếu báo và nhắc hạn: chuyển sang người mới, chỉ gửi khi đã có đồng ý nhận tin.",
+          "Thư bảo lãnh ngân hàng: thực hiện theo thỏa thuận với ngân hàng.",
+          "Hồ sơ cấp giấy chứng nhận và lịch bàn giao: tên người nhận bàn giao.",
+          "Phí chuyển nhượng nếu có: ghi nhận như một khoản phải thu riêng, không trộn vào các đợt thanh toán."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm soát nội bộ"
+      },
+      {
+        "type": "p",
+        "text": "Chuyển nhượng là nghiệp vụ có rủi ro gian lận, ví dụ xác nhận cho người không đủ điều kiện hoặc thay đổi bên mua mà không có văn bản. Nên tách người lập hồ sơ và người duyệt, yêu cầu xác thực lại khi thay đổi bên mua, và lưu toàn bộ văn bản chuyển nhượng, bản xác nhận công nợ vào hồ sơ hợp đồng. Báo cáo định kỳ số lượng chuyển nhượng theo dự án cũng giúp ban điều hành nhận diện hoạt động đầu cơ thứ cấp."
+      },
+      {
+        "type": "p",
+        "text": "Ngoài ra, nên đặt thời hạn xử lý nội bộ cho từng bước, từ khi nhận hồ sơ đến khi xác nhận, và công bố cho khách. Chuyển nhượng thường gắn với một giao dịch tiền giữa hai bên mua, nên chậm trễ phía chủ đầu tư dễ trở thành nguồn khiếu nại."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ đến đâu"
+      },
+      {
+        "type": "p",
+        "text": "LandCore hiện chưa có luồng chuyển nhượng hợp đồng chuyên biệt dựng sẵn; doanh nghiệp nên trao đổi phạm vi này khi triển khai. Các năng lực liên quan đã có gồm: giao dịch ghi nhận bên mua, đồng sở hữu và người bảo lãnh với tỷ lệ tổng 100%; hồ sơ khách hàng với dữ liệu cá nhân mã hóa, ghi nhận đồng ý xử lý dữ liệu theo mục đích và kiểm tra trùng không làm lộ khách của pháp nhân khác; công nợ theo đợt và văn bản tạo từ mẫu Word để lập xác nhận công nợ; thư viện tài liệu có phiên bản để lưu văn bản chuyển nhượng; nhật ký hoạt động chỉ ghi thêm cho mọi thay đổi."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Khi nào bên mua được chuyển nhượng hợp đồng mua bán nhà ở hình thành trong tương lai?",
+        "a": "Theo Luật Kinh doanh bất động sản 2023, khi hồ sơ đề nghị cấp giấy chứng nhận chưa được nộp cho cơ quan có thẩm quyền, bằng văn bản theo quy định và có xác nhận của chủ đầu tư. Pháp chế cần xác nhận thủ tục hiện hành."
+      },
+      {
+        "q": "Có nên hủy giao dịch cũ và tạo giao dịch mới cho bên nhận?",
+        "a": "Không nên. Giữ nguyên giao dịch, hợp đồng và lịch sử thu tiền, chỉ thay đổi bên mua theo ngày hiệu lực để không mất dấu số đã thu."
+      },
+      {
+        "q": "Chủ đầu tư có được yêu cầu không có nợ quá hạn trước khi xác nhận?",
+        "a": "Đây là điều kiện nội bộ nhiều doanh nghiệp áp dụng; cần quy định trong chính sách, hợp đồng và được pháp chế xác nhận trước khi áp dụng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "off-plan-sale-contract-transfer-developer-controls",
+    "title": "Off-Plan Sale Contract Transfers: What Developers Must Control",
+    "description": "When a buyer transfers an off-plan sale contract: conditions to check, confirmation documents, switching buyer data and keeping the payment history intact.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "In projects sold on installments, many buyers transfer their sale contract to someone else before handover: secondary investors taking profit, families rearranging assets, buyers in difficulty who need to sell. For the developer, each transfer is a multi-step process: check conditions, confirm the transfer document, update the buyer on every related record, and ensure the payment history is not broken."
+      },
+      {
+        "type": "p",
+        "text": "Handled manually, typical errors appear: payment notices still go to the old buyer, the customer portal stays open to someone who has transferred, or worse, the old transaction is cancelled and a new one created, losing track of money collected. This article proposes how to organise transfers from the developer's side."
+      },
+      {
+        "type": "h2",
+        "text": "The legal frame"
+      },
+      {
+        "type": "p",
+        "text": "The Law on Real Estate Business 2023 allows a buyer of off-plan housing to transfer the sale contract while the application for the certificate has not yet been submitted to the competent authority. The transfer is made in writing as prescribed and confirmed by the developer. Detailed requirements on the form, notarisation or certification and the transferor's tax obligations are set by implementing regulations and related laws; your legal team should keep these current."
+      },
+      {
+        "type": "p",
+        "text": "For the developer, the key is to be clear about its role: to check and confirm, not to be a party to the deal between two buyers. Internal procedure must show that confirmation rested on a complete file and checked conditions."
+      },
+      {
+        "type": "h2",
+        "text": "Conditions the developer should check"
+      },
+      {
+        "type": "p",
+        "text": "Beyond the statutory conditions, developers often set internal ones to protect their interests. Write them into a policy, publish them to buyers and apply them consistently."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "transfer-checks",
+          "kind": "tree",
+          "title": "Condition groups before confirming a transfer",
+          "caption": "Example structure. Internal conditions such as no overdue balance or a transfer fee should be set in policy and contract, not applied case by case.",
+          "alt": "Tree of four condition groups: legal (certificate application not filed, compliant document), financial (no overdue balance, transfer fee), transferee (identity, duplicate check, data consent), related records (guarantee, customer portal).",
+          "root": "Confirm the transfer",
+          "children": [
+            {
+              "label": "Legal",
+              "children": [
+                "Certificate not yet applied",
+                "Compliant document",
+                "Transferor's tax duty"
+              ]
+            },
+            {
+              "label": "Financial",
+              "children": [
+                "No overdue balance",
+                "Transfer fee if any",
+                "Balance confirmation"
+              ]
+            },
+            {
+              "label": "Transferee",
+              "children": [
+                "Full identification",
+                "Duplicate check",
+                "Data consent"
+              ]
+            },
+            {
+              "label": "Related records",
+              "children": [
+                "Bank guarantee",
+                "Customer portal",
+                "Certificate file"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "The contract's financial position"
+      },
+      {
+        "type": "p",
+        "text": "Many developers require no overdue installments before confirming. Whatever the condition, prepare a balance confirmation as of the transfer date stating amounts collected, remaining installments and obligations the transferee inherits. It prevents later disputes between the two buyers."
+      },
+      {
+        "type": "h3",
+        "text": "Identifying the transferee"
+      },
+      {
+        "type": "p",
+        "text": "The transferee must be identified fully like any new customer: ID documents, contact details, consent to personal data processing by purpose. Check for duplicates before creating the record, and handle both parties' personal data carefully throughout."
+      },
+      {
+        "type": "h2",
+        "text": "Keep the transaction, change the buyer"
+      },
+      {
+        "type": "p",
+        "text": "In data terms, the right approach is to keep the transaction, contract, schedule and allocation history and change only the buyer with a clear effective date. The old party is valid until the transfer date, the new one from that date. Receipts before the transfer stay linked to whoever paid them; later installments belong to the transferee."
+      },
+      {
+        "type": "p",
+        "text": "The wrong approach is cancelling the old transaction and creating a new one. Collected money then has to move through adjustments, the unit may be recorded as cancelled and resold, and sales and commission figures go wrong."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "transfer-flow",
+          "kind": "flow",
+          "title": "Contract transfer from the developer's side",
+          "caption": "The transaction and payment history stay; only the buyer changes from the effective date, followed by updates to related records.",
+          "alt": "Six-step flow: request received, conditions checked, balance confirmed at transfer date, approval and confirmation of the document, buyer changed from the effective date, related records updated.",
+          "steps": [
+            {
+              "label": "Request received",
+              "detail": "Both parties submit"
+            },
+            {
+              "label": "Check conditions",
+              "detail": "Legal, financial, transferee"
+            },
+            {
+              "label": "Confirm balance",
+              "detail": "As of the transfer date"
+            },
+            {
+              "label": "Approve, confirm",
+              "detail": "Not the preparer"
+            },
+            {
+              "label": "Change buyer",
+              "detail": "From the effective date"
+            },
+            {
+              "label": "Update records",
+              "detail": "Portal, notices, guarantee"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Records to update after a transfer"
+      },
+      {
+        "type": "p",
+        "text": "This list is often only partly done:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Customer portal access: revoke for the old buyer, grant to the new one.",
+          "Notice and reminder recipients: switch to the new buyer, sending only once consent is recorded.",
+          "The bank guarantee: handle as agreed with the bank.",
+          "The certificate file and handover appointment: name of the person receiving the unit.",
+          "Any transfer fee: record as a separate receivable, not mixed into installments."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Internal control"
+      },
+      {
+        "type": "p",
+        "text": "Transfers carry fraud risk, such as confirming for an ineligible party or changing the buyer without documents. Separate preparer and approver, require re-authentication to change the buyer, and keep the transfer document and balance confirmation in the contract file. Periodic reports of transfers by project also help management spot secondary speculation."
+      },
+      {
+        "type": "p",
+        "text": "Set internal turnaround times for each step, from receiving the file to confirmation, and publish them to buyers. Transfers usually involve a payment between the two buyers, so delays on the developer side easily become complaints."
+      },
+      {
+        "type": "h2",
+        "text": "How far LandCore helps"
+      },
+      {
+        "type": "p",
+        "text": "LandCore does not yet have a dedicated, ready-made contract transfer flow; discuss this scope during implementation. Related capabilities that exist: transactions record buyers, co-owners and guarantors with shares totalling 100%; customer records with encrypted personal data, purpose-based consent and duplicate checks that do not reveal other legal entities' customers; installment balances and Word-template documents for a balance confirmation; a versioned document library for the transfer documents; and an append-only activity log for every change."
+      }
+    ],
+    "faq": [
+      {
+        "q": "When may a buyer transfer an off-plan housing sale contract?",
+        "a": "Under the Law on Real Estate Business 2023, while the certificate application has not been submitted, in writing as prescribed and with the developer's confirmation. Legal should confirm the current procedure."
+      },
+      {
+        "q": "Should the old transaction be cancelled and a new one created?",
+        "a": "No. Keep the transaction, contract and payment history and change only the buyer from the effective date, so collected money stays traceable."
+      },
+      {
+        "q": "May the developer require no overdue balance before confirming?",
+        "a": "Many developers do as an internal condition; it should be in the policy and contract and confirmed by legal before use."
+      }
+    ]
+  }
+}

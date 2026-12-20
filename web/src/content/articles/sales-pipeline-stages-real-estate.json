@@ -1,0 +1,418 @@
+{
+  "key": "sales-pipeline-stages-real-estate",
+  "published": "2026-09-15",
+  "topic": "real-estate-management",
+  "cover": "dashSales",
+  "modules": [
+    "crm",
+    "sales",
+    "analytics"
+  ],
+  "related": [
+    "sales-dashboard-metrics",
+    "booking-to-contract-workflow",
+    "lead-scoring-real-estate"
+  ],
+  "vi": {
+    "slug": "cac-giai-doan-pheu-ban-hang-bat-dong-san",
+    "title": "Các giai đoạn phễu bán hàng bất động sản: tiêu chí vào và ra",
+    "description": "Định nghĩa các giai đoạn phễu bán hàng bất động sản bằng tiêu chí vào, ra rõ ràng: từ lead đến ký hợp đồng, thời gian lưu, cơ hội đứng yên và họp rà soát phễu.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Mọi đội kinh doanh bất động sản đều nói về “phễu”: bao nhiêu lead, bao nhiêu khách đang tư vấn, bao nhiêu giữ chỗ, bao nhiêu đặt cọc. Nhưng khi hỏi kỹ một khách đang ở giai đoạn “đang tư vấn” nghĩa là gì, mỗi người trả lời một kiểu. Người coi khách đã nghe điện thoại là đang tư vấn, người chỉ tính khách đã gặp trực tiếp. Kết quả là các con số trong báo cáo phễu không so sánh được giữa các nhóm, và ban điều hành không biết dự báo doanh số dựa vào đâu."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đề xuất cách định nghĩa các giai đoạn phễu bán hàng bất động sản bằng tiêu chí vào và ra cụ thể, cách theo dõi thời gian lưu ở từng giai đoạn và cách dùng phễu trong cuộc họp rà soát hằng tuần."
+      },
+      {
+        "type": "h2",
+        "text": "Giai đoạn phễu phải được định nghĩa bằng bằng chứng"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc quan trọng nhất là mỗi giai đoạn được xác định bằng một sự kiện có thể kiểm chứng, không bằng cảm nhận. “Khách rất quan tâm” không phải tiêu chí. “Khách đã đến xem nhà mẫu và hoạt động đã được ghi nhận” là tiêu chí. Càng về cuối phễu, bằng chứng càng nên là sự kiện nghiệp vụ trên hệ thống: giữ chỗ được tạo, phiếu thu đặt cọc được xác nhận, hợp đồng được ký và xác nhận."
+      },
+      {
+        "type": "p",
+        "text": "Ở các giai đoạn đầu, khi bằng chứng chủ yếu đến từ nhân viên, tiêu chí cần đủ cụ thể để hai người khác nhau nhìn cùng một khách sẽ xếp vào cùng một giai đoạn."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "pipeline-stages",
+          "kind": "flow",
+          "title": "Bảy giai đoạn phễu bán hàng bất động sản",
+          "caption": "Ba giai đoạn cuối được xác định bởi sự kiện nghiệp vụ trên hệ thống; các giai đoạn đầu cần tiêu chí đủ cụ thể để xếp nhất quán.",
+          "alt": "Lưu đồ sáu ô đại diện các giai đoạn: lead mới, đã liên hệ và đủ tiêu chí, đã xem dự án, giữ chỗ, đặt cọc đã xác nhận, hợp đồng đã ký.",
+          "steps": [
+            {
+              "label": "Lead mới",
+              "detail": "Đã trừ trùng"
+            },
+            {
+              "label": "Liên hệ, đủ tiêu chí",
+              "detail": "Đánh giá đã ghi nhận"
+            },
+            {
+              "label": "Đã xem dự án",
+              "detail": "Hoạt động có kết quả"
+            },
+            {
+              "label": "Giữ chỗ",
+              "detail": "Giữ chỗ trên hệ thống"
+            },
+            {
+              "label": "Đặt cọc",
+              "detail": "Phiếu thu đã xác nhận"
+            },
+            {
+              "label": "Ký hợp đồng",
+              "detail": "Ký và xác nhận ký"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Tiêu chí vào và ra cho từng giai đoạn"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "stage-criteria",
+          "kind": "matrix",
+          "title": "Ví dụ tiêu chí vào và ra của các giai đoạn",
+          "caption": "Ví dụ để tham khảo. Mỗi doanh nghiệp điều chỉnh tiêu chí theo quy trình riêng, nhưng nên giữ nguyên tắc dựa trên bằng chứng.",
+          "alt": "Bảng ví dụ năm giai đoạn: đã liên hệ, đủ tiêu chí, đã xem dự án, giữ chỗ, đặt cọc, với tiêu chí vào và điều kiện chuyển tiếp hoặc rời phễu.",
+          "corner": "Giai đoạn",
+          "columns": [
+            "Tiêu chí vào",
+            "Ra khỏi giai đoạn khi"
+          ],
+          "rows": [
+            {
+              "label": "Đã liên hệ",
+              "cells": [
+                "Có cuộc gọi có kết quả",
+                "Đánh giá xong hoặc mất"
+              ]
+            },
+            {
+              "label": "Đủ tiêu chí",
+              "cells": [
+                "Đạt nhóm tiêu chí chính",
+                "Xem dự án hoặc nguội"
+              ]
+            },
+            {
+              "label": "Đã xem dự án",
+              "cells": [
+                "Ghi nhận buổi xem",
+                "Giữ chỗ hoặc mất"
+              ]
+            },
+            {
+              "label": "Giữ chỗ",
+              "cells": [
+                "Giữ chỗ còn hiệu lực",
+                "Đặt cọc, hết hạn, hủy"
+              ]
+            },
+            {
+              "label": "Đặt cọc",
+              "cells": [
+                "Cọc đủ, đã xác nhận",
+                "Ký hợp đồng hoặc hủy"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Rời phễu cũng cần tiêu chí"
+      },
+      {
+        "type": "p",
+        "text": "Một khách rời phễu khi đóng thua, và lý do thua nên được chọn từ danh mục hai cấp: nhóm lý do (giá, sản phẩm, tài chính, pháp lý, đối thủ, không liên lạc được) và lý do chi tiết. Không có tiêu chí rời phễu, các giai đoạn đầu sẽ tích tụ khách “treo” nhiều tháng, làm phễu trông lớn hơn thực tế."
+      },
+      {
+        "type": "h2",
+        "text": "Thời gian lưu ở từng giai đoạn"
+      },
+      {
+        "type": "p",
+        "text": "Số lượng ở mỗi giai đoạn chỉ là một nửa bức tranh. Nửa còn lại là thời gian. Một phễu có 200 khách ở giai đoạn đủ tiêu chí nghe có vẻ tốt, nhưng nếu một nửa trong số đó đã ở đó hơn 60 ngày mà không có hoạt động mới, con số thật đáng quan tâm nhỏ hơn nhiều."
+      },
+      {
+        "type": "p",
+        "text": "Nên theo dõi hai chỉ số cho mỗi giai đoạn: thời gian lưu trung vị và số cơ hội đứng yên, tức là không có hoạt động mới quá một ngưỡng nhất định. Danh sách cơ hội đứng yên là đầu vào trực tiếp cho cuộc họp tuần: hoặc có hành động cụ thể, hoặc đóng thua có lý do."
+      },
+      {
+        "type": "h2",
+        "text": "Dùng phễu để dự báo, nhưng thận trọng"
+      },
+      {
+        "type": "p",
+        "text": "Phễu có thể dùng để ước tính số giao dịch sắp tới bằng cách nhân số lượng ở mỗi giai đoạn với tỷ lệ chuyển đổi lịch sử của giai đoạn đó. Cách làm này hữu ích nhưng có giới hạn:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tỷ lệ chuyển đổi khác nhau theo dự án, loại sản phẩm và giai đoạn mở bán, nên dùng tỷ lệ của nhóm tương tự.",
+          "Ở giai đoạn giữ chỗ và đặt cọc, dự báo đáng tin hơn nhiều so với giai đoạn đầu.",
+          "Thay đổi chính sách giá hay bảng hàng làm tỷ lệ lịch sử mất giá trị; cần cập nhật sau mỗi thay đổi lớn."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Họp rà soát phễu hằng tuần"
+      },
+      {
+        "type": "p",
+        "text": "Cuộc họp phễu hiệu quả không đọc lại toàn bộ danh sách khách. Nó tập trung vào ba câu hỏi: giai đoạn nào đang tắc (tỷ lệ chuyển tiếp giảm so với tuần trước), cơ hội nào đứng yên quá lâu, và giữ chỗ nào sắp hết hạn cần hỗ trợ để đặt cọc. Mỗi câu hỏi kết thúc bằng hành động có người chịu trách nhiệm và hạn hoàn thành."
+      },
+      {
+        "type": "h2",
+        "text": "Phễu theo dự án, theo nhóm và theo kênh"
+      },
+      {
+        "type": "p",
+        "text": "Một phễu tổng của toàn công ty thường che giấu vấn đề. Nên xem phễu theo ba lát cắt: theo dự án, vì mỗi dự án có tệp khách và tốc độ khác nhau; theo nhóm kinh doanh, để thấy nhóm nào tắc ở giai đoạn nào; và theo kênh, đặc biệt là so sánh khách của đội nội bộ với khách của đại lý. Một nhóm có tỷ lệ từ đủ tiêu chí sang đã xem dự án thấp có thể đang gặp khó khăn trong việc hẹn lịch, trong khi một nhóm khác tắc ở bước giữ chỗ sang đặt cọc có thể đang gặp vấn đề về chính sách thanh toán."
+      },
+      {
+        "type": "p",
+        "text": "Khi so sánh, cần dùng cùng định nghĩa giai đoạn và cùng kỳ thời gian. Nếu một đại lý tự định nghĩa giai đoạn theo cách riêng trong báo cáo gửi chủ đầu tư, số liệu đó không nên được cộng vào phễu chung mà chỉ dùng tham khảo."
+      },
+      {
+        "type": "p",
+        "text": "Định nghĩa giai đoạn cũng cần được đào tạo cho nhân viên mới và nhắc lại khi có thay đổi, để phễu giữ được ý nghĩa qua thời gian."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ quản lý phễu như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, lead có máy trạng thái và SLA liên hệ, được chuyển đổi thành khách hàng và cơ hội; hoạt động có loại và kết quả theo danh mục; cơ hội đóng thắng hoặc thua với lý do hai cấp và mở lại cần quyền riêng. Các giai đoạn cuối của phễu là sự kiện nghiệp vụ thật: giữ chỗ được tuần tự hóa và có hạn, đặt cọc chỉ hoàn tất khi phiếu thu được người thứ hai xác nhận, hợp đồng ghi nhận ký có xác nhận. Dashboard có các chỉ số như lead mới, lead chưa liên hệ, lượt giữ chỗ, tỷ lệ giữ chỗ thành đặt cọc và hợp đồng chờ ký; Report Studio với bộ dữ liệu lead, sự kiện bán hàng và phễu marketing hỗ trợ phân tích thời gian lưu và chuyển đổi."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nên có bao nhiêu giai đoạn trong phễu bán hàng bất động sản?",
+        "a": "Thường từ năm đến bảy giai đoạn. Quan trọng hơn số lượng là mỗi giai đoạn có tiêu chí vào và ra dựa trên bằng chứng, để mọi người xếp khách nhất quán."
+      },
+      {
+        "q": "Làm sao phát hiện phễu bị “phồng”?",
+        "a": "Theo dõi thời gian lưu ở từng giai đoạn và số cơ hội không có hoạt động mới quá một ngưỡng. Khách treo lâu nên có hành động cụ thể hoặc được đóng thua có lý do."
+      },
+      {
+        "q": "Có nên dùng phễu để dự báo doanh số không?",
+        "a": "Có thể, bằng cách nhân số lượng mỗi giai đoạn với tỷ lệ chuyển đổi lịch sử của nhóm tương tự; dự báo ở giai đoạn giữ chỗ và đặt cọc đáng tin hơn giai đoạn đầu."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-sales-pipeline-stages",
+    "title": "Real Estate Sales Pipeline Stages: Entry and Exit Criteria",
+    "description": "Defining real estate sales pipeline stages with clear entry and exit criteria: lead to signed contract, time in stage, stalled opportunities and weekly reviews.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Every real estate sales team talks about \"the pipeline\": how many leads, how many buyers in consultation, how many holds, how many deposits. Ask what \"in consultation\" means and each person answers differently. Some count anyone who picked up the phone; others count only buyers met in person. As a result, pipeline numbers cannot be compared across teams, and management has no solid basis for forecasting."
+      },
+      {
+        "type": "p",
+        "text": "This article proposes how to define real estate pipeline stages with concrete entry and exit criteria, how to track time in each stage and how to use the pipeline in a weekly review."
+      },
+      {
+        "type": "h2",
+        "text": "Stages must be defined by evidence"
+      },
+      {
+        "type": "p",
+        "text": "The key principle is that each stage is defined by a verifiable event, not a feeling. \"The buyer is very interested\" is not a criterion. \"The buyer visited the show unit and the activity has been logged\" is. Further down the pipeline, the evidence should be a business event in the system: a hold created, a deposit receipt confirmed, a contract signed and confirmed."
+      },
+      {
+        "type": "p",
+        "text": "In early stages, where evidence mostly comes from salespeople, criteria must be specific enough that two different people would place the same buyer in the same stage."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "pipeline-stages",
+          "kind": "flow",
+          "title": "Seven stages of a real estate sales pipeline",
+          "caption": "The last three stages are defined by business events in the system; earlier stages need criteria specific enough for consistent placement.",
+          "alt": "Six boxes representing the stages: new lead, contacted and qualified, project visited, hold, confirmed deposit, signed contract.",
+          "steps": [
+            {
+              "label": "New lead",
+              "detail": "De-duplicated"
+            },
+            {
+              "label": "Contacted, qualified",
+              "detail": "Assessment recorded"
+            },
+            {
+              "label": "Project visited",
+              "detail": "Activity with outcome"
+            },
+            {
+              "label": "Hold",
+              "detail": "Hold in the system"
+            },
+            {
+              "label": "Deposit",
+              "detail": "Receipt confirmed"
+            },
+            {
+              "label": "Contract signed",
+              "detail": "Signed and confirmed"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Entry and exit criteria per stage"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "stage-criteria",
+          "kind": "matrix",
+          "title": "Example entry and exit criteria by stage",
+          "caption": "Example for reference. Each company adapts the criteria to its process but should keep the evidence-based principle.",
+          "alt": "Example table of five stages: contacted, qualified, project visited, hold and deposit, with entry criteria and the condition for moving on or leaving.",
+          "corner": "Stage",
+          "columns": [
+            "Entry criterion",
+            "Leaves the stage when"
+          ],
+          "rows": [
+            {
+              "label": "Contacted",
+              "cells": [
+                "Call with an outcome",
+                "Assessed or lost"
+              ]
+            },
+            {
+              "label": "Qualified",
+              "cells": [
+                "Meets key criteria",
+                "Visits or goes cold"
+              ]
+            },
+            {
+              "label": "Project visited",
+              "cells": [
+                "Visit logged",
+                "Hold or lost"
+              ]
+            },
+            {
+              "label": "Hold",
+              "cells": [
+                "Active hold",
+                "Deposit, expiry, cancel"
+              ]
+            },
+            {
+              "label": "Deposit",
+              "cells": [
+                "Full, confirmed deposit",
+                "Contract or cancel"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Leaving the pipeline needs criteria too"
+      },
+      {
+        "type": "p",
+        "text": "A buyer leaves the pipeline when the opportunity is lost, and the reason should come from a two-level list: a group (price, product, finance, legal, competitor, unreachable) and a detailed reason. Without exit criteria, early stages accumulate buyers \"on hold\" for months and the pipeline looks bigger than it is."
+      },
+      {
+        "type": "h2",
+        "text": "Time in stage"
+      },
+      {
+        "type": "p",
+        "text": "Counts per stage are only half the picture; the other half is time. A pipeline with 200 qualified buyers sounds good, but if half have sat there for over 60 days without new activity, the number worth attention is much smaller."
+      },
+      {
+        "type": "p",
+        "text": "Track two measures per stage: median time in stage and the number of stalled opportunities with no new activity beyond a threshold. The stalled list feeds the weekly meeting directly: either a concrete action, or close as lost with a reason."
+      },
+      {
+        "type": "h2",
+        "text": "Forecasting with the pipeline, carefully"
+      },
+      {
+        "type": "p",
+        "text": "The pipeline can estimate upcoming deals by multiplying the count in each stage by that stage's historical conversion rate. This is useful but limited:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Conversion differs by project, product type and release, so use rates from similar groups.",
+          "Forecasts at the hold and deposit stages are far more reliable than early stages.",
+          "Changes in pricing or stock make historical rates stale; update them after major changes."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "The weekly pipeline review"
+      },
+      {
+        "type": "p",
+        "text": "An effective pipeline meeting does not read through every buyer. It focuses on three questions: which stage is blocked (conversion down from last week), which opportunities have stalled too long, and which holds are about to expire and need help to reach a deposit. Each question ends with an action, an owner and a due date."
+      },
+      {
+        "type": "h2",
+        "text": "Pipelines by project, team and channel"
+      },
+      {
+        "type": "p",
+        "text": "A company-wide pipeline often hides problems. Look at three slices: by project, since each has its own buyers and pace; by sales team, to see where each team gets stuck; and by channel, especially in-house versus agency buyers. A team with low conversion from qualified to visited may struggle to book visits, while another stuck between hold and deposit may face payment policy issues. Comparisons need the same stage definitions and the same period; agency reports using their own stage definitions should be used for reference only, not added to the shared pipeline."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports pipeline management"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, leads have a status lifecycle and contact SLA and convert into customers and opportunities; activities carry types and outcomes from lists; opportunities close as won or lost with two-level reasons, and reopening needs its own permission. The final stages are real business events: holds are serialised and time-limited, deposits complete only when a second person confirms the receipt, and contract signing is recorded with confirmation. Dashboards include measures such as new leads, uncontacted leads, holds created, hold-to-deposit rate and contracts awaiting signature; Report Studio's leads, sales events and marketing funnel datasets support analysis of time in stage and conversion."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How many stages should a real estate pipeline have?",
+        "a": "Usually five to seven. More important than the number is that each stage has evidence-based entry and exit criteria so everyone places buyers consistently."
+      },
+      {
+        "q": "How do you spot an inflated pipeline?",
+        "a": "Track time in stage and opportunities with no new activity beyond a threshold. Long-stalled buyers need a concrete action or a lost status with a reason."
+      },
+      {
+        "q": "Should the pipeline be used to forecast sales?",
+        "a": "It can, by multiplying stage counts by historical conversion of similar groups; forecasts at the hold and deposit stages are more reliable than early stages."
+      }
+    ]
+  }
+}

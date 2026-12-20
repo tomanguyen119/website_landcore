@@ -1,0 +1,355 @@
+{
+ "key": "excel-import-best-practices",
+ "published": "2026-07-29",
+ "topic": "real-estate-technology",
+ "cover": "properties",
+ "modules": [
+  "inventory",
+  "planning",
+  "analytics"
+ ],
+ "related": [
+  "data-migration-excel-to-erp",
+  "real-estate-erp-vs-spreadsheets",
+  "project-phase-subdivision-structure"
+ ],
+ "vi": {
+  "slug": "nhap-du-lieu-tu-excel-vao-he-thong-dung-cach",
+  "title": "Nhập dữ liệu từ Excel vào hệ thống quản trị: 9 nguyên tắc an toàn",
+  "description": "Nguyên tắc nhập dữ liệu Excel, CSV hằng ngày vào hệ thống quản trị bất động sản: tệp mẫu, dùng mã thay tên, kiểu dữ liệu, kiểm tra trước, nhập trọn gói.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Chuyển dữ liệu cũ sang hệ thống mới là việc làm một lần. Nhưng sau ngày chạy thật, doanh nghiệp bất động sản vẫn tiếp tục nhập dữ liệu từ Excel rất thường xuyên: danh sách sản phẩm của một tòa mới, chỉ tiêu kinh doanh của năm, lịch dòng tiền của một phương án đầu tư. Mỗi lần nhập là một lần có thể đưa hàng trăm dòng sai vào hệ thống chỉ trong vài giây."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này không bàn về chuyển đổi dữ liệu ban đầu, mà về việc nhập dữ liệu định kỳ: những nguyên tắc giúp mỗi lần nhập an toàn, kiểm tra được và lặp lại được, áp dụng cho bất kỳ màn hình nhập tệp nào."
+   },
+   {
+    "type": "h2",
+    "text": "Nhập tốt và nhập rủi ro khác nhau ở đâu"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "import-compare",
+     "kind": "compare",
+     "title": "Hai cách nhập cùng một tệp sản phẩm",
+     "caption": "Cùng một tệp, nhưng quy trình bên phải phát hiện lỗi trước khi ghi và không để lại dữ liệu dở dang.",
+     "alt": "So sánh hai cột: nhập rủi ro dùng tệp tự tạo, tên thay mã, ghi từng dòng và sửa tay sau; nhập an toàn dùng tệp mẫu, mã, kiểm tra trước, nhập trọn gói và lưu tệp.",
+     "left": {
+      "title": "Nhập rủi ro",
+      "items": [
+       "Tệp tự tạo, cột đặt tên tùy ý",
+       "Ghi tên phân khu, tên loại sản phẩm",
+       "Ghi ngay, lỗi dòng nào bỏ dòng đó",
+       "Phát hiện sai sau vài ngày, sửa tay"
+      ]
+     },
+     "right": {
+      "title": "Nhập an toàn",
+      "items": [
+       "Tải tệp mẫu từ hệ thống",
+       "Ghi mã phân khu, mã loại sản phẩm",
+       "Kiểm tra toàn bộ tệp, chưa lưu gì",
+       "Hết lỗi mới nhập, tất cả hoặc không"
+      ]
+     }
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Chuẩn bị tệp"
+   },
+   {
+    "type": "h3",
+    "text": "1. Luôn bắt đầu từ tệp mẫu của hệ thống"
+   },
+   {
+    "type": "p",
+    "text": "Tệp mẫu có đúng tiêu đề cột và thứ tự cột mà màn hình nhập mong đợi. Tải lại tệp mẫu mỗi lần nhập, vì sau mỗi phiên bản phần mềm có thể thêm cột mới. Không tái sử dụng tệp của dự án trước rồi xóa dữ liệu cũ."
+   },
+   {
+    "type": "h3",
+    "text": "2. Dùng mã, không dùng tên"
+   },
+   {
+    "type": "p",
+    "text": "Tên phân khu, tên loại sản phẩm, tên dự án có thể trùng hoặc gõ khác nhau một dấu cách. Mã thì duy nhất và không đổi. Tệp nhập nên tham chiếu danh mục bằng mã; nếu cần dễ đọc, thêm một cột tên chỉ để tham khảo và không dùng cột đó để đối chiếu."
+   },
+   {
+    "type": "h3",
+    "text": "3. Đúng kiểu dữ liệu và giá trị cho phép"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Diện tích, số tiền là số; chấp nhận dấu phẩy thập phân nhưng không có chữ “m²” hay “đ” trong ô.",
+     "Ngày theo một định dạng thống nhất, ví dụ ngày/tháng/năm; tránh ô ngày bị Excel tự đổi sang số.",
+     "Giá trị liệt kê dùng đúng mã cho phép, ví dụ hướng N, S, E, W, NE, NW, SE, SW; cơ sở tính giá NET, GROSS, LAND, FLOOR, LUMPSUM.",
+     "Không gộp ô, không để dòng trống ở giữa, không công thức tham chiếu sang trang khác."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "4. Lưu đúng định dạng và mã hóa ký tự"
+   },
+   {
+    "type": "p",
+    "text": "Với CSV, lưu bằng mã hóa UTF-8 để tiếng Việt không bị lỗi font. Với XLSX, chỉ để dữ liệu ở trang đầu tiên. Tôn trọng giới hạn số dòng và dung lượng của màn hình nhập; tệp lớn hơn nên chia theo phân khu hoặc tòa."
+   },
+   {
+    "type": "h2",
+    "text": "Kiểm tra trước, ghi sau"
+   },
+   {
+    "type": "h3",
+    "text": "5. Chạy kiểm tra trên toàn bộ tệp"
+   },
+   {
+    "type": "p",
+    "text": "Một màn hình nhập tốt kiểm tra từng dòng theo đúng quy tắc như khi nhập tay: mã tham chiếu tồn tại, mã mới không trùng trong hệ thống và trong chính tệp, diện tích khớp cơ sở tính giá. Ở bước này chưa có gì được lưu. Sửa tệp gốc, không sửa trên màn hình, rồi kiểm tra lại cho đến khi không còn dòng lỗi."
+   },
+   {
+    "type": "h3",
+    "text": "6. Nhập trọn gói: tất cả hoặc không"
+   },
+   {
+    "type": "p",
+    "text": "Khi bấm nhập, hoặc mọi dòng được tạo, hoặc không dòng nào được tạo. Cách “dòng nào đúng thì nhập” nghe tiện nhưng để lại dữ liệu dở dang: nửa tòa có trong hệ thống, nửa còn lại nằm trong tệp, và không ai chắc dòng nào đã vào."
+   },
+   {
+    "type": "h3",
+    "text": "7. Nhập chỉ để thêm mới"
+   },
+   {
+    "type": "p",
+    "text": "Dùng tệp để sửa hàng loạt bản ghi đang có rất nguy hiểm, nhất là với sản phẩm đã có giao dịch. Nguyên tắc an toàn: tệp chỉ thêm bản ghi mới; sửa bản ghi cũ trên màn hình chi tiết, có kiểm tra ràng buộc và lịch sử."
+   },
+   {
+    "type": "h2",
+    "text": "Quyền, vết và trách nhiệm"
+   },
+   {
+    "type": "h3",
+    "text": "8. Giới hạn người được nhập"
+   },
+   {
+    "type": "p",
+    "text": "Quyền nhập hàng loạt là quyền nhạy cảm, chỉ cấp cho vài người được đào tạo. Người chuẩn bị tệp và người bấm nhập nên khác nhau với dữ liệu quan trọng như chỉ tiêu kinh doanh, và dữ liệu đó còn phải qua phê duyệt sau khi nhập."
+   },
+   {
+    "type": "h3",
+    "text": "9. Lưu tệp đã nhập làm bằng chứng"
+   },
+   {
+    "type": "p",
+    "text": "Lưu tệp đã nhập thành công kèm ngày, người nhập và số dòng vào thư mục dự án. Khi có câu hỏi “con số này từ đâu ra”, tệp gốc và nhật ký hệ thống là câu trả lời."
+   },
+   {
+    "type": "h2",
+    "text": "Ai làm gì trong một lần nhập"
+   },
+   {
+    "type": "p",
+    "text": "Với những lần nhập có ảnh hưởng lớn, như danh sách sản phẩm của cả một tòa trước ngày lập bảng giá, nên phân vai rõ ràng thay vì để một người làm từ đầu đến cuối."
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Bộ phận sở hữu dữ liệu, ví dụ ban quản lý dự án, chuẩn bị tệp từ tệp mẫu và ký xác nhận số dòng, tổng diện tích.",
+     "Người được cấp quyền nhập chạy bước kiểm tra, gửi lại danh sách lỗi cho bộ phận sở hữu để sửa trên tệp gốc.",
+     "Khi tệp sạch, người nhập thực hiện nhập và đối chiếu số bản ghi được tạo với số dòng đã xác nhận.",
+     "Bộ phận sở hữu kiểm tra ngẫu nhiên một số căn trên màn hình bảng hàng: phân khu, loại, diện tích, hướng.",
+     "Tệp và biên bản đối chiếu được lưu vào thư mục dự án."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Quy trình này mất thêm vài giờ nhưng tránh được tình huống phát hiện sai diện tích khi bảng giá đã duyệt và khách đã nhận báo giá."
+   },
+   {
+    "type": "h2",
+    "text": "Những lần nhập thường gặp trong năm"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Sản phẩm của phân khu hoặc tòa mới trước khi lập bảng giá.",
+     "Kế hoạch chỉ tiêu kinh doanh năm, theo dự án và kỳ.",
+     "Lịch dòng tiền theo kịch bản cho phương án đầu tư.",
+     "Sao kê ngân hàng để đối chiếu thu chi.",
+     "Cập nhật danh mục dùng chung khi có thay đổi hành chính, do đơn vị vận hành thực hiện."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ nhập Excel, CSV như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Nhập sản phẩm từ tệp CSV hoặc XLSX có tệp mẫu, tối đa 2.000 dòng và 5 MB mỗi tệp; bấm Kiểm tra để xem lỗi từng dòng khi chưa lưu gì, rồi Tạo sản phẩm: mọi dòng được tạo cùng lúc, có lỗi thì không dòng nào được tạo.",
+     "Tệp nhập sản phẩm chỉ thêm mới; căn đã có mã thì báo lỗi, sửa căn cũ ở chi tiết sản phẩm. Quyền nhập là quyền nhạy cảm riêng.",
+     "Kế hoạch chỉ tiêu nhập từ Excel hoặc CSV (dự án theo mã), sau đó trình duyệt bởi người khác người lập.",
+     "Lịch dòng tiền phương án đầu tư nhập từ Excel theo kịch bản cơ sở, lạc quan, bi quan; sao kê ngân hàng nhập CSV hoặc XLSX có chống trùng dòng.",
+     "Danh mục đơn vị hành chính nhập có bước kiểm tra và xem trước thay đổi, chỉ đơn vị vận hành hệ thống được thực hiện."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Có thể dùng tệp nhập để cập nhật giá hoặc diện tích hàng loạt không?",
+    "a": "Không nên. Tệp nhập sản phẩm chỉ thêm mới. Giá được quản lý qua phiên bản bảng giá có duyệt; diện tích sửa trên chi tiết sản phẩm, và bị chặn khi căn đang có giao dịch."
+   },
+   {
+    "q": "Tệp có vài dòng lỗi thì có nhập phần đúng trước được không?",
+    "a": "Không. Nhập trọn gói giúp tránh dữ liệu dở dang. Sửa các dòng lỗi trong tệp gốc, kiểm tra lại rồi nhập một lần."
+   },
+   {
+    "q": "Tiếng Việt bị lỗi khi nhập CSV thì làm sao?",
+    "a": "Lưu tệp CSV với mã hóa UTF-8, hoặc dùng định dạng XLSX. Tải tệp mẫu từ hệ thống để có sẵn tiêu đề đúng."
+   }
+  ]
+ },
+ "en": {
+  "slug": "excel-import-best-practices-real-estate",
+  "title": "Importing Excel data into your management system: 9 safe rules",
+  "description": "Rules for routine Excel and CSV imports into real estate software: system templates, codes not names, data types, validation first, all-or-nothing and records.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Migrating legacy data happens once. After go-live, real estate companies still import from Excel all the time: the units of a new tower, the year's sales targets, the cash flow schedule of an investment case. Each import can put hundreds of wrong rows into the system in seconds."
+   },
+   {
+    "type": "p",
+    "text": "This article is not about the initial migration but about routine imports, and the rules that make each one safe, checkable and repeatable on any import screen."
+   },
+   {
+    "type": "h2",
+    "text": "What separates a safe import from a risky one"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "import-compare",
+     "kind": "compare",
+     "title": "Two ways to import the same unit file",
+     "caption": "Same file, but the process on the right catches errors before writing and never leaves half-imported data.",
+     "alt": "Two columns: a risky import with a home-made file, names instead of codes, row-by-row writes and manual fixes; a safe import with the system template, codes, validation first, all-or-nothing and the file kept.",
+     "left": {
+      "title": "Risky import",
+      "items": [
+       "Home-made file, ad-hoc column names",
+       "Sub-division and type names typed in",
+       "Writes at once, failed rows dropped",
+       "Errors found days later, fixed by hand"
+      ]
+     },
+     "right": {
+      "title": "Safe import",
+      "items": [
+       "Template downloaded from the system",
+       "Sub-division and type codes",
+       "Whole file validated, nothing saved yet",
+       "Import only when clean, all or nothing"
+      ]
+     }
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Preparing the file"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Always start from the system's template and download it fresh each time, since new versions may add columns.",
+     "Use codes, not names. Names can collide or differ by a space; codes are unique and permanent. Add a name column for readability only, never for matching.",
+     "Respect data types and allowed values: numbers without units, one date format, enumerations such as orientation N, S, E, W, NE, NW, SE, SW or pricing basis NET, GROSS, LAND, FLOOR, LUMPSUM; no merged cells, blank rows or cross-sheet formulas.",
+     "Save in the right format: UTF-8 for CSV so Vietnamese text survives, data on the first sheet for XLSX, and split files that exceed the row or size limit."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Validate first, write later"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Rule 5: Validate the whole file against the same rules as manual entry: referenced codes exist, new codes are unique in the system and the file, areas fit the pricing basis. Nothing is saved yet; fix the source file and validate again until clean.",
+     "Rule 6: Import all or nothing. Either every row is created or none is. “Import the good rows” leaves half a tower in the system and nobody sure which rows made it.",
+     "Rule 7: Import to add, not to update. Bulk-editing existing records by file is dangerous, especially units with deals. Edit existing records on their detail screen, with checks and history."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Permissions, evidence and responsibility"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Rule 8: Limit who can import. Bulk import is a sensitive permission for a few trained people; for important data such as sales targets, the preparer and importer should differ and the data should still be approved afterwards.",
+     "Rule 9: Keep the imported file as evidence, with date, importer and row count, so “where did this number come from” always has an answer."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Who does what in a major import"
+   },
+   {
+    "type": "p",
+    "text": "For high-impact imports, such as every unit of a tower before pricing, split the roles. The data owner, for example project management, prepares the file from the template and signs off the row count and total area. The person holding import permission runs validation and returns errors to the owner, who fixes the source file. Once clean, the importer imports and compares records created with the confirmed row count; the owner then spot-checks units on the inventory grid. It takes a few extra hours and avoids discovering wrong areas after the price list is approved and buyers have quotes."
+   },
+   {
+    "type": "h2",
+    "text": "Typical imports during the year"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Units of a new sub-division or tower before pricing.",
+     "The annual sales target plan by project and period.",
+     "Scenario cash flow schedules for an investment case.",
+     "Bank statements for reconciliation.",
+     "Shared reference catalogues after administrative changes, done by the system operator."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports Excel and CSV imports"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Unit import from CSV or XLSX with a template, up to 2,000 rows and 5 MB per file; Validate shows row errors without saving, then Create units writes every row together or none at all.",
+     "The unit import only adds; existing unit codes are rejected and edited on the unit detail screen. Import is a separate sensitive permission.",
+     "Target plans import from Excel or CSV (projects by code) and are then submitted for approval by someone other than the preparer.",
+     "Investment cash flow schedules import from Excel per base, optimistic and pessimistic scenario; bank statements import as CSV or XLSX with duplicate-line protection.",
+     "The administrative unit catalogue import has a validation and preview step and is reserved for the system operator."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can we use an import file to update prices or areas in bulk?",
+    "a": "Better not. The unit import only adds records. Prices are managed through approved price list versions; areas are edited on the unit and locked while a deal is active."
+   },
+   {
+    "q": "If a few rows fail, can we import the good ones first?",
+    "a": "No. All-or-nothing prevents half-imported data. Fix the failing rows in the source file, validate again and import once."
+   },
+   {
+    "q": "Vietnamese characters break when importing CSV. What now?",
+    "a": "Save the CSV as UTF-8, or use XLSX. Download the system template so headers are already correct."
+   }
+  ]
+ }
+}

@@ -1,0 +1,350 @@
+{
+  "key": "proptech-trends-vietnam",
+  "published": "2026-11-04",
+  "topic": "real-estate-technology",
+  "cover": "home",
+  "modules": [
+    "analytics",
+    "crm",
+    "portals"
+  ],
+  "related": [
+    "digital-transformation-real-estate",
+    "ai-in-real-estate-business",
+    "choosing-real-estate-software"
+  ],
+  "vi": {
+    "slug": "xu-huong-proptech-viet-nam",
+    "title": "Xu hướng proptech tại Việt Nam: doanh nghiệp cần chuẩn bị gì",
+    "description": "Bảy xu hướng proptech tác động đến chủ đầu tư và sàn tại Việt Nam: dữ liệu một nguồn, tuân thủ cấu hình được, AI có kiểm soát, cổng khách hàng, đối soát.",
+    "category": "Công nghệ bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Proptech, công nghệ cho ngành bất động sản, thường được nhắc đến qua các sàn rao tin, ứng dụng xem nhà ảo hay bản đồ quy hoạch trực tuyến. Đó là phần hướng ra thị trường. Với chủ đầu tư và doanh nghiệp phân phối, phần quan trọng hơn lại nằm bên trong: cách quản lý bảng hàng, hợp đồng, dòng tiền, pháp lý và dữ liệu khách hàng. Khung pháp lý mới, yêu cầu minh bạch và sự xuất hiện của AI tạo sinh đang thay đổi phần này nhanh hơn nhiều doanh nghiệp nghĩ."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết tổng hợp bảy xu hướng proptech có tác động trực tiếp đến vận hành doanh nghiệp bất động sản Việt Nam, cùng câu hỏi nên đặt ra khi lựa chọn giải pháp. Chúng tôi không đưa ra số liệu thị trường; mục tiêu là giúp doanh nghiệp tự đánh giá mức độ sẵn sàng của mình."
+      },
+      {
+        "type": "h2",
+        "text": "Nhóm xu hướng về dữ liệu và tuân thủ"
+      },
+      {
+        "type": "h3",
+        "text": "1. Từ bảng tính rời rạc sang một nguồn dữ liệu"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều doanh nghiệp vẫn quản lý bảng hàng bằng Excel, thu tiền bằng phần mềm kế toán và khách hàng bằng CRM riêng. Khi số dự án và số đại lý tăng, chi phí đối chiếu giữa các nguồn vượt quá chi phí đầu tư một hệ thống chung. Xu hướng rõ nhất là chuyển sang nền tảng quản trị chuyên ngành, nơi căn hộ, giao dịch, hợp đồng và khoản thu là các bản ghi liên kết với nhau thay vì các dòng trong nhiều tệp."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "proptech-stack",
+          "kind": "stack",
+          "title": "Các lớp công nghệ của doanh nghiệp bất động sản",
+          "caption": "Lớp trên chỉ phát huy giá trị khi lớp dưới vững: AI và phân tích cần dữ liệu vận hành sạch và quy tắc kiểm soát rõ ràng.",
+          "alt": "Sơ đồ năm lớp xếp chồng: dữ liệu vận hành, quy tắc và kiểm soát, cổng kết nối khách hàng và đại lý, phân tích và báo cáo, trợ lý AI.",
+          "layers": [
+            {
+              "label": "Trợ lý AI",
+              "detail": "Hỏi đáp số liệu, soạn nháp, luôn có người duyệt"
+            },
+            {
+              "label": "Phân tích và báo cáo",
+              "detail": "KPI thống nhất, dashboard theo quyền"
+            },
+            {
+              "label": "Cổng kết nối",
+              "detail": "Khách hàng, đại lý, nhà cung cấp, API đối tác"
+            },
+            {
+              "label": "Quy tắc và kiểm soát",
+              "detail": "Trần thu tiền, cổng mở bán, phê duyệt"
+            },
+            {
+              "label": "Dữ liệu vận hành",
+              "detail": "Bảng hàng, hợp đồng, thu tiền một nguồn"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "2. Tuân thủ trở thành tính năng cấu hình được"
+      },
+      {
+        "type": "p",
+        "text": "Luật Kinh doanh bất động sản 2023 đặt ra điều kiện đưa nhà ở hình thành trong tương lai vào kinh doanh, giới hạn tiền đặt cọc và tỷ lệ thu trước bàn giao, yêu cầu thanh toán qua tổ chức tín dụng và công khai thông tin. Doanh nghiệp không thể kiểm tra các điều kiện này bằng trí nhớ của nhân viên. Xu hướng là đưa chúng thành quy tắc trong hệ thống: cổng mở bán gắn với hồ sơ pháp lý đã xác minh, lịch thanh toán được kiểm tra với trần thu tiền ngay khi thiết kế."
+      },
+      {
+        "type": "p",
+        "text": "Điều quan trọng là quy tắc phải do doanh nghiệp khai báo, có căn cứ, người duyệt và ngày hiệu lực, vì văn bản hướng dẫn có thể thay đổi. Một phần mềm cài sẵn con số mặc định dễ tạo cảm giác an toàn giả."
+      },
+      {
+        "type": "h3",
+        "text": "3. Bảo vệ dữ liệu cá nhân được đặt lên hàng đầu"
+      },
+      {
+        "type": "p",
+        "text": "Luật Bảo vệ dữ liệu cá nhân năm 2025 và các văn bản hướng dẫn đặt ra nghĩa vụ rõ ràng hơn về sự đồng ý, mục đích xử lý và quyền của chủ thể dữ liệu. Với ngành bất động sản, nơi dữ liệu khách hàng đi qua nhiều sàn và đại lý, điều này đòi hỏi mã hóa thông tin nhạy cảm, phân quyền xem theo vai trò, ghi nhật ký truy cập và lưu sự đồng ý theo từng mục đích, chẳng hạn chỉ gửi tin nhắn cho khách đã đồng ý."
+      },
+      {
+        "type": "h2",
+        "text": "Nhóm xu hướng về AI và trải nghiệm"
+      },
+      {
+        "type": "h3",
+        "text": "4. AI tạo sinh, nhưng có kiểm soát"
+      },
+      {
+        "type": "p",
+        "text": "Trợ lý AI có thể trả lời bằng ngôn ngữ tự nhiên những câu hỏi như còn bao nhiêu căn trống ở phân khu B hay khoản nào sắp quá hạn trong tuần tới, và soạn nháp tin nhắn chăm sóc khách hàng. Rủi ro nằm ở con số bịa và quyền truy cập. Xu hướng đúng hướng là AI chỉ đọc dữ liệu trong quyền của người hỏi, hiển thị nguồn, kiểm tra nguồn gốc con số và không tự duyệt bất cứ giao dịch nào."
+      },
+      {
+        "type": "h3",
+        "text": "5. Cổng khách hàng và đại lý minh bạch"
+      },
+      {
+        "type": "p",
+        "text": "Khách hàng muốn tự xem lịch thanh toán, khoản đã nộp và lịch bàn giao thay vì gọi điện hỏi. Đại lý muốn xem giỏ hàng được phân và bảng kê hoa hồng của mình. Cổng tự phục vụ giảm tải cho phòng chăm sóc khách hàng và giảm tranh chấp, với điều kiện dữ liệu trên cổng lấy trực tiếp từ hệ thống vận hành chứ không phải bản sao cập nhật thủ công."
+      },
+      {
+        "type": "h2",
+        "text": "Nhóm xu hướng về thanh toán và hạ tầng"
+      },
+      {
+        "type": "h3",
+        "text": "6. Thanh toán không tiền mặt và đối soát"
+      },
+      {
+        "type": "p",
+        "text": "Yêu cầu thanh toán qua tài khoản tại tổ chức tín dụng cùng với sự phổ biến của chuyển khoản khiến bài toán chuyển từ quầy thu tiền sang đối soát. Trên thị trường có nhiều giải pháp thanh toán trực tuyến và kết nối ngân hàng; dù chọn cách nào, doanh nghiệp vẫn cần quy trình xác nhận khoản thu bởi người thứ hai và phân bổ đúng đợt thanh toán."
+      },
+      {
+        "type": "h3",
+        "text": "7. Dữ liệu danh mục và hạ tầng thay đổi"
+      },
+      {
+        "type": "p",
+        "text": "Việc sắp xếp lại đơn vị hành chính năm 2025 cho thấy dữ liệu danh mục cũng cần phiên bản theo ngày hiệu lực, để hợp đồng cũ vẫn giữ địa chỉ đúng tại thời điểm ký. Song song, doanh nghiệp cân nhắc giữa cloud và triển khai trên máy chủ riêng dựa trên yêu cầu về dữ liệu, năng lực đội IT và chi phí. Khi đánh giá giải pháp, nên hỏi:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dữ liệu được lưu ở đâu và ai vận hành, sao lưu?",
+          "Quy tắc pháp lý và kế toán do ai khai báo, có phiên bản không?",
+          "AI truy cập dữ liệu dưới quyền của ai, có nhật ký không?",
+          "Dữ liệu trên cổng khách hàng có lấy trực tiếp từ hệ thống vận hành không?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore đáp ứng các xu hướng này ra sao"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Một nguồn dữ liệu từ dự án, bảng hàng, giữ chỗ, hợp đồng đến thu tiền, bàn giao và sổ cái.",
+          "Quy tắc nghiệp vụ do doanh nghiệp khai báo và duyệt; cổng mở bán bốn mức; kiểm tra trần thu tiền trên lịch thanh toán.",
+          "Thông tin cá nhân khách hàng được mã hóa, xem đầy đủ cần quyền và lý do; đồng ý xử lý dữ liệu theo mục đích.",
+          "Trợ lý AI chỉ đọc và gợi ý, tắt theo mặc định, có kiểm tra nguồn gốc con số; soạn nháp có người dùng tự gửi.",
+          "Cổng khách hàng, đại lý và nhà cung cấp; nhập sao kê ngân hàng có gợi ý khớp; danh mục đơn vị hành chính có phiên bản; triển khai cloud hoặc trên máy chủ của doanh nghiệp."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "LandCore hiện chưa có thanh toán trực tuyến hay kết nối API ngân hàng, chữ ký số, bản đồ quy hoạch tương tác và ứng dụng di động native; giao diện web dùng được trên điện thoại qua trình duyệt."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Proptech có phải chỉ dành cho sàn giao dịch và rao vặt?",
+        "a": "Không. Phần proptech có tác động lớn với chủ đầu tư là công nghệ vận hành bên trong: bảng hàng, hợp đồng, thu tiền, pháp lý, dữ liệu khách hàng và báo cáo."
+      },
+      {
+        "q": "Doanh nghiệp nhỏ có nên đầu tư AI ngay không?",
+        "a": "Nên chuẩn hóa dữ liệu vận hành trước. AI chỉ trả lời đúng khi dữ liệu nguồn đúng và phân quyền rõ ràng; bật AI cho một nhóm nhỏ với câu hỏi chỉ đọc là bước khởi đầu an toàn."
+      },
+      {
+        "q": "Có nên để phần mềm cài sẵn các tỷ lệ pháp lý như trần đặt cọc?",
+        "a": "Tốt hơn là doanh nghiệp tự khai báo quy tắc có căn cứ, người duyệt và ngày hiệu lực, vì văn bản hướng dẫn có thể thay đổi và cách áp dụng cần pháp chế xác nhận."
+      },
+      {
+        "q": "LandCore có hỗ trợ thanh toán trực tuyến không?",
+        "a": "Chưa. LandCore ghi nhận phiếu thu chuyển khoản, tiền mặt hoặc POS với người thứ hai xác nhận, và nhập sao kê ngân hàng dạng CSV hoặc XLSX để gợi ý khớp."
+      }
+    ]
+  },
+  "en": {
+    "slug": "proptech-trends-vietnam",
+    "title": "Proptech trends in Vietnam: what real estate firms should prepare",
+    "description": "Seven proptech trends for Vietnamese developers and agencies: one data source, configurable compliance, governed AI, customer portals and bank reconciliation.",
+    "category": "Real Estate Technology",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Proptech, technology for real estate, is often associated with listing portals, virtual tours or online zoning maps. That is the market-facing side. For developers and distributors, the more important part is internal: how inventory, contracts, cash, legal documents and customer data are managed. New legislation, transparency expectations and generative AI are changing this side faster than many companies expect."
+      },
+      {
+        "type": "p",
+        "text": "This article outlines seven proptech trends that directly affect how Vietnamese real estate businesses operate, with questions to ask when choosing a solution. We do not quote market statistics; the aim is to help companies assess their own readiness."
+      },
+      {
+        "type": "h2",
+        "text": "Data and compliance trends"
+      },
+      {
+        "type": "h3",
+        "text": "1. From scattered spreadsheets to one data source"
+      },
+      {
+        "type": "p",
+        "text": "Many companies still run inventory in Excel, collections in accounting software and customers in a separate CRM. As projects and agencies multiply, the cost of reconciling these sources exceeds the cost of a shared system. The clearest trend is a move to industry-specific management platforms where units, transactions, contracts and receipts are linked records rather than rows across many files."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "proptech-stack",
+          "kind": "stack",
+          "title": "The technology layers of a real estate business",
+          "caption": "Upper layers only pay off when the lower ones are solid: AI and analytics need clean operational data and explicit control rules.",
+          "alt": "Five stacked layers: operational data, rules and controls, connected portals for customers and agencies, analytics and reporting, AI assistant.",
+          "layers": [
+            {
+              "label": "AI assistant",
+              "detail": "Answers on data, drafts, always human-approved"
+            },
+            {
+              "label": "Analytics and reporting",
+              "detail": "Shared KPIs, access-aware dashboards"
+            },
+            {
+              "label": "Connected portals",
+              "detail": "Customers, agencies, suppliers, partner API"
+            },
+            {
+              "label": "Rules and controls",
+              "detail": "Payment caps, sales gate, approvals"
+            },
+            {
+              "label": "Operational data",
+              "detail": "Inventory, contracts, collections in one source"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "2. Compliance becomes configurable"
+      },
+      {
+        "type": "p",
+        "text": "Vietnam’s 2023 Law on Real Estate Business sets conditions for selling off-plan housing, caps deposits and pre-handover collections, requires payment through credit institutions and mandates information disclosure. These cannot be checked from staff memory. The trend is to turn them into system rules: a sales gate tied to verified legal documents, and payment schedules checked against collection caps as they are designed."
+      },
+      {
+        "type": "p",
+        "text": "Crucially, the company should define these rules with a legal basis, an approver and an effective date, because implementing guidance can change. Software that hard-codes default figures easily creates false comfort."
+      },
+      {
+        "type": "h3",
+        "text": "3. Personal data protection moves to the front"
+      },
+      {
+        "type": "p",
+        "text": "The 2025 Personal Data Protection Law and its guidance set clearer obligations on consent, processing purposes and data-subject rights. In real estate, where customer data passes through many agencies, this means encrypting sensitive fields, role-based viewing, access logs and consent recorded per purpose, such as messaging only customers who agreed."
+      },
+      {
+        "type": "h2",
+        "text": "AI and experience trends"
+      },
+      {
+        "type": "h3",
+        "text": "4. Generative AI, with guardrails"
+      },
+      {
+        "type": "p",
+        "text": "An AI assistant can answer plain-language questions like how many units remain in zone B or which instalments fall due next week, and draft customer-care replies. The risks are invented figures and access. The right direction is AI that reads only data within the asker’s permissions, shows sources, checks where numbers come from and never approves anything."
+      },
+      {
+        "type": "h3",
+        "text": "5. Transparent customer and agency portals"
+      },
+      {
+        "type": "p",
+        "text": "Buyers want to see their payment schedule, amounts paid and handover dates without calling. Agencies want to see their allocated inventory and commission statements. Self-service portals reduce load on customer care and disputes, provided the data comes straight from the operational system rather than a manually updated copy."
+      },
+      {
+        "type": "h2",
+        "text": "Payment and infrastructure trends"
+      },
+      {
+        "type": "h3",
+        "text": "6. Cashless payment and reconciliation"
+      },
+      {
+        "type": "p",
+        "text": "Payment through bank accounts, together with the spread of transfers, shifts the problem from the cashier desk to reconciliation. The market offers online payment and bank connectivity options; whichever you choose, you still need receipts confirmed by a second person and allocated to the right instalment."
+      },
+      {
+        "type": "h3",
+        "text": "7. Changing reference data and infrastructure"
+      },
+      {
+        "type": "p",
+        "text": "The 2025 reorganisation of administrative units showed that reference data also needs versions by effective date, so older contracts keep the address that was correct when signed. Meanwhile, companies weigh cloud against their own servers based on data requirements, IT capability and cost. When assessing a solution, ask:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Where is data stored, and who operates and backs it up?",
+          "Who defines legal and accounting rules, and are they versioned?",
+          "Under whose permissions does AI read data, and is it logged?",
+          "Does the customer portal read directly from the operational system?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore addresses these trends"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "One data source from projects and inventory to holds, contracts, collections, handover and the ledger.",
+          "Business rules defined and approved by the company; a four-level sales gate; collection caps checked on payment schedules.",
+          "Encrypted customer personal data, full view only with permission and a reason; consent recorded by purpose.",
+          "A read-and-suggest AI assistant, off by default, with number grounding checks; drafts that users send themselves.",
+          "Customer, agency and supplier portals; bank statement import with suggested matches; versioned administrative units; deployment in the cloud or on the company’s own servers."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "LandCore does not yet offer online payment or bank API connectivity, e-signature, interactive zoning maps or native mobile apps; the web interface works on phones through the browser."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is proptech only for listing portals and marketplaces?",
+        "a": "No. For developers, the proptech with the biggest impact is internal operations technology: inventory, contracts, collections, legal, customer data and reporting."
+      },
+      {
+        "q": "Should a smaller company invest in AI now?",
+        "a": "Standardise operational data first. AI answers correctly only when source data is right and access is clear; enabling it for a small group with read-only questions is a safe start."
+      },
+      {
+        "q": "Should software hard-code legal ratios such as deposit caps?",
+        "a": "It is better for the company to define rules with a legal basis, an approver and an effective date, because guidance can change and its application needs legal sign-off."
+      },
+      {
+        "q": "Does LandCore support online payment?",
+        "a": "Not yet. LandCore records bank transfer, cash or card-terminal receipts confirmed by a second person, and imports CSV or XLSX bank statements to suggest matches."
+      }
+    ]
+  }
+}

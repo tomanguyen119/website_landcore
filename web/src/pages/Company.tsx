@@ -7,11 +7,13 @@ import { site } from '../config/site';
 import { shotFiles, type ShotId } from '../content/shots';
 import { ArrowLink, Chip, Container, Eyebrow, LinkButton, Section, SectionHead, StatusBadge } from '../components/ui';
 import { PageHero } from '../components/PageHero';
-import { Gallery, ShotFrame, useLightbox } from '../components/Shot';
+import { FeatureGallery, ShotFrame, useLightbox } from '../components/Shot';
+import { AerialScene, BrandPanel } from '../components/brandVisuals';
+import { MobileShowcase } from '../components/MobileShowcase';
 import { CtaBand } from '../components/CtaBand';
 import { FeatureIcon } from '../components/icons';
 import { LogoMark } from '../components/Logo';
-import { LandGrid, MasterPlanLines, ParcelBullet, ParcelModules } from '../components/motifs';
+import { LandGrid, MasterPlanLines, ParcelBullet } from '../components/motifs';
 import { stagger, useScrollReveal } from '../components/Reveal';
 
 const has = (id: ShotId) => id in shotFiles;
@@ -71,7 +73,7 @@ export function Platform({ page }: { page: PageDef }) {
               <LandGrid className="pointer-events-none absolute inset-0 -z-10 opacity-70" cell={32} highlights={false} />
               <MasterPlanLines className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-60" />
               <LogoMark className="h-16 w-auto" />
-              <p className="mt-5 font-sora text-[28px] font-semibold tracking-[0.18em] text-white" lang="en">{p.core}</p>
+              <p className="mt-5 font-sora text-[30px] font-semibold tracking-tight text-white" lang="en">{p.core}</p>
               <p className="mt-1 font-sora text-[10.5px] font-semibold uppercase tracking-[0.28em] text-gold-300" lang="en">{p.coreSub}</p>
               <ul className="mt-6 flex flex-wrap justify-center gap-2">
                 {p.layers.map(l => <li key={l.key}><Chip light>{l.title}</Chip></li>)}
@@ -99,7 +101,7 @@ export function Platform({ page }: { page: PageDef }) {
           <div className="on-dark relative isolate mb-5 flex flex-col items-center overflow-hidden rounded-2xl bg-navy-deep p-8 text-center text-white">
             <LandGrid className="pointer-events-none absolute inset-0 -z-10 opacity-70" cell={32} highlights={false} />
             <LogoMark className="h-12 w-auto" />
-            <p className="mt-4 font-sora text-[22px] font-semibold tracking-[0.18em]" lang="en">{p.core}</p>
+            <p className="mt-4 font-sora text-[24px] font-semibold tracking-tight" lang="en">{p.core}</p>
             <p className="mt-1 font-sora text-[10px] font-semibold uppercase tracking-[0.26em] text-gold-300" lang="en">{p.coreSub}</p>
           </div>
           <ol className="grid gap-3 sm:grid-cols-2">
@@ -115,7 +117,8 @@ export function Platform({ page }: { page: PageDef }) {
       </Section>
 
       {/* Data / AI / security layers */}
-      <Section tone="navy" labelledBy="h-layers">
+      <Section tone="navy" labelledBy="h-layers" className="relative">
+        <AerialScene animate tilt="left" className="absolute -right-[15%] -top-[10%] -z-10 hidden h-[80%] w-[70%] opacity-60 lg:block" />
         <div data-reveal=""><SectionHead eyebrow={p.layersEyebrow} title={p.layersTitle} id="h-layers" light /></div>
         <ol className="grid gap-5 lg:grid-cols-3">
           {p.layers.map((l, i) => {
@@ -168,9 +171,11 @@ export function Platform({ page }: { page: PageDef }) {
       {tour.length > 0 && (
         <Section tone="offwhite" labelledBy="h-tour">
           <div data-reveal=""><SectionHead eyebrow={p.tourEyebrow} title={p.tourTitle} lead={c.ui.solution.galleryNote} id="h-tour" /></div>
-          <Gallery ids={tour} />
+          <FeatureGallery ids={tour} />
         </Section>
       )}
+
+      <MobileShowcase id="h-platform-mobile" />
 
       <CtaBand />
     </>
@@ -186,7 +191,7 @@ export function About({ page }: { page: PageDef }) {
   return (
     <>
       <PageHero trail={trailFor(page, locale)} eyebrow={a.eyebrow} title={a.title} lead={a.lead}
-        aside={<div className="relative hidden lg:block" aria-hidden="true"><ParcelModules animate className="mx-auto w-full max-w-[560px]" /></div>} />
+        aside={<BrandPanel kind="aerial" animate className="hidden aspect-[4/3] lg:block" />} />
 
       <Section labelledBy="h-mission">
         <h2 id="h-mission" className="sr-only">{a.missionEyebrow} · {a.visionEyebrow}</h2>

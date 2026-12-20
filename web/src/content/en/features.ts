@@ -106,7 +106,7 @@ export const features: Record<FeatureKey, FeatureContent> & typeof viFeatures = 
     metaTitle: 'Real Estate Inventory Management Software – Unit Grid | LandCore',
     metaDescription: 'Real-time real estate inventory management: unit grid per project, seven-dimension unit status, bulk unit import, and a land parcel register with two-person legal verification.',
     eyebrow: 'LandCore Inventory',
-    heroTitle: 'Inventory you can trust – because unit status is only written by the right business process.',
+    heroTitle: 'Inventory you can trust – status written only by the right process.',
     heroLead: 'Each unit carries seven independent status dimensions: sales, payment, construction, handover, legal, occupancy and warranty. Holds, deposits, contract signing, collections and handover update them automatically – nobody edits a spreadsheet by hand.',
     highlights: ['Colour-coded unit grid, zone × type summary', 'Seven status dimensions, append-only history', 'Land parcels verified by a second person'],
     overview: [
@@ -296,7 +296,7 @@ export const features: Record<FeatureKey, FeatureContent> & typeof viFeatures = 
     metaTitle: 'Real Estate Pricing & Sales Policy Management | LandCore',
     metaDescription: 'LandCore Pricing: versioned price lists with effective dates, discount policies, stackable promotions with caps, payment methods checked against legal collection limits, and approved pricing formulas.',
     eyebrow: 'LandCore Pricing',
-    heroTitle: 'Prices, discounts and payment schedules – calculated once, explainable every time.',
+    heroTitle: 'Prices calculated once, explainable every time.',
     heroLead: 'Price lists are versioned with effective dates, policies and promotions are approved, payment methods are checked against legal collection caps. Each quotation stores the formula, inputs and every calculation step for later reconciliation.',
     highlights: ['Versioned price lists, approved and activated by date', 'Stackable promotions with total cap, quota and budget', 'Versioned pricing formulas with simulation and snapshots'],
     overview: [
@@ -619,7 +619,7 @@ export const features: Record<FeatureKey, FeatureContent> & typeof viFeatures = 
     metaTitle: 'Real Estate Contract Management Software – SPA | LandCore',
     metaDescription: 'LandCore Contracts drafts sale and purchase agreements from deposited deals, runs consistency checks, legal review and approval, records two-person signing, handles addenda and generates .docx documents.',
     eyebrow: 'LandCore Contracts',
-    heroTitle: 'Sale and purchase agreements generated from deal data – no retyping, no mismatched figures.',
+    heroTitle: 'Agreements generated from deal data – no retyping, no mismatches.',
     heroLead: 'Value, buyers and payment schedule come from the accepted quotation; the system runs 10 consistency checks before legal review and approval. Signing is recorded by one person and confirmed by a second.',
     highlights: ['SPA drafted from a deposited transaction', '10 consistency checks + legal review + approval', '.docx generation from Word templates, amounts in words'],
     overview: [
@@ -682,7 +682,7 @@ export const features: Record<FeatureKey, FeatureContent> & typeof viFeatures = 
     metaTitle: 'Real Estate Collections & Receivables Management | LandCore',
     metaDescription: 'LandCore Finance: receipts confirmed by two people, instalment allocation, receivables and ageing, SMS/Zalo reminders, late-payment penalties, payables, cash books, bank statement matching and cash flow.',
     eyebrow: 'LandCore Finance',
-    heroTitle: 'Every incoming and outgoing payment has a recorder, a confirmer and the right instalment.',
+    heroTitle: 'Every payment in or out has a recorder and a confirmer.',
     heroLead: 'Receipts are recorded by one person and confirmed by another; money is allocated to instalments by your approved rules; receivables, ageing, reminders and late penalties run on the same data – and payments out are controlled the same way.',
     highlights: ['Two-person receipts, rule-based allocation', 'SMS / Zalo reminders, capped late penalties', 'Payables, payment vouchers, cash book, statement matching'],
     overview: [
@@ -998,7 +998,7 @@ export const features: Record<FeatureKey, FeatureContent> & typeof viFeatures = 
     metaTitle: 'Real Estate BI Dashboards & Reporting Software | LandCore',
     metaDescription: 'LandCore Analytics: executive dashboard with inventory, sales, collections and handover KPIs; dynamic dashboards, self-service Report Studio, plan vs actual, Excel export and scheduled email reports.',
     eyebrow: 'LandCore Analytics',
-    heroTitle: 'Management looks at the same number – by the same definition, within the right permissions.',
+    heroTitle: 'Management sees one number – one definition, the right permissions.',
     heroLead: 'KPIs are defined in the system: stock, hold → deposit, signed sales, cash collected, overdue debt, handover. Everyone can build dashboards and reports, but figures always follow the viewer’s permissions and scope.',
     highlights: ['22 standard KPIs: inventory, sales, CRM, collections, handover', 'Dynamic dashboards, 4 templates, role-based sharing', 'Report Studio with 16 datasets, Excel export, email schedules'],
     overview: [

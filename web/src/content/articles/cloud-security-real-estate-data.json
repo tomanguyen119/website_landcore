@@ -1,0 +1,354 @@
+{
+ "key": "cloud-security-real-estate-data",
+ "published": "2026-06-03",
+ "topic": "real-estate-technology",
+ "cover": "security",
+ "modules": [
+  "administration",
+  "documents",
+  "crm"
+ ],
+ "related": [
+  "personal-data-protection-real-estate",
+  "two-factor-authentication-enterprise",
+  "audit-trail-real-estate"
+ ],
+ "vi": {
+  "slug": "bao-mat-du-lieu-bat-dong-san-tren-dam-may",
+  "title": "Bảo mật dữ liệu bất động sản trên đám mây: ai chịu trách nhiệm gì",
+  "description": "Đưa ERP bất động sản lên máy chủ đám mây: phân chia trách nhiệm bảo mật, mạng, mã hóa, bí mật, quét tệp, nhật ký và kiểm thử xâm nhập trước khi chạy thật.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Khi chủ đầu tư chuyển hệ thống quản trị từ máy chủ đặt tại văn phòng lên máy chủ đám mây, câu hỏi đầu tiên của ban điều hành thường là: “Dữ liệu khách hàng, bảng giá, công nợ của chúng ta có an toàn không?”. Câu trả lời thật không nằm ở việc chọn nhà cung cấp hạ tầng lớn hay nhỏ, mà ở chỗ doanh nghiệp có hiểu rõ phần việc nào do nhà cung cấp hạ tầng lo, phần nào do phần mềm lo và phần nào vẫn thuộc về chính mình hay không."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này đi qua mô hình trách nhiệm chia sẻ áp dụng cho một hệ thống ERP bất động sản, các lớp bảo vệ cần có từ mạng đến dữ liệu, và danh sách việc phải làm trước khi đưa người dùng thật vào hệ thống. Nội dung áp dụng cho cả máy chủ đám mây công cộng, đám mây riêng của tập đoàn lẫn máy chủ đặt tại trung tâm dữ liệu trong nước."
+   },
+   {
+    "type": "h2",
+    "text": "Mô hình trách nhiệm chia sẻ"
+   },
+   {
+    "type": "p",
+    "text": "Không có nhà cung cấp hạ tầng nào chịu trách nhiệm cho toàn bộ an toàn dữ liệu của khách thuê. Họ bảo vệ trung tâm dữ liệu, phần cứng và lớp ảo hóa. Từ hệ điều hành trở lên là phần của bên vận hành ứng dụng, và quyết định ai được xem dữ liệu nào luôn là trách nhiệm của doanh nghiệp."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "shared-responsibility",
+     "kind": "stack",
+     "title": "Bốn lớp trách nhiệm khi chạy ERP trên đám mây",
+     "caption": "Lớp dưới cùng do nhà cung cấp hạ tầng lo; càng lên trên, phần việc càng thuộc về doanh nghiệp và đơn vị vận hành ứng dụng.",
+     "alt": "Sơ đồ bốn lớp xếp chồng: hạ tầng vật lý do nhà cung cấp đám mây, máy chủ và mạng do đơn vị vận hành, ứng dụng do nhà cung cấp phần mềm, dữ liệu và quyền truy cập do doanh nghiệp.",
+     "layers": [
+      {
+       "label": "Dữ liệu và quyền truy cập",
+       "detail": "Doanh nghiệp: ai được xem gì, ai duyệt, rà soát quyền"
+      },
+      {
+       "label": "Ứng dụng",
+       "detail": "Phần mềm: phân quyền, mã hóa trường nhạy cảm, nhật ký"
+      },
+      {
+       "label": "Máy chủ, mạng, sao lưu",
+       "detail": "Đơn vị vận hành: vá lỗi, tường lửa, chứng chỉ, backup"
+      },
+      {
+       "label": "Hạ tầng vật lý",
+       "detail": "Nhà cung cấp đám mây: trung tâm dữ liệu, phần cứng"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Điểm hay bị bỏ sót là lớp giữa: máy chủ, mạng và sao lưu. Nhiều doanh nghiệp thuê máy chủ ảo, cài phần mềm rồi để nguyên cấu hình mặc định, không ai được giao nhiệm vụ cập nhật bản vá hay theo dõi chứng chỉ hết hạn. Trước khi ký hợp đồng, hãy ghi rõ tên người hoặc đơn vị chịu trách nhiệm cho từng lớp."
+   },
+   {
+    "type": "h2",
+    "text": "Lớp mạng: chỉ mở đúng một cửa"
+   },
+   {
+    "type": "p",
+    "text": "Một hệ thống ERP gồm nhiều thành phần: máy chủ web, dịch vụ ứng dụng, cơ sở dữ liệu, kho tệp, máy quét virus, công cụ giám sát. Nguyên tắc an toàn là chỉ thành phần web được nhận kết nối từ Internet; mọi thành phần còn lại nằm trong mạng nội bộ."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Chỉ mở cổng 80 và 443 ra Internet; cổng quản trị máy chủ chỉ cho địa chỉ IP của bộ phận CNTT.",
+     "Cơ sở dữ liệu, kho tệp và công cụ giám sát không bao giờ có địa chỉ công khai.",
+     "Bắt buộc HTTPS với TLS 1.2 trở lên, bật HSTS, chuyển mọi truy cập HTTP sang HTTPS.",
+     "Giới hạn tần suất đăng nhập theo địa chỉ IP để chống dò mật khẩu.",
+     "Các trang kỹ thuật như tài liệu API, bảng điều khiển hàng đợi, chỉ số giám sát không truy cập được từ bên ngoài."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Lớp ứng dụng: quyền, phiên và tệp tải lên"
+   },
+   {
+    "type": "p",
+    "text": "Tường lửa tốt không cứu được một ứng dụng kiểm tra quyền lỏng lẻo. Với dữ liệu bất động sản, ba điểm cần kiểm tra kỹ nhất là kiểm soát truy cập phía máy chủ, quản lý phiên đăng nhập và xử lý tệp tải lên."
+   },
+   {
+    "type": "h3",
+    "text": "Kiểm soát truy cập phía máy chủ"
+   },
+   {
+    "type": "p",
+    "text": "Ẩn nút trên giao diện không phải là phân quyền. Mọi lệnh gọi phải được máy chủ kiểm tra lại quyền và phạm vi dữ liệu, mặc định là từ chối. Thử nghiệm đơn giản: lấy mã một bản ghi của pháp nhân khác rồi gọi trực tiếp, hệ thống phải trả về “không tìm thấy”, không phải dữ liệu."
+   },
+   {
+    "type": "h3",
+    "text": "Phiên đăng nhập và xác thực hai lớp"
+   },
+   {
+    "type": "p",
+    "text": "Mã truy cập nên có thời hạn ngắn, mã làm mới được xoay vòng và thu hồi ngay khi tài khoản bị khóa hoặc đổi mật khẩu. Vai trò có quyền trọng yếu như kế toán, người duyệt, quản trị nên bắt buộc xác thực hai lớp; thao tác nhạy cảm yêu cầu xác thực lại."
+   },
+   {
+    "type": "h3",
+    "text": "Tệp tải lên"
+   },
+   {
+    "type": "p",
+    "text": "Hồ sơ pháp lý, bản scan giấy tờ tùy thân, biên bản bàn giao đều là tệp do người dùng tải lên. Hệ thống cần kiểm tra loại tệp theo nội dung thật, không chỉ theo đuôi tệp; quét mã độc trước khi lưu; lưu ngoài thư mục web; và chỉ cho tải về qua đường dẫn có chữ ký, hết hạn sau vài phút."
+   },
+   {
+    "type": "h2",
+    "text": "Lớp dữ liệu: mã hóa, bí mật và nhật ký"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mã hóa các trường thông tin cá nhân nhạy cảm ngay trong cơ sở dữ liệu, để bản sao lưu bị lộ cũng không đọc được.",
+     "Khóa mã hóa, mật khẩu cơ sở dữ liệu, khóa ký phiên đăng nhập chỉ nằm trong biến môi trường hoặc kho bí mật, không bao giờ nằm trong mã nguồn hay ảnh chụp tài liệu.",
+     "Tách tài khoản cơ sở dữ liệu theo vai trò: tài khoản chạy ứng dụng không có quyền sửa cấu trúc bảng; tài khoản sao lưu không đọc dữ liệu nghiệp vụ.",
+     "Nhật ký ứng dụng chỉ ghi mã định danh, không ghi số điện thoại, giấy tờ tùy thân hay mật khẩu.",
+     "Nhật ký kiểm toán nghiệp vụ chỉ ghi thêm, không ai sửa hay xóa được."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Vận hành: vá lỗi, giám sát, kiểm thử"
+   },
+   {
+    "type": "p",
+    "text": "An ninh không phải trạng thái đạt được một lần. Doanh nghiệp cần một lịch vận hành cụ thể: cập nhật bản vá hệ điều hành và ảnh container hằng tháng, quét lỗ hổng thư viện trong quy trình phát hành, theo dõi chứng chỉ HTTPS trước khi hết hạn, cảnh báo khi tỷ lệ lỗi tăng hoặc khi có nhiều lượt đăng nhập sai."
+   },
+   {
+    "type": "p",
+    "text": "Trước khi đưa vào sử dụng chính thức, nên thuê đơn vị độc lập kiểm thử xâm nhập trên bản sao môi trường thật với dữ liệu giả, và lặp lại sau mỗi thay đổi lớn về xác thực hoặc phân quyền. Kết quả mức nghiêm trọng và cao phải được xử lý trước ngày chạy thật."
+   },
+   {
+    "type": "h2",
+    "text": "Danh sách kiểm tra trước khi chạy thật"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Có văn bản phân công trách nhiệm cho từng lớp: hạ tầng, máy chủ, ứng dụng, dữ liệu.",
+     "Chỉ cổng web mở ra Internet; HTTPS và các header bảo mật đã kiểm tra.",
+     "Bí mật đã sinh mới, lưu trong kho bí mật và có bản sao trong két, tách khỏi bản sao lưu dữ liệu.",
+     "Vai trò trọng yếu bắt buộc xác thực hai lớp; có ít nhất hai quản trị viên.",
+     "Sao lưu tự động đã chạy và đã diễn tập khôi phục thành công ít nhất một lần.",
+     "Đã kiểm thử xâm nhập và xử lý các phát hiện nghiêm trọng.",
+     "Có quy trình xử lý sự cố, gồm thông báo khi lộ dữ liệu cá nhân theo quy định hiện hành."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore được thiết kế cho mô hình này như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Triển khai bằng Docker trên máy chủ Linux (đám mây hoặc tại chỗ) hoặc Windows Server với IIS và SQL Server; chỉ Nginx mở cổng ra ngoài, các thành phần khác ở mạng nội bộ.",
+     "Container chạy không quyền root, hệ thống tệp chỉ đọc; HTTPS TLS 1.2/1.3, HSTS, CSP chặt; giới hạn tần suất ở cả Nginx và ứng dụng.",
+     "Dữ liệu được cách ly theo doanh nghiệp và pháp nhân bằng row-level security; thông tin cá nhân khách hàng mã hóa AES-GCM, tra trùng bằng giá trị băm.",
+     "Xác thực hai lớp TOTP bắt buộc theo vai trò, xác thực lại cho thao tác trọng yếu, nhật ký kiểm toán chỉ ghi thêm.",
+     "Tệp tải lên được kiểm tra loại theo nội dung, quét virus bằng ClamAV, tải về qua đường dẫn có chữ ký thời hạn ngắn.",
+     "Tài liệu vận hành có sẵn runbook sao lưu, khôi phục, xoay khóa và danh mục kiểm thử xâm nhập theo OWASP ASVS để đơn vị pentest đối chiếu. LandCore không tuyên bố chứng nhận ISO 27001 hay SOC 2."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Đưa dữ liệu lên đám mây có kém an toàn hơn đặt máy chủ tại văn phòng không?",
+    "a": "Không nhất thiết. Trung tâm dữ liệu chuyên nghiệp thường có bảo vệ vật lý và điện tốt hơn phòng máy văn phòng. Rủi ro chính nằm ở cấu hình, quản lý bí mật và phân quyền, những việc doanh nghiệp vẫn phải làm dù đặt máy chủ ở đâu."
+   },
+   {
+    "q": "Ai nên giữ khóa mã hóa dữ liệu khách hàng?",
+    "a": "Bộ phận được doanh nghiệp giao quản lý bí mật, lưu trong kho bí mật và có bản sao trong két, tách khỏi bản sao lưu dữ liệu. Mất khóa đồng nghĩa với mất khả năng đọc dữ liệu cá nhân đã mã hóa."
+   },
+   {
+    "q": "Có cần kiểm thử xâm nhập nếu phần mềm đã có tài liệu bảo mật?",
+    "a": "Có. Tài liệu mô tả thiết kế; kiểm thử xâm nhập xác nhận cấu hình thực tế của chính môi trường doanh nghiệp, nơi thường phát sinh lỗ hổng do cài đặt."
+   },
+   {
+    "q": "LandCore có hỗ trợ triển khai tại chỗ không?",
+    "a": "Có. LandCore chạy được bằng Docker trên máy chủ Linux hoặc trên Windows Server với IIS và SQL Server, đặt tại trung tâm dữ liệu hoặc phòng máy của doanh nghiệp."
+   }
+  ]
+ },
+ "en": {
+  "slug": "cloud-security-real-estate-data",
+  "title": "Cloud security for real estate data: who is responsible for what",
+  "description": "Moving a real estate ERP to a cloud server: shared responsibility, network, encryption, secrets, file scanning, logging and penetration testing before go-live.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "When a developer moves its management system from a server in the office to a cloud server, the board usually asks one question first: is our customer data, pricing and receivables information safe? The honest answer has little to do with whether the infrastructure provider is large or small. It depends on whether the company clearly understands which work the provider does, which work the software does and which work still belongs to the company itself."
+   },
+   {
+    "type": "p",
+    "text": "This article covers the shared responsibility model for a real estate ERP, the protection layers from network to data, and the checklist to complete before real users are allowed in. It applies equally to public cloud, a group's private cloud and servers in a domestic data centre."
+   },
+   {
+    "type": "h2",
+    "text": "The shared responsibility model"
+   },
+   {
+    "type": "p",
+    "text": "No infrastructure provider is responsible for all of a tenant's data security. They protect the data centre, the hardware and the virtualisation layer. From the operating system upwards the work belongs to whoever runs the application, and deciding who may see which data is always the company's responsibility."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "shared-responsibility",
+     "kind": "stack",
+     "title": "Four layers of responsibility when running an ERP in the cloud",
+     "caption": "The bottom layer is the infrastructure provider's; the higher you go, the more the work belongs to the company and the team operating the application.",
+     "alt": "Stack of four layers: physical infrastructure by the cloud provider, servers and network by the operations team, application by the software vendor, data and access by the company.",
+     "layers": [
+      {
+       "label": "Data and access",
+       "detail": "Company: who sees what, who approves, access reviews"
+      },
+      {
+       "label": "Application",
+       "detail": "Software: permissions, field encryption, audit log"
+      },
+      {
+       "label": "Servers, network, backups",
+       "detail": "Operations: patching, firewall, certificates, backups"
+      },
+      {
+       "label": "Physical infrastructure",
+       "detail": "Cloud provider: data centre, hardware"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "The layer most often forgotten is the middle one. Many companies rent a virtual server, install the software and leave the defaults in place, with nobody assigned to apply patches or watch certificate expiry. Before signing, name the person or team responsible for each layer."
+   },
+   {
+    "type": "h2",
+    "text": "Network: open exactly one door"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Open only ports 80 and 443 to the Internet; server administration only from IT's IP addresses.",
+     "The database, file store and monitoring tools never get a public address.",
+     "Enforce HTTPS with TLS 1.2 or later, enable HSTS and redirect all HTTP traffic.",
+     "Rate-limit sign-in attempts per IP address to slow password guessing.",
+     "Keep technical pages such as API documentation, job dashboards and metrics unreachable from outside."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Application: permissions, sessions and uploads"
+   },
+   {
+    "type": "p",
+    "text": "A good firewall cannot save an application with loose permission checks. Hiding a button is not access control: every call must be checked again on the server, deny by default. A simple test is to take the id of a record in another legal entity and call it directly; the system must answer “not found”, not return data."
+   },
+   {
+    "type": "p",
+    "text": "Access tokens should be short-lived, refresh tokens rotated and revoked as soon as an account is locked or its password changes. Roles with critical permissions should require two-factor authentication, and sensitive actions should ask the user to re-authenticate. Uploaded files such as legal documents and ID scans need content-based type checks, malware scanning, storage outside the web root and download links that are signed and expire within minutes."
+   },
+   {
+    "type": "h2",
+    "text": "Data: encryption, secrets and logs"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Encrypt sensitive personal fields inside the database so a leaked backup is still unreadable.",
+     "Keep encryption keys, database passwords and token signing keys in environment variables or a secret store, never in source code.",
+     "Separate database logins: the runtime login cannot change the schema; the backup login cannot read business data.",
+     "Application logs record ids only, never phone numbers, ID numbers or passwords.",
+     "The business audit trail is append-only."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Operations: patching, monitoring, testing"
+   },
+   {
+    "type": "p",
+    "text": "Security is not a state you reach once. Patch the operating system and container images monthly, scan dependencies in the release pipeline, track certificate expiry, and alert on rising error rates or bursts of failed sign-ins. Before go-live, have an independent firm run a penetration test against a copy of the real environment with dummy data, and repeat it after any major change to authentication or permissions."
+   },
+   {
+    "type": "h2",
+    "text": "Go-live checklist"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Written responsibility for each layer: infrastructure, servers, application, data.",
+     "Only the web entry point is exposed; HTTPS and security headers verified.",
+     "Secrets freshly generated, stored in a secret store with a sealed copy kept apart from data backups.",
+     "Critical roles require 2FA; at least two administrators exist.",
+     "Automatic backups running and at least one successful restore drill.",
+     "Penetration test done and critical findings fixed.",
+     "An incident procedure, including personal-data breach notification under current regulations."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore is built for this model"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Deploys with Docker on Linux (cloud or on-premises) or on Windows Server with IIS and SQL Server; only Nginx is exposed.",
+     "Containers run as non-root with read-only file systems; TLS 1.2/1.3, HSTS, strict CSP and two-level rate limiting.",
+     "Row-level security isolates data by company and legal entity; customer PII is encrypted with AES-GCM and matched through hashed lookups.",
+     "TOTP two-factor authentication enforced by role, step-up for critical actions and an append-only audit trail.",
+     "Uploads are type-checked by content, scanned with ClamAV and downloaded through short-lived signed links.",
+     "Operations documentation includes backup, restore, key rotation and an OWASP ASVS checklist for pen testers. LandCore does not claim ISO 27001 or SOC 2 certification."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is the cloud less safe than a server in our office?",
+    "a": "Not necessarily. A professional data centre usually has better physical and power protection than an office server room. The main risks are configuration, secret management and permissions, which the company must handle wherever the server sits."
+   },
+   {
+    "q": "Who should hold the key that encrypts customer data?",
+    "a": "The team the company assigns to manage secrets, in a secret store with a sealed copy kept separately from data backups. Losing the key means losing the ability to read encrypted personal data."
+   },
+   {
+    "q": "Do we need a penetration test if the vendor has security documentation?",
+    "a": "Yes. Documentation describes the design; a penetration test verifies the actual configuration of your own environment, where installation mistakes usually appear."
+   },
+   {
+    "q": "Can LandCore be deployed on-premises?",
+    "a": "Yes. It runs with Docker on Linux servers or on Windows Server with IIS and SQL Server, in your data centre or server room."
+   }
+  ]
+ }
+}

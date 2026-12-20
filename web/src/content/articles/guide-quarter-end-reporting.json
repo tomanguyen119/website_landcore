@@ -1,0 +1,397 @@
+{
+ "key": "guide-quarter-end-reporting",
+ "published": "2026-12-04",
+ "topic": "guides",
+ "cover": "reportStudio",
+ "modules": [
+  "analytics",
+  "finance",
+  "accounting"
+ ],
+ "related": [
+  "self-service-report-studio",
+  "executive-dashboard-real-estate",
+  "receivables-aging-real-estate"
+ ],
+ "vi": {
+  "slug": "huong-dan-lap-bao-cao-cuoi-quy",
+  "title": "Hướng dẫn lập báo cáo quản trị cuối quý cho doanh nghiệp BĐS",
+  "description": "Quy trình lập báo cáo quản trị cuối quý: chốt kỳ, đối chiếu thu tiền và công nợ, so với kế hoạch và ngân sách, dựng báo cáo tự thiết kế, giải trình, phát hành.",
+  "category": "Hướng dẫn thực hành",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Báo cáo cuối quý là lúc ban điều hành nhìn lại cả ba tháng thay vì từng tháng riêng lẻ: kinh doanh có theo kịp kế hoạch năm, tiền có về đúng tiến độ, chi phí dự án có nằm trong ngân sách. Nếu mỗi phòng tự lấy số theo cách riêng, cuộc họp quý sẽ dành phần lớn thời gian để giải thích vì sao các con số không khớp nhau."
+   },
+   {
+    "type": "p",
+    "text": "Hướng dẫn này mô tả cách lập bộ báo cáo quản trị nội bộ cuối quý trong khoảng mười ngày làm việc đầu quý sau. Bộ báo cáo này phục vụ ban điều hành và hội đồng quản trị; báo cáo tài chính theo chuẩn mực kế toán và báo cáo thuế vẫn được lập trên phần mềm kế toán của doanh nghiệp."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "quarter-end-pack",
+     "kind": "matrix",
+     "title": "Bộ báo cáo cuối quý: nguồn số liệu và kiểm tra chéo",
+     "caption": "Mỗi phần của báo cáo có một nguồn số liệu chính, một người chịu trách nhiệm và một phép kiểm tra chéo trước khi gửi ban điều hành.",
+     "alt": "Bảng ma trận bốn phần của báo cáo cuối quý gồm kinh doanh, thu tiền và công nợ, ngân sách và dòng tiền, kế toán; mỗi phần có nguồn số liệu, người chịu trách nhiệm và phép kiểm tra chéo.",
+     "note": "Phân công minh họa, điều chỉnh theo cơ cấu doanh nghiệp",
+     "corner": "Phần \\ Thiết lập",
+     "columns": [
+      "Nguồn chính",
+      "Chịu trách nhiệm",
+      "Kiểm tra chéo"
+     ],
+     "rows": [
+      {
+       "label": "Kinh doanh",
+       "cells": [
+        "Kế hoạch, chỉ tiêu; bán hàng",
+        "Phòng kinh doanh",
+        "Hợp đồng đã ký trong quý"
+       ]
+      },
+      {
+       "label": "Thu tiền, công nợ",
+       "cells": [
+        "Phiếu thu, tuổi nợ",
+        "Kế toán thu",
+        "Sao kê ngân hàng"
+       ]
+      },
+      {
+       "label": "Ngân sách, dòng tiền",
+       "cells": [
+        "Ngân sách, cam kết, dòng tiền",
+        "Tài chính dự án",
+        "Đơn mua đã nhận hàng"
+       ]
+      },
+      {
+       "label": "Kế toán",
+       "cells": [
+        "Bảng cân đối thử",
+        "Kế toán tổng hợp",
+        "Kỳ đã khóa"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Bước 1: Thống nhất lịch và định nghĩa"
+   },
+   {
+    "type": "p",
+    "text": "Ngay từ tuần cuối của quý, người điều phối, thường là phòng tài chính hoặc văn phòng ban điều hành, gửi lịch lập báo cáo cho các phòng liên quan."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Ngày cắt số liệu: thường là ngày cuối quý; mọi giao dịch phát sinh sau đó thuộc quý sau.",
+     "Hạn khóa các kỳ kế toán của quý và hạn mỗi phòng hoàn tất phần của mình.",
+     "Định nghĩa chỉ số dùng chung: doanh số theo hợp đồng ký hay theo đặt cọc, tiền thu theo ngày phiếu thu được xác nhận, công nợ quá hạn tính từ ngày đến hạn của đợt.",
+     "Mẫu báo cáo: giữ nguyên cấu trúc của quý trước để so sánh được, chỉ bổ sung khi ban điều hành yêu cầu."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Bước 2: Hoàn tất và khóa số liệu nguồn"
+   },
+   {
+    "type": "p",
+    "text": "Báo cáo chỉ đáng tin khi dữ liệu nguồn đã hoàn tất. Đây là bước tốn nhiều công nhất nhưng không thể bỏ qua."
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Kế toán thu đối chiếu phiếu thu với sao kê ngân hàng đến hết ngày cuối quý, xác nhận các phiếu thu còn chờ theo nguyên tắc người thứ hai.",
+     "Kiểm tra phân bổ tiền vào các đợt thanh toán, xử lý các khoản chưa phân bổ trước khi xem tuổi nợ.",
+     "Kế toán tổng hợp ghi sổ hoặc trả lại toàn bộ bút toán đang chờ, rồi khóa kỳ kế toán của từng tháng trong quý. Kỳ đã khóa không mở lại được, nên chỉ khóa khi đã chắc chắn.",
+     "Phòng mua sắm cập nhật nhận hàng trên các đơn mua để phần cam kết và đã nhận phản ánh đúng thực tế."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Bước 3: Dựng báo cáo từ Báo cáo tự thiết kế"
+   },
+   {
+    "type": "p",
+    "text": "Thay vì xuất dữ liệu thô rồi xử lý trên bảng tính mỗi quý, hãy dựng một lần các báo cáo đã lưu và dùng lại."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Kinh doanh: bộ dữ liệu bán hàng và hợp đồng, nhóm theo dự án và tháng, gộp ngày theo quý; xoay cột theo kênh bán nếu cần.",
+     "Thu tiền và công nợ: bộ dữ liệu phiếu thu và tuổi nợ phải thu, dùng nhóm tuổi nợ đã đặt sẵn để so được giữa các quý.",
+     "Ngân sách: bộ dữ liệu ngân sách và cam kết mua hàng theo mã chi phí.",
+     "Marketing và đại lý: phễu marketing, doanh số theo đại lý và hoa hồng nếu ban điều hành theo dõi các chỉ số này."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Mỗi báo cáo lưu với tên rõ ràng và chế độ chia sẻ phù hợp. Khi xuất ra Excel, tích xuất kèm mã nếu số liệu cần đối chiếu với phần mềm kế toán. Báo cáo giới hạn số dòng tối đa, nên với dữ liệu lớn hãy nhóm theo chiều phù hợp thay vì xuất chi tiết."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 4: So với kế hoạch, ngân sách và dòng tiền"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Đối chiếu kết quả kinh doanh với kế hoạch và chỉ tiêu năm đã được duyệt, tính lũy kế đến hết quý và phần còn lại cho các quý sau.",
+     "Xem bảng ngân sách so với cam kết mua hàng của từng dự án: mã chi phí nào đã vượt, đơn mua nào dùng mã chưa có ngân sách.",
+     "Xem dòng tiền dự kiến các tháng tới: thu dự kiến theo lịch thanh toán, chi đã cam kết, chênh lệch và lũy kế, kèm dòng quá hạn.",
+     "So sánh tiến độ bán và thu với giả định của phương án đầu tư nếu dự án có phân tích hiệu quả đầu tư."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Khi đọc các bảng so sánh, hãy tách chênh lệch do thời điểm khỏi chênh lệch thực chất. Một khoản thu dự kiến cuối quý nhưng về vào tuần đầu quý sau là chênh lệch thời điểm; một nhóm khách hàng liên tục quá hạn qua nhiều đợt là vấn đề cần hành động. Gắn nhãn rõ hai loại này giúp ban điều hành dồn thời gian vào đúng chỗ."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 5: Giải trình, duyệt và phát hành"
+   },
+   {
+    "type": "p",
+    "text": "Số liệu chỉ là nửa báo cáo. Nửa còn lại là giải trình: mỗi chênh lệch đáng kể so với kế hoạch cần một đoạn ngắn nêu nguyên nhân, tác động và hành động đề xuất. Người phụ trách từng phần viết giải trình, người điều phối tổng hợp và giám đốc tài chính rà lại trước khi gửi."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Gửi bộ báo cáo cho người dự họp trước ít nhất hai ngày làm việc.",
+     "Đặt lịch gửi tự động cho các báo cáo cần theo dõi thường xuyên; mỗi người nhận chỉ thấy số liệu trong phạm vi quyền của mình.",
+     "Lưu bản phát hành cùng ngày cắt số liệu vào thư viện tài liệu để quý sau so sánh và kiểm toán nội bộ tra cứu."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Những lỗi thường gặp"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Lấy số trước khi khóa kỳ, sau đó số liệu thay đổi và hai bản báo cáo cùng quý khác nhau.",
+     "Mỗi phòng dùng một định nghĩa doanh số khác nhau.",
+     "Dựng lại báo cáo từ đầu mỗi quý thay vì dùng báo cáo đã lưu.",
+     "Chỉ trình bày số liệu mà không có giải trình và đề xuất hành động."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ báo cáo cuối quý như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Báo cáo tự thiết kế trên nhiều bộ dữ liệu nghiệp vụ, gộp theo quý, xoay cột, xuất CSV hoặc Excel kèm mã và gửi email theo lịch.",
+     "Kế hoạch và chỉ tiêu có phiên bản, duyệt bốn mắt và so với thực tế; ngân sách so với cam kết; dòng tiền dự kiến theo tháng.",
+     "Khóa kỳ kế toán có xác thực lại; phiếu thu xác nhận bởi người thứ hai; tuổi nợ theo nhóm tự đặt.",
+     "Bảng điều hành và dashboard động lọc theo dự án, pháp nhân và kỳ, số liệu theo quyền người xem."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Báo cáo quản trị cuối quý có thay thế báo cáo tài chính không?",
+    "a": "Không. Đây là báo cáo nội bộ cho ban điều hành. Báo cáo tài chính theo chuẩn mực và báo cáo thuế vẫn lập trên phần mềm kế toán, có thể dùng dữ liệu xuất kèm mã để đối chiếu."
+   },
+   {
+    "q": "Nên khóa kỳ kế toán trước hay sau khi lập báo cáo?",
+    "a": "Trước. Lấy số sau khi khóa kỳ bảo đảm báo cáo không thay đổi về sau. Vì kỳ đã khóa không mở lại được, cần ghi sổ hoặc trả lại hết bút toán chờ trước khi khóa."
+   },
+   {
+    "q": "Mất bao lâu để lập báo cáo cuối quý?",
+    "a": "Khi báo cáo đã lưu sẵn và dữ liệu nguồn được cập nhật đều đặn, phần lớn thời gian dành cho đối chiếu và giải trình. Nhiều doanh nghiệp đặt mục tiêu phát hành trong khoảng mười ngày làm việc."
+   },
+   {
+    "q": "Ai nên chịu trách nhiệm tổng hợp?",
+    "a": "Một người điều phối duy nhất, thường thuộc phòng tài chính hoặc văn phòng ban điều hành, để có một đầu mối về lịch, định nghĩa và bản phát hành cuối."
+   }
+  ]
+ },
+ "en": {
+  "slug": "guide-quarter-end-reporting",
+  "title": "Guide: quarter-end management reporting for developers",
+  "description": "A quarter-end management reporting process: close periods, reconcile collections and receivables, compare to plan and budget, build reports and publish.",
+  "category": "Guides",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Quarter end is when management looks at three months together: is sales keeping up with the annual plan, is cash arriving on schedule, are project costs within budget? If each department pulls numbers its own way, the quarterly meeting is spent explaining why figures do not match."
+   },
+   {
+    "type": "p",
+    "text": "This guide describes how to produce an internal quarter-end management pack within roughly the first ten working days of the next quarter. Statutory financial statements and tax reports are still produced in the company's accounting software."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "quarter-end-pack",
+     "kind": "matrix",
+     "title": "Quarter-end pack: data sources and cross-checks",
+     "caption": "Each section of the pack has one primary source, one owner and one cross-check before it goes to management.",
+     "alt": "Matrix of the four sections of a quarter-end report: sales, collections and receivables, budget and cash flow, accounting; each with primary source, owner and cross-check.",
+     "note": "Illustrative ownership; adapt to your organisation",
+     "corner": "Section \\ Setting",
+     "columns": [
+      "Primary source",
+      "Owner",
+      "Cross-check"
+     ],
+     "rows": [
+      {
+       "label": "Sales",
+       "cells": [
+        "Targets; sales records",
+        "Sales team",
+        "Contracts signed in quarter"
+       ]
+      },
+      {
+       "label": "Collections",
+       "cells": [
+        "Receipts, aging",
+        "Collections accountant",
+        "Bank statements"
+       ]
+      },
+      {
+       "label": "Budget, cash flow",
+       "cells": [
+        "Budget, commitments, cash flow",
+        "Project finance",
+        "Goods received on orders"
+       ]
+      },
+      {
+       "label": "Accounting",
+       "cells": [
+        "Trial balance",
+        "Chief accountant",
+        "Locked periods"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Step 1: Agree the calendar and definitions"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Cut-off date, usually the last day of the quarter.",
+     "Deadlines for locking the quarter's accounting periods and for each department's section.",
+     "Shared definitions: sales by signed contract or by deposit, cash by confirmed receipt date, overdue from each instalment's due date.",
+     "The report template, kept stable so quarters can be compared."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "The coordinator, usually finance or the executive office, sends this calendar during the last week of the quarter so departments can plan their closing work around it."
+   },
+   {
+    "type": "h2",
+    "text": "Step 2: Complete and lock source data"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Collections reconciles receipts to bank statements up to quarter end and has pending receipts confirmed by a second person.",
+     "Allocation of cash to instalments is checked and unallocated amounts resolved before aging is reviewed.",
+     "The chief accountant posts or returns all pending journals, then locks each month of the quarter. Locked periods cannot be reopened, so lock only when certain.",
+     "Procurement records goods received so commitments and receipts are current."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Step 3: Build reports in Report Studio"
+   },
+   {
+    "type": "p",
+    "text": "Build saved reports once and reuse them: sales and contracts grouped by project and month and rolled up by quarter; receipts and receivables aging using the saved aging buckets; budget versus purchase commitments by cost code; and marketing funnel, agency sales and commissions where management tracks them. Export to Excel with codes when figures must be matched against the accounting software, and group large datasets rather than exporting detail beyond the row limit."
+   },
+   {
+    "type": "p",
+    "text": "Name each saved report clearly and share it with the people who need it. A stable set of saved reports means next quarter's pack starts from the same layouts, and differences between quarters reflect the business rather than changes in how the numbers were assembled."
+   },
+   {
+    "type": "h2",
+    "text": "Step 4: Compare with plan, budget and cash flow"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Results against the approved annual targets, year to date and remaining.",
+     "Budget against purchase commitments per project, flagging overruns and orders without a budgeted cost code.",
+     "Forecast cash flow for the coming months: expected receipts, committed spend, net and cumulative, plus overdue items.",
+     "Sales and collection pace against the investment case where one exists."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "When reading the comparisons, separate timing differences from real ones. A receipt expected at quarter end that arrives in the first week of the next quarter is timing; a group of customers overdue across several instalments is a problem that needs action. Labelling the two clearly lets management spend its time where it matters."
+   },
+   {
+    "type": "h2",
+    "text": "Step 5: Explain, review and publish"
+   },
+   {
+    "type": "p",
+    "text": "Numbers are half the pack. Every material variance needs a short explanation of cause, impact and proposed action, written by the section owner, consolidated by the coordinator and reviewed by the finance director. Circulate at least two working days before the meeting, schedule recurring reports by email with each recipient seeing only their own scope, and file the published version with its cut-off date in the document library."
+   },
+   {
+    "type": "h2",
+    "text": "Common mistakes"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Pulling numbers before periods are locked, so two versions of the same quarter differ.",
+     "Departments using different definitions of sales.",
+     "Rebuilding reports from scratch each quarter.",
+     "Presenting numbers without explanations or actions."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports quarter-end reporting"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Report Studio across business datasets with quarterly roll-ups, pivots, CSV or Excel export with codes and scheduled email.",
+     "Versioned, four-eyes approved targets with plan versus actual; budget versus commitments; monthly cash-flow forecast.",
+     "Period locking with re-authentication, second-person receipt confirmation and configurable aging buckets.",
+     "Executive and dynamic dashboards filtered by project, legal entity and period, scoped to the viewer's permissions."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Does the management pack replace financial statements?",
+    "a": "No. It is an internal pack for management. Statutory statements and tax reports remain in the accounting software, which can be reconciled using exports with codes."
+   },
+   {
+    "q": "Lock periods before or after reporting?",
+    "a": "Before, so the pack does not change later. Since locked periods cannot be reopened, post or return all pending journals first."
+   },
+   {
+    "q": "How long does quarter-end reporting take?",
+    "a": "With saved reports and current source data, most of the time goes on reconciliation and commentary. Many companies aim to publish within about ten working days."
+   },
+   {
+    "q": "Who should coordinate?",
+    "a": "A single coordinator, usually in finance or the executive office, owning the calendar, definitions and the final published version."
+   }
+  ]
+ }
+}

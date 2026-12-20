@@ -1,12 +1,13 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Check, CircleDashed, Database, FolderKanban, GraduationCap, Layers, LifeBuoy, Minus, Plug, Server, Sparkles, Users, Wrench, type LucideIcon } from 'lucide-react';
+import { Check, ChevronDown, CircleDashed, Database, FolderKanban, GraduationCap, Layers, LifeBuoy, Minus, Plug, Server, Sparkles, Users, Wrench, type LucideIcon } from 'lucide-react';
 import type { FeatureKey, PageDef } from '../i18n/routes';
 import { useLocale } from '../i18n/context';
 import { trailFor } from '../seo/head';
 import { track } from '../lib/analytics';
-import { packageKeys, type Cell, type PackageKey, type ScopeNote } from '../content/pricing-keys';
+import { packageKeys, type Cell, type PackageContent, type PackageKey, type ScopeNote } from '../content/pricing-keys';
 import { PageHero } from '../components/PageHero';
-import { Container, LinkButton, Section, SectionHead } from '../components/ui';
+import { Container, Eyebrow, LinkButton, Section, SectionHead } from '../components/ui';
 import { PackageQuiz } from '../components/PackageQuiz';
 import { CallbackForm } from '../components/CallbackForm';
 
@@ -25,15 +26,117 @@ const matrix: Record<FeatureKey | 'ai', [Cell, Cell, Cell, Cell, Cell]> = {
   documents: [O, Y, Y, Y, Y], analytics: [Y, Y, Y, Y, Y], portals: [N, O, Y, Y, Y], administration: [Y, Y, Y, Y, Y], ai: [N, O, O, O, O],
 };
 
-function NoteBadge({ note, label }: { note: ScopeNote; label: string }) {
-  const cls = note === 'service' ? 'bg-cloud-100 text-ink-muted ring-line-strong' : 'bg-caution-50 text-caution-800 ring-caution-600/30';
+function NoteBadge({ note, label, dark = false }: { note: ScopeNote; label: string; dark?: boolean }) {
+  const cls = dark
+    ? (note === 'service' ? 'bg-white/5 text-white/75 ring-white/20' : 'bg-amber-300/10 text-amber-100 ring-amber-200/30')
+    : (note === 'service' ? 'bg-cloud-100 text-ink-muted ring-line-strong' : 'bg-caution-50 text-caution-800 ring-caution-600/30');
   return <span className={`ml-1.5 inline-flex shrink-0 items-center rounded-full px-2 py-0.5 align-middle text-[11.5px] font-semibold ring-1 ring-inset ${cls}`}>{label}</span>;
 }
 
 function CellMark({ cell, label }: { cell: Cell; label: string }) {
   if (cell === 'yes') return <><Check className="mx-auto h-5 w-5 text-navy" aria-hidden="true" /><span className="sr-only">{label}</span></>;
-  if (cell === 'option') return <span className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-gold-700"><CircleDashed className="h-4 w-4" aria-hidden="true" />{label}</span>;
+  if (cell === 'option') return <span className="inline-flex items-center gap-1 whitespace-nowrap text-[12.5px] font-semibold text-gold-700" title={label}><CircleDashed className="h-4 w-4" aria-hidden="true" /><span className="sr-only xl:not-sr-only">{label}</span></span>;
   return <><Minus className="mx-auto h-4 w-4 text-cloud-400" aria-hidden="true" /><span className="sr-only">{label}</span></>;
+}
+
+function PackageCard({ k, pk, dark = false, quoteUrl }: { k: PackageKey; pk: PackageContent; dark?: boolean; quoteUrl: string }) {
+  const { c } = useLocale();
+  const p = c.pricing;
+  const rec = !!pk.recommended;
+  return (
+    <article data-testid={`package-${k}`} aria-labelledby={`pk-${k}`}
+      className={`relative flex h-full flex-col rounded-2xl p-6 sm:p-7 ${dark ? 'on-dark bg-navy text-white ring-1 ring-white/10' : `bg-white shadow-card ${rec ? 'ring-2 ring-gold' : 'ring-1 ring-line'}`}`}>
+      {rec && <span className="absolute -top-3 left-6 rounded-full bg-gold px-3 py-1 text-[12px] font-semibold text-navy">{p.recommended}</span>}
+      <h3 id={`pk-${k}`} className={`font-display ${dark ? 'text-white' : 'text-navy'}`}>
+        <span className={`block text-[13px] font-medium ${dark ? 'text-white/60' : 'text-ink-soft'}`}>LandCore</span>
+        <span className="block text-[26px] font-semibold leading-tight tracking-[-0.02em]">{pk.name}</span>
+      </h3>
+      <p className={`mt-1.5 text-[14.5px] font-semibold leading-snug ${dark ? 'text-gold-300' : 'text-gold-700'}`}>{pk.tagline}</p>
+      <p className={`mt-4 text-[14.5px] leading-relaxed ${dark ? 'text-white/75' : 'text-ink-muted'}`}><span className={`font-semibold ${dark ? 'text-white' : 'text-ink'}`}>{p.audienceLabel}: </span>{pk.audience}</p>
+      <p className={`mt-5 border-t pt-4 font-display text-[17px] font-semibold ${dark ? 'border-white/10 text-white' : 'border-line text-navy'}`}>{p.priceLabel}</p>
+      {pk.includesPrev && <p className={`mt-5 text-[14px] font-semibold ${dark ? 'text-white' : 'text-ink'}`}>{pk.includesPrev}</p>}
+      <ul className={`${pk.includesPrev ? 'mt-3' : 'mt-5'} flex-1 space-y-2.5`}>
+        {pk.items.map(it => (
+          <li key={it.text} className={`flex gap-2.5 text-[14.5px] leading-snug ${dark ? 'text-white/85' : 'text-ink'}`}>
+            <Check className={`mt-0.5 h-4 w-4 shrink-0 ${dark ? 'text-gold-300' : 'text-gold-600'}`} aria-hidden="true" />
+            <span>{it.text}{it.note && it.note !== 'live' && <NoteBadge note={it.note} label={p.scopeNotes[it.note]} dark={dark} />}</span>
+          </li>
+        ))}
+      </ul>
+      <Link to={quoteUrl} onClick={() => track('click_pricing', { package: k, placement: 'pricing_card' })}
+        className={`mt-7 inline-flex min-h-[46px] items-center justify-center rounded-lg px-4 py-2 text-center text-[14.5px] font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${rec || dark ? 'bg-gold-sheen text-navy hover:brightness-[1.06]' : 'bg-navy text-white hover:bg-navy-800'}`}>
+        {pk.cta}
+      </Link>
+    </article>
+  );
+}
+
+/** Module × package matrix: full table from md, one package at a time on phones (no horizontal page scroll). */
+function Matrix() {
+  const { c, path } = useLocale();
+  const p = c.pricing;
+  const [pick, setPick] = useState<number>(Math.max(0, packageKeys.findIndex(k => p.packages[k].recommended)));
+  const rowLink = (row: FeatureKey | 'ai') => (row === 'ai' ? path('ai') : path(`feature:${row}`));
+  return (
+    <>
+      <div className="hidden min-w-0 max-w-full overflow-x-auto rounded-2xl bg-white shadow-card ring-1 ring-line md:block" role="region" aria-labelledby="h-compare" tabIndex={0}>
+        <table className="w-full min-w-[720px] border-collapse text-left text-[14.5px]">
+          <caption className="sr-only">{p.tableTitle}</caption>
+          <thead>
+            <tr className="bg-navy text-white">
+              <th scope="col" className="sticky left-0 z-10 bg-navy px-5 py-4 font-semibold">{p.tableModule}</th>
+              {packageKeys.map(k => <th key={k} scope="col" className={`px-3 py-4 text-center font-display text-[15px] font-semibold ${p.packages[k].recommended ? 'bg-navy-700 text-gold-300' : ''}`}>{p.packages[k].name}</th>)}
+            </tr>
+          </thead>
+          {p.tableGroups.map(g => (
+            <tbody key={g.title}>
+              <tr><th scope="colgroup" colSpan={packageKeys.length + 1} className="sticky left-0 bg-offwhite px-5 py-2.5 text-[13px] font-semibold text-gold-700">{g.title}</th></tr>
+              {g.rows.map(row => (
+                <tr key={row} className="border-t border-line transition-colors hover:bg-offwhite/60">
+                  <th scope="row" className="sticky left-0 z-10 bg-white px-5 py-3 font-medium text-ink">
+                    <Link to={rowLink(row)} className="hover:text-navy-600 hover:underline">{p.moduleNames[row]}</Link>
+                  </th>
+                  {matrix[row].map((cell, j) => (
+                    <td key={j} className={`px-3 py-3 text-center ${p.packages[packageKeys[j]].recommended ? 'bg-gold-50/70' : ''}`}><CellMark cell={cell} label={p.cells[cell]} /></td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          ))}
+        </table>
+      </div>
+
+      <div className="md:hidden">
+        <p className="mb-2 text-[13.5px] font-semibold text-ink-soft">{p.tablePick}</p>
+        <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]" role="group" aria-label={p.tablePick}>
+          {packageKeys.map((k, i) => (
+            <button key={k} type="button" aria-pressed={pick === i} onClick={() => setPick(i)}
+              className={`inline-flex h-10 shrink-0 items-center rounded-full px-4 text-[14px] font-semibold ring-1 ring-inset transition ${pick === i ? 'bg-navy text-white ring-navy' : 'bg-white text-ink-muted ring-line'}`}>{p.packages[k].name}</button>
+          ))}
+        </div>
+        <div className="mt-4 overflow-hidden rounded-2xl bg-white ring-1 ring-line" aria-live="polite">
+          {p.tableGroups.map(g => (
+            <div key={g.title}>
+              <p className="bg-offwhite px-4 py-2 text-[13px] font-semibold text-gold-700">{g.title}</p>
+              <ul className="divide-y divide-line">
+                {g.rows.map(row => {
+                  const cell = matrix[row][pick];
+                  return (
+                    <li key={row} className="flex items-center justify-between gap-3 px-4 py-3">
+                      <Link to={rowLink(row)} className={`text-[14.5px] ${cell === 'no' ? 'text-ink-soft' : 'font-medium text-ink'}`}>{p.moduleNames[row]}</Link>
+                      <span className="shrink-0 text-[13px]">{cell === 'option'
+                        ? <span className="inline-flex items-center gap-1 font-semibold text-gold-700"><CircleDashed className="h-4 w-4" aria-hidden="true" />{p.cells[cell]}</span>
+                        : <CellMark cell={cell} label={p.cells[cell]} />}</span>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  );
 }
 
 export function Pricing({ page }: { page: PageDef }) {
@@ -42,73 +145,48 @@ export function Pricing({ page }: { page: PageDef }) {
   const quoteUrl = (k?: PackageKey) => `${path('quote')}${k ? `?plan=${k}` : '?source=pricing'}`;
   const contactUrl = `${path('contact')}?source=pricing`;
   const demoUrl = `${path('demo')}?source=pricing`;
+  const main: PackageKey[] = ['starter', 'business', 'professional'];
+  const large: PackageKey[] = ['enterprise', 'onpremise'];
 
   return (
     <>
       <PageHero trail={trailFor(page, locale)} eyebrow={p.eyebrow} title={p.title} lead={p.lead}>
-        <ul className="mt-6 flex flex-wrap gap-2">
+        <ul className="mt-7 flex flex-wrap gap-2">
           {p.heroPoints.map(h => (
-            <li key={h} className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-[14px] font-medium text-ink ring-1 ring-line">
-              <Check className="h-4 w-4 text-gold-600" aria-hidden="true" />{h}
+            <li key={h} className="inline-flex items-center gap-1.5 rounded-full bg-white/[0.08] px-3.5 py-1.5 text-[14px] font-medium text-white ring-1 ring-inset ring-white/15">
+              <Check className="h-4 w-4 text-gold-300" aria-hidden="true" />{h}
             </li>
           ))}
         </ul>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <LinkButton to={quoteUrl()} variant="accent" size="lg" event="click_pricing" arrow>{p.ctaQuote}</LinkButton>
-          <LinkButton to={demoUrl} variant="outline" size="lg" event="click_demo">{p.ctaDemo}</LinkButton>
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <LinkButton to={quoteUrl()} variant="primary" size="lg" event="click_pricing" arrow>{p.ctaQuote}</LinkButton>
+          <LinkButton to={demoUrl} variant="white" size="lg" event="click_demo">{c.ui.cta.demo}</LinkButton>
         </div>
       </PageHero>
 
-      <Section tone="canvas" labelledBy="h-packages">
+      <Section tone="offwhite" labelledBy="h-packages">
         <SectionHead eyebrow={p.packagesEyebrow} title={p.packagesTitle} lead={p.packagesLead} id="h-packages" />
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-5" id="packages">
-          {packageKeys.map(k => {
-            const pk = p.packages[k];
-            const rec = !!pk.recommended;
-            return (
-              <article key={k} data-testid={`package-${k}`} aria-labelledby={`pk-${k}`}
-                className={`relative flex flex-col rounded-2xl bg-white p-6 shadow-card ${rec ? 'ring-2 ring-gold' : 'ring-1 ring-line'}`}>
-                {rec && <span className="absolute -top-3 left-6 rounded-full bg-gold px-3 py-1 text-[12px] font-bold uppercase tracking-wider text-navy">{p.recommended}</span>}
-                <h3 id={`pk-${k}`} className="font-display text-navy">
-                  <span className="block text-[12px] font-bold uppercase tracking-[0.16em] text-ink-soft">LandCore</span>
-                  <span className="block text-[25px] font-extrabold uppercase leading-tight">{pk.name}</span>
-                </h3>
-                <p className="mt-2 text-[13px] font-semibold uppercase leading-snug tracking-[0.06em] text-gold-700">{pk.tagline}</p>
-                <p className="mt-4 text-[12px] font-bold uppercase tracking-wider text-ink-soft">{p.audienceLabel}</p>
-                <p className="mt-1 text-[14.5px] leading-relaxed text-ink-muted">{pk.audience}</p>
-                <p className="mt-4 border-t border-line pt-4 font-display text-[18px] font-bold text-navy">{p.priceLabel}</p>
-                {pk.includesPrev && <p className="mt-5 text-[14px] font-semibold text-ink">{pk.includesPrev}</p>}
-                <ul className={`${pk.includesPrev ? 'mt-3' : 'mt-5'} flex-1 space-y-2.5`}>
-                  {pk.items.map(it => (
-                    <li key={it.text} className="flex gap-2.5 text-[14.5px] leading-snug text-ink">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" aria-hidden="true" />
-                      <span>{it.text}{it.note && it.note !== 'live' && <NoteBadge note={it.note} label={p.scopeNotes[it.note]} />}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link to={quoteUrl(k)} onClick={() => track('click_pricing', { package: k, placement: 'pricing_card' })}
-                  className={`mt-6 inline-flex min-h-[44px] items-center justify-center rounded-lg px-4 py-2 text-center text-[14.5px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold ${rec ? 'bg-gold text-navy hover:bg-gold-300' : 'bg-navy text-white hover:bg-navy-700'}`}>
-                  {pk.cta}
-                </Link>
-              </article>
-            );
-          })}
+        <div id="packages" className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {main.map(k => <PackageCard key={k} k={k} pk={p.packages[k]} quoteUrl={quoteUrl(k)} />)}
         </div>
-        <p className="mt-8 text-[14px] leading-relaxed text-ink-muted">{p.scopeLegend}</p>
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          {large.map(k => <PackageCard key={k} k={k} pk={p.packages[k]} dark quoteUrl={quoteUrl(k)} />)}
+        </div>
+        <p className="mt-8 max-w-4xl text-[14px] leading-relaxed text-ink-muted">{p.scopeLegend}</p>
       </Section>
 
       <Section labelledBy="h-factors">
         <SectionHead eyebrow={p.factorsEyebrow} title={p.factorsTitle} lead={p.factorsLead} id="h-factors" />
-        <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+        <ol className="grid grid-cols-2 gap-x-5 gap-y-7 sm:gap-x-8 lg:grid-cols-5">
           {p.factors.map((f, i) => {
             const Icon = factorIcons[i] ?? Check;
             return (
-              <li key={f.title} className="rounded-2xl bg-offwhite p-5 ring-1 ring-line">
-                <div className="flex items-center justify-between">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy text-gold"><Icon className="h-5 w-5" aria-hidden="true" /></span>
-                  <span className="font-display text-[13px] font-bold text-ink-soft" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <li key={f.title} className="border-t border-line pt-5">
+                <div className="flex items-center gap-3">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-navy text-gold-300"><Icon className="h-5 w-5" aria-hidden="true" /></span>
+                  <span className="font-display text-[13px] font-semibold text-ink-soft" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 </div>
-                <h3 className="mt-4 font-display text-[16.5px] font-bold leading-snug text-navy">{f.title}</h3>
+                <h3 className="mt-4 font-display text-[16.5px] font-semibold leading-snug text-navy">{f.title}</h3>
                 <p className="mt-1.5 text-[14px] leading-relaxed text-ink-muted">{f.text}</p>
               </li>
             );
@@ -116,43 +194,18 @@ export function Pricing({ page }: { page: PageDef }) {
         </ol>
       </Section>
 
-      <Section tone="canvas" labelledBy="h-compare">
+      <Section tone="offwhite" labelledBy="h-compare">
         <SectionHead eyebrow={p.tableEyebrow} title={p.tableTitle} lead={p.tableLead} id="h-compare" />
-        <div className="overflow-x-auto rounded-2xl bg-white ring-1 ring-line" role="region" aria-labelledby="h-compare" tabIndex={0}>
-          <table className="w-full min-w-[760px] border-collapse text-left text-[14.5px]">
-            <caption className="sr-only">{p.tableTitle}</caption>
-            <thead>
-              <tr className="bg-navy text-white">
-                <th scope="col" className="sticky left-0 z-10 bg-navy px-4 py-3.5 font-semibold">{p.tableModule}</th>
-                {packageKeys.map(k => <th key={k} scope="col" className={`px-3 py-3.5 text-center font-semibold uppercase tracking-wide ${p.packages[k].recommended ? 'bg-navy-700 text-gold' : ''}`}>{p.packages[k].name}</th>)}
-              </tr>
-            </thead>
-            {p.tableGroups.map(g => (
-              <tbody key={g.title}>
-                <tr><th scope="colgroup" colSpan={packageKeys.length + 1} className="bg-navy-50 px-4 py-2 text-[12.5px] font-bold uppercase tracking-wider text-navy">{g.title}</th></tr>
-                {g.rows.map(row => (
-                  <tr key={row} className="border-t border-line">
-                    <th scope="row" className="sticky left-0 z-10 bg-white px-4 py-3 font-medium text-ink">
-                      <Link to={row === 'ai' ? path('ai') : path(`feature:${row}`)} className="hover:text-navy-600 hover:underline">{p.moduleNames[row]}</Link>
-                    </th>
-                    {matrix[row].map((cell, j) => (
-                      <td key={j} className={`px-3 py-3 text-center ${p.packages[packageKeys[j]].recommended ? 'bg-gold-50/60' : ''}`}><CellMark cell={cell} label={p.cells[cell]} /></td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            ))}
-          </table>
-        </div>
+        <Matrix />
         <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-[13.5px] text-ink-muted" aria-hidden="true">
           <span className="inline-flex items-center gap-1.5"><Check className="h-4 w-4 text-navy" />{p.cells.yes}</span>
           <span className="inline-flex items-center gap-1.5"><CircleDashed className="h-4 w-4 text-gold-700" />{p.cells.option}</span>
           <span className="inline-flex items-center gap-1.5"><Minus className="h-4 w-4 text-cloud-400" />{p.cells.no}</span>
         </div>
         <p className="mt-4 rounded-xl bg-white p-4 text-[14.5px] leading-relaxed text-ink ring-1 ring-line">{p.tableNote}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <LinkButton to={quoteUrl()} variant="primary" event="click_pricing" arrow>{p.ctaQuote}</LinkButton>
-          <LinkButton to={contactUrl} variant="outline" event="click_consultation">{p.ctaContact}</LinkButton>
+          <LinkButton to={contactUrl} variant="outline" event="click_consultation">{c.ui.cta.consult}</LinkButton>
         </div>
       </Section>
 
@@ -161,29 +214,37 @@ export function Pricing({ page }: { page: PageDef }) {
         <PackageQuiz />
       </Section>
 
-      <Section tone="canvas" labelledBy="h-pricing-faq">
-        <SectionHead title={p.faqTitle} id="h-pricing-faq" />
-        <dl className="grid gap-4 lg:grid-cols-2">
-          {p.faq.map(f => (
-            <div key={f.q} className="rounded-2xl bg-white p-6 ring-1 ring-line">
-              <dt className="font-display text-[17px] font-bold text-navy">{f.q}</dt>
-              <dd className="mt-2 text-[15px] leading-relaxed text-ink-muted">{f.a}</dd>
-            </div>
-          ))}
-        </dl>
+      <Section tone="offwhite" labelledBy="h-pricing-faq">
+        <div className="grid gap-10 lg:grid-cols-[1fr_2fr]">
+          <h2 id="h-pricing-faq" className="font-display text-display-md font-semibold text-navy">{p.faqTitle}</h2>
+          <div className="divide-y divide-line rounded-2xl bg-white ring-1 ring-line">
+            {p.faq.map((f, i) => (
+              <details key={f.q} className="group px-5 py-4" open={i === 0}>
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-[15.5px] font-semibold text-navy marker:hidden">{f.q}<ChevronDown className="mt-0.5 h-5 w-5 shrink-0 text-ink-soft transition group-open:rotate-180" aria-hidden="true" /></summary>
+                <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
       </Section>
 
-      <section className="relative overflow-hidden bg-navy py-16 text-white sm:py-20" aria-labelledby="h-pricing-final">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_85%_10%,rgba(212,175,107,0.22),transparent_45%)]" aria-hidden="true" />
-        <Container className="relative text-center">
-          <h2 id="h-pricing-final" className="mx-auto max-w-3xl font-display text-3xl font-bold uppercase leading-tight sm:text-[36px]">{p.finalTitle}</h2>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/85">{p.finalText}</p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
-            <LinkButton to={quoteUrl()} variant="accent" size="lg" event="click_pricing" arrow className="uppercase">{p.ctaQuote}</LinkButton>
-            <LinkButton to={demoUrl} variant="white" size="lg" event="click_demo">{p.ctaDemo}</LinkButton>
+      <section className="on-dark relative isolate overflow-hidden bg-navy-deep py-20 text-white sm:py-24" aria-labelledby="h-pricing-final">
+        <div className="lc-grid-dark lc-fade-mask pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+        <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_85%_10%,rgba(212,175,107,0.18),transparent_45%)]" aria-hidden="true" />
+        <Container>
+          <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-center">
+            <div>
+              <Eyebrow light>{p.eyebrow}</Eyebrow>
+              <h2 id="h-pricing-final" className="font-display text-display-md font-semibold">{p.finalTitle}</h2>
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/75">{p.finalText}</p>
+              <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <LinkButton to={quoteUrl()} variant="primary" size="lg" event="click_pricing" arrow>{p.ctaQuote}</LinkButton>
+                <LinkButton to={demoUrl} variant="white" size="lg" event="click_demo">{c.ui.cta.demo}</LinkButton>
+              </div>
+              <p className="mt-6 max-w-2xl text-[14px] text-white/65">{p.finalNote}</p>
+            </div>
+            <CallbackForm placement="pricing" />
           </div>
-          <p className="mx-auto mt-6 max-w-2xl text-[14px] text-white/75">{p.finalNote}</p>
-          <div className="mx-auto mt-10 max-w-3xl text-left"><CallbackForm placement="pricing" /></div>
         </Container>
       </section>
     </>

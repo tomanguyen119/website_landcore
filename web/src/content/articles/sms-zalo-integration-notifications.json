@@ -1,0 +1,378 @@
+{
+ "key": "sms-zalo-integration-notifications",
+ "published": "2026-06-27",
+ "topic": "real-estate-technology",
+ "cover": "automations",
+ "modules": [
+  "marketing",
+  "administration",
+  "handover"
+ ],
+ "related": [
+  "payment-reminders-sms-zalo",
+  "automation-rules-notifications",
+  "personal-data-protection-real-estate"
+ ],
+ "vi": {
+  "slug": "ket-noi-sms-brandname-zalo-oa-thong-bao-khach-hang",
+  "title": "Kết nối SMS brandname và Zalo OA để gửi thông báo cho khách hàng",
+  "description": "Các bước kết nối SMS brandname và Zalo OA với hệ thống quản trị bất động sản: đăng ký mẫu, lưu khóa, gửi thử, sự đồng ý, giờ yên lặng, giới hạn và nhật ký gửi.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Khách mua bất động sản cần được thông báo đúng lúc ở nhiều thời điểm: lịch thanh toán sắp đến hạn, lịch hẹn bàn giao, kết quả xử lý yêu cầu hỗ trợ, lời chúc sinh nhật. Ở Việt Nam, hai kênh có tỷ lệ đọc cao nhất cho các tin này là SMS brandname và tin nhắn Zalo ZNS gửi từ tài khoản Zalo Official Account của doanh nghiệp."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này tập trung vào phần kết nối kỹ thuật và vận hành kênh: chuẩn bị gì với nhà mạng và Zalo, cấu hình trong hệ thống quản trị ra sao, kiểm thử thế nào và theo dõi những gì. Nội dung và thời điểm nhắc hạn thanh toán được bàn riêng trong một bài khác."
+   },
+   {
+    "type": "h2",
+    "text": "Chọn kênh cho từng loại thông báo"
+   },
+   {
+    "type": "p",
+    "text": "Không phải thông báo nào cũng nên gửi qua SMS hay Zalo. Thông báo cho nhân viên nội bộ nên ở trong ứng dụng và thư điện tử; thông báo cho khách hàng mới cần kênh tin nhắn. Bảng dưới là một cách phân chia thường gặp."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "channel-matrix",
+     "kind": "matrix",
+     "title": "Ví dụ chọn kênh theo loại thông báo",
+     "caption": "Ví dụ minh họa: tin chăm sóc, dịch vụ ưu tiên Zalo ZNS kèm SMS dự phòng; thông báo nội bộ ở trong ứng dụng; tin tiếp thị chỉ gửi khi khách đã đồng ý mục đích đó.",
+     "alt": "Bảng gồm bốn loại thông báo và kênh phù hợp: nhắc hạn thanh toán, lịch hẹn bàn giao, chúc mừng sinh nhật và việc cần duyệt nội bộ.",
+     "corner": "Thông báo",
+     "columns": [
+      "Kênh chính",
+      "Kênh dự phòng",
+      "Mục đích đồng ý"
+     ],
+     "rows": [
+      {
+       "label": "Nhắc hạn thanh toán",
+       "cells": [
+        "Zalo ZNS",
+        "SMS brandname",
+        "Chăm sóc, dịch vụ"
+       ]
+      },
+      {
+       "label": "Lịch hẹn bàn giao",
+       "cells": [
+        "Zalo ZNS",
+        "SMS brandname",
+        "Chăm sóc, dịch vụ"
+       ]
+      },
+      {
+       "label": "Chúc mừng sinh nhật",
+       "cells": [
+        "Zalo ZNS hoặc SMS",
+        "Không bắt buộc",
+        "Theo chính sách DN"
+       ]
+      },
+      {
+       "label": "Việc cần duyệt",
+       "cells": [
+        "Trong ứng dụng",
+        "Thư điện tử",
+        "Không áp dụng"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Chuẩn bị với nhà cung cấp"
+   },
+   {
+    "type": "h3",
+    "text": "SMS brandname"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Đăng ký tên thương hiệu gửi tin (brandname) qua một nhà cung cấp dịch vụ SMS; thời gian duyệt phụ thuộc nhà mạng.",
+     "Đăng ký mẫu nội dung cho tin chăm sóc khách hàng; tin gửi đi phải khớp mẫu đã duyệt, chỉ thay phần biến như tên khách, số tiền, ngày.",
+     "Nhận thông tin kết nối từ nhà cung cấp: tài khoản, khóa API, đường dẫn dịch vụ.",
+     "Thống nhất cách tính phí, hạn mức gửi và cách báo cáo trạng thái tin."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Zalo Official Account và ZNS"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tài khoản Zalo OA đã xác thực của doanh nghiệp.",
+     "Ứng dụng được cấp quyền gửi ZNS cho OA; lưu mã ủy quyền (refresh token) ban đầu.",
+     "Tạo mẫu ZNS và chờ Zalo duyệt; mỗi mẫu có mã riêng và danh sách tham số.",
+     "Ghi lại mã mẫu và tên tham số để cấu hình trong hệ thống."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Cấu hình trong hệ thống quản trị"
+   },
+   {
+    "type": "p",
+    "text": "Nguyên tắc quan trọng nhất: khóa kết nối của nhà cung cấp là bí mật, không nhập vào ô văn bản trên giao diện và không lưu trong mã nguồn. Đơn vị vận hành đặt chúng vào kho bí mật hoặc biến môi trường của máy chủ, khởi động lại dịch vụ, sau đó quản trị viên nghiệp vụ mới kiểm tra trạng thái kết nối trên màn hình."
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Đơn vị vận hành điền tham số nhà cung cấp SMS và Zalo vào kho bí mật của máy chủ.",
+     "Quản trị viên mở màn hình kết nối SMS / Zalo OA, kiểm tra trạng thái từng kênh.",
+     "Gửi tin thử tới số điện thoại nội bộ: chọn kênh, nhập nội dung đúng mẫu brandname hoặc mã mẫu ZNS kèm tham số.",
+     "Kiểm tra nhật ký gửi: thành công, lỗi và mã lỗi của nhà cung cấp.",
+     "Khai báo mục đích xử lý dữ liệu và đồng ý của khách: tin chăm sóc, dịch vụ tách riêng với tin tiếp thị.",
+     "Đặt giờ yên lặng và giới hạn số tin mỗi giờ trước khi bật gửi tự động."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Sự đồng ý, giờ yên lặng và giới hạn gửi"
+   },
+   {
+    "type": "p",
+    "text": "Số điện thoại là dữ liệu cá nhân. Hệ thống chỉ nên gửi tin cho khách đã đồng ý đúng mục đích tương ứng, và phải bỏ qua kèm lý do khi khách chưa đồng ý thay vì gửi “cho chắc”. Tin tiếp thị cần mục đích đồng ý riêng, không dùng chung với tin dịch vụ."
+   },
+   {
+    "type": "p",
+    "text": "Giờ yên lặng ngăn tin gửi vào buổi tối muộn hoặc sáng sớm; tin tiếp thị không bao giờ gửi trong khung này, tin chăm sóc chỉ gửi nếu doanh nghiệp cho phép rõ ràng. Giới hạn số tin mỗi giờ bảo vệ doanh nghiệp khỏi lỗi cấu hình làm gửi hàng nghìn tin trong vài phút. Mỗi khách chỉ nhận một tin cho mỗi dịp, kể cả khi quản trị viên bấm chạy lại."
+   },
+   {
+    "type": "h2",
+    "text": "Viết mẫu tin để được duyệt nhanh"
+   },
+   {
+    "type": "p",
+    "text": "Mẫu SMS brandname và mẫu ZNS bị từ chối thường vì nội dung mơ hồ, chứa từ ngữ quảng cáo trong tin chăm sóc, hoặc biến quá dài làm tin vượt độ dài cho phép. Mỗi mẫu nên phục vụ đúng một mục đích, nêu tên doanh nghiệp, nêu rõ việc khách cần làm và kênh liên hệ chính thức để khách xác minh khi nghi ngờ tin giả mạo."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Đặt tên biến thống nhất giữa mẫu đăng ký và hệ thống, ví dụ tên khách, mã căn, số tiền, ngày đến hạn.",
+     "Kiểm tra độ dài tin với giá trị biến dài nhất có thể, như tên dự án đầy đủ hay số tiền hàng tỷ đồng.",
+     "Không đưa đường dẫn rút gọn lạ hay yêu cầu khách cung cấp mật khẩu, mã OTP qua tin nhắn.",
+     "Lưu danh sách mẫu đã duyệt kèm ngày duyệt để khi đổi nhà cung cấp không phải làm lại từ đầu."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Theo dõi và xử lý sự cố"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Xem nhật ký gửi hằng ngày trong tuần đầu: tỷ lệ lỗi, mã lỗi phổ biến, tin bị bỏ qua vì chưa đồng ý.",
+     "Lỗi mẫu không khớp: so lại nội dung với mẫu brandname hoặc tham số ZNS đã duyệt.",
+     "Lỗi xác thực: khóa hết hạn hoặc ủy quyền Zalo bị thu hồi; đơn vị vận hành cập nhật bí mật.",
+     "Khi đổi khóa nhà cung cấp: tạo khóa mới, cập nhật máy chủ, gửi thử, rồi mới thu hồi khóa cũ.",
+     "Tin nhắn không thay đổi dữ liệu nghiệp vụ: gửi lỗi không làm sai công nợ hay trạng thái bàn giao."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ SMS và Zalo như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Kết nối SMS brandname qua eSMS, SpeedSMS hoặc nhà cung cấp có HTTP API, và Zalo OA gửi ZNS; tham số nằm trong kho bí mật của máy chủ, token Zalo sau lần làm mới đầu được lưu mã hóa.",
+     "Màn hình SMS / Zalo OA hiển thị trạng thái kết nối, gửi tin thử và nhật ký 100 tin gần nhất.",
+     "Tin định kỳ có sẵn: sinh nhật, nhắc lịch thanh toán, nhắc lịch hẹn bàn giao; quy tắc tự động hóa “Khi – Và – Thì” gửi tin theo sự kiện, chỉ chạy khi người thứ hai kích hoạt.",
+     "Chỉ gửi cho khách đã đồng ý theo mục đích khai báo trong quy tắc CRM_CONSENT_PURPOSES; giờ yên lặng, giới hạn mỗi giờ và chống gửi lặp.",
+     "Thông báo nội bộ đi qua chuông thông báo thời gian thực trong ứng dụng và thư điện tử. LandCore không có tổng đài hay email marketing hàng loạt."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Nên chọn SMS brandname hay Zalo ZNS?",
+    "a": "Nhiều doanh nghiệp dùng cả hai: Zalo ZNS cho khách dùng Zalo, SMS brandname cho các trường hợp còn lại. Chọn kênh chính theo nhóm khách và chi phí của từng nhà cung cấp."
+   },
+   {
+    "q": "Có thể gửi tin quảng cáo dự án mới qua kênh này không?",
+    "a": "Chỉ khi khách đã đồng ý mục đích tiếp thị, ngoài giờ yên lặng và đúng mẫu đã đăng ký. Tin tiếp thị phải khai báo mục đích đồng ý riêng."
+   },
+   {
+    "q": "Ai được cấu hình kết nối tin nhắn?",
+    "a": "Đơn vị vận hành đặt khóa trên máy chủ; quản trị viên có quyền quản lý tin nhắn kiểm tra kết nối, gửi thử và xem nhật ký. Người dùng thông thường không thấy khóa."
+   }
+  ]
+ },
+ "en": {
+  "slug": "sms-zalo-oa-integration-customer-notifications",
+  "title": "Connecting SMS brandname and Zalo OA for customer notifications",
+  "description": "How to connect SMS brandname and Zalo OA to a real estate management system: templates, key storage, test sends, consent, quiet hours, limits and send logs.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Property buyers need timely notices: an instalment coming due, a handover appointment, the outcome of a support request, a birthday greeting. In Vietnam the two channels with the highest read rates for these messages are SMS brandname and Zalo ZNS messages sent from the company's Zalo Official Account."
+   },
+   {
+    "type": "p",
+    "text": "This article covers the technical connection and day-to-day operation of those channels: what to prepare with the carrier and Zalo, how to configure the management system, how to test and what to monitor. The content and timing of payment reminders are covered in a separate article."
+   },
+   {
+    "type": "h2",
+    "text": "Pick a channel for each kind of notice"
+   },
+   {
+    "type": "p",
+    "text": "Not every notice belongs on SMS or Zalo. Internal notices belong in the application and email; customer notices need a messaging channel."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "channel-matrix",
+     "kind": "matrix",
+     "title": "Example channel choice by notification type",
+     "caption": "Illustrative example: service messages prefer Zalo ZNS with SMS as fallback; internal notices stay in-app; marketing messages only go to buyers who consented to that purpose.",
+     "alt": "Table of four notification types and their channels: payment reminder, handover appointment, birthday greeting and internal approval task.",
+     "corner": "Notification",
+     "columns": [
+      "Primary channel",
+      "Fallback",
+      "Consent purpose"
+     ],
+     "rows": [
+      {
+       "label": "Payment reminder",
+       "cells": [
+        "Zalo ZNS",
+        "SMS brandname",
+        "Service"
+       ]
+      },
+      {
+       "label": "Handover appointment",
+       "cells": [
+        "Zalo ZNS",
+        "SMS brandname",
+        "Service"
+       ]
+      },
+      {
+       "label": "Birthday greeting",
+       "cells": [
+        "Zalo ZNS or SMS",
+        "Optional",
+        "Per company policy"
+       ]
+      },
+      {
+       "label": "Approval task",
+       "cells": [
+        "In-app",
+        "Email",
+        "Not applicable"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Preparing with the providers"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "SMS brandname: register the sender name through an SMS provider, register customer-care templates (messages must match them, with only variables changing) and obtain account, API key and endpoint.",
+     "Agree pricing, sending limits and delivery status reporting with the SMS provider.",
+     "Zalo: a verified Official Account, an app authorised to send ZNS for that OA and the initial refresh token.",
+     "Create ZNS templates, wait for Zalo's approval and note each template id and its parameter names."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Configuring the management system"
+   },
+   {
+    "type": "p",
+    "text": "Provider credentials are secrets. They are never typed into a text box in the UI or stored in source code. The operations team puts them in the server's secret store or environment and restarts the service; only then does the business administrator check the connection on screen."
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Operations enters the SMS and Zalo parameters in the server's secret store.",
+     "The administrator opens the SMS / Zalo OA screen and checks each channel's status.",
+     "Send a test to an internal number with text matching the brandname template, or a ZNS template id with parameters.",
+     "Check the send log for successes, failures and provider error codes.",
+     "Declare consent purposes, keeping service messages separate from marketing.",
+     "Set quiet hours and an hourly limit before enabling automatic sending."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Consent, quiet hours and limits"
+   },
+   {
+    "type": "p",
+    "text": "A phone number is personal data. The system should only message buyers who consented to the relevant purpose and should skip, with a reason, those who did not. Marketing needs its own consent purpose. Quiet hours stop late-evening and early-morning sends; marketing never goes out then, and service messages only if the company explicitly allows it. An hourly cap protects you from a misconfiguration that fires thousands of messages in minutes, and each buyer receives one message per occasion even if an administrator re-runs the job."
+   },
+   {
+    "type": "h2",
+    "text": "Writing templates that get approved"
+   },
+   {
+    "type": "p",
+    "text": "Templates are usually rejected for vague wording, promotional language in a service message or variables so long that the message overflows. Give each template one purpose, name the company, state what the buyer must do and point to an official contact channel. Use the same variable names in the registered template and the system, test length with the longest possible values, and never ask for passwords or one-time codes by message."
+   },
+   {
+    "type": "h2",
+    "text": "Monitoring and troubleshooting"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Review the send log daily in the first week: failure rate, common error codes, skips for missing consent.",
+     "Template mismatch: compare text with the approved brandname template or ZNS parameters.",
+     "Authentication errors: expired keys or revoked Zalo authorisation; operations updates the secret.",
+     "Key rotation: create the new key, update the server, send a test, then revoke the old key.",
+     "Messages never change business data: a failed send does not alter receivables or handover status."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports SMS and Zalo"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "SMS brandname through eSMS, SpeedSMS or any HTTP API provider, and Zalo OA ZNS; parameters live in the server's secret store, and the Zalo token is stored encrypted after its first refresh.",
+     "An SMS / Zalo OA screen with connection status, test sends and a log of the last 100 messages.",
+     "Built-in scheduled messages for birthdays, payment reminders and handover appointments; “When – And – Then” automation rules send on events and only run once a second person activates them.",
+     "Messages only go to buyers who consented under the CRM_CONSENT_PURPOSES rule; quiet hours, hourly caps and duplicate protection apply.",
+     "Internal notices use real-time in-app notifications and email. LandCore has no call centre or bulk email marketing."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "SMS brandname or Zalo ZNS?",
+    "a": "Many companies use both: ZNS for buyers on Zalo and SMS for everyone else. Choose the primary channel by customer group and provider cost."
+   },
+   {
+    "q": "Can we send promotions for a new project this way?",
+    "a": "Only to buyers who consented to marketing, outside quiet hours and with a registered template. Marketing requires its own consent purpose."
+   },
+   {
+    "q": "Who configures the messaging connection?",
+    "a": "Operations places the keys on the server; an administrator with messaging permission checks the connection, sends tests and reviews the log. Regular users never see the keys."
+   }
+  ]
+ }
+}

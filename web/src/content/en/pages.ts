@@ -9,28 +9,26 @@ export const pages: PagesContent = {
     heroTitleAccent: 'Operating System',
     heroLead: 'Manage land, projects, sales, contracts, finance and operations on one unified platform – with AI-powered decision support at every level of management.',
     heroPoints: ['One source of truth for every department', 'Four-eyes control on every payment', 'AI that answers within each user’s permissions'],
-    heroNote: 'Real screenshots of the LandCore system with demo data.',
+    heroNote: 'Real screenshot · demo data',
+    heroOverlay: 'Inventory by status',
     heroMobileLabel: 'Responsive web on a phone',
     proof: [
       { value: '19', label: 'business feature areas on one data model' },
-      { value: '26', label: 'document types sharing one approval engine' },
-      { value: '21', label: 'executive KPIs defined in a metric dictionary' },
-      { value: '12', label: 'role-based AI agents, read & suggest only' },
+      { value: '20+', label: 'document types sharing one approval engine' },
+      { value: '22', label: 'executive KPIs defined in a metric dictionary' },
+      { value: '12', label: 'role-based AI agents – read, suggest & draft only' },
     ],
 
     challengesEyebrow: 'Operational challenges',
-    challengesTitle: 'Nine bottlenecks that slow real estate businesses down',
+    challengesTitle: 'Six bottlenecks that slow real estate businesses down',
     challengesLead: 'The more projects, legal entities and sales channels you run, the harder it is to stay in control with spreadsheets and disconnected tools.',
     challenges: [
       { title: 'Fragmented data', text: 'Land, inventory, customers and receivables live in spreadsheets, chat groups and separate tools – nobody sees the full picture.' },
       { title: 'Out-of-sync inventory', text: 'Sales, agencies and accounting work from three versions of the inventory; overlapping holds risk selling the same unit twice.' },
       { title: 'Hard-to-track legal status', text: 'Project documents, land parcels and launch conditions are tracked by hand – units go on sale before the file is complete.' },
-      { title: 'Complex pricing policies', text: 'Versioned price lists, discounts, promotions and payment methods calculated by hand are error-prone and hard to audit.' },
-      { title: 'Opaque agency channels', text: 'Inventory allocation, hold quotas and agency commissions are reconciled manually at period end.' },
-      { title: 'Installment collections out of control', text: 'Progress-based schedules, reminders, late interest and receipt allocation consume hours of reconciliation.' },
-      { title: 'Manually drafted contracts', text: 'Contract values drift from approved quotations; multiple review rounds and no clear view of where each contract stands.' },
-      { title: 'Slow executive reporting', text: 'Inventory, sales and cash figures are consolidated at month end – leadership decides on stale data.' },
-      { title: 'Internal control risk', text: 'One person prepares and approves, edits leave no trace – exposing the business to leakage and disputes.' },
+      { title: 'Opaque pricing and agency channels', text: 'Versioned price lists, discounts, promotions, inventory allocation and agency commissions are calculated by hand and reconciled at period end.' },
+      { title: 'Contracts and collections out of control', text: 'Contract values drift from approved quotations; progress-based schedules, reminders and late interest consume hours of reconciliation.' },
+      { title: 'Slow reporting, weak internal control', text: 'Figures are consolidated at month end; one person prepares and approves, and edits leave no trace.' },
     ],
 
     pillarsEyebrow: 'One unified platform',
@@ -38,16 +36,15 @@ export const pages: PagesContent = {
     pillarsLead: 'Each pillar is a group of features; all of them share one data model, one permission system, one approval engine and one audit trail.',
     pillars: [
       { key: 'land', intro: 'From land parcels and legal documents to project structure and inventory – the data foundation of every transaction.', functions: ['Land parcel register with second-person legal verification', 'Legal documents & a checklist-based sales gate', 'Project structure: phase → zone → block → unit', 'Investment cases & analysis (NPV, IRR)'], shot: 'inventoryGrid', features: ['inventory', 'planning', 'legal', 'investment'] },
-      { key: 'development', intro: 'Take products from project to customer: pricing policy, sales channels, contracts and handover on one data flow.', functions: ['Projects, phases, second-person confirmed milestones', 'Versioned price lists, sales policies and promotions', 'CRM, holds, quotations, deposits, sale contracts', 'Agencies & commissions, handover, customer care'], shot: 'contractDetail', features: ['projects', 'sales', 'contracts', 'brokers'] },
-      { key: 'enterprise', intro: 'A closed-loop finance and operations backbone: receipts to journal entries, purchase requests to assets – every payment confirmed by a second person.', functions: ['Installment collections, receivables, cash & bank, cash flow', 'Accounting: four-eyes journals, adjustable automatic posting', 'Procurement, budgets by cost code, asset register', 'Documents, approvals, partner portals, admin & security'], shot: 'receivables', features: ['finance', 'accounting', 'operations', 'administration'] },
-      { key: 'ai', intro: 'Unified data becomes operating intelligence: dashboards, Report Studio and an AI assistant that cites its sources.', functions: ['Executive KPI dashboard filtered by permission', 'Self-service Report Studio & dynamic dashboards', 'Screen-aware AI assistant, 12 role-based agents', 'Number grounding checks on every AI answer'], shot: 'dashExecutive', features: ['analytics'] },
+      { key: 'development', intro: 'Take products from project to customer: pricing policy, sales channels, contracts and handover on one data flow.', functions: ['Projects, phases, second-person confirmed milestones', 'Versioned price lists, sales policies and promotions', 'CRM, holds, quotations, deposits, sale contracts', 'Agencies & commissions, handover, customer care'], shot: 'projectDetail', features: ['projects', 'sales', 'contracts', 'brokers'] },
+      { key: 'enterprise', intro: 'A closed-loop finance and operations backbone: receipts to journal entries, purchase requests to assets – every payment confirmed by a second person.', functions: ['Installment collections, receivables, cash & bank, cash flow', 'Accounting: four-eyes journals, adjustable automatic posting', 'Procurement, budgets by cost code, asset register', 'Documents, approvals, partner portals, admin & security'], shot: 'approvals', features: ['finance', 'accounting', 'operations', 'administration'] },
+      { key: 'ai', intro: 'Unified data becomes operating intelligence: dashboards, Report Studio and an AI assistant that cites its sources.', functions: ['Executive KPI dashboard filtered by permission', 'Self-service Report Studio & dynamic dashboards', 'Screen-aware AI assistant, 12 role-based agents', 'Number grounding checks on every AI answer'], shot: 'dashSales', features: ['analytics'] },
     ],
 
     showcaseEyebrow: 'The real product',
     showcaseTitle: 'See LandCore at work, screen by screen',
     showcaseLead: 'Every image below was captured directly from the LandCore system with demo data – no mock-ups.',
     showcase: [
-      { label: 'Executive Dashboard', title: 'Executive dashboard', text: 'Inventory, holds, deposits, signed sales, cash collected and overdue receivables on one screen; KPIs hide automatically when the viewer lacks access to the source data.', shot: 'dashExecutive', feature: 'analytics' },
       { label: 'Project Management', title: 'Projects, phases and members', text: 'Each project has phases, a zone / block tree, members and its own data scope; status changes always require a reason.', shot: 'projectDetail', feature: 'projects' },
       { label: 'Land Inventory', title: 'Real-time inventory', text: 'A unit grid by block and floor, coloured by status; unit status changes through a single write path, so double-selling is impossible.', shot: 'inventoryGrid', feature: 'inventory' },
       { label: 'Master Planning', title: 'Project structure from zone to unit', text: 'Phases, zones, blocks, floors and product types frame the inventory. Note: LandCore manages planning as structured data; an interactive master-plan map is not available yet.', shot: 'projectStructure', feature: 'planning' },
@@ -60,6 +57,18 @@ export const pages: PagesContent = {
       { label: 'AI Assistant', title: 'AI assistant with sources', text: 'Ask in Vietnamese or English on the screen you are viewing; the AI reads only what you are allowed to see and shows where each answer comes from.', shot: 'aiAssistant', feature: 'analytics' },
     ],
 
+    dashEyebrow: 'Business Intelligence',
+    dashTitle: 'Your whole business on one screen',
+    dashLead: 'Dynamic dashboards built from confirmed transactions, contracts and receipts – everyone sees exactly the data they are allowed to see.',
+    dashboards: [
+      { label: 'Executive', shot: 'dashExecutive', title: 'Executive overview', text: 'Contract value signed, cash collected, receivables and inventory by status – compared with the previous period automatically.' },
+      { label: 'Inventory', shot: 'dashInventory', title: 'Inventory & stock', text: 'Units by sales status, project and sub-zone; see instantly how many units are still on sale.' },
+      { label: 'Collections', shot: 'dashCollection', title: 'Collections & receivables', text: 'Monthly cash-in, receivables ageing, billed versus collected for every due instalment.' },
+      { label: 'Cash flow', shot: 'dashCashflow', title: 'Cash flow & budget', text: 'Planned versus actual collections, procurement commitments by cost code and supplier.' },
+      { label: 'Agencies', shot: 'dashAgency', title: 'Agencies & commission', text: 'Commission by agency and project, channel transactions, commission awaiting conditions.' },
+      { label: 'Marketing', shot: 'dashMarketing', title: 'Marketing & leads', text: 'Leads by month and source, conversion rate, spend by campaign.' },
+    ],
+    dashKpiTitle: 'Every KPI has a definition and a source',
     biEyebrow: 'Business Intelligence',
     biTitle: 'Executive metrics with definitions and sources',
     biLead: 'Every LandCore KPI is defined in a metric dictionary, computed from confirmed documents, and hidden when the viewer lacks access to its source data.',
@@ -92,15 +101,15 @@ export const pages: PagesContent = {
     industriesLead: 'One platform, configured to the way each type of business operates.',
 
     whyEyebrow: 'Why LandCore',
-    whyTitle: 'Seven reasons to choose an operating system over a stack of tools',
+    whyTitle: 'Six reasons to choose an operating system over a stack of tools',
+    whyLead: 'From land parcel to journal entry, every step of the real estate value chain runs on one data foundation – controlled, sourced and AI-ready.',
     why: [
       { title: 'Built for Vietnamese real estate', text: 'Legal collection caps, late-interest caps, the new two-level administrative units, sale and deposit agreements – built into the workflows.' },
       { title: 'One data model end to end', text: 'Units, transactions, contracts, receipts and journal entries are linked – no re-keying, no manual reconciliation between departments.' },
       { title: 'Internal control by design', text: 'Preparer differs from approver, re-authentication for critical actions, an append-only audit trail.' },
       { title: 'Rules are configured, not hard-coded', text: 'Business rules, pricing formulas, approval workflows and automations are defined and approved by the business.' },
       { title: 'AI that respects permissions', text: 'The AI reads only what the user may see and cites its sources; the business decides when AI is switched on.' },
-      { title: 'Flexible deployment', text: 'Docker on Linux or Windows Server + IIS + SQL Server; S3-compatible storage (AWS, MinIO, local providers).' },
-      { title: 'Open for integration', text: 'API keys for partner systems, SMS brandname, Zalo ZNS, email; dedicated portals for customers, agencies and suppliers.' },
+      { title: 'Flexible deployment, open integration', text: 'Docker or Windows Server + SQL Server; API keys for partners, SMS brandname, Zalo ZNS, email, customer and agency portals.' },
     ],
 
     successEyebrow: 'Early adopters',
@@ -120,13 +129,6 @@ export const pages: PagesContent = {
 
     finalTitle: 'Transform Your Real Estate Business with LandCore',
     finalText: 'Book a 60-minute demo: we walk through sample data modelled on your project type and sales process.',
-  },
-
-  costAxes: {
-    axis1: { label: 'Axis 1 – Project', title: 'Project structure', items: ['Project', 'Phase', 'Zone / block', 'Unit'] },
-    axis2: { label: 'Axis 2 – Transaction', title: 'Transaction lifecycle', items: ['Hold', 'Quotation', 'Deposit', 'Contract', 'Liquidation'] },
-    axis3: { label: 'Axis 3 – Cash', title: 'Cash control', items: ['Payment schedule', 'Receivable', 'Collected', 'Overdue', 'Refund'] },
-    caption: 'Every receipt belongs to an installment of a contract, for a unit, in a project.',
   },
 
   solutionsIndex: {
@@ -166,14 +168,14 @@ export const pages: PagesContent = {
     lead: 'LandCore is not a bundle of separate tools. Every business block shares one data model, one permission system, one approval engine and one governed AI layer.',
     proof: [
       { value: '19', label: 'business feature areas' },
-      { value: '26', label: 'document types sharing one approval engine' },
+      { value: '20+', label: 'document types sharing one approval engine' },
       { value: '16', label: 'datasets in Report Studio' },
       { value: '~36', label: 'read-only AI tools running under the user’s permissions' },
     ],
     archEyebrow: 'Business architecture',
     archTitle: 'LandCore at the center – every business block connected',
     archLead: 'Pick a block to see its features. Data flows across blocks without re-keying.',
-    core: 'LANDCORE',
+    core: 'LandCore',
     coreSub: 'Real Estate Operating System',
     modules: [
       { label: 'Land & Planning', to: 'feature:planning', icon: 'planning' },
@@ -209,7 +211,7 @@ export const pages: PagesContent = {
     integrations: ['API keys for partner systems (per-entity service accounts)', 'SMS brandname (eSMS, SpeedSMS, HTTP gateway)', 'Zalo OA – ZNS', 'SMTP email', 'Bank statement import (CSV / XLSX)', 'Word (.docx) templates with merge fields'],
     tourEyebrow: 'Real screens',
     tourTitle: 'The platform in real screenshots',
-    tourIds: ['home', 'approvals', 'workflows', 'rules', 'auditLog', 'aiAdmin'],
+    tourIds: ['dashboardList', 'approvals', 'projectStructure', 'customerDetail', 'salesPolicies', 'dashCashflow'],
   },
 
   about: {
@@ -241,77 +243,4 @@ export const pages: PagesContent = {
   },
 
   legal: { updated: 'Updated', contents: 'Contents', back: 'Back to home' },
-
-  form: {
-    consultation: {
-      metaTitle: 'Talk to a LandCore Expert – Real Estate Management Platform',
-      metaDescription: 'Request a free consultation on LandCore for your real estate business: our team will contact you to understand your needs and suggest a rollout plan.',
-      eyebrow: 'Talk to an expert',
-      title: 'Talk to a LandCore specialist',
-      lead: 'Tell us about your company and projects. Our team will contact you to understand your needs and recommend the right approach.',
-      submit: 'SEND REQUEST',
-    },
-    demo: {
-      metaTitle: 'Request a LandCore Demo – The Real Estate Operating System',
-      metaDescription: 'Request a LandCore demo: inventory, sales, contracts, collections, reporting and AI on the real system with demo data.',
-      eyebrow: 'Request a Demo',
-      title: 'See LandCore running on the real system',
-      lead: 'An online demo focused on the features you care about, run on the LandCore system with demo data.',
-      submit: 'REQUEST A DEMO',
-    },
-    asideTitle: 'What you get',
-    aside: ['A conversation about your current process and bottlenecks', 'A recommended feature set and rollout plan', 'A demo on the real LandCore system with sample data', 'A quotation based on your size and deployment option'],
-    fields: {
-      fullName: 'Full name', companyName: 'Company', jobTitle: 'Job title', phone: 'Phone number', email: 'Work email',
-      industry: 'Business type', companySize: 'Company size', activeProjects: 'Active projects', modules: 'Features of interest',
-      requirements: 'What do you need?', contactTime: 'Preferred contact time', preferredDate: 'Preferred demo date',
-      consent: 'I agree that LandCore / xFlow AI may process this information to contact me, under the', consentLink: 'Privacy Policy',
-      employees: 'Number of employees', package: 'Package of interest', legalEntities: 'Number of legal entities', quoteRequirements: 'Specific requirements',
-      requiredHint: 'Required field', select: 'Select…', honeypot: 'Leave this field empty',
-      requirementsPlaceholder: 'E.g. keep inventory in sync between our sales team and 5 agencies, and track installment collections for 3 projects…',
-    },
-    options: {
-      industry: [
-        ['DEVELOPER', 'Developer'], ['INVESTMENT', 'Real estate investment company'], ['AGENCY', 'Agency / distributor'], ['BROKERAGE', 'Brokerage'],
-        ['PROPERTY_MANAGEMENT', 'Property management'], ['INDUSTRIAL', 'Industrial real estate'], ['COMMERCIAL', 'Commercial real estate'], ['RESIDENTIAL', 'Residential real estate'], ['OTHER', 'Other'],
-      ],
-      companySize: [['1-50', 'Under 50 staff'], ['51-200', '51 – 200 staff'], ['201-500', '201 – 500 staff'], ['501-1000', '501 – 1,000 staff'], ['1000+', 'Over 1,000 staff']],
-      activeProjects: [['1-2', '1 – 2 projects'], ['3-5', '3 – 5 projects'], ['6-10', '6 – 10 projects'], ['10+', 'More than 10 projects']],
-      package: [['STANDARD', 'LandCore Standard'], ['PROFESSIONAL', 'LandCore Professional'], ['ENTERPRISE', 'LandCore Enterprise'], ['UNSURE', 'Not sure yet']],
-      legalEntities: [['1', '1 legal entity'], ['2-3', '2 – 3 legal entities'], ['4-10', '4 – 10 legal entities'], ['10+', 'More than 10 legal entities']],
-      contactTime: [['ANY', 'Any time during business hours'], ['MORNING', 'Morning (8:00 – 12:00)'], ['AFTERNOON', 'Afternoon (13:30 – 17:30)'], ['EVENING', 'After business hours']],
-      modules: [
-        ['PROJECTS', 'Project management'], ['INVENTORY', 'Land inventory'], ['LEGAL', 'Legal & sales gate'], ['PRICING', 'Pricing & policies'], ['CRM', 'CRM'],
-        ['SALES', 'Sales'], ['BROKERS', 'Brokers & agencies'], ['CONTRACTS', 'Contracts'], ['FINANCE', 'Finance & collections'], ['ACCOUNTING', 'Accounting'],
-        ['INVESTMENT', 'Investment analysis'], ['HANDOVER', 'Handover & customer care'], ['ANALYTICS', 'Reporting & BI'], ['AI', 'AI'],
-      ],
-    },
-    errors: {
-      required: 'Please fill in this field.', email: 'Please enter a valid email.', phone: 'Please enter a valid phone number (9–15 digits).', consent: 'Please accept the privacy policy to send your request.',
-      modules: 'Choose at least one feature.', tooLong: 'This text is too long.', summary: 'Please check the highlighted fields.',
-      network: 'Your request could not be sent. Please check your connection and try again.', rateLimited: 'Too many requests. Please try again in a few minutes.', server: 'The service is busy. Please try again later.',
-    },
-    sending: 'Sending…',
-    privacyNote: 'Your information is used only to contact you, is protected under personal data protection law and is never shared with third parties.',
-  },
-
-  thanks: {
-    metaTitle: 'Thank you – LandCore',
-    title: 'Thank you for your interest in LandCore.',
-    text: 'Our team will contact you to understand your needs and recommend the right approach.',
-    code: 'Your reference',
-    emailNote: 'If email is configured, you will receive a confirmation within a few minutes.',
-    next: 'Next steps',
-    demoCta: 'Request a LandCore demo',
-    explore: 'Meanwhile, explore the features:',
-  },
-
-  insights: {
-    metaTitle: 'Real estate management resources | LandCore',
-    metaDescription: 'Expert articles on real estate business management, technology, business intelligence and AI in real estate.',
-    eyebrow: 'Resources',
-    title: 'Real estate management & technology insights',
-    lead: 'Analysis, guides and expert perspectives on running a real estate business.',
-    categories: ['Real Estate Management', 'Real Estate Technology', 'Business Intelligence', 'AI in Real Estate', 'Case Studies', 'Guides'],
-  },
 };

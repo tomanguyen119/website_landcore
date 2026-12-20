@@ -1,0 +1,370 @@
+{
+ "key": "ai-assistant-for-sales-staff",
+ "published": "2026-10-02",
+ "topic": "ai-in-real-estate",
+ "cover": "aiAssistant",
+ "modules": [
+  "sales",
+  "crm",
+  "inventory"
+ ],
+ "related": [
+  "ai-sales-insights",
+  "sales-team-management",
+  "unit-hold-reservation"
+ ],
+ "vi": {
+  "slug": "tro-ly-ai-cho-nhan-vien-kinh-doanh-bat-dong-san",
+  "title": "Trợ lý AI cho nhân viên kinh doanh bất động sản: dùng hằng ngày",
+  "description": "Nhân viên kinh doanh bất động sản dùng trợ lý AI thế nào trong ngày: tra giỏ hàng, bảng giá, giao dịch, chuẩn bị gặp khách và những việc AI không làm thay.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Phần lớn bài viết về AI trong kinh doanh bất động sản nói về phân tích cho cấp quản lý: phễu, xu hướng, hiệu quả kênh. Nhưng người hỏi nhiều câu nhất trong một ngày lại là nhân viên kinh doanh tuyến đầu: căn này còn không, giá bao nhiêu, khách của tôi đang ở bước nào, giữ chỗ nào sắp hết hạn. Đây là những câu hỏi nhỏ, lặp lại, và mỗi câu thường tốn vài phút mở màn hình, lọc dữ liệu hoặc nhắn hỏi đồng nghiệp."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này mô tả cách một nhân viên kinh doanh có thể dùng trợ lý AI trong ngày làm việc, những câu hỏi phù hợp, và những giới hạn cần hiểu rõ để không dựa vào AI sai chỗ."
+   },
+   {
+    "type": "h2",
+    "text": "Một ngày làm việc với trợ lý AI"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "sales-day",
+     "kind": "flow",
+     "title": "Một ngày làm việc của nhân viên kinh doanh với trợ lý AI",
+     "caption": "Trợ lý giúp tra cứu nhanh ở mỗi bước; mọi thao tác như giữ chỗ, báo giá vẫn do nhân viên thực hiện trên màn hình nghiệp vụ.",
+     "alt": "Lưu đồ bốn bước trong ngày: đầu ngày rà giữ chỗ sắp hết hạn và lead chưa liên hệ, trước khi gặp khách tra giỏ hàng và bảng giá, trong ngày tra giỏ đại lý và hoa hồng, cuối ngày tổng hợp kết quả.",
+     "steps": [
+      {
+       "label": "Đầu ngày",
+       "detail": "Giữ chỗ sắp hết hạn, lead chưa liên hệ"
+      },
+      {
+       "label": "Trước khi gặp khách",
+       "detail": "Giỏ hàng còn trống, bảng giá hiệu lực"
+      },
+      {
+       "label": "Trong ngày",
+       "detail": "Giỏ hàng đại lý, bảng kê hoa hồng"
+      },
+      {
+       "label": "Cuối ngày",
+       "detail": "Giữ chỗ, cọc, ký trong tuần"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Đầu ngày: rà việc của mình"
+   },
+   {
+    "type": "p",
+    "text": "Thay vì mở nhiều màn hình, nhân viên có thể hỏi: “Hôm nay tôi có những giữ chỗ nào sắp hết hạn?”, “Lead nào của tôi chưa được liên hệ?”, “Giao dịch nào của tôi đã cọc nhưng chưa ký hợp đồng?”. Trợ lý đọc dữ liệu qua công cụ theo đúng quyền của nhân viên, nên chỉ trả về lead và giao dịch người đó phụ trách."
+   },
+   {
+    "type": "h3",
+    "text": "Trước khi gặp khách: chuẩn bị thông tin sản phẩm"
+   },
+   {
+    "type": "p",
+    "text": "“Phân khu B còn bao nhiêu căn hai phòng ngủ hướng đông?”, “Bảng giá đang hiệu lực của tòa A là phiên bản nào?”. Trợ lý trả lời từ bảng hàng và bảng giá đã duyệt, kèm nguồn dữ liệu. Khi đang mở màn hình chi tiết một căn hoặc một giao dịch, nhân viên có thể dùng nút hỏi nhanh để trợ lý hiểu ngay đang nói về bản ghi nào."
+   },
+   {
+    "type": "h3",
+    "text": "Trong ngày: tra nhanh thay vì hỏi đồng nghiệp"
+   },
+   {
+    "type": "p",
+    "text": "“Đại lý X đang được phân những căn nào?”, “Bảng kê hoa hồng tháng trước của giao dịch này đã lập chưa?”. Những câu hỏi trước đây phải nhắn cho phòng admin kinh doanh nay có thể tự tra trong phạm vi quyền của mình."
+   },
+   {
+    "type": "h3",
+    "text": "Cuối ngày: tổng hợp kết quả"
+   },
+   {
+    "type": "p",
+    "text": "“Tuần này tôi đã có bao nhiêu giữ chỗ, bao nhiêu cọc?”. Con số trả lời phải khớp với dashboard, vì cùng đọc từ dữ liệu giao dịch gốc."
+   },
+   {
+    "type": "h2",
+    "text": "Cách hỏi để nhận câu trả lời tốt"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Nêu rõ phạm vi: dự án, phân khu, loại căn.",
+     "Nêu rõ kỳ: tuần này, tháng này, từ ngày nào đến ngày nào.",
+     "Dùng đúng thuật ngữ trạng thái: còn trống, giữ chỗ, đã cọc, đã ký.",
+     "Mở đúng màn hình trước khi hỏi về một căn hoặc giao dịch cụ thể.",
+     "Đọc phần nguồn dữ liệu trong câu trả lời, và để ý cảnh báo nếu có con số không khớp dữ liệu nguồn."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Những gì trợ lý AI không làm thay nhân viên"
+   },
+   {
+    "type": "p",
+    "text": "Điểm quan trọng nhất cần đào tạo: trợ lý chỉ đọc và gợi ý, không thực hiện thao tác nghiệp vụ. Cụ thể:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Không giữ chỗ, không gia hạn giữ chỗ, không hủy giữ chỗ.",
+     "Không tự tính giá hay hứa chiết khấu; giá chỉ lấy từ bảng giá đã duyệt, chiết khấu đi qua quy trình thẩm quyền.",
+     "Không tạo báo giá, không đổi trạng thái giao dịch.",
+     "Không gửi tin nhắn cho khách.",
+     "Không cho xem dữ liệu ngoài phạm vi: nhân viên nhóm A hỏi về giao dịch nhóm B sẽ không nhận được số liệu."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Khi nhân viên yêu cầu trợ lý làm những việc này, câu trả lời đúng là từ chối và chỉ dẫn tới màn hình nghiệp vụ phù hợp. Giới hạn này bảo vệ chính nhân viên: mọi thao tác ảnh hưởng tới khách hàng và doanh thu đều do người có thẩm quyền thực hiện và được ghi nhật ký."
+   },
+   {
+    "type": "h2",
+    "text": "Rủi ro cần lưu ý"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Thông tin cho khách: số liệu từ trợ lý dùng để chuẩn bị, nhưng thông tin chính thức gửi khách (giá, lịch thanh toán, tình trạng pháp lý) phải lấy từ báo giá và tài liệu do hệ thống tạo ra.",
+     "Dữ liệu cá nhân: không dán thông tin cá nhân của khách vào câu hỏi khi không cần thiết; trợ lý được cấu hình để che các thông tin nhạy cảm.",
+     "Dữ liệu cũ: trạng thái căn thay đổi liên tục trong ngày mở bán; trước khi chốt với khách, kiểm tra lại trên bảng hàng."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Bắt đầu với một nhóm thí điểm"
+   },
+   {
+    "type": "p",
+    "text": "Không nên mở trợ lý cho toàn bộ đội kinh doanh ngay từ đầu. Chọn một nhóm năm đến mười nhân viên có thói quen dùng công nghệ, đào tạo ngắn về cách hỏi và các giới hạn, rồi cho dùng trong hai đến bốn tuần. Trong thời gian này, trưởng nhóm thu thập những câu hỏi trợ lý trả lời tốt, những câu trả lời chưa đúng ý và những câu bị từ chối. Từ đó, doanh nghiệp soạn một trang hướng dẫn ngắn với các câu hỏi mẫu theo tình huống thật của dự án, trước khi mở rộng cho các nhóm khác."
+   },
+   {
+    "type": "h2",
+    "text": "Đo hiệu quả với đội kinh doanh"
+   },
+   {
+    "type": "p",
+    "text": "Trưởng phòng có thể theo dõi: số nhân viên dùng trợ lý hằng tuần, nhóm câu hỏi phổ biến, câu hỏi bị từ chối do ngoài phạm vi (dấu hiệu cần đào tạo), và phản hồi của nhân viên về chất lượng câu trả lời. Mục tiêu không phải là số lượt hỏi cao nhất, mà là giảm thời gian tra cứu và giảm số câu hỏi lặp lại gửi cho phòng admin kinh doanh."
+   },
+   {
+    "type": "h2",
+    "text": "Trợ lý kinh doanh trên LandCore"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tác tử Kinh doanh đọc phễu bán hàng, giao dịch, giỏ hàng, bảng giá, hiệu quả đại lý và bảng kê hoa hồng qua các công cụ đọc; mức tối đa là gợi ý.",
+     "Trợ lý theo màn hình nhận ngữ cảnh bản ghi đang xem trên các màn hình chi tiết, có nút hỏi nhanh, hiển thị nguồn dữ liệu và lịch sử trò chuyện riêng của từng người.",
+     "Mọi công cụ chạy theo quyền và phạm vi dự án của người hỏi; trợ lý không giữ căn, không tính giá, không hứa chiết khấu, không ghi dữ liệu.",
+     "AI tắt mặc định, chỉ bật khi doanh nghiệp duyệt chính sách dữ liệu và đặt ngân sách tháng; con số trong câu trả lời được kiểm tra nguồn gốc."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Trợ lý AI có giữ chỗ căn cho khách được không?",
+    "a": "Không. Trợ lý chỉ đọc và gợi ý; giữ chỗ, báo giá, chiết khấu đều do nhân viên thực hiện trên màn hình nghiệp vụ theo thẩm quyền."
+   },
+   {
+    "q": "Nhân viên có xem được giao dịch của nhóm khác qua AI không?",
+    "a": "Không. Công cụ đọc dữ liệu chạy theo quyền và phạm vi của người hỏi, nên trợ lý chỉ trả về dữ liệu người đó được xem."
+   },
+   {
+    "q": "Có thể gửi số liệu từ trợ lý cho khách không?",
+    "a": "Nên dùng để chuẩn bị. Thông tin chính thức cho khách như giá, lịch thanh toán cần lấy từ báo giá và tài liệu do hệ thống tạo."
+   },
+   {
+    "q": "Làm sao để trợ lý hiểu đang hỏi về căn nào?",
+    "a": "Mở màn hình chi tiết của căn hoặc giao dịch và dùng nút hỏi nhanh; trợ lý nhận ngữ cảnh bản ghi đang xem."
+   }
+  ]
+ },
+ "en": {
+  "slug": "ai-assistant-for-real-estate-sales-staff",
+  "title": "An AI assistant for real estate sales staff: everyday use",
+  "description": "How real estate salespeople use an AI assistant through the day: checking stock, price lists and own deals, preparing for buyers – and what AI will not do.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Most writing about AI in real estate sales is about analysis for managers: funnels, trends, channel performance. But the people who ask the most questions each day are front-line salespeople: is this unit still available, what is the price, where is my buyer in the process, which holds are about to expire? The questions are small and repetitive, and each costs a few minutes of opening screens, filtering data or messaging colleagues."
+   },
+   {
+    "type": "p",
+    "text": "This article describes how a salesperson can use an AI assistant through the working day, which questions suit it, and the limits to understand so AI is not relied on in the wrong place."
+   },
+   {
+    "type": "h2",
+    "text": "A working day with the assistant"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "sales-day",
+     "kind": "flow",
+     "title": "A salesperson’s day with the AI assistant",
+     "caption": "The assistant speeds up lookups at each step; actions such as holds and quotations are still done by the salesperson on business screens.",
+     "alt": "Four-step daily flow: start of day review expiring holds and uncontacted leads, before meeting a buyer check stock and active prices, during the day check agency allocations and commissions, end of day summarise results.",
+     "steps": [
+      {
+       "label": "Start of day",
+       "detail": "Expiring holds, uncontacted leads"
+      },
+      {
+       "label": "Before a meeting",
+       "detail": "Available stock, active price list"
+      },
+      {
+       "label": "During the day",
+       "detail": "Agency allocations, commission statements"
+      },
+      {
+       "label": "End of day",
+       "detail": "Holds, deposits, signings this week"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Start of day: review my work"
+   },
+   {
+    "type": "p",
+    "text": "Instead of opening several screens, ask: “Which of my holds expire today?”, “Which of my leads have not been contacted?”, “Which of my deals are deposited but not yet signed?”. The assistant reads data through tools under the salesperson’s own permissions, so it returns only their leads and deals."
+   },
+   {
+    "type": "h3",
+    "text": "Before meeting a buyer: product facts"
+   },
+   {
+    "type": "p",
+    "text": "“How many two-bed east-facing units are left in subdivision B?”, “Which price-list version is active for tower A?”. The assistant answers from the approved inventory and price list, citing its source. On a unit or deal detail screen, the quick-ask button tells the assistant which record is meant."
+   },
+   {
+    "type": "h3",
+    "text": "During the day: look up instead of asking colleagues"
+   },
+   {
+    "type": "p",
+    "text": "“Which units are allocated to agency X?”, “Has last month’s commission statement for this deal been prepared?”. Questions that used to go to the sales admin team can now be looked up within one’s own permissions."
+   },
+   {
+    "type": "h3",
+    "text": "End of day: summarise results"
+   },
+   {
+    "type": "p",
+    "text": "“How many holds and deposits did I get this week?”. The answer should match the dashboard, since both read the same transaction data."
+   },
+   {
+    "type": "h2",
+    "text": "How to ask for good answers"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "State the scope: project, subdivision, unit type.",
+     "State the period: this week, this month, from one date to another.",
+     "Use the right status terms: available, on hold, deposited, signed.",
+     "Open the right screen before asking about a specific unit or deal.",
+     "Read the data source in the answer and notice any warning about unmatched numbers."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "What the assistant does not do for you"
+   },
+   {
+    "type": "p",
+    "text": "The key training point: the assistant only reads and suggests; it does not perform business actions. Specifically:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "It does not create, extend or cancel holds.",
+     "It does not calculate prices or promise discounts; prices come only from the approved price list and discounts go through the approval process.",
+     "It does not create quotations or change deal status.",
+     "It does not message buyers.",
+     "It does not show out-of-scope data: a team A salesperson asking about team B’s deals gets no figures."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Asked to do these things, the right answer is a refusal pointing to the relevant business screen. This protects salespeople too: every action affecting buyers and revenue is done by an authorised person and logged."
+   },
+   {
+    "type": "h2",
+    "text": "Risks to keep in mind"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Information for buyers: assistant figures are for preparation; official information sent to buyers (price, payment schedule, legal status) must come from system-generated quotations and documents.",
+     "Personal data: do not paste buyers’ personal details into questions unnecessarily; the assistant is configured to mask sensitive data.",
+     "Stale data: unit status changes constantly on launch days; check the inventory before confirming with a buyer."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Start with a pilot group"
+   },
+   {
+    "type": "p",
+    "text": "Do not open the assistant to the whole sales force at once. Pick five to ten tech-comfortable salespeople, train them briefly on how to ask and on the limits, and let them use it for two to four weeks. The team lead collects questions answered well, answers that missed the point and refused questions. Turn these into a short guide with sample questions from real project situations before rolling out to other teams."
+   },
+   {
+    "type": "h2",
+    "text": "Measuring value with the sales team"
+   },
+   {
+    "type": "p",
+    "text": "Managers can track weekly active users, common question groups, questions refused as out of scope (a sign of training needs) and staff feedback on answer quality. The goal is not the most questions but less time spent looking things up and fewer repeat questions to sales admin."
+   },
+   {
+    "type": "h2",
+    "text": "The sales assistant in LandCore"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The Sales agent reads the sales funnel, transactions, inventory, price lists, agency performance and commission statements through read tools; its maximum level is suggest.",
+     "The screen-aware assistant receives the record being viewed on detail screens, offers quick-ask buttons, shows data sources and keeps each user’s chat history private.",
+     "Every tool runs under the asker’s permissions and project scope; the assistant does not hold units, calculate prices, promise discounts or write data.",
+     "AI is off by default and only enabled once the company approves a data policy and sets a monthly budget; numbers in answers are grounding-checked."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can the AI assistant hold a unit for a buyer?",
+    "a": "No. It only reads and suggests; holds, quotations and discounts are done by salespeople on business screens within their authority."
+   },
+   {
+    "q": "Can staff see other teams’ deals through AI?",
+    "a": "No. Data tools run under the asker’s permissions and scope, so the assistant returns only data that person may see."
+   },
+   {
+    "q": "Can assistant figures be sent to buyers?",
+    "a": "Use them to prepare. Official information such as prices and payment schedules should come from system-generated quotations and documents."
+   },
+   {
+    "q": "How does the assistant know which unit I mean?",
+    "a": "Open the unit or deal detail screen and use the quick-ask button; the assistant receives the record you are viewing."
+   }
+  ]
+ }
+}

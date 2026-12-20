@@ -1,0 +1,400 @@
+{
+  "key": "tax-compliance-real-estate-developer",
+  "published": "2026-11-05",
+  "topic": "real-estate-management",
+  "cover": "autoPosting",
+  "modules": [
+    "accounting",
+    "finance",
+    "brokers"
+  ],
+  "related": [
+    "real-estate-accounting-basics",
+    "commission-calculation",
+    "collection-by-installment"
+  ],
+  "vi": {
+    "slug": "tuan-thu-thue-chu-dau-tu-bat-dong-san",
+    "title": "Tuân thủ thuế của chủ đầu tư BĐS: lịch nghĩa vụ và dữ liệu nguồn",
+    "description": "Khung tuân thủ thuế cho chủ đầu tư bất động sản: sắc thuế chính, thời điểm phát sinh gắn với thu tiền theo tiến độ, dữ liệu nguồn và đối chiếu trước kê khai.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Với chủ đầu tư bất động sản, rủi ro thuế hiếm khi nằm ở việc không biết thuế suất. Rủi ro nằm ở dữ liệu: hóa đơn không khớp với tiền thu theo tiến độ, giá đất được trừ phân bổ không nhất quán giữa các căn, khoản tạm nộp trên tiền thu trước không theo kịp lịch thu, hoa hồng chi cho cá nhân thiếu hồ sơ khấu trừ. Mỗi sai lệch nhỏ lặp lại trên hàng nghìn giao dịch trong nhiều năm trở thành một khoản truy thu và tiền chậm nộp đáng kể khi thanh tra."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết không phải hướng dẫn thuế. Nó đề xuất cách tổ chức tuân thủ thuế từ góc độ vận hành: biết nghĩa vụ phát sinh từ đâu, dữ liệu nguồn nào cần chuẩn, và đối chiếu gì trước khi kê khai. Mọi vấn đề cụ thể về thuế suất, cách tính và thời hạn cần đối chiếu văn bản hiện hành và ý kiến tư vấn thuế."
+      },
+      {
+        "type": "h2",
+        "text": "Bản đồ nghĩa vụ thuế của một dự án"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "tax-map",
+          "kind": "matrix",
+          "title": "Các nghĩa vụ thuế chính và nghiệp vụ làm phát sinh",
+          "caption": "Tổng hợp định hướng, không đầy đủ. Cách tính và thời điểm cụ thể theo quy định hiện hành; doanh nghiệp cần tư vấn thuế xác nhận cho từng dự án.",
+          "alt": "Ma trận năm nghĩa vụ: thuế giá trị gia tăng, thuế thu nhập doanh nghiệp tạm nộp, quyết toán thuế thu nhập doanh nghiệp, khấu trừ thuế thu nhập cá nhân khi chi hoa hồng, nghĩa vụ tài chính về đất; cột nghiệp vụ phát sinh và dữ liệu nguồn.",
+          "corner": "Nghĩa vụ",
+          "columns": [
+            "Phát sinh từ",
+            "Dữ liệu nguồn"
+          ],
+          "rows": [
+            {
+              "label": "Thuế GTGT",
+              "cells": [
+                "Thu tiền theo tiến độ",
+                "Phiếu thu, giá đất được trừ"
+              ]
+            },
+            {
+              "label": "TNDN tạm nộp",
+              "cells": [
+                "Tiền thu trước bàn giao",
+                "Phiếu thu đã xác nhận"
+              ]
+            },
+            {
+              "label": "Quyết toán TNDN",
+              "cells": [
+                "Doanh thu khi bàn giao",
+                "Biên bản bàn giao, giá vốn"
+              ]
+            },
+            {
+              "label": "Khấu trừ TNCN",
+              "cells": [
+                "Chi hoa hồng cho cá nhân",
+                "Hồ sơ thuế người nhận"
+              ]
+            },
+            {
+              "label": "Nghĩa vụ về đất",
+              "cells": [
+                "Giao đất, cho thuê đất",
+                "Quyết định, thông báo nộp"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Thuế giá trị gia tăng và thu tiền theo tiến độ"
+      },
+      {
+        "type": "p",
+        "text": "Với hoạt động kinh doanh bất động sản thu tiền theo tiến độ, quy định về thuế và hóa đơn gắn thời điểm phát sinh nghĩa vụ với các lần thu tiền. Điều này có nghĩa dữ liệu phiếu thu không chỉ là việc của bộ phận thu tiền mà là dữ liệu nguồn của thuế. Hai điểm cần chuẩn:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mỗi khoản tiền thu được ghi nhận đúng ngày, đúng giao dịch, đúng căn, và chỉ khi đã được xác nhận tiền về.",
+          "Giá đất được trừ khi xác định giá tính thuế được xác định cho từng căn theo phương pháp nhất quán, có hồ sơ chứng minh."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Hóa đơn được lập qua hệ thống hóa đơn điện tử của doanh nghiệp. Mỗi kỳ, nên đối chiếu ba con số: tổng phiếu thu đã xác nhận theo giao dịch, tổng giá trị hóa đơn đã lập, và số liệu kê khai. Chênh lệch giữa phiếu thu và hóa đơn là dấu hiệu sớm của sai sót."
+      },
+      {
+        "type": "h2",
+        "text": "Thuế thu nhập doanh nghiệp: tạm nộp và quyết toán"
+      },
+      {
+        "type": "p",
+        "text": "Doanh thu bất động sản thường được ghi nhận khi bàn giao, trong khi tiền thu trước bàn giao có thể rất lớn. Quy định quản lý thuế có cơ chế tạm nộp thuế thu nhập doanh nghiệp trên số tiền thu theo tiến độ đối với trường hợp chưa bàn giao, và quyết toán khi bàn giao, ghi nhận doanh thu. Hệ quả vận hành:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dữ liệu tiền thu theo tiến độ, tách theo dự án, phải sẵn có cho từng kỳ khai thuế.",
+          "Khi căn được bàn giao, cần theo dõi khoản đã tạm nộp tương ứng để đối trừ khi quyết toán.",
+          "Giá vốn ghi nhận, bao gồm phần trích trước, phải có cơ sở được chấp nhận về thuế; số trích trước theo kế toán không mặc nhiên là số được trừ."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Khấu trừ thuế thu nhập cá nhân khi chi hoa hồng"
+      },
+      {
+        "type": "p",
+        "text": "Chủ đầu tư thường chi hoa hồng cho cả doanh nghiệp đại lý và cá nhân giới thiệu. Với cá nhân, doanh nghiệp có thể có nghĩa vụ khấu trừ thuế thu nhập cá nhân trước khi chi. Với doanh nghiệp, cần hóa đơn hợp lệ để chi phí được trừ. Kiểm soát hiệu quả là chặn chi khi chưa có hồ sơ thuế của người nhận hoặc chưa có hóa đơn, thay vì bổ sung sau. Cần lưu ý Luật Kinh doanh bất động sản 2023 đặt yêu cầu về hành nghề môi giới; chi hoa hồng cho cá nhân hành nghề độc lập cần được pháp chế xem xét."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "tax-close-flow",
+          "kind": "flow",
+          "title": "Đối chiếu trước mỗi kỳ kê khai",
+          "caption": "Đối chiếu dữ liệu nguồn trước khi kê khai rẻ hơn rất nhiều so với điều chỉnh sau thanh tra; mỗi chênh lệch được giải thích và lưu lại.",
+          "alt": "Lưu đồ năm bước: khóa dữ liệu thu tiền của kỳ, đối chiếu phiếu thu với hóa đơn, đối chiếu hoa hồng đã chi với khấu trừ và hóa đơn, đối chiếu sổ kế toán với số kê khai, lưu hồ sơ đối chiếu.",
+          "steps": [
+            {
+              "label": "Khóa dữ liệu kỳ",
+              "detail": "Phiếu thu đã xác nhận"
+            },
+            {
+              "label": "Thu tiền và hóa đơn",
+              "detail": "Theo giao dịch, theo căn"
+            },
+            {
+              "label": "Hoa hồng và khấu trừ",
+              "detail": "Hồ sơ thuế, hóa đơn"
+            },
+            {
+              "label": "Sổ sách và kê khai",
+              "detail": "Giải thích chênh lệch"
+            },
+            {
+              "label": "Lưu hồ sơ",
+              "detail": "Phục vụ thanh tra"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Lịch nghĩa vụ và người chịu trách nhiệm"
+      },
+      {
+        "type": "p",
+        "text": "Một lịch tuân thủ thuế cho từng pháp nhân giúp không bỏ sót hạn: kỳ khai thuế giá trị gia tăng, tạm nộp và quyết toán thuế thu nhập doanh nghiệp, khai khấu trừ thuế thu nhập cá nhân, các thông báo nộp nghĩa vụ về đất. Mỗi mục có người chịu trách nhiệm, người kiểm tra và ngày hoàn thành nội bộ trước hạn luật định. Với tập đoàn nhiều công ty dự án, lịch này cần tổng hợp được theo pháp nhân."
+      },
+      {
+        "type": "p",
+        "text": "Quy định thuế và hóa đơn thay đổi thường xuyên. Nên giao một người theo dõi văn bản mới, đánh giá tác động tới quy trình và dữ liệu, rồi cập nhật lịch tuân thủ và các quy tắc kế toán liên quan. Một thay đổi nhỏ về thời điểm lập hóa đơn hay cách xác định giá tính thuế có thể ảnh hưởng tới hàng nghìn giao dịch đang chạy."
+      },
+      {
+        "type": "h2",
+        "text": "Chuẩn bị cho thanh tra, kiểm tra thuế"
+      },
+      {
+        "type": "p",
+        "text": "Thanh tra thuế với chủ đầu tư thường đi sâu vào giá vốn, giá đất được trừ, thời điểm ghi nhận doanh thu, chi phí lãi vay và các khoản chi hoa hồng. Hồ sơ nên được chuẩn bị theo từng chủ đề, với số liệu truy được tới chứng từ: hợp đồng, phiếu thu, biên bản bàn giao, bảng phân bổ, bảng kê hoa hồng. Một hệ thống có nhật ký đầy đủ giúp trả lời câu hỏi “con số này đến từ đâu” trong vài phút thay vì vài tuần."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ đến đâu"
+      },
+      {
+        "type": "p",
+        "text": "LandCore không lập hóa đơn điện tử, không lập tờ khai thuế và không dựng sẵn báo cáo tài chính theo mẫu biểu. Phần LandCore hỗ trợ là dữ liệu nguồn và kiểm soát: phiếu thu chỉ có hiệu lực khi người thứ hai xác nhận, gắn giao dịch, hợp đồng và căn; bảng giá có phiên bản với VAT; Report Studio có bộ dữ liệu phiếu thu, đợt thanh toán, hợp đồng, dòng hoa hồng để đối chiếu theo kỳ; hồ sơ thuế người nhận hoa hồng, hóa đơn GTGT của đại lý, khấu trừ thuế thu nhập cá nhân và chặn chi khi thiếu hóa đơn; hạch toán tự động lập bút toán nháp theo quy tắc kế toán khai báo; khóa kỳ; nhật ký hoạt động chỉ ghi thêm."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Rủi ro thuế lớn nhất của chủ đầu tư bất động sản nằm ở đâu?",
+        "a": "Thường ở dữ liệu nguồn: phiếu thu, hóa đơn, giá đất được trừ, giá vốn và hồ sơ hoa hồng không khớp nhau, lặp lại trên nhiều giao dịch."
+      },
+      {
+        "q": "Có cần đối chiếu phiếu thu với hóa đơn mỗi kỳ không?",
+        "a": "Nên có. Với thu tiền theo tiến độ, nghĩa vụ thuế gắn với các lần thu, nên chênh lệch giữa phiếu thu và hóa đơn là dấu hiệu sớm của sai sót."
+      },
+      {
+        "q": "Có nên chi hoa hồng trước rồi bổ sung hồ sơ thuế sau?",
+        "a": "Không nên. Chặn chi khi thiếu hồ sơ thuế của người nhận hoặc thiếu hóa đơn hiệu quả hơn nhiều so với bổ sung sau."
+      }
+    ]
+  },
+  "en": {
+    "slug": "tax-compliance-real-estate-developer-vietnam",
+    "title": "Tax Compliance for Property Developers: Calendar and Source Data",
+    "description": "Tax compliance for property developers: main taxes, when obligations arise with progress collections, clean source data and reconciliations before filing.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "For property developers, tax risk rarely lies in not knowing the rate. It lies in data: invoices that do not match progress collections, land price deductions allocated inconsistently between units, provisional payments on advance collections lagging the collection schedule, commission paid to individuals without withholding records. Each small mismatch repeated across thousands of transactions over years becomes a significant assessment plus late-payment interest at audit."
+      },
+      {
+        "type": "p",
+        "text": "This is not tax advice. It proposes organising tax compliance operationally: knowing where obligations arise, which source data must be clean, and what to reconcile before filing. Check rates, calculations and deadlines against current rules and your tax adviser."
+      },
+      {
+        "type": "h2",
+        "text": "A map of a project's tax obligations"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "tax-map",
+          "kind": "matrix",
+          "title": "Main tax obligations and the transactions behind them",
+          "caption": "Indicative, not exhaustive. Calculations and timing follow current rules; have your tax adviser confirm them for each project.",
+          "alt": "Matrix of five obligations: VAT, provisional corporate income tax, CIT finalisation, personal income tax withholding on commission, land-related obligations; columns show what triggers them and the source data.",
+          "corner": "Obligation",
+          "columns": [
+            "Triggered by",
+            "Source data"
+          ],
+          "rows": [
+            {
+              "label": "VAT",
+              "cells": [
+                "Progress collections",
+                "Receipts, land deduction"
+              ]
+            },
+            {
+              "label": "Provisional CIT",
+              "cells": [
+                "Cash before handover",
+                "Confirmed receipts"
+              ]
+            },
+            {
+              "label": "CIT finalisation",
+              "cells": [
+                "Revenue at handover",
+                "Handover minutes, cost"
+              ]
+            },
+            {
+              "label": "PIT withholding",
+              "cells": [
+                "Commission to individuals",
+                "Payee tax records"
+              ]
+            },
+            {
+              "label": "Land obligations",
+              "cells": [
+                "Land allocation, lease",
+                "Decisions, payment notices"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "VAT and progress-based collections"
+      },
+      {
+        "type": "p",
+        "text": "For real estate sold with progress collections, tax and invoicing rules tie the timing of obligations to each collection. Receipt data is therefore not just a collections matter; it is tax source data. Two things must be right:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Each collection is recorded on the right date, transaction and unit, and only once the money is confirmed.",
+          "The land price deducted in determining the taxable price is set per unit by a consistent method with supporting records."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Invoices are issued through the company's e-invoicing system. Each period, reconcile three figures: confirmed receipts by transaction, total invoices issued, and the amounts filed. Differences between receipts and invoices are an early sign of error."
+      },
+      {
+        "type": "h2",
+        "text": "Corporate income tax: provisional and final"
+      },
+      {
+        "type": "p",
+        "text": "Real estate revenue is usually recognised at handover, while cash collected before handover can be very large. Tax administration rules provide for provisional CIT on progress collections for units not yet handed over, with finalisation when units are handed over and revenue recognised. Operationally:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Progress collection data by project must be available for each filing period.",
+          "When a unit is handed over, track the provisional amount already paid to offset at finalisation.",
+          "Recognised cost of sales, including accruals, needs a basis accepted for tax; accounting accruals are not automatically deductible."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Withholding PIT on commission"
+      },
+      {
+        "type": "p",
+        "text": "Developers pay commission to both agency companies and individual referrers. For individuals, the company may have to withhold personal income tax before paying. For companies, a valid invoice is needed for the cost to be deductible. The effective control is blocking payment until the payee's tax record or invoice exists, rather than collecting them afterwards. Note that the Law on Real Estate Business 2023 sets requirements on brokerage practice; paying commission to independent individuals should be reviewed by legal."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "tax-close-flow",
+          "kind": "flow",
+          "title": "Reconciling before each filing",
+          "caption": "Reconciling source data before filing is far cheaper than adjusting after an audit; each difference is explained and kept on file.",
+          "alt": "Five-step flow: lock the period's collection data, reconcile receipts with invoices, reconcile commission paid with withholding and invoices, reconcile the ledger with filed amounts, file the reconciliation.",
+          "steps": [
+            {
+              "label": "Lock period data",
+              "detail": "Confirmed receipts"
+            },
+            {
+              "label": "Receipts vs invoices",
+              "detail": "By transaction and unit"
+            },
+            {
+              "label": "Commission, withholding",
+              "detail": "Tax records, invoices"
+            },
+            {
+              "label": "Ledger vs filing",
+              "detail": "Explain differences"
+            },
+            {
+              "label": "File the record",
+              "detail": "Ready for audit"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h2",
+        "text": "A compliance calendar with owners"
+      },
+      {
+        "type": "p",
+        "text": "A tax calendar per legal entity prevents missed deadlines: VAT periods, provisional and final CIT, PIT withholding returns, land obligation payment notices. Each item has a preparer, a reviewer and an internal completion date ahead of the statutory deadline. Groups with many project companies need it consolidated by legal entity."
+      },
+      {
+        "type": "p",
+        "text": "Tax and invoicing rules change often. Assign someone to track new regulations, assess the impact on processes and data, and update the calendar and related accounting rules. A small change in invoice timing or taxable price can affect thousands of live transactions."
+      },
+      {
+        "type": "h2",
+        "text": "Preparing for tax audits"
+      },
+      {
+        "type": "p",
+        "text": "Tax audits of developers usually dig into cost of sales, land price deductions, revenue timing, interest costs and commission payments. Prepare files by topic, with figures traceable to documents: contracts, receipts, handover minutes, allocation schedules, commission statements. A system with complete logs lets you answer \"where does this number come from\" in minutes rather than weeks."
+      },
+      {
+        "type": "h2",
+        "text": "How far LandCore helps"
+      },
+      {
+        "type": "p",
+        "text": "LandCore does not issue e-invoices, prepare tax returns or produce statutory financial statements. It supports source data and controls: receipts take effect only once confirmed by a second person, linked to transaction, contract and unit; versioned price lists with VAT; Report Studio datasets for receipts, installments, contracts and commission lines for period reconciliations; payee tax records, agency VAT invoices, PIT withholding and blocking payment when an invoice is missing; auto-posting of draft journals under declared rules; period locking; and an append-only activity log."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Where does a developer's biggest tax risk lie?",
+        "a": "Usually in source data: receipts, invoices, land deductions, cost of sales and commission records that do not match, repeated across many transactions."
+      },
+      {
+        "q": "Should receipts be reconciled with invoices every period?",
+        "a": "Yes. With progress collections, obligations follow each collection, so receipt-invoice differences are an early sign of error."
+      },
+      {
+        "q": "Can commission be paid first and tax records collected later?",
+        "a": "It should not. Blocking payment until the payee's tax record or invoice exists is far more effective than chasing it afterwards."
+      }
+    ]
+  }
+}

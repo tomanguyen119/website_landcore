@@ -51,22 +51,32 @@ Aliases kept for other agents' code: `brand = navy`, `accent = gold`.
 - `Section tone="white|offwhite|canvas|cloud|navy" size="sm|md|lg" texture` – navy sections get `lc-grid-dark` texture and class `on-dark`.
 - `SectionHead eyebrow title lead center light` – standard section header (overline + h2 + lead).
 - Rhythm: alternate light / offwhite / navy sections; never two navy sections adjacent except CTA → footer.
+- Section variety (Home is the reference): editorial numbered list (challenges), screenshot-led cards (pillars), full-bleed aerial band with big statement (why), vertical-tab dashboard viewer with large frame (BI), pill-tab showcase (navy), split heading + link list (industries), split sticky heading + cards (AI). Avoid more than one plain card grid in a row.
+- Headings are sentence case – no `uppercase` on headings ≥ 24px (uppercase only for overlines / small labels).
 
 ## 4. Components
 
 - **Buttons** (`buttonClass`, `LinkButton`, variants):
   - `primary` / `accent`: gold sheen fill, navy text, gold shadow – one primary per view (Demo / Explore).
   - `navy`: solid navy (secondary on light).
-  - `outline`: bordered, on light.
-  - `white`: outline/white for dark sections.
-  - `ghost`, `link` (`ArrowLink`).
+  - `outline`: bordered. **Context-aware**: inside any `.on-dark` surface (dark PageHero, navy Section, CtaBand, footer) it turns white text + white/40 ring automatically (`.lc-btn-ctx` / `.lc-btn-outline` in index.css). Wrap a light card in `.on-light` (or use `.lc-card` / `bg-white`) to opt out.
+  - `white`: outline/white for dark sections (explicit).
+  - `ghost`, `link` (`ArrowLink`) – also context-aware.
+- **Dark-context guards** (index.css): inside `.on-dark`, `text-ink` → white/85, `text-ink-muted|soft` → white/72, `text-gold-700|accent-700|teal-700` → gold-300, `ring-line` → white/15 (not inside/at `.on-light`, `.lc-card`, `bg-white`, gold buttons). Copy written for light pages stays readable on navy heroes.
+- **CTA labels (exactly two, in `content/{vi,en}/ui.ts` `cta`)**: demo = "Đặt lịch Demo" / "Request a Demo"; consult = "Đăng ký tư vấn" / "Talk to an Expert". Mobile bar and article CTA use the same strings. Do not invent other labels for these two actions.
   - Sizes `sm | md | lg`; `arrow` prop adds animated arrow; `event` prop tracks analytics.
 - **Cards:** `.lc-card` (white, line border, soft shadow), `.lc-card-hover` (lift), `.lc-card-dark` (on navy). Domain cards in `cards.tsx`: `FeatureCard`, `SolutionCard`, `IndustryCard`, `ArticleCard` (navy grid placeholder if cover missing/fails).
 - **Status badges:** `StatusBadge status="live|partial|roadmap" light?` → "Đã có/Available", "Một phần/Partial", "Lộ trình/Roadmap". Any partial/roadmap capability must show one.
 - **Chips / IconTile / Eyebrow** in `ui.tsx`.
-- **Page hero:** `PageHero tone="dark|light"` with breadcrumbs, master-plan contour motif.
-- **CtaBand:** final navy CTA with Demo (primary) + Consult (white) + optional callback form.
-- **Screenshots:** `Shot.tsx` – `BrowserFrame`, `PhoneFrame`, `ShotFrame` (caption + lightbox), `Gallery`, `ShotImage`. Only real screenshots from `content/shots.ts`; a missing file renders a same-ratio branded placeholder ("Ảnh giao diện đang được cập nhật").
+- **Page hero:** `PageHero tone="dark|light" size="md|lg" motif` with breadcrumbs, land grid + master-plan contours; dark heroes without `aside` show a faint parcel-module motif (xl+). `size="md"` (default) = h1 `clamp(2.05rem…3rem)`, max 21ch beside an aside / 24ch without → 2–3 lines; keep long detail in `lead`. `size="lg"` = previous `text-display-lg`.
+- **CtaBand:** final navy CTA with Demo (primary) + Consult (white) + optional callback form. The footer CTA row hides itself automatically when a CtaBand is on the page (`body:has(#cta-band-title) .lc-footer-cta`).
+- **Screenshots:** `Shot.tsx` – `BrowserFrame`, `PhoneFrame`, `ShotFrame` (caption + lightbox), `Gallery` (N×2), `FeatureGallery` (one large frame + thumbnail strip – prefer on long pages), `ShotImage`. Only real screenshots from `content/shots.ts`.
+  - Missing file → same-ratio **dark branded placeholder** (navy, land grid, contours, LogoMark, "Ảnh giao diện đang được cập nhật"); the caption and the lightbox button are hidden while missing.
+  - `useShotStatus()` detects errors that fired before hydration (`img.complete && naturalWidth === 0` on mount) – reuse it for any `<img>` that may 404 (ArticleCard does).
+  - `useShotsAvailable(ids)` probes files on the client (null on the server) – use it for elements that should only APPEAR when a capture exists (hero phone, mobile showcase).
+  - Every id in `shots.ts` needs alt + caption in `ui.ts` `shotText` (VI + EN) or `tsc` fails.
+- **MobileShowcase** (`components/MobileShowcase.tsx`): "LandCore trên di động / LandCore on mobile", up to 3 phone frames from the `mobile*` captures; renders nothing until a capture is confirmed. Strings in `ui.mobileShowcase`. Used on Home and Platform.
+- **ArticleCard** covers = editorial OG images `/images/og/<key>-<locale>.jpg` (fallback: article cover).
 - **Logo:** `Logo variant="color|on-dark|mono" size tagline`, `LogoMark`. Inline SVG traced from the brand board (gold parcels + teal core).
 
 ## 5. Motifs (`motifs.tsx`)
@@ -74,11 +84,19 @@ Aliases kept for other agents' code: `brand = navy`, `accent = gold`.
 - `LandGrid` – parcel grid; use `highlights={false}` behind text (highlight rectangles are for empty areas only).
 - `ParcelModules` – isometric parcel tiles with teal core glow (decorative, `pointer-events-none`, hidden < lg where crowded).
 - `ParcelBullet` – list bullet.
-All motifs are `aria-hidden`.
+All motifs are `aria-hidden`; `MasterPlanLines`/`ParcelModules` accept `style`. Animated motifs pause off-screen (`usePauseOffscreen`, `.lc-paused`).
+
+### Brand visuals (`brandVisuals.tsx`) – the "aerial master plan" layer from the brand board
+Hand-built deterministic SVG (no stock/AI photos, no requests; SSR-safe):
+- `AerialPlan` – top-down master plan: blocks subdivided into lots, roads, boulevard, river, tree canopy, gold parcel edges, highlighted lots with glow, teal core block, travelling gold light along roads (`animate`), `calm` for behind text.
+- `AerialScene tilt="right|left|flat"` – the plan in CSS-3D aerial perspective with a soft closest-side mask. Used: Home hero (behind the real dashboard), Home "Why" full-bleed band, Platform layers band, About hero.
+- `BrandPanel kind="aerial|grid|contours|parcels" mark` – dark rounded panel for section backgrounds and **empty image slots** (never as a fake product screen).
+Rule: brand visuals are decoration; product claims are only shown with real captures.
 
 ## 6. Motion
 - Scroll reveal: `useScrollReveal()` + `data-reveal`; only below-the-fold elements are hidden (no CLS, no hidden LCP). `stagger(i)` sets `--reveal-delay`.
-- Keyframes: `lc-float`, `lc-float-slow`, `lc-pulse`, `lc-fade-in`, `lc-draw`; easing `ease-brand`.
+- Keyframes: `lc-float`, `lc-float-slow`, `lc-pulse`, `lc-fade-in`, `lc-draw`, `lc-travel` (light along a path, `pathLength=1`), `lc-rise` (fade-up for late-appearing elements); easing `ease-brand`.
+- Reveal has a scroll safety net (anything above the viewport bottom is shown), threshold 0.
 - `prefers-reduced-motion: reduce` disables reveal transforms, floats and draws.
 
 ## 7. Accessibility

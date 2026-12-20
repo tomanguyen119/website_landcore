@@ -1,0 +1,364 @@
+{
+ "key": "sell-through-rate",
+ "published": "2026-06-10",
+ "topic": "business-intelligence",
+ "cover": "inventoryGrid",
+ "modules": [
+  "inventory",
+  "sales",
+  "analytics"
+ ],
+ "related": [
+  "sales-inventory-management",
+  "property-status-lifecycle",
+  "guide-launching-a-project-for-sale"
+ ],
+ "vi": {
+  "slug": "ty-le-ban-het-dot-mo-ban-bat-dong-san",
+  "title": "Tỷ lệ bán hết theo đợt mở bán: đo sức hút từng rổ hàng",
+  "description": "Tỷ lệ bán hết (sell-through) cho biết một đợt mở bán đã ký được bao nhiêu phần hàng sau 30, 60, 90 ngày: cách tính, so sánh các đợt, quyết định mở đợt kế tiếp.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Tỷ lệ hấp thụ trả lời câu hỏi “tháng này bán nhanh hay chậm”. Nhưng khi ban điều hành cần quyết định có mở đợt hàng tiếp theo, có điều chỉnh giá đợt đang bán hay không, câu hỏi lại khác: đợt hàng đã tung ra thị trường được bao lâu và đã bán được bao nhiêu phần? Chỉ số trả lời câu hỏi này là tỷ lệ bán hết theo đợt mở bán, trong tiếng Anh gọi là sell-through rate."
+   },
+   {
+    "type": "p",
+    "text": "Khác với tỷ lệ hấp thụ tính theo tháng lịch, tỷ lệ bán hết được tính theo từng rổ hàng và theo tuổi của rổ hàng đó. Nhờ vậy, đợt mở bán tháng 3 và đợt mở bán tháng 9 có thể so sánh với nhau ở cùng mốc 30, 60 hay 90 ngày."
+   },
+   {
+    "type": "h2",
+    "text": "Định nghĩa và công thức"
+   },
+   {
+    "type": "p",
+    "text": "Một đợt mở bán là tập hợp sản phẩm được chuyển sang trạng thái mở bán trong cùng một quyết định – ví dụ tòa A giai đoạn 1, hoặc 80 căn nhà phố phân khu B. Tỷ lệ bán hết của đợt tại mốc N ngày được tính như sau:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tử số: số sản phẩm thuộc đợt đã ký hợp đồng mua bán trong vòng N ngày kể từ ngày mở bán, trừ sản phẩm có hợp đồng đã chấm dứt trong cùng khoảng thời gian (nếu dùng bản ròng).",
+     "Mẫu số: tổng số sản phẩm thuộc đợt tại ngày mở bán, không gồm sản phẩm bị khóa ngay từ đầu.",
+     "Kết quả: tỷ lệ phần trăm; theo dõi tại các mốc cố định như 7, 30, 60, 90 và 180 ngày."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Vì cả tử số và mẫu số đều gắn với một rổ hàng cố định, chỉ số này là một chỉ số theo nhóm (cohort). Con số của đợt cũ có thể tiếp tục tăng khi có thêm giao dịch, nhưng giá trị tại mốc 30 ngày đã qua thì không đổi – đó là điểm giúp so sánh công bằng."
+   },
+   {
+    "type": "h2",
+    "text": "So sánh các đợt ở cùng tuổi"
+   },
+   {
+    "type": "p",
+    "text": "Đặt các đợt mở bán vào cùng một bảng, mỗi dòng là một đợt, mỗi cột là một mốc tuổi, ta có bức tranh rõ hơn mọi biểu đồ theo tháng lịch."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "sell-through-matrix",
+     "kind": "matrix",
+     "title": "Tỷ lệ bán hết theo đợt mở bán và mốc tuổi",
+     "caption": "Mỗi dòng là một đợt mở bán, mỗi cột là số ngày kể từ khi mở bán. So sánh theo cột cho biết đợt nào đang chậm hơn các đợt trước.",
+     "alt": "Bảng ma trận ví dụ giả định gồm ba đợt mở bán và các mốc 30, 60, 90 ngày; đợt 3 có tỷ lệ tại mốc 30 ngày thấp hơn hai đợt trước.",
+     "note": "Ví dụ giả định, không phải số liệu dự án thật",
+     "corner": "Đợt \\ Mốc tuổi",
+     "columns": [
+      "30 ngày",
+      "60 ngày",
+      "90 ngày"
+     ],
+     "rows": [
+      {
+       "label": "Đợt 1 – Tòa A",
+       "cells": [
+        "42%",
+        "61%",
+        "74%"
+       ]
+      },
+      {
+       "label": "Đợt 2 – Tòa B",
+       "cells": [
+        "38%",
+        "57%",
+        "70%"
+       ]
+      },
+      {
+       "label": "Đợt 3 – Nhà phố",
+       "cells": [
+        "19%",
+        "31%",
+        "Chưa đến mốc"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Cách đọc bảng: nếu đợt mới nhất có tỷ lệ tại mốc 30 ngày thấp hơn đáng kể so với các đợt trước, nguyên nhân thường nằm ở sản phẩm (vị trí, loại căn, hướng), ở giá hoặc ở chính sách bán hàng – không phải do “thị trường tháng này yếu”. Ngược lại, nếu mọi đợt đều chậm lại ở cùng thời điểm lịch, nguyên nhân có thể đến từ bên ngoài: chính sách tín dụng, mùa vụ, tâm lý thị trường."
+   },
+   {
+    "type": "h2",
+    "text": "Gộp hay tách: tỷ lệ bán hết theo giá trị"
+   },
+   {
+    "type": "p",
+    "text": "Ngoài đếm số căn, có thể tính tỷ lệ bán hết theo giá trị: tổng giá trị hợp đồng đã ký trên tổng giá trị niêm yết của đợt tại ngày mở bán. Hai con số lệch nhau cho thấy cơ cấu bán: nếu tỷ lệ theo căn cao nhưng theo giá trị thấp, đợt đang bán tốt nhóm căn nhỏ, giá thấp và còn tồn các căn giá trị lớn. Khi tính theo giá trị, cần thống nhất giá trước thuế giá trị gia tăng, sau chiết khấu và không gồm phí bảo trì – như mọi chỉ số doanh số khác trong từ điển chỉ số."
+   },
+   {
+    "type": "h2",
+    "text": "Dùng tỷ lệ bán hết để ra quyết định"
+   },
+   {
+    "type": "h3",
+    "text": "Mở đợt tiếp theo"
+   },
+   {
+    "type": "p",
+    "text": "Nhiều chủ đầu tư đặt quy tắc mở đợt mới khi đợt hiện tại đạt một ngưỡng nhất định – ví dụ một tỷ lệ do ban điều hành quyết định tại mốc 60 ngày. Quy tắc này giúp tránh hai tình huống: mở đợt mới khi đợt cũ còn nhiều hàng khiến hai đợt cạnh tranh nhau, hoặc giữ hàng quá lâu khi nhu cầu đang tốt."
+   },
+   {
+    "type": "h3",
+    "text": "Điều chỉnh giá và chính sách"
+   },
+   {
+    "type": "p",
+    "text": "Khi một đợt chậm so với các đợt trước ở cùng tuổi, hãy cắt nhỏ theo loại sản phẩm, tầng, hướng để tìm nhóm hàng tồn. Việc điều chỉnh nên tạo một phiên bản bảng giá hoặc chính sách mới có ngày hiệu lực, để báo cáo sau này phân biệt được hàng bán trước và sau điều chỉnh."
+   },
+   {
+    "type": "h3",
+    "text": "Phân bổ hàng cho đại lý"
+   },
+   {
+    "type": "p",
+    "text": "Tỷ lệ bán hết theo phần hàng phân cho từng đại lý là thước đo trực tiếp về hiệu quả sử dụng giỏ hàng được giao. Đại lý giữ hàng lâu mà tỷ lệ thấp là ứng viên để thu hồi giỏ hàng ở kỳ phân bổ sau."
+   },
+   {
+    "type": "h2",
+    "text": "Những lỗi thường gặp"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Không xác định rõ đợt mở bán: căn được mở lẻ tẻ không gắn đợt khiến bảng so sánh mất ý nghĩa.",
+     "Dùng ngày giữ chỗ hoặc đặt cọc làm mốc bán nhưng lại gọi là “đã bán”: cần đặt tên rõ “tỷ lệ bán hết theo cọc” nếu dùng cách này.",
+     "Tính hàng được mở khóa giữa chừng vào mẫu số của ngày mở bán: hàng mở khóa nên được ghi nhận như một đợt nhỏ riêng.",
+     "Bỏ qua hợp đồng chấm dứt: nên trình bày cả bản gộp và bản ròng.",
+     "Chỉ nhìn tỷ lệ của đợt mới nhất mà không đặt cạnh các đợt trước ở cùng mốc tuổi: một con số đứng riêng không nói lên đợt hàng đang tốt hay xấu."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ đo tỷ lệ bán hết như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Bảng hàng ghi nhận trạng thái bán của từng sản phẩm cùng lịch sử chuyển trạng thái, cho biết ngày sản phẩm chuyển sang mở bán và ngày ký hợp đồng.",
+     "Cấu trúc dự án theo giai đoạn, phân khu, tòa giúp gắn sản phẩm với đợt hàng; giỏ hàng phân cho đại lý được quản lý theo hợp đồng phân phối.",
+     "Report Studio dùng bộ dữ liệu kho căn và sự kiện bán hàng để dựng bảng theo đợt và mốc tuổi; kết quả xuất Excel có ghi nhật ký.",
+     "Bảng giá có phiên bản và ngày hiệu lực, nên phân tích trước và sau điều chỉnh giá không bị lẫn."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Tỷ lệ bán hết khác tỷ lệ hấp thụ ở điểm nào?",
+    "a": "Tỷ lệ hấp thụ tính theo tháng lịch trên toàn bộ hàng có thể bán; tỷ lệ bán hết tính theo từng đợt mở bán và theo số ngày kể từ khi mở bán, nên so sánh được các đợt với nhau."
+   },
+   {
+    "q": "Nên theo dõi tỷ lệ bán hết ở những mốc nào?",
+    "a": "Các mốc phổ biến là 7, 30, 60, 90 và 180 ngày. Quan trọng là dùng cùng mốc cho mọi đợt."
+   },
+   {
+    "q": "Có nên tính theo giá trị thay vì số căn?",
+    "a": "Nên theo dõi cả hai. Chênh lệch giữa tỷ lệ theo căn và theo giá trị cho biết cơ cấu hàng đang bán và hàng còn tồn."
+   },
+   {
+    "q": "Ngưỡng mở đợt mới nên là bao nhiêu?",
+    "a": "Ngưỡng phụ thuộc chiến lược của từng dự án và do ban điều hành quyết định; điều quan trọng là ghi thành quy tắc và áp dụng nhất quán."
+   }
+  ]
+ },
+ "en": {
+  "slug": "sell-through-rate-real-estate-release",
+  "title": "Sell-through rate by release: measure each batch of stock",
+  "description": "Sell-through rate shows what share of a release has signed after 30, 60 or 90 days. How to calculate it, compare releases and decide when to open the next one.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Absorption rate tells you whether this month was fast or slow. But when management must decide whether to open the next release or adjust pricing on the current one, the question changes: how long has this batch been on the market and how much of it has sold? That metric is the sell-through rate by release."
+   },
+   {
+    "type": "p",
+    "text": "Unlike absorption, which runs on calendar months, sell-through is calculated per batch and by the batch’s age. A March release and a September release can be compared at the same 30, 60 or 90-day mark."
+   },
+   {
+    "type": "h2",
+    "text": "Definition and formula"
+   },
+   {
+    "type": "p",
+    "text": "A release is the set of units moved to “available” under one decision – tower A phase 1, say, or 80 townhouses in subdivision B. Sell-through at day N is:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Numerator: units in the release with a signed sale contract within N days of release, minus units whose contracts were terminated in the same window (for the net version).",
+     "Denominator: units in the release on release day, excluding units locked from the start.",
+     "Result: a percentage tracked at fixed marks such as 7, 30, 60, 90 and 180 days."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Because both parts refer to a fixed batch, sell-through is a cohort metric. An old release’s current figure can still grow, but its value at a past 30-day mark does not change – which is what makes comparisons fair."
+   },
+   {
+    "type": "h2",
+    "text": "Comparing releases at the same age"
+   },
+   {
+    "type": "p",
+    "text": "Put releases in one table – one row per release, one column per age mark – and you get a clearer picture than any calendar-month chart."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "sell-through-matrix",
+     "kind": "matrix",
+     "title": "Sell-through by release and age",
+     "caption": "Each row is a release, each column the days since release. Reading down a column shows which release is behind earlier ones.",
+     "alt": "Hypothetical matrix of three releases at 30, 60 and 90 days; release 3 is clearly behind the first two at day 30.",
+     "note": "Hypothetical example, not real project data",
+     "corner": "Release \\ Age",
+     "columns": [
+      "Day 30",
+      "Day 60",
+      "Day 90"
+     ],
+     "rows": [
+      {
+       "label": "Release 1 – Tower A",
+       "cells": [
+        "42%",
+        "61%",
+        "74%"
+       ]
+      },
+      {
+       "label": "Release 2 – Tower B",
+       "cells": [
+        "38%",
+        "57%",
+        "70%"
+       ]
+      },
+      {
+       "label": "Release 3 – Townhouses",
+       "cells": [
+        "19%",
+        "31%",
+        "Not yet reached"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "If the latest release is well behind earlier ones at day 30, the cause usually lies in the product (location, unit type, orientation), the price or the sales policy – not in “a weak month”. If every release slows at the same calendar time, the cause may be external: credit conditions, seasonality or sentiment."
+   },
+   {
+    "type": "h2",
+    "text": "Units or value"
+   },
+   {
+    "type": "p",
+    "text": "Besides counting units, you can measure sell-through by value: signed contract value over the release’s list value on release day. A gap between the two shows the mix: high unit sell-through with low value sell-through means smaller, cheaper units are moving and large-ticket units remain. Use the same value basis as every other sales metric – before VAT, net of discounts, excluding maintenance fees."
+   },
+   {
+    "type": "h2",
+    "text": "Using sell-through to decide"
+   },
+   {
+    "type": "h3",
+    "text": "Opening the next release"
+   },
+   {
+    "type": "p",
+    "text": "Many developers open a new release when the current one reaches a threshold set by management at, for example, day 60. The rule avoids two mistakes: opening a new batch while the old one still has plenty of stock so the two compete, or holding stock back while demand is strong."
+   },
+   {
+    "type": "h3",
+    "text": "Adjusting price and policy"
+   },
+   {
+    "type": "p",
+    "text": "When a release lags earlier ones at the same age, slice by unit type, floor and orientation to find the slow group. Make the change as a new price-list or policy version with an effective date, so later reports can separate units sold before and after."
+   },
+   {
+    "type": "h3",
+    "text": "Allocating stock to agencies"
+   },
+   {
+    "type": "p",
+    "text": "Sell-through of the stock allocated to each agency directly measures how well it uses its allocation. Agencies that hold stock for long with low sell-through are candidates for reallocation next time."
+   },
+   {
+    "type": "h2",
+    "text": "Common mistakes"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Not defining releases: units opened ad hoc without a batch make the comparison table meaningless.",
+     "Counting holds or deposits as “sold” without saying so; call it “sell-through by deposit” if you use that basis.",
+     "Adding units unlocked mid-way to the release-day denominator; treat them as a small separate release.",
+     "Ignoring terminated contracts; show both gross and net.",
+     "Looking at the latest release alone, without earlier releases at the same age: a single number does not say whether the batch is doing well."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports sell-through tracking"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The sales inventory records each unit’s sales status and status history, showing when it became available and when its contract was signed.",
+     "The project structure by phase, subdivision and tower ties units to releases; agency allocations are managed under distribution contracts.",
+     "Report Studio uses the inventory and sales-event datasets to build release-by-age tables; Excel exports are logged.",
+     "Price lists are versioned with effective dates, so before-and-after analysis of price changes stays clean."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How does sell-through differ from absorption?",
+    "a": "Absorption runs on calendar months over all stock that could be sold; sell-through runs per release and by days since release, so releases can be compared with each other."
+   },
+   {
+    "q": "Which age marks should I track?",
+    "a": "Common marks are 7, 30, 60, 90 and 180 days. What matters is using the same marks for every release."
+   },
+   {
+    "q": "Should I measure by value as well as units?",
+    "a": "Yes. The gap between unit and value sell-through shows which part of the stock is moving and which remains."
+   },
+   {
+    "q": "What threshold should trigger the next release?",
+    "a": "It depends on each project’s strategy and is set by management; the key is to write it down as a rule and apply it consistently."
+   }
+  ]
+ }
+}

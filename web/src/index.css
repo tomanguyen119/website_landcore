@@ -79,3 +79,27 @@
 }
 
 @keyframes lc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* ───────── Dark-context guards (UX review P0) ─────────
+   Anything rendered inside an `.on-dark` surface (dark PageHero, navy Section, CtaBand, footer, Lightbox) that was written
+   with light-background classes stays readable. `.on-light` (or a white card) opts a subtree back into light styling. */
+.on-dark .lc-btn-ctx:not(:where(.on-light, .lc-card, [class~="bg-white"], .bg-offwhite, .bg-gold, .bg-gold-sheen, .bg-accent) *) { color: #fff; }
+.on-dark .lc-btn-outline:not(:where(.on-light, .lc-card, [class~="bg-white"], .bg-offwhite, .bg-gold, .bg-gold-sheen, .bg-accent) *) { --tw-ring-color: rgba(255,255,255,.4); background-color: rgba(255,255,255,.04); }
+.on-dark .lc-btn-ctx:not(:where(.on-light, .lc-card, [class~="bg-white"], .bg-offwhite, .bg-gold, .bg-gold-sheen, .bg-accent) *):hover { background-color: rgba(255,255,255,.1); --tw-ring-color: rgba(255,255,255,.7); }
+.on-dark .text-ink:not(:where(.on-light, .lc-card, [class~="bg-white"], .bg-offwhite, .bg-gold, .bg-gold-sheen, .bg-accent) *):not(.on-light, .lc-card, [class~="bg-white"], .bg-offwhite, .bg-gold, .bg-gold-sheen, .bg-accent) { color: rgba(255,255,255,.85); }
+.on-dark :is(.text-ink-muted, .text-ink-soft):not(:where(.on-light, .lc-card, [class~="bg-white"], .bg-offwhite, .bg-gold, .bg-gold-sheen, .bg-accent) *):not(.on-light, .lc-card, [class~="bg-white"], .bg-offwhite, .bg-gold, .bg-gold-sheen, .bg-accent) { color: rgba(255,255,255,.72); }
+.on-dark :is(.text-accent-700, .text-gold-700, .text-gold-800, .text-teal-700):not(:where(.on-light, .lc-card, [class~="bg-white"], .bg-offwhite, .bg-gold, .bg-gold-sheen, .bg-accent) *):not(.on-light, .lc-card, [class~="bg-white"], .bg-offwhite, .bg-gold, .bg-gold-sheen, .bg-accent) { color: #E0C28A; }
+.on-dark .ring-line:not(:where(.on-light, .lc-card, [class~="bg-white"], .bg-offwhite, .bg-gold, .bg-gold-sheen, .bg-accent) *):not(.on-light, .lc-card, [class~="bg-white"], .bg-offwhite, .bg-gold, .bg-gold-sheen, .bg-accent) { --tw-ring-color: rgba(255,255,255,.15); }
+
+/* Footer CTA row is redundant when the page already ends with a CtaBand. */
+body:has(#cta-band-title) .lc-footer-cta { display: none; }
+
+/* Decorative motion is paused while off-screen (motifs.tsx usePauseOffscreen). */
+.lc-paused, .lc-paused * { animation-play-state: paused !important; }
+
+/* Aerial master-plan light lines (brandVisuals.tsx) */
+@keyframes lc-travel { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
+.lc-travel { stroke-dasharray: .1 .9; animation: lc-travel 7s linear infinite; animation-delay: var(--travel-delay, 0s); }
+@keyframes lc-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.lc-rise { animation: lc-rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--rise-delay, 0s); }
+@media (prefers-reduced-motion: reduce) { .lc-travel { animation: none; stroke-dasharray: none; opacity: .5; } .lc-rise { animation: none; } }

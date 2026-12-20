@@ -1,0 +1,361 @@
+{
+ "key": "guide-weekly-inventory-meeting",
+ "published": "2026-11-02",
+ "topic": "guides",
+ "cover": "inventoryProject",
+ "modules": [
+  "inventory",
+  "sales",
+  "analytics"
+ ],
+ "related": [
+  "sales-inventory-management",
+  "guide-monthly-sales-review",
+  "property-status-lifecycle"
+ ],
+ "vi": {
+  "slug": "huong-dan-hop-bang-hang-hang-tuan",
+  "title": "Hướng dẫn họp bảng hàng hằng tuần cho dự án đang mở bán",
+  "description": "Quy trình họp bảng hàng hằng tuần: chốt ảnh chụp quỹ căn, rà giữ chỗ và khóa nội bộ, phân tích căn tồn và ra quyết định điều chỉnh có người chịu trách nhiệm.",
+  "category": "Hướng dẫn thực hành",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 6,
+  "body": [
+   {
+    "type": "p",
+    "text": "Với một dự án đang mở bán, bảng hàng thay đổi từng giờ: căn được giữ chỗ, hết hạn giữ, chuyển sang đặt cọc, bị khóa nội bộ để chờ quyết định, hoặc được mở bán lại sau khi khách hủy. Họp tháng là quá chậm để phản ứng với những thay đổi đó, còn họp hằng ngày lại dễ biến thành báo cáo miệng. Nhịp họp hằng tuần, kéo dài 45 đến 60 phút, là điểm cân bằng phù hợp với phần lớn chủ đầu tư và sàn phân phối."
+   },
+   {
+    "type": "p",
+    "text": "Hướng dẫn này mô tả cách chuẩn bị và điều hành cuộc họp bảng hàng tuần: ai chuẩn bị số liệu, nhìn vào những màn hình nào, đặt câu hỏi gì với từng nhóm căn và chốt quyết định ra sao. Cuộc họp này khác với họp đánh giá kinh doanh tháng: trọng tâm là quỹ căn cụ thể, không phải kết quả doanh số tổng hợp."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "weekly-inventory",
+     "kind": "flow",
+     "title": "Nhịp họp bảng hàng hằng tuần",
+     "caption": "Số liệu chốt từ bảng hàng trước họp; cuộc họp tập trung vào căn tồn lâu, giữ chỗ sắp hết hạn và quyết định điều chỉnh; việc được theo dõi đến tuần sau.",
+     "alt": "Sơ đồ năm bước của cuộc họp bảng hàng hằng tuần: chốt ảnh chụp bảng hàng, rà giữ chỗ và khóa nội bộ, phân tích căn tồn, quyết định điều chỉnh, giao việc và theo dõi.",
+     "highlight": 2,
+     "steps": [
+      {
+       "label": "Chốt ảnh chụp",
+       "detail": "Bảng tổng hợp phân khu × loại × trạng thái"
+      },
+      {
+       "label": "Rà giữ chỗ, khóa",
+       "detail": "Sắp hết hạn, khóa nội bộ quá lâu"
+      },
+      {
+       "label": "Phân tích căn tồn",
+       "detail": "Theo phân khu, loại, hướng, tầng"
+      },
+      {
+       "label": "Quyết định",
+       "detail": "Giá, chính sách, phân giỏ, truyền thông"
+      },
+      {
+       "label": "Giao việc",
+       "detail": "Người, hạn, rà lại tuần sau"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Bước 1: Chuẩn bị ảnh chụp bảng hàng trước họp"
+   },
+   {
+    "type": "p",
+    "text": "Người chịu trách nhiệm là trợ lý kinh doanh hoặc chuyên viên quản lý quỹ căn. Việc chuẩn bị nên xong trước họp ít nhất nửa ngày để người dự họp đọc trước."
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Mở Bảng hàng, chọn dự án và từng phân khu hoặc tòa. Chọn chiều trạng thái cần xem ở ô Tô màu theo, đối chiếu chú giải và tổng số căn.",
+     "Xem bảng tổng hợp theo phân khu, loại sản phẩm và trạng thái để có số căn đang mở bán, đang giữ chỗ, đã đặt cọc, đã ký hợp đồng và đang khóa nội bộ.",
+     "Lưu cùng một báo cáo trong Báo cáo tự thiết kế, nhóm theo phân khu và loại sản phẩm, để mỗi tuần xuất ra đúng một định dạng và so được với tuần trước.",
+     "Ghi lại ngày giờ chốt số liệu trên tài liệu họp. Bảng hàng là số liệu sống; nếu không ghi thời điểm chốt, hai người có thể tranh luận về hai con số đều đúng ở hai thời điểm khác nhau."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Nếu muốn tự động hóa phần này, đặt lịch gửi báo cáo qua email vào sáng ngày họp. Mỗi người nhận chỉ thấy số liệu trong quyền và phạm vi của chính họ, nên có thể gửi cùng một báo cáo cho trưởng nhóm của nhiều phân khu."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 2: Rà giữ chỗ và khóa nội bộ"
+   },
+   {
+    "type": "p",
+    "text": "Phần đầu cuộc họp, khoảng 10 phút, dành cho những căn đang bị chiếm chỗ nhưng chưa tạo ra doanh số. Đây là nơi quỹ hàng bị rò rỉ nhiều nhất mà ít người nhìn thấy."
+   },
+   {
+    "type": "h3",
+    "text": "Giữ chỗ sắp hết hạn"
+   },
+   {
+    "type": "p",
+    "text": "Mở danh sách Giữ chỗ và lọc những giữ chỗ còn dưới một ngày. Với từng trường hợp, người phụ trách cho biết khách có đang tiến tới báo giá và đặt cọc hay không. Nếu quy tắc cho phép gia hạn, việc gia hạn phải có lý do cụ thể; nếu khách không mua, hủy giữ chỗ để trả căn về quỹ bán thay vì chờ hệ thống hết hạn."
+   },
+   {
+    "type": "h3",
+    "text": "Căn khóa nội bộ quá lâu"
+   },
+   {
+    "type": "p",
+    "text": "Khóa nội bộ hợp lý khi căn đang chờ quyết định giá, chờ xử lý pháp lý hoặc được giữ cho mục đích đã được phê duyệt. Mỗi căn khóa phải có lý do khóa. Cuộc họp rà những căn khóa lâu hơn ngưỡng mà ban điều hành đặt ra và quyết định mở khóa, giữ nguyên kèm thời hạn mới, hoặc chuyển cho người có thẩm quyền xử lý."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 3: Phân tích căn tồn"
+   },
+   {
+    "type": "p",
+    "text": "Phần chính của cuộc họp, khoảng 20 đến 25 phút. Mục tiêu là hiểu vì sao một nhóm căn không bán được, không phải liệt kê lại từng căn."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Nhóm căn tồn theo phân khu, loại sản phẩm, hướng, tầng và khoảng diện tích. Một nhóm căn có chung đặc điểm thường có chung nguyên nhân.",
+     "So sánh tốc độ hấp thụ của nhóm căn tồn với nhóm cùng loại đã bán tốt trong cùng dự án.",
+     "Đối chiếu với phễu khách hàng: nhóm căn này có ít lead quan tâm, hay có lead nhưng không chuyển sang báo giá, hay có báo giá nhưng khách không chấp nhận.",
+     "Ghi nhận ý kiến từ đội bán và đại lý: khách phản hồi về giá, vị trí, tiến độ thanh toán hay pháp lý."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Mở Lịch sử trạng thái của một vài căn tiêu biểu để xem căn đó đã từng được giữ chỗ bao nhiêu lần, bị hủy ở bước nào. Một căn được giữ đi giữ lại nhiều lần nhưng không chốt thường cho thấy vấn đề ở giá hoặc phương thức thanh toán, không phải ở nhu cầu."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 4: Ra quyết định điều chỉnh"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi nhóm căn tồn được gắn với một trong các hướng xử lý dưới đây. Cuộc họp tuần chỉ đề xuất và giao việc; các thay đổi về giá, chính sách và phương thức thanh toán vẫn đi qua quy trình phê duyệt như bình thường."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Điều chỉnh giá: lập phiên bản bảng giá mới cho nhóm căn liên quan và trình duyệt; không sửa đè lên phiên bản đang áp dụng.",
+     "Điều chỉnh chính sách bán hàng hoặc khuyến mãi: chạy mô phỏng trước để biết tác động lên giá sau chiết khấu và lịch thanh toán.",
+     "Điều chỉnh phân giỏ cho đại lý: chuyển nhóm căn tồn sang kênh đang có tốc độ bán tốt hơn.",
+     "Điều chỉnh truyền thông: chiến dịch tập trung vào nhóm căn cụ thể, đo bằng lead gắn chiến dịch.",
+     "Giữ nguyên và theo dõi: khi dữ liệu chưa đủ để kết luận, ghi rõ tuần nào sẽ xem lại."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Bước 5: Giao việc và theo dõi"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi quyết định được ghi thành một việc có người chịu trách nhiệm, hạn hoàn thành và kết quả mong đợi đo được, chẳng hạn số căn trong nhóm chuyển sang giữ chỗ trong hai tuần tới. Phần đầu của cuộc họp tuần sau dành năm phút rà lại danh sách việc này trước khi xem số liệu mới."
+   },
+   {
+    "type": "p",
+    "text": "Nên giữ biên bản họp ngắn gọn, đính kèm ảnh chụp bảng tổng hợp đã chốt. Sau vài tháng, chuỗi biên bản này trở thành tư liệu quý để rút kinh nghiệm cho dự án tiếp theo: nhóm căn nào khó bán, biện pháp nào có tác dụng, biện pháp nào không."
+   },
+   {
+    "type": "h2",
+    "text": "Những lỗi thường gặp"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Họp mà không có số liệu chốt trước, mất nửa thời gian để thống nhất con số.",
+     "Bàn từng căn một thay vì theo nhóm căn có chung đặc điểm.",
+     "Quyết định giảm giá ngay trong họp mà không qua phiên bản bảng giá và phê duyệt.",
+     "Không theo dõi việc đã giao, khiến cùng một nhóm căn tồn được bàn lại nhiều tuần liền."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ họp bảng hàng như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Bảng hàng tô màu theo chiều trạng thái, có bảng tổng hợp phân khu, loại sản phẩm và trạng thái; bấm vào ô để xem chi tiết căn.",
+     "Giữ chỗ có thời hạn và đếm ngược; khóa nội bộ bắt buộc ghi lý do; mọi thay đổi trạng thái lưu trong lịch sử.",
+     "Báo cáo tự thiết kế lưu sẵn định dạng họp và gửi email theo lịch, mỗi người nhận chỉ thấy số liệu trong phạm vi của mình.",
+     "Thay đổi giá và chính sách đi qua phiên bản và quy trình phê duyệt, nên quyết định của cuộc họp được thực thi có kiểm soát."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Ai nên dự họp bảng hàng hằng tuần?",
+    "a": "Giám đốc hoặc trưởng phòng kinh doanh, người quản lý quỹ căn, đại diện marketing và đầu mối quản lý đại lý. Kế toán chỉ cần tham gia khi có vấn đề về thu tiền cọc."
+   },
+   {
+    "q": "Họp tuần khác gì họp đánh giá kinh doanh tháng?",
+    "a": "Họp tuần tập trung vào quỹ căn cụ thể và các điều chỉnh ngắn hạn. Họp tháng đánh giá kết quả so với kế hoạch, phễu, kênh và hiệu quả đầu tư."
+   },
+   {
+    "q": "Có nên quyết định giảm giá ngay trong họp?",
+    "a": "Cuộc họp chỉ nên thống nhất hướng xử lý. Giá mới được lập thành phiên bản bảng giá và trình duyệt theo quy trình, để có dấu vết và người duyệt độc lập."
+   },
+   {
+    "q": "Bao lâu thì nên mở khóa một căn khóa nội bộ?",
+    "a": "Không có con số chung. Ban điều hành nên đặt ngưỡng phù hợp với dự án, và mọi căn khóa vượt ngưỡng được đưa ra họp tuần để quyết định."
+   }
+  ]
+ },
+ "en": {
+  "slug": "guide-weekly-inventory-meeting",
+  "title": "Guide: running a weekly inventory meeting for a live launch",
+  "description": "A weekly inventory meeting playbook: freeze the unit snapshot, review holds and internal locks, analyse slow units and agree adjustments with clear owners.",
+  "category": "Guides",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "While a project is on sale, inventory changes by the hour: units are held, holds expire, deposits are taken, units are locked internally pending a decision, or released again after a cancellation. A monthly meeting is too slow to react, and a daily one tends to become a verbal status report. A 45 to 60 minute weekly meeting is the right rhythm for most developers and brokerages."
+   },
+   {
+    "type": "p",
+    "text": "This guide explains how to prepare and run that meeting: who prepares the data, which screens to look at, which questions to ask of each group of units and how to close decisions. It differs from the monthly sales review: the focus is specific inventory, not aggregate results."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "weekly-inventory",
+     "kind": "flow",
+     "title": "The weekly inventory meeting rhythm",
+     "caption": "The inventory snapshot is frozen before the meeting; the meeting focuses on slow units, expiring holds and adjustments; actions are tracked into next week.",
+     "alt": "Five-step flow of the weekly inventory meeting: freeze the inventory snapshot, review holds and internal locks, analyse slow-moving units, decide adjustments, assign and follow up actions.",
+     "highlight": 2,
+     "steps": [
+      {
+       "label": "Freeze snapshot",
+       "detail": "Summary by zone, type and status"
+      },
+      {
+       "label": "Review holds, locks",
+       "detail": "Expiring holds, long internal locks"
+      },
+      {
+       "label": "Analyse slow units",
+       "detail": "By zone, type, orientation, floor"
+      },
+      {
+       "label": "Decide",
+       "detail": "Price, policy, allocation, messaging"
+      },
+      {
+       "label": "Assign actions",
+       "detail": "Owner, deadline, review next week"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Step 1: Prepare the inventory snapshot"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Open the inventory grid, select the project and each zone or tower, choose the status dimension to colour by and check the legend and unit totals.",
+     "Use the summary by zone, product type and status to count units on sale, on hold, deposited, contracted and internally locked.",
+     "Save the same layout as a Report Studio report grouped by zone and product type so every week is exported in one format and compared with the last.",
+     "Record the cut-off time on the meeting pack. Inventory is live data; without a timestamp, two people can argue over two numbers that were both correct at different moments."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "To automate this, schedule the report by email on meeting morning. Each recipient only sees data within their own permissions and scope."
+   },
+   {
+    "type": "h2",
+    "text": "Step 2: Review holds and internal locks"
+   },
+   {
+    "type": "p",
+    "text": "Spend the first ten minutes on units that are occupied but not producing sales. Filter holds expiring within a day; for each, the owner says whether the customer is moving to a quotation and deposit. Extensions need a concrete reason where the rules allow them; if the customer is not buying, cancel the hold rather than waiting for expiry."
+   },
+   {
+    "type": "p",
+    "text": "Internal locks are legitimate while a unit awaits a pricing decision, a legal fix or an approved reservation, and each one carries a reason. Review locks older than the threshold set by management and decide to release, extend with a new date or escalate."
+   },
+   {
+    "type": "h2",
+    "text": "Step 3: Analyse slow-moving units"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Group unsold units by zone, product type, orientation, floor and size band; shared traits usually mean a shared cause.",
+     "Compare absorption with similar units that sold well in the same project.",
+     "Check the funnel: few interested leads, leads that never reach a quotation, or quotations customers decline.",
+     "Collect feedback from sales staff and agencies on price, location, payment schedule or legal status."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Open the status history of a few typical units. A unit held repeatedly but never closed usually points to price or payment terms rather than demand."
+   },
+   {
+    "type": "h2",
+    "text": "Step 4: Agree adjustments"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Price: create a new price list version for the affected units and submit it for approval; never overwrite the active version.",
+     "Sales policy or promotion: run a simulation first to see the effect on net price and payment schedule.",
+     "Agency allocation: move slow units to the channel that is selling faster.",
+     "Marketing: a campaign focused on the unit group, measured by leads tagged to the campaign.",
+     "Hold and watch: when data is insufficient, record which week it will be revisited."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "The meeting proposes and assigns; price, policy and payment plan changes still go through normal approval."
+   },
+   {
+    "type": "h2",
+    "text": "Step 5: Assign and follow up"
+   },
+   {
+    "type": "p",
+    "text": "Each decision becomes an action with an owner, a deadline and a measurable outcome, such as the number of units in the group moving to hold within two weeks. Next week opens with a five-minute review of these actions. Keep short minutes with the frozen summary attached; over time they show which measures worked."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports the weekly inventory meeting"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "An inventory grid coloured by status dimension, with a zone, product type and status summary and unit details on click.",
+     "Time-limited holds with countdowns; internal locks require a reason; every status change is kept in history.",
+     "Saved Report Studio layouts delivered by scheduled email, scoped to each recipient.",
+     "Price and policy changes run through versions and approvals, so meeting decisions are executed under control."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Who should attend the weekly inventory meeting?",
+    "a": "The sales director or head of sales, the inventory owner, a marketing representative and the agency channel lead. Finance joins only when deposit collection is an issue."
+   },
+   {
+    "q": "How is it different from the monthly sales review?",
+    "a": "The weekly meeting looks at specific units and short-term adjustments. The monthly review assesses results against plan, funnel, channels and investment assumptions."
+   },
+   {
+    "q": "Should price cuts be decided in the meeting?",
+    "a": "The meeting agrees the direction. The new price is created as a price list version and approved through the workflow, giving a trail and an independent approver."
+   },
+   {
+    "q": "How long can a unit stay internally locked?",
+    "a": "There is no universal number. Management should set a threshold suited to the project, and any lock beyond it is reviewed in the weekly meeting."
+   }
+  ]
+ }
+}

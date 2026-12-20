@@ -121,7 +121,7 @@ async function procurement() {
   const cfo = await as('cfo');
   for (const [i, [code, name]] of sup.entries()) {
     if (state.supBank[code] || !state.suppliers[code]) continue;
-    const ch = await tryDo(`bank ${code}`, () => ms.post(`/api/v1/pur/suppliers/${state.suppliers[code]}/bank-changes`, { bankName: ['Vietcombank', 'BIDV', 'Techcombank', 'ACB', 'VPBank'][i % 5],
+    const ch = await tryDo(`bank ${code}`, async () => (await as('pho.tgd')).post(`/api/v1/pur/suppliers/${state.suppliers[code]}/bank-changes`, { bankName: ['Vietcombank', 'BIDV', 'Techcombank', 'ACB', 'VPBank'][i % 5],
       bankAccountNo: `${9700 + i}${String(10000000 + i * 7919).slice(0, 8)}`, bankAccountName: name.toUpperCase(), reason: 'Khai báo tài khoản nhận thanh toán theo hợp đồng' }));
     if (ch && await tryDo('approve bank', () => cfo.post(`/api/v1/pur/supplier-bank-changes/${ch.id}/approve`, {}))) state.supBank[code] = ch.id;
   }
@@ -472,13 +472,20 @@ async function commissions() {
   const s = await as('pho.tgd');
   if (state.ops?.commissionStatements) return;
   await tryDo('recalculate', () => s.post('/api/v1/agy/commission/recalculate', { legalEntityId: state.le.dev }));
+  for (const code of ['PGL', 'SVR', 'KNH', 'ACR', 'HDG', 'TPL']) {   // payee tax profile: the partners are companies (VAT invoice, no PIT withholding)
+    const tp = await tryDo('tax profile', () => s.get(`/api/v1/agy/partners/${state.agencies[code]}/tax-profile`));
+    if (!tp?.payeeType) await tryDo(`tax profile ${code}`, () => s.put(`/api/v1/agy/partners/${state.agencies[code]}/tax-profile`, { payeeType: 'DOANH_NGHIEP', acknowledgeLegalWarning: true, rowVersion: tp?.rowVersion ?? null }));
+  }
+  for (const st of list(await s.get('/api/v1/agy/commission/statements?status=DRAFT&pageSize=50')))
+    await tryDo('submit statement', async () => s.post(`/api/v1/agy/commission/statements/${st.id}/submit`, { rowVersion: await rv(s, `/api/v1/agy/commission/statements/${st.id}`) }));
   for (const code of ['PGL', 'SVR', 'KNH', 'ACR', 'HDG', 'TPL']) {
-    const st = await tryDo(`statement ${code}`, () => s.post('/api/v1/agy/commission/statements', { legalEntityId: state.le.dev, partnerId: state.agencies[code], periodFrom: day(-270), periodTo: day(-1) }));
+    if (list(await s.get(`/api/v1/agy/commission/statements?partnerId=${state.agencies[code]}`)).length) continue;
+    const st = await tryDo(`statement ${code}`, () => s.post('/api/v1/agy/commission/statements', { legalEntityId: state.le.dev, partnerId: state.agencies[code], periodFrom: day(-270), periodTo: day(0) }));
     if (!st) continue;
     await tryDo('submit statement', async () => s.post(`/api/v1/agy/commission/statements/${st.id}/submit`, { rowVersion: await rv(s, `/api/v1/agy/commission/statements/${st.id}`) }));
   }
   await approveAll(['giamdoc', 'cfo'], 'AGENCY_COMMISSION_STATEMENT', 'Đối chiếu khớp, đồng ý chi.');
-  state.ops.commissionStatements = true; save();
+  state.ops.commissionStatements = list(await s.get('/api/v1/agy/commission/statements')).length > 0; save();
 }
 
 export async function run() {

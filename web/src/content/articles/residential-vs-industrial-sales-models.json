@@ -1,0 +1,308 @@
+{
+  "key": "residential-vs-industrial-sales-models",
+  "published": "2026-12-15",
+  "topic": "real-estate-management",
+  "cover": "inventoryProject",
+  "modules": [
+    "sales",
+    "inventory",
+    "contracts"
+  ],
+  "related": [
+    "industrial-real-estate-operations",
+    "sales-inventory-management",
+    "sale-purchase-contract-management"
+  ],
+  "vi": {
+    "slug": "mo-hinh-ban-hang-nha-o-va-bat-dong-san-cong-nghiep",
+    "title": "Bán hàng nhà ở và bất động sản công nghiệp: khác nhau thế nào",
+    "description": "So sánh mô hình bán hàng nhà ở và bất động sản công nghiệp: khách hàng, kênh bán, sản phẩm, bảng giá, chu trình hợp đồng, thu tiền và chỉ số cần theo dõi.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Nhiều tập đoàn bất động sản Việt Nam vừa phát triển khu đô thị, vừa đầu tư khu công nghiệp. Trên sơ đồ tổ chức, cả hai đều có phòng kinh doanh, hợp đồng và kế toán thu tiền. Nhưng khi đặt cạnh nhau, cách bán một căn hộ và cách đưa một nhà đầu tư sản xuất vào khu công nghiệp gần như là hai nghề khác nhau. Áp dụng nguyên quy trình của mảng nhà ở sang mảng công nghiệp, hoặc ngược lại, thường gây ra những vướng mắc khó thấy cho đến khi đã muộn."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết so sánh hai mô hình trên năm khía cạnh: khách hàng và kênh bán, sản phẩm và bảng giá, chu trình giao dịch và hợp đồng, thu tiền và quan hệ sau bán, cùng các chỉ số cần theo dõi. Mục tiêu là giúp doanh nghiệp thiết kế quy trình và dữ liệu phù hợp cho từng mảng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "res-vs-ind",
+          "kind": "compare",
+          "title": "Mô hình bán hàng nhà ở và bất động sản công nghiệp",
+          "caption": "Hai mô hình khác nhau từ khách hàng, kênh bán, đơn vị sản phẩm đến chu trình hợp đồng; hệ thống và quy trình cần phản ánh đúng sự khác biệt này.",
+          "alt": "So sánh hai cột: nhà ở với khách cá nhân, nhiều đại lý, căn chuẩn hóa, chu trình ngắn; công nghiệp với khách doanh nghiệp, bán trực tiếp, lô theo hecta, đàm phán dài và quan hệ nhiều năm.",
+          "left": {
+            "title": "Nhà ở",
+            "items": [
+              "Khách cá nhân, số lượng lớn",
+              "Nhiều đại lý, sự kiện mở bán",
+              "Căn chuẩn hóa, bảng giá theo căn",
+              "Giữ chỗ, cọc, hợp đồng trong vài tuần",
+              "Thu tiền theo đợt, bàn giao, cấp sổ"
+            ]
+          },
+          "right": {
+            "title": "Công nghiệp",
+            "items": [
+              "Khách doanh nghiệp, nhiều nhà đầu tư nước ngoài",
+              "Bán trực tiếp, tư vấn, xúc tiến đầu tư",
+              "Lô theo hecta, có thể tách hoặc gộp",
+              "Đàm phán nhiều tháng, thỏa thuận nguyên tắc",
+              "Quan hệ dài hạn, phí dịch vụ hạ tầng"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Khách hàng và kênh bán"
+      },
+      {
+        "type": "p",
+        "text": "Khách mua nhà ở là cá nhân và hộ gia đình, số lượng lớn, quyết định dựa trên vị trí, giá, phương thức thanh toán và niềm tin vào chủ đầu tư. Kênh bán chủ yếu là mạng lưới đại lý phân phối và sự kiện mở bán. Bài toán quản trị là kiểm soát hàng trăm nhân viên môi giới cùng chào một giỏ hàng, chống giữ chỗ trùng và chi trả hoa hồng chính xác."
+      },
+      {
+        "type": "p",
+        "text": "Khách của bất động sản công nghiệp là doanh nghiệp sản xuất, logistics, trong đó nhiều nhà đầu tư nước ngoài. Số lượng giao dịch ít, giá trị mỗi giao dịch lớn, quyết định đi qua hội đồng quản trị và công ty mẹ ở nước ngoài. Kênh bán là đội kinh doanh trực tiếp, đơn vị tư vấn, hoạt động xúc tiến đầu tư. Bài toán quản trị là theo dõi một đường ống cơ hội dài nhiều tháng, nhiều đầu mối và nhiều phiên bản đề xuất."
+      },
+      {
+        "type": "h2",
+        "text": "Sản phẩm và bảng giá"
+      },
+      {
+        "type": "p",
+        "text": "Sản phẩm nhà ở được chuẩn hóa: căn hộ theo tòa, tầng, loại căn; nhà phố, biệt thự theo lô. Bảng giá lập theo từng căn với hệ số tầng, hướng, vị trí, có phiên bản và ngày hiệu lực. Chính sách bán hàng và khuyến mãi áp dụng cho số đông khách theo điều kiện rõ ràng."
+      },
+      {
+        "type": "p",
+        "text": "Sản phẩm công nghiệp là lô đất có hạ tầng, nhà xưởng hoặc kho xây sẵn, diện tích tính bằng hecta hoặc nghìn mét vuông. Lô có thể được tách hoặc gộp theo nhu cầu nhà đầu tư, nên hệ thống phải ghi nhận lịch sử thay đổi diện tích để không mất dấu quỹ đất. Giá thường là đơn giá trên mét vuông cho cả thời hạn sử dụng, có khung giá tham chiếu nhưng chốt qua đàm phán."
+      },
+      {
+        "type": "h2",
+        "text": "Chu trình giao dịch và hợp đồng"
+      },
+      {
+        "type": "h3",
+        "text": "Nhà ở: nhanh, chuẩn hóa, chịu ràng buộc pháp lý chặt"
+      },
+      {
+        "type": "p",
+        "text": "Chu trình thường là giữ chỗ, đặt cọc, ký hợp đồng mua bán trong vài tuần. Với nhà ở hình thành trong tương lai, Luật Kinh doanh bất động sản 2023 quy định điều kiện mở bán, mức đặt cọc tối đa và tỷ lệ thu tiền trước bàn giao. Hợp đồng soạn từ mẫu đã duyệt, các giá trị chép từ báo giá; phụ lục chỉ phát sinh khi đổi căn, đổi phương thức thanh toán hay điều chỉnh giá."
+      },
+      {
+        "type": "h3",
+        "text": "Công nghiệp: dài, đàm phán, gắn với dự án của khách"
+      },
+      {
+        "type": "p",
+        "text": "Chu trình có thể gồm thư bày tỏ quan tâm, thỏa thuận nguyên tắc, đặt cọc giữ lô, rồi hợp đồng thuê lại đất có hạ tầng hoặc hợp đồng chuyển nhượng, thường song ngữ. Điều khoản gắn với tiến độ cấp phép đầu tư và tiến độ xây dựng nhà máy của khách. Mỗi phiên bản điều khoản cần được lưu lại cùng người duyệt, vì tranh chấp nếu xảy ra thường liên quan đến cam kết trong giai đoạn đàm phán."
+      },
+      {
+        "type": "h2",
+        "text": "Thu tiền và quan hệ sau bán"
+      },
+      {
+        "type": "p",
+        "text": "Với nhà ở, thu tiền theo lịch đợt gắn mốc xây dựng, kết thúc bằng bàn giao và hồ sơ cấp giấy chứng nhận. Quan hệ sau đó chuyển dần sang ban quản trị tòa nhà. Rủi ro chính là nợ quá hạn trải trên hàng trăm khách, cần nhắc hạn và chính sách phạt nhất quán."
+      },
+      {
+        "type": "p",
+        "text": "Với công nghiệp, khách có thể trả tiền thuê đất một lần cho cả thời hạn hoặc theo kỳ, cùng các khoản phí dịch vụ hạ tầng định kỳ trong nhiều năm. Quan hệ với khách kéo dài suốt vòng đời khu, nên chất lượng dữ liệu khách hàng, hợp đồng và lịch sử trao đổi quan trọng không kém lúc bán."
+      },
+      {
+        "type": "h2",
+        "text": "Chỉ số cần theo dõi"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Nhà ở: số căn còn trống theo phân khu, tỷ lệ giữ chỗ chuyển thành đặt cọc, doanh số ký so với chỉ tiêu, tỷ lệ nợ quá hạn, số căn đến hạn bàn giao.",
+          "Công nghiệp: diện tích còn trống và đã ký, tỷ lệ lấp đầy, giá trị đường ống cơ hội theo giai đoạn đàm phán, thời gian trung bình từ tiếp xúc đến ký hợp đồng.",
+          "Chung cho cả hai: tiền thu so với kế hoạch dòng tiền, ngân sách đầu tư so với cam kết, hiệu quả dự án so với phương án đầu tư."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore phù hợp với từng mô hình đến đâu"
+      },
+      {
+        "type": "p",
+        "text": "LandCore được xây dựng quanh chu trình bán hàng của chủ đầu tư và hỗ trợ đầy đủ mô hình nhà ở: bảng hàng theo phân khu và loại sản phẩm, bảng giá có phiên bản, chính sách và khuyến mãi, giữ chỗ có hạn mức, đặt cọc trong cổng bán hàng, hợp đồng từ mẫu, kiểm tra trần thu tiền, thu tiền theo đợt, đại lý và hoa hồng, bàn giao."
+      },
+      {
+        "type": "p",
+        "text": "Với bất động sản công nghiệp, các phần dùng được là sổ thửa đất có xác minh pháp lý, cấu trúc dự án và sản phẩm dạng lô, hồ sơ pháp lý có hạn hiệu lực, CRM theo dõi cơ hội, hợp đồng và lịch thanh toán theo đợt, phân tích hiệu quả đầu tư theo kịch bản. LandCore chưa có phân hệ cho thuê với lập hóa đơn tiền thuê và phí dịch vụ định kỳ, cũng chưa có chữ ký số; doanh nghiệp công nghiệp nên trao đổi cụ thể phạm vi khi đánh giá."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có thể dùng chung một quy trình bán hàng cho nhà ở và khu công nghiệp không?",
+        "a": "Có thể dùng chung nền tảng dữ liệu như dự án, khách hàng, hợp đồng và thu tiền, nhưng quy trình nên tách: nhà ở cần kiểm soát số lượng và đại lý, công nghiệp cần quản lý đàm phán dài và điều khoản theo từng khách."
+      },
+      {
+        "q": "Vì sao cần lưu lịch sử tách, gộp lô đất công nghiệp?",
+        "a": "Vì diện tích là tài sản chính. Nếu không ghi nhận thay đổi ranh giới lô, tổng diện tích còn trống và đã ký sẽ lệch với quỹ đất thực tế và hồ sơ pháp lý."
+      },
+      {
+        "q": "Chỉ số nào quan trọng nhất với bất động sản công nghiệp?",
+        "a": "Thường là tỷ lệ lấp đầy, diện tích còn trống và giá trị đường ống cơ hội theo giai đoạn đàm phán, kết hợp dòng tiền thực thu so với kế hoạch."
+      },
+      {
+        "q": "LandCore có quản lý hợp đồng cho thuê khu công nghiệp không?",
+        "a": "Chưa có phân hệ cho thuê chuyên biệt với hóa đơn tiền thuê và phí dịch vụ định kỳ. LandCore hỗ trợ quản lý lô, pháp lý, cơ hội, hợp đồng và lịch thanh toán theo đợt, cùng phân tích đầu tư."
+      }
+    ]
+  },
+  "en": {
+    "slug": "residential-vs-industrial-sales-models",
+    "title": "Residential vs industrial real estate: how sales models differ",
+    "description": "Comparing residential and industrial real estate sales models: customers, channels, products, pricing, the contract cycle, collections and the metrics to track.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Many Vietnamese real estate groups develop both urban townships and industrial parks. On the org chart, both have a sales team, contracts and collections. Side by side, though, selling an apartment and bringing a manufacturer into an industrial park are almost two different professions. Copying the residential process to the industrial business, or vice versa, causes problems that stay hidden until it is too late."
+      },
+      {
+        "type": "p",
+        "text": "This article compares the two models across five areas: customers and channels, products and pricing, the transaction and contract cycle, collections and after-sales, and the metrics to track. The aim is to help companies design processes and data that fit each business."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "res-vs-ind",
+          "kind": "compare",
+          "title": "Residential versus industrial real estate sales models",
+          "caption": "The two models differ in customers, channels, product units and the contract cycle; systems and processes need to reflect those differences.",
+          "alt": "Two-column comparison: residential with individual buyers, many agencies, standard units and a short cycle; industrial with corporate clients, direct sales, lots in hectares, long negotiation and a multi-year relationship.",
+          "left": {
+            "title": "Residential",
+            "items": [
+              "Individual buyers at volume",
+              "Many agencies, launch events",
+              "Standard units, price per unit",
+              "Hold, deposit, contract within weeks",
+              "Instalments, handover, title certificate"
+            ]
+          },
+          "right": {
+            "title": "Industrial",
+            "items": [
+              "Corporate clients, often foreign investors",
+              "Direct sales, advisers, investment promotion",
+              "Lots in hectares, split or merged",
+              "Months of negotiation, a framework agreement",
+              "Long relationship, infrastructure service fees"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Customers and channels"
+      },
+      {
+        "type": "p",
+        "text": "Residential buyers are individuals and households at volume, deciding on location, price, payment terms and trust in the developer. Sales run mainly through distribution agencies and launch events. The management challenge is controlling hundreds of brokers pitching one inventory, preventing double holds and paying commissions accurately."
+      },
+      {
+        "type": "p",
+        "text": "Industrial clients are manufacturers and logistics firms, many of them foreign investors. Deals are few, each is large, and decisions go through boards and overseas parents. The channel is a direct sales team, advisers and investment promotion. The challenge is tracking a pipeline that runs for months with many contacts and many proposal versions."
+      },
+      {
+        "type": "h2",
+        "text": "Products and pricing"
+      },
+      {
+        "type": "p",
+        "text": "Residential products are standardised: apartments by tower, floor and type; townhouses and villas by plot. Price lists are set per unit with floor, orientation and position factors, versioned and dated. Sales policies and promotions apply to many buyers under clear conditions."
+      },
+      {
+        "type": "p",
+        "text": "Industrial products are serviced land lots and ready-built factories or warehouses, measured in hectares or thousands of square metres. Lots may be split or merged for an investor, so the system must record area changes to keep track of the land bank. Pricing is usually a rate per square metre for the full term, with a reference range but settled through negotiation."
+      },
+      {
+        "type": "h2",
+        "text": "Transaction and contract cycle"
+      },
+      {
+        "type": "h3",
+        "text": "Residential: fast, standardised, tightly regulated"
+      },
+      {
+        "type": "p",
+        "text": "The cycle is typically hold, deposit and sale contract within weeks. For off-plan housing, Vietnam’s 2023 Law on Real Estate Business sets launch conditions, a deposit cap and limits on collections before handover. Contracts come from approved templates with values copied from the quote; addenda arise only for unit swaps, payment method changes or price adjustments."
+      },
+      {
+        "type": "h3",
+        "text": "Industrial: long, negotiated, tied to the client’s project"
+      },
+      {
+        "type": "p",
+        "text": "The cycle may include a letter of interest, a framework agreement, a deposit to reserve a lot, then a land sublease contract with infrastructure or a transfer contract, often bilingual. Terms are tied to the client’s investment licensing and factory construction timeline. Each version of terms should be kept with its approver, because disputes usually concern commitments made during negotiation."
+      },
+      {
+        "type": "h2",
+        "text": "Collections and after-sales"
+      },
+      {
+        "type": "p",
+        "text": "In residential, collections follow an instalment schedule linked to construction milestones, ending with handover and title certificate paperwork. The relationship then moves to the building management board. The main risk is overdue balances spread across hundreds of buyers, requiring consistent reminders and penalty policies."
+      },
+      {
+        "type": "p",
+        "text": "In industrial, clients may pay land rent upfront for the full term or periodically, plus recurring infrastructure service fees for many years. The relationship lasts for the life of the park, so the quality of customer, contract and correspondence data matters as much as at the point of sale."
+      },
+      {
+        "type": "h2",
+        "text": "Metrics to track"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Residential: available units by zone, hold-to-deposit conversion, contracted sales against target, overdue ratio, units due for handover.",
+          "Industrial: available and contracted area, occupancy rate, pipeline value by negotiation stage, average time from first contact to signing.",
+          "Both: cash collected against the cash flow plan, investment budget against commitments, project returns against the investment case."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Where LandCore fits each model"
+      },
+      {
+        "type": "p",
+        "text": "LandCore is built around the developer sales cycle and fully supports the residential model: inventory by zone and product type, versioned price lists, policies and promotions, holds with quotas, deposits within the sales gate, contracts from templates, collection cap checks, instalment collections, agencies and commissions, and handover."
+      },
+      {
+        "type": "p",
+        "text": "For industrial real estate, the usable parts are the land parcel register with legal verification, project structure with lot-type products, legal documents with expiry, CRM opportunity tracking, contracts and instalment schedules, and scenario-based investment analysis. LandCore does not yet have a leasing module with rent invoicing and recurring service fees, nor e-signature; industrial developers should discuss scope specifically during evaluation."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can residential and industrial share one sales process?",
+        "a": "They can share the data foundation such as projects, customers, contracts and collections, but the processes should differ: residential needs volume and agency control, industrial needs long negotiation tracking and client-specific terms."
+      },
+      {
+        "q": "Why record the history of splitting and merging industrial lots?",
+        "a": "Because area is the core asset. Without recording boundary changes, available and contracted area will drift from the actual land bank and legal records."
+      },
+      {
+        "q": "Which metrics matter most for industrial real estate?",
+        "a": "Usually occupancy rate, available area and pipeline value by negotiation stage, alongside actual cash collected against plan."
+      },
+      {
+        "q": "Does LandCore manage industrial park lease contracts?",
+        "a": "There is no dedicated leasing module with rent invoicing and recurring service fees yet. LandCore supports lots, legal documents, opportunities, contracts and instalment schedules, plus investment analysis."
+      }
+    ]
+  }
+}

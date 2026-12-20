@@ -1,0 +1,434 @@
+{
+  "key": "overdue-collection-playbook",
+  "published": "2026-07-02",
+  "topic": "real-estate-management",
+  "cover": "reminders",
+  "modules": [
+    "finance",
+    "crm",
+    "contracts"
+  ],
+  "related": [
+    "receivables-aging-real-estate",
+    "late-payment-penalties",
+    "payment-reminders-sms-zalo"
+  ],
+  "vi": {
+    "slug": "xu-ly-no-qua-han-khach-mua-bat-dong-san",
+    "title": "Xử lý nợ quá hạn khách mua BĐS: kịch bản leo thang theo ngày",
+    "description": "Kịch bản xử lý nợ quá hạn cho chủ đầu tư bất động sản: các nấc leo thang theo số ngày, ai làm gì, lưu bằng chứng ra sao và khi nào cần chuyển sang pháp chế.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Phần lớn khách mua bất động sản thanh toán đúng hạn. Một tỷ lệ nhỏ chậm vài ngày vì quên hoặc vì thủ tục ngân hàng, và một nhóm nhỏ hơn nữa thực sự gặp khó khăn tài chính hoặc cố tình kéo dài. Vấn đề của nhiều chủ đầu tư là đối xử với cả ba nhóm như nhau: hoặc nhắc nợ dồn dập làm phiền khách tốt, hoặc chờ quá lâu với khách có rủi ro thật, đến khi phải xử lý thì hồ sơ không đủ để làm căn cứ."
+      },
+      {
+        "type": "p",
+        "text": "Một kịch bản leo thang theo số ngày quá hạn giúp đội thu tiền phản ứng đúng mức, nhất quán giữa các nhân viên và để lại bằng chứng đầy đủ cho từng bước. Bài viết đề xuất một khung kịch bản mà doanh nghiệp có thể điều chỉnh theo hợp đồng và chính sách của mình."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao cần kịch bản thay vì xử lý theo kinh nghiệm"
+      },
+      {
+        "type": "p",
+        "text": "Khi không có kịch bản, mỗi nhân viên thu tiền xử lý theo cảm tính. Người này gọi điện từ ngày đầu, người kia đợi hết tháng. Khách cùng tình trạng nhưng nhận được đối xử khác nhau, dễ dẫn tới khiếu nại. Quan trọng hơn, khi phải áp dụng các biện pháp theo hợp đồng như tính phạt hay chấm dứt hợp đồng, doanh nghiệp cần chứng minh đã thông báo đúng cách, đúng thời hạn mà hợp đồng quy định. Kịch bản chính là cách bảo đảm điều đó."
+      },
+      {
+        "type": "h2",
+        "text": "Các nấc leo thang theo số ngày quá hạn"
+      },
+      {
+        "type": "p",
+        "text": "Các mốc ngày dưới đây chỉ là ví dụ. Doanh nghiệp cần đặt mốc theo điều khoản hợp đồng mua bán, chính sách phạt chậm thanh toán đã duyệt và ý kiến pháp chế."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "escalation-ladder",
+          "kind": "matrix",
+          "title": "Ví dụ kịch bản leo thang nợ quá hạn",
+          "caption": "Ví dụ giả định. Mốc ngày và biện pháp phải khớp với điều khoản hợp đồng và chính sách phạt đã duyệt của từng dự án.",
+          "alt": "Ma trận năm nấc theo số ngày quá hạn: trước hạn, 1 đến 7 ngày, 8 đến 30 ngày, 31 đến 60 ngày, trên 60 ngày; cột hành động và người phụ trách, từ nhắc tự động đến chuyển pháp chế.",
+          "corner": "Nấc",
+          "columns": [
+            "Hành động chính",
+            "Người phụ trách"
+          ],
+          "rows": [
+            {
+              "label": "Trước hạn",
+              "cells": [
+                "Phiếu báo, nhắc tự động",
+                "Hệ thống, thu tiền"
+              ]
+            },
+            {
+              "label": "1–7 ngày",
+              "cells": [
+                "Nhắc lần hai, gọi xác nhận",
+                "Nhân viên thu tiền"
+              ]
+            },
+            {
+              "label": "8–30 ngày",
+              "cells": [
+                "Thông báo bằng văn bản",
+                "Trưởng nhóm thu tiền"
+              ]
+            },
+            {
+              "label": "31–60 ngày",
+              "cells": [
+                "Thông báo phạt, gặp khách",
+                "Trưởng phòng, kinh doanh"
+              ]
+            },
+            {
+              "label": "Trên 60 ngày",
+              "cells": [
+                "Hồ sơ biện pháp hợp đồng",
+                "Pháp chế, ban điều hành"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Trước hạn: phòng ngừa"
+      },
+      {
+        "type": "p",
+        "text": "Phiếu báo thanh toán gửi trước ngày đến hạn một khoảng đủ để khách chuẩn bị, kèm nhắc qua SMS hoặc Zalo với khách đã đồng ý nhận tin. Với đợt theo mốc xây dựng, thông báo đến hạn ngay khi mốc được xác nhận. Đây là nấc rẻ nhất và hiệu quả nhất: phần lớn chậm trễ do quên sẽ biến mất."
+      },
+      {
+        "type": "h3",
+        "text": "Từ 1 đến 7 ngày: nhắc nhẹ, tìm nguyên nhân"
+      },
+      {
+        "type": "p",
+        "text": "Nhắc lần hai và một cuộc gọi ngắn để xác nhận khách đã nhận thông báo, hỏi có vướng mắc gì không. Nhiều trường hợp nằm ở chỗ tiền đã chuyển nhưng sai nội dung, hoặc ngân hàng giải ngân chậm. Mỗi cuộc gọi được ghi lại thành hoạt động trên hồ sơ khách, có kết quả và hẹn tiếp."
+      },
+      {
+        "type": "h3",
+        "text": "Từ 8 đến 30 ngày: văn bản chính thức"
+      },
+      {
+        "type": "p",
+        "text": "Thông báo bằng văn bản, gửi theo địa chỉ và phương thức liên lạc ghi trong hợp đồng, nêu rõ đợt chậm, số tiền, số ngày quá hạn và hệ quả theo hợp đồng. Nếu chính sách cho phép tính phạt, đây là lúc tính thử để khách biết con số. Bản gửi và bằng chứng gửi được lưu trữ."
+      },
+      {
+        "type": "h3",
+        "text": "Từ 31 đến 60 ngày: làm việc trực tiếp"
+      },
+      {
+        "type": "p",
+        "text": "Trưởng phòng thu tiền cùng nhân viên kinh doanh phụ trách gặp khách. Mục tiêu là hiểu tình trạng thật: khách khó khăn tạm thời, khách muốn đổi phương thức thanh toán, hay khách muốn chấm dứt. Mỗi hướng có quy trình riêng, như tái cơ cấu lịch thanh toán qua phụ lục có duyệt. Thông báo phạt chính thức, nếu áp dụng, được lập, duyệt và phát hành."
+      },
+      {
+        "type": "h3",
+        "text": "Trên 60 ngày: chuyển hồ sơ cho pháp chế"
+      },
+      {
+        "type": "p",
+        "text": "Khi các biện pháp mềm không hiệu quả, hồ sơ được chuyển cho pháp chế để đánh giá các biện pháp theo hợp đồng. Chất lượng của nấc này phụ thuộc hoàn toàn vào việc các nấc trước có được ghi chép đầy đủ hay không."
+      },
+      {
+        "type": "h2",
+        "text": "Phân nhóm khách để điều chỉnh cách tiếp cận"
+      },
+      {
+        "type": "p",
+        "text": "Cùng số ngày quá hạn nhưng khách khác nhau cần cách tiếp cận khác nhau. Nên phân nhóm dựa trên lịch sử thanh toán: khách lần đầu chậm, khách hay chậm vài ngày rồi trả, khách đã chậm nhiều đợt liên tiếp. Nhóm đầu cần nhắc nhẹ nhàng; nhóm cuối cần lên nấc nhanh hơn. Ngoài ra, khách vay ngân hàng có thể chậm do giải ngân; đầu mối làm việc lúc này là ngân hàng chứ không chỉ là khách."
+      },
+      {
+        "type": "h2",
+        "text": "Bằng chứng: điều quyết định ở nấc cuối"
+      },
+      {
+        "type": "p",
+        "text": "Ở từng nấc, cần lưu được: nội dung đã gửi, kênh gửi, thời điểm gửi, kết quả liên hệ và cam kết của khách nếu có. Tin nhắn tự động nên được lưu nhật ký. Cuộc gọi nên được ghi thành hoạt động có kết quả theo danh mục, không phải ghi chú tự do. Văn bản thông báo nên được tạo từ mẫu đã duyệt để nội dung pháp lý nhất quán."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "evidence-flow",
+          "kind": "flow",
+          "title": "Chuỗi bằng chứng của một khoản nợ quá hạn",
+          "caption": "Mỗi nấc để lại một bản ghi có thời điểm; khi cần áp dụng biện pháp theo hợp đồng, pháp chế có ngay hồ sơ đầy đủ.",
+          "alt": "Lưu đồ năm bước: phiếu báo và nhắc tự động có nhật ký gửi, cuộc gọi ghi thành hoạt động, thông báo văn bản từ mẫu, thông báo phạt được duyệt, hồ sơ chuyển pháp chế.",
+          "steps": [
+            {
+              "label": "Nhắc tự động",
+              "detail": "Nhật ký gửi SMS, Zalo"
+            },
+            {
+              "label": "Cuộc gọi",
+              "detail": "Hoạt động có kết quả"
+            },
+            {
+              "label": "Văn bản",
+              "detail": "Từ mẫu đã duyệt"
+            },
+            {
+              "label": "Thông báo phạt",
+              "detail": "Lập, duyệt, phát hành"
+            },
+            {
+              "label": "Hồ sơ pháp chế",
+              "detail": "Đủ chứng cứ từng nấc"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Đo hiệu quả kịch bản"
+      },
+      {
+        "type": "p",
+        "text": "Ba chỉ số giúp biết kịch bản có hiệu quả không: tỷ lệ nợ quá hạn trên phải thu đến hạn, phân bố nợ theo nhóm tuổi nợ, và tỷ lệ khoản quá hạn được thu hồi ở từng nấc. Nếu phần lớn khoản nợ được thu ở nấc đầu, kịch bản đang làm tốt phần phòng ngừa. Nếu nợ dồn lên nhóm trên 60 ngày, cần xem lại tốc độ leo thang hoặc chất lượng làm việc trực tiếp."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ kịch bản thu nợ như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, công nợ theo đợt và tuổi nợ được tính từ lịch hợp đồng và phiếu thu đã xác nhận; bảng điều hành có chỉ số nợ quá hạn và tỷ lệ quá hạn. Nhắc hạn qua SMS brandname và Zalo OA chỉ gửi cho khách đã đồng ý, có giờ yên lặng, và quy tắc tự động hóa có thể kích hoạt nhắc theo sự kiện. Tác tử AI thu tiền có thể soạn nháp tin nhắc nợ để nhân viên kiểm tra, AI không tự gửi. Chính sách phạt chậm thanh toán có phiên bản, tính thử, thông báo phạt được lập, duyệt, phát hành hoặc miễn. Hoạt động liên hệ được ghi theo loại và kết quả trên hồ sơ khách; văn bản thông báo tạo từ mẫu Word đã duyệt."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nên bắt đầu gọi điện cho khách từ ngày quá hạn thứ mấy?",
+        "a": "Tùy chính sách doanh nghiệp. Thường nên có nhắc tự động trước và ngay sau hạn, rồi gọi xác nhận trong tuần đầu để tìm nguyên nhân trước khi gửi văn bản chính thức."
+      },
+      {
+        "q": "Vì sao cần ghi cuộc gọi thành hoạt động có kết quả?",
+        "a": "Để có bằng chứng thống nhất về việc đã liên hệ, nội dung và cam kết của khách; ghi chú tự do khó tổng hợp và khó dùng làm căn cứ."
+      },
+      {
+        "q": "Khách vay ngân hàng chậm thanh toán thì xử lý thế nào?",
+        "a": "Kiểm tra tình trạng giải ngân với ngân hàng trước, vì nguyên nhân có thể không nằm ở khách; vẫn ghi nhận các bước liên hệ như mọi khoản quá hạn."
+      },
+      {
+        "q": "Mốc ngày trong kịch bản lấy từ đâu?",
+        "a": "Từ điều khoản hợp đồng mua bán, chính sách phạt chậm thanh toán đã duyệt và ý kiến pháp chế; các mốc trong bài chỉ là ví dụ."
+      }
+    ]
+  },
+  "en": {
+    "slug": "overdue-buyer-payments-escalation-playbook",
+    "title": "Overdue Buyer Payments: An Escalation Playbook by Days Late",
+    "description": "An overdue collections playbook for developers: escalation steps by days past due, who does what, keeping evidence, and when to hand the case to legal.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Most property buyers pay on time. A small share are a few days late because they forgot or because of bank procedures, and a smaller group are genuinely in financial difficulty or deliberately stalling. The problem for many developers is treating all three groups the same: either chasing good customers too hard, or waiting too long with genuinely risky ones, so that when action is needed the file cannot support it."
+      },
+      {
+        "type": "p",
+        "text": "An escalation playbook by days past due helps the collections team respond proportionately, consistently across staff and with complete evidence at each step. This article proposes a framework you can adapt to your contracts and policies."
+      },
+      {
+        "type": "h2",
+        "text": "Why a playbook beats experience"
+      },
+      {
+        "type": "p",
+        "text": "Without a playbook, each collector acts on instinct. One calls on day one, another waits until month-end. Buyers in the same situation are treated differently, which invites complaints. More importantly, when contractual remedies such as penalties or termination are needed, the company must prove it gave notice in the way and within the time the contract requires. The playbook is how you ensure that."
+      },
+      {
+        "type": "h2",
+        "text": "Escalation steps by days past due"
+      },
+      {
+        "type": "p",
+        "text": "The day ranges below are only examples. Set them according to your sale contract terms, your approved late-payment policy and legal advice."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "escalation-ladder",
+          "kind": "matrix",
+          "title": "Example overdue escalation playbook",
+          "caption": "Hypothetical example. Day ranges and actions must match each project's contract terms and approved penalty policy.",
+          "alt": "Matrix of five steps by days past due: before due, 1 to 7 days, 8 to 30 days, 31 to 60 days, over 60 days; columns show main action and owner, from automatic reminders to referral to legal.",
+          "corner": "Step",
+          "columns": [
+            "Main action",
+            "Owner"
+          ],
+          "rows": [
+            {
+              "label": "Before due",
+              "cells": [
+                "Notice, automatic reminder",
+                "System, collections"
+              ]
+            },
+            {
+              "label": "1–7 days",
+              "cells": [
+                "Second reminder, call",
+                "Collector"
+              ]
+            },
+            {
+              "label": "8–30 days",
+              "cells": [
+                "Formal written notice",
+                "Collections lead"
+              ]
+            },
+            {
+              "label": "31–60 days",
+              "cells": [
+                "Penalty notice, meeting",
+                "Manager, sales"
+              ]
+            },
+            {
+              "label": "Over 60 days",
+              "cells": [
+                "Contract remedy file",
+                "Legal, management"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Before due: prevention"
+      },
+      {
+        "type": "p",
+        "text": "Send the payment notice early enough for the buyer to prepare, with SMS or Zalo reminders to buyers who have consented. For milestone installments, notify as soon as the milestone is confirmed. This is the cheapest and most effective step: most forgetful lateness disappears."
+      },
+      {
+        "type": "h3",
+        "text": "1 to 7 days: gentle reminder, find the cause"
+      },
+      {
+        "type": "p",
+        "text": "A second reminder and a short call to confirm the buyer received the notice and ask whether anything is in the way. Often the money was sent with the wrong reference, or the bank disbursed late. Each call is logged as an activity on the customer record with an outcome and next step."
+      },
+      {
+        "type": "h3",
+        "text": "8 to 30 days: formal written notice"
+      },
+      {
+        "type": "p",
+        "text": "A written notice sent to the address and contact method in the contract, stating the late installment, amount, days overdue and contractual consequences. If your policy allows penalties, simulate the penalty now so the buyer knows the figure. Keep the notice and proof of sending."
+      },
+      {
+        "type": "h3",
+        "text": "31 to 60 days: meet the buyer"
+      },
+      {
+        "type": "p",
+        "text": "The collections manager and the responsible salesperson meet the buyer to understand the real situation: temporary difficulty, a wish to change the payment plan, or a wish to exit. Each path has its own process, such as restructuring the schedule through an approved addendum. Formal penalty notices, if applicable, are prepared, approved and issued."
+      },
+      {
+        "type": "h3",
+        "text": "Over 60 days: hand over to legal"
+      },
+      {
+        "type": "p",
+        "text": "When soft measures fail, the file goes to legal to assess contractual remedies. The quality of this step depends entirely on whether the earlier steps were documented."
+      },
+      {
+        "type": "h2",
+        "text": "Segment buyers to adjust the approach"
+      },
+      {
+        "type": "p",
+        "text": "The same days past due can call for different approaches. Segment by payment history: first-time late payers, habitual few-days-late payers, and buyers late on several consecutive installments. The first need a gentle touch; the last need faster escalation. Buyers with bank loans may be late because of disbursement, in which case the bank is the counterpart, not only the buyer."
+      },
+      {
+        "type": "h2",
+        "text": "Evidence decides the final step"
+      },
+      {
+        "type": "p",
+        "text": "At each step, keep: what was sent, the channel, the time, the contact outcome and any commitment from the buyer. Automatic messages should be logged. Calls should be recorded as activities with outcomes from a list, not free notes. Written notices should come from approved templates so legal wording is consistent."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "evidence-flow",
+          "kind": "flow",
+          "title": "The evidence chain of an overdue balance",
+          "caption": "Each step leaves a timestamped record; when a contractual remedy is needed, legal has a complete file immediately.",
+          "alt": "Five-step flow: notices and automatic reminders with send log, calls recorded as activities, written notice from a template, approved penalty notice, file handed to legal.",
+          "steps": [
+            {
+              "label": "Automatic reminder",
+              "detail": "SMS and Zalo send log"
+            },
+            {
+              "label": "Call",
+              "detail": "Activity with outcome"
+            },
+            {
+              "label": "Written notice",
+              "detail": "From an approved template"
+            },
+            {
+              "label": "Penalty notice",
+              "detail": "Prepared, approved, issued"
+            },
+            {
+              "label": "Legal file",
+              "detail": "Evidence from every step"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Measuring the playbook"
+      },
+      {
+        "type": "p",
+        "text": "Three indicators show whether it works: overdue amount as a share of receivables due, distribution of balances across aging buckets, and the share of overdue amounts recovered at each step. If most balances are recovered at the first steps, prevention is working. If balances pile up beyond 60 days, review the escalation pace or the quality of direct engagement."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports the playbook"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, installment balances and aging are calculated from the contract schedule and confirmed receipts; the executive dashboard includes overdue amount and overdue ratio. SMS brandname and Zalo OA reminders go only to consenting buyers, respect quiet hours, and automation rules can trigger reminders on events. The collections AI agent can draft reminder messages for staff to review; it never sends them itself. Late-payment policies are versioned with simulation, and penalty notices are prepared, approved, issued or waived. Contact activities are logged by type and outcome on the customer record, and written notices are generated from approved Word templates."
+      }
+    ],
+    "faq": [
+      {
+        "q": "From which day should we start calling buyers?",
+        "a": "It depends on your policy. Usually automatic reminders run before and just after the due date, followed by a call in the first week to find the cause before formal notice."
+      },
+      {
+        "q": "Why log calls as activities with outcomes?",
+        "a": "To have consistent evidence of contact, content and buyer commitments; free-text notes are hard to aggregate and weak as evidence."
+      },
+      {
+        "q": "What if a buyer with a bank loan is late?",
+        "a": "Check the disbursement status with the bank first, because the cause may not lie with the buyer; still log every contact step as for any overdue balance."
+      },
+      {
+        "q": "Where do the day ranges come from?",
+        "a": "From the sale contract terms, the approved late-payment policy and legal advice; the ranges in this article are only examples."
+      }
+    ]
+  }
+}

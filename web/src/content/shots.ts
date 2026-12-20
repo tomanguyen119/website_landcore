@@ -11,6 +11,11 @@ export const shotFiles = {
   home: 'dashboard/landcore-home',
   dashExecutive: 'dashboard/landcore-executive-dashboard',
   dashSales: 'dashboard/landcore-sales-dashboard',
+  dashInventory: 'dashboard/landcore-dashboard-inventory',
+  dashCollection: 'dashboard/landcore-dashboard-collection',
+  dashAgency: 'dashboard/landcore-dashboard-agency',
+  dashMarketing: 'dashboard/landcore-dashboard-marketing',
+  dashCashflow: 'dashboard/landcore-dashboard-cashflow',
   dashboardList: 'dashboard/landcore-dynamic-dashboards',
   approvals: 'dashboard/landcore-approval-inbox',
   // Projects

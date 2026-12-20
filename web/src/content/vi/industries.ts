@@ -13,7 +13,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
     shot: 'inventoryProject', gallery: ['transactions', 'contracts', 'milestones'],
     metaTitle: 'Phần mềm quản lý cho chủ đầu tư bất động sản | LandCore',
     metaDescription: 'Phần mềm cho chủ đầu tư bất động sản: quỹ đất, cổng mở bán, bảng hàng, giữ chỗ, HĐMB, thu tiền theo lịch, mốc tiến độ và bàn giao.',
-    heroTitle: 'Chủ đầu tư: biết chính xác từng căn đang ở đâu trong vòng đời dự án.',
+    heroTitle: 'Biết chính xác từng căn đang ở đâu trong vòng đời dự án.',
     heroLead: 'Một dự án có hàng trăm đến hàng nghìn sản phẩm, mỗi sản phẩm đi qua mở bán, giữ chỗ, cọc, hợp đồng, các đợt thanh toán và bàn giao. LandCore giữ tất cả trên một bảng hàng và một hồ sơ căn.',
     context: [
       'Nhiều công ty dự án, nhiều giai đoạn mở bán song song',
@@ -78,7 +78,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
     shot: 'investmentCases', gallery: ['investmentAnalytics', 'parcelDetail', 'planActual'],
     metaTitle: 'Phần mềm cho công ty đầu tư bất động sản | LandCore',
     metaDescription: 'Phần mềm cho công ty đầu tư BĐS: quỹ đất, xác minh pháp lý thửa đất, phương án đầu tư NPV, IRR, hoàn vốn, ngân sách và dòng tiền.',
-    heroTitle: 'Công ty đầu tư: thẩm định trên dữ liệu có kiểm chứng, theo dõi sau quyết định.',
+    heroTitle: 'Thẩm định trên dữ liệu có kiểm chứng, theo dõi sau quyết định.',
     heroLead: 'Giá trị của công ty đầu tư nằm ở chất lượng quyết định. LandCore lưu quỹ đất, pháp lý và mô hình tài chính trong một hệ thống có phiên bản và phê duyệt, rồi nối sang ngân sách và dòng tiền khi dự án triển khai.',
     context: [
       'Danh mục nhiều thửa đất, nhiều cơ hội đang thẩm định cùng lúc',
@@ -141,7 +141,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
     shot: 'agencyPortal', gallery: ['agencies', 'agencyContract', 'commission'],
     metaTitle: 'Phần mềm quản lý sàn giao dịch & đại lý phân phối BĐS | LandCore',
     metaDescription: 'Phần mềm quản lý sàn giao dịch, đại lý phân phối BĐS: hợp đồng phân phối, giỏ hàng độc quyền, hạn mức giữ chỗ, hoa hồng và cổng đại lý.',
-    heroTitle: 'Sàn phân phối: giỏ hàng rõ ràng, hoa hồng minh bạch, đối soát không qua email.',
+    heroTitle: 'Giỏ hàng rõ ràng, hoa hồng minh bạch, đối soát không qua email.',
     heroLead: 'Quan hệ giữa chủ đầu tư và sàn phân phối được ghi bằng hợp đồng phân phối, giỏ hàng và chính sách hoa hồng trong LandCore. Sàn xem giỏ hàng, giao dịch và bảng kê của mình trên cổng đại lý.',
     context: [
       'Một dự án có thể có nhiều sàn F1 phân phối cùng lúc',
@@ -205,7 +205,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
     shot: 'leads', gallery: ['leadDetail', 'holds', 'dashSales'],
     metaTitle: 'Phần mềm quản lý môi giới bất động sản | CRM BĐS | LandCore',
     metaDescription: 'Phần mềm quản lý môi giới bất động sản: lead theo chiến dịch, CRM chống trùng, giữ chỗ, báo giá, đặt cọc, hoa hồng và dashboard kinh doanh.',
-    heroTitle: 'Công ty môi giới: mọi khách, mọi giao dịch, mọi khoản hoa hồng có nguồn gốc.',
+    heroTitle: 'Mọi khách, mọi giao dịch, mọi khoản hoa hồng có nguồn gốc.',
     heroLead: 'Môi giới dự án cần tốc độ và kỷ luật cùng lúc. LandCore cho đội kinh doanh bảng hàng thật và báo giá đúng chính sách, đồng thời cho quản lý quy tắc rõ ràng về khách hàng, giữ chỗ và hoa hồng.',
     context: [
       'Đội ngũ đông, biến động nhân sự cao',
@@ -269,7 +269,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
     shot: 'tickets', gallery: ['handoverDetail', 'customerPortal', 'propertyStatus'],
     metaTitle: 'Phần mềm quản lý bàn giao căn hộ & CSKH bất động sản | LandCore',
     metaDescription: 'Phần mềm quản lý bàn giao căn hộ, CSKH: điều kiện bàn giao, checklist, lỗi tồn tại có ảnh, ticket theo SLA, cổng khách hàng.',
-    heroTitle: 'Sau bán hàng: bàn giao có kiểm soát, yêu cầu của khách có hạn xử lý.',
+    heroTitle: 'Bàn giao có kiểm soát, yêu cầu của khách có hạn xử lý.',
     heroLead: 'Ban bàn giao và CSKH làm việc trên chính hồ sơ căn mà kinh doanh và kế toán đã cập nhật: hợp đồng, thanh toán, pháp lý. Nhờ đó điều kiện bàn giao và câu trả lời cho khách đều dựa trên số liệu.',
     context: [
       'Bàn giao hàng trăm căn trong vài tuần',
@@ -333,7 +333,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
     shot: 'parcels', gallery: ['projectStructure', 'legalDocuments', 'paymentPlans'],
     metaTitle: 'Phần mềm quản lý dự án bất động sản công nghiệp | LandCore',
     metaDescription: 'Phần mềm cho dự án BĐS công nghiệp bán / chuyển nhượng: quỹ đất, pháp lý, phân khu, bảng hàng lô, hợp đồng, thu tiền. Chưa hỗ trợ cho thuê.',
-    heroTitle: 'Bất động sản công nghiệp: quản lý quỹ đất, lô và dòng tiền trên một hệ thống.',
+    heroTitle: 'Quản lý quỹ đất, lô và dòng tiền trên một hệ thống.',
     heroLead: 'Với dự án công nghiệp có mô hình bán hoặc chuyển nhượng sản phẩm, LandCore quản lý quỹ đất, cấu trúc phân khu, bảng hàng lô / nhà xưởng, hợp đồng và lịch thanh toán. Mô hình cho thuê dài hạn cần được đánh giá riêng – xem phần phạm vi bên dưới.',
     context: [
       'Quỹ đất lớn, nhiều phân khu chức năng',
@@ -398,7 +398,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
     shot: 'properties', gallery: ['salesPolicies', 'promotions', 'contractDetail'],
     metaTitle: 'Phần mềm quản lý bán hàng bất động sản thương mại | LandCore',
     metaDescription: 'Phần mềm bán hàng BĐS thương mại – shophouse, officetel, condotel: bảng giá, chính sách, khuyến mãi, hợp đồng, thu tiền. Không gồm cho thuê.',
-    heroTitle: 'Bất động sản thương mại: bán sản phẩm giá trị cao với chính sách linh hoạt mà vẫn kiểm soát.',
+    heroTitle: 'Bán sản phẩm giá trị cao với chính sách linh hoạt mà vẫn kiểm soát.',
     heroLead: 'Sản phẩm thương mại thường có giá trị lớn, chính sách bán hàng và khuyến mãi phức tạp, nhiều phương thức thanh toán. LandCore tính giá ở một nơi, theo quy tắc đã duyệt, và nối thẳng sang hợp đồng và thu tiền.',
     context: [
       'Sản phẩm đa dạng: shophouse, officetel, condotel, mặt bằng khối đế',
@@ -461,7 +461,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
     shot: 'inventoryGrid', gallery: ['quote', 'reminders', 'customerPortal'],
     metaTitle: 'Phần mềm quản lý bán hàng dự án nhà ở, căn hộ | LandCore',
     metaDescription: 'Phần mềm bán hàng dự án nhà ở: bảng hàng thời gian thực, giữ chỗ, báo giá, HĐMB, thu tiền theo tiến độ, nhắc hạn SMS / Zalo, bàn giao.',
-    heroTitle: 'Nhà ở: bán hàng nghìn căn, thu tiền nhiều năm, bàn giao đúng hẹn.',
+    heroTitle: 'Bán hàng nghìn căn, thu tiền nhiều năm, bàn giao đúng hẹn.',
     heroLead: 'Dự án nhà ở có số lượng sản phẩm lớn, khách hàng cá nhân đông và vòng đời thanh toán dài. LandCore tự động hóa phần lặp lại – nhắc hạn, tính phạt, sinh tài liệu – và giữ các điểm kiểm soát ở đúng chỗ.',
     context: [
       'Số lượng căn lớn, mở bán theo nhiều đợt',

@@ -22,7 +22,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     metaTitle: 'Phần mềm quản lý dự án bất động sản cho chủ đầu tư | LandCore',
     metaDescription: 'Phần mềm quản lý dự án bất động sản cho chủ đầu tư: bảng hàng thời gian thực, cổng mở bán, giữ chỗ, đặt cọc, HĐMB, thu tiền theo lịch và bàn giao.',
     eyebrow: 'Giải pháp cho chủ đầu tư',
-    heroTitle: 'Điều hành dự án bất động sản từ quỹ đất đến bàn giao trên một nền tảng.',
+    heroTitle: 'Điều hành dự án từ quỹ đất đến bàn giao trên một nền tảng.',
     heroLead: 'Mỗi căn trong LandCore mang theo toàn bộ lịch sử: mở bán khi nào, ai giữ chỗ, giá và chính sách nào được áp, hợp đồng, các đợt đã thu, tình trạng bàn giao. Ban điều hành, kinh doanh, pháp chế, kế toán và CSKH cùng làm việc trên một dữ liệu.',
     highlights: [
       'Bảng hàng thời gian thực, một căn không thể bị giữ cho hai khách',
@@ -103,7 +103,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     metaTitle: 'Phần mềm phân tích đầu tư & quỹ đất bất động sản | LandCore',
     metaDescription: 'Quản lý quỹ đất, xác minh pháp lý thửa đất, phân tích đầu tư NPV, IRR, MIRR, hoàn vốn, độ nhạy và ngân sách dự án cho doanh nghiệp đầu tư BĐS.',
     eyebrow: 'Giải pháp cho nhà đầu tư',
-    heroTitle: 'Quyết định đầu tư dựa trên dòng tiền có kịch bản, không dựa trên một file Excel duy nhất.',
+    heroTitle: 'Đầu tư theo dòng tiền có kịch bản, không theo một file Excel.',
     heroLead: 'LandCore đưa quỹ đất, hồ sơ pháp lý thửa đất và phương án đầu tư vào cùng một hệ thống có phê duyệt. Khi phương án được duyệt, ngân sách và dòng tiền dự án tiếp tục theo dõi trên chính các mã chi phí đó.',
     highlights: [
       'NPV, IRR, MIRR, hoàn vốn có chiết khấu, nhu cầu vốn đỉnh',
@@ -171,7 +171,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     metaTitle: 'Phần mềm quản lý sàn giao dịch & đại lý bất động sản | LandCore',
     metaDescription: 'Phần mềm quản lý sàn giao dịch, đại lý bất động sản: hợp đồng phân phối, phân giỏ hàng độc quyền, hoa hồng có phiên bản, bảng kê và cổng đại lý.',
     eyebrow: 'Giải pháp phân phối',
-    heroTitle: 'Quản lý hàng chục sàn phân phối mà không chồng giỏ hàng, không tranh chấp hoa hồng.',
+    heroTitle: 'Nhiều sàn phân phối, không chồng giỏ, không tranh chấp hoa hồng.',
     heroLead: 'LandCore giúp chủ đầu tư và đơn vị phân phối quản lý mạng lưới đại lý trên cùng dữ liệu bảng hàng: ai được bán căn nào, giữ chỗ tối đa bao nhiêu, hoa hồng tính theo chính sách nào và đã chi tới đâu.',
     highlights: [
       'Hợp đồng phân phối có duyệt, giỏ hàng căn / phân khu, độc quyền hoặc không',
@@ -380,7 +380,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
     metaTitle: 'Phần mềm ERP bất động sản cho tập đoàn | LandCore',
     metaDescription: 'Real Estate ERP cho tập đoàn nhiều pháp nhân: phân quyền theo dự án, phê duyệt bốn mắt, quy tắc nghiệp vụ, kế toán, BI và AI có kiểm soát.',
     eyebrow: 'Giải pháp doanh nghiệp',
-    heroTitle: 'Một hệ điều hành cho cả tập đoàn bất động sản – nhiều pháp nhân, một dữ liệu, kiểm soát chặt.',
+    heroTitle: 'Một hệ điều hành cho cả tập đoàn – nhiều pháp nhân, một dữ liệu.',
     heroLead: 'LandCore được thiết kế cho doanh nghiệp có công ty mẹ, nhiều công ty dự án và công ty phân phối: mỗi chứng từ thuộc một pháp nhân, quyền dữ liệu theo dự án, nghiệp vụ trọng yếu luôn có người thứ hai, và ban điều hành xem gộp toàn tập đoàn.',
     highlights: [
       'Nhiều pháp nhân, xem gộp toàn tập đoàn theo quyền',

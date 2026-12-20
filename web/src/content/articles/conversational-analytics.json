@@ -1,0 +1,345 @@
+{
+ "key": "conversational-analytics",
+ "published": "2026-11-11",
+ "topic": "ai-in-real-estate",
+ "cover": "aiAssistant",
+ "modules": [
+  "analytics",
+  "administration"
+ ],
+ "related": [
+  "self-service-report-studio",
+  "ai-business-assistant-real-estate",
+  "metric-dictionary"
+ ],
+ "vi": {
+  "slug": "phan-tich-du-lieu-bang-hoi-dap-ai-bat-dong-san",
+  "title": "Hỏi đáp dữ liệu bằng ngôn ngữ tự nhiên: khi nào thay dashboard",
+  "description": "Hỏi đáp dữ liệu bằng ngôn ngữ tự nhiên khác dashboard và báo cáo tự phục vụ ở đâu, câu hỏi nào hợp với từng cách và điều kiện để AI trả lời đúng.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Phân tích dữ liệu bằng hội thoại – gõ câu hỏi bằng tiếng Việt và nhận câu trả lời có số liệu – đang được giới thiệu như tương lai của báo cáo doanh nghiệp. Thực tế, nó là một công cụ mạnh nhưng có phạm vi riêng. Nó không thay thế dashboard điều hành, cũng không thay thế báo cáo tự phục vụ. Doanh nghiệp bất động sản sẽ nhận được nhiều giá trị nhất khi biết câu hỏi nào nên hỏi trợ lý, câu hỏi nào nên xem dashboard và câu hỏi nào nên dựng báo cáo."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này so sánh ba cách tiếp cận dữ liệu, chỉ ra điều kiện để hỏi đáp dữ liệu cho ra câu trả lời đúng, và giải thích những giới hạn hiện tại."
+   },
+   {
+    "type": "h2",
+    "text": "Ba cách tiếp cận dữ liệu"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "three-modes",
+     "kind": "matrix",
+     "title": "Dashboard, báo cáo tự phục vụ và hỏi đáp AI",
+     "caption": "Ba cách tiếp cận bổ sung cho nhau; chọn theo loại câu hỏi chứ không theo mức độ mới của công nghệ.",
+     "alt": "Bảng so sánh ba cách tiếp cận dữ liệu: dashboard cho câu hỏi lặp lại, báo cáo tự phục vụ cho phân tích có cấu trúc, hỏi đáp AI cho câu hỏi đột xuất, kèm điểm mạnh và giới hạn.",
+     "columns": [
+      "Phù hợp với",
+      "Giới hạn"
+     ],
+     "rows": [
+      {
+       "label": "Dashboard",
+       "cells": [
+        "Câu hỏi lặp lại",
+        "Chỉ có nội dung thiết kế sẵn"
+       ]
+      },
+      {
+       "label": "Báo cáo tự phục vụ",
+       "cells": [
+        "Phân tích nhiều chiều, lưu lại",
+        "Cần hiểu bộ dữ liệu"
+       ]
+      },
+      {
+       "label": "Hỏi đáp AI",
+       "cells": [
+        "Câu hỏi đột xuất, theo ngữ cảnh",
+        "Không thay số chính thức"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Dashboard: câu hỏi lặp lại"
+   },
+   {
+    "type": "p",
+    "text": "Dashboard trả lời những câu hỏi được hỏi đi hỏi lại với cùng một cấu trúc: doanh số tháng này so với kế hoạch, nợ quá hạn theo dự án. Ưu điểm là nhanh, nhất quán, ai xem cũng thấy cùng một bố cục. Nhược điểm là chỉ trả lời được những gì đã được thiết kế sẵn."
+   },
+   {
+    "type": "h3",
+    "text": "Báo cáo tự phục vụ: câu hỏi phân tích có cấu trúc"
+   },
+   {
+    "type": "p",
+    "text": "Khi cần cắt dữ liệu theo nhiều chiều, xoay bảng, tính chỉ số mới, lưu lại để dùng hằng tháng, báo cáo tự phục vụ là công cụ phù hợp. Người dùng cần hiểu bộ dữ liệu và chiều phân tích, nhưng kết quả có thể kiểm tra, xuất ra và chia sẻ."
+   },
+   {
+    "type": "h3",
+    "text": "Hỏi đáp bằng ngôn ngữ tự nhiên: câu hỏi đột xuất"
+   },
+   {
+    "type": "p",
+    "text": "Hỏi đáp phù hợp nhất với câu hỏi một lần, cần câu trả lời nhanh, gắn với ngữ cảnh: “Căn này đã thanh toán đến đợt nào?”, “Tuần sau có những đợt nào đến hạn ở phân khu B?”, “Hợp đồng này có phụ lục nào chưa?”. Người hỏi không cần biết dữ liệu nằm ở bảng nào hay báo cáo nào."
+   },
+   {
+    "type": "h2",
+    "text": "Điều kiện để hỏi đáp dữ liệu trả lời đúng"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Dữ liệu được đọc qua công cụ có kiểm soát, không để mô hình tự viết truy vấn tùy ý vào cơ sở dữ liệu.",
+     "Công cụ chạy theo quyền của người hỏi: cùng một câu hỏi, hai người có quyền khác nhau nhận hai câu trả lời khác nhau.",
+     "Định nghĩa chỉ số thống nhất: “doanh thu”, “đã bán”, “công nợ” phải có nghĩa rõ ràng, nếu không câu trả lời sẽ khác dashboard.",
+     "Câu trả lời nêu nguồn, kỳ và phạm vi, và mọi con số được đối chiếu với dữ liệu nguồn.",
+     "Khi câu hỏi mơ hồ, trợ lý nêu rõ cách hiểu đã dùng hoặc trình bày các phương án, thay vì đoán."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Câu hỏi nào không nên hỏi trợ lý"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Câu hỏi cần con số chính thức cho báo cáo đối ngoại: dùng báo cáo hệ thống đã chốt.",
+     "Câu hỏi cần quét toàn bộ dữ liệu lớn, nhiều năm, nhiều chiều: dùng báo cáo tự phục vụ hoặc xuất dữ liệu.",
+     "Câu hỏi dự báo, “nếu… thì…”: trợ lý không phải công cụ mô phỏng; dùng phân tích kịch bản và độ nhạy.",
+     "Câu hỏi yêu cầu thực hiện thao tác: trợ lý chỉ đọc và gợi ý."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Hỏi theo ngữ cảnh màn hình"
+   },
+   {
+    "type": "p",
+    "text": "Một điểm mạnh riêng của hỏi đáp so với dashboard là hiểu ngữ cảnh. Khi người dùng đang mở chi tiết một hợp đồng và hỏi “còn bao nhiêu đợt chưa thu?”, họ không cần gõ mã hợp đồng – trợ lý nhận ngữ cảnh bản ghi đang xem và chọn đúng tác tử. Đây là loại câu hỏi mà dashboard tổng hợp không trả lời được, còn báo cáo tự phục vụ thì quá cồng kềnh. Thiết kế tốt là đặt nút hỏi nhanh ngay trên các màn hình chi tiết thường dùng, với những câu hỏi mẫu phù hợp từng loại bản ghi."
+   },
+   {
+    "type": "h2",
+    "text": "Khi câu trả lời của trợ lý khác dashboard"
+   },
+   {
+    "type": "p",
+    "text": "Đây là tình huống sẽ xảy ra, và cần có quy trình xử lý. Nguyên nhân phổ biến: khác kỳ (từ đầu tháng đến nay so với tháng trọn vẹn), khác phạm vi (một pháp nhân so với toàn tập đoàn), khác chỉ số (tiền thực thu so với doanh số ký), hoặc dữ liệu thay đổi giữa hai lần xem. Người dùng nên báo lại cho quản trị viên AI kèm câu hỏi; quản trị viên dùng nhật ký để xem trợ lý đã gọi công cụ nào, với tham số gì, và bổ sung ca kiểm thử nếu phát hiện lỗi định tuyến hoặc cách hiểu."
+   },
+   {
+    "type": "h2",
+    "text": "Hướng phát triển: tầng ngữ nghĩa"
+   },
+   {
+    "type": "p",
+    "text": "Để hỏi đáp dữ liệu trả lời được câu hỏi linh hoạt hơn mà vẫn đúng định nghĩa, hướng đi phổ biến là xây tầng ngữ nghĩa (semantic layer): một danh mục chỉ số có định nghĩa, công thức, chiều phân tích cho phép và quyền, mà cả dashboard, báo cáo và AI cùng dùng. Với tầng này, AI không tự tính chỉ số mà gửi yêu cầu có cấu trúc tới danh mục, và mỗi con số mang theo mã chỉ số, phiên bản định nghĩa và thời điểm dữ liệu. Đây là hướng phát triển, chưa phải năng lực hiện có của LandCore."
+   },
+   {
+    "type": "h2",
+    "text": "Hỏi đáp dữ liệu trên LandCore hiện nay"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Trợ lý theo màn hình đọc dữ liệu qua khoảng 36 công cụ đọc có sẵn – KPI điều hành, giỏ hàng, giao dịch, hợp đồng, tuổi nợ, ngân sách, phương án đầu tư, ticket – theo quyền và phạm vi của người hỏi.",
+     "Bộ định tuyến chọn tác tử theo quy tắc; mỗi tác tử chỉ dùng công cụ của mình; câu trả lời hiển thị nguồn và được kiểm tra nguồn gốc con số.",
+     "Dashboard động và Report Studio với 16 bộ dữ liệu là nơi cho câu hỏi lặp lại và phân tích có cấu trúc; số liệu theo quyền người xem.",
+     "Chưa có tầng ngữ nghĩa dùng chung cho AI, chưa có hỏi lại tự động khi câu hỏi mơ hồ và chưa có AI dự báo; AI tắt mặc định cho tới khi có chính sách dữ liệu được duyệt và ngân sách tháng."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Hỏi đáp dữ liệu bằng AI có thay được dashboard không?",
+    "a": "Không. Dashboard phù hợp với câu hỏi lặp lại, báo cáo tự phục vụ với phân tích có cấu trúc, còn hỏi đáp phù hợp với câu hỏi đột xuất gắn với ngữ cảnh."
+   },
+   {
+    "q": "Vì sao câu trả lời của trợ lý đôi khi khác dashboard?",
+    "a": "Thường do khác kỳ, khác phạm vi, khác chỉ số hoặc dữ liệu thay đổi giữa hai lần xem. Câu trả lời nên nêu rõ kỳ, phạm vi và nguồn để đối chiếu."
+   },
+   {
+    "q": "Tầng ngữ nghĩa là gì?",
+    "a": "Là danh mục chỉ số dùng chung có định nghĩa, công thức, chiều và quyền, để dashboard, báo cáo và AI cùng tính một con số theo một cách. Với LandCore, đây là hướng phát triển."
+   },
+   {
+    "q": "Có thể hỏi AI câu hỏi dự báo không?",
+    "a": "Không nên. Trợ lý đọc dữ liệu đã ghi nhận; câu hỏi dự báo nên dùng phân tích kịch bản và độ nhạy với giả định rõ ràng."
+   }
+  ]
+ },
+ "en": {
+  "slug": "conversational-analytics-real-estate",
+  "title": "Conversational analytics: when to ask, not open a dashboard",
+  "description": "How natural-language questions about data differ from dashboards and self-service reports, which questions suit each, and what it takes to answer correctly.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Conversational analytics – typing a question in plain language and getting an answer with figures – is often presented as the future of business reporting. In practice it is a powerful tool with its own scope. It does not replace executive dashboards or self-service reports. Real estate companies get the most value when they know which questions to ask the assistant, which to read from a dashboard and which to build as a report."
+   },
+   {
+    "type": "p",
+    "text": "This article compares three ways of reaching data, sets out the conditions for correct conversational answers and explains current limits."
+   },
+   {
+    "type": "h2",
+    "text": "Three ways to reach data"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "three-modes",
+     "kind": "matrix",
+     "title": "Dashboards, self-service reports and AI questions",
+     "caption": "The three complement each other; choose by type of question, not by how new the technology is.",
+     "alt": "Table comparing three ways to reach data: dashboards for recurring questions, self-service reports for structured analysis, AI questions for ad hoc needs, with strengths and limits.",
+     "columns": [
+      "Best for",
+      "Limit"
+     ],
+     "rows": [
+      {
+       "label": "Dashboard",
+       "cells": [
+        "Recurring questions",
+        "Only what was designed"
+       ]
+      },
+      {
+       "label": "Self-service report",
+       "cells": [
+        "Multi-dimensional, saved",
+        "Requires dataset knowledge"
+       ]
+      },
+      {
+       "label": "AI questions",
+       "cells": [
+        "Ad hoc, contextual",
+        "Not official figures"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Dashboards: recurring questions"
+   },
+   {
+    "type": "p",
+    "text": "Dashboards answer questions asked again and again in the same shape: sales this month versus plan, overdue debt by project. They are fast and consistent; everyone sees the same layout. But they answer only what was designed in advance."
+   },
+   {
+    "type": "h3",
+    "text": "Self-service reports: structured analysis"
+   },
+   {
+    "type": "p",
+    "text": "When you need to slice by many dimensions, pivot, compute new metrics and save the result for monthly use, self-service reporting fits. Users need to understand datasets and dimensions, but results can be checked, exported and shared."
+   },
+   {
+    "type": "h3",
+    "text": "Natural-language questions: ad hoc needs"
+   },
+   {
+    "type": "p",
+    "text": "Conversation suits one-off questions that need a quick, contextual answer: “Which instalment has this unit paid up to?”, “Which instalments fall due next week in subdivision B?”, “Does this contract have any addenda?”. The asker need not know which table or report holds the data."
+   },
+   {
+    "type": "h2",
+    "text": "Conditions for correct conversational answers"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Data is read through controlled tools; the model does not write arbitrary database queries.",
+     "Tools run under the asker’s permissions: the same question from two people with different rights gets different answers.",
+     "Metric definitions are agreed: “revenue”, “sold” and “receivables” need clear meanings or answers will differ from dashboards.",
+     "Answers state source, period and scope, and every number is checked against source data.",
+     "For ambiguous questions, the assistant states the interpretation used or presents the options instead of guessing."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Questions not to ask the assistant"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Questions needing official figures for external reports: use closed system reports.",
+     "Questions scanning large, multi-year, multi-dimensional data: use self-service reports or exports.",
+     "Forecasts and what-ifs: the assistant is not a simulator; use scenario and sensitivity analysis.",
+     "Requests to perform actions: the assistant only reads and suggests."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Asking in screen context"
+   },
+   {
+    "type": "p",
+    "text": "A strength of conversation over dashboards is context. On a contract detail screen, asking “how many instalments remain unpaid?” needs no contract number – the assistant receives the record being viewed and picks the right agent. Dashboards cannot answer this and self-service reports are too heavy. Good design puts quick-ask buttons on frequently used detail screens, with sample questions suited to each record type."
+   },
+   {
+    "type": "h2",
+    "text": "When the assistant disagrees with the dashboard"
+   },
+   {
+    "type": "p",
+    "text": "It will happen, so have a process. Common causes: different period (month-to-date versus full month), different scope (one entity versus the group), different metric (cash collected versus contract value), or data changing between views. Users should report the question to the AI administrator, who checks the log to see which tool was called with which parameters, and adds a test case if routing or interpretation was wrong."
+   },
+   {
+    "type": "h2",
+    "text": "Direction of development: a semantic layer"
+   },
+   {
+    "type": "p",
+    "text": "To answer more flexible questions while keeping definitions right, a common direction is a semantic layer: a catalogue of metrics with definitions, formulas, allowed dimensions and permissions shared by dashboards, reports and AI. With it, AI does not compute metrics itself but sends structured requests to the catalogue, and every number carries its metric code, definition version and data timestamp. This is a direction of development, not a current LandCore capability."
+   },
+   {
+    "type": "h2",
+    "text": "Conversational analytics in LandCore today"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The screen-aware assistant reads data through about 36 built-in read tools – executive KPIs, inventory, transactions, contracts, ageing, budgets, investment cases, tickets – under the asker’s permissions and scope.",
+     "Rule-first routing picks the agent; each agent uses only its own tools; answers show their source and numbers are grounding-checked.",
+     "Dynamic dashboards and Report Studio with 16 datasets handle recurring questions and structured analysis, always within the viewer’s permissions.",
+     "There is no shared semantic layer for AI, no automatic clarifying question for ambiguity and no AI forecasting yet; AI is off by default until a data policy is approved and a monthly budget is set."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can AI questions replace dashboards?",
+    "a": "No. Dashboards suit recurring questions, self-service reports suit structured analysis and conversation suits ad hoc, contextual questions."
+   },
+   {
+    "q": "Why does the assistant sometimes disagree with the dashboard?",
+    "a": "Usually a different period, scope or metric, or data changing between views. Answers should state period, scope and source so they can be reconciled."
+   },
+   {
+    "q": "What is a semantic layer?",
+    "a": "A shared metric catalogue with definitions, formulas, dimensions and permissions, so dashboards, reports and AI compute a figure the same way. For LandCore it is a direction of development."
+   },
+   {
+    "q": "Can I ask AI forecasting questions?",
+    "a": "Better not. The assistant reads recorded data; forecasting belongs in scenario and sensitivity analysis with explicit assumptions."
+   }
+  ]
+ }
+}

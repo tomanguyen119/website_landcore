@@ -1,0 +1,384 @@
+{
+ "key": "ai-for-legal-teams",
+ "published": "2026-10-18",
+ "topic": "ai-in-real-estate",
+ "cover": "salesGate",
+ "modules": [
+  "legal",
+  "contracts",
+  "documents"
+ ],
+ "related": [
+  "ai-legal-document-review",
+  "sales-gate-legal-readiness",
+  "land-bank-legal-tracking"
+ ],
+ "vi": {
+  "slug": "ai-cho-phong-phap-che-du-an-bat-dong-san",
+  "title": "AI cho phòng pháp chế dự án: theo dõi hạn, cổng mở bán, hợp đồng",
+  "description": "Pháp chế dự án dùng AI để hỏi nhanh văn bản sắp hết hiệu lực, hồ sơ thiếu cho cổng mở bán, kết quả kiểm tra hợp đồng – trên dữ liệu có cấu trúc, theo quyền.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Phòng pháp chế của chủ đầu tư bất động sản vừa là bộ phận chuyên môn, vừa là điểm nghẽn quen thuộc: kinh doanh hỏi phân khu nào đã đủ điều kiện mở bán, kế toán hỏi hợp đồng nào đang chờ rà soát, ban điều hành hỏi giấy tờ nào sắp hết hạn. Phần lớn các câu hỏi này không cần chuyên môn pháp lý sâu để trả lời – chúng cần tra cứu dữ liệu đã được pháp chế ghi nhận. Nhưng vì dữ liệu nằm rải rác, chuyên viên pháp chế vẫn mất nhiều thời gian để trả lời."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này tập trung vào cách phòng pháp chế dùng AI trên dữ liệu có cấu trúc trong hệ thống quản trị: văn bản pháp lý đã ghi nhận, hạn hiệu lực, trạng thái cổng mở bán, kết quả kiểm tra hợp đồng. Việc dùng AI để đọc nội dung văn bản là một chủ đề khác, có rủi ro khác, đã được bàn trong bài riêng về rà soát hồ sơ pháp lý."
+   },
+   {
+    "type": "h2",
+    "text": "Những câu hỏi phòng pháp chế được hỏi nhiều nhất"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "legal-questions",
+     "kind": "matrix",
+     "title": "Câu hỏi thường gặp của pháp chế và nguồn dữ liệu trả lời",
+     "caption": "AI chỉ thuật lại dữ liệu pháp chế đã ghi nhận và quy tắc đã duyệt; quyết định vẫn do người có thẩm quyền.",
+     "alt": "Bảng bốn câu hỏi thường gặp: văn bản sắp hết hạn, phân khu còn thiếu hồ sơ mở bán, hợp đồng có kiểm tra thất bại, thửa đất có vướng mắc, kèm nguồn dữ liệu và người quyết định.",
+     "columns": [
+      "Nguồn dữ liệu",
+      "Ai quyết định"
+     ],
+     "rows": [
+      {
+       "label": "Văn bản sắp hết hạn?",
+       "cells": [
+        "Danh mục văn bản, ngày hết hạn",
+        "Pháp chế gia hạn"
+       ]
+      },
+      {
+       "label": "Phân khu thiếu gì để mở bán?",
+       "cells": [
+        "Cổng mở bán, quy tắc đã duyệt",
+        "Người có thẩm quyền"
+       ]
+      },
+      {
+       "label": "Hợp đồng có kiểm tra lỗi?",
+       "cells": [
+        "Kết quả kiểm tra, phiên bản",
+        "Pháp chế rà soát"
+       ]
+      },
+      {
+       "label": "Thửa đất có vướng mắc?",
+       "cells": [
+        "Sổ thửa đất, tình trạng",
+        "Pháp chế, dự án"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Điểm chung của các câu hỏi trên: câu trả lời đã nằm trong dữ liệu mà pháp chế tự nhập và cập nhật – danh mục văn bản theo dự án, ngày hiệu lực, ngày hết hạn, tình trạng từng điều kiện mở bán, kết quả các bước kiểm tra hợp đồng. AI không tạo ra thông tin mới; nó giúp lấy đúng thông tin nhanh hơn, cho cả pháp chế và các phòng khác trong phạm vi quyền của họ."
+   },
+   {
+    "type": "h2",
+    "text": "Ba tình huống sử dụng cụ thể"
+   },
+   {
+    "type": "h3",
+    "text": "Theo dõi hạn hiệu lực"
+   },
+   {
+    "type": "p",
+    "text": "Hằng tuần, chuyên viên pháp chế hỏi: “Văn bản nào của các dự án tôi phụ trách sẽ hết hiệu lực trong 60 ngày tới?”. Trợ lý trả về danh sách kèm dự án, loại văn bản và ngày hết hạn từ dữ liệu đã ghi nhận. Đây là việc trước đây phải lọc bảng tính hoặc dựa vào trí nhớ."
+   },
+   {
+    "type": "h3",
+    "text": "Trả lời phòng kinh doanh về cổng mở bán"
+   },
+   {
+    "type": "p",
+    "text": "Thay vì nhắn pháp chế, giám đốc kinh doanh có thể hỏi trợ lý: “Phân khu C còn thiếu hồ sơ gì để mở bán?”. Trợ lý thuật lại trạng thái cổng mở bán và danh sách hồ sơ còn thiếu theo quy tắc đã được duyệt. Câu trả lời chỉ là thuật lại; việc xác nhận đủ điều kiện mở bán vẫn do người có thẩm quyền thực hiện trên màn hình cổng mở bán."
+   },
+   {
+    "type": "h3",
+    "text": "Rà soát hợp đồng"
+   },
+   {
+    "type": "p",
+    "text": "Với một hợp đồng đang soạn, chuyên viên hỏi: “Hợp đồng này có kiểm tra nào thất bại hoặc cảnh báo không, ở phiên bản nào?”. Trợ lý thuật lại kết quả các kiểm tra nhất quán đã chạy và phụ lục liên quan, giúp pháp chế tập trung vào đúng điểm cần xem. Trợ lý không kết luận hợp đồng hợp lệ về mặt pháp lý."
+   },
+   {
+    "type": "h2",
+    "text": "Ranh giới cần giữ"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "AI thuật lại dữ liệu đã ghi nhận và quy tắc đã duyệt; không đưa ra ý kiến pháp lý, không diễn giải luật.",
+     "AI không tự đặt ra quy tắc pháp lý; khi quy tắc chưa được cấu hình, câu trả lời nói rõ là chưa có.",
+     "AI không xác nhận điều kiện mở bán, không duyệt hợp đồng, không ký.",
+     "AI không đọc nội dung tệp tài liệu; tìm kiếm tài liệu chỉ dựa trên thông tin mô tả như tên, loại, dự án, ngày.",
+     "Câu trả lời dùng cho trao đổi nội bộ; văn bản đối ngoại vẫn do pháp chế soạn và chịu trách nhiệm."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Điều kiện để AI hữu ích cho pháp chế"
+   },
+   {
+    "type": "p",
+    "text": "AI chỉ tốt bằng dữ liệu nó đọc. Phòng pháp chế cần:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Ghi nhận văn bản pháp lý theo danh mục loại văn bản thống nhất, gắn đúng dự án, phân khu hoặc thửa đất.",
+     "Nhập đủ ngày hiệu lực và ngày hết hạn; văn bản không có hạn ghi rõ là không thời hạn.",
+     "Cấu hình quy tắc điều kiện mở bán đã được duyệt, thay vì để trong đầu từng người.",
+     "Cập nhật trạng thái ngay khi có văn bản mới, không dồn cuối tháng."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Khi dữ liệu đầy đủ, lợi ích lớn nhất không nằm ở tốc độ tra cứu của pháp chế, mà ở việc các phòng khác tự trả lời được câu hỏi của mình, giảm số yêu cầu gửi tới pháp chế."
+   },
+   {
+    "type": "h2",
+    "text": "Bắt đầu từ đâu"
+   },
+   {
+    "type": "p",
+    "text": "Cách triển khai hợp lý là bắt đầu với chính phòng pháp chế trong vài tuần: chuyên viên dùng trợ lý để theo dõi hạn hiệu lực và rà soát kết quả kiểm tra hợp đồng, đồng thời phát hiện chỗ dữ liệu còn thiếu hoặc sai. Khi dữ liệu đủ tin cậy, mới mở cho giám đốc kinh doanh và giám đốc dự án hỏi về cổng mở bán. Thứ tự này tránh tình huống phòng khác nhận câu trả lời dựa trên dữ liệu chưa cập nhật, rồi mất niềm tin vào cả trợ lý lẫn dữ liệu pháp lý."
+   },
+   {
+    "type": "h2",
+    "text": "Đo hiệu quả"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Số câu hỏi từ phòng khác gửi tới pháp chế mỗi tuần, trước và sau khi mở trợ lý.",
+     "Số văn bản hết hạn mà không được phát hiện trước.",
+     "Thời gian từ khi hồ sơ mở bán đầy đủ đến khi phân khu được xác nhận mở bán."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Trợ lý pháp lý trên LandCore"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tác tử Pháp lý đọc danh sách văn bản pháp lý, hạn hiệu lực, tổng quan cổng mở bán, sổ thửa đất và giỏ hàng; tác tử Hợp đồng đọc trạng thái, phiên bản, kết quả kiểm tra và phụ lục hợp đồng.",
+     "Mọi công cụ chạy theo quyền và phạm vi của người hỏi; mức tối đa là gợi ý, không xác nhận cổng mở bán, không duyệt, không ký.",
+     "Tìm kiếm tài liệu chỉ trên thông tin mô tả; AI đọc nội dung văn bản, nhận dạng chữ trong ảnh chụp tài liệu là hướng phát triển, chưa có trong sản phẩm.",
+     "Cổng bán hàng kiểm soát điều kiện pháp lý trước khi mở bán; hợp đồng có 10 kiểm tra nhất quán và rà soát pháp lý qua quy trình duyệt."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "AI có đưa ra ý kiến pháp lý không?",
+    "a": "Không. AI thuật lại dữ liệu đã ghi nhận và quy tắc đã duyệt; ý kiến pháp lý và văn bản đối ngoại do phòng pháp chế chịu trách nhiệm."
+   },
+   {
+    "q": "Phòng kinh doanh có thể tự hỏi AI về điều kiện mở bán không?",
+    "a": "Có, trong phạm vi quyền được cấp. Trợ lý thuật lại trạng thái cổng mở bán và hồ sơ còn thiếu; việc xác nhận vẫn do người có thẩm quyền."
+   },
+   {
+    "q": "AI có đọc nội dung văn bản pháp lý không?",
+    "a": "Không. Trợ lý chỉ tìm theo thông tin mô tả của tài liệu như tên, loại, dự án, ngày. Đọc nội dung văn bản là hướng phát triển, chưa có trong sản phẩm."
+   },
+   {
+    "q": "Cần chuẩn bị gì để AI hữu ích cho pháp chế?",
+    "a": "Ghi nhận văn bản theo danh mục thống nhất, đủ ngày hiệu lực và hết hạn, cấu hình quy tắc điều kiện mở bán đã duyệt và cập nhật kịp thời."
+   }
+  ]
+ },
+ "en": {
+  "slug": "ai-for-real-estate-legal-teams",
+  "title": "AI for project legal teams: deadlines, sales gates, contracts",
+  "description": "Legal teams use AI to ask about expiring documents, missing sales-gate items and contract check results – on structured data, under each user’s permissions.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "A developer’s legal department is both a specialist function and a familiar bottleneck: sales asks which subdivision may be released, accounting asks which contracts await review, management asks which permits are about to expire. Most of these questions need no deep legal expertise – they need lookups of data legal has already recorded. Because the data is scattered, legal staff still spend a lot of time answering."
+   },
+   {
+    "type": "p",
+    "text": "This article covers how legal teams use AI on structured data in the management system: recorded legal documents, validity dates, sales-gate status and contract check results. Using AI to read document content is a different topic with different risks, covered in our article on legal file review."
+   },
+   {
+    "type": "h2",
+    "text": "The questions legal is asked most"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "legal-questions",
+     "kind": "matrix",
+     "title": "Common legal questions and the data that answers them",
+     "caption": "AI only restates data legal has recorded and approved rules; decisions stay with authorised people.",
+     "alt": "Table of four common questions – expiring documents, missing release items, contracts with failed checks, land parcels with issues – with the data source and who decides.",
+     "columns": [
+      "Data source",
+      "Who decides"
+     ],
+     "rows": [
+      {
+       "label": "Which documents expire?",
+       "cells": [
+        "Document register, expiry",
+        "Legal renews"
+       ]
+      },
+      {
+       "label": "What blocks release?",
+       "cells": [
+        "Sales gate, approved rules",
+        "Authorised person"
+       ]
+      },
+      {
+       "label": "Failed contract checks?",
+       "cells": [
+        "Check results, versions",
+        "Legal reviews"
+       ]
+      },
+      {
+       "label": "Parcels with issues?",
+       "cells": [
+        "Land register, status",
+        "Legal and project"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "What these questions share: the answer already sits in data legal enters and maintains – the document register by project, effective and expiry dates, the status of each release condition, contract check results. AI creates no new information; it retrieves the right information faster, for legal and for other departments within their permissions."
+   },
+   {
+    "type": "h2",
+    "text": "Three concrete uses"
+   },
+   {
+    "type": "h3",
+    "text": "Tracking expiry dates"
+   },
+   {
+    "type": "p",
+    "text": "Each week a legal officer asks: “Which documents for my projects expire in the next 60 days?”. The assistant returns a list with project, document type and expiry date from recorded data – work that used to mean filtering spreadsheets or relying on memory."
+   },
+   {
+    "type": "h3",
+    "text": "Answering sales about the sales gate"
+   },
+   {
+    "type": "p",
+    "text": "Instead of messaging legal, the sales director asks the assistant: “What is still missing for subdivision C to be released?”. It restates the sales-gate status and the missing items under the approved rules. Confirming release eligibility is still done by an authorised person on the sales-gate screen."
+   },
+   {
+    "type": "h3",
+    "text": "Contract review"
+   },
+   {
+    "type": "p",
+    "text": "For a contract in preparation, the officer asks: “Does this contract have any failed or warning checks, and in which version?”. The assistant restates the consistency checks already run and related addenda, so legal can focus on the right points. It does not conclude that a contract is legally valid."
+   },
+   {
+    "type": "h2",
+    "text": "Boundaries to keep"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "AI restates recorded data and approved rules; it gives no legal opinion and does not interpret law.",
+     "AI does not invent legal rules; if a rule is not configured, the answer says so.",
+     "AI does not confirm release eligibility, approve contracts or sign.",
+     "AI does not read file contents; document search uses descriptive information such as name, type, project and date.",
+     "Answers are for internal use; external documents are still written and owned by legal."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "What makes AI useful for legal"
+   },
+   {
+    "type": "p",
+    "text": "AI is only as good as the data it reads. Legal needs to:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Record documents against one agreed document-type list, linked to the right project, subdivision or land parcel.",
+     "Enter effective and expiry dates; mark documents without expiry as such.",
+     "Configure approved release-condition rules instead of keeping them in people’s heads.",
+     "Update status as soon as a new document arrives, not at month end."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "With complete data, the biggest gain is not legal’s own lookup speed but other departments answering their own questions, cutting requests to legal."
+   },
+   {
+    "type": "h2",
+    "text": "Where to start"
+   },
+   {
+    "type": "p",
+    "text": "Start with the legal team itself for a few weeks: officers use the assistant to track expiry and review contract checks, and find where data is missing or wrong. Once data is reliable, open it to sales and project directors for sales-gate questions. This order avoids other departments getting answers from stale data and losing trust in both the assistant and the legal data."
+   },
+   {
+    "type": "h2",
+    "text": "Measuring value"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Weekly questions from other departments to legal, before and after the assistant.",
+     "Documents that expired without early warning.",
+     "Time from a complete release file to the subdivision being confirmed for sale."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "The legal assistant in LandCore"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The Legal agent reads the legal document list, expiry deadlines, sales-gate overview, land parcels and inventory; the Contract agent reads contract status, versions, check results and addenda.",
+     "All tools run under the asker’s permissions and scope; the maximum level is suggest – no sales-gate confirmation, approval or signing.",
+     "Document search uses metadata only; AI reading of document content and OCR of scanned files are a direction of development, not part of the product.",
+     "The sales gate enforces legal conditions before release; contracts run 10 consistency checks and legal review through approval workflow."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Does AI give legal opinions?",
+    "a": "No. AI restates recorded data and approved rules; legal opinions and external documents remain the legal team’s responsibility."
+   },
+   {
+    "q": "Can sales ask AI about release conditions directly?",
+    "a": "Yes, within their permissions. The assistant restates the sales-gate status and missing items; confirmation is still done by an authorised person."
+   },
+   {
+    "q": "Does AI read the content of legal documents?",
+    "a": "No. It searches document metadata such as name, type, project and date. Reading content is a direction of development, not part of the product."
+   },
+   {
+    "q": "What should legal prepare for AI to be useful?",
+    "a": "Record documents against one type list with effective and expiry dates, configure approved release rules and update status promptly."
+   }
+  ]
+ }
+}

@@ -10,7 +10,7 @@ export const pricing: PricingContent = {
   title: 'Invest in exactly the scope your business needs',
   lead: 'Every real estate business runs a different number of projects, sales model and way of governing. LandCore has no fixed list price: we learn your needs and send a quote itemised line by line.',
   heroPoints: ['5 packages from first steps to enterprise groups and on-premise', 'Itemised quote: software, implementation, integration, AI, support', 'Add modules as the business grows'],
-  ctaQuote: 'Request a Custom Quote', ctaDemo: 'Book a demo', ctaContact: 'Talk to an expert',
+  ctaQuote: 'Request a custom quote', ctaDemo: 'Request a Demo', ctaContact: 'Talk to an Expert',
 
   packagesEyebrow: 'LandCore packages',
   packagesTitle: '5 packages by scale and operating model',
@@ -91,6 +91,7 @@ export const pricing: PricingContent = {
   tableEyebrow: 'Compare',
   tableTitle: 'Modules by package',
   tableLead: 'An indicative table based on LandCore’s real modules. Final packaging is confirmed in the quote for your business.',
+  tablePick: 'Show modules for',
   tableModule: 'Module',
   cells: { yes: 'Included', option: 'Optional', no: 'Not included' } as Record<Cell, string>,
   tableGroups: [
@@ -141,19 +142,19 @@ export const pricing: PricingContent = {
       metaTitle: 'Contact LandCore – talk to an expert', metaDescription: 'Contact the LandCore team about the real estate operating platform: projects, inventory, sales, contracts, finance and AI.',
       eyebrow: 'Contact', title: 'Talk to a LandCore expert',
       lead: 'Tell us about your business and what you need. A LandCore specialist will get in touch to understand it and suggest the right approach.',
-      submit: 'SEND REQUEST', aside: ['A conversation about your current process and bottlenecks', 'Suggested modules and rollout plan', 'No obligation, no sharing with third parties'],
+      submit: 'Send request', aside: ['A conversation about your current process and bottlenecks', 'Suggested modules and rollout plan', 'No obligation, no sharing with third parties'],
     },
     demo: {
       metaTitle: 'Book a LandCore demo', metaDescription: 'Book a LandCore demo: see projects, inventory, holds, contracts, collection, reporting and AI on the real system with demo data.',
-      eyebrow: 'Book a demo', title: 'See LandCore running on the real system',
+      eyebrow: 'Request a Demo', title: 'See LandCore running on the real system',
       lead: 'An online demo focused on the modules you choose, shown on the LandCore system with demo data.',
-      submit: 'BOOK A DEMO', aside: ['A demo of the modules you care about', 'Live Q&A with a product specialist', 'A suggested rollout plan after the demo'],
+      submit: 'Request a Demo', aside: ['A demo of the modules you care about', 'Live Q&A with a product specialist', 'A suggested rollout plan after the demo'],
     },
     quote: {
       metaTitle: 'Request a custom LandCore quote', metaDescription: 'Request a LandCore quote: choose Starter, Business, Professional, Enterprise or On-Premise; a LandCore specialist confirms the scope before sending the quote.',
-      eyebrow: 'Request a quote', title: 'Request a Custom Quote',
+      eyebrow: 'Request a quote', title: 'Request a custom quote',
       lead: 'Share your scale, number of projects, modules and preferred deployment. The quote is itemised line by line.',
-      submit: 'REQUEST A QUOTE', aside: ['Quoted by users, projects and modules', 'Implementation, integration, AI and support itemised', 'A demo on the real system before you decide'],
+      submit: 'Request a quote', aside: ['Quoted by users, projects and modules', 'Implementation, integration, AI and support itemised', 'A demo on the real system before you decide'],
     },
   } as Record<'contact' | 'demo' | 'quote', LeadPageText>,
 };

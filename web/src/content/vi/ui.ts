@@ -9,6 +9,13 @@ export const ui = {
   switchLabel: 'Chuyển sang tiếng Anh',
   skip: 'Bỏ qua, tới nội dung chính',
   shotPending: 'Ảnh giao diện đang được cập nhật',
+  mobileShowcase: {
+    eyebrow: 'LandCore trên di động',
+    title: 'Duyệt chứng từ, xem bảng hàng ngay trên điện thoại',
+    lead: 'Giao diện web LandCore tự co giãn trên điện thoại: người quản lý duyệt ở công trường, đội kinh doanh tra bảng hàng và hồ sơ khách ngay khi gặp khách.',
+    points: ['Hộp phê duyệt với đầy đủ chứng từ và lịch sử', 'Bảng hàng cập nhật theo thời gian thực', 'Hồ sơ khách hàng theo đúng quyền xem'],
+    note: 'Chạy trên trình duyệt di động, không cần cài đặt. Ứng dụng iOS / Android gốc đang trong lộ trình.',
+  },
   nav: {
     home: 'Trang chủ', platform: 'Nền tảng', solutions: 'Giải pháp', industries: 'Ngành nghề', features: 'Tính năng', ai: 'AI Intelligence',
     resources: 'Tài nguyên', pricing: 'Bảng giá', about: 'Giới thiệu',
@@ -26,9 +33,9 @@ export const ui = {
     product: 'Nền tảng', insights: 'Tài nguyên', insightsDesc: 'Kiến thức quản trị doanh nghiệp bất động sản',
   },
   cta: {
-    consult: 'Đăng ký tư vấn', demo: 'Đăng ký Demo', explore: 'Khám phá nền tảng', details: 'Xem chi tiết', learnMore: 'Tìm hiểu thêm',
+    consult: 'Đăng ký tư vấn', demo: 'Đặt lịch Demo', explore: 'Khám phá nền tảng', details: 'Xem chi tiết', learnMore: 'Tìm hiểu thêm',
     call: 'Gọi hotline', email: 'Gửi email', zalo: 'Chat Zalo', readArticle: 'Đọc bài viết', allArticles: 'Tất cả bài viết', backHome: 'Về trang chủ',
-    allFeatures: 'Xem tất cả tính năng', pilot: 'Đăng ký chương trình khách hàng tiên phong',
+    allFeatures: 'Xem tất cả tính năng', pilot: 'Đăng ký tư vấn',
   },
   pillars: {
     land: { name: 'Đất đai & Quy hoạch', short: 'Quỹ đất, pháp lý, cơ cấu dự án, bảng hàng' },
@@ -57,7 +64,7 @@ export const ui = {
   },
   articleCta: {
     eyebrow: 'Áp dụng trên LandCore', text: 'Xem cách tính năng {module} hỗ trợ nội dung trong bài viết này trên hệ thống thật.',
-    module: 'Xem tính năng', quote: 'Nhận báo giá', demo: 'Đăng ký Demo',
+    module: 'Xem tính năng', quote: 'Nhận báo giá', demo: 'Đặt lịch Demo',
   },
   compareNav: 'LandCore vs Excel',
   resourcesNav: 'Tài nguyên',
@@ -97,7 +104,7 @@ export const ui = {
     contactFallback: 'Gửi yêu cầu qua biểu mẫu đăng ký tư vấn – đội ngũ LandCore sẽ liên hệ lại.',
   },
   notFound: { title: 'Không tìm thấy trang', text: 'Trang bạn tìm không tồn tại hoặc đã được chuyển. Hãy thử một trong các lối tắt dưới đây.', meta: 'Không tìm thấy trang – LandCore', code: 'Lỗi 404' },
-  mobileBar: { consult: 'Tư vấn', demo: 'Đăng ký Demo', call: 'Gọi' },
+  mobileBar: { consult: 'Đăng ký tư vấn', demo: 'Đặt lịch Demo', call: 'Gọi' },
   dates: { locale: 'vi-VN' },
 };
 export type UiStrings = typeof ui;
@@ -110,6 +117,11 @@ export const shotText: Record<ShotId, { alt: string; caption: string }> = {
   home: s('Trang chủ LandCore với thẻ KPI bảng hàng, bán hàng, CRM, thu tiền và bàn giao', 'Trang chủ – thẻ KPI theo quyền của người xem: bảng hàng, bán hàng, CRM, thu tiền, bàn giao'),
   dashExecutive: s('Bảng điều hành doanh nghiệp bất động sản trong LandCore', 'Bảng điều hành – tồn kho, doanh số ký, tiền thực thu, nợ quá hạn theo dự án'),
   dashSales: s('Dashboard kinh doanh với biểu đồ giữ chỗ, đặt cọc và ký hợp đồng', 'Dashboard kinh doanh – giữ chỗ, đặt cọc, ký hợp đồng và tỷ lệ chuyển đổi'),
+  dashInventory: s('Dashboard giỏ hàng và tồn kho với biểu đồ trạng thái theo dự án và phân khu', 'Giỏ hàng & tồn kho – 366 sản phẩm theo trạng thái bán, theo dự án và phân khu'),
+  dashCollection: s('Dashboard thu tiền và công nợ với tuổi nợ và tiền về theo tháng', 'Thu tiền & công nợ – tiền về theo tháng, tuổi nợ, phải thu so với đã thu theo đợt'),
+  dashAgency: s('Dashboard đại lý và hoa hồng theo đối tác và dự án', 'Đại lý & hoa hồng – hoa hồng theo đại lý, giao dịch qua kênh phân phối theo dự án'),
+  dashMarketing: s('Dashboard marketing với lead theo nguồn và chi phí theo chiến dịch', 'Marketing & lead – lead theo tháng và nguồn, trạng thái lead, chi phí theo chiến dịch'),
+  dashCashflow: s('Dashboard dòng tiền và ngân sách: kế hoạch thu so với thực thu, cam kết mua sắm', 'Dòng tiền & ngân sách – kế hoạch thu so với thực thu, cam kết mua sắm theo mã chi phí'),
   dashboardList: s('Danh sách dashboard động chia sẻ theo người dùng và vai trò', 'Dashboard động – tự dựng lưới widget, chia sẻ cho người, vai trò, phòng ban'),
   approvals: s('Hộp phê duyệt tập trung của LandCore', 'Hộp phê duyệt – chứng từ chờ duyệt, bước, người trình, hạn xử lý'),
   projects: s('Danh sách dự án bất động sản trong LandCore', 'Danh mục dự án – pháp nhân, loại hình, trạng thái, số sản phẩm'),

@@ -1,0 +1,427 @@
+{
+  "key": "collection-account-reconciliation",
+  "published": "2026-06-24",
+  "topic": "real-estate-management",
+  "cover": "receivables",
+  "modules": [
+    "finance",
+    "accounting"
+  ],
+  "related": [
+    "guide-month-end-collection-close",
+    "receivables-aging-real-estate",
+    "real-estate-accounting-basics"
+  ],
+  "vi": {
+    "slug": "doi-chieu-cong-no-khach-hang-bat-dong-san",
+    "title": "Đối chiếu công nợ khách hàng BĐS: sổ chi tiết, sổ cái và khách",
+    "description": "Cách đối chiếu công nợ khách mua bất động sản giữa sổ chi tiết theo hợp đồng, sổ cái và xác nhận của khách, kèm cách xử lý các chênh lệch thường gặp.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Cuối năm, kiểm toán gửi thư xác nhận công nợ tới một mẫu khách hàng. Vài tuần sau, phòng kế toán nhận về những câu trả lời khó chịu: khách khẳng định đã nộp đủ đợt ba, trong khi sổ ghi còn thiếu; số dư khách ứng trước trên sổ cái không khớp tổng theo từng hợp đồng; một số khách đã thanh lý vẫn còn số dư. Những chênh lệch này hiếm khi do gian lận. Phần lớn đến từ việc công nợ khách hàng được ghi ở ba nơi khác nhau mà không có nhịp đối chiếu thường xuyên."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết tập trung vào đối chiếu công nợ, tức là kiểm tra sự thống nhất giữa sổ chi tiết theo hợp đồng, tài khoản tổng hợp trên sổ cái và số liệu mà khách hàng ghi nhận. Đây là bước khác với đối chiếu sao kê ngân hàng, vốn trả lời câu hỏi tiền đã về hay chưa."
+      },
+      {
+        "type": "h2",
+        "text": "Ba nguồn số liệu cần khớp nhau"
+      },
+      {
+        "type": "p",
+        "text": "Với chủ đầu tư bán theo tiến độ, công nợ của một khách tồn tại đồng thời ở ba nơi:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Sổ chi tiết theo hợp đồng: lịch các đợt, số đã phân bổ vào từng đợt, số còn phải thu, số quá hạn. Đây là nơi bộ phận thu tiền làm việc hằng ngày.",
+          "Sổ cái kế toán: tài khoản theo dõi phải thu khách hàng và khoản người mua trả tiền trước, chi tiết theo đối tượng. Đây là số liệu đi vào báo cáo tài chính.",
+          "Số liệu của khách: phiếu báo đã nhận, biên lai, sao kê của chính họ, thông tin trên cổng khách hàng nếu có."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "three-sources",
+          "kind": "tree",
+          "title": "Ba nguồn số liệu công nợ khách hàng",
+          "caption": "Đối chiếu là kiểm tra định kỳ để ba nguồn kể cùng một câu chuyện; chênh lệch nào cũng phải có nguyên nhân được ghi lại.",
+          "alt": "Sơ đồ cây: công nợ một khách hàng gồm sổ chi tiết theo hợp đồng với lịch đợt và phân bổ; sổ cái với tài khoản phải thu và người mua trả trước; số liệu của khách với phiếu báo, biên lai và cổng khách hàng.",
+          "root": "Công nợ một khách",
+          "children": [
+            {
+              "label": "Sổ chi tiết hợp đồng",
+              "children": [
+                "Lịch các đợt",
+                "Phân bổ theo đợt",
+                "Quá hạn"
+              ]
+            },
+            {
+              "label": "Sổ cái kế toán",
+              "children": [
+                "Phải thu khách hàng",
+                "Người mua trả trước",
+                "Chi tiết theo đối tượng"
+              ]
+            },
+            {
+              "label": "Số liệu của khách",
+              "children": [
+                "Phiếu báo đã nhận",
+                "Biên lai, sao kê",
+                "Cổng khách hàng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Điều quan trọng trước tiên là định nghĩa rõ con số nào ở sổ chi tiết tương ứng với số dư nào trên sổ cái. Ví dụ, số dư bên Có của khách trên sổ cái có thể tương ứng với tổng tiền đã thu và đã phân bổ theo hợp đồng trừ phần đã ghi nhận doanh thu, tùy cách hạch toán doanh nghiệp đang áp dụng. Định nghĩa này nên được kế toán trưởng viết ra và thống nhất với kiểm toán, thay vì để mỗi người đối chiếu tự hiểu."
+      },
+      {
+        "type": "h2",
+        "text": "Đối chiếu sổ chi tiết với sổ cái"
+      },
+      {
+        "type": "p",
+        "text": "Đối chiếu nội bộ nên làm hằng tháng, trước khi khóa kỳ. Cách làm hiệu quả là đi từ tổng xuống chi tiết: so tổng số dư theo dự án trước, chỉ khi tổng lệch mới đi vào từng khách. Các nguyên nhân chênh lệch thường gặp có thể nhóm lại:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "difference-causes",
+          "kind": "matrix",
+          "title": "Nguyên nhân chênh lệch thường gặp và cách xử lý",
+          "caption": "Ví dụ phân loại. Mỗi doanh nghiệp nên duy trì danh mục nguyên nhân riêng để đo xem loại chênh lệch nào lặp lại nhiều nhất.",
+          "alt": "Ma trận năm nguyên nhân chênh lệch: phiếu thu chưa hạch toán, phân bổ đảo chưa phản ánh, hoàn tiền, chuyển tiền giữa hai giao dịch khi đổi căn, ghi nhầm đối tượng; cột nơi phát sinh và cách xử lý.",
+          "corner": "Nguyên nhân",
+          "columns": [
+            "Nơi thường phát sinh",
+            "Cách xử lý"
+          ],
+          "rows": [
+            {
+              "label": "Phiếu thu chưa hạch toán",
+              "cells": [
+                "Đã xác nhận, chưa có bút toán",
+                "Lập bút toán trong kỳ"
+              ]
+            },
+            {
+              "label": "Đảo phân bổ",
+              "cells": [
+                "Sổ chi tiết đã đảo",
+                "Kiểm tra bút toán tương ứng"
+              ]
+            },
+            {
+              "label": "Hoàn tiền khách",
+              "cells": [
+                "Chi qua tài khoản khác",
+                "Gắn phiếu chi với giao dịch"
+              ]
+            },
+            {
+              "label": "Đổi căn",
+              "cells": [
+                "Chuyển giữa hai giao dịch",
+                "Bút toán chuyển công nợ"
+              ]
+            },
+            {
+              "label": "Ghi nhầm đối tượng",
+              "cells": [
+                "Khách cùng tên, đồng sở hữu",
+                "Điều chỉnh có duyệt"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Mỗi chênh lệch được xác định nên được ghi lại cùng nguyên nhân, người xử lý và ngày khắc phục. Chênh lệch không giải thích được không nên được “điều chỉnh cho khớp” bằng bút toán tổng hợp; đó là cách nhanh nhất để che đi một sai sót thật."
+      },
+      {
+        "type": "h3",
+        "text": "Thời điểm cắt kỳ"
+      },
+      {
+        "type": "p",
+        "text": "Một nguồn chênh lệch hay bị bỏ qua là thời điểm. Tiền về ngày cuối tháng nhưng phiếu thu được xác nhận ngày đầu tháng sau; bút toán tự động được lập theo ngày chứng từ, còn báo cáo công nợ chạy theo ngày phân bổ. Doanh nghiệp nên quy định rõ ngày nào là ngày ghi nhận cho mục đích đối chiếu và dùng nhất quán."
+      },
+      {
+        "type": "h2",
+        "text": "Xác nhận công nợ với khách hàng"
+      },
+      {
+        "type": "p",
+        "text": "Đối chiếu nội bộ chỉ chứng minh hai sổ của doanh nghiệp khớp nhau, không chứng minh khách đồng ý. Nên gửi xác nhận công nợ định kỳ, ít nhất mỗi năm một lần và ở các thời điểm nhạy cảm như trước bàn giao, trước khi thanh lý hoặc chuyển nhượng hợp đồng."
+      },
+      {
+        "type": "p",
+        "text": "Một văn bản xác nhận tốt cần liệt kê theo hợp đồng: giá trị hợp đồng hiện hành, các đợt đã đến hạn, số tiền đã nhận theo từng lần với ngày và hình thức, số còn phải nộp, số quá hạn và các khoản phạt nếu có. Văn bản nên được sinh từ dữ liệu hệ thống theo mẫu đã duyệt, không gõ lại bằng tay."
+      },
+      {
+        "type": "p",
+        "text": "Phản hồi của khách được phân loại: đồng ý, không đồng ý có chứng từ, không phản hồi. Với trường hợp không đồng ý, người xử lý không nên là nhân viên bán hàng của giao dịch. Bộ phận thu tiền đối chiếu chứng từ khách cung cấp với sao kê ngân hàng và lịch sử phiếu thu trước khi kết luận."
+      },
+      {
+        "type": "h2",
+        "text": "Đối chiếu trên cổng khách hàng"
+      },
+      {
+        "type": "p",
+        "text": "Khi khách xem được lịch thanh toán và các khoản đã được xác nhận trên cổng khách hàng, mỗi lần khách đăng nhập là một lần đối chiếu không chính thức. Chênh lệch được phát hiện sớm, ngay sau khi tiền về, thay vì cuối năm. Điều kiện là cổng chỉ hiển thị số liệu đã xác nhận và có kênh gửi yêu cầu khi khách thấy sai, để mọi khiếu nại về số liệu được ghi nhận và xử lý có hạn."
+      },
+      {
+        "type": "h2",
+        "text": "Nhịp đối chiếu đề xuất"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Hằng ngày: xác nhận phiếu thu và phân bổ, không để tồn đọng.",
+          "Hằng tháng: đối chiếu tổng sổ chi tiết với sổ cái theo dự án trước khi khóa kỳ; ghi nhận nguyên nhân chênh lệch.",
+          "Hằng quý: rà soát số dư bất thường như khách đã thanh lý còn số dư, số dư âm, khách nộp vượt.",
+          "Hằng năm và trước các sự kiện lớn: gửi xác nhận công nợ cho khách, phối hợp với kiểm toán."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ đối chiếu công nợ ra sao"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, công nợ theo đợt được tính từ lịch hợp đồng và các dòng phân bổ của phiếu thu đã được người thứ hai xác nhận; phân bổ sai được sửa bằng dòng đảo có lý do, không xóa. Kế toán khai báo hệ thống tài khoản và quy tắc định khoản; hạch toán tự động lập bút toán nháp từ phiếu thu và liệt kê chứng từ chưa có quy tắc, bút toán được người thứ hai ghi sổ trước khi khóa kỳ. Báo cáo tuổi nợ và các bộ dữ liệu đợt thanh toán, phiếu thu trong Report Studio phục vụ đối chiếu theo dự án. Văn bản gửi khách có thể tạo từ mẫu Word với dòng lặp theo đợt, và cổng khách hàng hiển thị lịch thanh toán cùng các khoản đã xác nhận."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Đối chiếu công nợ khác đối chiếu ngân hàng thế nào?",
+        "a": "Đối chiếu ngân hàng kiểm tra tiền đã về khớp với phiếu thu. Đối chiếu công nợ kiểm tra sổ chi tiết theo hợp đồng, sổ cái và số liệu của khách thống nhất với nhau."
+      },
+      {
+        "q": "Bao lâu nên gửi xác nhận công nợ cho khách?",
+        "a": "Ít nhất mỗi năm một lần và trước các sự kiện như bàn giao, thanh lý hay chuyển nhượng hợp đồng; nhịp cụ thể nên thống nhất với kiểm toán."
+      },
+      {
+        "q": "Có nên lập bút toán điều chỉnh tổng hợp cho khớp số?",
+        "a": "Không nên khi chưa xác định nguyên nhân. Mỗi chênh lệch cần được giải thích, xử lý ở đúng nơi phát sinh và có người duyệt."
+      }
+    ]
+  },
+  "en": {
+    "slug": "buyer-receivables-reconciliation-real-estate",
+    "title": "Reconciling Buyer Balances: Sub-ledger, General Ledger, Buyer",
+    "description": "How developers reconcile buyer balances across the contract sub-ledger, general ledger accounts and buyer confirmations, and how to resolve differences.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "At year-end the auditors send balance confirmations to a sample of buyers. A few weeks later the accounting team receives uncomfortable replies: the buyer insists the third installment was paid in full while the books show a shortfall; the customer-advance balance in the ledger does not match the total by contract; some terminated buyers still show a balance. These differences are rarely fraud. Most come from buyer balances being kept in three places without a regular reconciliation rhythm."
+      },
+      {
+        "type": "p",
+        "text": "This article is about balance reconciliation: checking that the contract-level sub-ledger, the general ledger control accounts and the buyer's own records agree. That is a different step from bank reconciliation, which answers whether the money has arrived."
+      },
+      {
+        "type": "h2",
+        "text": "Three sources that must agree"
+      },
+      {
+        "type": "p",
+        "text": "For a developer selling on installments, a buyer's balance exists in three places at once:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The contract sub-ledger: the installment schedule, amounts allocated to each installment, amounts outstanding and overdue. This is where the collections team works every day.",
+          "The general ledger: the accounts for receivables and advances from buyers, detailed by party. These figures feed the financial statements.",
+          "The buyer's records: notices received, receipts, their own bank statements, and the customer portal where available."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "three-sources",
+          "kind": "tree",
+          "title": "Three sources of a buyer's balance",
+          "caption": "Reconciliation is the periodic check that the three sources tell the same story; every difference needs a recorded cause.",
+          "alt": "Tree: a buyer's balance consists of the contract sub-ledger with schedule and allocations; the general ledger with receivable and advance accounts; and the buyer's records with notices, receipts and the portal.",
+          "root": "One buyer's balance",
+          "children": [
+            {
+              "label": "Contract sub-ledger",
+              "children": [
+                "Installment schedule",
+                "Allocations",
+                "Overdue"
+              ]
+            },
+            {
+              "label": "General ledger",
+              "children": [
+                "Receivables",
+                "Advances from buyers",
+                "Detail by party"
+              ]
+            },
+            {
+              "label": "Buyer's records",
+              "children": [
+                "Notices received",
+                "Receipts, statements",
+                "Customer portal"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "First, define clearly which sub-ledger figure corresponds to which ledger balance. For example, the buyer's credit balance in the ledger may correspond to total cash collected and allocated under the contract less what has been recognised as revenue, depending on your accounting treatment. The chief accountant should write this definition down and agree it with the auditors, rather than leaving each reconciler to interpret it."
+      },
+      {
+        "type": "h2",
+        "text": "Sub-ledger to general ledger"
+      },
+      {
+        "type": "p",
+        "text": "Reconcile internally every month, before closing the period. Work top-down: compare totals by project first, and only go to individual buyers when the total differs. Common causes can be grouped:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "difference-causes",
+          "kind": "matrix",
+          "title": "Common causes of differences and how to fix them",
+          "caption": "Example classification. Keep your own list of causes so you can measure which type of difference recurs most.",
+          "alt": "Matrix of five causes: receipt not posted, allocation reversal not reflected, customer refund, transfer between two transactions on a unit swap, wrong party; columns show where it arises and how to fix it.",
+          "corner": "Cause",
+          "columns": [
+            "Where it arises",
+            "Fix"
+          ],
+          "rows": [
+            {
+              "label": "Receipt not posted",
+              "cells": [
+                "Confirmed, no journal yet",
+                "Post within the period"
+              ]
+            },
+            {
+              "label": "Allocation reversal",
+              "cells": [
+                "Reversed in the sub-ledger",
+                "Check the matching entry"
+              ]
+            },
+            {
+              "label": "Customer refund",
+              "cells": [
+                "Paid from another account",
+                "Link payment to transaction"
+              ]
+            },
+            {
+              "label": "Unit swap",
+              "cells": [
+                "Moved between transactions",
+                "Balance transfer entry"
+              ]
+            },
+            {
+              "label": "Wrong party",
+              "cells": [
+                "Same name, co-owners",
+                "Approved adjustment"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Record every difference with its cause, owner and fix date. Unexplained differences should never be \"plugged\" with a summary journal; that is the fastest way to hide a real error."
+      },
+      {
+        "type": "h3",
+        "text": "Cut-off"
+      },
+      {
+        "type": "p",
+        "text": "A frequently overlooked source of differences is timing. Money arrives on the last day of the month but the receipt is confirmed on the first day of the next; auto-posted journals use the document date while the balance report uses the allocation date. Define which date counts for reconciliation and use it consistently."
+      },
+      {
+        "type": "h2",
+        "text": "Confirming balances with buyers"
+      },
+      {
+        "type": "p",
+        "text": "Internal reconciliation only proves your two books agree, not that the buyer agrees. Send balance confirmations periodically, at least annually, and at sensitive moments such as before handover, termination or contract transfer."
+      },
+      {
+        "type": "p",
+        "text": "A good confirmation lists, per contract: current contract value, installments due, each payment received with date and method, amount still payable, amount overdue and any penalties. Generate it from system data using an approved template, never retyped."
+      },
+      {
+        "type": "p",
+        "text": "Classify replies: agreed, disagreed with evidence, no reply. Disagreements should not be handled by the deal's salesperson. Collections compares the buyer's evidence with bank statements and receipt history before concluding."
+      },
+      {
+        "type": "h2",
+        "text": "Reconciliation through the customer portal"
+      },
+      {
+        "type": "p",
+        "text": "When buyers can see their schedule and confirmed payments on a customer portal, every login is an informal reconciliation. Differences surface right after the money arrives instead of at year-end. The conditions: the portal shows only confirmed figures, and there is a channel for buyers to raise a request when something looks wrong, so every data complaint is logged and handled on time."
+      },
+      {
+        "type": "h2",
+        "text": "A suggested rhythm"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Daily: confirm and allocate receipts; leave no backlog.",
+          "Monthly: reconcile sub-ledger totals with the ledger by project before closing; record causes of differences.",
+          "Quarterly: review unusual balances such as terminated buyers with balances, negative balances, overpayments.",
+          "Annually and before major events: send buyer confirmations, coordinated with the auditors."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports balance reconciliation"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, installment balances are calculated from the contract schedule and the allocation lines of receipts confirmed by a second person; misallocations are corrected with reversal lines carrying a reason, never deleted. Accountants declare the chart of accounts and posting rules; auto-posting creates draft journals from receipts and lists documents without a rule, and a second person posts journals before the period is locked. Aging reports and the installment and receipt datasets in Report Studio support reconciliation by project. Buyer letters can be generated from Word templates with a repeating row per installment, and the customer portal shows the payment schedule and confirmed payments."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How is balance reconciliation different from bank reconciliation?",
+        "a": "Bank reconciliation checks that money received matches receipts. Balance reconciliation checks that the contract sub-ledger, the general ledger and the buyer's records agree."
+      },
+      {
+        "q": "How often should balances be confirmed with buyers?",
+        "a": "At least once a year and before events such as handover, termination or contract transfer; agree the exact rhythm with your auditors."
+      },
+      {
+        "q": "Should we post a summary adjustment to make the numbers match?",
+        "a": "Not before the cause is known. Each difference should be explained, fixed where it arose and approved."
+      }
+    ]
+  }
+}

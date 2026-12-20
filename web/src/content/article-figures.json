@@ -1,1955 +1,2003 @@
 {
- "/images/articles/advance-payment-recovery-advance-flows-en.webp": [
-  1760,
-  810
- ],
- "/images/articles/advance-payment-recovery-advance-flows-vi.webp": [
-  1760,
-  810
- ],
- "/images/articles/advance-payment-recovery-recovery-schedule-en.webp": [
-  1760,
-  850
- ],
- "/images/articles/advance-payment-recovery-recovery-schedule-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/ai-assistant-permissions-permission-scope-en.webp": [
-  1760,
-  876
- ],
- "/images/articles/ai-assistant-permissions-permission-scope-vi.webp": [
-  1760,
-  810
- ],
- "/images/articles/ai-assistant-permissions-request-path-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/ai-assistant-permissions-request-path-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/ai-cost-anomaly-detection-alert-routing-en.webp": [
-  1760,
-  764
- ],
- "/images/articles/ai-cost-anomaly-detection-alert-routing-vi.webp": [
-  1760,
-  766
- ],
- "/images/articles/ai-cost-anomaly-detection-anomaly-types-en.webp": [
-  1760,
-  814
- ],
- "/images/articles/ai-cost-anomaly-detection-anomaly-types-vi.webp": [
-  1760,
-  810
- ],
- "/images/articles/ai-governance-autonomy-levels-en.webp": [
-  1760,
-  758
- ],
- "/images/articles/ai-governance-autonomy-levels-vi.webp": [
-  1760,
-  758
- ],
- "/images/articles/ai-governance-governance-layers-en.webp": [
+ "/images/articles/absorption-rate-metric-absorption-formula-en.webp": [
   1760,
   980
  ],
- "/images/articles/ai-governance-governance-layers-vi.webp": [
+ "/images/articles/absorption-rate-metric-absorption-formula-vi.webp": [
   1760,
-  982
+  980
  ],
- "/images/articles/ai-in-construction-management-pilot-steps-en.webp": [
+ "/images/articles/accounting-software-integration-integration-models-en.webp": [
   1760,
-  898
+  734
  ],
- "/images/articles/ai-in-construction-management-pilot-steps-vi.webp": [
-  1760,
-  862
- ],
- "/images/articles/ai-in-construction-management-rules-vs-llm-en.webp": [
-  1760,
-  758
- ],
- "/images/articles/ai-in-construction-management-rules-vs-llm-vi.webp": [
-  1760,
-  758
- ],
- "/images/articles/ai-procurement-proposals-proposal-math-en.webp": [
-  1760,
-  916
- ],
- "/images/articles/ai-procurement-proposals-proposal-math-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/ai-procurement-proposals-propose-confirm-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/ai-procurement-proposals-propose-confirm-vi.webp": [
-  1760,
-  862
- ],
- "/images/articles/ai-tender-contract-reading-review-process-en.webp": [
-  1760,
-  622
- ],
- "/images/articles/ai-tender-contract-reading-review-process-vi.webp": [
-  1760,
-  586
- ],
- "/images/articles/ai-tender-contract-reading-suggestion-funnel-en.webp": [
-  1760,
-  850
- ],
- "/images/articles/ai-tender-contract-reading-suggestion-funnel-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/approval-delegation-delegation-compare-en.webp": [
-  1760,
-  780
- ],
- "/images/articles/approval-delegation-delegation-compare-vi.webp": [
-  1760,
-  780
- ],
- "/images/articles/approval-delegation-delegation-flow-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/approval-delegation-delegation-flow-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/approval-sla-escalation-sla-bottleneck-en.webp": [
-  1760,
-  848
- ],
- "/images/articles/approval-sla-escalation-sla-bottleneck-vi.webp": [
-  1760,
-  848
- ],
- "/images/articles/approval-sla-escalation-sla-timeline-en.webp": [
-  1760,
-  896
- ],
- "/images/articles/approval-sla-escalation-sla-timeline-vi.webp": [
-  1760,
-  896
- ],
- "/images/articles/approval-workflow-design-workflow-anatomy-en.webp": [
-  1760,
-  918
- ],
- "/images/articles/approval-workflow-design-workflow-anatomy-vi.webp": [
-  1760,
-  916
- ],
- "/images/articles/approval-workflow-design-workflow-matrix-en.webp": [
-  1760,
-  758
- ],
- "/images/articles/approval-workflow-design-workflow-matrix-vi.webp": [
-  1760,
-  758
- ],
- "/images/articles/audit-trail-data-governance-data-owners-en.webp": [
-  1760,
-  936
- ],
- "/images/articles/audit-trail-data-governance-data-owners-vi.webp": [
-  1760,
-  934
- ],
- "/images/articles/audit-trail-data-governance-overwrite-vs-trail-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/audit-trail-data-governance-overwrite-vs-trail-vi.webp": [
-  1760,
-  742
- ],
- "/images/articles/auto-posting-rules-posting-roles-en.webp": [
-  1760,
-  848
- ],
- "/images/articles/auto-posting-rules-posting-roles-vi.webp": [
-  1760,
-  846
- ],
- "/images/articles/auto-posting-rules-posting-rollout-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/auto-posting-rules-posting-rollout-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/bank-reconciliation-mismatch-cases-en.webp": [
-  1760,
-  848
- ],
- "/images/articles/bank-reconciliation-mismatch-cases-vi.webp": [
-  1760,
-  846
- ],
- "/images/articles/bank-reconciliation-recon-steps-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/bank-reconciliation-recon-steps-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/baseline-schedule-management-finish-variance-en.webp": [
-  1760,
-  754
- ],
- "/images/articles/baseline-schedule-management-finish-variance-vi.webp": [
-  1760,
-  754
- ],
- "/images/articles/baseline-schedule-management-overwrite-vs-baseline-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/baseline-schedule-management-overwrite-vs-baseline-vi.webp": [
-  1760,
-  742
- ],
- "/images/articles/bid-no-bid-decision-decision-flow-en.webp": [
-  1760,
-  862
- ],
- "/images/articles/bid-no-bid-decision-decision-flow-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/bid-no-bid-decision-two-tenders-en.webp": [
-  1760,
-  846
- ],
- "/images/articles/bid-no-bid-decision-two-tenders-vi.webp": [
-  1760,
-  846
- ],
- "/images/articles/bim-4d-schedule-four-d-flow-en.webp": [
-  1760,
-  862
- ],
- "/images/articles/bim-4d-schedule-four-d-flow-vi.webp": [
-  1760,
-  896
- ],
- "/images/articles/bim-4d-schedule-four-d-status-en.webp": [
-  1760,
-  936
- ],
- "/images/articles/bim-4d-schedule-four-d-status-vi.webp": [
-  1760,
-  934
- ],
- "/images/articles/bim-for-contractors-bim-start-steps-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/bim-for-contractors-bim-start-steps-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/bim-for-contractors-bim-use-layers-en.webp": [
-  1760,
-  1154
- ],
- "/images/articles/bim-for-contractors-bim-use-layers-vi.webp": [
-  1760,
-  1152
- ],
- "/images/articles/bim-quantity-check-qty-diff-example-en.webp": [
-  1760,
-  850
- ],
- "/images/articles/bim-quantity-check-qty-diff-example-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/bim-quantity-check-unit-basis-en.webp": [
-  1760,
-  848
- ],
- "/images/articles/bim-quantity-check-unit-basis-vi.webp": [
-  1760,
-  846
- ],
- "/images/articles/boq-quantity-takeoff-boq-structure-en.webp": [
-  1760,
-  810
- ],
- "/images/articles/boq-quantity-takeoff-boq-structure-vi.webp": [
-  1760,
-  810
- ],
- "/images/articles/boq-quantity-takeoff-wall-takeoff-en.webp": [
-  1760,
-  850
- ],
- "/images/articles/boq-quantity-takeoff-wall-takeoff-vi.webp": [
-  1760,
-  848
- ],
- "/images/articles/branch-department-structure-org-tree-en.webp": [
-  1760,
-  810
- ],
- "/images/articles/branch-department-structure-org-tree-vi.webp": [
-  1760,
-  810
- ],
- "/images/articles/branch-department-structure-unit-types-en.webp": [
-  1760,
-  764
- ],
- "/images/articles/branch-department-structure-unit-types-vi.webp": [
-  1760,
-  764
- ],
- "/images/articles/budget-revision-control-baseline-build-up-en.webp": [
-  1760,
-  1042
- ],
- "/images/articles/budget-revision-control-baseline-build-up-vi.webp": [
-  1760,
-  1042
- ],
- "/images/articles/budget-revision-control-revision-reasons-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/budget-revision-control-revision-reasons-vi.webp": [
-  1760,
-  742
- ],
- "/images/articles/ceo-dashboard-kpis-drill-down-en.webp": [
-  1760,
-  1152
- ],
- "/images/articles/ceo-dashboard-kpis-drill-down-vi.webp": [
-  1760,
-  1154
- ],
- "/images/articles/ceo-dashboard-kpis-project-c-signal-en.webp": [
-  1760,
-  656
- ],
- "/images/articles/ceo-dashboard-kpis-project-c-signal-vi.webp": [
-  1760,
-  658
- ],
- "/images/articles/change-order-management-split-pricing-en.webp": [
-  1760,
-  934
- ],
- "/images/articles/change-order-management-split-pricing-vi.webp": [
-  1760,
-  934
- ],
- "/images/articles/change-order-management-variation-lifecycle-en.webp": [
-  1760,
-  896
- ],
- "/images/articles/change-order-management-variation-lifecycle-vi.webp": [
-  1760,
-  896
- ],
- "/images/articles/client-document-publishing-portal-doc-groups-en.webp": [
-  1760,
-  810
- ],
- "/images/articles/client-document-publishing-portal-doc-groups-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/client-document-publishing-publication-lifecycle-en.webp": [
-  1760,
-  862
- ],
- "/images/articles/client-document-publishing-publication-lifecycle-vi.webp": [
-  1760,
-  862
- ],
- "/images/articles/client-portal-approvals-client-roles-en.webp": [
+ "/images/articles/accounting-software-integration-integration-models-vi.webp": [
   1760,
   670
  ],
- "/images/articles/client-portal-approvals-client-roles-vi.webp": [
+ "/images/articles/administrative-units-update-2025-versioned-units-en.webp": [
+  1760,
+  732
+ ],
+ "/images/articles/administrative-units-update-2025-versioned-units-vi.webp": [
+  1760,
+  694
+ ],
+ "/images/articles/after-sales-customer-service-cs-sla-en.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/after-sales-customer-service-cs-sla-vi.webp": [
+  1760,
+  760
+ ],
+ "/images/articles/after-sales-customer-service-ticket-lifecycle-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/after-sales-customer-service-ticket-lifecycle-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/agency-contract-allocation-allocation-models-en.webp": [
   1760,
   670
  ],
- "/images/articles/client-portal-approvals-decision-flow-en.webp": [
+ "/images/articles/agency-contract-allocation-allocation-models-vi.webp": [
   1760,
-  898
+  672
  ],
- "/images/articles/client-portal-approvals-decision-flow-vi.webp": [
+ "/images/articles/agency-contract-allocation-reallocation-flow-en.webp": [
   1760,
-  898
+  826
  ],
- "/images/articles/client-portal-transparency-chat-vs-portal-en.webp": [
+ "/images/articles/agency-contract-allocation-reallocation-flow-vi.webp": [
   1760,
-  740
+  826
  ],
- "/images/articles/client-portal-transparency-chat-vs-portal-vi.webp": [
-  1760,
-  740
- ],
- "/images/articles/client-portal-transparency-publish-layers-en.webp": [
-  1760,
-  980
- ],
- "/images/articles/client-portal-transparency-publish-layers-vi.webp": [
-  1760,
-  980
- ],
- "/images/articles/commercial-vs-construction-boq-mapping-types-en.webp": [
-  1760,
-  848
- ],
- "/images/articles/commercial-vs-construction-boq-mapping-types-vi.webp": [
-  1760,
-  846
- ],
- "/images/articles/commercial-vs-construction-boq-margin-by-section-en.webp": [
-  1760,
-  850
- ],
- "/images/articles/commercial-vs-construction-boq-margin-by-section-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/commitment-cost-commitment-lifecycle-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/commitment-cost-commitment-lifecycle-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/commitment-cost-steel-overrun-en.webp": [
-  1760,
-  754
- ],
- "/images/articles/commitment-cost-steel-overrun-vi.webp": [
-  1760,
-  754
- ],
- "/images/articles/construction-carbon-accounting-carbon-flow-en.webp": [
-  1760,
-  862
- ],
- "/images/articles/construction-carbon-accounting-carbon-flow-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/construction-carbon-accounting-scope-tree-en.webp": [
-  1760,
-  882
- ],
- "/images/articles/construction-carbon-accounting-scope-tree-vi.webp": [
-  1760,
-  882
- ],
- "/images/articles/construction-equipment-management-depreciation-split-en.webp": [
-  1760,
-  754
- ],
- "/images/articles/construction-equipment-management-depreciation-split-vi.webp": [
-  1760,
-  754
- ],
- "/images/articles/construction-equipment-management-machine-cycle-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/construction-equipment-management-machine-cycle-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/construction-erp-guide-erp-data-flow-en.webp": [
-  1760,
-  862
- ],
- "/images/articles/construction-erp-guide-erp-data-flow-vi.webp": [
-  1760,
-  862
- ],
- "/images/articles/construction-erp-guide-spreadsheet-vs-erp-en.webp": [
-  1760,
-  782
- ],
- "/images/articles/construction-erp-guide-spreadsheet-vs-erp-vi.webp": [
-  1760,
-  780
- ],
- "/images/articles/construction-kpi-framework-kpi-cards-en.webp": [
-  1760,
-  846
- ],
- "/images/articles/construction-kpi-framework-kpi-cards-vi.webp": [
-  1760,
-  846
- ],
- "/images/articles/construction-kpi-framework-kpi-levels-en.webp": [
-  1760,
-  882
- ],
- "/images/articles/construction-kpi-framework-kpi-levels-vi.webp": [
-  1760,
-  882
- ],
- "/images/articles/construction-revenue-recognition-revenue-approaches-en.webp": [
-  1760,
-  818
- ],
- "/images/articles/construction-revenue-recognition-revenue-approaches-vi.webp": [
-  1760,
-  818
- ],
- "/images/articles/construction-revenue-recognition-revenue-gaps-en.webp": [
-  1760,
-  944
- ],
- "/images/articles/construction-revenue-recognition-revenue-gaps-vi.webp": [
-  1760,
-  1010
- ],
- "/images/articles/contingency-management-budget-layers-en.webp": [
+ "/images/articles/agency-sales-performance-agency-kpis-en.webp": [
   1760,
   810
  ],
- "/images/articles/contingency-management-budget-layers-vi.webp": [
-  1760,
-  810
- ],
- "/images/articles/contingency-management-release-flow-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/contingency-management-release-flow-vi.webp": [
-  1760,
-  942
- ],
- "/images/articles/cost-code-structure-code-set-quality-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/cost-code-structure-code-set-quality-vi.webp": [
-  1760,
-  742
- ],
- "/images/articles/cost-code-structure-sample-cbs-en.webp": [
-  1760,
-  846
- ],
- "/images/articles/cost-code-structure-sample-cbs-vi.webp": [
-  1760,
-  846
- ],
- "/images/articles/cost-control-wbs-cbs-control-stages-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/cost-control-wbs-cbs-control-stages-vi.webp": [
-  1760,
-  862
- ],
- "/images/articles/cost-control-wbs-cbs-posting-matrix-en.webp": [
-  1760,
-  764
- ],
- "/images/articles/cost-control-wbs-cbs-posting-matrix-vi.webp": [
-  1760,
-  766
- ],
- "/images/articles/cost-overrun-causes-overrun-causes-en.webp": [
-  1760,
-  850
- ],
- "/images/articles/cost-overrun-causes-overrun-causes-vi.webp": [
+ "/images/articles/agency-sales-performance-agency-kpis-vi.webp": [
   1760,
   812
  ],
- "/images/articles/cost-overrun-causes-price-gap-en.webp": [
+ "/images/articles/agency-sales-performance-agency-scorecard-en.webp": [
   1760,
-  752
+  670
  ],
- "/images/articles/cost-overrun-causes-price-gap-vi.webp": [
+ "/images/articles/agency-sales-performance-agency-scorecard-vi.webp": [
   1760,
-  754
+  670
  ],
- "/images/articles/cost-to-complete-review-ctc-cycle-en.webp": [
+ "/images/articles/agency-scorecard-scorecard-criteria-en.webp": [
   1760,
-  896
+  996
  ],
- "/images/articles/cost-to-complete-review-ctc-cycle-vi.webp": [
+ "/images/articles/agency-scorecard-scorecard-criteria-vi.webp": [
   1760,
-  896
+  932
  ],
- "/images/articles/cost-to-complete-review-formula-vs-review-en.webp": [
+ "/images/articles/ai-adoption-change-management-adoption-phases-en.webp": [
   1760,
-  740
+  898
  ],
- "/images/articles/cost-to-complete-review-formula-vs-review-vi.webp": [
+ "/images/articles/ai-adoption-change-management-adoption-phases-vi.webp": [
   1760,
-  740
+  898
  ],
- "/images/articles/crm-pipeline-contractors-expected-revenue-en.webp": [
-  1760,
-  848
- ],
- "/images/articles/crm-pipeline-contractors-expected-revenue-vi.webp": [
-  1760,
-  848
- ],
- "/images/articles/crm-pipeline-contractors-pipeline-stages-en.webp": [
-  1760,
-  896
- ],
- "/images/articles/crm-pipeline-contractors-pipeline-stages-vi.webp": [
-  1760,
-  896
- ],
- "/images/articles/cross-project-benchmark-benchmark-example-en.webp": [
-  1760,
-  1010
- ],
- "/images/articles/cross-project-benchmark-benchmark-example-vi.webp": [
-  1760,
-  944
- ],
- "/images/articles/cross-project-benchmark-normalise-steps-en.webp": [
-  1760,
-  896
- ],
- "/images/articles/cross-project-benchmark-normalise-steps-vi.webp": [
-  1760,
-  896
- ],
- "/images/articles/data-quality-four-dimensions-en.webp": [
-  1760,
-  882
- ],
- "/images/articles/data-quality-four-dimensions-vi.webp": [
-  1760,
-  882
- ],
- "/images/articles/data-quality-monthly-check-en.webp": [
-  1760,
-  850
- ],
- "/images/articles/data-quality-monthly-check-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/digital-site-diary-diary-page-en.webp": [
-  1760,
-  846
- ],
- "/images/articles/digital-site-diary-diary-page-vi.webp": [
-  1760,
-  848
- ],
- "/images/articles/digital-site-diary-paper-vs-digital-en.webp": [
-  1760,
-  740
- ],
- "/images/articles/digital-site-diary-paper-vs-digital-vi.webp": [
-  1760,
-  742
- ],
- "/images/articles/digital-transformation-roadmap-digitised-vs-transformed-en.webp": [
-  1760,
-  740
- ],
- "/images/articles/digital-transformation-roadmap-digitised-vs-transformed-vi.webp": [
-  1760,
-  740
- ],
- "/images/articles/digital-transformation-roadmap-roadmap-layers-en.webp": [
-  1760,
-  980
- ],
- "/images/articles/digital-transformation-roadmap-roadmap-layers-vi.webp": [
-  1760,
-  980
- ],
- "/images/articles/document-security-levels-access-layers-en.webp": [
+ "/images/articles/ai-agent-permissions-model-permission-layers-en.webp": [
   1760,
   1154
  ],
- "/images/articles/document-security-levels-access-layers-vi.webp": [
+ "/images/articles/ai-agent-permissions-model-permission-layers-vi.webp": [
   1760,
   1154
  ],
- "/images/articles/document-security-levels-security-levels-en.webp": [
+ "/images/articles/ai-agents-by-role-agent-routing-en.webp": [
   1760,
-  758
+  666
  ],
- "/images/articles/document-security-levels-security-levels-vi.webp": [
+ "/images/articles/ai-agents-by-role-agent-routing-vi.webp": [
   1760,
-  758
+  704
  ],
- "/images/articles/drawing-revision-control-revision-cycle-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/drawing-revision-control-revision-cycle-vi.webp": [
-  1760,
-  862
- ],
- "/images/articles/drawing-revision-control-scattered-vs-controlled-en.webp": [
-  1760,
-  780
- ],
- "/images/articles/drawing-revision-control-scattered-vs-controlled-vi.webp": [
-  1760,
-  818
- ],
- "/images/articles/eac-forecast-methods-eac-methods-example-en.webp": [
-  1760,
-  946
- ],
- "/images/articles/eac-forecast-methods-eac-methods-example-vi.webp": [
-  1760,
-  944
- ],
- "/images/articles/eac-forecast-methods-method-guide-en.webp": [
-  1760,
-  846
- ],
- "/images/articles/eac-forecast-methods-method-guide-vi.webp": [
-  1760,
-  912
- ],
- "/images/articles/earned-value-management-cpi-spi-grid-en.webp": [
-  1760,
-  580
- ],
- "/images/articles/earned-value-management-cpi-spi-grid-vi.webp": [
-  1760,
-  580
- ],
- "/images/articles/earned-value-management-pv-ev-ac-en.webp": [
-  1760,
-  752
- ],
- "/images/articles/earned-value-management-pv-ev-ac-vi.webp": [
-  1760,
-  752
- ],
- "/images/articles/embodied-carbon-materials-life-stages-en.webp": [
-  1760,
-  1154
- ],
- "/images/articles/embodied-carbon-materials-life-stages-vi.webp": [
-  1760,
-  1152
- ],
- "/images/articles/embodied-carbon-materials-option-compare-en.webp": [
-  1760,
-  818
- ],
- "/images/articles/embodied-carbon-materials-option-compare-vi.webp": [
-  1760,
-  820
- ],
- "/images/articles/emission-factor-governance-factor-lifecycle-en.webp": [
-  1760,
-  896
- ],
- "/images/articles/emission-factor-governance-factor-lifecycle-vi.webp": [
-  1760,
-  896
- ],
- "/images/articles/emission-factor-governance-missing-factor-en.webp": [
-  1760,
-  740
- ],
- "/images/articles/emission-factor-governance-missing-factor-vi.webp": [
-  1760,
-  740
- ],
- "/images/articles/equipment-cost-allocation-equipment-cost-tree-en.webp": [
-  1760,
-  810
- ],
- "/images/articles/equipment-cost-allocation-equipment-cost-tree-vi.webp": [
-  1760,
-  810
- ],
- "/images/articles/equipment-cost-allocation-own-vs-rent-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/equipment-cost-allocation-own-vs-rent-vi.webp": [
-  1760,
-  742
- ],
- "/images/articles/equipment-depreciation-depreciation-methods-en.webp": [
-  1760,
-  670
- ],
- "/images/articles/equipment-depreciation-depreciation-methods-vi.webp": [
-  1760,
-  670
- ],
- "/images/articles/equipment-depreciation-depreciation-split-en.webp": [
-  1760,
-  754
- ],
- "/images/articles/equipment-depreciation-depreciation-split-vi.webp": [
-  1760,
-  754
- ],
- "/images/articles/erp-buyer-faq-faq-groups-en.webp": [
-  1760,
-  886
- ],
- "/images/articles/erp-buyer-faq-faq-groups-vi.webp": [
-  1760,
-  846
- ],
- "/images/articles/erp-buyer-faq-verify-answers-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/erp-buyer-faq-verify-answers-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/erp-change-management-adoption-cycle-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/erp-change-management-adoption-cycle-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/erp-change-management-forced-vs-managed-en.webp": [
-  1760,
-  810
- ],
- "/images/articles/erp-change-management-forced-vs-managed-vi.webp": [
-  1760,
-  848
- ],
- "/images/articles/erp-implementation-roadmap-cut-over-en.webp": [
-  1760,
-  754
- ],
- "/images/articles/erp-implementation-roadmap-cut-over-vi.webp": [
-  1760,
-  818
- ],
- "/images/articles/erp-implementation-roadmap-roadmap-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/erp-implementation-roadmap-roadmap-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/erp-selection-checklist-question-groups-en.webp": [
-  1760,
-  924
- ],
- "/images/articles/erp-selection-checklist-question-groups-vi.webp": [
-  1760,
-  882
- ],
- "/images/articles/erp-selection-checklist-scripted-demo-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/erp-selection-checklist-scripted-demo-vi.webp": [
-  1760,
-  742
- ],
- "/images/articles/erp-value-measurement-close-days-en.webp": [
-  1760,
-  848
- ],
- "/images/articles/erp-value-measurement-close-days-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/erp-value-measurement-metric-design-en.webp": [
-  1760,
-  758
- ],
- "/images/articles/erp-value-measurement-metric-design-vi.webp": [
-  1760,
-  758
- ],
- "/images/articles/erp-vs-accounting-software-comparison-en.webp": [
-  1760,
-  912
- ],
- "/images/articles/erp-vs-accounting-software-comparison-vi.webp": [
-  1760,
-  848
- ],
- "/images/articles/erp-vs-accounting-software-two-pictures-en.webp": [
-  1760,
-  850
- ],
- "/images/articles/erp-vs-accounting-software-two-pictures-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/esg-report-draft-draft-report-layers-en.webp": [
-  1760,
-  1154
- ],
- "/images/articles/esg-report-draft-draft-report-layers-vi.webp": [
-  1760,
-  1152
- ],
- "/images/articles/esg-report-draft-intensity-target-en.webp": [
-  1760,
-  754
- ],
- "/images/articles/esg-report-draft-intensity-target-vi.webp": [
-  1760,
-  752
- ],
- "/images/articles/estimate-approval-workflow-file-vs-frozen-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/estimate-approval-workflow-file-vs-frozen-vi.webp": [
-  1760,
-  742
- ],
- "/images/articles/estimate-approval-workflow-status-flow-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/estimate-approval-workflow-status-flow-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/estimate-cost-summary-structure-en.webp": [
-  1760,
-  982
- ],
- "/images/articles/estimate-cost-summary-structure-vi.webp": [
-  1760,
-  982
- ],
- "/images/articles/estimate-cost-summary-worked-example-en.webp": [
-  1760,
-  1042
- ],
- "/images/articles/estimate-cost-summary-worked-example-vi.webp": [
-  1760,
-  1042
- ],
- "/images/articles/estimate-qs-check-check-layers-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/estimate-qs-check-check-layers-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/estimate-qs-check-manual-vs-layered-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/estimate-qs-check-manual-vs-layered-vi.webp": [
-  1760,
-  742
- ],
- "/images/articles/estimate-version-comparison-three-levels-en.webp": [
-  1760,
-  810
- ],
- "/images/articles/estimate-version-comparison-three-levels-vi.webp": [
-  1760,
-  810
- ],
- "/images/articles/estimate-version-comparison-v1-v2-en.webp": [
-  1760,
-  754
- ],
- "/images/articles/estimate-version-comparison-v1-v2-vi.webp": [
-  1760,
-  754
- ],
- "/images/articles/estimating-library-chain-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/estimating-library-chain-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/estimating-library-unit-rate-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/estimating-library-unit-rate-vi.webp": [
-  1760,
-  742
- ],
- "/images/articles/excel-to-erp-migration-file-groups-en.webp": [
-  1760,
-  670
- ],
- "/images/articles/excel-to-erp-migration-file-groups-vi.webp": [
-  1760,
-  672
- ],
- "/images/articles/excel-to-erp-migration-phased-cutover-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/excel-to-erp-migration-phased-cutover-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/final-account-settlement-prepare-early-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/final-account-settlement-prepare-early-vi.webp": [
-  1760,
-  742
- ],
- "/images/articles/final-account-settlement-reconciliation-en.webp": [
-  1760,
-  946
- ],
- "/images/articles/final-account-settlement-reconciliation-vi.webp": [
-  1760,
-  946
- ],
- "/images/articles/fixed-asset-control-asset-lifecycle-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/fixed-asset-control-asset-lifecycle-vi.webp": [
-  1760,
-  896
- ],
- "/images/articles/fixed-asset-control-count-outcomes-en.webp": [
-  1760,
-  758
- ],
- "/images/articles/fixed-asset-control-count-outcomes-vi.webp": [
-  1760,
-  758
- ],
- "/images/articles/four-eyes-approval-approval-matrix-en.webp": [
-  1760,
-  762
- ],
- "/images/articles/four-eyes-approval-approval-matrix-vi.webp": [
-  1760,
-  762
- ],
- "/images/articles/four-eyes-approval-payment-flow-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/four-eyes-approval-payment-flow-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/framework-agreements-call-off-flow-en.webp": [
-  1760,
-  942
- ],
- "/images/articles/framework-agreements-call-off-flow-vi.webp": [
-  1760,
-  942
- ],
- "/images/articles/framework-agreements-price-band-en.webp": [
-  1760,
-  754
- ],
- "/images/articles/framework-agreements-price-band-vi.webp": [
-  1760,
-  754
- ],
- "/images/articles/gantt-vs-kanban-gantt-vs-kanban-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/gantt-vs-kanban-gantt-vs-kanban-vi.webp": [
-  1760,
-  740
- ],
- "/images/articles/gantt-vs-kanban-work-type-fit-en.webp": [
-  1760,
-  848
- ],
- "/images/articles/gantt-vs-kanban-work-type-fit-vi.webp": [
-  1760,
-  846
- ],
- "/images/articles/handover-documents-build-as-you-go-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/handover-documents-build-as-you-go-vi.webp": [
-  1760,
-  742
- ],
- "/images/articles/handover-documents-dossier-structure-en.webp": [
-  1760,
-  852
- ],
- "/images/articles/handover-documents-dossier-structure-vi.webp": [
-  1760,
-  852
- ],
- "/images/articles/high-risk-work-permits-permit-checks-en.webp": [
-  1760,
-  760
- ],
- "/images/articles/high-risk-work-permits-permit-checks-vi.webp": [
-  1760,
-  758
- ],
- "/images/articles/high-risk-work-permits-permit-lifecycle-en.webp": [
-  1760,
-  826
- ],
- "/images/articles/high-risk-work-permits-permit-lifecycle-vi.webp": [
-  1760,
-  896
- ],
- "/images/articles/hold-point-inspection-hold-point-flow-en.webp": [
-  1760,
-  862
- ],
- "/images/articles/hold-point-inspection-hold-point-flow-vi.webp": [
-  1760,
-  862
- ],
- "/images/articles/hold-point-inspection-result-actions-en.webp": [
-  1760,
-  670
- ],
- "/images/articles/hold-point-inspection-result-actions-vi.webp": [
-  1760,
-  670
- ],
- "/images/articles/ifc-model-versioning-compare-result-en.webp": [
-  1760,
-  882
- ],
- "/images/articles/ifc-model-versioning-compare-result-vi.webp": [
-  1760,
-  882
- ],
- "/images/articles/ifc-model-versioning-version-flow-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/ifc-model-versioning-version-flow-vi.webp": [
-  1760,
-  862
- ],
- "/images/articles/incoming-material-inspection-inspect-receipt-en.webp": [
-  1760,
-  862
- ],
- "/images/articles/incoming-material-inspection-inspect-receipt-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/incoming-material-inspection-material-checks-en.webp": [
-  1760,
-  846
- ],
- "/images/articles/incoming-material-inspection-material-checks-vi.webp": [
-  1760,
-  846
- ],
- "/images/articles/internal-construction-estimate-planned-margin-en.webp": [
-  1760,
-  754
- ],
- "/images/articles/internal-construction-estimate-planned-margin-vi.webp": [
-  1760,
-  754
- ],
- "/images/articles/internal-construction-estimate-tender-vs-internal-en.webp": [
-  1760,
-  848
- ],
- "/images/articles/internal-construction-estimate-tender-vs-internal-vi.webp": [
-  1760,
-  846
- ],
- "/images/articles/internal-control-construction-control-layers-en.webp": [
-  1760,
-  982
- ],
- "/images/articles/internal-control-construction-control-layers-vi.webp": [
-  1760,
-  982
- ],
- "/images/articles/internal-control-construction-risk-control-map-en.webp": [
-  1760,
-  936
- ],
- "/images/articles/internal-control-construction-risk-control-map-vi.webp": [
-  1760,
-  936
- ],
- "/images/articles/inventory-count-average-cost-count-process-en.webp": [
-  1760,
-  934
- ],
- "/images/articles/inventory-count-average-cost-count-process-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/inventory-count-average-cost-moving-average-en.webp": [
-  1760,
-  946
- ],
- "/images/articles/inventory-count-average-cost-moving-average-vi.webp": [
-  1760,
-  946
- ],
- "/images/articles/labour-cost-tracking-ad-hoc-vs-controlled-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/labour-cost-tracking-ad-hoc-vs-controlled-vi.webp": [
-  1760,
-  742
- ],
- "/images/articles/labour-cost-tracking-monthly-flow-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/labour-cost-tracking-monthly-flow-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/lot-serial-traceability-failed-test-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/lot-serial-traceability-failed-test-vi.webp": [
-  1760,
-  742
- ],
- "/images/articles/lot-serial-traceability-lot-trace-tree-en.webp": [
-  1760,
-  810
- ],
- "/images/articles/lot-serial-traceability-lot-trace-tree-vi.webp": [
-  1760,
-  846
- ],
- "/images/articles/management-vs-financial-accounting-shared-source-en.webp": [
-  1760,
-  982
- ],
- "/images/articles/management-vs-financial-accounting-shared-source-vi.webp": [
-  1760,
-  982
- ],
- "/images/articles/management-vs-financial-accounting-two-views-en.webp": [
-  1760,
-  848
- ],
- "/images/articles/management-vs-financial-accounting-two-views-vi.webp": [
-  1760,
-  848
- ],
- "/images/articles/manpower-planning-plan-vs-actual-en.webp": [
-  1760,
-  850
- ],
- "/images/articles/manpower-planning-plan-vs-actual-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/manpower-planning-planning-approach-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/manpower-planning-planning-approach-vi.webp": [
-  1760,
-  742
- ],
- "/images/articles/master-data-governance-data-owners-en.webp": [
-  1760,
-  848
- ],
- "/images/articles/master-data-governance-data-owners-vi.webp": [
-  1760,
-  846
- ],
- "/images/articles/master-data-governance-new-record-flow-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/master-data-governance-new-record-flow-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/material-coding-governance-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/material-coding-governance-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/material-coding-group-structure-en.webp": [
-  1760,
-  882
- ],
- "/images/articles/material-coding-group-structure-vi.webp": [
-  1760,
-  882
- ],
- "/images/articles/material-cost-variance-variance-owners-en.webp": [
-  1760,
-  758
- ],
- "/images/articles/material-cost-variance-variance-owners-vi.webp": [
-  1760,
-  760
- ],
- "/images/articles/material-cost-variance-variance-split-en.webp": [
-  1760,
-  850
- ],
- "/images/articles/material-cost-variance-variance-split-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/minimum-stock-replenishment-reactive-vs-planned-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/minimum-stock-replenishment-reactive-vs-planned-vi.webp": [
-  1760,
-  742
- ],
- "/images/articles/minimum-stock-replenishment-reorder-point-en.webp": [
-  1760,
-  850
- ],
- "/images/articles/minimum-stock-replenishment-reorder-point-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/mobile-approvals-blind-vs-context-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/mobile-approvals-blind-vs-context-vi.webp": [
-  1760,
-  740
- ],
- "/images/articles/mobile-approvals-mobile-approval-flow-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/mobile-approvals-mobile-approval-flow-vi.webp": [
-  1760,
-  862
- ],
- "/images/articles/mobile-site-reporting-chat-vs-structured-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/mobile-site-reporting-chat-vs-structured-vi.webp": [
-  1760,
-  780
- ],
- "/images/articles/mobile-site-reporting-verification-flow-en.webp": [
-  1760,
-  622
- ],
- "/images/articles/mobile-site-reporting-verification-flow-vi.webp": [
-  1760,
-  632
- ],
- "/images/articles/month-end-close-checklist-close-flow-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/month-end-close-checklist-close-flow-vi.webp": [
-  1760,
-  896
- ],
- "/images/articles/month-end-close-checklist-close-roles-en.webp": [
-  1760,
-  758
- ],
- "/images/articles/month-end-close-checklist-close-roles-vi.webp": [
-  1760,
-  758
- ],
- "/images/articles/monthly-cost-report-month-close-en.webp": [
-  1760,
-  896
- ],
- "/images/articles/monthly-cost-report-month-close-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/monthly-cost-report-report-structure-en.webp": [
-  1760,
-  1152
- ],
- "/images/articles/monthly-cost-report-report-structure-vi.webp": [
-  1760,
-  1154
- ],
- "/images/articles/multi-project-cost-control-close-rhythm-en.webp": [
-  1760,
-  906
- ],
- "/images/articles/multi-project-cost-control-close-rhythm-vi.webp": [
-  1760,
-  896
- ],
- "/images/articles/multi-project-cost-control-role-matrix-en.webp": [
-  1760,
-  848
- ],
- "/images/articles/multi-project-cost-control-role-matrix-vi.webp": [
-  1760,
-  846
- ],
- "/images/articles/multi-project-portfolio-cash-demand-en.webp": [
-  1760,
-  944
- ],
- "/images/articles/multi-project-portfolio-cash-demand-vi.webp": [
-  1760,
-  944
- ],
- "/images/articles/multi-project-portfolio-portfolio-review-en.webp": [
-  1760,
-  896
- ],
- "/images/articles/multi-project-portfolio-portfolio-review-vi.webp": [
-  1760,
-  896
- ],
- "/images/articles/ncr-root-cause-action-levels-en.webp": [
-  1760,
-  670
- ],
- "/images/articles/ncr-root-cause-action-levels-vi.webp": [
-  1760,
-  672
- ],
- "/images/articles/ncr-root-cause-cause-tree-en.webp": [
-  1760,
-  814
- ],
- "/images/articles/ncr-root-cause-cause-tree-vi.webp": [
-  1760,
-  814
- ],
- "/images/articles/norm-library-management-labour-norm-en.webp": [
-  1760,
-  946
- ],
- "/images/articles/norm-library-management-labour-norm-vi.webp": [
-  1760,
-  946
- ],
- "/images/articles/norm-library-management-norm-sources-en.webp": [
-  1760,
-  982
- ],
- "/images/articles/norm-library-management-norm-sources-vi.webp": [
-  1760,
-  982
- ],
- "/images/articles/office-task-management-kanban-flow-en.webp": [
+ "/images/articles/ai-assistant-for-sales-staff-sales-day-en.webp": [
   1760,
   630
  ],
- "/images/articles/office-task-management-kanban-flow-vi.webp": [
+ "/images/articles/ai-assistant-for-sales-staff-sales-day-vi.webp": [
   1760,
-  630
+  694
  ],
- "/images/articles/office-task-management-task-roles-en.webp": [
-  1760,
-  760
- ],
- "/images/articles/office-task-management-task-roles-vi.webp": [
-  1760,
-  758
- ],
- "/images/articles/overhead-allocation-allocation-bases-en.webp": [
-  1760,
-  850
- ],
- "/images/articles/overhead-allocation-allocation-bases-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/overhead-allocation-overhead-layers-en.webp": [
-  1760,
-  810
- ],
- "/images/articles/overhead-allocation-overhead-layers-vi.webp": [
-  1760,
-  810
- ],
- "/images/articles/partner-master-data-onboarding-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/partner-master-data-onboarding-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/partner-master-data-partner-record-en.webp": [
-  1760,
-  882
- ],
- "/images/articles/partner-master-data-partner-record-vi.webp": [
-  1760,
-  924
- ],
- "/images/articles/payables-management-payment-priority-en.webp": [
-  1760,
-  982
- ],
- "/images/articles/payables-management-payment-priority-vi.webp": [
-  1760,
-  982
- ],
- "/images/articles/payables-management-three-way-match-en.webp": [
-  1760,
-  754
- ],
- "/images/articles/payables-management-three-way-match-vi.webp": [
-  1760,
-  754
- ],
- "/images/articles/payment-claims-receivables-claim-dossier-en.webp": [
-  1760,
-  852
- ],
- "/images/articles/payment-claims-receivables-claim-dossier-vi.webp": [
-  1760,
-  810
- ],
- "/images/articles/payment-claims-receivables-claim-value-en.webp": [
-  1760,
-  850
- ],
- "/images/articles/payment-claims-receivables-claim-value-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/pending-variations-exposure-exposure-bars-en.webp": [
-  1760,
-  754
- ],
- "/images/articles/pending-variations-exposure-exposure-bars-vi.webp": [
-  1760,
-  752
- ],
- "/images/articles/pending-variations-exposure-variation-register-en.webp": [
-  1760,
-  758
- ],
- "/images/articles/pending-variations-exposure-variation-register-vi.webp": [
-  1760,
-  756
- ],
- "/images/articles/phased-excel-exit-department-phases-en.webp": [
-  1760,
-  758
- ],
- "/images/articles/phased-excel-exit-department-phases-vi.webp": [
-  1760,
-  758
- ],
- "/images/articles/phased-excel-exit-file-retirement-en.webp": [
-  1760,
-  896
- ],
- "/images/articles/phased-excel-exit-file-retirement-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/price-book-management-price-period-en.webp": [
-  1760,
-  658
- ],
- "/images/articles/price-book-management-price-period-vi.webp": [
-  1760,
-  658
- ],
- "/images/articles/price-book-management-source-priority-en.webp": [
-  1760,
-  846
- ],
- "/images/articles/price-book-management-source-priority-vi.webp": [
-  1760,
-  846
- ],
- "/images/articles/procurement-approval-thresholds-approval-points-en.webp": [
-  1760,
-  630
- ],
- "/images/articles/procurement-approval-thresholds-approval-points-vi.webp": [
-  1760,
-  630
- ],
- "/images/articles/procurement-approval-thresholds-threshold-matrix-en.webp": [
-  1760,
-  942
- ],
- "/images/articles/procurement-approval-thresholds-threshold-matrix-vi.webp": [
-  1760,
-  940
- ],
- "/images/articles/procurement-planning-backward-scheduling-en.webp": [
-  1760,
-  862
- ],
- "/images/articles/procurement-planning-backward-scheduling-vi.webp": [
-  1760,
-  862
- ],
- "/images/articles/procurement-planning-material-classes-en.webp": [
-  1760,
-  758
- ],
- "/images/articles/procurement-planning-material-classes-vi.webp": [
-  1760,
-  758
- ],
- "/images/articles/progress-by-verified-quantity-wbs-rollup-en.webp": [
-  1760,
-  982
- ],
- "/images/articles/progress-by-verified-quantity-wbs-rollup-vi.webp": [
-  1760,
-  982
- ],
- "/images/articles/progress-by-verified-quantity-weighted-progress-en.webp": [
-  1760,
-  850
- ],
- "/images/articles/progress-by-verified-quantity-weighted-progress-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/project-360-report-reading-example-en.webp": [
-  1760,
-  850
- ],
- "/images/articles/project-360-report-reading-example-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/project-360-report-six-blocks-en.webp": [
-  1760,
-  936
- ],
- "/images/articles/project-360-report-six-blocks-vi.webp": [
-  1760,
-  936
- ],
- "/images/articles/project-based-access-control-layers-en.webp": [
-  1760,
-  982
- ],
- "/images/articles/project-based-access-control-layers-vi.webp": [
-  1760,
-  980
- ],
- "/images/articles/project-based-access-role-scope-en.webp": [
-  1760,
-  848
- ],
- "/images/articles/project-based-access-role-scope-vi.webp": [
-  1760,
-  848
- ],
- "/images/articles/project-cashflow-forecast-certainty-en.webp": [
-  1760,
-  982
- ],
- "/images/articles/project-cashflow-forecast-certainty-vi.webp": [
-  1760,
-  982
- ],
- "/images/articles/project-cashflow-forecast-funding-gap-en.webp": [
-  1760,
-  754
- ],
- "/images/articles/project-cashflow-forecast-funding-gap-vi.webp": [
-  1760,
-  754
- ],
- "/images/articles/project-closeout-checklist-checklist-tree-en.webp": [
-  1760,
-  882
- ],
- "/images/articles/project-closeout-checklist-checklist-tree-vi.webp": [
-  1760,
-  882
- ],
- "/images/articles/project-closeout-checklist-closeout-flow-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/project-closeout-checklist-closeout-flow-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/project-cost-ledger-double-count-en.webp": [
-  1760,
-  754
- ],
- "/images/articles/project-cost-ledger-double-count-vi.webp": [
-  1760,
-  752
- ],
- "/images/articles/project-cost-ledger-posting-matrix-en.webp": [
-  1760,
-  934
- ],
- "/images/articles/project-cost-ledger-posting-matrix-vi.webp": [
-  1760,
-  934
- ],
- "/images/articles/project-document-control-record-tree-en.webp": [
-  1760,
-  852
- ],
- "/images/articles/project-document-control-record-tree-vi.webp": [
-  1760,
-  852
- ],
- "/images/articles/project-document-control-status-flow-en.webp": [
-  1760,
-  622
- ],
- "/images/articles/project-document-control-status-flow-vi.webp": [
-  1760,
-  586
- ],
- "/images/articles/project-kickoff-setup-five-days-en.webp": [
-  1760,
-  846
- ],
- "/images/articles/project-kickoff-setup-five-days-vi.webp": [
-  1760,
-  848
- ],
- "/images/articles/project-kickoff-setup-kickoff-flow-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/project-kickoff-setup-kickoff-flow-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/project-profitability-eac-example-en.webp": [
-  1760,
-  946
- ],
- "/images/articles/project-profitability-eac-example-vi.webp": [
-  1760,
-  946
- ],
- "/images/articles/project-profitability-three-margins-en.webp": [
-  1760,
-  670
- ],
- "/images/articles/project-profitability-three-margins-vi.webp": [
-  1760,
-  672
- ],
- "/images/articles/project-risk-signals-cost-ahead-en.webp": [
-  1760,
-  754
- ],
- "/images/articles/project-risk-signals-cost-ahead-vi.webp": [
-  1760,
-  754
- ],
- "/images/articles/project-risk-signals-signal-groups-en.webp": [
-  1760,
-  846
- ],
- "/images/articles/project-risk-signals-signal-groups-vi.webp": [
-  1760,
-  848
- ],
- "/images/articles/purchase-request-to-po-six-steps-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/purchase-request-to-po-six-steps-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/purchase-request-to-po-stock-check-en.webp": [
-  1760,
-  754
- ],
- "/images/articles/purchase-request-to-po-stock-check-vi.webp": [
-  1760,
-  754
- ],
- "/images/articles/quality-inspection-acceptance-inspection-layers-en.webp": [
-  1760,
-  1154
- ],
- "/images/articles/quality-inspection-acceptance-inspection-layers-vi.webp": [
-  1760,
-  1154
- ],
- "/images/articles/quality-inspection-acceptance-ncr-loop-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/quality-inspection-acceptance-ncr-loop-vi.webp": [
-  1760,
-  862
- ],
- "/images/articles/receivables-collection-aging-buckets-en.webp": [
-  1760,
-  946
- ],
- "/images/articles/receivables-collection-aging-buckets-vi.webp": [
-  1760,
-  946
- ],
- "/images/articles/receivables-collection-escalation-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/receivables-collection-escalation-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/recurring-work-checklists-checklist-cycle-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/recurring-work-checklists-checklist-cycle-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/recurring-work-checklists-three-checklists-en.webp": [
-  1760,
-  882
- ],
- "/images/articles/recurring-work-checklists-three-checklists-vi.webp": [
-  1760,
-  882
- ],
- "/images/articles/resource-summary-resource-tree-en.webp": [
-  1760,
-  882
- ],
- "/images/articles/resource-summary-resource-tree-vi.webp": [
-  1760,
-  882
- ],
- "/images/articles/resource-summary-to-plan-en.webp": [
-  1760,
-  826
- ],
- "/images/articles/resource-summary-to-plan-vi.webp": [
+ "/images/articles/ai-business-assistant-real-estate-request-path-en.webp": [
   1760,
   828
  ],
- "/images/articles/retention-and-guarantees-guarantee-lifecycle-en.webp": [
+ "/images/articles/ai-business-assistant-real-estate-request-path-vi.webp": [
   1760,
   862
  ],
- "/images/articles/retention-and-guarantees-guarantee-lifecycle-vi.webp": [
+ "/images/articles/ai-cfo-cash-forecast-ai-cfo-flow-en.webp": [
   1760,
-  896
+  826
  ],
- "/images/articles/retention-and-guarantees-guarantee-types-en.webp": [
+ "/images/articles/ai-cfo-cash-forecast-ai-cfo-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/ai-cost-control-ai-cost-drivers-en.webp": [
+  1760,
+  738
+ ],
+ "/images/articles/ai-cost-control-ai-cost-drivers-vi.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/ai-customer-insights-ai-cs-roles-en.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/ai-customer-insights-ai-cs-roles-vi.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/ai-data-governance-control-layers-en.webp": [
+  1760,
+  982
+ ],
+ "/images/articles/ai-data-governance-control-layers-vi.webp": [
+  1760,
+  982
+ ],
+ "/images/articles/ai-evaluation-testing-eval-groups-en.webp": [
+  1760,
+  946
+ ],
+ "/images/articles/ai-evaluation-testing-eval-groups-vi.webp": [
+  1760,
+  946
+ ],
+ "/images/articles/ai-for-cfo-office-cfo-questions-en.webp": [
+  1760,
+  814
+ ],
+ "/images/articles/ai-for-cfo-office-cfo-questions-vi.webp": [
+  1760,
+  840
+ ],
+ "/images/articles/ai-for-collection-teams-collection-ai-flow-en.webp": [
+  1760,
+  696
+ ],
+ "/images/articles/ai-for-collection-teams-collection-ai-flow-vi.webp": [
+  1760,
+  694
+ ],
+ "/images/articles/ai-for-customer-service-ticket-ai-flow-en.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/ai-for-customer-service-ticket-ai-flow-vi.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/ai-for-legal-teams-legal-questions-en.webp": [
+  1760,
+  820
+ ],
+ "/images/articles/ai-for-legal-teams-legal-questions-vi.webp": [
+  1760,
+  820
+ ],
+ "/images/articles/ai-hallucination-risk-numbers-number-error-types-en.webp": [
+  1760,
+  932
+ ],
+ "/images/articles/ai-hallucination-risk-numbers-number-error-types-vi.webp": [
+  1760,
+  932
+ ],
+ "/images/articles/ai-in-real-estate-business-autonomy-en.webp": [
   1760,
   758
  ],
- "/images/articles/retention-and-guarantees-guarantee-types-vi.webp": [
+ "/images/articles/ai-in-real-estate-business-autonomy-vi.webp": [
+  1760,
+  760
+ ],
+ "/images/articles/ai-legal-document-review-ai-legal-boundary-en.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/ai-legal-document-review-ai-legal-boundary-vi.webp": [
+  1760,
+  780
+ ],
+ "/images/articles/ai-prompt-governance-prompt-lifecycle-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/ai-prompt-governance-prompt-lifecycle-vi.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/ai-readiness-checklist-readiness-stack-en.webp": [
+  1760,
+  1154
+ ],
+ "/images/articles/ai-readiness-checklist-readiness-stack-vi.webp": [
+  1760,
+  1154
+ ],
+ "/images/articles/ai-reporting-grounded-numbers-grounding-layers-en.webp": [
+  1760,
+  982
+ ],
+ "/images/articles/ai-reporting-grounded-numbers-grounding-layers-vi.webp": [
+  1760,
+  982
+ ],
+ "/images/articles/ai-sales-insights-insight-loop-en.webp": [
+  1760,
+  828
+ ],
+ "/images/articles/ai-sales-insights-insight-loop-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/apartment-project-sales-apartment-setup-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/apartment-project-sales-apartment-setup-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/apartment-project-sales-floor-factors-en.webp": [
   1760,
   758
  ],
- "/images/articles/rfq-sealed-quotation-scoring-en.webp": [
+ "/images/articles/apartment-project-sales-floor-factors-vi.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/api-integration-real-estate-api-flow-en.webp": [
+  1760,
+  630
+ ],
+ "/images/articles/api-integration-real-estate-api-flow-vi.webp": [
+  1760,
+  630
+ ],
+ "/images/articles/approval-workflow-design-workflow-parts-en.webp": [
+  1760,
+  828
+ ],
+ "/images/articles/approval-workflow-design-workflow-parts-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/audit-trail-real-estate-trail-types-en.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/audit-trail-real-estate-trail-types-vi.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/automation-rules-notifications-automation-rule-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/automation-rules-notifications-automation-rule-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/backup-disaster-recovery-backup-chain-en.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/backup-disaster-recovery-backup-chain-vi.webp": [
+  1760,
+  760
+ ],
+ "/images/articles/bank-guarantee-off-plan-guarantee-lifecycle-en.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/bank-guarantee-off-plan-guarantee-lifecycle-vi.webp": [
+  1760,
+  828
+ ],
+ "/images/articles/bank-guarantee-off-plan-guarantee-structure-en.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/bank-guarantee-off-plan-guarantee-structure-vi.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/bank-loan-support-programs-support-cost-en.webp": [
+  1760,
+  850
+ ],
+ "/images/articles/bank-loan-support-programs-support-cost-vi.webp": [
+  1760,
+  850
+ ],
+ "/images/articles/bank-loan-support-programs-support-lifecycle-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/bank-loan-support-programs-support-lifecycle-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/bank-reconciliation-collections-bank-rec-flow-en.webp": [
+  1760,
+  828
+ ],
+ "/images/articles/bank-reconciliation-collections-bank-rec-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/bank-reconciliation-collections-unidentified-aging-en.webp": [
+  1760,
+  850
+ ],
+ "/images/articles/bank-reconciliation-collections-unidentified-aging-vi.webp": [
+  1760,
+  850
+ ],
+ "/images/articles/bank-statement-import-statement-matching-en.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/bank-statement-import-statement-matching-vi.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/board-reporting-real-estate-board-pack-en.webp": [
+  1760,
+  1152
+ ],
+ "/images/articles/board-reporting-real-estate-board-pack-vi.webp": [
+  1760,
+  1154
+ ],
+ "/images/articles/booking-to-contract-workflow-booking-contract-flow-en.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/booking-to-contract-workflow-booking-contract-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/booking-to-contract-workflow-handoffs-en.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/booking-to-contract-workflow-handoffs-vi.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/broker-agency-management-agency-checks-en.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/broker-agency-management-agency-checks-vi.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/broker-agency-management-agency-lifecycle-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/broker-agency-management-agency-lifecycle-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/business-rules-configuration-rule-lifecycle-en.webp": [
+  1760,
+  870
+ ],
+ "/images/articles/business-rules-configuration-rule-lifecycle-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/cancel-and-unit-swap-cancel-matrix-en.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/cancel-and-unit-swap-cancel-matrix-vi.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/cancel-and-unit-swap-swap-flow-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/cancel-and-unit-swap-swap-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/cash-and-bank-management-bank-recon-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/cash-and-bank-management-bank-recon-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/cash-and-bank-management-cash-controls-en.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/cash-and-bank-management-cash-controls-vi.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/cash-flow-planning-developers-cash-stack-en.webp": [
+  1760,
+  982
+ ],
+ "/images/articles/cash-flow-planning-developers-cash-stack-vi.webp": [
+  1760,
+  982
+ ],
+ "/images/articles/cash-flow-variance-analysis-variance-tree-en.webp": [
+  1760,
+  740
+ ],
+ "/images/articles/cash-flow-variance-analysis-variance-tree-vi.webp": [
+  1760,
+  804
+ ],
+ "/images/articles/choosing-real-estate-software-criteria-en.webp": [
   1760,
   936
  ],
- "/images/articles/rfq-sealed-quotation-scoring-vi.webp": [
+ "/images/articles/choosing-real-estate-software-criteria-vi.webp": [
   1760,
-  934
+  936
  ],
- "/images/articles/rfq-sealed-quotation-sealed-flow-en.webp": [
+ "/images/articles/cloud-security-real-estate-data-shared-responsibility-en.webp": [
   1760,
-  898
+  1046
  ],
- "/images/articles/rfq-sealed-quotation-sealed-flow-vi.webp": [
+ "/images/articles/cloud-security-real-estate-data-shared-responsibility-vi.webp": [
   1760,
-  898
+  982
  ],
- "/images/articles/role-based-dashboards-drill-levels-en.webp": [
-  1760,
-  1154
- ],
- "/images/articles/role-based-dashboards-drill-levels-vi.webp": [
-  1760,
-  1154
- ],
- "/images/articles/role-based-dashboards-role-matrix-en.webp": [
-  1760,
-  848
- ],
- "/images/articles/role-based-dashboards-role-matrix-vi.webp": [
+ "/images/articles/collection-account-reconciliation-difference-causes-en.webp": [
   1760,
   846
  ],
- "/images/articles/s-curve-cashflow-build-steps-en.webp": [
+ "/images/articles/collection-account-reconciliation-difference-causes-vi.webp": [
   1760,
-  896
+  846
  ],
- "/images/articles/s-curve-cashflow-build-steps-vi.webp": [
+ "/images/articles/collection-account-reconciliation-three-sources-en.webp": [
   1760,
-  896
+  812
  ],
- "/images/articles/s-curve-cashflow-cash-position-en.webp": [
+ "/images/articles/collection-account-reconciliation-three-sources-vi.webp": [
+  1760,
+  812
+ ],
+ "/images/articles/collection-by-installment-allocation-order-en.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/collection-by-installment-allocation-order-vi.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/collection-by-installment-collection-flow-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/collection-by-installment-collection-flow-vi.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/collection-efficiency-ratio-collection-ratios-en.webp": [
+  1760,
+  754
+ ],
+ "/images/articles/collection-efficiency-ratio-collection-ratios-vi.webp": [
+  1760,
+  754
+ ],
+ "/images/articles/commission-calculation-commission-cycle-en.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/commission-calculation-commission-cycle-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/commission-calculation-commission-policy-en.webp": [
+  1760,
+  882
+ ],
+ "/images/articles/commission-calculation-commission-policy-vi.webp": [
+  1760,
+  882
+ ],
+ "/images/articles/complaint-handling-sla-complaint-escalation-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/complaint-handling-sla-complaint-escalation-vi.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/complaint-handling-sla-complaint-tiers-en.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/complaint-handling-sla-complaint-tiers-vi.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/construction-milestones-collection-milestone-flow-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/construction-milestones-collection-milestone-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/construction-milestones-collection-milestone-pitfalls-en.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/construction-milestones-collection-milestone-pitfalls-vi.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/contract-amendment-control-amendment-flow-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/contract-amendment-control-amendment-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/contract-amendment-control-amendment-types-en.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/contract-amendment-control-amendment-types-vi.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/contract-document-archiving-contract-file-en.webp": [
+  1760,
+  704
+ ],
+ "/images/articles/contract-document-archiving-contract-file-vi.webp": [
+  1760,
+  744
+ ],
+ "/images/articles/contract-template-governance-template-governance-en.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/contract-template-governance-template-governance-vi.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/contract-template-governance-template-lifecycle-en.webp": [
+  1760,
+  828
+ ],
+ "/images/articles/contract-template-governance-template-lifecycle-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/contract-transfer-assignment-transfer-checks-en.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/contract-transfer-assignment-transfer-checks-vi.webp": [
+  1760,
+  876
+ ],
+ "/images/articles/contract-transfer-assignment-transfer-flow-en.webp": [
+  1760,
+  828
+ ],
+ "/images/articles/contract-transfer-assignment-transfer-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/conversational-analytics-three-modes-en.webp": [
+  1760,
+  668
+ ],
+ "/images/articles/conversational-analytics-three-modes-vi.webp": [
+  1760,
+  666
+ ],
+ "/images/articles/conversion-funnel-real-estate-funnel-steps-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/conversion-funnel-real-estate-funnel-steps-vi.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/crm-integration-website-leads-lead-intake-flow-en.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/crm-integration-website-leads-lead-intake-flow-vi.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/custom-fields-governance-custom-field-decision-en.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/custom-fields-governance-custom-field-decision-vi.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/customer-journey-real-estate-journey-gaps-en.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/customer-journey-real-estate-journey-gaps-vi.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/customer-journey-real-estate-journey-stages-en.webp": [
+  1760,
+  828
+ ],
+ "/images/articles/customer-journey-real-estate-journey-stages-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/customer-objection-tracking-objection-share-en.webp": [
+  1760,
+  946
+ ],
+ "/images/articles/customer-objection-tracking-objection-share-vi.webp": [
+  1760,
+  946
+ ],
+ "/images/articles/customer-objection-tracking-objection-tree-en.webp": [
+  1760,
+  850
+ ],
+ "/images/articles/customer-objection-tracking-objection-tree-vi.webp": [
+  1760,
+  816
+ ],
+ "/images/articles/customer-portal-transparency-portal-content-en.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/customer-portal-transparency-portal-content-vi.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/customer-portal-transparency-portal-security-en.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/customer-portal-transparency-portal-security-vi.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/customer-qualification-criteria-qualification-actions-en.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/customer-qualification-criteria-qualification-actions-vi.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/customer-qualification-criteria-qualification-tree-en.webp": [
+  1760,
+  888
+ ],
+ "/images/articles/customer-qualification-criteria-qualification-tree-vi.webp": [
+  1760,
+  888
+ ],
+ "/images/articles/customer-refund-process-refund-flow-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/customer-refund-process-refund-flow-vi.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/customer-refund-process-refund-roles-en.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/customer-refund-process-refund-roles-vi.webp": [
+  1760,
+  760
+ ],
+ "/images/articles/data-migration-excel-to-erp-migration-flow-en.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/data-migration-excel-to-erp-migration-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/data-quality-real-estate-dq-matrix-en.webp": [
   1760,
   848
  ],
- "/images/articles/s-curve-cashflow-cash-position-vi.webp": [
+ "/images/articles/data-quality-real-estate-dq-matrix-vi.webp": [
+  1760,
+  912
+ ],
+ "/images/articles/data-warehouse-vs-erp-reporting-dw-vs-erp-en.webp": [
+  1760,
+  780
+ ],
+ "/images/articles/data-warehouse-vs-erp-reporting-dw-vs-erp-vi.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/debt-restructuring-buyers-restructuring-flow-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/debt-restructuring-buyers-restructuring-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/debt-restructuring-buyers-restructuring-options-en.webp": [
   1760,
   848
+ ],
+ "/images/articles/debt-restructuring-buyers-restructuring-options-vi.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/delegation-of-authority-delegation-elements-en.webp": [
+  1760,
+  740
+ ],
+ "/images/articles/delegation-of-authority-delegation-elements-vi.webp": [
+  1760,
+  738
+ ],
+ "/images/articles/deposit-limits-law-2023-deposit-before-after-en.webp": [
+  1760,
+  714
+ ],
+ "/images/articles/deposit-limits-law-2023-deposit-before-after-vi.webp": [
+  1760,
+  712
+ ],
+ "/images/articles/deposit-limits-law-2023-pre-sale-stages-en.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/deposit-limits-law-2023-pre-sale-stages-vi.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/deposit-process-control-deposit-controls-en.webp": [
+  1760,
+  828
+ ],
+ "/images/articles/deposit-process-control-deposit-controls-vi.webp": [
+  1760,
+  870
+ ],
+ "/images/articles/deposit-process-control-deposit-roles-en.webp": [
+  1760,
+  806
+ ],
+ "/images/articles/deposit-process-control-deposit-roles-vi.webp": [
+  1760,
+  806
+ ],
+ "/images/articles/developer-cost-of-goods-sold-cogs-flow-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/developer-cost-of-goods-sold-cogs-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/developer-cost-of-goods-sold-cogs-layers-en.webp": [
+  1760,
+  1154
+ ],
+ "/images/articles/developer-cost-of-goods-sold-cogs-layers-vi.webp": [
+  1760,
+  1154
+ ],
+ "/images/articles/digital-transformation-real-estate-layers-en.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/digital-transformation-real-estate-layers-vi.webp": [
+  1760,
+  876
+ ],
+ "/images/articles/document-management-real-estate-doc-tree-en.webp": [
+  1760,
+  704
+ ],
+ "/images/articles/document-management-real-estate-doc-tree-vi.webp": [
+  1760,
+  702
+ ],
+ "/images/articles/duplicate-customer-detection-duplicate-flow-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/duplicate-customer-detection-duplicate-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/duplicate-customer-detection-duplicate-signals-en.webp": [
+  1760,
+  760
+ ],
+ "/images/articles/duplicate-customer-detection-duplicate-signals-vi.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/early-payment-discount-policy-early-pay-forms-en.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/early-payment-discount-policy-early-pay-forms-vi.webp": [
+  1760,
+  808
+ ],
+ "/images/articles/early-payment-discount-policy-prepay-flow-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/early-payment-discount-policy-prepay-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/encryption-personal-data-encryption-layers-en.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/encryption-personal-data-encryption-layers-vi.webp": [
+  1760,
+  760
+ ],
+ "/images/articles/erp-implementation-roadmap-real-estate-roadmap-en.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/erp-implementation-roadmap-real-estate-roadmap-vi.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/erp-roi-real-estate-roi-benefits-en.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/erp-roi-real-estate-roi-benefits-vi.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/excel-import-best-practices-import-compare-en.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/excel-import-best-practices-import-compare-vi.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/executive-dashboard-real-estate-layout-en.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/executive-dashboard-real-estate-layout-vi.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/floor-price-and-discount-authority-discount-matrix-en.webp": [
+  1760,
+  760
+ ],
+ "/images/articles/floor-price-and-discount-authority-discount-matrix-vi.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/floor-price-and-discount-authority-net-price-stack-en.webp": [
+  1760,
+  982
+ ],
+ "/images/articles/floor-price-and-discount-authority-net-price-stack-vi.webp": [
+  1760,
+  982
+ ],
+ "/images/articles/foreign-buyer-rules-vietnam-foreign-flow-en.webp": [
+  1760,
+  828
+ ],
+ "/images/articles/foreign-buyer-rules-vietnam-foreign-flow-vi.webp": [
+  1760,
+  828
+ ],
+ "/images/articles/foreign-buyer-rules-vietnam-foreign-quota-en.webp": [
+  1760,
+  734
+ ],
+ "/images/articles/foreign-buyer-rules-vietnam-foreign-quota-vi.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/formula-engine-pricing-formula-lifecycle-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/formula-engine-pricing-formula-lifecycle-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/fraud-prevention-real-estate-sales-fraud-response-en.webp": [
+  1760,
+  828
+ ],
+ "/images/articles/fraud-prevention-real-estate-sales-fraud-response-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/fraud-prevention-real-estate-sales-fraud-schemes-en.webp": [
+  1760,
+  936
+ ],
+ "/images/articles/fraud-prevention-real-estate-sales-fraud-schemes-vi.webp": [
+  1760,
+  936
+ ],
+ "/images/articles/generative-ai-marketing-real-estate-genai-risks-en.webp": [
+  1760,
+  756
+ ],
+ "/images/articles/generative-ai-marketing-real-estate-genai-risks-vi.webp": [
+  1760,
+  820
+ ],
+ "/images/articles/go-live-checklist-erp-go-live-timeline-en.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/go-live-checklist-erp-go-live-timeline-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/guide-annual-budget-planning-annual-plan-cycle-en.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/guide-annual-budget-planning-annual-plan-cycle-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/guide-company-setup-setup-order-en.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/guide-company-setup-setup-order-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/guide-configuring-approval-chains-approval-chain-config-en.webp": [
+  1760,
+  882
+ ],
+ "/images/articles/guide-configuring-approval-chains-approval-chain-config-vi.webp": [
+  1760,
+  882
+ ],
+ "/images/articles/guide-investor-reporting-pack-investor-pack-en.webp": [
+  1760,
+  934
+ ],
+ "/images/articles/guide-investor-reporting-pack-investor-pack-vi.webp": [
+  1760,
+  934
+ ],
+ "/images/articles/guide-launching-a-project-for-sale-launch-steps-en.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/guide-launching-a-project-for-sale-launch-steps-vi.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/guide-month-end-collection-close-close-steps-en.webp": [
+  1760,
+  870
+ ],
+ "/images/articles/guide-month-end-collection-close-close-steps-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/guide-monthly-sales-review-review-cycle-en.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/guide-monthly-sales-review-review-cycle-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/guide-new-sales-staff-onboarding-sales-onboarding-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/guide-new-sales-staff-onboarding-sales-onboarding-vi.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/guide-onboarding-agencies-agency-onboarding-en.webp": [
+  1760,
+  896
+ ],
+ "/images/articles/guide-onboarding-agencies-agency-onboarding-vi.webp": [
+  1760,
+  896
+ ],
+ "/images/articles/guide-preparing-handover-wave-handover-flow-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/guide-preparing-handover-wave-handover-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/guide-quarter-end-reporting-quarter-end-pack-en.webp": [
+  1760,
+  846
+ ],
+ "/images/articles/guide-quarter-end-reporting-quarter-end-pack-vi.webp": [
+  1760,
+  846
+ ],
+ "/images/articles/guide-setting-up-price-list-price-list-setup-en.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/guide-setting-up-price-list-price-list-setup-vi.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/guide-weekly-inventory-meeting-weekly-inventory-en.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/guide-weekly-inventory-meeting-weekly-inventory-vi.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/handover-checklist-inspection-checklist-areas-en.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/handover-checklist-inspection-checklist-areas-vi.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/handover-checklist-inspection-defect-lifecycle-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/handover-checklist-inspection-defect-lifecycle-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/handover-defect-management-defect-lifecycle-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/handover-defect-management-defect-lifecycle-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/handover-defect-management-defects-by-category-en.webp": [
+  1760,
+  1106
+ ],
+ "/images/articles/handover-defect-management-defects-by-category-vi.webp": [
+  1760,
+  1108
+ ],
+ "/images/articles/handover-notice-communication-notice-timeline-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/handover-notice-communication-notice-timeline-vi.webp": [
+  1760,
+  828
+ ],
+ "/images/articles/handover-notice-communication-reschedule-compare-en.webp": [
+  1760,
+  674
+ ],
+ "/images/articles/handover-notice-communication-reschedule-compare-vi.webp": [
+  1760,
+  674
+ ],
+ "/images/articles/handover-planning-handover-eligibility-en.webp": [
+  1760,
+  776
+ ],
+ "/images/articles/handover-planning-handover-eligibility-vi.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/handover-planning-handover-steps-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/handover-planning-handover-steps-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/identity-access-management-basics-identity-lifecycle-en.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/identity-access-management-basics-identity-lifecycle-vi.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/industrial-real-estate-operations-industrial-data-en.webp": [
+  1760,
+  666
+ ],
+ "/images/articles/industrial-real-estate-operations-industrial-data-vi.webp": [
+  1760,
+  744
+ ],
+ "/images/articles/interest-capitalization-projects-capitalisation-timeline-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/interest-capitalization-projects-capitalisation-timeline-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/interest-capitalization-projects-specific-vs-general-en.webp": [
+  1760,
+  674
+ ],
+ "/images/articles/interest-capitalization-projects-specific-vs-general-vi.webp": [
+  1760,
+  672
+ ],
+ "/images/articles/internal-audit-real-estate-audit-cycle-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/internal-audit-real-estate-audit-cycle-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/internal-audit-real-estate-risk-heatmap-en.webp": [
+  1760,
+  936
+ ],
+ "/images/articles/internal-audit-real-estate-risk-heatmap-vi.webp": [
+  1760,
+  936
+ ],
+ "/images/articles/inventory-aging-analysis-aging-buckets-en.webp": [
+  1760,
+  842
+ ],
+ "/images/articles/inventory-aging-analysis-aging-buckets-vi.webp": [
+  1760,
+  844
+ ],
+ "/images/articles/investment-feasibility-npv-irr-metrics-en.webp": [
+  1760,
+  1002
+ ],
+ "/images/articles/investment-feasibility-npv-irr-metrics-vi.webp": [
+  1760,
+  936
+ ],
+ "/images/articles/investor-vs-end-user-buyers-buyer-segments-en.webp": [
+  1760,
+  846
+ ],
+ "/images/articles/investor-vs-end-user-buyers-buyer-segments-vi.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/investor-vs-end-user-buyers-mix-by-release-en.webp": [
+  1760,
+  820
+ ],
+ "/images/articles/investor-vs-end-user-buyers-mix-by-release-vi.webp": [
+  1760,
+  818
+ ],
+ "/images/articles/kpi-dashboards-for-sales-managers-manager-dashboard-en.webp": [
+  1760,
+  754
+ ],
+ "/images/articles/kpi-dashboards-for-sales-managers-manager-dashboard-vi.webp": [
+  1760,
+  754
+ ],
+ "/images/articles/land-bank-legal-tracking-legal-doc-lifecycle-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/land-bank-legal-tracking-legal-doc-lifecycle-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/land-bank-legal-tracking-legal-layers-en.webp": [
+  1760,
+  982
+ ],
+ "/images/articles/land-bank-legal-tracking-legal-layers-vi.webp": [
+  1760,
+  982
+ ],
+ "/images/articles/land-cost-allocation-to-units-allocation-basis-en.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/land-cost-allocation-to-units-allocation-basis-vi.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/land-cost-allocation-to-units-land-use-split-en.webp": [
+  1760,
+  882
+ ],
+ "/images/articles/land-cost-allocation-to-units-land-use-split-vi.webp": [
+  1760,
+  882
+ ],
+ "/images/articles/land-law-2024-developers-land-impact-en.webp": [
+  1760,
+  740
+ ],
+ "/images/articles/land-law-2024-developers-land-impact-vi.webp": [
+  1760,
+  804
+ ],
+ "/images/articles/land-parcel-management-parcel-data-en.webp": [
+  1760,
+  760
+ ],
+ "/images/articles/land-parcel-management-parcel-data-vi.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/land-parcel-management-parcel-verify-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/land-parcel-management-parcel-verify-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/land-plot-subdivision-sales-plot-data-en.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/land-plot-subdivision-sales-plot-data-vi.webp": [
+  1760,
+  760
+ ],
+ "/images/articles/land-plot-subdivision-sales-plot-release-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/land-plot-subdivision-sales-plot-release-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/land-use-fee-in-price-land-cost-scenarios-en.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/land-use-fee-in-price-land-cost-scenarios-vi.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/land-use-fee-in-price-land-to-price-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/land-use-fee-in-price-land-to-price-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/late-payment-penalties-penalty-flow-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/late-payment-penalties-penalty-flow-vi.webp": [
+  1760,
+  828
+ ],
+ "/images/articles/late-payment-penalties-penalty-params-en.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/late-payment-penalties-penalty-params-vi.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/lead-management-sla-lead-lifecycle-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/lead-management-sla-lead-lifecycle-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/lead-management-sla-lead-sla-en.webp": [
+  1760,
+  760
+ ],
+ "/images/articles/lead-management-sla-lead-sla-vi.webp": [
+  1760,
+  760
+ ],
+ "/images/articles/lead-scoring-real-estate-score-calibration-en.webp": [
+  1760,
+  850
+ ],
+ "/images/articles/lead-scoring-real-estate-score-calibration-vi.webp": [
+  1760,
+  850
+ ],
+ "/images/articles/lead-scoring-real-estate-score-model-en.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/lead-scoring-real-estate-score-model-vi.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/lead-sources-real-estate-lead-source-tree-en.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/lead-sources-real-estate-lead-source-tree-vi.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/lead-sources-real-estate-source-quality-en.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/lead-sources-real-estate-source-quality-vi.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/legal-document-checklist-developers-doc-verification-en.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/legal-document-checklist-developers-doc-verification-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/legal-document-checklist-developers-legal-groups-en.webp": [
+  1760,
+  924
+ ],
+ "/images/articles/legal-document-checklist-developers-legal-groups-vi.webp": [
+  1760,
+  882
+ ],
+ "/images/articles/maintenance-fee-2-percent-maintenance-flow-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/maintenance-fee-2-percent-maintenance-flow-vi.webp": [
+  1760,
+  870
+ ],
+ "/images/articles/maintenance-fee-2-percent-maintenance-ledger-en.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/maintenance-fee-2-percent-maintenance-ledger-vi.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/management-fee-after-handover-free-fee-cost-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/management-fee-after-handover-free-fee-cost-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/management-fee-after-handover-resident-charges-en.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/management-fee-after-handover-resident-charges-vi.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/marketing-campaign-cpl-campaign-lifecycle-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/marketing-campaign-cpl-campaign-lifecycle-vi.webp": [
+  1760,
+  828
+ ],
+ "/images/articles/marketing-campaign-cpl-cpl-metrics-en.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/marketing-campaign-cpl-cpl-metrics-vi.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/master-data-management-real-estate-master-data-domains-en.webp": [
+  1760,
+  922
+ ],
+ "/images/articles/master-data-management-real-estate-master-data-domains-vi.webp": [
+  1760,
+  946
+ ],
+ "/images/articles/metric-dictionary-dictionary-entry-en.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/metric-dictionary-dictionary-entry-vi.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/multi-entity-real-estate-group-group-structure-en.webp": [
+  1760,
+  850
+ ],
+ "/images/articles/multi-entity-real-estate-group-group-structure-vi.webp": [
+  1760,
+  876
+ ],
+ "/images/articles/multi-tenant-architecture-tenant-hierarchy-en.webp": [
+  1760,
+  780
+ ],
+ "/images/articles/multi-tenant-architecture-tenant-hierarchy-vi.webp": [
+  1760,
+  804
+ ],
+ "/images/articles/off-plan-sales-process-off-plan-owners-en.webp": [
+  1760,
+  846
+ ],
+ "/images/articles/off-plan-sales-process-off-plan-owners-vi.webp": [
+  1760,
+  846
+ ],
+ "/images/articles/off-plan-sales-process-off-plan-steps-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/off-plan-sales-process-off-plan-steps-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/on-premise-vs-cloud-erp-deploy-compare-en.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/on-premise-vs-cloud-erp-deploy-compare-vi.webp": [
+  1760,
+  846
+ ],
+ "/images/articles/overdue-collection-playbook-escalation-ladder-en.webp": [
+  1760,
+  846
+ ],
+ "/images/articles/overdue-collection-playbook-escalation-ladder-vi.webp": [
+  1760,
+  846
+ ],
+ "/images/articles/overdue-collection-playbook-evidence-flow-en.webp": [
+  1760,
+  828
+ ],
+ "/images/articles/overdue-collection-playbook-evidence-flow-vi.webp": [
+  1760,
+  828
+ ],
+ "/images/articles/payables-three-way-match-ap-steps-en.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/payables-three-way-match-ap-steps-vi.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/payables-three-way-match-three-way-en.webp": [
+  1760,
+  586
+ ],
+ "/images/articles/payables-three-way-match-three-way-vi.webp": [
+  1760,
+  586
+ ],
+ "/images/articles/payment-reminders-sms-zalo-channel-compare-en.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/payment-reminders-sms-zalo-channel-compare-vi.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/payment-reminders-sms-zalo-reminder-timeline-en.webp": [
+  1760,
+  586
+ ],
+ "/images/articles/payment-reminders-sms-zalo-reminder-timeline-vi.webp": [
+  1760,
+  630
+ ],
+ "/images/articles/payment-schedule-design-collection-caps-en.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/payment-schedule-design-collection-caps-vi.webp": [
+  1760,
+  850
+ ],
+ "/images/articles/payment-schedule-design-installment-triggers-en.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/payment-schedule-design-installment-triggers-vi.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/payment-schedule-legal-caps-cap-check-flow-en.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/payment-schedule-legal-caps-cap-check-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/payment-schedule-legal-caps-cap-recheck-events-en.webp": [
+  1760,
+  846
+ ],
+ "/images/articles/payment-schedule-legal-caps-cap-recheck-events-vi.webp": [
+  1760,
+  846
+ ],
+ "/images/articles/personal-data-protection-real-estate-pii-map-en.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/personal-data-protection-real-estate-pii-map-vi.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/pink-book-issuance-tracking-certificate-layers-en.webp": [
+  1760,
+  882
+ ],
+ "/images/articles/pink-book-issuance-tracking-certificate-layers-vi.webp": [
+  1760,
+  882
+ ],
+ "/images/articles/pink-book-issuance-tracking-certificate-stages-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/pink-book-issuance-tracking-certificate-stages-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/portfolio-reporting-multi-project-portfolio-matrix-en.webp": [
+  1760,
+  846
+ ],
+ "/images/articles/portfolio-reporting-multi-project-portfolio-matrix-vi.webp": [
+  1760,
+  846
+ ],
+ "/images/articles/price-list-versioning-price-compare-en.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/price-list-versioning-price-compare-vi.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/price-list-versioning-price-version-flow-en.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/price-list-versioning-price-version-flow-vi.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/price-per-square-meter-analysis-price-m2-variants-en.webp": [
+  1760,
+  666
+ ],
+ "/images/articles/price-per-square-meter-analysis-price-m2-variants-vi.webp": [
+  1760,
+  668
+ ],
+ "/images/articles/procurement-for-developers-procure-flow-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/procurement-for-developers-procure-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/procurement-for-developers-procure-sod-en.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/procurement-for-developers-procure-sod-vi.webp": [
+  1760,
+  760
+ ],
+ "/images/articles/project-budget-control-budget-codes-en.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/project-budget-control-budget-codes-vi.webp": [
+  1760,
+  812
+ ],
+ "/images/articles/project-budget-control-budget-layers-en.webp": [
+  1760,
+  946
+ ],
+ "/images/articles/project-budget-control-budget-layers-vi.webp": [
+  1760,
+  946
+ ],
+ "/images/articles/project-closing-settlement-budget-final-variance-en.webp": [
+  1760,
+  946
+ ],
+ "/images/articles/project-closing-settlement-budget-final-variance-vi.webp": [
+  1760,
+  1010
+ ],
+ "/images/articles/project-closing-settlement-closing-workstreams-en.webp": [
+  1760,
+  850
+ ],
+ "/images/articles/project-closing-settlement-closing-workstreams-vi.webp": [
+  1760,
+  888
+ ],
+ "/images/articles/project-launch-event-management-launch-day-flow-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/project-launch-event-management-launch-day-flow-vi.webp": [
+  1760,
+  828
+ ],
+ "/images/articles/project-launch-event-management-launch-roles-en.webp": [
+  1760,
+  760
+ ],
+ "/images/articles/project-launch-event-management-launch-roles-vi.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/project-phase-subdivision-structure-structure-impact-en.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/project-phase-subdivision-structure-structure-impact-vi.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/project-phase-subdivision-structure-structure-tree-en.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/project-phase-subdivision-structure-structure-tree-vi.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/promotion-budget-control-promo-report-en.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/promotion-budget-control-promo-report-vi.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/promotion-budget-control-promo-slot-lifecycle-en.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/promotion-budget-control-promo-slot-lifecycle-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/property-status-lifecycle-status-dimensions-en.webp": [
+  1760,
+  936
+ ],
+ "/images/articles/property-status-lifecycle-status-dimensions-vi.webp": [
+  1760,
+  1000
+ ],
+ "/images/articles/property-status-lifecycle-status-write-path-en.webp": [
+  1760,
+  950
+ ],
+ "/images/articles/property-status-lifecycle-status-write-path-vi.webp": [
+  1760,
+  942
+ ],
+ "/images/articles/proptech-trends-vietnam-proptech-stack-en.webp": [
+  1760,
+  1154
+ ],
+ "/images/articles/proptech-trends-vietnam-proptech-stack-vi.webp": [
+  1760,
+  1154
+ ],
+ "/images/articles/real-estate-accounting-basics-accounting-lifecycle-en.webp": [
+  1760,
+  942
+ ],
+ "/images/articles/real-estate-accounting-basics-accounting-lifecycle-vi.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/real-estate-business-law-2023-payment-caps-en.webp": [
+  1760,
+  850
+ ],
+ "/images/articles/real-estate-business-law-2023-payment-caps-vi.webp": [
+  1760,
+  916
+ ],
+ "/images/articles/real-estate-crm-guide-crm-components-en.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/real-estate-crm-guide-crm-components-vi.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/real-estate-crm-guide-crm-scattered-vs-central-en.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/real-estate-crm-guide-crm-scattered-vs-central-vi.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/real-estate-erp-guide-erp-modules-en.webp": [
+  1760,
+  996
+ ],
+ "/images/articles/real-estate-erp-guide-erp-modules-vi.webp": [
+  1760,
+  954
+ ],
+ "/images/articles/real-estate-erp-guide-erp-roadmap-en.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/real-estate-erp-guide-erp-roadmap-vi.webp": [
+  1760,
+  906
+ ],
+ "/images/articles/real-estate-erp-vs-spreadsheets-compare-en.webp": [
+  1760,
+  780
+ ],
+ "/images/articles/real-estate-erp-vs-spreadsheets-compare-vi.webp": [
+  1760,
+  806
+ ],
+ "/images/articles/real-estate-kpi-framework-kpi-groups-en.webp": [
+  1760,
+  810
+ ],
+ "/images/articles/real-estate-kpi-framework-kpi-groups-vi.webp": [
+  1760,
+  846
+ ],
+ "/images/articles/real-estate-project-management-project-lifecycle-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/real-estate-project-management-project-lifecycle-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/real-estate-project-management-project-raci-en.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/real-estate-project-management-project-raci-vi.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/receipt-confirmation-four-eyes-receipt-four-eyes-en.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/receipt-confirmation-four-eyes-receipt-four-eyes-vi.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/receipt-confirmation-four-eyes-sod-matrix-en.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/receipt-confirmation-four-eyes-sod-matrix-vi.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/receivables-aging-real-estate-aging-actions-en.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/receivables-aging-real-estate-aging-actions-vi.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/receivables-aging-real-estate-aging-buckets-en.webp": [
+  1760,
+  944
+ ],
+ "/images/articles/receivables-aging-real-estate-aging-buckets-vi.webp": [
+  1760,
+  946
+ ],
+ "/images/articles/repeat-buyers-referrals-referral-controls-en.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/repeat-buyers-referrals-referral-controls-vi.webp": [
+  1760,
+  760
+ ],
+ "/images/articles/repeat-buyers-referrals-referral-flow-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/repeat-buyers-referrals-referral-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/resident-request-handling-request-routing-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/resident-request-handling-request-routing-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/resident-request-handling-responsibility-matrix-en.webp": [
+  1760,
+  936
+ ],
+ "/images/articles/resident-request-handling-responsibility-matrix-vi.webp": [
+  1760,
+  934
+ ],
+ "/images/articles/residential-vs-industrial-sales-models-res-vs-ind-en.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/residential-vs-industrial-sales-models-res-vs-ind-vi.webp": [
+  1760,
+  952
+ ],
+ "/images/articles/revenue-recognition-real-estate-three-numbers-en.webp": [
+  1760,
+  822
+ ],
+ "/images/articles/revenue-recognition-real-estate-three-numbers-vi.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/role-based-access-real-estate-access-model-en.webp": [
+  1760,
+  918
+ ],
+ "/images/articles/role-based-access-real-estate-access-model-vi.webp": [
+  1760,
+  918
+ ],
+ "/images/articles/row-level-security-explained-rls-request-en.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/row-level-security-explained-rls-request-vi.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/sale-purchase-contract-management-contract-lifecycle-en.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/sale-purchase-contract-management-contract-lifecycle-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/sale-purchase-contract-management-contract-vs-file-en.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/sale-purchase-contract-management-contract-vs-file-vi.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/sales-dashboard-metrics-funnel-en.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/sales-dashboard-metrics-funnel-vi.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/sales-gate-legal-readiness-gate-checklist-en.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/sales-gate-legal-readiness-gate-checklist-vi.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/sales-gate-legal-readiness-sales-gate-flow-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/sales-gate-legal-readiness-sales-gate-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/sales-inventory-lock-rules-lock-review-en.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/sales-inventory-lock-rules-lock-review-vi.webp": [
+  1760,
+  760
+ ],
+ "/images/articles/sales-inventory-lock-rules-lock-vs-hold-en.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/sales-inventory-lock-rules-lock-vs-hold-vi.webp": [
+  1760,
+  742
  ],
  "/images/articles/sales-inventory-management-excel-vs-system-en.webp": [
   1760,
@@ -1967,500 +2015,364 @@
   1760,
   670
  ],
- "/images/articles/scheduled-reports-manual-vs-scheduled-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/scheduled-reports-manual-vs-scheduled-vi.webp": [
-  1760,
-  742
- ],
- "/images/articles/scheduled-reports-schedule-matrix-en.webp": [
-  1760,
-  856
- ],
- "/images/articles/scheduled-reports-schedule-matrix-vi.webp": [
-  1760,
-  854
- ],
- "/images/articles/sealed-subcontract-bids-open-vs-sealed-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/sealed-subcontract-bids-open-vs-sealed-vi.webp": [
-  1760,
-  742
- ],
- "/images/articles/sealed-subcontract-bids-sealed-lifecycle-en.webp": [
-  1760,
-  862
- ],
- "/images/articles/sealed-subcontract-bids-sealed-lifecycle-vi.webp": [
+ "/images/articles/sales-pipeline-stages-real-estate-pipeline-stages-en.webp": [
   1760,
   826
  ],
- "/images/articles/self-service-reporting-excel-vs-semantic-en.webp": [
+ "/images/articles/sales-pipeline-stages-real-estate-pipeline-stages-vi.webp": [
   1760,
-  810
+  826
  ],
- "/images/articles/self-service-reporting-excel-vs-semantic-vi.webp": [
+ "/images/articles/sales-pipeline-stages-real-estate-stage-criteria-en.webp": [
   1760,
-  810
+  848
  ],
- "/images/articles/self-service-reporting-semantic-stack-en.webp": [
+ "/images/articles/sales-pipeline-stages-real-estate-stage-criteria-vi.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/sales-policy-discounts-discount-authority-en.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/sales-policy-discounts-discount-authority-vi.webp": [
+  1760,
+  824
+ ],
+ "/images/articles/sales-policy-discounts-policy-anatomy-en.webp": [
+  1760,
+  882
+ ],
+ "/images/articles/sales-policy-discounts-policy-anatomy-vi.webp": [
+  1760,
+  882
+ ],
+ "/images/articles/sales-script-consistency-messaging-layers-en.webp": [
   1760,
   982
  ],
- "/images/articles/self-service-reporting-semantic-stack-vi.webp": [
+ "/images/articles/sales-script-consistency-messaging-layers-vi.webp": [
   1760,
   982
  ],
- "/images/articles/shop-drawing-approval-submittal-rounds-en.webp": [
+ "/images/articles/sales-script-consistency-say-dont-say-en.webp": [
   1760,
-  862
+  742
  ],
- "/images/articles/shop-drawing-approval-submittal-rounds-vi.webp": [
+ "/images/articles/sales-script-consistency-say-dont-say-vi.webp": [
   1760,
-  898
+  806
  ],
- "/images/articles/shop-drawing-approval-submittal-types-en.webp": [
+ "/images/articles/sales-targets-vs-actual-target-approval-en.webp": [
   1760,
-  758
+  826
  ],
- "/images/articles/shop-drawing-approval-submittal-types-vi.webp": [
+ "/images/articles/sales-targets-vs-actual-target-approval-vi.webp": [
   1760,
-  758
+  826
  ],
- "/images/articles/site-issue-tracking-issue-lifecycle-en.webp": [
-  1760,
-  862
- ],
- "/images/articles/site-issue-tracking-issue-lifecycle-vi.webp": [
-  1760,
-  828
- ],
- "/images/articles/site-issue-tracking-issue-routing-en.webp": [
-  1760,
-  758
- ],
- "/images/articles/site-issue-tracking-issue-routing-vi.webp": [
-  1760,
-  758
- ],
- "/images/articles/site-manager-daily-routine-daily-rhythm-en.webp": [
-  1760,
-  896
- ],
- "/images/articles/site-manager-daily-routine-daily-rhythm-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/site-manager-daily-routine-who-confirms-en.webp": [
-  1760,
-  760
- ],
- "/images/articles/site-manager-daily-routine-who-confirms-vi.webp": [
-  1760,
-  760
- ],
- "/images/articles/site-overhead-costs-delay-impact-en.webp": [
-  1760,
-  754
- ],
- "/images/articles/site-overhead-costs-delay-impact-vi.webp": [
-  1760,
-  754
- ],
- "/images/articles/site-overhead-costs-overhead-tree-en.webp": [
-  1760,
-  810
- ],
- "/images/articles/site-overhead-costs-overhead-tree-vi.webp": [
-  1760,
-  810
- ],
- "/images/articles/site-receiving-discrepancy-discrepancy-types-en.webp": [
-  1760,
-  912
- ],
- "/images/articles/site-receiving-discrepancy-discrepancy-types-vi.webp": [
+ "/images/articles/sales-targets-vs-actual-target-metrics-en.webp": [
   1760,
   846
  ],
- "/images/articles/site-receiving-discrepancy-receiving-steps-en.webp": [
+ "/images/articles/sales-targets-vs-actual-target-metrics-vi.webp": [
   1760,
-  896
+  846
  ],
- "/images/articles/site-receiving-discrepancy-receiving-steps-vi.webp": [
-  1760,
-  942
- ],
- "/images/articles/site-safety-records-event-levels-en.webp": [
-  1760,
-  982
- ],
- "/images/articles/site-safety-records-event-levels-vi.webp": [
-  1760,
-  982
- ],
- "/images/articles/site-safety-records-record-flow-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/site-safety-records-record-flow-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/site-warehouse-management-documents-en.webp": [
-  1760,
-  738
- ],
- "/images/articles/site-warehouse-management-documents-vi.webp": [
-  1760,
-  738
- ],
- "/images/articles/site-warehouse-management-rebar-overrun-en.webp": [
-  1760,
-  752
- ],
- "/images/articles/site-warehouse-management-rebar-overrun-vi.webp": [
-  1760,
-  754
- ],
- "/images/articles/subcontract-final-account-settlement-figures-en.webp": [
-  1760,
-  850
- ],
- "/images/articles/subcontract-final-account-settlement-figures-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/subcontract-final-account-settlement-gates-en.webp": [
-  1760,
-  826
- ],
- "/images/articles/subcontract-final-account-settlement-gates-vi.webp": [
-  1760,
-  862
- ],
- "/images/articles/subcontract-work-packages-boq-split-en.webp": [
-  1760,
-  848
- ],
- "/images/articles/subcontract-work-packages-boq-split-vi.webp": [
-  1760,
-  848
- ],
- "/images/articles/subcontract-work-packages-package-lifecycle-en.webp": [
-  1760,
-  896
- ],
- "/images/articles/subcontract-work-packages-package-lifecycle-vi.webp": [
-  1760,
-  896
- ],
- "/images/articles/subcontractor-bid-evaluation-criteria-weights-en.webp": [
-  1760,
-  934
- ],
- "/images/articles/subcontractor-bid-evaluation-criteria-weights-vi.webp": [
-  1760,
-  934
- ],
- "/images/articles/subcontractor-bid-evaluation-weighted-totals-en.webp": [
-  1760,
-  752
- ],
- "/images/articles/subcontractor-bid-evaluation-weighted-totals-vi.webp": [
-  1760,
-  752
- ],
- "/images/articles/subcontractor-management-process-en.webp": [
-  1760,
-  666
- ],
- "/images/articles/subcontractor-management-process-vi.webp": [
-  1760,
-  666
- ],
- "/images/articles/subcontractor-management-variations-en.webp": [
+ "/images/articles/sales-team-management-sales-metrics-en.webp": [
   1760,
   742
  ],
- "/images/articles/subcontractor-management-variations-vi.webp": [
+ "/images/articles/sales-team-management-sales-metrics-vi.webp": [
   1760,
   742
  ],
- "/images/articles/subcontractor-payables-reconciliation-balance-build-en.webp": [
+ "/images/articles/sales-team-management-sales-org-en.webp": [
   1760,
-  1022
+  810
  ],
- "/images/articles/subcontractor-payables-reconciliation-balance-build-vi.webp": [
+ "/images/articles/sales-team-management-sales-org-vi.webp": [
   1760,
-  1022
+  810
  ],
- "/images/articles/subcontractor-payables-reconciliation-recon-flow-en.webp": [
-  1760,
-  896
- ],
- "/images/articles/subcontractor-payables-reconciliation-recon-flow-vi.webp": [
+ "/images/articles/sales-velocity-forecast-velocity-forecast-flow-en.webp": [
   1760,
   898
  ],
- "/images/articles/subcontractor-progress-payment-process-en.webp": [
+ "/images/articles/sales-velocity-forecast-velocity-forecast-flow-vi.webp": [
   1760,
   898
  ],
- "/images/articles/subcontractor-progress-payment-process-vi.webp": [
+ "/images/articles/second-phase-launch-planning-phase-lessons-en.webp": [
   1760,
-  898
+  846
  ],
- "/images/articles/subcontractor-progress-payment-round-2-en.webp": [
+ "/images/articles/second-phase-launch-planning-phase-lessons-vi.webp": [
   1760,
-  850
+  846
  ],
- "/images/articles/subcontractor-progress-payment-round-2-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/supplier-payment-terms-cash-gap-en.webp": [
+ "/images/articles/second-phase-launch-planning-phase2-scenarios-en.webp": [
   1760,
   754
  ],
- "/images/articles/supplier-payment-terms-cash-gap-vi.webp": [
+ "/images/articles/second-phase-launch-planning-phase2-scenarios-vi.webp": [
   1760,
   752
  ],
- "/images/articles/supplier-payment-terms-quote-compare-en.webp": [
-  1760,
-  934
- ],
- "/images/articles/supplier-payment-terms-quote-compare-vi.webp": [
-  1760,
-  934
- ],
- "/images/articles/supplier-portal-portal-layers-en.webp": [
-  1760,
-  982
- ],
- "/images/articles/supplier-portal-portal-layers-vi.webp": [
-  1760,
-  982
- ],
- "/images/articles/supplier-portal-who-does-what-en.webp": [
-  1760,
-  946
- ],
- "/images/articles/supplier-portal-who-does-what-vi.webp": [
-  1760,
-  944
- ],
- "/images/articles/supplier-prequalification-legal-docs-en.webp": [
+ "/images/articles/segregation-of-duties-sales-sod-matrix-en.webp": [
   1760,
   936
  ],
- "/images/articles/supplier-prequalification-legal-docs-vi.webp": [
+ "/images/articles/segregation-of-duties-sales-sod-matrix-vi.webp": [
   1760,
-  934
+  1002
  ],
- "/images/articles/supplier-prequalification-prequal-flow-en.webp": [
+ "/images/articles/segregation-of-duties-sales-sod-review-cycle-en.webp": [
   1760,
-  898
+  826
  ],
- "/images/articles/supplier-prequalification-prequal-flow-vi.webp": [
+ "/images/articles/segregation-of-duties-sales-sod-review-cycle-vi.webp": [
   1760,
-  862
+  826
  ],
- "/images/articles/tender-dossier-checklist-dossier-groups-en.webp": [
+ "/images/articles/self-service-report-studio-self-service-en.webp": [
   1760,
-  990
+  820
  ],
- "/images/articles/tender-dossier-checklist-dossier-groups-vi.webp": [
-  1760,
-  988
- ],
- "/images/articles/tender-dossier-checklist-tender-timeline-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/tender-dossier-checklist-tender-timeline-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/tender-pricing-strategy-margin-en.webp": [
-  1760,
-  850
- ],
- "/images/articles/tender-pricing-strategy-margin-vi.webp": [
-  1760,
-  850
- ],
- "/images/articles/tender-pricing-strategy-scenarios-en.webp": [
-  1760,
-  760
- ],
- "/images/articles/tender-pricing-strategy-scenarios-vi.webp": [
-  1760,
-  758
- ],
- "/images/articles/three-way-matching-documents-en.webp": [
-  1760,
-  762
- ],
- "/images/articles/three-way-matching-documents-vi.webp": [
-  1760,
-  762
- ],
- "/images/articles/three-way-matching-process-en.webp": [
-  1760,
-  898
- ],
- "/images/articles/three-way-matching-process-vi.webp": [
-  1760,
-  898
- ],
- "/images/articles/toolbox-talk-safety-record-compare-en.webp": [
-  1760,
-  742
- ],
- "/images/articles/toolbox-talk-safety-record-compare-vi.webp": [
-  1760,
-  740
- ],
- "/images/articles/toolbox-talk-safety-toolbox-flow-en.webp": [
-  1760,
-  862
- ],
- "/images/articles/toolbox-talk-safety-toolbox-flow-vi.webp": [
-  1760,
-  896
- ],
- "/images/articles/unit-price-analysis-price-priority-en.webp": [
-  1760,
-  670
- ],
- "/images/articles/unit-price-analysis-price-priority-vi.webp": [
-  1760,
-  670
- ],
- "/images/articles/unit-price-analysis-structure-en.webp": [
-  1760,
-  740
- ],
- "/images/articles/unit-price-analysis-structure-vi.webp": [
-  1760,
-  738
- ],
- "/images/articles/vat-by-project-vat-checks-en.webp": [
-  1760,
-  758
- ],
- "/images/articles/vat-by-project-vat-checks-vi.webp": [
-  1760,
-  758
- ],
- "/images/articles/vat-by-project-vat-flow-en.webp": [
-  1760,
-  942
- ],
- "/images/articles/vat-by-project-vat-flow-vi.webp": [
-  1760,
-  940
- ],
- "/images/articles/wbs-cost-settlement-reopen-control-en.webp": [
+ "/images/articles/self-service-report-studio-self-service-vi.webp": [
   1760,
   780
  ],
- "/images/articles/wbs-cost-settlement-reopen-control-vi.webp": [
+ "/images/articles/sell-through-rate-sell-through-matrix-en.webp": [
   1760,
-  742
+  756
  ],
- "/images/articles/wbs-cost-settlement-settlement-steps-en.webp": [
+ "/images/articles/sell-through-rate-sell-through-matrix-vi.webp": [
   1760,
-  898
+  756
  ],
- "/images/articles/wbs-cost-settlement-settlement-steps-vi.webp": [
+ "/images/articles/sensitivity-analysis-price-velocity-sensitivity-en.webp": [
   1760,
-  898
+  758
  ],
- "/images/articles/wbs-guide-example-tree-en.webp": [
+ "/images/articles/sensitivity-analysis-price-velocity-sensitivity-vi.webp": [
   1760,
-  882
+  758
  ],
- "/images/articles/wbs-guide-example-tree-vi.webp": [
+ "/images/articles/shophouse-sales-management-shophouse-pricing-en.webp": [
   1760,
-  882
+  826
  ],
- "/images/articles/wbs-guide-what-it-is-en.webp": [
+ "/images/articles/shophouse-sales-management-shophouse-pricing-vi.webp": [
   1760,
-  674
+  826
  ],
- "/images/articles/wbs-guide-what-it-is-vi.webp": [
+ "/images/articles/shophouse-sales-management-shophouse-types-en.webp": [
   1760,
-  674
+  670
  ],
- "/images/articles/weekly-payment-plan-allocation-en.webp": [
+ "/images/articles/shophouse-sales-management-shophouse-types-vi.webp": [
   1760,
-  1040
+  670
  ],
- "/images/articles/weekly-payment-plan-allocation-vi.webp": [
+ "/images/articles/signing-authority-two-person-authority-matrix-en.webp": [
   1760,
-  1040
+  670
  ],
- "/images/articles/weekly-payment-plan-priorities-en.webp": [
+ "/images/articles/signing-authority-two-person-authority-matrix-vi.webp": [
   1760,
-  1128
+  670
  ],
- "/images/articles/weekly-payment-plan-priorities-vi.webp": [
+ "/images/articles/signing-authority-two-person-sign-confirm-en.webp": [
   1760,
-  1128
+  826
  ],
- "/images/articles/weekly-project-meeting-agenda-en.webp": [
+ "/images/articles/signing-authority-two-person-sign-confirm-vi.webp": [
   1760,
-  934
+  826
  ],
- "/images/articles/weekly-project-meeting-agenda-vi.webp": [
+ "/images/articles/site-visit-management-visit-cycle-en.webp": [
   1760,
-  934
+  826
  ],
- "/images/articles/weekly-project-meeting-oral-vs-data-en.webp": [
+ "/images/articles/site-visit-management-visit-cycle-vi.webp": [
   1760,
-  740
+  826
  ],
- "/images/articles/weekly-project-meeting-oral-vs-data-vi.webp": [
+ "/images/articles/site-visit-management-visit-outcomes-en.webp": [
   1760,
-  740
+  758
  ],
- "/images/articles/wip-cost-account-154-wip-example-en.webp": [
+ "/images/articles/site-visit-management-visit-outcomes-vi.webp": [
   1760,
-  850
+  760
  ],
- "/images/articles/wip-cost-account-154-wip-example-vi.webp": [
+ "/images/articles/sms-zalo-integration-notifications-channel-matrix-en.webp": [
   1760,
-  850
+  758
  ],
- "/images/articles/wip-cost-account-154-wip-structure-en.webp": [
+ "/images/articles/sms-zalo-integration-notifications-channel-matrix-vi.webp": [
   1760,
-  810
+  758
  ],
- "/images/articles/wip-cost-account-154-wip-structure-vi.webp": [
+ "/images/articles/spa-liquidation-termination-termination-flow-en.webp": [
   1760,
-  810
+  826
  ],
- "/images/articles/working-capital-capital-habits-en.webp": [
+ "/images/articles/spa-liquidation-termination-termination-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/spa-liquidation-termination-termination-grounds-en.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/spa-liquidation-termination-termination-grounds-vi.webp": [
+  1760,
+  784
+ ],
+ "/images/articles/system-performance-scaling-launch-load-en.webp": [
+  1760,
+  946
+ ],
+ "/images/articles/system-performance-scaling-launch-load-vi.webp": [
+  1760,
+  946
+ ],
+ "/images/articles/tax-compliance-real-estate-developer-tax-close-flow-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/tax-compliance-real-estate-developer-tax-close-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/tax-compliance-real-estate-developer-tax-map-en.webp": [
+  1760,
+  912
+ ],
+ "/images/articles/tax-compliance-real-estate-developer-tax-map-vi.webp": [
   1760,
   848
  ],
- "/images/articles/working-capital-capital-habits-vi.webp": [
+ "/images/articles/total-cost-of-ownership-erp-tco-categories-en.webp": [
+  1760,
+  918
+ ],
+ "/images/articles/total-cost-of-ownership-erp-tco-categories-vi.webp": [
+  1760,
+  882
+ ],
+ "/images/articles/treasury-cash-pooling-group-cash-classes-en.webp": [
+  1760,
+  982
+ ],
+ "/images/articles/treasury-cash-pooling-group-cash-classes-vi.webp": [
+  1760,
+  982
+ ],
+ "/images/articles/treasury-cash-pooling-group-entity-forecast-en.webp": [
+  1760,
+  846
+ ],
+ "/images/articles/treasury-cash-pooling-group-entity-forecast-vi.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/two-factor-authentication-enterprise-twofa-by-role-en.webp": [
+  1760,
+  846
+ ],
+ "/images/articles/two-factor-authentication-enterprise-twofa-by-role-vi.webp": [
+  1760,
+  846
+ ],
+ "/images/articles/unit-allocation-to-agencies-allocation-cycle-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/unit-allocation-to-agencies-allocation-cycle-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/unit-allocation-to-agencies-allocation-mix-en.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/unit-allocation-to-agencies-allocation-mix-vi.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/unit-hold-reservation-hold-flow-en.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/unit-hold-reservation-hold-flow-vi.webp": [
+  1760,
+  826
+ ],
+ "/images/articles/unit-hold-reservation-hold-limits-en.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/unit-hold-reservation-hold-limits-vi.webp": [
+  1760,
+  670
+ ],
+ "/images/articles/user-training-plan-erp-training-matrix-en.webp": [
+  1760,
+  846
+ ],
+ "/images/articles/user-training-plan-erp-training-matrix-vi.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/vat-on-real-estate-sales-vat-base-en.webp": [
+  1760,
+  982
+ ],
+ "/images/articles/vat-on-real-estate-sales-vat-base-vi.webp": [
+  1760,
+  982
+ ],
+ "/images/articles/vat-on-real-estate-sales-vat-installments-en.webp": [
+  1760,
+  758
+ ],
+ "/images/articles/vat-on-real-estate-sales-vat-installments-vi.webp": [
+  1760,
+  760
+ ],
+ "/images/articles/vendor-selection-rfp-real-estate-software-rfp-process-en.webp": [
+  1760,
+  862
+ ],
+ "/images/articles/vendor-selection-rfp-real-estate-software-rfp-process-vi.webp": [
+  1760,
+  898
+ ],
+ "/images/articles/vendor-selection-rfp-real-estate-software-rfp-scorecard-en.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/vendor-selection-rfp-real-estate-software-rfp-scorecard-vi.webp": [
+  1760,
+  848
+ ],
+ "/images/articles/villa-project-sales-villa-options-en.webp": [
+  1760,
+  742
+ ],
+ "/images/articles/villa-project-sales-villa-options-vi.webp": [
   1760,
   808
  ],
- "/images/articles/working-capital-capital-tied-up-en.webp": [
+ "/images/articles/villa-project-sales-villa-unit-data-en.webp": [
   1760,
-  1040
+  810
  ],
- "/images/articles/working-capital-capital-tied-up-vi.webp": [
+ "/images/articles/villa-project-sales-villa-unit-data-vi.webp": [
   1760,
-  1040
+  810
  ]
 }

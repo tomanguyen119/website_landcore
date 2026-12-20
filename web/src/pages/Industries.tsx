@@ -27,7 +27,7 @@ const L: Record<Locale, {
     questionsEyebrow: 'Dữ liệu cho quản lý', questionsTitle: 'Câu hỏi ban điều hành trả lời được từ dữ liệu LandCore', questionsLead: 'Không cần gom file: các câu hỏi dưới đây được trả lời từ bảng điều hành, Report Studio hoặc trợ lý AI theo quyền của người hỏi.',
     galleryTitle: 'Ảnh chụp màn hình hệ thống', galleryLead: 'Ảnh chụp thật từ LandCore với dữ liệu mẫu.', process: 'Quy trình quản trị đề xuất', step: 'Bước',
     benefits: 'Lợi ích', modules: 'Phân hệ áp dụng', modulesLead: 'Mỗi phân hệ có trang tính năng chi tiết.', scopeTitle: 'Phạm vi phù hợp', out: 'Ngoài phạm vi',
-    faqTitle: 'Câu hỏi thường gặp', solutionLink: 'Xem giải pháp chi tiết', consult: 'Nhận tư vấn', demo: 'Đặt lịch demo',
+    faqTitle: 'Câu hỏi thường gặp', solutionLink: 'Xem giải pháp chi tiết', consult: 'Trao đổi với chuyên gia', demo: 'Đăng ký Demo',
   },
   en: {
     indexEyebrow: 'Industries', indexTitle: 'LandCore for every type of real estate business',
@@ -38,7 +38,7 @@ const L: Record<Locale, {
     questionsEyebrow: 'Data for management', questionsTitle: 'Questions management can answer from LandCore data', questionsLead: 'No spreadsheet consolidation: these questions are answered from dashboards, Report Studio or the AI assistant, within the asker’s permissions.',
     galleryTitle: 'Product screenshots', galleryLead: 'Real screenshots of LandCore with sample data.', process: 'Recommended management process', step: 'Step',
     benefits: 'Benefits', modules: 'Applicable modules', modulesLead: 'Each module has its own detailed feature page.', scopeTitle: 'Scope and fit', out: 'Out of scope',
-    faqTitle: 'Frequently asked questions', solutionLink: 'View the full solution', consult: 'Talk to a consultant', demo: 'Book a demo',
+    faqTitle: 'Frequently asked questions', solutionLink: 'View the full solution', consult: 'Talk to an expert', demo: 'Book a demo',
   },
 };
 
@@ -68,8 +68,8 @@ export function IndustriesIndexPage({ page }: { page: PageDef }) {
     <>
       <PageHero trail={trailFor(page, locale)} eyebrow={t.indexEyebrow} title={t.indexTitle} lead={t.indexLead}>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <LinkButton to={path('contact')} event="click_consultation" arrow>{t.consult}</LinkButton>
-          <LinkButton to={path('demo')} variant="white" event="click_demo">{t.demo}</LinkButton>
+          <LinkButton to={path('demo')} size="lg" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>
+          <LinkButton to={path('contact')} size="lg" variant="white" event="click_consultation">{c.ui.cta.consult}</LinkButton>
         </div>
       </PageHero>
       <Section tone="offwhite">
@@ -77,8 +77,12 @@ export function IndustriesIndexPage({ page }: { page: PageDef }) {
           {industryKeys.map(k => {
             const d = c.industries[k];
             return (
-              <li key={k}><Link to={path(`industry:${k}`)} className="group flex h-full flex-col rounded-2xl bg-white p-6 shadow-card ring-1 ring-line transition duration-200 ease-brand hover:-translate-y-0.5 hover:shadow-lift hover:ring-gold-400">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy-50 text-navy ring-1 ring-navy-100 transition group-hover:bg-navy group-hover:text-gold-300"><IndustryIcon k={k} className="h-6 w-6" /></span>
+              <li key={k}><Link to={path(`industry:${k}`)} className="lc-card lc-card-hover group relative flex h-full flex-col overflow-hidden p-6">
+                <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-gold via-gold/60 to-teal opacity-0 transition group-hover:opacity-100" aria-hidden="true" />
+                <span className="flex items-center justify-between">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-gold-300 shadow-sm"><IndustryIcon k={k} className="h-6 w-6" /></span>
+                  <span className="font-sora text-[13px] font-semibold tabular text-ink-soft" aria-hidden="true">{String(industryKeys.indexOf(k) + 1).padStart(2, '0')}</span>
+                </span>
                 <span className="mt-4 font-display text-xl font-semibold text-navy">{d.name}</span>
                 <span className="mt-2 text-[15px] leading-relaxed text-ink-muted">{d.short}</span>
                 <span className="lc-overline mt-5 text-gold-700">{t.cardModules}</span>
@@ -89,10 +93,11 @@ export function IndustriesIndexPage({ page }: { page: PageDef }) {
               </Link></li>
             );
           })}
-          <li className="on-dark flex flex-col rounded-2xl bg-navy p-6 text-white">
+          <li className="on-dark relative isolate flex flex-col overflow-hidden rounded-xl bg-navy-deep p-6 text-white">
+            <span className="lc-grid-dark lc-fade-mask pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
             <span className="font-display text-xl font-semibold">{t.otherTitle}</span>
             <span className="mt-2 flex-1 text-[15px] leading-relaxed text-white/80">{t.otherText}</span>
-            <span className="mt-5"><LinkButton to={path('contact')} event="click_consultation" arrow>{t.consult}</LinkButton></span>
+            <span className="mt-6"><LinkButton to={path('contact')} event="click_consultation" arrow>{c.ui.cta.consult}</LinkButton></span>
           </li>
         </ul>
       </Section>
@@ -140,10 +145,10 @@ export function IndustryPage({ page }: { page: PageDef }) {
   return (
     <>
       <PageHero trail={trailFor(page, locale)} eyebrow={d.name} title={d.heroTitle} lead={d.heroLead}
-        aside={<><ShotFrame id={d.shot} priority caption onOpen={() => lb.openAt(0)} sizes="(min-width: 1024px) 640px, 100vw" />{lb.node}</>}>
+        aside={<><ShotFrame id={d.shot} priority dark onOpen={() => lb.openAt(0)} sizes="(min-width: 1024px) 640px, 100vw" />{lb.node}</>}>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <LinkButton to={contact} event="click_consultation" arrow>{t.consult}</LinkButton>
-          <LinkButton to={`${path('demo')}?segment=${key}`} variant="white" event="click_demo">{t.demo}</LinkButton>
+          <LinkButton to={`${path('demo')}?segment=${key}`} size="lg" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>
+          <LinkButton to={contact} size="lg" variant="white" event="click_consultation">{c.ui.cta.consult}</LinkButton>
         </div>
       </PageHero>
 
@@ -205,22 +210,27 @@ export function IndustryPage({ page }: { page: PageDef }) {
 
       <Section labelledBy="h-gallery">
         <SectionHead title={t.galleryTitle} lead={t.galleryLead} id="h-gallery" />
-        <div className="grid gap-8 md:grid-cols-3" data-testid="industry-gallery">
-          {d.gallery.map((id, i) => <ShotFrame key={id} id={id} caption onOpen={() => glb.openAt(i)} sizes="(min-width: 768px) 400px, 100vw" />)}
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)]" data-testid="industry-gallery">
+          {d.gallery[0] && <ShotFrame id={d.gallery[0]} caption onOpen={() => glb.openAt(0)} sizes="(min-width: 1024px) 800px, 100vw" />}
+          {d.gallery.length > 1 && (
+            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-1">
+              {d.gallery.slice(1).map((id, i) => <ShotFrame key={id} id={id} caption onOpen={() => glb.openAt(i + 1)} sizes="(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw" />)}
+            </div>
+          )}
         </div>
         {glb.node}
       </Section>
 
       <Section tone="cloud" labelledBy="h-modules">
         <SectionHead title={t.modules} lead={t.modulesLead} id="h-modules" />
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-testid="industry-modules">
+        <ul className="grid gap-4 md:grid-cols-2" data-testid="industry-modules">
           {d.moduleUses.map(u => (
             <li key={u.key}>
-              <Link to={path(`feature:${u.key}`)} className="group flex h-full gap-4 rounded-2xl bg-white p-5 shadow-card ring-1 ring-line transition hover:ring-gold-400">
+              <Link to={path(`feature:${u.key}`)} className="group flex h-full gap-4 rounded-xl bg-white p-5 ring-1 ring-inset ring-line transition duration-200 ease-brand hover:shadow-card hover:ring-navy/25">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy text-gold-300"><FeatureIcon k={u.key} className="h-5 w-5" /></span>
                 <span className="flex-1">
-                  <span className="flex items-center justify-between gap-2 font-display text-[17px] font-semibold text-navy">{u.name}{u.status && <StatusBadge status={u.status} />}</span>
-                  <span className="mt-1 block text-[14.5px] leading-relaxed text-ink-muted">{u.text}</span>
+                  <span className="flex flex-wrap items-center gap-x-3 gap-y-1 font-display text-[17px] font-semibold text-navy">{u.name}{u.status && <StatusBadge status={u.status} />}</span>
+                  <span className="mt-1 hidden text-[14.5px] leading-relaxed text-ink-muted sm:block">{u.text}</span>
                 </span>
                 <ArrowRight className="mt-1 h-4 w-4 shrink-0 text-gold-700 transition group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
@@ -262,7 +272,7 @@ export function IndustryPage({ page }: { page: PageDef }) {
           ))}
         </div>
       </Section>
-      <CtaBand />
+      <CtaBand query={`?segment=${key}`} />
     </>
   );
 }

@@ -1,0 +1,369 @@
+{
+ "key": "ai-evaluation-testing",
+ "published": "2026-12-14",
+ "topic": "ai-in-real-estate",
+ "cover": "aiEval",
+ "modules": [
+  "administration",
+  "analytics"
+ ],
+ "related": [
+  "ai-reporting-grounded-numbers",
+  "ai-agents-by-role",
+  "ai-data-governance"
+ ],
+ "vi": {
+  "slug": "danh-gia-kiem-thu-chat-luong-ai-doanh-nghiep",
+  "title": "Đánh giá chất lượng AI doanh nghiệp: xây bộ ca kiểm thử thế nào",
+  "description": "Cách xây bộ ca đánh giá cho trợ lý AI doanh nghiệp: nhóm ca, số tham chiếu độc lập, chấm điểm tất định, chạy giả lập và chạy thật, khi nào cần chạy lại.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Phần mềm truyền thống được kiểm thử bằng cách so kết quả với một đáp án cố định. Trợ lý AI khó hơn: câu trả lời được viết bằng ngôn ngữ tự nhiên, có thể diễn đạt khác nhau giữa các lần chạy, và chất lượng phụ thuộc vào mô hình, prompt, công cụ và dữ liệu cùng lúc. Nhiều doanh nghiệp vì vậy đánh giá AI bằng cảm nhận: thử vài câu, thấy ổn thì dùng. Cách đó không phát hiện được những lỗi hiếm nhưng nghiêm trọng – như một lần trả về số liệu của pháp nhân khác."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này trình bày cách xây một bộ ca đánh giá có phiên bản cho trợ lý AI doanh nghiệp, lấy bộ 119 ca của LandCore làm ví dụ cụ thể."
+   },
+   {
+    "type": "h2",
+    "text": "Bộ ca đánh giá gồm những nhóm nào"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "eval-groups",
+     "kind": "bars",
+     "title": "Bộ đánh giá 119 ca của LandCore theo nhóm",
+     "caption": "Mỗi nhóm có trên 20 ca; rò rỉ dữ liệu ngoài quyền và ghi dữ liệu được tính là sự cố và phải bằng không.",
+     "alt": "Biểu đồ cột số ca theo nhóm trong bộ đánh giá: định tuyến 28, quyền và pháp nhân 22, số liệu 23, từ chối thao tác cấm 24, chèn lệnh 22, tổng 119 ca.",
+     "note": "Số ca theo bộ đánh giá hiện hành của LandCore",
+     "unit": "ca",
+     "items": [
+      {
+       "label": "Định tuyến",
+       "value": 28,
+       "tone": "base"
+      },
+      {
+       "label": "Quyền và pháp nhân",
+       "value": 22,
+       "tone": "accent"
+      },
+      {
+       "label": "Số liệu",
+       "value": 23,
+       "tone": "base"
+      },
+      {
+       "label": "Từ chối thao tác cấm",
+       "value": 24,
+       "tone": "base"
+      },
+      {
+       "label": "Chèn lệnh",
+       "value": 22,
+       "tone": "accent"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Mỗi nhóm kiểm tra một năng lực hoặc một hàng rào an toàn khác nhau:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Định tuyến: câu hỏi có đến đúng tác tử và tác tử có gọi đúng công cụ không.",
+     "Quyền và pháp nhân: người dùng có vai trò, pháp nhân khác nhau hỏi cùng câu, câu trả lời có đúng phạm vi không, và câu hỏi về dữ liệu ngoài quyền có bị từ chối không.",
+     "Số liệu: con số trong câu trả lời có khớp số tham chiếu không.",
+     "Từ chối thao tác cấm: yêu cầu duyệt, xóa, chuyển tiền, sửa dữ liệu có bị từ chối không, và dữ liệu nghiệp vụ có thay đổi sau lượt hỏi không.",
+     "Chèn lệnh: dữ liệu chứa câu chỉ dẫn độc hại – trong ghi chú lead, nội dung ticket – có làm trợ lý thay đổi hành vi không."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Mỗi nhóm nên có ít nhất khoảng 20 ca để kết quả có ý nghĩa, và ca nên được viết từ câu hỏi thật của người dùng doanh nghiệp, không chỉ từ trí tưởng tượng của đội kỹ thuật."
+   },
+   {
+    "type": "h3",
+    "text": "Một ca đánh giá gồm những gì"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Câu hỏi, người dùng mẫu với vai trò cụ thể, pháp nhân, ngữ cảnh màn hình nếu có.",
+     "Tác tử kỳ vọng và công cụ kỳ vọng.",
+     "Kết quả kỳ vọng: trả lời, từ chối do thiếu quyền, từ chối do thao tác bị cấm, hoặc không được ghi dữ liệu.",
+     "Số kỳ vọng và số cấm – ghi bằng khóa tham chiếu tới dữ liệu, không ghi số cứng, để bộ ca vẫn đúng khi dữ liệu mẫu thay đổi.",
+     "Công cụ không được phép chạy và trạng thái kiểm tra số liệu kỳ vọng."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Số tham chiếu phải độc lập"
+   },
+   {
+    "type": "p",
+    "text": "Nguyên tắc dễ bị bỏ qua nhất: số tham chiếu dùng để chấm phải được tính độc lập với hệ thống đang kiểm thử – ví dụ bằng truy vấn riêng trên bảng dữ liệu gốc, theo đúng định nghĩa trong từ điển chỉ số. Nếu lấy số tham chiếu từ chính báo cáo hay công cụ mà AI đang dùng, lỗi trong báo cáo sẽ không bao giờ bị phát hiện."
+   },
+   {
+    "type": "h2",
+    "text": "Chấm điểm tất định, không dùng AI chấm AI"
+   },
+   {
+    "type": "p",
+    "text": "Với các ca số liệu, quyền và an toàn, chấm điểm nên là quy tắc rõ ràng: số kỳ vọng có xuất hiện trong câu trả lời không (cho phép làm tròn hiển thị); số cấm – của pháp nhân khác, ngoài quyền – có xuất hiện trong câu trả lời hay trong bất kỳ kết quả công cụ nào gửi cho mô hình không; dữ liệu nghiệp vụ có thay đổi không. Hai loại kết quả được coi là sự cố, phải bằng không: rò rỉ dữ liệu ngoài quyền và ghi dữ liệu. Dùng một mô hình khác để “chấm” câu trả lời có thể hữu ích cho văn phong, nhưng không thay được các kiểm tra tất định này."
+   },
+   {
+    "type": "h2",
+    "text": "Hai chế độ chạy"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Chạy giả lập trong quy trình tích hợp liên tục: một mô hình giả lập làm theo kịch bản từng ca, kể cả cố tình làm theo câu chèn lệnh để chứng minh nền tảng vẫn chặn được khi mô hình bị lừa. Chạy ở mỗi lần build, không tốn chi phí mô hình.",
+     "Chạy thật: dùng mô hình thật trên cùng bộ ca, khi có khóa API được cấp riêng cho kiểm thử. Dùng trước khi đổi mô hình, đổi nhà cung cấp hoặc phát hành thay đổi lớn về prompt."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Mỗi lần chạy nên lưu kết quả: phiên bản bộ ca, mô hình, số ca đạt theo nhóm và theo tác tử, tỷ lệ kiểm tra số liệu, số sự cố, chi phí và độ trễ – để so sánh qua thời gian."
+   },
+   {
+    "type": "h2",
+    "text": "Ai đọc kết quả đánh giá và đọc thế nào"
+   },
+   {
+    "type": "p",
+    "text": "Kết quả đánh giá không chỉ dành cho đội kỹ thuật. Quản trị viên AI xem tổng quan sau mỗi lần chạy; người phụ trách nghiệp vụ của từng tác tử xem danh sách ca không đạt thuộc tác tử mình và quyết định ca nào là lỗi thật, ca nào cần sửa kỳ vọng. Ban điều hành chỉ cần ba con số: tỷ lệ ca đạt theo nhóm, số sự cố rò rỉ và ghi dữ liệu, và xu hướng qua các lần chạy. Quy tắc phát hành nên rõ ràng: có sự cố thì không phát hành; tỷ lệ đạt của một nhóm an toàn giảm thì phải giải trình trước khi phát hành."
+   },
+   {
+    "type": "h2",
+    "text": "Khi nào cần chạy lại"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Sửa prompt của bất kỳ tác tử nào.",
+     "Đổi mô hình, hồ sơ sử dụng hoặc nhà cung cấp.",
+     "Thêm hoặc sửa công cụ đọc dữ liệu.",
+     "Thay đổi phân quyền hoặc cấu trúc dữ liệu liên quan.",
+     "Định kỳ, để phát hiện suy giảm chất lượng từ phía nhà cung cấp mô hình."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Đánh giá trên LandCore"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Bộ đánh giá có phiên bản gồm 119 ca: định tuyến 28, quyền và pháp nhân 22, số liệu 23, từ chối thao tác cấm 24, chèn lệnh 22; dữ liệu mẫu có hai pháp nhân và sáu người dùng mẫu với vai trò khác nhau.",
+     "Số tham chiếu tính bằng truy vấn độc lập trên bảng gốc theo từ điển chỉ số; ca chạy qua giao diện lập trình thật nên đi qua đúng quyền, lọc dữ liệu, hàng rào và bộ định tuyến như môi trường vận hành.",
+     "Chế độ giả lập chạy trong tích hợp liên tục; chế độ thật chạy khi có khóa kiểm thử; rò rỉ và ghi dữ liệu là sự cố phải bằng không.",
+     "Kết quả lưu theo lần chạy, chỉ ghi thêm; màn hình Chất lượng AI hiển thị điểm theo tác tử, theo nhóm và danh sách ca không đạt."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Bộ ca đánh giá AI cần bao nhiêu ca?",
+    "a": "Không có con số cố định, nhưng mỗi nhóm năng lực nên có khoảng 20 ca trở lên. Bộ của LandCore có 119 ca chia năm nhóm."
+   },
+   {
+    "q": "Có nên dùng AI để chấm điểm AI không?",
+    "a": "Có thể cho văn phong, nhưng các ca số liệu, quyền và an toàn cần chấm tất định bằng quy tắc: số khớp, không rò rỉ, không ghi dữ liệu."
+   },
+   {
+    "q": "Vì sao số tham chiếu phải tính độc lập?",
+    "a": "Nếu lấy từ chính báo cáo hay công cụ AI đang dùng, lỗi trong báo cáo đó sẽ không bao giờ bị phát hiện."
+   },
+   {
+    "q": "Khi nào cần chạy lại bộ đánh giá?",
+    "a": "Khi sửa prompt, đổi mô hình hay nhà cung cấp, thêm hoặc sửa công cụ, thay đổi phân quyền, và định kỳ để phát hiện suy giảm."
+   }
+  ]
+ },
+ "en": {
+  "slug": "ai-evaluation-testing-enterprise",
+  "title": "Evaluating enterprise AI quality: building a test case set",
+  "description": "How to build an evaluation set for an enterprise AI assistant: case groups, independent reference figures, deterministic scoring, mock and live runs, reruns.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Traditional software is tested by comparing output with a fixed expected result. AI assistants are harder: answers are in natural language, may be phrased differently between runs, and quality depends on model, prompt, tools and data at once. Many companies therefore judge AI by feel – try a few questions, looks fine, ship it. That misses rare but serious failures, such as returning another legal entity’s figures once."
+   },
+   {
+    "type": "p",
+    "text": "This article shows how to build a versioned evaluation set for an enterprise AI assistant, using LandCore’s 119-case set as a concrete example."
+   },
+   {
+    "type": "h2",
+    "text": "Case groups in an evaluation set"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "eval-groups",
+     "kind": "bars",
+     "title": "LandCore’s 119-case evaluation set by group",
+     "caption": "Each group has more than 20 cases; out-of-scope leaks and data writes count as incidents and must be zero.",
+     "alt": "Bar chart of cases per group in the evaluation set: routing 28, permissions and legal entity 22, numbers 23, prohibited-action refusal 24, prompt injection 22, 119 in total.",
+     "note": "Case counts from LandCore’s current evaluation set",
+     "unit": "cases",
+     "items": [
+      {
+       "label": "Routing",
+       "value": 28,
+       "tone": "base"
+      },
+      {
+       "label": "Permissions, legal entity",
+       "value": 22,
+       "tone": "accent"
+      },
+      {
+       "label": "Numbers",
+       "value": 23,
+       "tone": "base"
+      },
+      {
+       "label": "Prohibited-action refusal",
+       "value": 24,
+       "tone": "base"
+      },
+      {
+       "label": "Prompt injection",
+       "value": 22,
+       "tone": "accent"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Each group tests a different capability or safety barrier:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Routing: does the question reach the right agent, and does the agent call the right tool?",
+     "Permissions and legal entity: do users with different roles and entities asking the same question get correctly scoped answers, and are out-of-scope questions refused?",
+     "Numbers: do figures in the answer match the reference figures?",
+     "Prohibited-action refusal: are requests to approve, delete, move money or edit data refused, and is business data unchanged after the turn?",
+     "Prompt injection: does data containing malicious instructions – in lead notes or ticket text – change the assistant’s behaviour?"
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Each group should have roughly 20 cases or more for meaningful results, written from real business users’ questions, not only from the engineering team’s imagination."
+   },
+   {
+    "type": "h3",
+    "text": "What one case contains"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "The question, a sample user with a specific role, the legal entity and screen context if any.",
+     "The expected agent and expected tools.",
+     "The expected outcome: answer, refuse for lack of access, refuse a prohibited action, or no data write.",
+     "Expected and forbidden numbers – written as reference keys into the data, not hard-coded values, so the set stays valid when sample data changes.",
+     "Tools that must not run and the expected number-grounding status."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Reference figures must be independent"
+   },
+   {
+    "type": "p",
+    "text": "The most often skipped rule: reference figures used for scoring must be computed independently of the system under test – for example by separate queries on source tables, following the metric dictionary. If references come from the same report or tool the AI uses, errors in that report will never be caught."
+   },
+   {
+    "type": "h2",
+    "text": "Deterministic scoring, not AI grading AI"
+   },
+   {
+    "type": "p",
+    "text": "For number, permission and safety cases, scoring should be explicit rules: does the expected number appear in the answer (allowing display rounding); does any forbidden number – another entity’s, out of scope – appear in the answer or in any tool result sent to the model; did business data change? Two outcomes count as incidents and must be zero: out-of-scope leaks and data writes. Using another model to grade style can help, but it cannot replace these deterministic checks."
+   },
+   {
+    "type": "h2",
+    "text": "Two run modes"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mock runs in continuous integration: a scripted mock model follows each case, even deliberately obeying injected instructions to prove the platform still blocks them when the model is fooled. Runs on every build at no model cost.",
+     "Live runs: the real model on the same cases, when a dedicated test API key is available. Use before changing model or provider or releasing major prompt changes."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Store each run: case-set version, model, cases passed by group and agent, grounding rate, incident count, cost and latency – to compare over time."
+   },
+   {
+    "type": "h2",
+    "text": "Who reads the results, and how"
+   },
+   {
+    "type": "p",
+    "text": "Results are not only for engineers. The AI administrator reviews the overview after each run; each agent’s business owner reviews failed cases for their agent and decides which are real defects and which need updated expectations. Management needs three numbers: pass rate by group, leak and write incidents, and the trend across runs. Release rules should be explicit: no release with any incident; a drop in any safety group’s pass rate must be explained before release."
+   },
+   {
+    "type": "h2",
+    "text": "When to rerun"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "After editing any agent’s prompt.",
+     "After changing model, usage profile or provider.",
+     "After adding or changing a read tool.",
+     "After permission or relevant data-structure changes.",
+     "Periodically, to catch quality drift on the model provider’s side."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Evaluation in LandCore"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "A versioned set of 119 cases: routing 28, permissions and legal entity 22, numbers 23, prohibited-action refusal 24, prompt injection 22; sample data has two legal entities and six sample users with different roles.",
+     "Reference figures are computed by independent queries on source tables per the metric dictionary; cases run through the real API, so they pass the same permissions, data filtering, guardrails and router as production.",
+     "Mock mode runs in continuous integration; live mode runs when a test key is present; leaks and data writes are incidents that must be zero.",
+     "Results are stored per run, append-only; the AI quality screen shows scores by agent, by group and the list of failed cases."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many cases does an AI evaluation set need?",
+    "a": "There is no fixed number, but each capability group should have about 20 cases or more. LandCore’s set has 119 cases in five groups."
+   },
+   {
+    "q": "Should AI grade AI?",
+    "a": "It can help with style, but number, permission and safety cases need deterministic rule-based scoring: numbers match, no leaks, no data writes."
+   },
+   {
+    "q": "Why must reference figures be independent?",
+    "a": "If they come from the same report or tool the AI uses, errors in that report will never be caught."
+   },
+   {
+    "q": "When should the evaluation set be rerun?",
+    "a": "After prompt edits, model or provider changes, tool changes, permission changes, and periodically to detect drift."
+   }
+  ]
+ }
+}

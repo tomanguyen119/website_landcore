@@ -3,7 +3,20 @@
  * Pure, deterministic SVG (identical on the server and in the browser), decorative only (aria-hidden), no image requests.
  * Motion is opt-in, CSS-only, and disabled under prefers-reduced-motion (index.css).
  */
-import { useId, type CSSProperties } from 'react';
+import { useEffect, useId, useRef, type CSSProperties, type RefObject } from 'react';
+
+/** Pauses CSS animations inside `ref` while it is off-screen (adds `.lc-paused`, see index.css). No-op when `active` is false. */
+export function usePauseOffscreen<T extends Element>(active = true): RefObject<T> {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!active || !el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([e]) => el.classList.toggle('lc-paused', !e.isIntersecting), { rootMargin: '120px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [active]);
+  return ref;
+}
 
 type Tone = 'dark' | 'light';
 
@@ -31,11 +44,12 @@ function contour(cx: number, cy: number, r: number, k: number, squash = 0.62): s
 const RINGS_A = Array.from({ length: 11 }, (_, i) => contour(760, 300, 70 + i * 46, i));
 const RINGS_B = Array.from({ length: 7 }, (_, i) => contour(170, 560, 50 + i * 40, i + 3, 0.7));
 
-export function MasterPlanLines({ tone = 'dark', className = '', animate = false }: { tone?: Tone; className?: string; animate?: boolean }) {
+export function MasterPlanLines({ tone = 'dark', className = '', animate = false, style }: { tone?: Tone; className?: string; animate?: boolean; style?: CSSProperties }) {
   const stroke = tone === 'dark' ? '#D4AF6B' : '#0B1F3B';
   const base = tone === 'dark' ? 0.16 : 0.08;
+  const ref = usePauseOffscreen<SVGSVGElement>(animate);
   return (
-    <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden="true" focusable="false" fill="none">
+    <svg ref={ref} viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" className={className} style={style} aria-hidden="true" focusable="false" fill="none">
       {RINGS_A.map((d, i) => (
         <path key={`a${i}`} d={d} pathLength={1} stroke={i === 4 ? '#5EC8E5' : stroke} strokeOpacity={i === 4 ? base * 2.2 : base + (i % 3 === 0 ? 0.08 : 0)}
           strokeWidth={i % 3 === 0 ? 1.2 : 0.8} className={animate ? 'lc-draw' : undefined} style={animate ? ({ '--draw-delay': `${i * 90}ms` } as CSSProperties) : undefined} />
@@ -90,12 +104,13 @@ const PLAN: [number, number, number, number, 0 | 1 | 2][] = [
   [0, 3.3, 1, 2.7, 2], [1.15, 4, 2.85, 0.85, 0], [4.15, 4, 1.85, 2, 0], [1.15, 5, 1.3, 1, 0], [2.6, 5, 1.4, 1, 0],
 ];
 
-export function ParcelModules({ className = '', tone = 'dark', animate = false }: { className?: string; tone?: Tone; animate?: boolean }) {
+export function ParcelModules({ className = '', tone = 'dark', animate = false, style }: { className?: string; tone?: Tone; animate?: boolean; style?: CSSProperties }) {
   const id = useId().replace(/:/g, '');
   const s = 64, ox = 300, oy = 40;
   const fillA = tone === 'dark' ? 'rgba(255,255,255,0.035)' : 'rgba(11,31,59,0.03)';
+  const ref = usePauseOffscreen<SVGSVGElement>(animate);
   return (
-    <svg viewBox="0 0 600 440" className={className} aria-hidden="true" focusable="false">
+    <svg ref={ref} viewBox="0 0 600 440" className={className} style={style} aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={`pg${id}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#E9CC92" stopOpacity=".55" /><stop offset="1" stopColor="#B08742" stopOpacity=".18" /></linearGradient>
         <linearGradient id={`pc${id}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#A6E6F6" stopOpacity=".9" /><stop offset="1" stopColor="#1E86C8" stopOpacity=".55" /></linearGradient>

@@ -1,0 +1,410 @@
+{
+  "key": "guide-investor-reporting-pack",
+  "published": "2026-12-08",
+  "topic": "guides",
+  "cover": "investmentAnalytics",
+  "modules": [
+    "investment",
+    "analytics",
+    "finance"
+  ],
+  "related": [
+    "investment-feasibility-npv-irr",
+    "portfolio-reporting-multi-project",
+    "executive-dashboard-real-estate"
+  ],
+  "vi": {
+    "slug": "huong-dan-lap-bo-bao-cao-nha-dau-tu",
+    "title": "Hướng dẫn lập bộ báo cáo định kỳ cho nhà đầu tư dự án",
+    "description": "Hướng dẫn lập bộ báo cáo quý cho nhà đầu tư, đối tác, ngân hàng: cấu trúc sáu phần, chốt định nghĩa chỉ số, đối chiếu số liệu, so phương án đầu tư, phát hành.",
+    "category": "Hướng dẫn thực hành",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Nhà đầu tư góp vốn, đối tác liên doanh và ngân hàng cho vay dự án đều cần một thứ giống nhau: thông tin định kỳ, nhất quán và không có bất ngờ. Họ không cần mọi chi tiết vận hành, nhưng cần biết dự án đang bán thế nào so với kế hoạch, tiền về ra sao, tiến độ và pháp lý có vướng mắc gì, và hiệu quả đầu tư dự kiến còn bám phương án đã duyệt hay không. Một bộ báo cáo tốt xây dựng niềm tin; một bộ báo cáo mỗi quý một kiểu, số liệu lệch nhau giữa các trang, làm niềm tin đó mất đi rất nhanh."
+      },
+      {
+        "type": "p",
+        "text": "Hướng dẫn này đề xuất cấu trúc bộ báo cáo quý cho nhà đầu tư dự án bất động sản và quy trình năm bước để lập nó. Nội dung có thể điều chỉnh theo yêu cầu cụ thể trong hợp đồng hợp tác hoặc hợp đồng tín dụng."
+      },
+      {
+        "type": "h2",
+        "text": "Cấu trúc bộ báo cáo"
+      },
+      {
+        "type": "p",
+        "text": "Bộ báo cáo nên ngắn, thường mười đến mười lăm trang, giữ nguyên cấu trúc qua các kỳ để người đọc so sánh dễ dàng. Sáu phần cơ bản:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "investor-pack",
+          "kind": "matrix",
+          "title": "Cấu trúc bộ báo cáo nhà đầu tư theo quý",
+          "caption": "Mỗi phần gắn với một nguồn dữ liệu cụ thể; khi nguồn được chốt cùng ngày cắt số liệu, các phần trong bộ báo cáo khớp nhau.",
+          "alt": "Bảng sáu phần của bộ báo cáo nhà đầu tư: tóm tắt điều hành, bán hàng và kho căn, dòng tiền và công nợ, tiến độ và pháp lý, hiệu quả đầu tư, rủi ro, kèm chỉ số chính và nguồn dữ liệu.",
+          "corner": "Phần",
+          "columns": [
+            "Chỉ số chính",
+            "Nguồn dữ liệu"
+          ],
+          "rows": [
+            {
+              "label": "Tóm tắt điều hành",
+              "cells": [
+                "5–7 điểm chính, so kế hoạch",
+                "Tổng hợp từ các phần dưới"
+              ]
+            },
+            {
+              "label": "Bán hàng và kho căn",
+              "cells": [
+                "Doanh số ký, căn còn trống",
+                "Bảng hàng, hợp đồng"
+              ]
+            },
+            {
+              "label": "Dòng tiền và công nợ",
+              "cells": [
+                "Tiền thu, nợ quá hạn",
+                "Phiếu thu, tuổi nợ"
+              ]
+            },
+            {
+              "label": "Tiến độ và pháp lý",
+              "cells": [
+                "Mốc thi công, giấy tờ",
+                "Mốc tiến độ, hồ sơ pháp lý"
+              ]
+            },
+            {
+              "label": "Hiệu quả đầu tư",
+              "cells": [
+                "NPV, IRR so phương án",
+                "Phương án đầu tư đã duyệt"
+              ]
+            },
+            {
+              "label": "Rủi ro và hành động",
+              "cells": [
+                "Vấn đề, người phụ trách",
+                "Ban điều hành giải trình"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Phần tóm tắt điều hành viết cuối cùng nhưng đặt đầu tiên. Mỗi điểm nên có con số, so với kế hoạch và một câu giải thích. Nhà đầu tư bận rộn có thể chỉ đọc trang này."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 1: Chốt định nghĩa chỉ số và ngày cắt số liệu"
+      },
+      {
+        "type": "p",
+        "text": "Nguồn gốc phổ biến nhất của sai lệch trong báo cáo nhà đầu tư là cùng một tên gọi nhưng mỗi phòng tính một kiểu. Trước kỳ báo cáo đầu tiên, thống nhất bằng văn bản:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Doanh số ký tính trước hay sau thuế, có trừ giao dịch hủy trong kỳ hay không.",
+          "Tiền thu là tiền đã được xác nhận và phân bổ, không gồm khoản đang chờ đối chiếu.",
+          "Nợ quá hạn tính từ ngày nào sau hạn thanh toán, có bao gồm phạt chậm trả hay không.",
+          "Ngày cắt số liệu, thường là ngày cuối quý, và mọi phần đều lấy số tại ngày đó."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nhấn mạnh rằng doanh số ký và tiền thu không phải doanh thu kế toán. Nếu nhà đầu tư cần lợi nhuận theo chuẩn mực kế toán, số liệu đó phải lấy từ báo cáo tài chính đã khóa sổ."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 2: Thu thập và đối chiếu số liệu"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Hoàn tất xác nhận phiếu thu và phân bổ đến ngày cắt; chốt công nợ theo tuổi nợ.",
+          "Chụp trạng thái bảng hàng tại ngày cắt: số căn còn trống, đang giao dịch, đã ký hợp đồng.",
+          "Đối chiếu tổng tiền thu với kế toán và sao kê ngân hàng; ghi chú khoản chênh lệch.",
+          "Cập nhật mốc tiến độ thi công đã được xác nhận và tình trạng hồ sơ pháp lý sắp hết hạn.",
+          "Lưu toàn bộ tệp xuất dữ liệu làm bằng chứng cho kỳ báo cáo."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nếu dự án thuộc một công ty dự án riêng trong tập đoàn, chỉ lấy số liệu của đúng pháp nhân đó. Với nhà đầu tư tham gia nhiều dự án, nên trình bày từng dự án trên cùng mẫu rồi mới tổng hợp, để mỗi con số tổng đều truy được về dự án cụ thể."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 3: So với kế hoạch và phương án đầu tư"
+      },
+      {
+        "type": "p",
+        "text": "Nhà đầu tư đánh giá dự án dựa trên phương án đã được duyệt khi quyết định góp vốn hoặc cho vay. Báo cáo cần đặt số thực tế cạnh hai mốc so sánh: chỉ tiêu kỳ này và phương án đầu tư gốc."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Doanh số ký và số căn bán được so với chỉ tiêu quý, kèm phần trăm đạt.",
+          "Dòng tiền thực tế so với dòng tiền kế hoạch lũy kế; chênh lệch lớn cần giải thích nguyên nhân.",
+          "Cập nhật NPV, IRR và điểm hòa vốn theo giá bán và tốc độ bán thực tế, so với kịch bản cơ sở, lạc quan và bi quan của phương án gốc.",
+          "Phân tích độ nhạy giá bán và tốc độ bán giúp nhà đầu tư thấy dự án còn bao nhiêu dư địa."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Phương án gốc phải được giữ nguyên trạng tại thời điểm duyệt. Nếu con số phương án bị sửa lại mỗi quý, phép so sánh mất ý nghĩa."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 4 và 5: Giải trình, duyệt và phát hành"
+      },
+      {
+        "type": "p",
+        "text": "Phần rủi ro và hành động nên liệt kê thẳng thắn các vấn đề: phân khu bán chậm, nợ quá hạn tăng, hồ sơ pháp lý chờ cấp, nhà thầu chậm tiến độ. Mỗi vấn đề có người phụ trách và thời hạn xử lý, và được theo dõi lại ở kỳ sau."
+      },
+      {
+        "type": "p",
+        "text": "Trước khi phát hành, một người khác người lập, thường là giám đốc tài chính, rà soát số liệu và đối chiếu với bộ kỳ trước. Bộ báo cáo được lưu có phiên bản; khi gửi ra ngoài, dùng liên kết có thời hạn thay vì đính kèm tệp qua email để kiểm soát ai đã tải và đến khi nào."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ lập bộ báo cáo thế nào"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Bảng điều hành với các chỉ số kho căn, bán hàng, thu tiền, công nợ và bàn giao; lọc theo dự án, pháp nhân và kỳ; so với kỳ trước và so với kế hoạch.",
+          "Kế hoạch và chỉ tiêu có phiên bản, duyệt bốn mắt; dòng tiền kế hoạch so với thực tế; công nợ theo tuổi nợ.",
+          "Phân tích hiệu quả đầu tư theo kịch bản: NPV, IRR, MIRR, hoàn vốn, hòa vốn, vốn đỉnh, độ nhạy giá và tốc độ bán; ảnh chụp đóng băng khi phương án được duyệt.",
+          "Report Studio với bộ dữ liệu sẵn có, xuất Excel hoặc CSV có ghi nhật ký, lịch gửi email định kỳ.",
+          "Thư viện tài liệu có phiên bản, liên kết chia sẻ ra ngoài có thời hạn và giới hạn lượt tải."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "LandCore không quản lý quỹ hay danh sách nhà đầu tư góp vốn, không lập báo cáo tài chính và chưa có chỉ số biên lợi nhuận thực tế của dự án hay doanh thu ghi nhận theo bàn giao; các số liệu đó lấy từ báo cáo kế toán của doanh nghiệp."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Bộ báo cáo nhà đầu tư nên dài bao nhiêu?",
+        "a": "Thường mười đến mười lăm trang, với trang tóm tắt điều hành đặt đầu. Giữ cấu trúc ổn định qua các kỳ quan trọng hơn độ dài."
+      },
+      {
+        "q": "Có nên đưa doanh số ký vào báo cáo như doanh thu?",
+        "a": "Không. Cần ghi rõ doanh số ký là giá trị hợp đồng đã ký, khác doanh thu kế toán. Nếu nhà đầu tư cần lợi nhuận theo chuẩn mực, số liệu lấy từ báo cáo tài chính đã khóa sổ."
+      },
+      {
+        "q": "Vì sao phải giữ nguyên phương án đầu tư gốc?",
+        "a": "Vì đó là cơ sở nhà đầu tư dùng khi quyết định. So sánh với phương án đã bị sửa nhiều lần sẽ che mất mức chênh lệch thực tế."
+      },
+      {
+        "q": "LandCore có gửi báo cáo tự động cho nhà đầu tư không?",
+        "a": "Report Studio có lịch gửi email định kỳ cho báo cáo dữ liệu. Bộ báo cáo nhà đầu tư hoàn chỉnh vẫn cần người lập, người rà soát và phần giải trình của ban điều hành."
+      }
+    ]
+  },
+  "en": {
+    "slug": "guide-investor-reporting-pack",
+    "title": "Guide: building a periodic investor reporting pack",
+    "description": "A quarterly pack for investors, partners and lenders: six-part structure, agreed metric definitions, reconciliation, investment case comparison and release.",
+    "category": "Guides",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Equity investors, joint-venture partners and project lenders all need the same thing: regular, consistent information with no surprises. They do not need every operational detail, but they want to know how sales compare with plan, how cash is coming in, whether progress or legal issues have emerged, and whether expected returns still track the approved investment case. A good pack builds trust; a pack that changes shape every quarter, with figures that disagree between pages, erodes it quickly."
+      },
+      {
+        "type": "p",
+        "text": "This guide proposes a quarterly investor pack structure for real estate projects and a five-step process to prepare it. Adapt it to the specific requirements in your partnership or loan agreements."
+      },
+      {
+        "type": "h2",
+        "text": "Pack structure"
+      },
+      {
+        "type": "p",
+        "text": "Keep the pack short, typically ten to fifteen pages, with the same structure every period so readers can compare easily. Six core sections:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "investor-pack",
+          "kind": "matrix",
+          "title": "Structure of a quarterly investor reporting pack",
+          "caption": "Each section is tied to a specific data source; when all sources share the same cut-off date, the sections of the pack agree with each other.",
+          "alt": "Table of the six sections of an investor pack: executive summary, sales and inventory, cash and receivables, progress and legal, investment returns, risks, with key metrics and data sources.",
+          "corner": "Section",
+          "columns": [
+            "Key metrics",
+            "Data source"
+          ],
+          "rows": [
+            {
+              "label": "Executive summary",
+              "cells": [
+                "5–7 key points vs plan",
+                "Drawn from sections below"
+              ]
+            },
+            {
+              "label": "Sales and inventory",
+              "cells": [
+                "Contracted sales, unsold units",
+                "Inventory, contracts"
+              ]
+            },
+            {
+              "label": "Cash and receivables",
+              "cells": [
+                "Cash in, overdue amounts",
+                "Receipts, ageing"
+              ]
+            },
+            {
+              "label": "Progress and legal",
+              "cells": [
+                "Construction, permits",
+                "Milestones, legal documents"
+              ]
+            },
+            {
+              "label": "Investment returns",
+              "cells": [
+                "NPV, IRR vs approved case",
+                "Approved investment case"
+              ]
+            },
+            {
+              "label": "Risks and actions",
+              "cells": [
+                "Issues, owners",
+                "Management commentary"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Write the executive summary last but place it first. Each point should carry a figure, a comparison with plan and one sentence of explanation. Busy investors may read only this page."
+      },
+      {
+        "type": "h2",
+        "text": "Step 1: agree metric definitions and the cut-off date"
+      },
+      {
+        "type": "p",
+        "text": "The most common source of discrepancies is one name calculated differently by each department. Before the first period, agree in writing:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Whether contracted sales are before or after tax, and whether cancellations in the period are deducted.",
+          "Cash collected means confirmed and allocated receipts, excluding items awaiting reconciliation.",
+          "From which day after the due date an amount counts as overdue, and whether penalties are included.",
+          "The cut-off date, usually quarter end, used by every section."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Stress that contracted sales and cash collected are not accounting revenue. If investors need profit under accounting standards, it must come from closed financial statements."
+      },
+      {
+        "type": "h2",
+        "text": "Step 2: collect and reconcile data"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Finish confirming and allocating receipts up to the cut-off; freeze receivables ageing.",
+          "Snapshot inventory at the cut-off: available, in process and contracted units.",
+          "Reconcile total cash collected with accounting and bank statements; note any differences.",
+          "Update confirmed construction milestones and legal documents nearing expiry.",
+          "Keep all data exports as evidence for the period."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If the project sits in its own project company within a group, use only that entity’s data. For investors in several projects, present each project on the same template before aggregating, so every total traces back to a specific project."
+      },
+      {
+        "type": "h2",
+        "text": "Step 3: compare with plan and the investment case"
+      },
+      {
+        "type": "p",
+        "text": "Investors judge the project against the case approved when they committed capital or credit. Put actuals beside two benchmarks: this period’s targets and the original investment case."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Contracted sales and units sold against quarterly targets, with percentage achieved.",
+          "Actual versus planned cumulative cash flow; large gaps need an explanation.",
+          "Updated NPV, IRR and break-even using actual prices and sales pace, against the base, upside and downside scenarios of the original case.",
+          "Price and sales-pace sensitivity shows investors how much headroom remains."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The original case must stay frozen as approved. If its figures are revised every quarter, the comparison loses meaning."
+      },
+      {
+        "type": "h2",
+        "text": "Steps 4 and 5: commentary, review and release"
+      },
+      {
+        "type": "p",
+        "text": "The risks section should list issues candidly: a slow-selling zone, rising overdue balances, permits pending, a contractor behind schedule. Each has an owner and a deadline and is followed up next period."
+      },
+      {
+        "type": "p",
+        "text": "Before release, someone other than the preparer, usually the CFO, reviews the figures and compares them with the previous pack. Keep the pack versioned; when sending externally, use an expiring link rather than an email attachment so you control who downloaded it and until when."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore helps build the pack"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "An executive dashboard with inventory, sales, collection, receivables and handover metrics, filtered by project, entity and period, compared with the prior period and plan.",
+          "Versioned plans and targets with four-eyes approval; planned versus actual cash flow; receivables ageing.",
+          "Scenario-based investment analytics: NPV, IRR, MIRR, payback, break-even, peak funding, price and pace sensitivity; a frozen snapshot when the case is approved.",
+          "Report Studio with ready datasets, logged Excel or CSV export and scheduled email delivery.",
+          "A versioned document library with expiring external share links and download limits."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "LandCore does not manage funds or investor registers, does not produce financial statements, and does not yet provide actual project margin or revenue recognised at handover; those figures come from the company’s accounting reports."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long should an investor pack be?",
+        "a": "Usually ten to fifteen pages, with the executive summary first. A stable structure across periods matters more than length."
+      },
+      {
+        "q": "Can contracted sales be presented as revenue?",
+        "a": "No. State clearly that contracted sales are the value of signed contracts, not accounting revenue. If investors need profit under accounting standards, use closed financial statements."
+      },
+      {
+        "q": "Why keep the original investment case frozen?",
+        "a": "Because it is the basis investors used to decide. Comparing against a case revised many times hides the real variance."
+      },
+      {
+        "q": "Can LandCore send reports to investors automatically?",
+        "a": "Report Studio can email data reports on a schedule. A complete investor pack still needs a preparer, a reviewer and management commentary."
+      }
+    ]
+  }
+}

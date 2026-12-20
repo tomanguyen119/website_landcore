@@ -1,0 +1,363 @@
+{
+ "key": "total-cost-of-ownership-erp",
+ "published": "2026-10-01",
+ "topic": "real-estate-technology",
+ "cover": "cashFlow",
+ "modules": [
+  "administration",
+  "operations",
+  "finance"
+ ],
+ "related": [
+  "choosing-real-estate-software",
+  "real-estate-erp-vs-spreadsheets",
+  "vendor-selection-rfp-real-estate-software"
+ ],
+ "vi": {
+  "slug": "tong-chi-phi-so-huu-tco-erp-bat-dong-san",
+  "title": "Tổng chi phí sở hữu (TCO) ERP bất động sản: khung tính đầy đủ",
+  "description": "Khung tính tổng chi phí sở hữu ERP bất động sản: chi phí một lần, định kỳ, nội bộ, rủi ro, rút lui; công thức nhiều năm, chiết khấu, so sánh đám mây và tại chỗ.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 6,
+  "body": [
+   {
+    "type": "p",
+    "text": "Khi so sánh các phương án phần mềm quản trị, con số đầu tiên ban điều hành nhìn thấy thường là giá bản quyền hoặc phí thuê bao hằng năm. Đó lại là con số dễ gây hiểu lầm nhất. Một phương án có phí thuê bao thấp có thể tốn kém hơn nhiều khi cộng chi phí triển khai, máy chủ, nhân sự vận hành và thời gian của chính đội ngũ doanh nghiệp trong năm năm."
+   },
+   {
+    "type": "p",
+    "text": "Tổng chi phí sở hữu (TCO – Total Cost of Ownership) là cách nhìn đầy đủ: mọi khoản tiền và nguồn lực doanh nghiệp bỏ ra để có, dùng và cuối cùng thay thế một hệ thống trong một khoảng thời gian xác định. Bài viết này đưa ra khung các hạng mục, công thức và cách so sánh, không kèm con số mẫu, vì chi phí phụ thuộc quy mô và lựa chọn của từng doanh nghiệp."
+   },
+   {
+    "type": "h2",
+    "text": "Bốn nhóm chi phí"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "tco-categories",
+     "kind": "tree",
+     "title": "Các nhóm chi phí trong TCO của một hệ thống ERP",
+     "caption": "Chi phí nội bộ và chi phí rút lui thường bị bỏ sót nhất, dù có thể chiếm tỷ trọng đáng kể trong tổng chi phí nhiều năm.",
+     "alt": "Sơ đồ cây bốn nhóm chi phí TCO: một lần, định kỳ, nội bộ và rủi ro hoặc rút lui, mỗi nhóm có các hạng mục ví dụ.",
+     "root": "Tổng chi phí sở hữu",
+     "children": [
+      {
+       "label": "Chi phí một lần",
+       "children": [
+        "Triển khai, cấu hình",
+        "Chuyển đổi dữ liệu",
+        "Tích hợp",
+        "Đào tạo ban đầu"
+       ]
+      },
+      {
+       "label": "Chi phí định kỳ",
+       "children": [
+        "Bản quyền hoặc thuê bao",
+        "Hạ tầng, máy chủ",
+        "Hỗ trợ, bảo trì",
+        "Dịch vụ bên thứ ba"
+       ]
+      },
+      {
+       "label": "Chi phí nội bộ",
+       "children": [
+        "Thời gian đội dự án",
+        "Quản trị hệ thống",
+        "Đào tạo người mới",
+        "Chạy song song"
+       ]
+      },
+      {
+       "label": "Rủi ro và rút lui",
+       "children": [
+        "Nâng cấp, tùy biến lại",
+        "Sự cố, gián đoạn",
+        "Xuất dữ liệu khi đổi",
+        "Phụ thuộc nhân sự"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Chi phí một lần"
+   },
+   {
+    "type": "p",
+    "text": "Gồm dịch vụ triển khai và cấu hình, chuyển đổi dữ liệu (làm sạch, nhập thử, đối chiếu), xây dựng tích hợp với website, phần mềm kế toán, và đào tạo ban đầu. Chi phí chuyển đổi dữ liệu hay bị đánh giá thấp vì khối lượng làm sạch chỉ lộ ra khi bắt đầu làm."
+   },
+   {
+    "type": "h3",
+    "text": "Chi phí định kỳ"
+   },
+   {
+    "type": "p",
+    "text": "Bản quyền hoặc thuê bao theo người dùng, pháp nhân hay gói; hạ tầng máy chủ, lưu trữ, sao lưu ngoài, chứng chỉ; hỗ trợ và bảo trì; dịch vụ bên thứ ba như tin nhắn SMS, Zalo, dịch vụ AI tính theo lượng dùng, kiểm thử xâm nhập định kỳ."
+   },
+   {
+    "type": "h3",
+    "text": "Chi phí nội bộ"
+   },
+   {
+    "type": "p",
+    "text": "Thời gian của nhân sự doanh nghiệp là chi phí thật, dù không có hóa đơn: đội dự án nội bộ trong giai đoạn triển khai, người dùng chủ chốt tham gia thiết kế quy tắc, quản trị hệ thống sau chạy thật, đào tạo nhân viên mới, và giai đoạn chạy song song với cách làm cũ."
+   },
+   {
+    "type": "h3",
+    "text": "Rủi ro và rút lui"
+   },
+   {
+    "type": "p",
+    "text": "Chi phí nâng cấp phiên bản, đặc biệt khi có tùy biến riêng phải làm lại; chi phí của sự cố và gián đoạn; chi phí xuất dữ liệu và chuyển sang hệ thống khác khi kết thúc hợp đồng; rủi ro phụ thuộc vào một vài người hiểu hệ thống."
+   },
+   {
+    "type": "h2",
+    "text": "Công thức tính"
+   },
+   {
+    "type": "p",
+    "text": "Chọn một kỳ đánh giá cố định, thường từ ba đến năm năm, và áp dụng cho mọi phương án. Ở dạng đơn giản:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "TCO = chi phí một lần + tổng các năm (chi phí định kỳ + chi phí nội bộ) + chi phí rút lui dự kiến.",
+     "Chi phí nội bộ = số giờ ước tính × đơn giá giờ công bình quân của từng nhóm nhân sự.",
+     "Khi các phương án có dòng chi phí phân bố khác nhau theo thời gian, quy về giá trị hiện tại: PV = tổng (chi phí năm t ÷ (1 + r) mũ t), với r là tỷ lệ chiết khấu doanh nghiệp dùng cho quyết định đầu tư.",
+     "Chi phí trên mỗi người dùng mỗi năm = TCO ÷ (số người dùng bình quân × số năm), hữu ích để so sánh nhưng không nên là tiêu chí duy nhất."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Với mỗi hạng mục, ghi rõ giả định: số người dùng mỗi năm, số dự án, số pháp nhân, mức tăng giá dự kiến. Giả định minh bạch quan trọng hơn con số chính xác, vì nó cho phép người duyệt kiểm tra và điều chỉnh."
+   },
+   {
+    "type": "h2",
+    "text": "Cấu trúc bảng tính TCO nên có"
+   },
+   {
+    "type": "p",
+    "text": "Một bảng tính TCO dễ duyệt thường gồm ba phần. Phần giả định liệt kê số người dùng, số pháp nhân, số dự án theo từng năm, đơn giá giờ công theo nhóm nhân sự, tỷ lệ chiết khấu và mức tăng giá dự kiến. Phần chi phí là một bảng với mỗi hạng mục một dòng, mỗi năm một cột, kèm cột nguồn số liệu: báo giá nhà cung cấp, báo giá hạ tầng hay ước tính nội bộ. Phần kết quả tổng hợp TCO danh nghĩa, giá trị hiện tại và chi phí trên mỗi người dùng mỗi năm cho từng phương án."
+   },
+   {
+    "type": "p",
+    "text": "Giữ cùng một cấu trúc cho mọi phương án để so sánh công bằng. Khi nhà cung cấp không báo một hạng mục, đừng để trống: ghi ước tính nội bộ và đánh dấu để hỏi lại. Ô trống trong bảng TCO thường được hiểu là bằng không, và đó là cách các chi phí ẩn lọt qua vòng duyệt."
+   },
+   {
+    "type": "h2",
+    "text": "So sánh triển khai đám mây và tại chỗ"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Đám mây do nhà cung cấp vận hành: chi phí định kỳ cao hơn nhưng ít chi phí hạ tầng và nhân sự vận hành nội bộ.",
+     "Máy chủ đám mây do doanh nghiệp thuê và tự vận hành: chi phí hạ tầng linh hoạt, nhưng cần người vá lỗi, giám sát, sao lưu và diễn tập khôi phục.",
+     "Tại chỗ: đầu tư phần cứng, phòng máy, điện, mạng; phù hợp khi có yêu cầu đặt dữ liệu nội bộ hoặc đã có đội hạ tầng.",
+     "Dù chọn mô hình nào, chi phí sao lưu ngoài, chứng chỉ, giám sát và kiểm thử bảo mật vẫn phải có trong bảng tính."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Những sai lầm khi lập TCO"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "So sánh giá bản quyền năm đầu thay vì tổng nhiều năm.",
+     "Bỏ qua thời gian nhân sự nội bộ vì “đằng nào cũng trả lương”.",
+     "Không tính chi phí chạy song song và năng suất giảm trong tháng đầu sau chạy thật.",
+     "Không hỏi chi phí khi tăng người dùng, thêm pháp nhân hoặc dự án.",
+     "Bỏ qua chi phí rút lui và định dạng xuất dữ liệu."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ lập TCO như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Báo giá tách theo hạng mục để doanh nghiệp đưa vào khung TCO, thay vì một con số tổng.",
+     "Nhiều lựa chọn triển khai: máy chủ đám mây hoặc tại chỗ bằng Docker, hoặc Windows Server với IIS và SQL Server từ bản 2014, giúp tận dụng hạ tầng sẵn có.",
+     "Runbook vận hành mô tả việc sao lưu, giám sát, vá lỗi, xoay khóa để ước lượng thời gian quản trị hệ thống.",
+     "Quy tắc nghiệp vụ, công thức, quy trình phê duyệt cấu hình được không cần lập trình, giảm chi phí tùy biến và chi phí làm lại khi nâng cấp.",
+     "Ngân sách AI theo tháng và theo dõi chi phí theo tác tử, người dùng, pháp nhân, giúp kiểm soát chi phí dịch vụ AI tính theo lượng dùng."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Nên tính TCO cho bao nhiêu năm?",
+    "a": "Thường từ ba đến năm năm, đủ để bao gồm chi phí triển khai ban đầu và ít nhất một chu kỳ nâng cấp. Dùng cùng một kỳ cho mọi phương án."
+   },
+   {
+    "q": "Có cần chiết khấu dòng chi phí không?",
+    "a": "Nên làm khi các phương án có cấu trúc chi phí khác nhau, ví dụ một bên trả nhiều năm đầu, một bên trả đều hằng năm. Dùng tỷ lệ chiết khấu doanh nghiệp đang áp dụng cho quyết định đầu tư."
+   },
+   {
+    "q": "Làm sao ước lượng chi phí nội bộ khi chưa triển khai?",
+    "a": "Ước lượng theo vai trò và giai đoạn: số người, số giờ mỗi tuần, số tuần; đối chiếu với kế hoạch triển khai nhà cung cấp đề xuất và điều chỉnh sau giai đoạn khảo sát."
+   }
+  ]
+ },
+ "en": {
+  "slug": "total-cost-of-ownership-real-estate-erp",
+  "title": "Total cost of ownership of a real estate ERP: a full framework",
+  "description": "A total cost of ownership framework for a real estate ERP: one-off, recurring, internal, risk and exit costs, multi-year formulas, discounting and deployment.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "When management compares software options, the first figure it sees is usually the licence price or annual subscription. It is also the most misleading. An option with a low subscription can cost far more once implementation, servers, operations staff and your own team's time over five years are added."
+   },
+   {
+    "type": "p",
+    "text": "Total cost of ownership (TCO) is the full view: all the money and resources spent to acquire, use and eventually replace a system over a defined period. This article provides categories, formulas and a comparison method without sample figures, because costs depend on each company's scale and choices."
+   },
+   {
+    "type": "h2",
+    "text": "Four cost groups"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "tco-categories",
+     "kind": "tree",
+     "title": "Cost groups in the TCO of an ERP system",
+     "caption": "Internal and exit costs are the most often missed, even though they can be a significant share of multi-year cost.",
+     "alt": "Tree of four TCO cost groups: one-off, recurring, internal and risk or exit, each with example items.",
+     "root": "Total cost of ownership",
+     "children": [
+      {
+       "label": "One-off costs",
+       "children": [
+        "Implementation, configuration",
+        "Data migration",
+        "Integrations",
+        "Initial training"
+       ]
+      },
+      {
+       "label": "Recurring costs",
+       "children": [
+        "Licence or subscription",
+        "Infrastructure, servers",
+        "Support, maintenance",
+        "Third-party services"
+       ]
+      },
+      {
+       "label": "Internal costs",
+       "children": [
+        "Project team time",
+        "System administration",
+        "Training new staff",
+        "Parallel running"
+       ]
+      },
+      {
+       "label": "Risk and exit",
+       "children": [
+        "Upgrades, redoing custom work",
+        "Incidents, downtime",
+        "Data export on switching",
+        "Key-person dependency"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "One-off costs cover implementation and configuration, data migration (cleansing, trial loads, reconciliation), integrations with the website or accounting software and initial training; migration is usually underestimated because the cleansing effort only shows once work starts. Recurring costs include licences or subscriptions, servers, storage, offsite backup and certificates, support, and usage-based third-party services such as SMS, Zalo, AI and periodic penetration tests. Internal costs are real even without an invoice: the internal project team, key users designing rules, ongoing administration, onboarding new staff and parallel running. Risk and exit costs include upgrades that force custom work to be redone, incidents, exporting data and moving to another system at the end, and dependence on a few people who understand the system."
+   },
+   {
+    "type": "h2",
+    "text": "The formula"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Pick a fixed evaluation period, usually three to five years, for every option.",
+     "TCO = one-off costs + sum over the years of (recurring + internal costs) + expected exit cost.",
+     "Internal cost = estimated hours × average hourly cost of each staff group.",
+     "Where options spread costs differently over time, use present value: PV = sum of (cost in year t ÷ (1 + r) to the power t), with r the discount rate your company uses for investment decisions.",
+     "Cost per user per year = TCO ÷ (average users × years): useful for comparison, never the only criterion."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Write down every assumption: users per year, projects, legal entities, expected price increases. Transparent assumptions matter more than precise numbers because they let reviewers check and adjust."
+   },
+   {
+    "type": "h2",
+    "text": "Structure of a TCO workbook"
+   },
+   {
+    "type": "p",
+    "text": "A reviewable workbook has three parts. Assumptions list users, legal entities and projects per year, hourly costs by staff group, the discount rate and expected price increases. Costs form a table with one row per item, one column per year and a source column: vendor quote, infrastructure quote or internal estimate. Results show nominal TCO, present value and cost per user per year for each option. Use the same structure for every option, and never leave an item blank when a vendor does not quote it: enter an internal estimate and flag it, because a blank cell is read as zero and that is how hidden costs slip through."
+   },
+   {
+    "type": "h2",
+    "text": "Cloud versus on-premises"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Vendor-operated cloud: higher recurring fees, little internal infrastructure and operations cost.",
+     "Cloud servers rented and run by you: flexible infrastructure cost, but someone must patch, monitor, back up and rehearse restores.",
+     "On-premises: hardware, server room, power and network; suits data residency requirements or an existing infrastructure team.",
+     "In every model, offsite backup, certificates, monitoring and security testing belong in the spreadsheet."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Common TCO mistakes"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Comparing first-year licence prices instead of multi-year totals.",
+     "Ignoring internal staff time because “we pay salaries anyway”.",
+     "Leaving out parallel running and the productivity dip after go-live.",
+     "Not asking what more users, entities or projects will cost.",
+     "Ignoring exit cost and data export formats."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore helps with TCO"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Quotes broken down by category so you can drop them into your TCO framework.",
+     "Deployment choices: cloud or on-premises with Docker, or Windows Server with IIS and SQL Server 2014 or later, to reuse existing infrastructure.",
+     "An operations runbook covering backup, monitoring, patching and key rotation, to estimate administration effort.",
+     "Business rules, formulas and approval workflows configured without programming, reducing customisation and rework at upgrades.",
+     "A monthly AI budget and cost tracking by agent, user and legal entity to keep usage-based AI costs under control."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Over how many years should we calculate TCO?",
+    "a": "Usually three to five, enough to include implementation and at least one upgrade cycle. Use the same period for every option."
+   },
+   {
+    "q": "Should we discount the cost stream?",
+    "a": "Yes, when options have different cost profiles, such as heavy early payments versus even annual fees. Use the discount rate your company applies to investment decisions."
+   },
+   {
+    "q": "How do we estimate internal cost before implementing?",
+    "a": "By role and phase: people, hours per week, weeks. Compare with the vendor's proposed plan and refine after the discovery phase."
+   }
+  ]
+ }
+}

@@ -1,0 +1,393 @@
+{
+ "key": "guide-configuring-approval-chains",
+ "published": "2026-11-26",
+ "topic": "guides",
+ "cover": "workflows",
+ "modules": [
+  "documents",
+  "administration"
+ ],
+ "related": [
+  "approval-workflow-design",
+  "delegation-of-authority",
+  "signing-authority-two-person"
+ ],
+ "vi": {
+  "slug": "huong-dan-cau-hinh-chuoi-phe-duyet",
+  "title": "Hướng dẫn cấu hình chuỗi phê duyệt trên hệ thống từng bước",
+  "description": "Cách cấu hình chuỗi phê duyệt: lập ma trận thẩm quyền, định nghĩa quy trình theo loại chứng từ và giá trị, thêm bước, SLA, ủy quyền và kiểm thử trước khi dùng.",
+  "category": "Hướng dẫn thực hành",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Thiết kế quy trình phê duyệt là việc của ban điều hành: ai có thẩm quyền với loại quyết định nào, ở ngưỡng giá trị nào. Cấu hình quy trình là việc biến những quyết định đó thành thiết lập chạy được trên hệ thống mà không để lại lỗ hổng: không có chứng từ nào rơi vào chuỗi sai, không có bước nào thiếu người duyệt, và không ai tự duyệt hồ sơ của chính mình."
+   },
+   {
+    "type": "p",
+    "text": "Hướng dẫn này dành cho quản trị viên hệ thống và người phụ trách kiểm soát nội bộ. Bài giả định doanh nghiệp đã có quy chế phân cấp thẩm quyền; nếu chưa, hãy đọc bài về thiết kế quy trình phê duyệt trước."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "approval-chain-config",
+     "kind": "tree",
+     "title": "Các thành phần của một chuỗi phê duyệt",
+     "caption": "Mỗi định nghĩa quy trình gồm phạm vi áp dụng, các bước duyệt và cơ chế vận hành; kiểm soát bốn mắt được hệ thống áp dụng cho mọi chuỗi.",
+     "alt": "Sơ đồ cây định nghĩa quy trình phê duyệt gồm bốn nhánh: phạm vi áp dụng, bước duyệt, vận hành và kiểm soát, mỗi nhánh liệt kê các thiết lập tương ứng.",
+     "root": "Định nghĩa quy trình",
+     "children": [
+      {
+       "label": "Phạm vi áp dụng",
+       "children": [
+        "Loại chứng từ",
+        "Biến thể",
+        "Pháp nhân",
+        "Khoảng giá trị"
+       ]
+      },
+      {
+       "label": "Bước duyệt",
+       "children": [
+        "Loại người duyệt",
+        "Một người hoặc tất cả",
+        "SLA tính bằng giờ"
+       ]
+      },
+      {
+       "label": "Vận hành",
+       "children": [
+        "Ủy quyền khi vắng mặt",
+        "Chuyển người duyệt khi kẹt",
+        "Nhắc việc quá hạn"
+       ]
+      },
+      {
+       "label": "Kiểm soát",
+       "children": [
+        "Không tự duyệt",
+        "Xác thực lại",
+        "Lịch sử phê duyệt"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Bước 1: Chuyển quy chế thành ma trận cấu hình"
+   },
+   {
+    "type": "p",
+    "text": "Trước khi mở màn hình cấu hình, lập một bảng tính với mỗi dòng là một chuỗi cần tạo. Bảng này là tài liệu đối chiếu khi cấu hình và khi kiểm thử."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Loại chứng từ: bảng giá, chính sách bán hàng, chiết khấu báo giá, ngân sách, đề nghị mua, đề nghị thanh toán, hủy giao dịch và các loại khác hệ thống hỗ trợ.",
+     "Biến thể nếu có, ví dụ mở hoặc đóng cổng bán hàng, hay các cấp thẩm quyền chiết khấu.",
+     "Pháp nhân áp dụng: một chuỗi chung hay mỗi công ty dự án một chuỗi riêng.",
+     "Khoảng giá trị: ngưỡng tối thiểu và tối đa nếu chuỗi thay đổi theo số tiền.",
+     "Các bước theo thứ tự, loại người duyệt ở mỗi bước, cách duyệt và SLA."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Kiểm tra bảng này để bảo đảm các khoảng giá trị liền nhau, không chồng lấn và không để hở. Một khoản tiền nằm đúng ở ngưỡng phải rơi vào đúng một chuỗi."
+   },
+   {
+    "type": "p",
+    "text": "Riêng chiết khấu báo giá, các cấp thẩm quyền theo tỷ lệ chiết khấu được khai báo trong quy tắc nghiệp vụ, và mỗi cấp là một biến thể của quy trình duyệt chiết khấu. Vì vậy cần thống nhất bảng cấp chiết khấu với người quản trị quy tắc trước, rồi mới khai báo ai duyệt ở từng cấp."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 2: Chuẩn bị dữ liệu tổ chức"
+   },
+   {
+    "type": "p",
+    "text": "Chuỗi phê duyệt dựa vào dữ liệu tổ chức. Nếu dữ liệu này thiếu, chuỗi đúng trên giấy vẫn kẹt khi chạy."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Vai trò dùng làm người duyệt đã tồn tại và đã được gán cho ít nhất hai người, để có người thay khi vắng.",
+     "Mỗi nhân viên có hồ sơ với phòng ban và quản lý trực tiếp, nếu chuỗi dùng người duyệt là trưởng phòng hoặc quản lý trực tiếp của người trình.",
+     "Mỗi phòng ban có trưởng phòng được khai báo."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Nên rà lại dữ liệu này mỗi khi có thay đổi nhân sự lớn như tái cơ cấu phòng ban hay bổ nhiệm mới. Một trưởng phòng đã nghỉ việc nhưng vẫn được khai báo là trưởng phòng sẽ làm mọi hồ sơ của phòng đó dừng ở bước đầu tiên mà không ai nhận ra cho đến khi quá hạn."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 3: Định nghĩa quy trình trên hệ thống"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Mở Quy trình phê duyệt, bấm Định nghĩa quy trình mới.",
+     "Chọn loại chứng từ, nhập mã và tên, chọn biến thể, mức ưu tiên và phạm vi áp dụng theo bảng đã lập.",
+     "Bấm Thêm bước cho từng bước. Chọn loại người duyệt: theo vai trò, một người cụ thể, quản trị doanh nghiệp, trưởng phòng của người trình hoặc quản lý trực tiếp của người trình.",
+     "Chọn cách duyệt: chỉ cần một người trong nhóm duyệt, hoặc tất cả mọi người trong nhóm phải duyệt. Nhập SLA tính bằng giờ.",
+     "Bấm Lưu. Mỗi lần lưu tạo một phiên bản mới của định nghĩa, nên mọi thay đổi chuỗi đều có dấu vết: ai sửa, sửa khi nào, trước và sau ra sao."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Chọn loại người duyệt nào"
+   },
+   {
+    "type": "p",
+    "text": "Ưu tiên người duyệt theo vai trò hoặc theo quan hệ tổ chức. Chỉ dùng người cụ thể khi thẩm quyền thực sự gắn với một cá nhân, vì khi người đó nghỉ việc, mọi chuỗi có tên họ phải được sửa. Mức ưu tiên dùng khi nhiều định nghĩa cùng khớp một hồ sơ: định nghĩa có ưu tiên cao hơn được chọn."
+   },
+   {
+    "type": "p",
+    "text": "Về SLA, hãy đặt con số phản ánh thực tế làm việc của người duyệt, không phải con số mong muốn. SLA quá ngắn khiến mọi hồ sơ đều hiện nhãn quá hạn và nhãn này mất ý nghĩa; SLA quá dài khiến hồ sơ kẹt mà không ai được nhắc."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 4: Thiết lập ủy quyền và xử lý khi kẹt"
+   },
+   {
+    "type": "p",
+    "text": "Một chuỗi phê duyệt tốt vẫn kẹt khi người duyệt đi công tác hoặc nghỉ phép. Có hai cơ chế để xử lý, và nên hướng dẫn cho người duyệt ngay khi chuỗi được bật."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Ủy quyền duyệt: người duyệt tự tạo ủy quyền cho đồng nghiệp theo loại chứng từ hoặc mọi loại, trong khoảng ngày, kèm lý do. Chỉ việc duyệt mới phát sinh được chuyển, và chỉ khi người nhận cũng có quyền duyệt loại chứng từ đó.",
+     "Chuyển người duyệt: khi một hồ sơ đã kẹt, quản trị viên mở lịch sử phê duyệt của chứng từ và chuyển cho người khác, bắt buộc nhập lý do. Quản trị viên không tự nhận việc duyệt."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Bước 5: Kiểm thử trước khi bật cho người dùng"
+   },
+   {
+    "type": "p",
+    "text": "Với mỗi chuỗi, tạo hồ sơ thử ở môi trường thử nghiệm hoặc với dữ liệu mẫu và đi hết các nhánh."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Hồ sơ có giá trị ở hai đầu ngưỡng và ngay tại ngưỡng, để kiểm tra rơi đúng chuỗi.",
+     "Người trình đồng thời có vai trò người duyệt, để xác nhận hệ thống không cho tự duyệt.",
+     "Từ chối và trả lại để sửa, bắt buộc nhập ý kiến, rồi trình lại.",
+     "Hồ sơ quá SLA hiện nhãn quá hạn và người duyệt nhận được nhắc việc.",
+     "Ủy quyền và chuyển người duyệt hoạt động như mô tả ở bước 4."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Khi thay đổi quy chế, đừng sửa thẳng chuỗi đang dùng mà không kiểm thử lại. Định nghĩa cũ không còn dùng thì bấm Ngừng dùng để không còn hồ sơ mới rơi vào đó."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ cấu hình phê duyệt như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Quy trình phê duyệt dùng chung cho nhiều loại chứng từ, theo biến thể, pháp nhân và khoảng giá trị, lưu thành phiên bản.",
+     "Người duyệt theo vai trò, người cụ thể, quản trị doanh nghiệp, trưởng phòng hoặc quản lý trực tiếp của người trình; duyệt một người hoặc tất cả; SLA theo giờ.",
+     "Ủy quyền theo loại chứng từ và thời gian, chuyển người duyệt có lý do, nhắc việc quá hạn.",
+     "Người trình không bao giờ duyệt bước của mình; thao tác quan trọng yêu cầu xác thực lại; lịch sử phê duyệt lưu trên chứng từ."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Mỗi loại chứng từ có thể có nhiều chuỗi phê duyệt không?",
+    "a": "Có. Một loại chứng từ có thể có nhiều định nghĩa theo biến thể, pháp nhân hoặc khoảng giá trị. Mức ưu tiên quyết định định nghĩa nào được chọn khi nhiều định nghĩa cùng khớp."
+   },
+   {
+    "q": "Sửa chuỗi phê duyệt khi đang có hồ sơ chờ duyệt thì nên làm thế nào?",
+    "a": "Mỗi lần lưu tạo phiên bản mới của định nghĩa. Trước một thay đổi lớn, nên rà danh sách hồ sơ đang chờ trong Hộp duyệt, thông báo cho người duyệt và kiểm thử lại chuỗi mới."
+   },
+   {
+    "q": "Có nên dùng người duyệt là một người cụ thể?",
+    "a": "Chỉ khi thẩm quyền gắn với cá nhân. Người duyệt theo vai trò hoặc quan hệ tổ chức dễ duy trì hơn khi nhân sự thay đổi."
+   },
+   {
+    "q": "Quản trị viên có thể duyệt thay khi người duyệt vắng không?",
+    "a": "Không. Quản trị viên chỉ chuyển hồ sơ sang người duyệt khác kèm lý do; việc duyệt luôn do người có thẩm quyền thực hiện."
+   }
+  ]
+ },
+ "en": {
+  "slug": "guide-configuring-approval-chains",
+  "title": "Guide: configuring approval chains step by step",
+  "description": "How to configure approval chains: build an authority matrix, define workflows by document type and amount, add steps, SLAs and delegation, then test them.",
+  "category": "Guides",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Designing approvals is management's job: who has authority over which decisions, at which thresholds. Configuring them means turning those decisions into settings that run without gaps: no document falls into the wrong chain, no step lacks an approver and no one approves their own submission."
+   },
+   {
+    "type": "p",
+    "text": "This guide is for system administrators and internal control owners. It assumes a delegation of authority policy exists; if not, read the article on approval workflow design first."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "approval-chain-config",
+     "kind": "tree",
+     "title": "The building blocks of an approval chain",
+     "caption": "Each workflow definition has a scope, approval steps and operating mechanisms; four-eyes controls are enforced by the system on every chain.",
+     "alt": "Tree of a workflow definition with four branches: scope, approval steps, operations and controls, each listing the related settings.",
+     "root": "Workflow definition",
+     "children": [
+      {
+       "label": "Scope",
+       "children": [
+        "Document type",
+        "Variant",
+        "Legal entity",
+        "Amount range"
+       ]
+      },
+      {
+       "label": "Approval steps",
+       "children": [
+        "Approver type",
+        "Any one or all",
+        "SLA in hours"
+       ]
+      },
+      {
+       "label": "Operations",
+       "children": [
+        "Delegation when away",
+        "Reassign when stuck",
+        "Overdue reminders"
+       ]
+      },
+      {
+       "label": "Controls",
+       "children": [
+        "No self-approval",
+        "Re-authentication",
+        "Approval history"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Step 1: Turn policy into a configuration matrix"
+   },
+   {
+    "type": "p",
+    "text": "Before opening the configuration screen, build a spreadsheet with one row per chain: document type, variant if any, legal entity, minimum and maximum amount, and the ordered steps with approver type, approval mode and SLA. Check that amount ranges are contiguous, do not overlap and leave no gaps, so an amount exactly at a threshold falls into exactly one chain."
+   },
+   {
+    "type": "p",
+    "text": "Quotation discounts are a special case: discount authority levels by percentage are declared in a business rule, and each level is a variant of the discount approval workflow. Agree the discount level table with the rules administrator first, then declare who approves at each level."
+   },
+   {
+    "type": "h2",
+    "text": "Step 2: Prepare organisation data"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Roles used as approvers exist and are assigned to at least two people, so someone can cover absences.",
+     "Every employee has a record with department and direct manager if chains route to the submitter's department head or manager.",
+     "Every department has a declared head."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Review this data after every major staffing change. A department head who has left but is still declared as head will stall every document from that department at the first step, unnoticed until it goes overdue."
+   },
+   {
+    "type": "h2",
+    "text": "Step 3: Define the workflow"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Open Workflows and create a new definition.",
+     "Choose the document type, enter a code and name, and set variant, priority and scope from your matrix.",
+     "Add each step and choose the approver type: by role, a named person, the tenant administrator, the submitter's department head or the submitter's direct manager.",
+     "Choose whether any one approver or all approvers in the group must approve, and enter the SLA in hours.",
+     "Save. Each save creates a new version of the definition, so every change to a chain leaves a trail of who changed what and when."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Prefer role-based or organisational approvers. Use a named person only when authority truly sits with an individual, because every chain naming them must change when they leave. Priority decides which definition wins when several match the same document."
+   },
+   {
+    "type": "p",
+    "text": "Set SLAs that reflect how approvers actually work, not an aspiration. Too short and everything shows as overdue, so the label loses meaning; too long and stuck documents trigger no reminder."
+   },
+   {
+    "type": "h2",
+    "text": "Step 4: Set up delegation and unblocking"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Delegation: approvers delegate to a colleague by document type or all types, for a date range with a reason. Only new approvals are redirected, and only if the delegate can approve that document type.",
+     "Reassignment: when a document is stuck, an administrator reassigns it from the document's approval history with a mandatory reason. Administrators never take the approval themselves."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Step 5: Test before switching on"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Documents at both ends of each threshold and exactly at it.",
+     "A submitter who also holds the approver role, to confirm self-approval is blocked.",
+     "Reject and return for changes with mandatory comments, then resubmit.",
+     "Overdue documents show the overdue label and approvers receive reminders.",
+     "Delegation and reassignment behave as described."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "When policy changes, retest before relying on the updated chain, and deactivate definitions that are no longer used so new documents stop landing in them."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports approval configuration"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "A shared workflow engine across many document types, scoped by variant, legal entity and amount range, saved as versions.",
+     "Approvers by role, named person, tenant administrator, department head or direct manager; any-one or all; SLAs in hours.",
+     "Delegation by document type and period, reasoned reassignment and overdue reminders.",
+     "Submitters never approve their own step, key approvals require re-authentication and history stays on the document."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can one document type have several chains?",
+    "a": "Yes, by variant, legal entity or amount range. Priority decides which definition applies when several match."
+   },
+   {
+    "q": "How should we change a chain while documents are pending?",
+    "a": "Each save creates a new version of the definition. Before a major change, review what is pending in the approvals inbox, inform approvers and retest the new chain."
+   },
+   {
+    "q": "Should we name individual approvers?",
+    "a": "Only when authority is personal. Role-based or organisational approvers are easier to maintain as staff change."
+   },
+   {
+    "q": "Can an administrator approve on behalf of an absent approver?",
+    "a": "No. Administrators can only reassign the document, with a reason, to another approver with authority."
+   }
+  ]
+ }
+}

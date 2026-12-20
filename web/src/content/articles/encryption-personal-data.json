@@ -1,0 +1,354 @@
+{
+ "key": "encryption-personal-data",
+ "published": "2026-09-15",
+ "topic": "real-estate-technology",
+ "cover": "customerDetail",
+ "modules": [
+  "crm",
+  "administration",
+  "documents"
+ ],
+ "related": [
+  "personal-data-protection-real-estate",
+  "duplicate-customer-detection",
+  "audit-trail-real-estate"
+ ],
+ "vi": {
+  "slug": "ma-hoa-du-lieu-ca-nhan-khach-hang-bat-dong-san",
+  "title": "Mã hóa dữ liệu cá nhân khách hàng từ đường truyền đến từng trường",
+  "description": "Các lớp mã hóa dữ liệu cá nhân khách mua bất động sản: đường truyền, ổ đĩa, bản sao lưu, từng trường, tra cứu bằng giá trị băm, quản lý khóa và quyền xem.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Hồ sơ một khách mua bất động sản chứa những thông tin nhạy cảm bậc nhất: số căn cước, ngày sinh, địa chỉ thường trú, số điện thoại, đôi khi cả thông tin hôn nhân và tài khoản ngân hàng. Trong một dự án vài nghìn căn, đó là vài nghìn bộ hồ sơ mà kẻ lừa đảo rất muốn có. Luật pháp về bảo vệ dữ liệu cá nhân yêu cầu biện pháp kỹ thuật tương xứng, và mã hóa là biện pháp được nhắc đến nhiều nhất."
+   },
+   {
+    "type": "p",
+    "text": "Nhưng “dữ liệu đã được mã hóa” có thể mang nhiều nghĩa rất khác nhau. Bài viết này tách bạch các lớp mã hóa, mỗi lớp chống được rủi ro nào và không chống được rủi ro nào, để doanh nghiệp đặt câu hỏi đúng với nhà cung cấp phần mềm và bộ phận vận hành."
+   },
+   {
+    "type": "h2",
+    "text": "Bốn lớp mã hóa khác nhau"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "encryption-layers",
+     "kind": "matrix",
+     "title": "Mỗi lớp mã hóa chống được rủi ro nào",
+     "caption": "Ví dụ minh họa: chỉ mã hóa từng trường bảo vệ được dữ liệu trước người có quyền truy cập cơ sở dữ liệu hoặc bản sao lưu nhưng không có khóa.",
+     "alt": "Bảng bốn lớp mã hóa: đường truyền, ổ đĩa, bản sao lưu và từng trường, với rủi ro chống được và rủi ro còn lại của mỗi lớp.",
+     "corner": "Lớp mã hóa",
+     "columns": [
+      "Chống được",
+      "Không chống được"
+     ],
+     "rows": [
+      {
+       "label": "Đường truyền (TLS)",
+       "cells": [
+        "Nghe lén trên mạng",
+        "Người đọc được cơ sở dữ liệu"
+       ]
+      },
+      {
+       "label": "Ổ đĩa máy chủ",
+       "cells": [
+        "Mất ổ đĩa vật lý",
+        "Người đăng nhập máy chủ"
+       ]
+      },
+      {
+       "label": "Bản sao lưu",
+       "cells": [
+        "Lộ tệp sao lưu",
+        "Truy vấn trên hệ thống chạy"
+       ]
+      },
+      {
+       "label": "Từng trường nhạy cảm",
+       "cells": [
+        "Lộ CSDL, bản sao lưu, log",
+        "Người dùng có quyền xem"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Mã hóa đường truyền"
+   },
+   {
+    "type": "p",
+    "text": "HTTPS với TLS 1.2 trở lên giữa trình duyệt và máy chủ là bắt buộc, kèm HSTS để trình duyệt không bao giờ quay về HTTP. Kết nối từ ứng dụng đến cơ sở dữ liệu đặt trên máy khác cũng phải mã hóa. Lớp này chống nghe lén nhưng dữ liệu đến nơi vẫn ở dạng rõ."
+   },
+   {
+    "type": "h3",
+    "text": "Mã hóa ổ đĩa và bản sao lưu"
+   },
+   {
+    "type": "p",
+    "text": "Mã hóa ổ đĩa và mã hóa tệp sao lưu bảo vệ khi thiết bị hoặc tệp bị mang ra ngoài. Nhưng với bất kỳ ai đăng nhập được vào máy chủ đang chạy hay vào cơ sở dữ liệu, dữ liệu vẫn hiện rõ."
+   },
+   {
+    "type": "h3",
+    "text": "Mã hóa từng trường"
+   },
+   {
+    "type": "p",
+    "text": "Đây là lớp quan trọng nhất cho dữ liệu cá nhân. Ứng dụng mã hóa giá trị trước khi ghi vào cơ sở dữ liệu, ví dụ bằng AES-256-GCM, một thuật toán vừa mã hóa vừa phát hiện dữ liệu bị sửa. Cơ sở dữ liệu, bản sao lưu, công cụ báo cáo, nhật ký đều chỉ thấy chuỗi đã mã hóa. Chỉ ứng dụng, với khóa nằm ngoài cơ sở dữ liệu, mới giải mã được."
+   },
+   {
+    "type": "h2",
+    "text": "Bài toán tìm kiếm và chống trùng"
+   },
+   {
+    "type": "p",
+    "text": "Mã hóa từng trường đặt ra một câu hỏi thực tế: làm sao tìm khách theo số điện thoại hay phát hiện khách trùng khi cơ sở dữ liệu chỉ chứa dữ liệu đã mã hóa? Lời giải phổ biến là lưu thêm một giá trị băm có khóa (HMAC) của giá trị đã chuẩn hóa. Hai số điện thoại giống nhau cho cùng giá trị băm, nên hệ thống so khớp được mà không cần giải mã, và giá trị băm không thể đảo ngược thành số điện thoại."
+   },
+   {
+    "type": "h2",
+    "text": "Quản lý khóa: nơi mọi thứ có thể đổ vỡ"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Khóa không bao giờ nằm trong mã nguồn hay trong cơ sở dữ liệu; chỉ trong kho bí mật hoặc biến môi trường của máy chủ.",
+     "Mỗi giá trị mã hóa mang mã nhận diện khóa, để khi xoay khóa, dữ liệu mới dùng khóa mới còn dữ liệu cũ vẫn giải mã bằng khóa cũ.",
+     "Không bao giờ hủy khóa cũ khi vẫn còn dữ liệu hoặc bản sao lưu dùng nó.",
+     "Bản sao khóa cất trong két, tách khỏi bản sao lưu dữ liệu: mất khóa là mất vĩnh viễn dữ liệu cá nhân đã mã hóa.",
+     "Xoay khóa định kỳ và ngay lập tức khi nghi lộ hoặc khi người giữ khóa nghỉ việc."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Mã hóa không thay cho kiểm soát quyền xem"
+   },
+   {
+    "type": "p",
+    "text": "Người dùng có quyền hợp lệ vẫn thấy dữ liệu đã giải mã. Vì vậy cần thêm các biện pháp ở tầng ứng dụng:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Danh sách và màn hình thông thường chỉ hiện dạng che, ví dụ ba số cuối điện thoại.",
+     "Xem đầy đủ cần quyền riêng, xác thực lại, nhập lý do; mỗi lần xem được ghi nhật ký kiểm toán.",
+     "Đặt hạn mức số lần xem đầy đủ để phát hiện hành vi thu thập hàng loạt.",
+     "Nhật ký ứng dụng, nhật ký kiểm toán và dữ liệu gửi cho trợ lý AI đều che thông tin cá nhân.",
+     "Tệp giấy tờ tùy thân lưu trong kho tài liệu có mức mật, tải về qua đường dẫn ngắn hạn."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Ứng phó khi nghi lộ dữ liệu"
+   },
+   {
+    "type": "p",
+    "text": "Mã hóa tốt giúp giảm hậu quả, nhưng doanh nghiệp vẫn cần quy trình khi nghi có sự cố. Bước đầu tiên là cô lập và giữ bằng chứng: nhật ký truy cập, nhật ký kiểm toán các lần xem đầy đủ, thông tin máy chủ. Tiếp theo là đánh giá dữ liệu nào bị ảnh hưởng và ở dạng nào: nếu chỉ tệp sao lưu đã mã hóa từng trường bị lộ mà khóa vẫn an toàn, mức độ khác hẳn so với lộ khóa. Khi có khả năng khóa bị lộ, xoay khóa ngay theo quy trình đã diễn tập. Cuối cùng, pháp chế xác định nghĩa vụ thông báo cho cơ quan chức năng và khách hàng theo quy định hiện hành."
+   },
+   {
+    "type": "h2",
+    "text": "Câu hỏi nên đặt cho nhà cung cấp"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Những trường nào được mã hóa từng trường, thuật toán gì?",
+     "Khóa nằm ở đâu, ai giữ, xoay khóa thế nào?",
+     "Tìm kiếm và chống trùng hoạt động ra sao khi dữ liệu đã mã hóa?",
+     "Ai được xem đầy đủ, có ghi lý do và nhật ký không?",
+     "Dữ liệu cá nhân có bị ghi vào log hay gửi cho dịch vụ AI bên ngoài không?"
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore mã hóa dữ liệu cá nhân như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Thông tin cá nhân khách hàng và giấy tờ tùy thân mã hóa AES-256-GCM kèm mã khóa; tra cứu, chống trùng bằng giá trị băm HMAC, không lộ khách của pháp nhân khác.",
+     "Khóa nằm trong biến môi trường hoặc kho bí mật; xoay khóa bằng vòng khóa, giữ khóa cũ để giải mã dữ liệu và bản sao lưu cũ, theo runbook vận hành.",
+     "Xem đầy đủ cần quyền, xác thực lại, lý do và được ghi nhật ký, có hạn mức; danh sách và nhật ký hoạt động hiển thị dạng che.",
+     "HTTPS TLS 1.2/1.3 với HSTS; hỗ trợ mã hóa bản sao lưu bằng chứng chỉ trên phiên bản SQL Server có tính năng này.",
+     "Đồng ý xử lý dữ liệu theo mục đích; AI Gateway che thông tin cá nhân trước khi gửi và trường tùy chỉnh nhạy cảm không bao giờ gửi cho AI."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Mã hóa ổ đĩa của nhà cung cấp đám mây đã đủ chưa?",
+    "a": "Chưa. Nó chỉ bảo vệ khi ổ đĩa bị mang ra ngoài. Người truy cập được cơ sở dữ liệu hay bản sao lưu vẫn đọc được dữ liệu nếu không có mã hóa từng trường."
+   },
+   {
+    "q": "Mã hóa có làm chậm tìm kiếm khách hàng không?",
+    "a": "Tìm kiếm chính xác theo số điện thoại hay thư điện tử dùng giá trị băm nên vẫn nhanh. Tìm kiếm một phần trên trường đã mã hóa thì không làm được, nên thường tìm theo tên hoặc mã khách."
+   },
+   {
+    "q": "Mất khóa mã hóa thì sao?",
+    "a": "Dữ liệu đã mã hóa bằng khóa đó không đọc lại được. Vì vậy khóa phải có bản sao trong két, tách khỏi bản sao lưu dữ liệu."
+   }
+  ]
+ },
+ "en": {
+  "slug": "encryption-of-customer-personal-data",
+  "title": "Encrypting customer personal data: from transport to each field",
+  "description": "Layers of encryption for property buyers' personal data: transport, disk, backups, field-level encryption, hashed lookups, key management and view controls.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "A property buyer's file holds some of the most sensitive data there is: ID number, date of birth, permanent address, phone number, sometimes marital status and bank details. A project of a few thousand units means a few thousand files fraudsters would love to have. Data protection law requires proportionate technical measures, and encryption is the one mentioned most."
+   },
+   {
+    "type": "p",
+    "text": "Yet “the data is encrypted” can mean very different things. This article separates the layers of encryption, what each protects against and what it does not, so companies can ask vendors and operators the right questions."
+   },
+   {
+    "type": "h2",
+    "text": "Four different layers"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "encryption-layers",
+     "kind": "matrix",
+     "title": "What each encryption layer protects against",
+     "caption": "Illustrative example: only field-level encryption protects data from people who can reach the database or backups without the key.",
+     "alt": "Table of four layers: transport, disk, backup and field-level encryption, with the risks each one covers and the risks that remain.",
+     "corner": "Layer",
+     "columns": [
+      "Protects against",
+      "Does not protect against"
+     ],
+     "rows": [
+      {
+       "label": "Transport (TLS)",
+       "cells": [
+        "Eavesdropping on the network",
+        "People who can read the DB"
+       ]
+      },
+      {
+       "label": "Server disk",
+       "cells": [
+        "Loss of the physical disk",
+        "Anyone signed in to the server"
+       ]
+      },
+      {
+       "label": "Backups",
+       "cells": [
+        "Leaked backup files",
+        "Queries on the live system"
+       ]
+      },
+      {
+       "label": "Sensitive fields",
+       "cells": [
+        "Leaked DB, backups, logs",
+        "Users allowed to view"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "HTTPS with TLS 1.2 or later plus HSTS is mandatory, and connections to a database on another machine must be encrypted too; this stops eavesdropping but data arrives in clear. Disk and backup encryption protect devices or files taken outside, but anyone signed in to the running server or database still sees plain data. Field-level encryption is the key layer for personal data: the application encrypts values before writing them, for example with AES-256-GCM, which both encrypts and detects tampering. The database, backups, reporting tools and logs only ever see ciphertext; only the application, holding a key kept outside the database, can decrypt."
+   },
+   {
+    "type": "h2",
+    "text": "Search and duplicate detection"
+   },
+   {
+    "type": "p",
+    "text": "How do you find a buyer by phone or detect duplicates when the database holds only ciphertext? The common answer is to store a keyed hash (HMAC) of the normalised value alongside it. Identical phone numbers produce the same hash, so the system can match without decrypting, and the hash cannot be reversed into the number."
+   },
+   {
+    "type": "h2",
+    "text": "Key management: where things break"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Keys never live in source code or in the database; only in a secret store or server environment.",
+     "Each encrypted value carries a key id, so after rotation new data uses the new key while old data still decrypts with the old one.",
+     "Never destroy an old key while data or backups still use it.",
+     "Keep a sealed copy of keys apart from data backups: losing a key loses the encrypted personal data for good.",
+     "Rotate periodically, and immediately on suspected exposure or when a key holder leaves."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Encryption does not replace view controls"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Lists and ordinary screens show masked values, such as the last three digits of a phone number.",
+     "Full view requires a dedicated permission, step-up and a stated reason, and is written to the audit trail.",
+     "A quota on full views helps detect bulk harvesting.",
+     "Application logs, the audit trail and data sent to an AI assistant mask personal data.",
+     "ID document files sit in a classified document store and download through short-lived links."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Responding to a suspected leak"
+   },
+   {
+    "type": "p",
+    "text": "Good encryption limits the damage, but a response process is still needed. Isolate and preserve evidence first: access logs, the audit trail of full views, server details. Then assess which data was affected and in what form; a leaked backup with field-level encryption and a safe key is very different from a leaked key. If the key may be exposed, rotate it at once using a rehearsed procedure. Legal then determines notification duties to authorities and customers under current regulations."
+   },
+   {
+    "type": "h2",
+    "text": "Questions for your vendor"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Which fields are encrypted at field level, with which algorithm?",
+     "Where are keys kept, who holds them, how are they rotated?",
+     "How do search and duplicate checks work on encrypted data?",
+     "Who may see full values, and are reasons and logs recorded?",
+     "Is personal data written to logs or sent to external AI services?"
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore encrypts personal data"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Customer personal data and ID documents are encrypted with AES-256-GCM and a key id; lookups and duplicate checks use HMAC hashes without revealing other entities' customers.",
+     "Keys live in environment variables or a secret store; rotation uses a key ring and keeps old keys to read older data and backups, as described in the operations runbook.",
+     "Full view needs permission, step-up and a reason, is logged and quota-limited; lists and the activity log show masked values.",
+     "HTTPS with TLS 1.2/1.3 and HSTS; certificate-based backup encryption on SQL Server editions that support it.",
+     "Purpose-based consent; the AI Gateway masks personal data before sending and sensitive custom fields are never sent to AI."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is the cloud provider's disk encryption enough?",
+    "a": "No. It only helps if a disk leaves the data centre. Anyone who can reach the database or backups still reads the data without field-level encryption."
+   },
+   {
+    "q": "Does encryption slow down customer search?",
+    "a": "Exact search by phone or email uses the hash and stays fast. Partial search on encrypted fields is not possible, so users search by name or customer code."
+   },
+   {
+    "q": "What if we lose the encryption key?",
+    "a": "Data encrypted with it cannot be read again. Keep a sealed copy of the key apart from data backups."
+   }
+  ]
+ }
+}

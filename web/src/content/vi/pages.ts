@@ -17,28 +17,26 @@ export const pages = {
     heroTitleAccent: 'bất động sản',
     heroLead: 'Quản lý quỹ đất, dự án, bán hàng, hợp đồng, tài chính và vận hành trên một nền tảng duy nhất – với trí tuệ nhân tạo hỗ trợ ra quyết định ở mọi cấp quản lý.',
     heroPoints: ['Một nguồn dữ liệu cho mọi phòng ban', 'Kiểm soát bốn mắt ở mọi khoản tiền', 'AI trả lời theo đúng quyền người hỏi'],
-    heroNote: 'Ảnh chụp thật từ hệ thống LandCore với dữ liệu demo.',
+    heroNote: 'Ảnh chụp thật · dữ liệu demo',
+    heroOverlay: 'Giỏ hàng theo trạng thái',
     heroMobileLabel: 'Giao diện web trên điện thoại',
     proof: [
       { value: '19', label: 'nhóm tính năng nghiệp vụ trên một mô hình dữ liệu' },
-      { value: '26', label: 'loại chứng từ dùng chung bộ máy phê duyệt' },
-      { value: '21', label: 'KPI điều hành định nghĩa theo từ điển chỉ số' },
-      { value: '12', label: 'tác tử AI theo vai trò, chỉ đọc & gợi ý' },
+      { value: '20+', label: 'loại chứng từ dùng chung bộ máy phê duyệt' },
+      { value: '22', label: 'KPI điều hành định nghĩa theo từ điển chỉ số' },
+      { value: '12', label: 'tác tử AI theo vai trò – chỉ đọc, gợi ý & soạn nháp' },
     ],
 
     challengesEyebrow: 'Thách thức vận hành',
-    challengesTitle: 'Chín điểm nghẽn khiến doanh nghiệp bất động sản chậm lại',
+    challengesTitle: 'Sáu điểm nghẽn khiến doanh nghiệp bất động sản chậm lại',
     challengesLead: 'Doanh nghiệp càng nhiều dự án, nhiều pháp nhân, nhiều kênh phân phối thì càng khó kiểm soát bằng bảng tính và phần mềm rời rạc.',
     challenges: [
       { title: 'Dữ liệu phân mảnh', text: 'Quỹ đất, bảng hàng, khách hàng, công nợ nằm ở nhiều file Excel, nhóm chat và phần mềm khác nhau – không ai có bức tranh đầy đủ.' },
       { title: 'Bảng hàng không đồng bộ', text: 'Kinh doanh, đại lý và kế toán nhìn ba phiên bản bảng hàng; giữ chỗ chồng chéo, rủi ro bán trùng căn.' },
       { title: 'Pháp lý khó theo dõi', text: 'Giấy tờ dự án, thửa đất và điều kiện mở bán được quản lý thủ công, dễ mở bán khi hồ sơ chưa đủ.' },
-      { title: 'Chính sách giá phức tạp', text: 'Bảng giá nhiều phiên bản, chiết khấu, khuyến mãi, phương thức thanh toán – tính tay dễ sai và khó truy vết.' },
-      { title: 'Kênh đại lý thiếu minh bạch', text: 'Phân giỏ hàng, hạn mức giữ chỗ và hoa hồng đại lý được đối chiếu thủ công vào cuối kỳ.' },
-      { title: 'Thu tiền theo đợt khó kiểm soát', text: 'Lịch thanh toán theo tiến độ, nhắc hạn, lãi chậm trả và phân bổ phiếu thu tốn nhiều công đối chiếu.' },
-      { title: 'Hợp đồng soạn thủ công', text: 'Giá trị hợp đồng lệch với báo giá đã duyệt; nhiều vòng rà soát, khó biết hợp đồng đang ở bước nào.' },
-      { title: 'Báo cáo điều hành chậm', text: 'Số liệu tồn kho, doanh số, dòng tiền tổng hợp cuối tháng – ban điều hành ra quyết định trên dữ liệu cũ.' },
-      { title: 'Rủi ro kiểm soát nội bộ', text: 'Một người vừa lập vừa duyệt, sửa dữ liệu không để lại dấu vết – rủi ro thất thoát và tranh chấp.' },
+      { title: 'Chính sách giá và kênh đại lý thiếu minh bạch', text: 'Bảng giá nhiều phiên bản, chiết khấu, khuyến mãi, phân giỏ hàng và hoa hồng đại lý được tính tay, đối chiếu vào cuối kỳ.' },
+      { title: 'Hợp đồng và thu tiền khó kiểm soát', text: 'Giá trị hợp đồng lệch báo giá đã duyệt; lịch thanh toán theo tiến độ, nhắc hạn, lãi chậm trả tốn nhiều công đối chiếu.' },
+      { title: 'Báo cáo chậm, rủi ro kiểm soát nội bộ', text: 'Số liệu tổng hợp cuối tháng; một người vừa lập vừa duyệt, sửa dữ liệu không để lại dấu vết.' },
     ] as Benefit[],
 
     pillarsEyebrow: 'Một nền tảng thống nhất',
@@ -46,16 +44,15 @@ export const pages = {
     pillarsLead: 'Mỗi trụ cột là một nhóm tính năng; tất cả dùng chung một mô hình dữ liệu, một hệ phân quyền, một bộ máy phê duyệt và một nhật ký kiểm toán.',
     pillars: [
       { key: 'land', intro: 'Từ thửa đất và giấy tờ pháp lý đến cơ cấu dự án và bảng hàng – nền móng dữ liệu của mọi giao dịch.', functions: ['Sổ thửa đất, xác minh pháp lý bởi người thứ hai', 'Văn bản pháp lý & cổng mở bán theo danh mục hồ sơ', 'Cơ cấu dự án: giai đoạn → phân khu → tòa → căn', 'Phương án & phân tích hiệu quả đầu tư (NPV, IRR)'], shot: 'inventoryGrid', features: ['inventory', 'planning', 'legal', 'investment'] },
-      { key: 'development', intro: 'Đưa sản phẩm từ dự án đến tay khách hàng: chính sách giá, kênh bán, hợp đồng và bàn giao trên cùng một luồng dữ liệu.', functions: ['Dự án, giai đoạn, mốc tiến độ có người xác nhận', 'Bảng giá, chính sách bán hàng, khuyến mãi có phiên bản', 'CRM, giữ chỗ, báo giá, đặt cọc, hợp đồng mua bán', 'Đại lý & hoa hồng, bàn giao, chăm sóc khách hàng'], shot: 'contractDetail', features: ['projects', 'sales', 'contracts', 'brokers'] },
-      { key: 'enterprise', intro: 'Nền tảng tài chính – vận hành khép kín: phiếu thu đến bút toán, đề nghị mua đến tài sản, mọi khoản tiền đều có người thứ hai xác nhận.', functions: ['Thu tiền theo đợt, công nợ, quỹ & ngân hàng, dòng tiền', 'Kế toán: bút toán bốn mắt, hạch toán tự động có điều chỉnh', 'Mua sắm, ngân sách theo mã chi phí, sổ tài sản', 'Tài liệu, phê duyệt, cổng đối tác, quản trị & bảo mật'], shot: 'receivables', features: ['finance', 'accounting', 'operations', 'administration'] },
-      { key: 'ai', intro: 'Dữ liệu thống nhất trở thành trí tuệ điều hành: bảng điều khiển, Report Studio và trợ lý AI trả lời có nguồn.', functions: ['Bảng điều hành KPI theo quyền người xem', 'Report Studio & dashboard động tự thiết kế', 'Trợ lý AI theo màn hình, 12 tác tử theo vai trò', 'Kiểm tra nguồn gốc con số trong câu trả lời AI'], shot: 'dashExecutive', features: ['analytics'] },
+      { key: 'development', intro: 'Đưa sản phẩm từ dự án đến tay khách hàng: chính sách giá, kênh bán, hợp đồng và bàn giao trên cùng một luồng dữ liệu.', functions: ['Dự án, giai đoạn, mốc tiến độ có người xác nhận', 'Bảng giá, chính sách bán hàng, khuyến mãi có phiên bản', 'CRM, giữ chỗ, báo giá, đặt cọc, hợp đồng mua bán', 'Đại lý & hoa hồng, bàn giao, chăm sóc khách hàng'], shot: 'projectDetail', features: ['projects', 'sales', 'contracts', 'brokers'] },
+      { key: 'enterprise', intro: 'Nền tảng tài chính – vận hành khép kín: phiếu thu đến bút toán, đề nghị mua đến tài sản, mọi khoản tiền đều có người thứ hai xác nhận.', functions: ['Thu tiền theo đợt, công nợ, quỹ & ngân hàng, dòng tiền', 'Kế toán: bút toán bốn mắt, hạch toán tự động có điều chỉnh', 'Mua sắm, ngân sách theo mã chi phí, sổ tài sản', 'Tài liệu, phê duyệt, cổng đối tác, quản trị & bảo mật'], shot: 'approvals', features: ['finance', 'accounting', 'operations', 'administration'] },
+      { key: 'ai', intro: 'Dữ liệu thống nhất trở thành trí tuệ điều hành: bảng điều khiển, Report Studio và trợ lý AI trả lời có nguồn.', functions: ['Bảng điều hành KPI theo quyền người xem', 'Report Studio & dashboard động tự thiết kế', 'Trợ lý AI theo màn hình, 12 tác tử theo vai trò', 'Kiểm tra nguồn gốc con số trong câu trả lời AI'], shot: 'dashSales', features: ['analytics'] },
     ] as { key: Pillar; intro: string; functions: string[]; shot: ShotId; features: FeatureKey[] }[],
 
     showcaseEyebrow: 'Sản phẩm thực tế',
     showcaseTitle: 'Xem LandCore vận hành qua từng màn hình',
     showcaseLead: 'Mọi ảnh dưới đây được chụp trực tiếp từ hệ thống LandCore với dữ liệu demo – không phải ảnh dựng.',
     showcase: [
-      { label: 'Bảng điều hành', title: 'Bảng điều hành doanh nghiệp', text: 'Tồn kho, giữ chỗ, đặt cọc, doanh số ký, tiền thực thu và nợ quá hạn trên một màn hình; KPI tự ẩn khi người xem không có quyền xem nguồn dữ liệu.', shot: 'dashExecutive', feature: 'analytics' },
       { label: 'Quản lý dự án', title: 'Dự án, giai đoạn và thành viên', text: 'Mỗi dự án có giai đoạn, cây phân khu / tòa, thành viên và phạm vi dữ liệu riêng; đổi trạng thái dự án bắt buộc ghi lý do.', shot: 'projectDetail', feature: 'projects' },
       { label: 'Quỹ hàng', title: 'Bảng hàng thời gian thực', text: 'Lưới căn theo tòa / tầng, màu theo trạng thái; trạng thái căn chỉ đổi qua một đường ghi duy nhất nên không thể bán trùng.', shot: 'inventoryGrid', feature: 'inventory' },
       { label: 'Cơ cấu & quy hoạch', title: 'Cơ cấu dự án từ phân khu đến căn', text: 'Giai đoạn, phân khu, tòa, tầng và loại sản phẩm làm khung cho bảng hàng. Lưu ý: LandCore quản lý quy hoạch ở mức cấu trúc dữ liệu, chưa có bản đồ master plan tương tác.', shot: 'projectStructure', feature: 'planning' },
@@ -68,6 +65,18 @@ export const pages = {
       { label: 'Trợ lý AI', title: 'Trợ lý AI có nguồn dữ liệu', text: 'Hỏi bằng tiếng Việt ngay trên màn hình đang xem; AI chỉ đọc dữ liệu người hỏi được phép xem và hiện rõ nguồn của câu trả lời.', shot: 'aiAssistant', feature: 'analytics' },
     ] as { label: string; title: string; text: string; shot: ShotId; feature: FeatureKey }[],
 
+    dashEyebrow: 'Business Intelligence',
+    dashTitle: 'Toàn cảnh doanh nghiệp trên một màn hình',
+    dashLead: 'Dashboard động dựng từ chính giao dịch, hợp đồng và phiếu thu đã xác nhận – mỗi người thấy đúng phần dữ liệu mình được phép xem.',
+    dashboards: [
+      { label: 'Điều hành', shot: 'dashExecutive', title: 'Điều hành kinh doanh', text: 'Giá trị hợp đồng ký, tiền về, dư nợ phải thu và giỏ hàng theo trạng thái – so sánh tự động với kỳ trước.' },
+      { label: 'Giỏ hàng', shot: 'dashInventory', title: 'Giỏ hàng & tồn kho', text: 'Sản phẩm theo trạng thái bán, theo dự án và phân khu; biết ngay còn bao nhiêu căn mở bán.' },
+      { label: 'Thu tiền', shot: 'dashCollection', title: 'Thu tiền & công nợ', text: 'Tiền về theo tháng, tuổi nợ, phải thu so với đã thu theo từng đợt đến hạn.' },
+      { label: 'Dòng tiền', shot: 'dashCashflow', title: 'Dòng tiền & ngân sách', text: 'Kế hoạch thu so với thực thu, cam kết mua sắm theo mã chi phí và nhà cung cấp.' },
+      { label: 'Đại lý', shot: 'dashAgency', title: 'Đại lý & hoa hồng', text: 'Hoa hồng theo đại lý và dự án, giao dịch qua kênh phân phối, hoa hồng chờ điều kiện.' },
+      { label: 'Marketing', shot: 'dashMarketing', title: 'Marketing & lead', text: 'Lead theo tháng và nguồn, tỷ lệ chuyển đổi, chi phí theo chiến dịch.' },
+    ] as { label: string; shot: ShotId; title: string; text: string }[],
+    dashKpiTitle: 'Chỉ số có định nghĩa, có nguồn',
     biEyebrow: 'Business Intelligence',
     biTitle: 'Chỉ số điều hành có định nghĩa, có nguồn',
     biLead: 'Mỗi KPI trên LandCore có định nghĩa trong từ điển chỉ số, lấy từ chứng từ đã xác nhận và tự ẩn khi người xem không có quyền với dữ liệu nguồn.',
@@ -100,15 +109,15 @@ export const pages = {
     industriesLead: 'Cùng một nền tảng, cấu hình theo cách mỗi loại hình doanh nghiệp vận hành.',
 
     whyEyebrow: 'Vì sao LandCore',
-    whyTitle: 'Bảy lý do doanh nghiệp chọn một hệ điều hành thay vì nhiều phần mềm',
+    whyTitle: 'Sáu lý do chọn một hệ điều hành thay vì nhiều phần mềm',
+    whyLead: 'Từ thửa đất đến bút toán, mọi bước của chuỗi giá trị bất động sản nằm trên một nền dữ liệu – có kiểm soát, có nguồn, có AI.',
     why: [
       { title: 'Xây cho bất động sản Việt Nam', text: 'Trần thu tiền theo luật, trần lãi chậm trả, danh mục hành chính 2 cấp mới, hợp đồng mua bán, đặt cọc – có sẵn trong nghiệp vụ.' },
       { title: 'Một mô hình dữ liệu xuyên suốt', text: 'Căn, giao dịch, hợp đồng, phiếu thu, bút toán liên kết với nhau – không nhập lại, không đối chiếu thủ công giữa phòng ban.' },
       { title: 'Kiểm soát nội bộ từ thiết kế', text: 'Người lập khác người duyệt, xác thực lại cho thao tác trọng yếu, nhật ký kiểm toán chỉ ghi thêm.' },
       { title: 'Quy tắc cấu hình, không cứng trong mã', text: 'Quy tắc nghiệp vụ, công thức giá, quy trình phê duyệt, tự động hóa đều do doanh nghiệp khai báo và duyệt.' },
       { title: 'AI tôn trọng phân quyền', text: 'AI chỉ đọc dữ liệu người hỏi được xem, mọi câu trả lời có nguồn; doanh nghiệp quyết định khi nào bật AI.' },
-      { title: 'Triển khai linh hoạt', text: 'Docker trên Linux hoặc Windows Server + IIS + SQL Server; kho tệp tương thích S3 (AWS, MinIO, nhà cung cấp trong nước).' },
-      { title: 'Mở để tích hợp', text: 'Khóa API cho hệ thống đối tác, SMS brandname, Zalo ZNS, email; cổng riêng cho khách hàng, đại lý, nhà cung cấp.' },
+      { title: 'Triển khai linh hoạt, mở để tích hợp', text: 'Docker hoặc Windows Server + SQL Server; khóa API cho đối tác, SMS brandname, Zalo ZNS, email, cổng khách hàng và đại lý.' },
     ] as Benefit[],
 
     successEyebrow: 'Khách hàng tiên phong',
@@ -128,13 +137,6 @@ export const pages = {
 
     finalTitle: 'Nâng tầm doanh nghiệp bất động sản với LandCore',
     finalText: 'Đặt lịch demo 60 phút: chúng tôi trình diễn trên dữ liệu mẫu theo đúng loại hình dự án và quy trình bán hàng của bạn.',
-  },
-
-  costAxes: {
-    axis1: { label: 'Trục 1 – Dự án', title: 'Cơ cấu dự án', items: ['Dự án', 'Giai đoạn', 'Phân khu / tòa', 'Sản phẩm'] },
-    axis2: { label: 'Trục 2 – Giao dịch', title: 'Vòng đời giao dịch', items: ['Giữ chỗ', 'Báo giá', 'Đặt cọc', 'Hợp đồng', 'Thanh lý'] },
-    axis3: { label: 'Trục 3 – Dòng tiền', title: 'Kiểm soát dòng tiền', items: ['Lịch thanh toán', 'Phải thu', 'Đã thu', 'Quá hạn', 'Hoàn tiền'] },
-    caption: 'Mỗi phiếu thu gắn với một đợt của một hợp đồng, của một căn, trong một dự án.',
   },
 
   solutionsIndex: {
@@ -174,14 +176,14 @@ export const pages = {
     lead: 'LandCore không phải nhiều phần mềm ghép lại. Mọi khối nghiệp vụ dùng chung một mô hình dữ liệu, một hệ phân quyền, một bộ máy phê duyệt và một lớp AI có kiểm soát.',
     proof: [
       { value: '19', label: 'nhóm tính năng nghiệp vụ' },
-      { value: '26', label: 'loại chứng từ dùng chung bộ máy phê duyệt' },
+      { value: '20+', label: 'loại chứng từ dùng chung bộ máy phê duyệt' },
       { value: '16', label: 'bộ dữ liệu trong Report Studio' },
       { value: '~36', label: 'công cụ AI chỉ đọc, chạy theo quyền người hỏi' },
     ],
     archEyebrow: 'Kiến trúc nghiệp vụ',
     archTitle: 'LandCore ở trung tâm – mọi khối nghiệp vụ kết nối',
     archLead: 'Chọn một khối để xem chi tiết tính năng. Dữ liệu đi qua các khối mà không phải nhập lại.',
-    core: 'LANDCORE',
+    core: 'LandCore',
     coreSub: 'Real Estate Operating System',
     modules: [
       { label: 'Đất đai & Quy hoạch', to: 'feature:planning', icon: 'planning' },
@@ -217,7 +219,7 @@ export const pages = {
     integrations: ['Khóa API cho hệ thống đối tác (tài khoản dịch vụ theo pháp nhân)', 'SMS brandname (eSMS, SpeedSMS, cổng HTTP)', 'Zalo OA – ZNS', 'Email SMTP', 'Nhập sao kê ngân hàng CSV / XLSX', 'Mẫu tài liệu Word (.docx) có trường trộn'],
     tourEyebrow: 'Giao diện thực tế',
     tourTitle: 'Nền tảng qua ảnh chụp thật',
-    tourIds: ['home', 'approvals', 'workflows', 'rules', 'auditLog', 'aiAdmin'] as ShotId[],
+    tourIds: ['dashboardList', 'approvals', 'projectStructure', 'customerDetail', 'salesPolicies', 'dashCashflow'] as ShotId[],
   },
 
   about: {
@@ -249,78 +251,5 @@ export const pages = {
   },
 
   legal: { updated: 'Cập nhật', contents: 'Nội dung', back: 'Về trang chủ' },
-
-  form: {
-    consultation: {
-      metaTitle: 'Đăng ký tư vấn LandCore – Phần mềm quản lý doanh nghiệp bất động sản',
-      metaDescription: 'Đăng ký tư vấn miễn phí giải pháp LandCore cho doanh nghiệp bất động sản: đội ngũ LandCore sẽ liên hệ để tìm hiểu nhu cầu và đề xuất lộ trình phù hợp.',
-      eyebrow: 'Đăng ký tư vấn',
-      title: 'Trao đổi với chuyên gia LandCore',
-      lead: 'Cho chúng tôi biết về doanh nghiệp và dự án của bạn. Đội ngũ tư vấn sẽ liên hệ để tìm hiểu nhu cầu và đề xuất giải pháp phù hợp.',
-      submit: 'ĐĂNG KÝ TƯ VẤN',
-    },
-    demo: {
-      metaTitle: 'Đăng ký Demo LandCore – Hệ điều hành doanh nghiệp bất động sản',
-      metaDescription: 'Đăng ký demo LandCore: xem quỹ hàng, bán hàng, hợp đồng, thu tiền, báo cáo và AI trên hệ thống thật với dữ liệu demo.',
-      eyebrow: 'Đăng ký Demo',
-      title: 'Xem LandCore vận hành trên hệ thống thật',
-      lead: 'Buổi demo trực tuyến tập trung vào các tính năng bạn quan tâm, trình diễn trên hệ thống LandCore với dữ liệu demo.',
-      submit: 'ĐĂNG KÝ DEMO',
-    },
-    asideTitle: 'Bạn sẽ nhận được',
-    aside: ['Trao đổi về quy trình hiện tại và điểm nghẽn của doanh nghiệp', 'Đề xuất nhóm tính năng và lộ trình triển khai phù hợp', 'Demo trên hệ thống LandCore thật với dữ liệu mẫu', 'Báo giá theo quy mô và phương án triển khai'],
-    fields: {
-      fullName: 'Họ và tên', companyName: 'Tên doanh nghiệp', jobTitle: 'Chức vụ', phone: 'Số điện thoại', email: 'Email công việc',
-      industry: 'Loại hình doanh nghiệp', companySize: 'Quy mô doanh nghiệp', activeProjects: 'Số dự án đang triển khai', modules: 'Tính năng quan tâm',
-      requirements: 'Nhu cầu tư vấn', contactTime: 'Thời gian mong muốn được liên hệ', preferredDate: 'Ngày mong muốn demo',
-      consent: 'Tôi đồng ý để LandCore / xFlow AI xử lý thông tin trên nhằm liên hệ tư vấn theo', consentLink: 'Chính sách bảo mật',
-      employees: 'Số lượng nhân viên', package: 'Gói quan tâm', legalEntities: 'Số lượng pháp nhân', quoteRequirements: 'Yêu cầu riêng',
-      requiredHint: 'Trường bắt buộc', select: 'Chọn…', honeypot: 'Để trống ô này',
-      requirementsPlaceholder: 'Ví dụ: cần đồng bộ bảng hàng giữa phòng kinh doanh và 5 đại lý, theo dõi thu tiền theo đợt cho 3 dự án…',
-    },
-    options: {
-      industry: [
-        ['DEVELOPER', 'Chủ đầu tư / phát triển dự án'], ['INVESTMENT', 'Công ty đầu tư bất động sản'], ['AGENCY', 'Sàn / đại lý phân phối'], ['BROKERAGE', 'Công ty môi giới'],
-        ['PROPERTY_MANAGEMENT', 'Quản lý bất động sản'], ['INDUSTRIAL', 'Bất động sản công nghiệp'], ['COMMERCIAL', 'Bất động sản thương mại'], ['RESIDENTIAL', 'Bất động sản nhà ở'], ['OTHER', 'Khác'],
-      ],
-      companySize: [['1-50', 'Dưới 50 nhân sự'], ['51-200', '51 – 200 nhân sự'], ['201-500', '201 – 500 nhân sự'], ['501-1000', '501 – 1.000 nhân sự'], ['1000+', 'Trên 1.000 nhân sự']],
-      activeProjects: [['1-2', '1 – 2 dự án'], ['3-5', '3 – 5 dự án'], ['6-10', '6 – 10 dự án'], ['10+', 'Trên 10 dự án']],
-      package: [['STANDARD', 'LandCore Standard'], ['PROFESSIONAL', 'LandCore Professional'], ['ENTERPRISE', 'LandCore Enterprise'], ['UNSURE', 'Chưa xác định']],
-      legalEntities: [['1', '1 pháp nhân'], ['2-3', '2 – 3 pháp nhân'], ['4-10', '4 – 10 pháp nhân'], ['10+', 'Trên 10 pháp nhân']],
-      contactTime: [['ANY', 'Bất kỳ lúc nào trong giờ hành chính'], ['MORNING', 'Buổi sáng (8:00 – 12:00)'], ['AFTERNOON', 'Buổi chiều (13:30 – 17:30)'], ['EVENING', 'Sau giờ hành chính']],
-      modules: [
-        ['PROJECTS', 'Quản lý dự án'], ['INVENTORY', 'Quỹ hàng & bảng hàng'], ['LEGAL', 'Pháp lý & cổng mở bán'], ['PRICING', 'Bảng giá & chính sách'], ['CRM', 'CRM'],
-        ['SALES', 'Bán hàng'], ['BROKERS', 'Đại lý & môi giới'], ['CONTRACTS', 'Hợp đồng'], ['FINANCE', 'Tài chính & thu tiền'], ['ACCOUNTING', 'Kế toán'],
-        ['INVESTMENT', 'Phân tích đầu tư'], ['HANDOVER', 'Bàn giao & CSKH'], ['ANALYTICS', 'Báo cáo & BI'], ['AI', 'AI'],
-      ],
-    },
-    errors: {
-      required: 'Vui lòng nhập thông tin này.', email: 'Email không hợp lệ.', phone: 'Số điện thoại không hợp lệ (9–15 chữ số).', consent: 'Bạn cần đồng ý với chính sách bảo mật để gửi yêu cầu.',
-      modules: 'Chọn ít nhất một tính năng.', tooLong: 'Nội dung quá dài.', summary: 'Vui lòng kiểm tra các trường được đánh dấu.',
-      network: 'Không gửi được yêu cầu. Vui lòng kiểm tra kết nối và thử lại.', rateLimited: 'Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút.', server: 'Hệ thống đang bận. Vui lòng thử lại sau.',
-    },
-    sending: 'Đang gửi…',
-    privacyNote: 'Thông tin của bạn chỉ dùng để liên hệ tư vấn, được bảo vệ theo quy định về bảo vệ dữ liệu cá nhân và không chia sẻ cho bên thứ ba.',
-  },
-
-  thanks: {
-    metaTitle: 'Cảm ơn bạn đã đăng ký – LandCore',
-    title: 'Cảm ơn Quý doanh nghiệp đã quan tâm đến LandCore.',
-    text: 'Đội ngũ tư vấn của chúng tôi sẽ liên hệ để tìm hiểu nhu cầu và đề xuất giải pháp phù hợp.',
-    code: 'Mã yêu cầu của bạn',
-    emailNote: 'Nếu hệ thống e-mail đã được cấu hình, bạn sẽ nhận được e-mail xác nhận trong ít phút.',
-    next: 'Bước tiếp theo',
-    demoCta: 'Đăng ký Demo LandCore',
-    explore: 'Trong lúc chờ, bạn có thể khám phá các tính năng:',
-  },
-
-  insights: {
-    metaTitle: 'Tài nguyên quản trị doanh nghiệp bất động sản | LandCore',
-    metaDescription: 'Bài viết chuyên môn về quản trị doanh nghiệp bất động sản, công nghệ, business intelligence và AI trong bất động sản.',
-    eyebrow: 'Tài nguyên',
-    title: 'Kiến thức quản trị & công nghệ bất động sản',
-    lead: 'Phân tích, hướng dẫn và góc nhìn chuyên môn về vận hành doanh nghiệp bất động sản.',
-    categories: ['Quản trị bất động sản', 'Công nghệ bất động sản', 'Business Intelligence', 'AI trong bất động sản', 'Tình huống điển hình', 'Hướng dẫn'],
-  },
 };
 export type PagesContent = typeof pages;

@@ -1,0 +1,370 @@
+{
+  "key": "interest-capitalization-projects",
+  "published": "2026-10-01",
+  "topic": "real-estate-management",
+  "cover": "journals",
+  "modules": [
+    "accounting",
+    "finance",
+    "investment"
+  ],
+  "related": [
+    "real-estate-accounting-basics",
+    "cash-flow-planning-developers",
+    "investment-feasibility-npv-irr"
+  ],
+  "vi": {
+    "slug": "von-hoa-lai-vay-du-an-bat-dong-san",
+    "title": "Vốn hóa lãi vay dự án BĐS theo VAS 16: khi nào, bao nhiêu",
+    "description": "Nguyên tắc vốn hóa chi phí đi vay vào dự án bất động sản theo VAS 16: điều kiện bắt đầu, tạm ngừng, chấm dứt, khoản vay riêng và vay chung, cùng dữ liệu cần có.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Hầu hết dự án bất động sản được tài trợ một phần bằng vốn vay: vay ngân hàng theo dự án, trái phiếu, vay từ công ty trong tập đoàn. Lãi vay phát sinh trong nhiều năm xây dựng là một khoản rất lớn. Câu hỏi kế toán là lãi vay này được ghi vào chi phí trong kỳ hay được vốn hóa vào giá trị dự án, để rồi đi vào giá vốn khi sản phẩm được bán. Câu trả lời ảnh hưởng trực tiếp tới lợi nhuận từng năm, giá vốn từng căn và cách ban điều hành đọc hiệu quả dự án."
+      },
+      {
+        "type": "p",
+        "text": "Chuẩn mực kế toán Việt Nam số 16 về chi phí đi vay đưa ra các nguyên tắc cho câu hỏi này. Bài viết tóm lược những nguyên tắc chính từ góc độ quản trị và dữ liệu cần chuẩn bị. Đây không phải ý kiến chuyên môn kế toán; doanh nghiệp cần áp dụng theo chuẩn mực, chế độ kế toán hiện hành và thống nhất với kiểm toán."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc chung của VAS 16"
+      },
+      {
+        "type": "p",
+        "text": "Theo VAS 16, chi phí đi vay liên quan trực tiếp đến việc đầu tư xây dựng hoặc sản xuất tài sản dở dang được tính vào giá trị của tài sản đó khi có đủ điều kiện. Tài sản dở dang ở đây là tài sản cần một thời gian đủ dài để có thể đưa vào sử dụng hoặc để bán, và có thể bao gồm bất động sản đang xây dựng để bán. Chi phí đi vay không đủ điều kiện vốn hóa được ghi nhận vào chi phí trong kỳ."
+      },
+      {
+        "type": "p",
+        "text": "Chi phí đi vay không chỉ là lãi tiền vay mà có thể gồm các khoản như phân bổ chiết khấu, phụ trội trái phiếu, chi phí phụ phát sinh liên quan đến thủ tục vay. Phạm vi cụ thể cần đối chiếu chuẩn mực."
+      },
+      {
+        "type": "h2",
+        "text": "Ba mốc thời gian: bắt đầu, tạm ngừng, chấm dứt"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "capitalisation-timeline",
+          "kind": "flow",
+          "title": "Các mốc thời gian của vốn hóa chi phí đi vay",
+          "caption": "Vốn hóa chỉ diễn ra trong khoảng các điều kiện được thỏa mãn; gián đoạn kéo dài bất thường thì tạm ngừng; hoàn thành phần nào có thể bán thì chấm dứt cho phần đó.",
+          "alt": "Lưu đồ năm bước: chưa vốn hóa khi chưa đủ điều kiện, bắt đầu khi có chi phí đầu tư, có chi phí đi vay và hoạt động đang tiến hành, tạm ngừng khi gián đoạn bất thường, tiếp tục, chấm dứt khi hoàn thành phần có thể bán.",
+          "steps": [
+            {
+              "label": "Chưa đủ điều kiện",
+              "detail": "Ghi chi phí trong kỳ"
+            },
+            {
+              "label": "Bắt đầu vốn hóa",
+              "detail": "Đủ ba điều kiện"
+            },
+            {
+              "label": "Tạm ngừng",
+              "detail": "Gián đoạn bất thường kéo dài"
+            },
+            {
+              "label": "Tiếp tục",
+              "detail": "Hoạt động đầu tư trở lại"
+            },
+            {
+              "label": "Chấm dứt",
+              "detail": "Hoàn thành phần có thể bán"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Bắt đầu vốn hóa"
+      },
+      {
+        "type": "p",
+        "text": "Vốn hóa bắt đầu khi đồng thời có chi phí cho việc đầu tư xây dựng tài sản, có chi phí đi vay phát sinh, và các hoạt động cần thiết để chuẩn bị đưa tài sản vào sử dụng hoặc bán đang được tiến hành. Các hoạt động này có thể bao gồm cả công việc trước khi khởi công như thủ tục pháp lý, thiết kế, nhưng việc chỉ nắm giữ đất mà không có hoạt động phát triển thường không đủ điều kiện."
+      },
+      {
+        "type": "h3",
+        "text": "Tạm ngừng vốn hóa"
+      },
+      {
+        "type": "p",
+        "text": "Khi quá trình đầu tư bị gián đoạn bất thường trong thời gian dài, việc vốn hóa được tạm ngừng, trừ khi sự gián đoạn là cần thiết. Với dự án bất động sản, câu hỏi thực tế là: dự án dừng thi công nhiều tháng chờ điều chỉnh pháp lý có phải gián đoạn bất thường không? Đây là chỗ cần xét đoán và nên có hồ sơ giải trình được kiểm toán chấp nhận."
+      },
+      {
+        "type": "h3",
+        "text": "Chấm dứt vốn hóa"
+      },
+      {
+        "type": "p",
+        "text": "Vốn hóa chấm dứt khi các hoạt động chủ yếu cần thiết để chuẩn bị đưa tài sản vào sử dụng hoặc bán đã hoàn thành. Với dự án nhiều giai đoạn hoặc nhiều tòa, khi một bộ phận hoàn thành và có thể sử dụng, bán độc lập trong khi các bộ phận khác vẫn đang xây dựng, việc vốn hóa cho bộ phận đó chấm dứt. Vì vậy dữ liệu tiến độ hoàn thành theo từng tòa, từng giai đoạn là đầu vào bắt buộc."
+      },
+      {
+        "type": "h2",
+        "text": "Khoản vay riêng và khoản vay chung"
+      },
+      {
+        "type": "p",
+        "text": "VAS 16 phân biệt hai trường hợp, và cách tính khác nhau đáng kể:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "specific-vs-general",
+          "kind": "compare",
+          "title": "Vay riêng cho dự án và vay chung của doanh nghiệp",
+          "caption": "Tóm lược nguyên tắc để định hướng dữ liệu cần thu thập. Phép tính cụ thể cần theo chuẩn mực và được kiểm toán xem xét.",
+          "alt": "So sánh hai cột: vay riêng cho dự án vốn hóa chi phí thực tế trừ thu nhập từ đầu tư tạm thời khoản vay; vay chung áp dụng tỷ lệ vốn hóa bình quân gia quyền trên chi phí đầu tư lũy kế, không vượt chi phí đi vay thực tế trong kỳ.",
+          "left": {
+            "title": "Vay riêng cho dự án",
+            "items": [
+              "Gắn trực tiếp với dự án",
+              "Chi phí đi vay thực tế phát sinh",
+              "Trừ thu nhập đầu tư tạm thời khoản vay"
+            ]
+          },
+          "right": {
+            "title": "Vay chung",
+            "items": [
+              "Dùng cho nhiều mục đích",
+              "Tỷ lệ vốn hóa bình quân gia quyền",
+              "Không vượt chi phí đi vay thực tế"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "Với khoản vay riêng, chi phí được vốn hóa là chi phí đi vay thực tế phát sinh trừ đi thu nhập từ việc đầu tư tạm thời số vốn vay chưa giải ngân. Với khoản vay chung dùng cho nhiều mục đích, số vốn hóa được xác định bằng tỷ lệ vốn hóa, là tỷ lệ bình quân gia quyền của chi phí đi vay, áp dụng cho chi phí đầu tư lũy kế, và không vượt tổng chi phí đi vay thực tế trong kỳ."
+      },
+      {
+        "type": "p",
+        "text": "Trong tập đoàn bất động sản, vốn thường được huy động ở công ty mẹ rồi cho các công ty dự án vay lại. Khi đó cần phân định rõ khoản vay ở từng pháp nhân để áp dụng đúng trường hợp."
+      },
+      {
+        "type": "h2",
+        "text": "Dữ liệu cần có để tính đúng"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Danh mục khoản vay theo pháp nhân: mục đích, dự án được tài trợ, lãi suất, lịch giải ngân và trả nợ.",
+          "Chi phí đầu tư lũy kế của từng dự án theo tháng, làm cơ sở áp dụng tỷ lệ vốn hóa.",
+          "Tiến độ hoàn thành theo tòa, giai đoạn để xác định thời điểm chấm dứt.",
+          "Hồ sơ các giai đoạn gián đoạn thi công và lý do.",
+          "Thu nhập từ khoản tiền vay chưa sử dụng gửi tạm thời."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Khía cạnh thuế"
+      },
+      {
+        "type": "p",
+        "text": "Chi phí lãi vay được trừ khi tính thuế thu nhập doanh nghiệp chịu các điều kiện riêng, trong đó có giới hạn đối với doanh nghiệp có giao dịch liên kết theo quy định về quản lý thuế với giao dịch liên kết. Số vốn hóa theo kế toán và số được trừ theo thuế có thể khác nhau về thời điểm và giá trị; doanh nghiệp cần tư vấn thuế xem xét."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ đến đâu"
+      },
+      {
+        "type": "p",
+        "text": "LandCore không tự động tính vốn hóa chi phí đi vay hay quản lý hợp đồng vay. Doanh nghiệp có thể dùng: hệ thống tài khoản tự khai báo với tùy chọn bắt buộc ghi dự án, để bút toán vốn hóa được ghi đúng dự án; bút toán thủ công lập, trình và người thứ hai ghi sổ, đảo bút toán khi sai, khóa kỳ có xác thực lại; ngân sách dự án theo mã chi phí có phiên bản, trong đó có thể khai báo mã chi phí lãi vay; dòng tiền kế hoạch – thực tế theo pháp nhân, dự án; mốc tiến độ thi công được người thứ hai xác nhận làm dữ liệu tham chiếu tiến độ; và phân tích hiệu quả đầu tư với chỉ tiêu vốn đỉnh giúp ước tính nhu cầu vay."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Lãi vay trong thời gian chỉ nắm giữ đất có được vốn hóa không?",
+        "a": "Theo nguyên tắc của VAS 16, cần có hoạt động chuẩn bị đưa tài sản vào sử dụng hoặc bán đang được tiến hành; chỉ nắm giữ đất thường không đủ điều kiện. Cần kiểm toán xem xét trường hợp cụ thể."
+      },
+      {
+        "q": "Dự án nhiều tòa thì chấm dứt vốn hóa khi nào?",
+        "a": "Khi một bộ phận hoàn thành và có thể sử dụng hoặc bán độc lập, việc vốn hóa cho bộ phận đó chấm dứt dù các bộ phận khác còn đang xây dựng."
+      },
+      {
+        "q": "Số vốn hóa theo kế toán có phải là số được trừ khi tính thuế?",
+        "a": "Không nhất thiết. Chi phí lãi vay được trừ có điều kiện và giới hạn riêng theo quy định thuế; cần tư vấn thuế xem xét."
+      }
+    ]
+  },
+  "en": {
+    "slug": "borrowing-cost-capitalisation-real-estate-vas-16",
+    "title": "Capitalising Borrowing Costs on Property Projects Under VAS 16",
+    "description": "Capitalising borrowing costs into property projects under VAS 16: when to start, suspend and cease, specific versus general borrowings, and the data needed.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Most property projects are partly financed with debt: project loans, bonds, loans from group companies. Interest over years of construction is a very large amount. The accounting question is whether it is expensed in the period or capitalised into the project, flowing into cost of sales when units are sold. The answer directly affects annual profit, unit cost and how management reads project performance."
+      },
+      {
+        "type": "p",
+        "text": "Vietnamese Accounting Standard 16 on borrowing costs sets the principles. This article summarises them from a management view, with the data you need. It is not professional accounting advice; apply the standard and current accounting regime and agree treatments with your auditors."
+      },
+      {
+        "type": "h2",
+        "text": "The general principle"
+      },
+      {
+        "type": "p",
+        "text": "Under VAS 16, borrowing costs directly attributable to the construction or production of a qualifying asset are included in its cost when the conditions are met. A qualifying asset is one that takes a substantial period to get ready for use or sale, and can include property under construction for sale. Borrowing costs that do not qualify are expensed in the period."
+      },
+      {
+        "type": "p",
+        "text": "Borrowing costs are not only interest; they can include amortised bond discounts or premiums and ancillary costs of arranging loans. Check the standard for the exact scope."
+      },
+      {
+        "type": "h2",
+        "text": "Three moments: commence, suspend, cease"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "capitalisation-timeline",
+          "kind": "flow",
+          "title": "The timeline of borrowing cost capitalisation",
+          "caption": "Capitalisation runs only while conditions are met; it is suspended during abnormal extended interruptions and ceases for each part once that part can be sold.",
+          "alt": "Five-step flow: not yet eligible and expensed, capitalisation starts once expenditure, borrowing costs and activities are all present, suspended during abnormal interruption, resumed, ceased when a saleable part is complete.",
+          "steps": [
+            {
+              "label": "Not yet eligible",
+              "detail": "Expensed in the period"
+            },
+            {
+              "label": "Commence",
+              "detail": "All three conditions met"
+            },
+            {
+              "label": "Suspend",
+              "detail": "Abnormal, extended interruption"
+            },
+            {
+              "label": "Resume",
+              "detail": "Development restarts"
+            },
+            {
+              "label": "Cease",
+              "detail": "Saleable part complete"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Commencement"
+      },
+      {
+        "type": "p",
+        "text": "Capitalisation starts when expenditure on the asset is being incurred, borrowing costs are being incurred, and activities necessary to prepare the asset for use or sale are in progress. These activities can include pre-construction work such as permits and design, but merely holding land without development activity generally does not qualify."
+      },
+      {
+        "type": "h3",
+        "text": "Suspension"
+      },
+      {
+        "type": "p",
+        "text": "Capitalisation is suspended during extended periods in which active development is interrupted abnormally, unless the interruption is necessary. For property projects the practical question is whether months of halted construction while waiting for legal adjustments count as abnormal. This needs judgement and documentation your auditors accept."
+      },
+      {
+        "type": "h3",
+        "text": "Cessation"
+      },
+      {
+        "type": "p",
+        "text": "Capitalisation ceases when substantially all activities needed to prepare the asset for use or sale are complete. For multi-phase or multi-building projects, when one part is complete and can be used or sold independently while others continue, capitalisation for that part ceases. Completion data by building and phase is therefore essential input."
+      },
+      {
+        "type": "h2",
+        "text": "Specific versus general borrowings"
+      },
+      {
+        "type": "p",
+        "text": "VAS 16 distinguishes two cases, calculated quite differently:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "specific-vs-general",
+          "kind": "compare",
+          "title": "Project-specific versus general borrowings",
+          "caption": "A summary of principles to guide what data to collect. The exact calculation must follow the standard and be reviewed by the auditors.",
+          "alt": "Two-column comparison: specific borrowings capitalise actual costs less income from temporarily investing the funds; general borrowings apply a weighted-average capitalisation rate to accumulated expenditure, capped at actual borrowing costs.",
+          "left": {
+            "title": "Project-specific loan",
+            "items": [
+              "Tied directly to the project",
+              "Actual borrowing costs incurred",
+              "Less income from temporary investment"
+            ]
+          },
+          "right": {
+            "title": "General borrowings",
+            "items": [
+              "Used for several purposes",
+              "Weighted-average capitalisation rate",
+              "Capped at actual borrowing costs"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "For specific borrowings, the amount capitalised is actual borrowing cost less income from temporarily investing undrawn funds. For general borrowings, the amount is determined by applying a capitalisation rate, the weighted average of borrowing costs, to accumulated expenditure, and may not exceed total actual borrowing costs in the period."
+      },
+      {
+        "type": "p",
+        "text": "In property groups, funds are often raised by the parent and lent on to project companies. Identify loans at each legal entity to apply the right case."
+      },
+      {
+        "type": "h2",
+        "text": "Data you need"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A loan register by legal entity: purpose, project financed, rate, drawdown and repayment schedule.",
+          "Accumulated expenditure per project by month, as the base for the capitalisation rate.",
+          "Completion progress by building and phase to determine cessation.",
+          "Records of construction interruptions and their reasons.",
+          "Income earned on undrawn loan funds deposited temporarily."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Tax considerations"
+      },
+      {
+        "type": "p",
+        "text": "Deductibility of interest for corporate income tax is subject to its own conditions, including limits for companies with related-party transactions under the transfer pricing rules. Accounting capitalisation and tax deductibility can differ in timing and amount; have your tax adviser review."
+      },
+      {
+        "type": "h2",
+        "text": "How far LandCore helps"
+      },
+      {
+        "type": "p",
+        "text": "LandCore does not calculate borrowing cost capitalisation or manage loan agreements. Companies can use: a self-defined chart of accounts with an option to require a project on postings, so capitalisation entries land in the right project; manual journals prepared, submitted and posted by a second person, reversals for errors, and period locking with re-authentication; versioned project budgets by cost code, which can include an interest cost code; planned-versus-actual cash flow by legal entity and project; construction milestones confirmed by a second person as reference progress data; and investment analytics with peak capital to estimate borrowing needs."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can interest be capitalised while only holding land?",
+        "a": "Under VAS 16 principles, activities to prepare the asset must be in progress; merely holding land generally does not qualify. Ask your auditors about specific cases."
+      },
+      {
+        "q": "When does capitalisation cease on a multi-building project?",
+        "a": "When a part is complete and can be used or sold independently, capitalisation for that part ceases even if others are still under construction."
+      },
+      {
+        "q": "Is the capitalised amount the tax-deductible amount?",
+        "a": "Not necessarily. Interest deductibility has its own conditions and limits under tax rules; have your tax adviser review."
+      }
+    ]
+  }
+}

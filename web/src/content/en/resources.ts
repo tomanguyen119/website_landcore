@@ -92,6 +92,9 @@ export const resources = {
     downloadsTitle: 'Free downloadable checklists',
     downloadsText: 'PDF checklists ready for your next internal meeting – from sales launches to moving data into an ERP and an executive KPI set.',
     downloadsCta: 'See downloads',
+    browseTitle: 'Browse by topic', readArticle: 'Read article', viewTopic: 'View topic',
+    comingSoon: 'Customer stories will be published once customers approve them – no placeholder logos or illustrative numbers.',
+    stats: { articles: 'expert articles', topics: 'topics', downloads: 'free PDF checklists' },
   },
   featured: ['ai-in-real-estate-business', 'real-estate-kpi-framework', 'guide-launching-a-project-for-sale'],
   blog: {
@@ -103,11 +106,15 @@ export const resources = {
     filter: 'Filter by topic',
     all: 'All',
     showing: '{n} articles',
+    shown: 'Showing {shown} of {n} articles',
+    loadMore: 'Load more articles',
+    search: 'Search articles', searchPlaceholder: 'Search by title or summary…', noResults: 'No matching articles. Try another keyword or topic.',
+    featured: 'Featured', latest: 'Latest', clear: 'Clear search',
   },
-  topicPage: { eyebrow: 'Topic', otherTopics: 'Other topics', articles: 'Articles in this topic', demo: 'Book a demo' },
+  topicPage: { eyebrow: 'Topic', otherTopics: 'Other topics', articles: 'Articles in this topic', demo: 'Book a demo', comingSoonEyebrow: 'Coming soon' },
   article: {
     by: 'Author', published: 'Published', updated: 'Updated', minutes: 'min read', toc: 'In this article',
-    faq: 'Frequently asked questions', modules: 'Related LandCore features', related: 'Related articles', moduleLink: 'See feature',
+    faq: 'Frequently asked questions', figure: 'Figure', back: 'Back to the blog', share: 'Share', onThisPage: 'On this page', modules: 'Related LandCore features', related: 'Related articles', moduleLink: 'See feature',
     coverNote: 'LandCore screenshot with sample data',
     cta: {
       eyebrow: 'Put it into practice with LandCore',

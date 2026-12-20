@@ -1,0 +1,450 @@
+{
+  "key": "treasury-cash-pooling-group",
+  "published": "2026-11-19",
+  "topic": "real-estate-management",
+  "cover": "cashFlow",
+  "modules": [
+    "finance",
+    "analytics",
+    "administration"
+  ],
+  "related": [
+    "cash-flow-planning-developers",
+    "portfolio-reporting-multi-project",
+    "payables-three-way-match"
+  ],
+  "vi": {
+    "slug": "quan-tri-ngan-quy-tap-doan-bat-dong-san",
+    "title": "Quản trị ngân quỹ tập đoàn BĐS nhiều pháp nhân dự án",
+    "description": "Quản trị ngân quỹ cho tập đoàn bất động sản nhiều công ty dự án: vị thế tiền tập trung, tiền bị hạn chế, dự báo theo pháp nhân và điều chuyển vốn có kiểm soát.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Tập đoàn bất động sản thường tổ chức mỗi dự án lớn thành một pháp nhân riêng: công ty dự án A, công ty dự án B, công ty phát triển quỹ đất, công ty phân phối. Mô hình này có lý do về pháp lý, tài trợ vốn và quản trị rủi ro, nhưng tạo ra một thách thức cho giám đốc tài chính: tiền nằm rải rác ở hàng chục tài khoản của nhiều pháp nhân, tại nhiều ngân hàng. Dự án này đang dư tiền từ đợt thu lớn, dự án kia sắp đến hạn trả nợ vay, và ban điều hành chỉ biết bức tranh tổng thể qua một bảng tính tổng hợp thủ công mỗi tuần."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết đề xuất cách tổ chức quản trị ngân quỹ cho tập đoàn nhiều pháp nhân dự án theo ba cấp: nhìn thấy, dự báo và điều chuyển. Nội dung mang tính quản trị; các giao dịch vốn giữa các pháp nhân cần tuân thủ pháp luật, điều lệ, hợp đồng tín dụng và được pháp chế, tư vấn thuế xem xét."
+      },
+      {
+        "type": "h2",
+        "text": "Cấp 1: nhìn thấy vị thế tiền hằng ngày"
+      },
+      {
+        "type": "p",
+        "text": "Bước đầu tiên, và cũng là bước mang lại giá trị nhanh nhất, là có một bảng vị thế tiền cập nhật hằng ngày cho toàn tập đoàn: số dư từng tài khoản, theo pháp nhân, theo ngân hàng, theo dự án. Điều kiện để bảng này đáng tin là sổ quỹ và tài khoản ngân hàng của mọi pháp nhân được ghi nhận trên cùng một hệ thống, và sao kê được đối chiếu đều đặn."
+      },
+      {
+        "type": "p",
+        "text": "Nhưng số dư thôi là chưa đủ. Không phải đồng tiền nào trong tài khoản cũng được tự do sử dụng."
+      },
+      {
+        "type": "h2",
+        "text": "Phân loại tiền: tự do và bị hạn chế"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cash-classes",
+          "kind": "stack",
+          "title": "Phân loại tiền trong tài khoản của công ty dự án",
+          "caption": "Ví dụ phân loại. Phạm vi từng lớp phụ thuộc quy định pháp luật, hợp đồng tín dụng, cam kết bảo lãnh và hợp đồng mua bán; cần pháp chế và tài chính cùng xác định.",
+          "alt": "Ngăn xếp bốn lớp tiền: kinh phí bảo trì không phải tiền của chủ đầu tư, tiền bị hạn chế theo hợp đồng tín dụng hoặc cam kết, tiền đã cam kết chi trong kỳ, tiền tự do có thể điều chuyển.",
+          "layers": [
+            {
+              "label": "Kinh phí bảo trì",
+              "detail": "Quản lý riêng, không phải tiền của chủ đầu tư"
+            },
+            {
+              "label": "Tiền bị hạn chế",
+              "detail": "Theo hợp đồng tín dụng, cam kết với ngân hàng"
+            },
+            {
+              "label": "Đã cam kết chi",
+              "detail": "Đề nghị thanh toán đã duyệt, nợ đến hạn"
+            },
+            {
+              "label": "Tiền tự do",
+              "detail": "Có thể dùng cho kế hoạch tập đoàn"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Kinh phí bảo trì"
+      },
+      {
+        "type": "p",
+        "text": "Kinh phí bảo trì phần sở hữu chung của nhà chung cư được thu từ người mua và phải được quản lý, bàn giao theo quy định. Đây không phải tiền của chủ đầu tư và không được tính vào tiền có thể sử dụng. Nên theo dõi trong tài khoản và sổ quỹ riêng."
+      },
+      {
+        "type": "h3",
+        "text": "Tiền bị hạn chế theo hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Hợp đồng tín dụng dự án thường yêu cầu tiền thu từ dự án về tài khoản tại ngân hàng tài trợ, có thể kèm điều kiện về số dư tối thiểu hoặc thứ tự sử dụng. Cam kết với ngân hàng bảo lãnh cũng có thể đặt ra điều kiện tương tự. Pháp luật cũng yêu cầu chủ đầu tư sử dụng tiền ứng trước của người mua đúng mục đích theo quy định; pháp chế cần xác định rõ phạm vi áp dụng cho từng dự án."
+      },
+      {
+        "type": "h3",
+        "text": "Tiền đã cam kết chi"
+      },
+      {
+        "type": "p",
+        "text": "Đề nghị thanh toán đã duyệt chờ chi, nợ nhà cung cấp và nghĩa vụ vay đến hạn trong kỳ. Số tiền này đã có chủ, dù vẫn nằm trong tài khoản."
+      },
+      {
+        "type": "p",
+        "text": "Chỉ phần còn lại mới là tiền tự do. Một bảng vị thế tiền tốt cho ban điều hành thấy ngay con số này theo từng pháp nhân, thay vì tổng số dư dễ gây ảo giác dư dả."
+      },
+      {
+        "type": "h2",
+        "text": "Cấp 2: dự báo theo pháp nhân"
+      },
+      {
+        "type": "p",
+        "text": "Vị thế hôm nay cho biết hiện trạng; dự báo cho biết khi nào thiếu. Dự báo dòng tiền nên lập cho từng pháp nhân, theo tuần cho vài tháng tới và theo tháng cho phần còn lại của năm, với các nguồn:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thu theo lịch thanh toán của hợp đồng mua bán, điều chỉnh theo tỷ lệ thu đúng hạn thực tế.",
+          "Chi theo đơn mua, hợp đồng thi công và kế hoạch ngân sách.",
+          "Trả nợ gốc, lãi theo lịch vay.",
+          "Các khoản thuế, nghĩa vụ về đất dự kiến."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "entity-forecast",
+          "kind": "matrix",
+          "title": "Ví dụ dự báo quý tới theo pháp nhân",
+          "caption": "Ví dụ giả định. Dự báo theo pháp nhân cho thấy sớm đơn vị nào thiếu hụt, để chuẩn bị nguồn trước khi đến hạn thay vì xử lý gấp.",
+          "alt": "Ma trận năm pháp nhân với cột thu dự báo, chi dự báo và trạng thái: hai công ty dự án dư tiền, một công ty dự án thiếu, công ty quỹ đất thiếu nhẹ, công ty mẹ cân bằng.",
+          "corner": "Pháp nhân",
+          "columns": [
+            "Thu dự báo",
+            "Chi dự báo",
+            "Trạng thái"
+          ],
+          "rows": [
+            {
+              "label": "Dự án A",
+              "cells": [
+                "Cao",
+                "Trung bình",
+                "Dư"
+              ]
+            },
+            {
+              "label": "Dự án B",
+              "cells": [
+                "Trung bình",
+                "Thấp",
+                "Dư"
+              ]
+            },
+            {
+              "label": "Dự án C",
+              "cells": [
+                "Thấp",
+                "Cao, trả nợ vay",
+                "Thiếu"
+              ]
+            },
+            {
+              "label": "Quỹ đất",
+              "cells": [
+                "Thấp",
+                "Trung bình",
+                "Thiếu nhẹ"
+              ]
+            },
+            {
+              "label": "Công ty mẹ",
+              "cells": [
+                "Thấp",
+                "Thấp",
+                "Cân bằng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "So sánh dự báo với thực tế mỗi tháng giúp cải thiện độ chính xác. Sai lệch lớn nhất thường nằm ở dòng thu: tỷ lệ khách thanh toán đúng hạn thấp hơn giả định, hoặc mốc xây dựng chậm làm đợt thu theo mốc lùi lại."
+      },
+      {
+        "type": "h2",
+        "text": "Cấp 3: điều chuyển vốn nội bộ có kiểm soát"
+      },
+      {
+        "type": "p",
+        "text": "Khi pháp nhân này dư và pháp nhân kia thiếu, tập đoàn cần điều chuyển vốn. Mỗi hình thức, như góp vốn, cho vay giữa các công ty, ứng trước theo hợp đồng dịch vụ, có hệ quả pháp lý, thuế và kế toán khác nhau. Các nguyên tắc nên áp dụng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mỗi lần điều chuyển có văn bản: hợp đồng vay hoặc quyết định góp vốn, lãi suất, thời hạn, phê duyệt theo điều lệ.",
+          "Không dùng tiền bị hạn chế để điều chuyển.",
+          "Giao dịch giữa các bên liên kết cần tuân thủ quy định về giao dịch liên kết, kể cả về lãi suất và chi phí lãi vay được trừ.",
+          "Lệnh chi điều chuyển đi qua quy trình duyệt như mọi khoản chi lớn, người lập khác người duyệt.",
+          "Theo dõi số dư phải thu, phải trả nội bộ giữa các pháp nhân và đối chiếu hai chiều mỗi tháng."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Vai trò của bộ phận ngân quỹ"
+      },
+      {
+        "type": "p",
+        "text": "Với tập đoàn đủ lớn, nên có một bộ phận ngân quỹ tập trung chịu trách nhiệm ba cấp trên: báo cáo vị thế hằng ngày, chủ trì dự báo hằng tuần, đề xuất điều chuyển và làm việc với ngân hàng. Bộ phận này không thay kế toán của từng công ty dự án, mà dựa trên dữ liệu của họ."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ đến đâu"
+      },
+      {
+        "type": "p",
+        "text": "LandCore hỗ trợ nhiều pháp nhân trong một doanh nghiệp với dữ liệu cách ly theo phân quyền. Sổ quỹ và tài khoản ngân hàng được quản lý theo pháp nhân, sao kê nhập từ tệp và đối chiếu với chứng từ. Dòng tiền kế hoạch – thực tế lọc theo pháp nhân, dự án, mã chi phí; dòng tiền dự kiến lấy từ lịch thanh toán hợp đồng; tuổi nợ phải trả và đề nghị thanh toán qua workflow duyệt. Tác tử AI tài chính có thể đọc vị thế tiền và tuổi nợ phải trả trong phạm vi quyền của người hỏi. LandCore không kết nối API ngân hàng, không tự động gom số dư và không lập báo cáo hợp nhất tập đoàn."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Vì sao không nên nhìn tổng số dư tiền của tập đoàn?",
+        "a": "Vì một phần tiền bị hạn chế theo hợp đồng tín dụng, cam kết hoặc quy định, như kinh phí bảo trì; chỉ phần tiền tự do mới có thể dùng cho kế hoạch tập đoàn."
+      },
+      {
+        "q": "Điều chuyển vốn giữa các công ty dự án cần lưu ý gì?",
+        "a": "Có văn bản và phê duyệt theo điều lệ, không dùng tiền bị hạn chế, tuân thủ quy định về giao dịch liên kết và đối chiếu số dư nội bộ hằng tháng."
+      },
+      {
+        "q": "Dự báo dòng tiền nên lập ở cấp nào?",
+        "a": "Theo từng pháp nhân, theo tuần cho vài tháng tới và theo tháng cho phần còn lại của năm, so sánh với thực tế mỗi tháng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "treasury-management-real-estate-group",
+    "title": "Treasury Management for Multi-Entity Real Estate Groups",
+    "description": "Treasury for property groups with many project companies: central cash position, restricted cash, forecasts by entity and controlled intercompany funding.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Property groups usually set up each major project as its own legal entity: project company A, project company B, a land bank company, a distribution company. There are good legal, financing and risk reasons for this, but it challenges the CFO: cash sits across dozens of accounts in many entities and banks. One project is flush after a big collection round, another faces a loan repayment, and management sees the overall picture only through a manually consolidated spreadsheet each week."
+      },
+      {
+        "type": "p",
+        "text": "This article proposes organising treasury for a multi-entity group at three levels: visibility, forecasting and movement. It is a management view; intercompany capital transactions must comply with law, charters and loan agreements and be reviewed by legal and tax advisers."
+      },
+      {
+        "type": "h2",
+        "text": "Level 1: see the cash position daily"
+      },
+      {
+        "type": "p",
+        "text": "The first step, and the quickest win, is a daily cash position for the whole group: balances by account, entity, bank and project. For it to be trusted, every entity's cash books and bank accounts must be recorded in one system and statements reconciled regularly."
+      },
+      {
+        "type": "p",
+        "text": "But balances alone are not enough. Not every dong in the account is free to use."
+      },
+      {
+        "type": "h2",
+        "text": "Classify cash: free and restricted"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cash-classes",
+          "kind": "stack",
+          "title": "Classifying cash in a project company's accounts",
+          "caption": "Example classification. The scope of each layer depends on law, loan agreements, guarantee commitments and sale contracts; legal and finance should define it together.",
+          "alt": "Four-layer stack: maintenance fund that is not the developer's money, cash restricted by loan agreements or commitments, cash committed to payments in the period, free cash available to move.",
+          "layers": [
+            {
+              "label": "Maintenance fund",
+              "detail": "Kept separately, not the developer's money"
+            },
+            {
+              "label": "Restricted cash",
+              "detail": "Per loan agreements, bank commitments"
+            },
+            {
+              "label": "Committed",
+              "detail": "Approved payments, debt due"
+            },
+            {
+              "label": "Free cash",
+              "detail": "Available for group plans"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Maintenance fund"
+      },
+      {
+        "type": "p",
+        "text": "The apartment common-area maintenance fund is collected from buyers and must be managed and transferred as regulated. It is not the developer's money and must not count as usable cash. Track it in separate accounts and cash books."
+      },
+      {
+        "type": "h3",
+        "text": "Cash restricted by contract"
+      },
+      {
+        "type": "p",
+        "text": "Project loan agreements often require project collections to flow into accounts at the financing bank, sometimes with minimum balances or a waterfall. Guarantee arrangements may add similar conditions. The law also requires developers to use buyers' advance payments for their proper purpose; legal should define the scope for each project."
+      },
+      {
+        "type": "h3",
+        "text": "Committed cash"
+      },
+      {
+        "type": "p",
+        "text": "Approved payment requests awaiting payment, supplier balances and loan obligations due in the period. This money already has an owner, even while it sits in the account."
+      },
+      {
+        "type": "p",
+        "text": "Only the remainder is free cash. A good position report shows management this figure per entity, instead of a total balance that suggests false comfort."
+      },
+      {
+        "type": "h2",
+        "text": "Level 2: forecast by entity"
+      },
+      {
+        "type": "p",
+        "text": "Today's position shows where you are; the forecast shows when you will be short. Forecast each entity weekly for the next few months and monthly for the rest of the year, from:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Collections per sale contract schedules, adjusted for actual on-time payment rates.",
+          "Payments per purchase orders, construction contracts and budgets.",
+          "Principal and interest per loan schedules.",
+          "Expected taxes and land obligations."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "entity-forecast",
+          "kind": "matrix",
+          "title": "Example next-quarter forecast by entity",
+          "caption": "Hypothetical example. Forecasting by entity shows early which unit will be short, so funding is arranged before it is due rather than in a rush.",
+          "alt": "Matrix of five entities with forecast receipts, forecast payments and status: two project companies in surplus, one project company short, the land bank company slightly short, the parent balanced.",
+          "corner": "Entity",
+          "columns": [
+            "Receipts",
+            "Payments",
+            "Status"
+          ],
+          "rows": [
+            {
+              "label": "Project A",
+              "cells": [
+                "High",
+                "Medium",
+                "Surplus"
+              ]
+            },
+            {
+              "label": "Project B",
+              "cells": [
+                "Medium",
+                "Low",
+                "Surplus"
+              ]
+            },
+            {
+              "label": "Project C",
+              "cells": [
+                "Low",
+                "High, loan repayment",
+                "Short"
+              ]
+            },
+            {
+              "label": "Land bank",
+              "cells": [
+                "Low",
+                "Medium",
+                "Slightly short"
+              ]
+            },
+            {
+              "label": "Parent",
+              "cells": [
+                "Low",
+                "Low",
+                "Balanced"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Comparing forecast with actual each month improves accuracy. The biggest gaps are usually on collections: lower on-time payment than assumed, or delayed construction milestones pushing milestone installments back."
+      },
+      {
+        "type": "h2",
+        "text": "Level 3: controlled intercompany funding"
+      },
+      {
+        "type": "p",
+        "text": "When one entity has surplus and another a shortfall, the group must move funds. Each form, capital contribution, intercompany loan, advance under a service agreement, has different legal, tax and accounting consequences. Principles:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Document every movement: loan agreement or contribution resolution, rate, term, approval under the charter.",
+          "Never move restricted cash.",
+          "Related-party transactions must follow transfer pricing rules, including on interest rates and deductible interest.",
+          "Transfer payments go through approval like any large payment, preparer different from approver.",
+          "Track intercompany receivables and payables and reconcile both sides monthly."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "The treasury team's role"
+      },
+      {
+        "type": "p",
+        "text": "In a large enough group, a central treasury team should own the three levels: daily position reporting, leading the weekly forecast, proposing movements and dealing with banks. It does not replace each project company's accounting but relies on its data."
+      },
+      {
+        "type": "h2",
+        "text": "How far LandCore helps"
+      },
+      {
+        "type": "p",
+        "text": "LandCore supports multiple legal entities within one company, with data isolated by permissions. Cash books and bank accounts are managed per entity, with statements imported from files and matched to documents. Planned-versus-actual cash flow filters by entity, project and cost code; projected cash flow comes from contract payment schedules; payables aging and payment requests go through approval workflows. The finance AI agent can read the cash position and payables aging within the asker's permissions. LandCore does not connect to bank APIs, does not pool balances automatically and does not produce consolidated group statements."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Why not look at the group's total cash balance?",
+        "a": "Because part of it is restricted by loan agreements, commitments or regulation, such as the maintenance fund; only free cash can serve group plans."
+      },
+      {
+        "q": "What matters when moving funds between project companies?",
+        "a": "Documentation and approval under the charter, never using restricted cash, compliance with related-party rules, and monthly reconciliation of intercompany balances."
+      },
+      {
+        "q": "At what level should cash be forecast?",
+        "a": "By legal entity, weekly for the next few months and monthly for the rest of the year, compared with actuals each month."
+      }
+    ]
+  }
+}

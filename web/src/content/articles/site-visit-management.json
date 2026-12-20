@@ -1,0 +1,410 @@
+{
+  "key": "site-visit-management",
+  "published": "2026-09-23",
+  "topic": "real-estate-management",
+  "cover": "mobileCustomer",
+  "modules": [
+    "crm",
+    "sales",
+    "inventory"
+  ],
+  "related": [
+    "customer-journey-real-estate",
+    "sales-pipeline-stages-real-estate",
+    "customer-qualification-criteria"
+  ],
+  "vi": {
+    "slug": "quan-ly-dan-khach-tham-quan-du-an-nha-mau",
+    "title": "Quản lý dẫn khách tham quan dự án và nhà mẫu hiệu quả",
+    "description": "Quản lý dẫn khách tham quan dự án và nhà mẫu: chuẩn bị trước buổi xem, kịch bản tại chỗ, ghi nhận phản hồi, chăm sóc trong 48 giờ và đo tỷ lệ thành giữ chỗ.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Với hầu hết người mua bất động sản, buổi tham quan dự án hoặc nhà mẫu là thời điểm quyết định. Trước đó, khách chỉ biết dự án qua tài liệu và lời tư vấn; sau buổi xem, khách hoặc tiến gần tới giữ chỗ, hoặc âm thầm chuyển sang dự án khác. Thế nhưng ở nhiều doanh nghiệp, buổi dẫn khách chỉ được ghi nhận bằng một dòng trong nhật ký cá nhân của nhân viên, không có chuẩn bị chung, không có kịch bản và không ai biết tỷ lệ khách đã xem nhà mẫu chuyển thành giữ chỗ là bao nhiêu."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách quản lý buổi tham quan như một bước có kiểm soát trong phễu bán hàng: chuẩn bị trước, vận hành tại chỗ, chăm sóc sau buổi xem và đo lường hiệu quả."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao cần quản lý buổi tham quan như một quy trình?"
+      },
+      {
+        "type": "p",
+        "text": "Buổi tham quan tiêu tốn nguồn lực đáng kể: thời gian của nhân viên, nhà mẫu, xe đưa đón, đôi khi cả chuyên viên tài chính hay kiến trúc sư đi cùng. Cuối tuần, nhà mẫu có thể quá tải trong khi ngày thường vắng khách. Khi không có lịch chung, hai nhóm có thể dẫn khách vào cùng một khung giờ, hoặc khách quan trọng phải chờ."
+      },
+      {
+        "type": "p",
+        "text": "Quan trọng hơn, buổi xem là nơi thu được thông tin chất lượng nhất về nhu cầu và phản đối của khách. Nếu thông tin đó chỉ nằm trong trí nhớ nhân viên, doanh nghiệp mất dữ liệu quý để cải thiện sản phẩm và chính sách."
+      },
+      {
+        "type": "h2",
+        "text": "Trước buổi tham quan"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "visit-cycle",
+          "kind": "flow",
+          "title": "Chu trình một buổi tham quan dự án",
+          "caption": "Buổi tham quan có chuẩn bị, kịch bản và chăm sóc sau; kết quả được ghi nhận như một hoạt động có kết quả theo danh mục.",
+          "alt": "Lưu đồ năm bước: xác nhận lịch hẹn và người quyết định, chuẩn bị danh sách căn phù hợp, dẫn khách theo kịch bản, ghi nhận phản hồi và kết quả, chăm sóc trong 48 giờ.",
+          "steps": [
+            {
+              "label": "Xác nhận lịch hẹn",
+              "detail": "Có người quyết định"
+            },
+            {
+              "label": "Chuẩn bị căn phù hợp",
+              "detail": "Từ bảng hàng hiện tại"
+            },
+            {
+              "label": "Dẫn khách",
+              "detail": "Theo kịch bản thống nhất"
+            },
+            {
+              "label": "Ghi nhận kết quả",
+              "detail": "Ngay trong ngày"
+            },
+            {
+              "label": "Chăm sóc sau",
+              "detail": "Trong 48 giờ"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "Một buổi xem hiệu quả bắt đầu từ trước khi khách đến. Nhân viên nên xác nhận lịch hẹn một ngày trước, hỏi rõ ai sẽ đi cùng, đặc biệt là người cùng quyết định như vợ chồng hay cha mẹ. Đặt lịch theo khung giờ chung của nhà mẫu để tránh trùng."
+      },
+      {
+        "type": "p",
+        "text": "Danh sách căn phù hợp với nhu cầu đã đánh giá nên được chuẩn bị từ bảng hàng tại thời điểm gần nhất. Không gì làm khách thất vọng hơn việc được giới thiệu một căn đẹp rồi phát hiện căn đó đã có người giữ chỗ từ sáng. Với buổi tham quan công trường đang thi công, cần tuân thủ quy định an toàn của ban dự án: khu vực được phép vào, trang bị bảo hộ, người hướng dẫn."
+      },
+      {
+        "type": "h2",
+        "text": "Trong buổi tham quan"
+      },
+      {
+        "type": "p",
+        "text": "Kịch bản dẫn khách giúp mọi khách nhận được thông tin cốt lõi giống nhau, dù do nhân viên nào phụ trách: tổng quan dự án, tiến độ thực tế, tiện ích, căn mẫu, tình trạng pháp lý đã được duyệt để công bố, chính sách bán hàng đang áp dụng. Kịch bản không làm buổi xem cứng nhắc; nó bảo đảm không bỏ sót và không nói vượt quá thông tin đã được duyệt."
+      },
+      {
+        "type": "p",
+        "text": "Trong buổi xem, nhân viên nên tra cứu trạng thái căn trực tiếp trên điện thoại hoặc máy tính bảng, thay vì dựa vào bảng hàng in từ đầu tuần. Khi khách đã chọn được căn, giữ chỗ ngay trên hệ thống trong hạn mức cho phép là cách tốt nhất để không mất căn vào tay người khác."
+      },
+      {
+        "type": "h2",
+        "text": "Ghi nhận kết quả buổi xem"
+      },
+      {
+        "type": "p",
+        "text": "Kết quả buổi xem nên được ghi thành một hoạt động có loại và kết quả theo danh mục, ví dụ: quan tâm cao và muốn giữ chỗ, quan tâm nhưng cần thêm thông tin, chưa phù hợp. Bên cạnh đó là các trường ngắn: căn khách quan tâm, người tham dự, phản đối chính."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "visit-outcomes",
+          "kind": "matrix",
+          "title": "Ví dụ danh mục kết quả buổi tham quan",
+          "caption": "Ví dụ để tham khảo. Mỗi kết quả gắn với hành động tiếp theo và thời hạn, giúp trưởng nhóm theo dõi việc chăm sóc sau buổi xem.",
+          "alt": "Bảng ví dụ bốn kết quả buổi tham quan: muốn giữ chỗ, cần thêm thông tin, cần người quyết định xem lại, chưa phù hợp; với hành động tiếp theo và thời hạn.",
+          "corner": "Kết quả",
+          "columns": [
+            "Hành động tiếp theo",
+            "Thời hạn"
+          ],
+          "rows": [
+            {
+              "label": "Muốn giữ chỗ",
+              "cells": [
+                "Giữ chỗ, gửi báo giá",
+                "Trong ngày"
+              ]
+            },
+            {
+              "label": "Cần thêm thông tin",
+              "cells": [
+                "Gửi đúng thông tin hỏi",
+                "24 giờ"
+              ]
+            },
+            {
+              "label": "Cần người quyết định xem",
+              "cells": [
+                "Hẹn buổi xem thứ hai",
+                "Trong tuần"
+              ]
+            },
+            {
+              "label": "Chưa phù hợp",
+              "cells": [
+                "Ghi lý do, đóng hoặc chờ",
+                "Theo lý do"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Ghi nhận nên được làm ngay trong ngày. Sau hai ngày, chi tiết về phản đối của khách đã mờ, và thông tin ghi lại thường chỉ còn “khách quan tâm”."
+      },
+      {
+        "type": "h2",
+        "text": "Chăm sóc trong 48 giờ"
+      },
+      {
+        "type": "p",
+        "text": "Khoảng thời gian ngay sau buổi xem là lúc khách so sánh và thảo luận với gia đình. Một liên hệ trong 24 đến 48 giờ, mang đúng thông tin khách đã hỏi, thường hiệu quả hơn nhiều so với tin nhắn chung chung vài ngày sau. Nếu khách cần người quyết định xem lại, đề xuất lịch cụ thể ngay trong cuộc gọi."
+      },
+      {
+        "type": "h2",
+        "text": "Đo lường hiệu quả buổi tham quan"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tỷ lệ khách đến đúng hẹn trên số lịch hẹn đã xác nhận.",
+          "Tỷ lệ khách đã xem chuyển thành giữ chỗ trong một khoảng thời gian, theo nhân viên và theo nguồn.",
+          "Thời gian trung bình từ buổi xem đến giữ chỗ.",
+          "Phân bố các phản đối chính sau buổi xem, theo loại sản phẩm."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Các chỉ số này cho biết nhân viên nào dẫn khách hiệu quả, nguồn khách nào đến xem nghiêm túc và vấn đề sản phẩm nào lặp lại."
+      },
+      {
+        "type": "h3",
+        "text": "Quản lý công suất nhà mẫu vào cuối tuần"
+      },
+      {
+        "type": "p",
+        "text": "Nhà mẫu thường quá tải vào cuối tuần và các dịp mở bán. Khi đó, lịch hẹn chung theo khung giờ, số nhân viên trực theo ca và quy tắc ưu tiên cho khách đã xác nhận lịch giúp tránh cảnh khách phải chờ lâu hoặc bị phục vụ vội vàng. Khách đến không hẹn trước vẫn nên được tiếp đón, nhưng cần được ghi nhận thành lead mới với nguồn phù hợp, thay vì chỉ được tư vấn rồi ra về mà không có dữ liệu."
+      },
+      {
+        "type": "p",
+        "text": "Sau mỗi cuối tuần, trưởng nhóm nên xem nhanh số lượt xem, số khách đến không hẹn, số giữ chỗ phát sinh và các phản đối lặp lại nhiều nhất. Nếu một phản đối như tiến độ thi công hay giá căn góc xuất hiện liên tục, đó là thông tin cần chuyển tới ban dự án hoặc bộ phận định giá."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ quản lý buổi tham quan như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, buổi tham quan được ghi như hoạt động của lead hoặc khách hàng, với loại và kết quả theo danh mục do doanh nghiệp quản lý, kèm trường tuỳ chỉnh khi cần. Nhân viên tra cứu bảng hàng và hồ sơ khách qua giao diện web responsive trên điện thoại; giữ chỗ được tuần tự hóa để chống bán trùng, có hạn mức và thời hạn. Báo giá tính từ bảng giá, chính sách và khuyến mãi đang hiệu lực. Report Studio với bộ dữ liệu lead và sự kiện bán hàng hỗ trợ đo tỷ lệ chuyển đổi sau buổi xem theo nhân viên và nguồn."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên giữ chỗ ngay trong buổi tham quan không?",
+        "a": "Nếu khách đã chọn được căn và trong hạn mức cho phép, giữ chỗ ngay trên hệ thống giúp không mất căn vào tay người khác trong thời gian khách cân nhắc."
+      },
+      {
+        "q": "Thông tin nào cần ghi sau buổi xem?",
+        "a": "Kết quả theo danh mục, căn khách quan tâm, người tham dự, phản đối chính và hành động tiếp theo có thời hạn. Nên ghi ngay trong ngày."
+      },
+      {
+        "q": "Bao lâu nên liên hệ lại sau buổi xem?",
+        "a": "Trong 24 đến 48 giờ, mang đúng thông tin khách đã hỏi, và đề xuất lịch cụ thể nếu cần người quyết định xem lại."
+      }
+    ]
+  },
+  "en": {
+    "slug": "managing-site-visits-and-show-units",
+    "title": "Managing Project Site Visits and Show Unit Tours Effectively",
+    "description": "Managing project site visits and show unit tours: preparing each visit, a shared tour script, recording feedback, 48-hour follow-up and visit-to-hold rates.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "For most property buyers, the project or show unit visit is the decisive moment. Before it, they know the project only through brochures and advice; after it, they either move closer to a hold or quietly switch to another project. Yet in many companies a visit is recorded as a single line in a salesperson's personal notes, with no shared preparation, no script and no idea what share of visitors go on to place a hold."
+      },
+      {
+        "type": "p",
+        "text": "This article treats the visit as a controlled step in the sales pipeline: preparation, conduct on the day, follow-up and measurement."
+      },
+      {
+        "type": "h2",
+        "text": "Why manage visits as a process?"
+      },
+      {
+        "type": "p",
+        "text": "Visits use significant resources: staff time, the show unit, transport, sometimes a finance specialist or architect. At weekends the show unit can be overloaded while weekdays are quiet. Without a shared calendar, two teams may bring buyers at the same time, or an important buyer has to wait."
+      },
+      {
+        "type": "p",
+        "text": "More importantly, the visit produces the best information about buyer needs and objections. If it stays in a salesperson's memory, the company loses valuable data for improving product and policy."
+      },
+      {
+        "type": "h2",
+        "text": "Before the visit"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "visit-cycle",
+          "kind": "flow",
+          "title": "The cycle of a project visit",
+          "caption": "A visit has preparation, a script and follow-up; the result is logged as an activity with an outcome from a list.",
+          "alt": "Five-step flow: confirm the appointment and decision-makers, prepare suitable units, tour by script, record feedback and outcome, follow up within 48 hours.",
+          "steps": [
+            {
+              "label": "Confirm appointment",
+              "detail": "Decision-makers attend"
+            },
+            {
+              "label": "Prepare units",
+              "detail": "From current inventory"
+            },
+            {
+              "label": "Tour",
+              "detail": "Using a shared script"
+            },
+            {
+              "label": "Record outcome",
+              "detail": "Same day"
+            },
+            {
+              "label": "Follow up",
+              "detail": "Within 48 hours"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "An effective visit starts before the buyer arrives. Confirm the appointment the day before and ask who is coming, especially co-decision-makers such as a spouse or parents. Book within the show unit's shared time slots to avoid clashes."
+      },
+      {
+        "type": "p",
+        "text": "Prepare a list of suitable units from the latest inventory. Nothing disappoints a buyer more than falling for a unit only to learn it was held that morning. For construction site tours, follow the project team's safety rules: permitted areas, protective equipment and a guide."
+      },
+      {
+        "type": "h2",
+        "text": "During the visit"
+      },
+      {
+        "type": "p",
+        "text": "A tour script ensures every buyer receives the same core information whoever leads the tour: project overview, actual progress, amenities, the show unit, legal status approved for disclosure and the current sales policy. The script does not make the visit rigid; it prevents omissions and statements beyond approved information."
+      },
+      {
+        "type": "p",
+        "text": "During the tour, check unit status live on a phone or tablet rather than a printed sheet from Monday. Once the buyer has chosen, placing a hold in the system within the allowed limit is the best way to avoid losing the unit to someone else."
+      },
+      {
+        "type": "h2",
+        "text": "Recording the outcome"
+      },
+      {
+        "type": "p",
+        "text": "Log the visit as an activity with a type and an outcome from a list, such as very interested and wants a hold, interested but needs information, not a fit. Add short fields: units of interest, attendees and main objections."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "visit-outcomes",
+          "kind": "matrix",
+          "title": "Example list of visit outcomes",
+          "caption": "Example for reference. Each outcome has a next action and deadline, helping team leads track follow-up after visits.",
+          "alt": "Example table of four visit outcomes: wants a hold, needs more information, decision-maker must visit, not a fit; with next action and deadline.",
+          "corner": "Outcome",
+          "columns": [
+            "Next action",
+            "Deadline"
+          ],
+          "rows": [
+            {
+              "label": "Wants a hold",
+              "cells": [
+                "Hold, send quotation",
+                "Same day"
+              ]
+            },
+            {
+              "label": "Needs information",
+              "cells": [
+                "Send what was asked",
+                "24 hours"
+              ]
+            },
+            {
+              "label": "Decision-maker to visit",
+              "cells": [
+                "Book a second visit",
+                "This week"
+              ]
+            },
+            {
+              "label": "Not a fit",
+              "cells": [
+                "Record reason, close or wait",
+                "Per reason"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Record it the same day. Two days later, the details of objections have faded and the note usually says just \"interested\"."
+      },
+      {
+        "type": "h2",
+        "text": "Follow up within 48 hours"
+      },
+      {
+        "type": "p",
+        "text": "Right after the visit, buyers compare options and talk with family. A contact within 24 to 48 hours with exactly the information they asked for is usually far more effective than a generic message days later. If a decision-maker needs to see the unit, propose a specific time during the call."
+      },
+      {
+        "type": "h2",
+        "text": "Measuring visit effectiveness"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Show rate against confirmed appointments.",
+          "Visit-to-hold conversion within a set period, by salesperson and by source.",
+          "Average time from visit to hold.",
+          "Distribution of main objections after visits, by product type."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "These show which salespeople run effective visits, which sources bring serious visitors and which product issues keep recurring."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports site visits"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, a visit is logged as an activity on the lead or customer, with types and outcomes from company-managed lists and custom fields where needed. Staff check the inventory and customer records through the responsive web interface on their phones; holds are serialised to prevent double-selling, with limits and expiry. Quotations are calculated from the active price list, policies and promotions. Report Studio's leads and sales events datasets help measure conversion after visits by salesperson and source."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should a hold be placed during the visit?",
+        "a": "If the buyer has chosen a unit and you are within the allowed limit, holding it in the system keeps the unit while the buyer decides."
+      },
+      {
+        "q": "What should be recorded after a visit?",
+        "a": "The outcome from a list, units of interest, attendees, main objections and a next action with a deadline, ideally the same day."
+      },
+      {
+        "q": "How soon should you follow up after a visit?",
+        "a": "Within 24 to 48 hours with the information the buyer asked for, proposing a specific time if a decision-maker needs to visit."
+      }
+    ]
+  }
+}

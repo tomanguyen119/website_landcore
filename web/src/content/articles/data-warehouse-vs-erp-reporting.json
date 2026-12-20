@@ -1,0 +1,347 @@
+{
+ "key": "data-warehouse-vs-erp-reporting",
+ "published": "2026-08-21",
+ "topic": "business-intelligence",
+ "cover": "reportStudio",
+ "modules": [
+  "analytics",
+  "administration"
+ ],
+ "related": [
+  "self-service-report-studio",
+  "metric-dictionary",
+  "api-integration-real-estate"
+ ],
+ "vi": {
+  "slug": "kho-du-lieu-hay-bao-cao-trong-erp-bat-dong-san",
+  "title": "Kho dữ liệu hay báo cáo trong ERP: doanh nghiệp BĐS cần gì?",
+  "description": "Khi nào báo cáo dựng sẵn trong ERP bất động sản là đủ, khi nào cần kho dữ liệu riêng: tiêu chí quyết định, chi phí ẩn, kiến trúc trung gian và lộ trình.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Khi doanh nghiệp bất động sản bắt đầu nghiêm túc với số liệu, câu hỏi “có cần xây kho dữ liệu không” thường xuất hiện rất sớm – đôi khi trước cả khi dữ liệu giao dịch được chuẩn hóa. Kho dữ liệu (data warehouse) nghe hiện đại và linh hoạt, nhưng nó cũng là một dự án riêng với chi phí, đội ngũ và rủi ro riêng. Trong nhiều trường hợp, phần báo cáo có sẵn trong hệ thống quản trị đã trả lời được phần lớn câu hỏi điều hành."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này giúp ban điều hành và giám đốc công nghệ quyết định: dùng báo cáo trong ERP, xây kho dữ liệu, hay một kiến trúc trung gian."
+   },
+   {
+    "type": "h2",
+    "text": "Hai cách tiếp cận khác nhau ở đâu"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "dw-vs-erp",
+     "kind": "compare",
+     "title": "Báo cáo trong ERP so với kho dữ liệu riêng",
+     "caption": "Hai cách tiếp cận phục vụ nhu cầu khác nhau; nhiều doanh nghiệp đi từ báo cáo trong ERP và chỉ thêm kho dữ liệu khi cần ghép nhiều nguồn.",
+     "alt": "So sánh hai cột: báo cáo trong ERP có số liệu tức thời, phân quyền sẵn, một định nghĩa chỉ số; kho dữ liệu ghép được nhiều nguồn, phân tích lịch sử dài nhưng phải xây lại phân quyền và có độ trễ.",
+     "left": {
+      "title": "Báo cáo trong ERP",
+      "items": [
+       "Số liệu tức thời từ dữ liệu nghiệp vụ",
+       "Phân quyền và phạm vi dữ liệu có sẵn",
+       "Một định nghĩa chỉ số, một nguồn sự thật",
+       "Hạn chế khi ghép dữ liệu bên ngoài"
+      ]
+     },
+     "right": {
+      "title": "Kho dữ liệu riêng",
+      "items": [
+       "Ghép được nhiều hệ thống và nguồn ngoài",
+       "Phân tích lịch sử dài, mô hình thống kê",
+       "Phải xây lại phân quyền và định nghĩa",
+       "Có độ trễ và chi phí vận hành đường ống"
+      ]
+     }
+    }
+   },
+   {
+    "type": "p",
+    "text": "Báo cáo trong ERP đọc trực tiếp từ dữ liệu nghiệp vụ, nên số liệu luôn cập nhật và tự động tuân theo phân quyền của hệ thống: trưởng nhóm kinh doanh chỉ thấy giao dịch của nhóm mình, kế toán pháp nhân A không thấy số của pháp nhân B. Đổi lại, khả năng kết hợp với dữ liệu bên ngoài hạn chế và các phân tích lịch sử dài hạn có thể nặng."
+   },
+   {
+    "type": "p",
+    "text": "Kho dữ liệu sao chép dữ liệu từ nhiều hệ thống vào một nơi, tổ chức lại cho phân tích. Nó mạnh khi cần ghép nhiều nguồn và phân tích sâu, nhưng mọi quy tắc phân quyền, mọi định nghĩa chỉ số phải được xây dựng lại ở tầng kho – và giữ đồng bộ với hệ thống gốc."
+   },
+   {
+    "type": "h2",
+    "text": "Khi nào báo cáo trong ERP là đủ"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Phần lớn dữ liệu cần phân tích nằm trong một hệ thống: bảng hàng, giao dịch, hợp đồng, thu tiền, công nợ.",
+     "Câu hỏi chủ yếu mang tính vận hành và điều hành: còn bao nhiêu hàng, bán được bao nhiêu, thu được bao nhiêu, ai đang quá hạn.",
+     "Phân quyền dữ liệu là yêu cầu nghiêm ngặt, nhất là với dữ liệu khách hàng và số liệu tài chính nhạy cảm.",
+     "Doanh nghiệp chưa có đội phân tích dữ liệu chuyên trách để vận hành kho."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Với chủ đầu tư quy mô vừa, điều kiện này thường đúng trong vài năm đầu chuyển đổi số. Ưu tiên lúc này là chuẩn hóa dữ liệu gốc và thống nhất định nghĩa chỉ số, không phải thêm một tầng dữ liệu."
+   },
+   {
+    "type": "h2",
+    "text": "Khi nào nên cân nhắc kho dữ liệu"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Cần ghép dữ liệu từ nhiều hệ thống không cùng nền tảng: kế toán riêng, hệ thống nhân sự, dữ liệu thị trường mua ngoài, dữ liệu quảng cáo.",
+     "Cần phân tích lịch sử nhiều năm với khối lượng lớn, hoặc mô hình thống kê, học máy.",
+     "Tập đoàn nhiều công ty dùng nhiều hệ thống khác nhau và cần một tầng tổng hợp chung.",
+     "Có đội ngũ phân tích dữ liệu đủ năng lực vận hành, kiểm soát chất lượng và bảo mật kho."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Ngay cả khi đáp ứng các điều kiện trên, kho dữ liệu không thay thế báo cáo vận hành trong ERP. Hai thứ phục vụ hai nhóm người dùng và hai nhịp thời gian khác nhau."
+   },
+   {
+    "type": "h2",
+    "text": "Năm câu hỏi trước khi quyết định"
+   },
+   {
+    "type": "p",
+    "text": "Trước khi phê duyệt một dự án kho dữ liệu, ban điều hành nên yêu cầu câu trả lời bằng văn bản cho năm câu hỏi. Những câu hỏi kinh doanh cụ thể nào hiện chưa trả lời được và vì sao? Dữ liệu cần ghép nằm ở những hệ thống nào, ai sở hữu? Phân quyền trong kho sẽ được xây dựng và kiểm tra thế nào để không rộng hơn hệ thống gốc? Định nghĩa chỉ số lấy từ đâu và ai chịu trách nhiệm giữ đồng bộ? Ai vận hành kho sau khi dự án kết thúc và chi phí hằng năm là bao nhiêu? Nếu chưa trả lời rõ được, thường là doanh nghiệp chưa sẵn sàng, và nên đầu tư trước vào chất lượng dữ liệu gốc."
+   },
+   {
+    "type": "h2",
+    "text": "Chi phí ẩn của kho dữ liệu"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Phân quyền phải xây lại: nếu kho cho mọi người xem mọi thứ, doanh nghiệp vừa tạo ra một lỗ hổng dữ liệu khách hàng.",
+     "Định nghĩa chỉ số bị nhân đôi: một định nghĩa trong ERP, một trong kho, dễ lệch nhau theo thời gian.",
+     "Độ trễ dữ liệu: số trong kho thường chậm vài giờ đến một ngày, gây tranh luận khi đặt cạnh số trong hệ thống nghiệp vụ.",
+     "Dữ liệu cá nhân bị sao chép thêm một nơi, mở rộng phạm vi phải bảo vệ theo quy định về bảo vệ dữ liệu cá nhân.",
+     "Chi phí vận hành liên tục: đường ống dữ liệu hỏng khi hệ thống gốc thay đổi cấu trúc."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Kiến trúc trung gian: đi từng bước"
+   },
+   {
+    "type": "p",
+    "text": "Không cần chọn một trong hai ngay từ đầu. Một lộ trình thực tế:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Giai đoạn 1: dùng dashboard và báo cáo tự phục vụ trong ERP; thống nhất từ điển chỉ số.",
+     "Giai đoạn 2: xuất dữ liệu định kỳ (Excel, CSV) có kiểm soát cho các phân tích đặc thù; ghi nhật ký mỗi lần xuất.",
+     "Giai đoạn 3: khi nhu cầu ghép nguồn rõ ràng, lấy dữ liệu qua giao diện lập trình có khóa riêng, hạn dùng và giới hạn tần suất, chỉ lấy những trường thực sự cần, che hoặc bỏ dữ liệu cá nhân.",
+     "Giai đoạn 4: xây kho dữ liệu cho các câu hỏi liên hệ thống, giữ ERP làm nguồn sự thật cho định nghĩa chỉ số."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Ở mỗi giai đoạn, câu hỏi cần trả lời là: câu hỏi kinh doanh nào hiện chưa trả lời được, và tầng tiếp theo có giải quyết đúng câu hỏi đó không."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore đứng ở đâu trong lộ trình này"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Dashboard điều hành và dashboard động đọc từ dữ liệu nghiệp vụ, số liệu luôn theo quyền người xem; có mẫu cho kinh doanh, thu tiền và công nợ, kho căn, marketing.",
+     "Report Studio có 16 bộ dữ liệu, bảng xoay, top-N, chỉ số tính toán; xuất Excel, CSV có ghi nhật ký; lịch gửi báo cáo qua email theo quyền người nhận.",
+     "Khóa API đối tác có băm, hạn dùng và giới hạn tần suất cho các tích hợp được duyệt.",
+     "LandCore chưa có kho dữ liệu riêng, chưa có trình kết nối chính thức tới Power BI hay Looker và chưa có tầng ngữ nghĩa dùng chung cho AI; doanh nghiệp cần kho dữ liệu sẽ tích hợp qua xuất dữ liệu hoặc giao diện lập trình."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Doanh nghiệp bất động sản có bắt buộc phải có kho dữ liệu không?",
+    "a": "Không. Nếu phần lớn dữ liệu nằm trong một hệ thống quản trị và câu hỏi chủ yếu là vận hành, điều hành, báo cáo trong hệ thống thường là đủ."
+   },
+   {
+    "q": "Rủi ro lớn nhất khi xây kho dữ liệu là gì?",
+    "a": "Phân quyền và định nghĩa chỉ số phải xây lại; nếu làm không chặt, kho trở thành nơi lộ dữ liệu khách hàng và số liệu lệch với hệ thống gốc."
+   },
+   {
+    "q": "Có thể bắt đầu với Excel thay vì kho dữ liệu không?",
+    "a": "Có, miễn là việc xuất dữ liệu có kiểm soát, ghi nhật ký và định nghĩa chỉ số vẫn lấy từ hệ thống gốc."
+   },
+   {
+    "q": "LandCore có kết nối Power BI không?",
+    "a": "Chưa có trình kết nối chính thức. Doanh nghiệp có thể dùng dữ liệu xuất Excel, CSV hoặc tích hợp qua giao diện lập trình với khóa API được kiểm soát."
+   }
+  ]
+ },
+ "en": {
+  "slug": "data-warehouse-vs-erp-reporting",
+  "title": "Data warehouse or ERP reporting: what real estate firms need",
+  "description": "When built-in ERP reporting is enough for a real estate company and when a data warehouse pays off: decision criteria, hidden costs and a stepwise path.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Once a real estate company gets serious about data, “do we need a data warehouse?” comes up early – sometimes before transaction data is even standardised. A warehouse sounds modern and flexible, but it is a project of its own with its own cost, team and risk. In many cases the reporting built into the management system already answers most executive questions."
+   },
+   {
+    "type": "p",
+    "text": "This article helps executives and IT leaders decide between ERP reporting, a data warehouse or something in between."
+   },
+   {
+    "type": "h2",
+    "text": "How the two approaches differ"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "dw-vs-erp",
+     "kind": "compare",
+     "title": "ERP reporting versus a separate data warehouse",
+     "caption": "The two serve different needs; many companies start with ERP reporting and add a warehouse only when sources must be combined.",
+     "alt": "Two-column comparison: ERP reporting offers live figures, built-in permissions and one metric definition; a warehouse combines sources and long history but must rebuild permissions and adds latency.",
+     "left": {
+      "title": "ERP reporting",
+      "items": [
+       "Live figures from operational data",
+       "Permissions and data scope built in",
+       "One metric definition, one source of truth",
+       "Limited when combining external data"
+      ]
+     },
+     "right": {
+      "title": "Separate data warehouse",
+      "items": [
+       "Combines many systems and external sources",
+       "Long history, statistical models",
+       "Permissions and definitions rebuilt",
+       "Latency and pipeline running costs"
+      ]
+     }
+    }
+   },
+   {
+    "type": "p",
+    "text": "ERP reporting reads operational data directly, so figures are current and automatically follow system permissions: a sales team lead sees only their team’s deals, legal entity A’s accountant cannot see entity B. In exchange, combining external data is limited and long historical analysis can be heavy."
+   },
+   {
+    "type": "p",
+    "text": "A warehouse copies data from many systems into one place, reorganised for analysis. It shines when sources must be combined and analysis goes deep, but every permission rule and metric definition must be rebuilt in the warehouse – and kept in sync with the source."
+   },
+   {
+    "type": "h2",
+    "text": "When ERP reporting is enough"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Most data you need sits in one system: inventory, transactions, contracts, collections, receivables.",
+     "Questions are mainly operational and executive: what is left, what sold, what was collected, who is overdue.",
+     "Data permissions are strict, especially for customer data and sensitive financials.",
+     "There is no dedicated analytics team to run a warehouse."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "For mid-sized developers this is usually true for the first years of digital transformation. The priority is clean source data and agreed metric definitions, not another data layer."
+   },
+   {
+    "type": "h2",
+    "text": "When to consider a warehouse"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "You need to combine systems on different platforms: separate accounting, HR, purchased market data, advertising data.",
+     "You need multi-year history at volume, or statistical and machine-learning models.",
+     "A group with many companies on different systems needs a common consolidation layer.",
+     "You have an analytics team able to run, quality-check and secure it."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Even then, a warehouse does not replace operational reporting in the ERP. They serve different users at different speeds."
+   },
+   {
+    "type": "h2",
+    "text": "Five questions before deciding"
+   },
+   {
+    "type": "p",
+    "text": "Before approving a warehouse project, management should get written answers to five questions. Which specific business questions can we not answer today, and why? Which systems hold the data to combine, and who owns them? How will warehouse permissions be built and tested so they are never wider than the source? Where do metric definitions come from and who keeps them in sync? Who runs the warehouse after the project, at what annual cost? If the answers are unclear, the company is usually not ready and should invest in source-data quality first."
+   },
+   {
+    "type": "h2",
+    "text": "Hidden costs of a warehouse"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Permissions must be rebuilt; a warehouse where everyone sees everything is a customer-data leak waiting to happen.",
+     "Metric definitions are duplicated – one in the ERP, one in the warehouse – and drift apart.",
+     "Data latency of hours to a day causes arguments when figures sit next to the live system.",
+     "Personal data is copied to one more place, widening what must be protected under data protection rules.",
+     "Ongoing running cost: pipelines break when source systems change."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "A stepwise path"
+   },
+   {
+    "type": "p",
+    "text": "You need not choose on day one. A practical path:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Stage 1: use ERP dashboards and self-service reports; agree the metric dictionary.",
+     "Stage 2: controlled periodic exports (Excel, CSV) for special analyses, with every export logged.",
+     "Stage 3: when the need to combine sources is clear, pull data through an API with its own key, expiry and rate limit, taking only the fields you need and masking or dropping personal data.",
+     "Stage 4: build a warehouse for cross-system questions, keeping the ERP as the source of truth for metric definitions."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "At each stage ask: which business question can we not answer today, and does the next layer answer exactly that?"
+   },
+   {
+    "type": "h2",
+    "text": "Where LandCore fits"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The executive dashboard and dynamic dashboards read operational data and always respect the viewer’s permissions, with templates for sales, collections and receivables, inventory and marketing.",
+     "Report Studio offers 16 datasets, pivots, top-N and calculated metrics; Excel and CSV exports are logged; scheduled email reports respect each recipient’s permissions.",
+     "Partner API keys are hashed, expire and are rate-limited for approved integrations.",
+     "LandCore has no built-in data warehouse, no official Power BI or Looker connector and no shared semantic layer for AI yet; companies that need a warehouse integrate through exports or the API."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Must a real estate company have a data warehouse?",
+    "a": "No. If most data sits in one management system and questions are mainly operational and executive, built-in reporting is usually enough."
+   },
+   {
+    "q": "What is the biggest risk in building a warehouse?",
+    "a": "Permissions and metric definitions must be rebuilt; done loosely, the warehouse leaks customer data and drifts from the source system."
+   },
+   {
+    "q": "Can we start with Excel instead of a warehouse?",
+    "a": "Yes, provided exports are controlled and logged and metric definitions still come from the source system."
+   },
+   {
+    "q": "Does LandCore connect to Power BI?",
+    "a": "Not through an official connector. Companies can use Excel or CSV exports or integrate through the API with controlled keys."
+   }
+  ]
+ }
+}

@@ -1,0 +1,389 @@
+{
+ "key": "master-data-management-real-estate",
+ "published": "2026-08-06",
+ "topic": "real-estate-technology",
+ "cover": "propertyTypes",
+ "modules": [
+  "administration",
+  "planning",
+  "crm"
+ ],
+ "related": [
+  "digital-transformation-real-estate",
+  "metric-dictionary",
+  "duplicate-customer-detection"
+ ],
+ "vi": {
+  "slug": "quan-tri-du-lieu-chu-doanh-nghiep-bat-dong-san",
+  "title": "Quản trị dữ liệu chủ (master data) trong doanh nghiệp BĐS",
+  "description": "Dữ liệu chủ của doanh nghiệp bất động sản gồm những gì, ai sở hữu, quy tắc mã, ngừng dùng thay vì xóa, hiệu lực theo ngày và phê duyệt thay đổi trọng yếu.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Mỗi giao dịch bất động sản tham chiếu đến hàng loạt dữ liệu nền: pháp nhân bán, dự án, phân khu, loại sản phẩm, khách hàng, đại lý, đơn vị hành chính. Những dữ liệu được dùng lại ở nhiều nghiệp vụ, thay đổi chậm và có giá trị lâu dài như vậy gọi là dữ liệu chủ (master data). Giao dịch đúng mà dữ liệu chủ sai thì báo cáo vẫn sai."
+   },
+   {
+    "type": "p",
+    "text": "Triệu chứng của dữ liệu chủ kém rất quen thuộc: một khách hàng xuất hiện ba lần với ba cách viết tên, cùng một loại sản phẩm có hai mã ở hai dự án, báo cáo doanh số theo kênh không cộng lại bằng tổng vì nguồn lead được gõ tự do. Bài viết này đưa ra khung quản trị dữ liệu chủ vừa đủ cho một chủ đầu tư hoặc sàn phân phối."
+   },
+   {
+    "type": "h2",
+    "text": "Dữ liệu chủ của doanh nghiệp bất động sản gồm những gì"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "master-data-domains",
+     "kind": "tree",
+     "title": "Các nhóm dữ liệu chủ trong doanh nghiệp bất động sản",
+     "caption": "Mỗi nhóm cần một bộ phận sở hữu, quy tắc mã và quy trình thay đổi riêng; giao dịch hằng ngày chỉ tham chiếu đến chúng.",
+     "alt": "Sơ đồ cây năm nhóm dữ liệu chủ: tổ chức, dự án và sản phẩm, đối tác, tài chính, danh mục dùng chung, mỗi nhóm có các ví dụ cụ thể.",
+     "root": "Dữ liệu chủ",
+     "children": [
+      {
+       "label": "Tổ chức",
+       "children": [
+        "Pháp nhân, mã số thuế",
+        "Phòng ban, chức danh",
+        "Thẩm quyền ký"
+       ]
+      },
+      {
+       "label": "Dự án và sản phẩm",
+       "children": [
+        "Dự án, giai đoạn",
+        "Phân khu, tòa",
+        "Loại sản phẩm, căn"
+       ]
+      },
+      {
+       "label": "Đối tác",
+       "children": [
+        "Khách hàng",
+        "Đại lý",
+        "Nhà cung cấp"
+       ]
+      },
+      {
+       "label": "Tài chính",
+       "children": [
+        "Hệ thống tài khoản",
+        "Mã chi phí",
+        "Tài khoản ngân hàng"
+       ]
+      },
+      {
+       "label": "Danh mục dùng chung",
+       "children": [
+        "Đơn vị hành chính",
+        "Nguồn lead, kênh",
+        "Lý do mất, lý do hủy"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Phân biệt rõ dữ liệu chủ với dữ liệu giao dịch (giữ chỗ, hợp đồng, phiếu thu) và với cấu hình nghiệp vụ (quy tắc thuế, trần thu tiền, quy trình phê duyệt). Ba loại này có nhịp thay đổi và người chịu trách nhiệm khác nhau."
+   },
+   {
+    "type": "h2",
+    "text": "Mỗi nhóm một chủ sở hữu"
+   },
+   {
+    "type": "p",
+    "text": "Chủ sở hữu dữ liệu là bộ phận quyết định định nghĩa, phê duyệt thay đổi và chịu trách nhiệm chất lượng, không nhất thiết là người nhập liệu. Một phân công điển hình:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Pháp nhân, thẩm quyền ký: pháp chế phối hợp kế toán trưởng.",
+     "Dự án, phân khu, loại sản phẩm: ban quản lý dự án hoặc phòng phát triển sản phẩm.",
+     "Khách hàng: phòng kinh doanh và chăm sóc khách hàng, với quy tắc chống trùng chung.",
+     "Đại lý: bộ phận quản lý kênh phân phối.",
+     "Nhà cung cấp, tài khoản ngân hàng của nhà cung cấp: mua sắm phối hợp kế toán.",
+     "Hệ thống tài khoản, mã chi phí: kế toán trưởng.",
+     "Danh mục nguồn lead, lý do mất: marketing và kinh doanh cùng thống nhất."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Năm quy tắc cho mọi loại dữ liệu chủ"
+   },
+   {
+    "type": "h3",
+    "text": "1. Mã duy nhất và không đổi"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi bản ghi có một mã duy nhất trong phạm vi của nó, và mã không bao giờ đổi sau khi tạo. Tên hiển thị có thể sửa; mã thì không, vì mã là thứ các hệ thống khác, tệp nhập và báo cáo cũ dùng để tham chiếu. Thống nhất quy ước mã trước khi tạo dữ liệu, ví dụ mã phân khu gồm mã dự án và số thứ tự."
+   },
+   {
+    "type": "h3",
+    "text": "2. Ngừng dùng thay vì xóa"
+   },
+   {
+    "type": "p",
+    "text": "Một loại sản phẩm, một nguồn lead hay một lý do mất không còn dùng nữa vẫn phải giữ trên các hồ sơ cũ. Đánh dấu ngừng dùng để ẩn khi nhập mới; chỉ cho xóa mục chưa từng được dùng."
+   },
+   {
+    "type": "h3",
+    "text": "3. Hiệu lực theo ngày cho dữ liệu thay đổi theo thời gian"
+   },
+   {
+    "type": "p",
+    "text": "Danh mục đơn vị hành chính sau sáp nhập là ví dụ điển hình: địa chỉ trên hợp đồng ký năm trước phải giữ đúng đơn vị lúc đó, còn hồ sơ mới dùng danh mục mới. Dữ liệu chủ kiểu này cần phiên bản theo ngày hiệu lực thay vì ghi đè."
+   },
+   {
+    "type": "h3",
+    "text": "4. Thay đổi trọng yếu cần người thứ hai"
+   },
+   {
+    "type": "p",
+    "text": "Một số thay đổi dữ liệu chủ có thể gây thất thoát trực tiếp: đổi số tài khoản ngân hàng của nhà cung cấp, đổi mã số thuế của pháp nhân, gộp hai hồ sơ khách hàng. Những thay đổi này cần lý do, người thứ hai duyệt và nhật ký trước – sau."
+   },
+   {
+    "type": "h3",
+    "text": "5. Chống trùng ngay từ lúc tạo"
+   },
+   {
+    "type": "p",
+    "text": "Phát hiện trùng lúc tạo rẻ hơn nhiều so với gộp sau. Với khách hàng, kiểm tra theo số điện thoại, thư điện tử, giấy tờ tùy thân; với nhà cung cấp, theo mã số thuế. Gộp hồ sơ phải thận trọng, có lý do và giữ lịch sử."
+   },
+   {
+    "type": "h2",
+    "text": "Quy trình thay đổi dữ liệu chủ trong thực tế"
+   },
+   {
+    "type": "p",
+    "text": "Một quy trình thay đổi tốt không cần phức tạp. Với thay đổi thông thường như thêm một loại sản phẩm hay đổi tên hiển thị một phân khu, người được giao trong bộ phận sở hữu thực hiện trực tiếp và hệ thống ghi nhật ký. Với thay đổi trọng yếu, quy trình có thêm bước đề nghị và duyệt."
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Người đề nghị nêu bản ghi, giá trị cũ, giá trị mới, lý do và chứng từ căn cứ, ví dụ thư xác nhận của nhà cung cấp về tài khoản mới.",
+     "Người duyệt thuộc bộ phận sở hữu, khác người đề nghị, kiểm tra căn cứ qua kênh độc lập trước khi duyệt.",
+     "Hệ thống áp dụng thay đổi và lưu nhật ký trước – sau, người làm, người duyệt, thời điểm.",
+     "Các bộ phận dùng dữ liệu được thông báo nếu thay đổi ảnh hưởng báo cáo hoặc tích hợp."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Bước kiểm tra qua kênh độc lập đặc biệt quan trọng với tài khoản ngân hàng nhà cung cấp, vì giả mạo thư đổi tài khoản là hình thức lừa đảo thường gặp."
+   },
+   {
+    "type": "h2",
+    "text": "Đo chất lượng dữ liệu chủ"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Số hồ sơ khách hàng nghi trùng đang chờ xử lý và thời gian xử lý trung bình.",
+     "Tỷ lệ sản phẩm thiếu diện tích tính giá hoặc thiếu loại sản phẩm.",
+     "Số đơn mua hoặc đề nghị dùng mã chi phí chưa có trong ngân sách.",
+     "Số mục danh mục được tạo trong tháng; tăng đột biến thường là dấu hiệu nhập tùy tiện.",
+     "Số thay đổi trọng yếu bị từ chối khi duyệt."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Rà các chỉ số này hằng tháng trong cuộc họp ngắn giữa các chủ sở hữu dữ liệu. Quản trị dữ liệu chủ không cần một phòng ban riêng; nó cần sự phân công rõ và một nhịp rà soát đều."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ quản trị dữ liệu chủ như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Pháp nhân, sơ đồ tổ chức, thẩm quyền ký; sửa pháp nhân có khóa phiên bản, xác thực lại và nhật ký trước – sau.",
+     "Cấu trúc dự án, giai đoạn, cây phân khu – tòa và danh mục loại sản phẩm theo nhóm; loại đã có sản phẩm không đổi được nhóm, ngừng dùng thay vì xóa.",
+     "Danh mục động theo doanh nghiệp: mã không đổi, ngừng dùng ẩn khi nhập mới nhưng giữ trên hồ sơ cũ, chỉ xóa mục chưa dùng, hỗ trợ hai cấp.",
+     "Danh mục đơn vị hành chính chuẩn 34 tỉnh, 2 cấp, có phiên bản theo ngày hiệu lực.",
+     "Khách hàng chống trùng bằng giá trị băm, màn hình nghi trùng và gộp thận trọng; đổi tài khoản ngân hàng nhà cung cấp phải qua duyệt hai người."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Dữ liệu chủ khác cấu hình nghiệp vụ thế nào?",
+    "a": "Dữ liệu chủ mô tả các đối tượng như dự án, khách hàng, đại lý. Cấu hình nghiệp vụ mô tả cách xử lý như thuế suất, trần thu tiền, quy trình duyệt. Cả hai cần phiên bản và người chịu trách nhiệm, nhưng do bộ phận khác nhau quản lý."
+   },
+   {
+    "q": "Có nên cho phép đổi mã sản phẩm khi đặt sai?",
+    "a": "Chỉ khi chưa có bất kỳ giao dịch, bảng giá hay tài liệu nào tham chiếu. Sau đó, giữ mã cũ và sửa tên hiển thị; nếu thật cần, tạo bản ghi mới và ngừng dùng bản ghi cũ."
+   },
+   {
+    "q": "Ai nên được thêm mục mới vào danh mục nguồn lead?",
+    "a": "Chỉ quản trị viên được giao, theo đề xuất thống nhất của marketing và kinh doanh. Cho mọi người tự thêm sẽ làm báo cáo theo nguồn mất ý nghĩa."
+   }
+  ]
+ },
+ "en": {
+  "slug": "master-data-management-real-estate",
+  "title": "Master data management for real estate companies",
+  "description": "What master data a real estate company has, who owns it, coding rules, deactivating instead of deleting, effective dating and approval of critical changes.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Every property deal refers to a set of underlying data: the selling legal entity, project, sub-division, product type, customer, agency, administrative unit. Data that is reused across processes, changes slowly and lasts a long time is master data. A correct deal on wrong master data still produces a wrong report."
+   },
+   {
+    "type": "p",
+    "text": "The symptoms are familiar: one buyer appears three times with three spellings, the same product type has two codes in two projects, sales by channel never add up because lead sources were typed freely. This article sets out a right-sized master data framework for a developer or agency."
+   },
+   {
+    "type": "h2",
+    "text": "What master data a real estate company has"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "master-data-domains",
+     "kind": "tree",
+     "title": "Master data domains in a real estate company",
+     "caption": "Each domain needs an owning department, coding rules and its own change process; daily transactions only refer to them.",
+     "alt": "Tree of five master data domains: organisation, projects and products, counterparties, finance and shared catalogues, each with examples.",
+     "root": "Master data",
+     "children": [
+      {
+       "label": "Organisation",
+       "children": [
+        "Legal entities, tax codes",
+        "Departments, positions",
+        "Signing authority"
+       ]
+      },
+      {
+       "label": "Projects and products",
+       "children": [
+        "Projects, phases",
+        "Sub-divisions, towers",
+        "Product types, units"
+       ]
+      },
+      {
+       "label": "Counterparties",
+       "children": [
+        "Customers",
+        "Agencies",
+        "Suppliers"
+       ]
+      },
+      {
+       "label": "Finance",
+       "children": [
+        "Chart of accounts",
+        "Cost codes",
+        "Bank accounts"
+       ]
+      },
+      {
+       "label": "Shared catalogues",
+       "children": [
+        "Administrative units",
+        "Lead sources, channels",
+        "Lost and cancel reasons"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Keep master data distinct from transactions (holds, contracts, receipts) and from business configuration (tax rules, collection caps, approval workflows). They change at different speeds and have different owners."
+   },
+   {
+    "type": "h2",
+    "text": "One owner per domain"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Legal entities and signing authority: legal with the chief accountant.",
+     "Projects, sub-divisions, product types: project management or product development.",
+     "Customers: sales and customer service, under one duplicate rule.",
+     "Agencies: channel management.",
+     "Suppliers and their bank accounts: procurement with accounting.",
+     "Chart of accounts and cost codes: the chief accountant.",
+     "Lead sources and lost reasons: agreed by marketing and sales."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Five rules for every kind of master data"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Unique, permanent codes. Display names may change; codes never do, because other systems, import files and old reports refer to them. Agree code conventions before creating data.",
+     "Deactivate, do not delete. A retired product type or lead source must remain on old records; hide it from new entry and only delete items never used.",
+     "Effective dating for data that changes over time. After the administrative unit mergers, last year's contract addresses must keep the old units while new records use the new catalogue: version by effective date instead of overwriting.",
+     "Critical changes need a second person. Changing a supplier's bank account, a legal entity's tax code or merging two customers can cause direct loss; require a reason, a second approver and a before/after log.",
+     "Prevent duplicates at creation. It is far cheaper than merging later: check customers by phone, email and ID, suppliers by tax code, and merge carefully with history kept."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "A practical change process"
+   },
+   {
+    "type": "p",
+    "text": "Routine changes, such as adding a product type or renaming a sub-division's display name, are made directly by the owning team and logged. Critical changes add a request and an approval: the requester states the record, old and new values, the reason and supporting evidence; an approver from the owning team who is not the requester verifies the evidence through an independent channel; the system applies the change with a before/after log; and teams that rely on the data are told if reports or integrations are affected. Independent verification matters most for supplier bank accounts, because forged change-of-account letters are a common fraud."
+   },
+   {
+    "type": "h2",
+    "text": "Measuring master data quality"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Open possible-duplicate customers and average time to resolve.",
+     "Share of units missing a pricing area or product type.",
+     "Purchase orders or requests using cost codes not in the budget.",
+     "New catalogue items per month; spikes usually mean careless entry.",
+     "Critical changes rejected at approval."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Review these monthly in a short meeting of data owners. Master data management does not need its own department; it needs clear ownership and a steady review rhythm."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports master data"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Legal entities, org chart and signing authority; legal entity edits use row versioning, step-up and before/after audit.",
+     "Project structure, phases, a sub-division and tower tree and a grouped product type catalogue; types in use cannot change group and are deactivated rather than deleted.",
+     "Tenant catalogues with permanent codes, deactivation that hides items from new entry while keeping history, deletion only when unused, two levels.",
+     "The standard 34-province, two-level administrative unit catalogue, versioned by effective date.",
+     "Customer de-duplication through hashed lookups, a possible-duplicates screen and careful merging; supplier bank account changes require two-person approval."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How is master data different from business configuration?",
+    "a": "Master data describes objects such as projects, customers and agencies. Configuration describes how to process them, such as tax rates, collection caps and approval flows. Both need versions and owners, usually different departments."
+   },
+   {
+    "q": "May we change a unit code that was entered wrongly?",
+    "a": "Only before any deal, price list or document refers to it. After that keep the code and correct the display name, or create a new record and deactivate the old one."
+   },
+   {
+    "q": "Who should add new lead sources?",
+    "a": "A designated administrator, on a request agreed by marketing and sales. Letting everyone add sources makes source reports meaningless."
+   }
+  ]
+ }
+}

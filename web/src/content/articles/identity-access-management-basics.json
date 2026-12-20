@@ -1,0 +1,325 @@
+{
+ "key": "identity-access-management-basics",
+ "published": "2026-06-19",
+ "topic": "real-estate-technology",
+ "cover": "users",
+ "modules": [
+  "administration",
+  "portals"
+ ],
+ "related": [
+  "role-based-access-real-estate",
+  "two-factor-authentication-enterprise",
+  "delegation-of-authority"
+ ],
+ "vi": {
+  "slug": "quan-ly-dinh-danh-va-truy-cap-co-ban",
+  "title": "Quản lý định danh và truy cập (IAM) cho doanh nghiệp bất động sản",
+  "description": "Nền tảng IAM cho doanh nghiệp bất động sản: vòng đời tài khoản vào – chuyển – nghỉ, tài khoản cổng khách và đại lý, mật khẩu, 2FA, phiên và rà soát định kỳ.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Phân quyền trả lời câu hỏi “người này được làm gì”. Nhưng trước đó còn một câu hỏi cơ bản hơn: “người đang đăng nhập có đúng là người này không, và tài khoản này còn nên tồn tại không?”. Đó là phạm vi của quản lý định danh và truy cập, thường gọi tắt là IAM (Identity and Access Management)."
+   },
+   {
+    "type": "p",
+    "text": "Trong doanh nghiệp bất động sản, IAM phức tạp hơn nhiều ngành khác vì số người dùng bên ngoài rất lớn: khách hàng xem lịch thanh toán trên cổng, đại lý xem giỏ hàng được phân, nhà cung cấp xác nhận đơn mua, hệ thống đối tác gửi lead qua API. Mỗi nhóm có vòng đời tài khoản riêng và mức rủi ro riêng."
+   },
+   {
+    "type": "h2",
+    "text": "Bốn loại định danh cần quản lý"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Người dùng nội bộ: nhân viên kinh doanh, kế toán, pháp chế, chăm sóc khách hàng, ban điều hành. Số lượng vừa phải nhưng quyền lớn.",
+     "Người dùng cổng khách hàng: số lượng lớn nhất, quyền hẹp, chỉ xem dữ liệu của chính mình.",
+     "Người dùng cổng đại lý và nhà cung cấp: tổ chức bên ngoài, nhân sự thay đổi thường xuyên mà doanh nghiệp không được báo.",
+     "Định danh hệ thống: khóa API của website, phần mềm đối tác, công cụ tích hợp. Không có người ngồi sau, nên không thể dùng xác thực hai lớp."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Sai lầm phổ biến là dùng chung một cách quản lý cho cả bốn nhóm, ví dụ tạo tài khoản nội bộ cho nhân viên đại lý để “cho nhanh”. Mỗi nhóm cần cổng truy cập riêng, quyền tối đa riêng và quy trình rà soát riêng."
+   },
+   {
+    "type": "h2",
+    "text": "Vòng đời tài khoản: vào, chuyển, nghỉ"
+   },
+   {
+    "type": "p",
+    "text": "Phần lớn rủi ro IAM không nằm ở lúc tạo tài khoản mà ở những thay đổi sau đó. Một mô hình đơn giản và hiệu quả là quản lý theo ba sự kiện nhân sự."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "identity-lifecycle",
+     "kind": "flow",
+     "title": "Vòng đời một tài khoản nội bộ",
+     "caption": "Mỗi thay đổi nhân sự kéo theo một thao tác tài khoản có người yêu cầu, người thực hiện và người duyệt khi liên quan quyền trọng yếu.",
+     "alt": "Sơ đồ năm bước vòng đời tài khoản: yêu cầu cấp, tạo và gán vai trò, bật xác thực hai lớp, chuyển vị trí và điều chỉnh quyền, nghỉ việc và khóa tài khoản.",
+     "highlight": 4,
+     "steps": [
+      {
+       "label": "Yêu cầu cấp",
+       "detail": "Trưởng bộ phận nêu vị trí, pháp nhân, dự án"
+      },
+      {
+       "label": "Tạo và gán vai trò",
+       "detail": "Quyền trọng yếu cần quản trị thứ hai duyệt"
+      },
+      {
+       "label": "Bật 2FA",
+       "detail": "Bắt buộc với vai trò trọng yếu"
+      },
+      {
+       "label": "Chuyển vị trí",
+       "detail": "Gỡ vai trò cũ trước khi gán vai trò mới"
+      },
+      {
+       "label": "Nghỉ việc",
+       "detail": "Khóa ngay, mọi phiên đăng nhập kết thúc"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Khi nhân viên vào"
+   },
+   {
+    "type": "p",
+    "text": "Trưởng bộ phận gửi yêu cầu nêu vị trí, pháp nhân và dự án phụ trách. Quản trị viên tạo tài khoản với mật khẩu tạm gửi qua kênh an toàn, người dùng buộc phải đổi ở lần đăng nhập đầu. Vai trò được gán theo vị trí có sẵn, không cấp quyền lẻ."
+   },
+   {
+    "type": "h3",
+    "text": "Khi nhân viên chuyển vị trí"
+   },
+   {
+    "type": "p",
+    "text": "Đây là điểm yếu nhất. Nhân viên chuyển từ kinh doanh sang kế toán thường được thêm quyền mới mà không ai gỡ quyền cũ, dần dần tích lũy đủ quyền để vừa tạo giao dịch vừa xác nhận tiền. Quy tắc: gỡ vai trò cũ trước, gán vai trò mới sau, cùng một phiếu yêu cầu."
+   },
+   {
+    "type": "h3",
+    "text": "Khi nhân viên nghỉ việc"
+   },
+   {
+    "type": "p",
+    "text": "Khóa tài khoản ngay trong ngày làm việc cuối, không chờ bàn giao xong. Khóa tài khoản phải chấm dứt mọi phiên đang mở, không chỉ chặn lần đăng nhập sau. Lead, khách hàng và việc đang phụ trách được chuyển cho người khác; dữ liệu và lịch sử thao tác của người đã nghỉ vẫn giữ nguyên."
+   },
+   {
+    "type": "h2",
+    "text": "Xác thực: mật khẩu, 2FA và xác thực lại"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mật khẩu đủ dài (ví dụ tối thiểu 12 ký tự), không ép ký tự đặc biệt rườm rà, chặn mật khẩu quá phổ biến.",
+     "Khóa tạm tài khoản sau một số lần sai liên tiếp và giới hạn tần suất đăng nhập theo địa chỉ IP.",
+     "Xác thực hai lớp bằng ứng dụng tạo mã (TOTP), bắt buộc cho vai trò có quyền trọng yếu; mã khôi phục dùng một lần cho trường hợp mất điện thoại.",
+     "Xác thực lại (nhập lại mật khẩu) trước thao tác nhạy cảm như duyệt, xác nhận tiền, xem đầy đủ thông tin cá nhân.",
+     "Quên mật khẩu qua liên kết email dùng một lần, có hạn ngắn; đặt lại xong thì đăng xuất mọi phiên cũ."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Phiên đăng nhập và tài khoản bên ngoài"
+   },
+   {
+    "type": "p",
+    "text": "Phiên đăng nhập nên dùng mã truy cập ngắn hạn và mã làm mới được xoay vòng, phát hiện khi mã cũ bị dùng lại. Khi tài khoản bị khóa, đổi mật khẩu hay đặt lại 2FA, toàn bộ phiên phải bị thu hồi."
+   },
+   {
+    "type": "p",
+    "text": "Với tài khoản cổng, doanh nghiệp không kiểm soát được nhân sự của đại lý hay nhà cung cấp. Biện pháp thực tế là rà soát định kỳ: liệt kê tài khoản lâu không đăng nhập, xác nhận với đầu mối của đối tác và khóa tài khoản không còn dùng. Khóa API cũng cần chủ sở hữu rõ ràng, ngày hết hạn và quy trình đổi khóa khi người phụ trách tích hợp nghỉ việc."
+   },
+   {
+    "type": "h2",
+    "text": "Còn đăng nhập một lần (SSO) thì sao?"
+   },
+   {
+    "type": "p",
+    "text": "Nhiều tập đoàn muốn nhân viên đăng nhập ERP bằng tài khoản thư điện tử hoặc Active Directory sẵn có. SSO giảm số mật khẩu phải nhớ và giúp khóa tài khoản tập trung khi nhân viên nghỉ. Tuy nhiên, khi hệ thống chưa hỗ trợ SSO, các nguyên tắc vòng đời ở trên vẫn đủ để kiểm soát rủi ro, miễn là quy trình nghỉ việc của bộ phận nhân sự có bước báo cho quản trị ERP."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore quản lý định danh như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tài khoản tách theo loại người dùng: nội bộ, khách hàng, đại lý, nhà cung cấp, hệ thống; mỗi loại vào cổng riêng với phạm vi riêng.",
+     "Mật khẩu tối thiểu 12 ký tự, lưu bằng hàm băm PBKDF2; khóa tạm sau nhiều lần sai; quên mật khẩu qua liên kết email dùng một lần hết hạn sau 30 phút.",
+     "Xác thực hai lớp TOTP với 10 mã khôi phục, bắt buộc theo vai trò; xác thực lại cho thao tác trọng yếu; ở mọi cổng đều bật được 2FA.",
+     "Mã truy cập 15 phút, mã làm mới xoay vòng; khóa tài khoản, đặt lại mật khẩu hoặc 2FA thì mọi phiên kết thúc.",
+     "Gán vai trò trọng yếu cần quản trị viên thứ hai duyệt; màn hình rà soát tài khoản cổng xếp tài khoản lâu không đăng nhập lên đầu; khóa API có hạn dùng và thu hồi được.",
+     "LandCore hiện chưa hỗ trợ SSO, SAML hay OpenID Connect với Active Directory doanh nghiệp: tài khoản được tạo và quản lý trong LandCore."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Có nên dùng chung tài khoản cho một nhóm nhân viên không?",
+    "a": "Không. Tài khoản dùng chung làm mất khả năng biết ai đã thao tác, vô hiệu hóa nhật ký kiểm toán và nguyên tắc bốn mắt."
+   },
+   {
+    "q": "Nhân viên đại lý nghỉ việc mà đại lý không báo thì sao?",
+    "a": "Rà soát tài khoản cổng định kỳ, ưu tiên tài khoản lâu không đăng nhập, xác nhận với đầu mối của đại lý rồi khóa tài khoản không còn dùng."
+   },
+   {
+    "q": "LandCore có đăng nhập bằng tài khoản Microsoft hay Google không?",
+    "a": "Hiện chưa. LandCore chưa hỗ trợ SSO; người dùng đăng nhập bằng tài khoản LandCore với mật khẩu và xác thực hai lớp TOTP."
+   },
+   {
+    "q": "Mất điện thoại cài ứng dụng xác thực thì làm gì?",
+    "a": "Đăng nhập bằng một mã khôi phục đã lưu, hoặc nhờ quản trị viên đặt lại 2FA; khi đó mọi phiên cũ kết thúc và người dùng đăng ký lại."
+   }
+  ]
+ },
+ "en": {
+  "slug": "identity-access-management-basics",
+  "title": "Identity and access management (IAM) basics for real estate firms",
+  "description": "IAM basics for real estate firms: the joiner–mover–leaver lifecycle, customer and agency portal accounts, passwords, 2FA, sessions and periodic access reviews.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Permissions answer “what may this person do”. A more basic question comes first: is the person signing in really who they claim to be, and should this account still exist? That is the scope of identity and access management, or IAM."
+   },
+   {
+    "type": "p",
+    "text": "IAM in real estate is harder than in many industries because so many users are external: buyers viewing payment schedules on a portal, agencies viewing their allocation, suppliers confirming purchase orders, partner systems posting leads through an API. Each group has its own account lifecycle and its own risk."
+   },
+   {
+    "type": "h2",
+    "text": "Four kinds of identity"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Internal users: sales, accounting, legal, customer service, management. Moderate numbers, broad permissions.",
+     "Customer portal users: the largest group, narrow access to their own data only.",
+     "Agency and supplier portal users: external organisations whose staff change without telling you.",
+     "System identities: API keys for the website and partner tools. Nobody sits behind them, so two-factor authentication does not apply."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "A common mistake is managing all four the same way, for example creating internal accounts for agency staff “to save time”. Each group needs its own portal, maximum scope and review process."
+   },
+   {
+    "type": "h2",
+    "text": "The account lifecycle: joiner, mover, leaver"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "identity-lifecycle",
+     "kind": "flow",
+     "title": "Lifecycle of an internal account",
+     "caption": "Every HR event triggers an account action with a requester, an executor and, for critical permissions, a second approver.",
+     "alt": "Five-step account lifecycle: access request, account creation and role assignment, two-factor enrolment, role change on transfer, and immediate lock on leaving.",
+     "highlight": 4,
+     "steps": [
+      {
+       "label": "Access request",
+       "detail": "Manager states position, legal entity, projects"
+      },
+      {
+       "label": "Create and assign",
+       "detail": "Critical roles need a second admin's approval"
+      },
+      {
+       "label": "Enrol 2FA",
+       "detail": "Mandatory for critical roles"
+      },
+      {
+       "label": "Transfer",
+       "detail": "Remove old roles before adding new ones"
+      },
+      {
+       "label": "Leaver",
+       "detail": "Lock at once; every session ends"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Joiners get a temporary password through a safe channel and must change it at first sign-in; roles come from predefined positions, never one-off grants. Movers are the weakest point: someone moving from sales to accounting gains new rights while nobody removes the old ones, until they can both create a deal and confirm its payment. Remove old roles first, then assign new ones, on the same request. Leavers are locked on their last working day, and locking must end every open session, not just block the next sign-in. Their leads and tasks are reassigned; their history stays."
+   },
+   {
+    "type": "h2",
+    "text": "Authentication: passwords, 2FA, step-up"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Long passwords (for example at least 12 characters) and a block on very common ones.",
+     "Temporary lockout after repeated failures plus per-IP rate limiting.",
+     "TOTP two-factor authentication, mandatory for critical roles, with single-use recovery codes.",
+     "Step-up re-authentication before approvals, payment confirmations or viewing full personal data.",
+     "Password reset via a single-use, short-lived email link that signs out all old sessions."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Sessions and external accounts"
+   },
+   {
+    "type": "p",
+    "text": "Use short-lived access tokens and rotating refresh tokens that detect reuse. Locking an account, changing its password or resetting 2FA must revoke every session. For portal accounts you cannot see the partner's HR changes, so review them periodically: list accounts that have not signed in for a long time, confirm with the partner's contact and lock what is unused. API keys need a named owner, an expiry date and a rotation procedure when the integration owner leaves."
+   },
+   {
+    "type": "p",
+    "text": "Agree a simple review calendar: monthly for leavers and movers, quarterly for everyone holding critical permissions per legal entity, and after every launch for agency portal accounts and temporary access. Keep the evidence of each review, because auditors will ask for it."
+   },
+   {
+    "type": "h2",
+    "text": "What about single sign-on (SSO)?"
+   },
+   {
+    "type": "p",
+    "text": "Groups often want staff to sign in with existing email or Active Directory accounts. SSO reduces passwords and centralises leaver lock-outs. Where a system does not support SSO, the lifecycle rules above still control the risk, provided HR's leaver process includes a step that notifies the ERP administrator."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore handles identity"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Separate user types (internal, customer, agency, supplier, system), each with its own portal and scope.",
+     "Minimum 12-character passwords hashed with PBKDF2, lockout after repeated failures, single-use reset links that expire after 30 minutes.",
+     "TOTP 2FA with 10 recovery codes, enforceable by role and available on every portal; step-up for critical actions.",
+     "15-minute access tokens with rotating refresh tokens; locking or resetting an account ends all sessions.",
+     "Critical role assignments need a second administrator; a portal account review lists the least recently active first; API keys expire and can be revoked.",
+     "LandCore does not currently support SSO, SAML or OpenID Connect with a corporate directory: accounts are created and managed in LandCore."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can a team share one account?",
+    "a": "No. Shared accounts make it impossible to know who did what and defeat both the audit trail and four-eyes controls."
+   },
+   {
+    "q": "What if an agency employee leaves and the agency does not tell us?",
+    "a": "Review portal accounts periodically, starting with those inactive longest, confirm with the agency's contact and lock unused accounts."
+   },
+   {
+    "q": "Can users sign in to LandCore with Microsoft or Google accounts?",
+    "a": "Not currently. LandCore does not support SSO; users sign in with a LandCore account, password and TOTP two-factor authentication."
+   },
+   {
+    "q": "What happens if someone loses the phone with their authenticator app?",
+    "a": "They sign in with a saved recovery code, or an administrator resets their 2FA, which ends old sessions and requires re-enrolment."
+   }
+  ]
+ }
+}

@@ -32,6 +32,21 @@ function book() {
   return deals;
 }
 
+/** Year-end push (LB_SALES_BOOST=1, run after the main book): the Riverside towers' second sales wave plus steady low-rise sales, so the last
+ *  two months read as a growing business and the showcase tower shows a realistic sold / deposit / hold / open mix. Offsets are days from today. */
+function boostBook() {
+  const deals = [];
+  let n = 0;
+  const add = (project, start, target, extra = {}) => deals.push({ key: `B${String(++n).padStart(3, '0')}`, project, start, target, boost: true, ...extra });
+  const SIGN = { SRR: [-49, -46, -43, -40, -37, -34, -31, -28, -24, -21, -18, -16, -14, -12, -10, -8, -6], SDG: [-44, -33, -22, -11, -7], HLV: [-39, -26, -9], BXC: [-36, -15] };
+  for (const [p, list] of Object.entries(SIGN)) list.forEach((s, i) => add(p, s - 14, 'SIGNED', { sign: s, agency: i % 3 === 1 }));
+  [-22, -18, -15, -12, -9, -7, -5].forEach((s, i) => add('SRR', s, 'DEPOSITED', { agency: i % 2 === 1 }));
+  [-4, -3, -2].forEach((s) => add('SRR', s, 'DEPOSIT_PENDING'));
+  [-5, -4, -3, -2, -1].forEach((s) => add('SRR', s, 'QUOTED'));
+  [-6, -5, -4, -3, -3, -2, -2, -1, -1, -1].forEach((s, i) => add('SRR', s, 'HOLD', { agency: i % 4 === 2 }));
+  return deals;
+}
+
 // ---------------------------------------------------------------- event queue on the simulated clock
 const Q = [];
 let seq = 0;
@@ -121,7 +136,7 @@ async function stepQuote(d, date) {
   if (q.status === 'DRAFT') q = await s.post(`/api/v1/sal/quotations/${q.id}/issue`, { rowVersion: q.rowVersion });
   q = await s.get(`/api/v1/sal/quotations/${q.id}`);
   if (q.status === 'PENDING_APPROVAL') {
-    await approveAll(['tp.kinhdoanh', 'giamdoc'], 'QUOTATION_DISCOUNT', 'Chiết khấu trong khung chính sách mở bán.');
+    await approveAll(['tp.kinhdoanh', 'giamdoc'], 'QUOTATION_DISCOUNT', 'Chiết khấu trong khung chính sách mở bán.', d.boost ? q.id : null);
     q = await s.get(`/api/v1/sal/quotations/${q.id}`);
     if (q.status !== 'ISSUED') q = await s.post(`/api/v1/sal/quotations/${q.id}/issue`, { rowVersion: q.rowVersion });
     q = await s.get(`/api/v1/sal/quotations/${q.id}`);
@@ -170,7 +185,7 @@ async function ctr(user, path, body = {}) {
 }
 async function stepChecks(d) { await ctr(S.ctrUser, `${d.contractId}/checks/run`, { submitForReview: true }); d.stage = 'LEGAL_REVIEW'; }
 async function stepLegal(d) { await ctr('phapche', `${d.contractId}/legal-review`, { decision: 'APPROVE', note: 'Điều khoản phù hợp mẫu đã duyệt, hồ sơ pháp lý dự án đầy đủ.' }); d.stage = 'PENDING_APPROVAL'; }
-async function stepApprove(d) { await approveAll(['cfo', 'giamdoc'], 'SALE_CONTRACT', 'Đồng ý ký hợp đồng.'); d.stage = 'APPROVED'; }
+async function stepApprove(d) { await approveAll(['cfo', 'giamdoc'], 'SALE_CONTRACT', 'Đồng ý ký hợp đồng.', d.boost ? d.contractId : null); d.stage = 'APPROVED'; }
 async function stepSigned(d, date) {
   const s = await as('phapche');
   const doc = await s.upload({ title: `HĐMB đã ký ${d.unit}`, category: 'CONTRACT', confidentiality: 'LEGAL_CONFIDENTIAL' }, `hdmb-ky-${d.unit}.pdf`, demoPdf(`HDMB da ky ${d.unit}`));
@@ -231,23 +246,25 @@ function plan(d) {
 }
 
 export async function run() {
-  await at(day(-272), 9);
+  await at(process.env.LB_SALES_BOOST ? day(-70) : day(-272), 9);
   await setup();
   state.deals ??= {};
-  if (state.salesDone && !process.env.LB_SALES_RETRY) { log('sales already seeded – delete state.salesDone/state.deals to replay on a fresh database'); return; }
+  if (state.salesDone && !process.env.LB_SALES_RETRY && !process.env.LB_SALES_BOOST) { log('sales already seeded – delete state.salesDone/state.deals to replay on a fresh database'); return; }
   const only = process.env.LB_SALES_ONLY?.split(',');   // e.g. LB_SALES_ONLY=D001 for a trial run of one deal
   const retry = !!process.env.LB_SALES_RETRY;   // second pass: replay deals that died before a quotation, on fresh units
-  const deals = book().filter((d) => (!only || only.includes(d.key)) && (!retry || ((!state.deals[d.key]?.unit || (state.deals[d.key].dead && !['QUOTED', 'ACCEPTED', 'DEPOSIT'].includes(state.deals[d.key].stage)))
+  const boost = !!process.env.LB_SALES_BOOST;
+  if (boost && state.boostDone) { log('year-end boost already seeded'); return; }
+  const deals = boost ? boostBook() : book().filter((d) => (!only || only.includes(d.key)) && (!retry || ((!state.deals[d.key]?.unit || (state.deals[d.key].dead && !['QUOTED', 'ACCEPTED', 'DEPOSIT'].includes(state.deals[d.key].stage)))
     && !state.deals[d.key]?.retried)));
   if (retry) deals.forEach((d) => { (state.deals[d.key] ??= { target: d.target, dead: true }).retried = true; d.key += 'R'; });
   const FOREIGN = new Set(state.foreignCustomers ?? [12, 21, 41, 70]);   // foreign buyers need SAL_FOREIGN_OWNERSHIP (not in this LandBase slice)
   const customers = Object.values(state.customers).filter((c) => !FOREIGN.has(c.id));
-  deals.forEach((d, i) => { const c = customers[(i * 7 + (retry ? 3 : 0)) % customers.length]; d.customerId = c.id; d.seller = c.seller ?? SALES[i % SALES.length]; d.plan = ['TC', 'VAY', 'TC', 'TC', 'VAY'][i % 5]; });
+  deals.forEach((d, i) => { const c = customers[(i * 7 + (retry ? 3 : boost ? 5 : 0)) % customers.length]; d.customerId = c.id; d.seller = c.seller ?? SALES[i % SALES.length]; d.plan = ['TC', 'VAY', 'TC', 'TC', 'VAY'][i % 5]; });
   pickUnits(deals);
   deals.forEach(plan);
   // trial deals (LB_SALES_ONLY runs) that reached a verified contract: pay their installments too
   for (const [key, t] of Object.entries(state.trialDeals ?? {}))
-    if (t.stage === 'VERIFIED' && !t.paid && !only) {
+    if (t.stage === 'VERIFIED' && !t.paid && !only && !boost) {
       const d = { key, txId: t.txId, customerId: t.customerId, sign: Math.round((new Date(t.sign) - new Date(TODAY)) / 864e5), unit: t.unit, overdue: false, late: true };
       sched(d, addDays(t.sign, 1), 10, 'plan installments', () => planInstallments(d));
       t.paid = true;
@@ -270,6 +287,7 @@ export async function run() {
   const byStage = {};
   for (const d of deals) byStage[`${d.target}:${d.stage}`] = (byStage[`${d.target}:${d.stage}`] ?? 0) + 1;
   log('deal outcomes', byStage);
-  if (!only) state.salesDone = true;
+  if (!only && !boost) state.salesDone = true;
+  if (boost) state.boostDone = true;
   save();
 }

@@ -33,7 +33,7 @@ export default {
       },
       fontSize: {
         // Type scale (display sizes; body uses Tailwind defaults). [size, { lineHeight, letterSpacing }]
-        'display-xl': ['clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem)', { lineHeight: '1.04', letterSpacing: '-0.035em' }],
+        'display-xl': ['clamp(2.5rem, 1.7rem + 3vw, 4.125rem)', { lineHeight: '1.04', letterSpacing: '-0.035em' }],
         'display-lg': ['clamp(2.125rem, 1.5rem + 2.4vw, 3.5rem)', { lineHeight: '1.08', letterSpacing: '-0.03em' }],
         'display-md': ['clamp(1.75rem, 1.35rem + 1.5vw, 2.625rem)', { lineHeight: '1.14', letterSpacing: '-0.025em' }],
         'display-sm': ['clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem)', { lineHeight: '1.22', letterSpacing: '-0.02em' }],

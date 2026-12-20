@@ -1,0 +1,418 @@
+{
+  "key": "floor-price-and-discount-authority",
+  "published": "2026-07-05",
+  "topic": "real-estate-management",
+  "cover": "quote",
+  "modules": [
+    "pricing",
+    "sales",
+    "documents"
+  ],
+  "related": [
+    "sales-policy-discounts",
+    "approval-workflow-design",
+    "price-list-versioning"
+  ],
+  "vi": {
+    "slug": "gia-san-va-tham-quyen-chiet-khau-bat-dong-san",
+    "title": "Giá sàn và thẩm quyền chiết khấu: ma trận phân cấp cho sales",
+    "description": "Thiết lập giá sàn và ma trận thẩm quyền chiết khấu khi bán bất động sản: giá thuần sau ưu đãi, phân cấp người duyệt, ngoại lệ và báo cáo rò rỉ chiết khấu.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Hầu hết chủ đầu tư đều có chính sách bán hàng được duyệt cẩn thận. Nhưng giá thực thu của từng căn lại được quyết định ở những cuộc trao đổi rất nhỏ: một khách xin thêm 1%, một đại lý đề nghị tặng thêm gói nội thất, một trưởng nhóm đồng ý “để em xin sếp”. Từng quyết định riêng lẻ đều hợp lý, nhưng cộng lại có thể làm giá bình quân của dự án thấp hơn kế hoạch đáng kể mà không ai nhận ra kịp."
+      },
+      {
+        "type": "p",
+        "text": "Giá sàn và ma trận thẩm quyền chiết khấu là hai công cụ để giữ kỷ luật giá mà không làm chậm giao dịch. Bài viết này đi sâu vào cách xác định giá sàn, cách phân cấp thẩm quyền và cách đo lường mức chiết khấu thực tế."
+      },
+      {
+        "type": "h2",
+        "text": "Giá sàn là gì và tính trên con số nào?"
+      },
+      {
+        "type": "p",
+        "text": "Giá sàn là mức giá thuần thấp nhất mà một căn được phép bán, sau khi đã trừ mọi ưu đãi. Điểm mấu chốt nằm ở chữ “thuần”. Nếu giá sàn chỉ so với giá niêm yết trừ chiết khấu trực tiếp, các ưu đãi khác như quà tặng, miễn phí quản lý, hỗ trợ lãi suất hay chiết khấu thanh toán nhanh sẽ lọt ra ngoài kiểm soát."
+      },
+      {
+        "type": "p",
+        "text": "Vì vậy, nên định nghĩa giá thuần thống nhất trong toàn doanh nghiệp, ví dụ giá trước thuế giá trị gia tăng và kinh phí bảo trì, trừ tất cả các khoản ưu đãi quy đổi được thành tiền. Giá sàn có thể đặt theo từng căn, theo nhóm sản phẩm, hoặc theo tỷ lệ so với giá bảng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "net-price-stack",
+          "kind": "stack",
+          "title": "Từ giá bảng đến giá thuần so với giá sàn",
+          "caption": "Giá sàn chỉ có ý nghĩa khi so với giá thuần đã trừ mọi ưu đãi quy đổi được thành tiền, không chỉ chiết khấu trực tiếp.",
+          "alt": "Sơ đồ bốn lớp: giá bảng trước thuế, trừ chiết khấu theo chính sách, trừ ưu đãi quy đổi như quà tặng và hỗ trợ lãi suất, ra giá thuần để so với giá sàn.",
+          "layers": [
+            {
+              "label": "Giá bảng trước thuế",
+              "detail": "Theo phiên bản bảng giá đang hiệu lực"
+            },
+            {
+              "label": "Trừ chiết khấu chính sách",
+              "detail": "Thanh toán nhanh, khách cũ, đợt mở bán"
+            },
+            {
+              "label": "Trừ ưu đãi quy đổi",
+              "detail": "Quà tặng, hỗ trợ lãi suất, miễn phí quản lý"
+            },
+            {
+              "label": "Giá thuần so với giá sàn",
+              "detail": "Thấp hơn giá sàn thì phải duyệt cấp cao"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Ma trận thẩm quyền chiết khấu"
+      },
+      {
+        "type": "p",
+        "text": "Ma trận thẩm quyền xác định ai được duyệt mức chiết khấu nào, ngoài chính sách chuẩn. Một ma trận tốt có ba đặc điểm: các mức rõ ràng tính trên giá thuần, mỗi mức có người duyệt chính và người thay thế, và mức cao nhất luôn có ít nhất hai người."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "discount-matrix",
+          "kind": "matrix",
+          "title": "Ví dụ ma trận thẩm quyền chiết khấu",
+          "caption": "Ví dụ giả định. Tỷ lệ tính trên giá thuần ngoài chính sách chuẩn; doanh nghiệp tự xác định mức phù hợp với biên lợi nhuận dự án.",
+          "alt": "Bảng ví dụ giả định bốn mức chiết khấu thêm: đến 0,5% trưởng nhóm duyệt; đến 1% giám đốc kinh doanh; đến 2% giám đốc kinh doanh và tài chính; dưới giá sàn ban điều hành duyệt.",
+          "corner": "Chiết khấu thêm",
+          "columns": [
+            "Người duyệt",
+            "Thời hạn duyệt"
+          ],
+          "rows": [
+            {
+              "label": "Đến 0,5%",
+              "cells": [
+                "Trưởng nhóm kinh doanh",
+                "Trong ngày"
+              ]
+            },
+            {
+              "label": "Đến 1%",
+              "cells": [
+                "Giám đốc kinh doanh",
+                "Trong ngày"
+              ]
+            },
+            {
+              "label": "Đến 2%",
+              "cells": [
+                "Giám đốc KD và tài chính",
+                "1 ngày làm việc"
+              ]
+            },
+            {
+              "label": "Dưới giá sàn",
+              "cells": [
+                "Ban điều hành",
+                "Theo phiên họp"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Các nguyên tắc khi thiết kế ma trận"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Người đề xuất không tự duyệt cho giao dịch của mình, kể cả khi họ có thẩm quyền ở mức đó.",
+          "Thẩm quyền tính trên tổng ưu đãi của giao dịch, không tính riêng từng khoản, để tránh chia nhỏ đề nghị.",
+          "Ủy quyền khi vắng mặt phải có thời hạn và được ghi lại, không chuyển miệng.",
+          "Mỗi đề nghị kèm lý do theo danh mục: khách mua nhiều căn, cạnh tranh trực tiếp, căn tồn lâu, khách quan trọng."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Ngoại lệ: khi nào được bán dưới giá sàn?"
+      },
+      {
+        "type": "p",
+        "text": "Có những tình huống bán dưới giá sàn là quyết định đúng: căn tồn lâu có khiếm khuyết, giao dịch số lượng lớn, hoặc cần dòng tiền gấp. Điều quan trọng là ngoại lệ phải hiếm, có lý do cụ thể, được cấp cao nhất duyệt và được báo cáo riêng. Nếu số giao dịch dưới giá sàn tăng dần qua các tháng, đó là tín hiệu bảng giá đang không sát thị trường, và cần điều chỉnh bảng giá thay vì tiếp tục duyệt ngoại lệ."
+      },
+      {
+        "type": "h2",
+        "text": "Đo lường rò rỉ chiết khấu"
+      },
+      {
+        "type": "p",
+        "text": "Rò rỉ chiết khấu là phần chênh lệch giữa giá thuần kế hoạch và giá thuần thực tế. Báo cáo hằng tháng nên có:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tỷ lệ giao dịch có chiết khấu ngoài chính sách, theo dự án, nhóm kinh doanh và đại lý.",
+          "Mức chiết khấu thêm bình quân và tổng giá trị quy đổi.",
+          "Số giao dịch dưới giá sàn và lý do.",
+          "Thời gian duyệt trung bình theo cấp, để phát hiện điểm nghẽn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Các báo cáo này cho thấy chiết khấu thêm đang tập trung ở nhóm nào. Một nhóm kinh doanh luôn cần chiết khấu thêm để chốt có thể đang thiếu kỹ năng xử lý phản đối về giá, hoặc đang được giao nhóm sản phẩm khó bán."
+      },
+      {
+        "type": "h2",
+        "text": "Giữ giá đã duyệt trên giao dịch"
+      },
+      {
+        "type": "p",
+        "text": "Khi chiết khấu đã được duyệt, giá thuần cần được chốt trên báo giá và chuyển vào giao dịch, hợp đồng. Nếu bảng giá đổi phiên bản sau đó, giao dịch đã chốt vẫn giữ giá cũ. Ngược lại, nếu báo giá hết hạn trước khi khách đặt cọc, đề nghị chiết khấu nên được xem xét lại theo bảng giá mới, không tự động kế thừa."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ: một đề nghị chiết khấu đi qua ma trận"
+      },
+      {
+        "type": "p",
+        "text": "Giả sử một khách hàng muốn mua hai căn liền kề và đề nghị chiết khấu thêm 1,5% ngoài chính sách chuẩn. Nhân viên kinh doanh lập báo giá cho cả hai căn, hệ thống tính giá thuần sau các ưu đãi đã áp dụng, gồm chiết khấu thanh toán nhanh và một gói quà tặng đã quy đổi thành tiền. Mức 1,5% nằm trong khoảng cần giám đốc kinh doanh và giám đốc tài chính cùng duyệt, nên đề nghị được chuyển tới hai người này kèm lý do “mua nhiều căn”."
+      },
+      {
+        "type": "p",
+        "text": "Giám đốc tài chính xem giá thuần của hai căn so với giá sàn và nhận thấy một căn đã chạm sát giá sàn. Ông đề nghị giữ mức 1,5% cho căn còn lại và chỉ 1% cho căn sát giá sàn. Đề nghị được trả lại kèm ý kiến, nhân viên điều chỉnh và gửi lại, rồi được duyệt trong ngày. Toàn bộ lịch sử, gồm đề nghị ban đầu, ý kiến và phiên bản cuối, được lưu cùng giao dịch."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ cho thấy hai điều. Thứ nhất, nhờ giá thuần được tính tự động, người duyệt thấy ngay tác động thực của đề nghị thay vì chỉ nhìn con số phần trăm. Thứ hai, nhờ ma trận rõ ràng, nhân viên biết trước đề nghị sẽ đi đến ai và mất bao lâu, nên có thể hẹn khách thời điểm trả lời cụ thể."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ kiểm soát giá sàn và chiết khấu như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, báo giá được tính từ phiên bản bảng giá đang hiệu lực, chính sách bán hàng, khuyến mãi, thuế giá trị gia tăng và lịch thanh toán; chiết khấu vượt thẩm quyền đi qua quy trình phê duyệt dùng chung, có bước duyệt theo ngưỡng, ủy quyền có thời hạn và lịch sử phê duyệt. Chính sách bán hàng và khuyến mãi có phiên bản, quy tắc cộng dồn và trần tổng ưu đãi, có thể mô phỏng trước khi áp dụng. Giá đã chốt được chép vào giao dịch và hợp đồng. Report Studio với các bộ dữ liệu giao dịch và khuyến mãi hỗ trợ báo cáo chiết khấu thực tế theo nhóm và đại lý."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Giá sàn nên tính trước hay sau thuế giá trị gia tăng?",
+        "a": "Nên thống nhất một định nghĩa giá thuần cho toàn doanh nghiệp, thường là giá trước thuế và kinh phí bảo trì, trừ mọi ưu đãi quy đổi được thành tiền."
+      },
+      {
+        "q": "Có nên cho trưởng nhóm quyền chiết khấu thêm không?",
+        "a": "Có thể, ở mức nhỏ và tính trên tổng ưu đãi của giao dịch, kèm lý do theo danh mục. Người đề xuất không tự duyệt giao dịch của chính mình."
+      },
+      {
+        "q": "Làm sao biết bảng giá đang không sát thị trường?",
+        "a": "Khi tỷ lệ giao dịch cần chiết khấu thêm hoặc dưới giá sàn tăng dần qua các tháng ở cùng nhóm sản phẩm, đó là tín hiệu cần xem lại bảng giá."
+      },
+      {
+        "q": "Quà tặng có tính vào chiết khấu không?",
+        "a": "Nên quy đổi quà tặng, miễn phí quản lý hay hỗ trợ lãi suất thành tiền và tính vào tổng ưu đãi khi so với giá sàn và ma trận thẩm quyền."
+      }
+    ]
+  },
+  "en": {
+    "slug": "floor-price-discount-authority-matrix",
+    "title": "Floor Prices and Discount Authority: A Tiered Approval Matrix",
+    "description": "Setting floor prices and discount authority in real estate sales: net price after incentives, tiered approvers, exceptions and reporting on discount leakage.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Most developers have carefully approved sales policies. Yet the price actually realised on each unit is decided in very small conversations: a buyer asks for one more percent, an agency proposes an extra furniture package, a team lead says \"let me ask the boss\". Each decision makes sense on its own, but together they can push the project's average price well below plan before anyone notices."
+      },
+      {
+        "type": "p",
+        "text": "Floor prices and a discount authority matrix are two tools for keeping price discipline without slowing deals down. This article looks at how to define a floor price, how to tier approval authority and how to measure actual discounting."
+      },
+      {
+        "type": "h2",
+        "text": "What is a floor price, and on which number?"
+      },
+      {
+        "type": "p",
+        "text": "A floor price is the lowest net price at which a unit may be sold after all incentives. The key word is \"net\". If the floor is compared only with list price minus direct discounts, other incentives such as gifts, free management fees, interest support or fast-payment discounts escape control."
+      },
+      {
+        "type": "p",
+        "text": "Define net price consistently across the company, for example price before VAT and maintenance fee, minus every incentive that can be expressed in money. Floors can be set per unit, per product group or as a percentage of list price."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "net-price-stack",
+          "kind": "stack",
+          "title": "From list price to net price against the floor",
+          "caption": "A floor price only means something when compared with a net price after every monetisable incentive, not just direct discounts.",
+          "alt": "Four-layer diagram: list price before tax, minus policy discounts, minus monetised incentives such as gifts and interest support, giving the net price compared with the floor.",
+          "layers": [
+            {
+              "label": "List price before tax",
+              "detail": "From the active price list version"
+            },
+            {
+              "label": "Minus policy discounts",
+              "detail": "Fast payment, returning buyer, launch round"
+            },
+            {
+              "label": "Minus monetised incentives",
+              "detail": "Gifts, interest support, free management fees"
+            },
+            {
+              "label": "Net price vs floor",
+              "detail": "Below floor needs senior approval"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "The discount authority matrix"
+      },
+      {
+        "type": "p",
+        "text": "The matrix sets who may approve which level of discount beyond the standard policy. A good matrix has three features: clear levels measured on net price, a primary and a backup approver for each level, and at least two people at the top level."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "discount-matrix",
+          "kind": "matrix",
+          "title": "Example discount authority matrix",
+          "caption": "Hypothetical example. Percentages are on net price beyond the standard policy; each company sets levels that fit its project margins.",
+          "alt": "Hypothetical table of four extra discount levels: up to 0.5% approved by a team lead; up to 1% by the sales director; up to 2% by sales and finance directors; below floor by the management board.",
+          "corner": "Extra discount",
+          "columns": [
+            "Approver",
+            "Turnaround"
+          ],
+          "rows": [
+            {
+              "label": "Up to 0.5%",
+              "cells": [
+                "Sales team lead",
+                "Same day"
+              ]
+            },
+            {
+              "label": "Up to 1%",
+              "cells": [
+                "Sales director",
+                "Same day"
+              ]
+            },
+            {
+              "label": "Up to 2%",
+              "cells": [
+                "Sales and finance directors",
+                "1 working day"
+              ]
+            },
+            {
+              "label": "Below floor",
+              "cells": [
+                "Management board",
+                "Next meeting"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Principles for designing the matrix"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The requester never approves their own deal, even if they hold that level of authority.",
+          "Authority applies to the total incentive on the deal, not each item separately, so requests cannot be split.",
+          "Delegation during absence must be time-limited and recorded, never passed on verbally.",
+          "Each request carries a reason from a list: multi-unit purchase, direct competition, long-unsold unit, key account."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Exceptions: when can a unit sell below the floor?"
+      },
+      {
+        "type": "p",
+        "text": "Sometimes selling below the floor is the right call: a long-unsold unit with a defect, a bulk deal, or an urgent need for cash. What matters is that exceptions are rare, have a specific reason, are approved at the highest level and are reported separately. If below-floor deals rise month after month, the price list no longer matches the market, and the fix is to revise the price list rather than keep approving exceptions."
+      },
+      {
+        "type": "h2",
+        "text": "Measuring discount leakage"
+      },
+      {
+        "type": "p",
+        "text": "Discount leakage is the gap between planned and actual net price. A monthly report should show:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The share of deals with discounts beyond policy, by project, sales team and agency.",
+          "The average extra discount and its total monetised value.",
+          "Deals below the floor and their reasons.",
+          "Average approval time by level, to spot bottlenecks."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "These reports show where extra discounts concentrate. A team that always needs extra discounts to close may lack skills in handling price objections, or may have been given hard-to-sell stock."
+      },
+      {
+        "type": "h2",
+        "text": "Keep the approved price on the deal"
+      },
+      {
+        "type": "p",
+        "text": "Once a discount is approved, the net price should be fixed on the quotation and carried into the transaction and contract. If the price list changes version later, the closed deal keeps its price. Conversely, if the quotation expires before the deposit, the discount request should be reconsidered against the new price list rather than inherited automatically."
+      },
+      {
+        "type": "h2",
+        "text": "Example: one discount request through the matrix"
+      },
+      {
+        "type": "p",
+        "text": "Suppose a buyer wants two adjacent units and asks for 1.5% beyond the standard policy. The salesperson prepares quotations for both, and the system calculates the net price after incentives already applied, including a fast-payment discount and a gift package converted to money. At 1.5%, the request needs both the sales director and the finance director, so it goes to them with the reason \"multi-unit purchase\"."
+      },
+      {
+        "type": "p",
+        "text": "The finance director sees that one unit's net price is already close to its floor, and proposes 1.5% on the other unit and only 1% on the one near the floor. The request is returned with comments, adjusted, resubmitted and approved the same day, with the full history kept on the deal. Because net price is calculated automatically, approvers see the real impact rather than just a percentage, and the salesperson knows in advance who approves and how long it takes."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports floor prices and discount control"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, quotations are calculated from the active price list version, sales policies, promotions, VAT and the payment schedule; discounts beyond authority go through the shared approval workflow, with threshold-based steps, time-limited delegation and approval history. Sales policies and promotions are versioned, with stacking rules and a cap on total incentives, and can be simulated before use. The agreed price is copied into the transaction and contract. Report Studio's transaction and promotion datasets support reporting on actual discounts by team and agency."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should the floor price be before or after VAT?",
+        "a": "Agree one net price definition for the whole company, usually before VAT and maintenance fee, minus every incentive that can be expressed in money."
+      },
+      {
+        "q": "Should team leads have discount authority?",
+        "a": "They can, at a small level measured on the deal's total incentives and with a reason from a list. The requester never approves their own deal."
+      },
+      {
+        "q": "How do you know the price list no longer fits the market?",
+        "a": "When the share of deals needing extra discounts or going below the floor keeps rising for the same product group, it is time to review the price list."
+      },
+      {
+        "q": "Do gifts count as discounts?",
+        "a": "Convert gifts, free management fees or interest support into money and include them in total incentives when comparing with the floor and the authority matrix."
+      }
+    ]
+  }
+}

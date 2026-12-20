@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Download, FileText } from 'lucide-react';
-import { topicKeys, type PageDef } from '../i18n/routes';
+import type { ArticleKey, PageDef } from '../i18n/routes';
 import { useLocale } from '../i18n/context';
 import { site } from '../config/site';
 import { submitLead } from '../lib/api';
@@ -9,7 +9,7 @@ import { readAttribution } from '../lib/attribution';
 import { track } from '../lib/analytics';
 import { PageHero } from '../components/PageHero';
 import { LinkButton, Section, SectionHead } from '../components/ui';
-import { ArticleTile, articlesOf, resourceTrail } from './Insights';
+import { ArticleRow, ArticleTile, FeaturedArticle, TopicGrid, articlesOf, liveTopics, resourceTrail } from './Insights';
 import { CtaBand } from '../components/CtaBand';
 
 /** Gated PDF checklists (keys must match api LeadModels.Resources). */
@@ -23,7 +23,7 @@ const UNLOCK_KEY = 'lcw_resources_unlocked';
 function GateForm({ resource, onDone }: { resource: ResourceKey; onDone: () => void }) {
   const { c, locale, path } = useLocale();
   const t = c.ui.resourceForm;
-  const e = c.pages.form.errors;
+  const e = c.ui.form.errors;
   const uid = useId();
   const [v, setV] = useState({ fullName: '', email: '', companyName: '', website: '' });
   const [consent, setConsent] = useState(false);
@@ -61,14 +61,14 @@ function GateForm({ resource, onDone }: { resource: ResourceKey; onDone: () => v
       <label htmlFor={`${uid}-${k}`} className="block text-[14px] font-semibold text-ink">{label} <span className="text-red-700" aria-hidden="true">*</span></label>
       <input id={`${uid}-${k}`} name={k} type={type} autoComplete={auto} maxLength={k === 'email' ? 160 : 200} value={v[k]} onChange={ev => setV({ ...v, [k]: ev.target.value })}
         aria-invalid={err[k] ? true : undefined} aria-describedby={err[k] ? `${uid}-${k}-e` : undefined}
-        className={`mt-1 h-11 w-full rounded-lg border bg-white px-3.5 text-[15px] outline-none focus:ring-2 focus:ring-brand/30 ${err[k] ? 'border-red-500' : 'border-slate-300'}`} />
+        className={`mt-1 h-11 w-full rounded-lg border bg-white px-3.5 text-[15px] outline-none focus:ring-2 focus:ring-teal-700/40 ${err[k] ? 'border-red-500' : 'border-line-strong'}`} />
       {err[k] && <p id={`${uid}-${k}-e`} className="mt-1 text-[13px] font-medium text-red-700">{err[k]}</p>}
     </div>
   );
 
   return (
-    <form noValidate onSubmit={onSubmit} className="mt-5 space-y-3 rounded-xl bg-canvas p-4 ring-1 ring-slate-200" data-testid={`resource-form-${resource}`}>
-      <p className="font-display text-[15.5px] font-bold text-ink">{t.title}</p>
+    <form noValidate onSubmit={onSubmit} className="mt-6 space-y-3 rounded-xl bg-offwhite p-4 ring-1 ring-inset ring-line" data-testid={`resource-form-${resource}`}>
+      <p className="font-display text-[15.5px] font-semibold text-navy">{t.title}</p>
       {field('fullName', t.name, 'text', 'name')}
       {field('email', t.email, 'email', 'email')}
       {field('companyName', t.company, 'text', 'organization')}
@@ -77,12 +77,12 @@ function GateForm({ resource, onDone }: { resource: ResourceKey; onDone: () => v
       </div>
       <label className="flex cursor-pointer gap-2.5 text-[13.5px] leading-relaxed text-ink-muted">
         <input type="checkbox" checked={consent} onChange={ev => setConsent(ev.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-navy" aria-invalid={err.consent ? true : undefined} />
-        <span>{t.consent} <Link to={path('privacy')} target="_blank" className="font-semibold text-brand underline">{c.pages.form.fields.consentLink}</Link>.</span>
+        <span>{t.consent} <Link to={path('privacy')} target="_blank" className="font-semibold text-navy underline">{c.ui.form.fields.consentLink}</Link>.</span>
       </label>
       {err.consent && <p className="text-[13px] font-medium text-red-700">{err.consent}</p>}
       {err.form && <p role="alert" className="text-[13px] font-medium text-red-700">{err.form}</p>}
-      <button type="submit" disabled={sending} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand px-4 text-[15px] font-semibold text-white hover:bg-brand-700 disabled:opacity-70">
-        <Download className="h-4 w-4" aria-hidden="true" />{sending ? c.pages.form.sending : t.submit}
+      <button type="submit" disabled={sending} className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-navy px-4 text-[15px] font-semibold text-white hover:bg-navy-800 disabled:opacity-70">
+        <Download className="h-4 w-4" aria-hidden="true" />{sending ? c.ui.form.sending : t.submit}
       </button>
     </form>
   );
@@ -106,28 +106,29 @@ export function DownloadsPage({ page }: { page: PageDef }) {
 
   return (
     <>
-      <PageHero trail={resourceTrail(page, locale, c)} eyebrow={d.eyebrow} title={d.title} lead={d.lead} />
-      <Section labelledBy="h-resources">
+      <PageHero size="md" trail={resourceTrail(page, locale, c)} eyebrow={d.eyebrow} title={d.title} lead={d.lead} />
+      <Section tone="offwhite" labelledBy="h-resources">
         <h2 id="h-resources" className="sr-only">{d.title}</h2>
         <div className="grid gap-8 lg:grid-cols-3">
           {resourceKeys.map(k => {
             const r = p.items[k];
             const open = unlocked.includes(k);
             return (
-              <article key={k} className="flex flex-col rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200" data-testid={`resource-${k}`}>
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50"><FileText className="h-6 w-6 text-brand" aria-hidden="true" /></span>
-                <h3 className="mt-4 font-display text-xl font-bold leading-snug text-ink">{r.title}</h3>
+              <article key={k} className="lc-card relative flex flex-col overflow-hidden p-6 sm:p-7" data-testid={`resource-${k}`}>
+                <span className="absolute inset-x-0 top-0 h-1 bg-gold-sheen" aria-hidden="true" />
+                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-navy text-gold-300"><FileText className="h-6 w-6" aria-hidden="true" /></span>
+                <h3 className="mt-4 font-display text-[20px] font-semibold leading-snug text-navy">{r.title}</h3>
                 <p className="mt-1 text-[13px] font-semibold uppercase tracking-wider text-ink-soft">{r.pages}</p>
                 <p className="mt-3 text-[15px] leading-relaxed text-ink-muted">{r.summary}</p>
                 <ul className="mt-4 grid gap-1.5 text-[14px] text-ink">
-                  {r.sections.map(s => <li key={s.title} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />{s.title}</li>)}
+                  {r.sections.map(s => <li key={s.title} className="flex gap-2"><span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-gold" aria-hidden="true" />{s.title}</li>)}
                 </ul>
                 <div className="mt-auto">
                   {open ? (
                     <div className="mt-5 rounded-xl bg-emerald-50 p-4 ring-1 ring-emerald-200" role="status">
                       <p className="flex items-center gap-2 text-[15px] font-semibold text-ink"><CheckCircle2 className="h-5 w-5 text-emerald-700" aria-hidden="true" />{t.done}</p>
                       <a href={resourcePdf(k, locale)} download data-testid={`resource-download-${k}`} onClick={() => track('download_resource', { resource: k, locale })}
-                        className="mt-3 inline-flex h-11 items-center gap-2 rounded-lg bg-brand px-5 text-[15px] font-semibold text-white hover:bg-brand-700">
+                        className="mt-3 inline-flex h-11 items-center gap-2 rounded-lg bg-navy px-5 text-[15px] font-semibold text-white hover:bg-navy-800">
                         <Download className="h-4 w-4" aria-hidden="true" />{t.download}
                       </a>
                     </div>
@@ -143,65 +144,70 @@ export function DownloadsPage({ page }: { page: PageDef }) {
   );
 }
 
-/** /resources – hub: topics, featured, latest, downloads teaser. */
+/** /resources – hub: featured block, topics (with their newest titles), latest, downloads teaser. Empty topics are not listed. */
 export function ResourcesPage({ page }: { page: PageDef }) {
   const { c, locale, path } = useLocale();
   const r = c.resources;
   const h = r.hub;
   const all = articlesOf(c);
-  const featured = r.featured.filter(k => k in c.articles).slice(0, 3);
-  const latest = all.filter(k => !featured.includes(k)).slice(0, 6);
+  const featured = (r.featured as string[]).filter(k => k in c.articles).slice(0, 3) as ArticleKey[];
+  const lead = featured[0] ?? all[0];
+  const side = (featured.length > 1 ? featured.slice(1, 3) : all.filter(k => k !== lead).slice(0, 2));
+  const latest = all.filter(k => k !== lead && !side.includes(k)).slice(0, 6);
+  const topics = liveTopics(c);
   return (
     <>
-      <PageHero trail={resourceTrail(page, locale, c)} eyebrow={h.eyebrow} title={h.title} lead={h.lead}>
-        <div className="mt-7 flex flex-wrap gap-3">
-          <LinkButton to={path('blog')} arrow>{h.allArticles}</LinkButton>
-          <LinkButton to={path('downloads')} variant="ghost">{h.downloadsCta}</LinkButton>
+      <PageHero size="md" trail={resourceTrail(page, locale, c)} eyebrow={h.eyebrow} title={h.title} lead={h.lead}>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <LinkButton to={path('blog')} size="lg" arrow>{h.allArticles}</LinkButton>
+          <LinkButton to={path('downloads')} size="lg" variant="white">{h.downloadsCta}</LinkButton>
         </div>
+        <dl className="mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-white/10 pt-6">
+          {[[all.length, h.stats.articles], [topics.length, h.stats.topics], [resourceKeys.length, h.stats.downloads]].map(([n, l]) => (
+            <div key={String(l)} className="flex items-baseline gap-2.5">
+              <dt className="sr-only">{l}</dt>
+              <dd className="tabular font-sora text-[28px] font-semibold text-white">{n}</dd>
+              <span className="text-[14px] text-white/65" aria-hidden="true">{l}</span>
+            </div>
+          ))}
+        </dl>
       </PageHero>
-      <Section tone="canvas" labelledBy="h-topics" className="!pt-10">
-        <SectionHead title={h.topicsTitle} id="h-topics" />
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="topic-list">
-          {topicKeys.map(k => {
-            const n = articlesOf(c, k).length;
-            return (
-              <li key={k}>
-                <Link to={path(`topic:${k}`)} className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200 transition hover:ring-accent">
-                  <span className="absolute right-0 top-0 h-16 w-16 opacity-[0.12] [background-image:linear-gradient(currentColor_1px,transparent_1px),linear-gradient(90deg,currentColor_1px,transparent_1px)] [background-size:12px_12px] text-navy" aria-hidden="true" />
-                  <span className="font-display text-lg font-bold text-ink group-hover:text-brand">{r.topics[k].name}</span>
-                  <span className="mt-2 flex-1 text-[14.5px] leading-relaxed text-ink-muted">{r.topics[k].short}</span>
-                  <span className="mt-4 inline-flex items-center gap-1 text-[13px] font-semibold text-accent-700">{h.articlesCount.replace('{n}', String(n))}<ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </Section>
-      {featured.length > 0 && (
-        <Section labelledBy="h-featured">
-          <SectionHead title={h.featuredTitle} id="h-featured" />
-          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{featured.map(k => <li key={k}><ArticleTile k={k} /></li>)}</ul>
+      {lead && (
+        <Section tone="offwhite" labelledBy="h-featured" className="!pt-12 sm:!pt-16">
+          <h2 id="h-featured" className="mb-8 font-display text-display-sm font-semibold text-navy">{h.featuredTitle}</h2>
+          <FeaturedArticle k={lead} />
+          {side.length > 0 && <ul className="mt-6 grid gap-6 md:grid-cols-2">{side.map(k => <li key={k}><ArticleRow k={k} /></li>)}</ul>}
         </Section>
       )}
-      <Section tone="canvas" labelledBy="h-latest">
-        <SectionHead title={h.latestTitle} id="h-latest" />
-        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">{latest.map(k => <li key={k}><ArticleTile k={k} /></li>)}</ul>
-        <div className="mt-10 text-center"><LinkButton to={path('blog')} variant="ghost" arrow>{h.allArticles} ({all.length})</LinkButton></div>
+      <Section labelledBy="h-topics">
+        <SectionHead title={h.browseTitle} id="h-topics" />
+        <TopicGrid topics={topics} withLatest />
+      </Section>
+      <Section tone="offwhite" labelledBy="h-latest">
+        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <h2 id="h-latest" className="font-display text-display-sm font-semibold text-navy">{h.latestTitle}</h2>
+          <LinkButton to={path('blog')} variant="outline" arrow>{h.allArticles} ({all.length})</LinkButton>
+        </div>
+        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">{latest.map((k, i) => <li key={k} className={i >= 3 ? 'max-md:hidden' : undefined}><ArticleTile k={k} /></li>)}</ul>
       </Section>
       <Section labelledBy="h-downloads">
-        <div className="relative overflow-hidden rounded-3xl bg-navy p-8 text-white sm:p-12">
-          <div className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:32px_32px]" aria-hidden="true" />
-          <div className="relative grid gap-8 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+        <div className="on-dark relative isolate overflow-hidden rounded-3xl bg-navy-deep p-8 text-white sm:p-12">
+          <div className="lc-grid-dark lc-fade-mask pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
+          <div className="relative grid gap-10 lg:grid-cols-[1.1fr_1fr] lg:items-center">
             <div>
-              <h2 id="h-downloads" className="font-display text-2xl font-bold sm:text-3xl">{h.downloadsTitle}</h2>
-              <p className="mt-3 text-[16px] leading-relaxed text-white/80">{h.downloadsText}</p>
-              <div className="mt-6"><LinkButton to={path('downloads')} variant="accent" arrow>{h.downloadsCta}</LinkButton></div>
+              <p className="lc-overline mb-4 text-gold-300">{r.nav.downloads}</p>
+              <h2 id="h-downloads" className="font-display text-display-sm font-semibold">{h.downloadsTitle}</h2>
+              <p className="mt-4 max-w-xl text-[16.5px] leading-relaxed text-white/75">{h.downloadsText}</p>
+              <div className="mt-7"><LinkButton to={path('downloads')} variant="primary" size="lg" arrow>{h.downloadsCta}</LinkButton></div>
             </div>
             <ul className="space-y-3">
               {resourceKeys.map(k => (
-                <li key={k} className="flex items-start gap-3 rounded-xl bg-white/5 p-4 ring-1 ring-white/10">
-                  <FileText className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
-                  <span><span className="block font-semibold">{r.items[k].title}</span><span className="text-[13px] text-white/65">{r.items[k].pages}</span></span>
+                <li key={k}>
+                  <Link to={path('downloads')} className="group flex items-center gap-4 rounded-xl bg-white/[0.05] p-4 ring-1 ring-inset ring-white/10 transition hover:bg-white/[0.08] hover:ring-gold/40">
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-gold/15 text-gold-300 ring-1 ring-inset ring-gold/30"><FileText className="h-5 w-5" aria-hidden="true" /></span>
+                    <span className="flex-1"><span className="block font-semibold leading-snug">{r.items[k].title}</span><span className="text-[13px] text-white/60">{r.items[k].pages}</span></span>
+                    <ArrowRight className="h-4 w-4 shrink-0 text-gold-300 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                  </Link>
                 </li>
               ))}
             </ul>

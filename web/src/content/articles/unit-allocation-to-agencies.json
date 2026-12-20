@@ -1,0 +1,400 @@
+{
+  "key": "unit-allocation-to-agencies",
+  "published": "2026-06-19",
+  "topic": "real-estate-management",
+  "cover": "agencies",
+  "modules": [
+    "brokers",
+    "inventory",
+    "analytics"
+  ],
+  "related": [
+    "agency-contract-allocation",
+    "agency-sales-performance",
+    "broker-agency-management"
+  ],
+  "vi": {
+    "slug": "phan-bo-quy-can-cho-dai-ly-bat-dong-san",
+    "title": "Phân bổ quỹ căn cho đại lý: cân bằng sản phẩm và năng lực bán",
+    "description": "Cách chủ đầu tư quyết định phân bổ quỹ căn cho đại lý: đánh giá năng lực, cân bằng căn đẹp và căn khó bán, nhịp rà soát định kỳ và thu hồi căn tồn đọng.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Hợp đồng phân phối trả lời câu hỏi đại lý được bán gì, trong bao lâu, với điều kiện nào. Nhưng trước khi ký, chủ đầu tư phải trả lời một câu hỏi khó hơn: chia quỹ căn như thế nào cho công bằng mà vẫn bán nhanh nhất? Chia cho đại lý lớn quá nhiều, căn nằm im trong giỏ. Chia đều cho mọi đại lý, các căn đẹp bị tranh giành còn căn khó bán không ai nhận. Chia theo quan hệ, đội kinh doanh nội bộ và các đại lý làm tốt mất động lực."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này không bàn về điều khoản hợp đồng phân phối, mà về phương pháp ra quyết định phân bổ: dữ liệu đầu vào, nguyên tắc cân bằng cơ cấu sản phẩm, nhịp rà soát và cách thu hồi căn tồn đọng mà không gây xung đột."
+      },
+      {
+        "type": "h2",
+        "text": "Phân bổ là quyết định kinh doanh, không phải thao tác hành chính"
+      },
+      {
+        "type": "p",
+        "text": "Ở nhiều doanh nghiệp, phân bổ quỹ căn được làm một lần trước mở bán, bằng một bảng tính gửi cho từng đại lý, rồi gần như không thay đổi. Cách làm đó bỏ qua thực tế là năng lực bán của đại lý thay đổi theo tuần, nhu cầu thị trường dịch chuyển giữa các loại sản phẩm và một số đại lý sẽ giữ căn để “làm hàng” thay vì bán."
+      },
+      {
+        "type": "p",
+        "text": "Nên coi phân bổ là một quyết định kinh doanh có chu kỳ: lập phương án, phê duyệt, thực thi trên hệ thống, đo kết quả và điều chỉnh. Mỗi lần điều chỉnh có lý do, có người duyệt và được ghi lịch sử."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "allocation-cycle",
+          "kind": "flow",
+          "title": "Chu kỳ phân bổ quỹ căn cho đại lý",
+          "caption": "Phân bổ được rà soát theo nhịp cố định; mỗi lần điều chỉnh dựa trên số liệu giữ chỗ, đặt cọc và tồn căn trong giỏ.",
+          "alt": "Lưu đồ năm bước: đánh giá năng lực đại lý, lập phương án cơ cấu sản phẩm, phê duyệt và giao giỏ, đo tỷ lệ chuyển đổi trong giỏ, điều chuyển hoặc thu hồi căn.",
+          "steps": [
+            {
+              "label": "Đánh giá năng lực",
+              "detail": "Đội ngũ, kết quả trước"
+            },
+            {
+              "label": "Lập phương án",
+              "detail": "Cơ cấu căn cân bằng"
+            },
+            {
+              "label": "Duyệt và giao giỏ",
+              "detail": "Thực thi trên hệ thống"
+            },
+            {
+              "label": "Đo kết quả",
+              "detail": "Giữ chỗ, cọc, tồn giỏ"
+            },
+            {
+              "label": "Điều chuyển, thu hồi",
+              "detail": "Có lý do, có duyệt"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Dữ liệu đầu vào để đánh giá năng lực đại lý"
+      },
+      {
+        "type": "p",
+        "text": "Trước khi giao căn, nên có một hồ sơ năng lực ngắn cho từng đại lý. Với đại lý đã từng hợp tác, dữ liệu quan trọng nhất là kết quả thật ở dự án trước: số giữ chỗ, tỷ lệ giữ chỗ chuyển thành đặt cọc, tỷ lệ hủy sau cọc và thời gian trung bình từ khi nhận giỏ đến giao dịch đầu tiên. Với đại lý mới, có thể dựa vào quy mô đội ngũ bán hàng, kinh nghiệm với loại sản phẩm tương tự và cam kết chỉ tiêu."
+      },
+      {
+        "type": "p",
+        "text": "Một sai lầm thường gặp là đánh giá đại lý chỉ bằng doanh số tuyệt đối. Đại lý lớn có doanh số cao vì được giao nhiều căn, nhưng tỷ lệ bán trên số căn được giao có thể thấp hơn một đại lý nhỏ. Tỷ lệ chuyển đổi trong giỏ là thước đo công bằng hơn."
+      },
+      {
+        "type": "h2",
+        "text": "Cân bằng cơ cấu sản phẩm trong từng giỏ"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi dự án đều có căn dễ bán (tầng đẹp, hướng tốt, diện tích phổ biến) và căn khó bán (tầng thấp, hướng tây, diện tích lớn). Nếu để đại lý tự chọn, căn dễ bán hết trong tuần đầu còn căn khó bán tồn đến cuối dự án. Một số nguyên tắc cân bằng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mỗi giỏ có tỷ lệ căn khó bán tương đương nhau, tính theo nhóm sản phẩm đã thống nhất trước.",
+          "Căn đặc biệt (căn góc, tầng cao nhất, căn có sân vườn) có thể giữ ở giỏ chung hoặc cho đội nội bộ, mở cho đại lý theo đợt.",
+          "Giỏ của đại lý mới nhỏ hơn và được mở rộng khi đạt tỷ lệ chuyển đổi đã định.",
+          "Không giao cùng một căn độc quyền cho hai đại lý; nếu dùng giỏ chung, quy tắc ai giữ trước thắng phải được hệ thống thực thi."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "allocation-mix",
+          "kind": "matrix",
+          "title": "Ví dụ cơ cấu giỏ hàng theo nhóm sản phẩm",
+          "caption": "Ví dụ giả định. Mỗi giỏ có tỷ lệ căn dễ bán và khó bán tương đương; căn đặc biệt giữ ở giỏ chung để mở theo đợt.",
+          "alt": "Bảng ví dụ giả định ba giỏ: đại lý A 40 căn, đại lý B 30 căn, giỏ chung 20 căn, với số căn dễ bán, khó bán và căn đặc biệt trong từng giỏ.",
+          "corner": "Giỏ",
+          "columns": [
+            "Dễ bán",
+            "Khó bán",
+            "Đặc biệt",
+            "Tổng"
+          ],
+          "rows": [
+            {
+              "label": "Đại lý A",
+              "cells": [
+                "28",
+                "12",
+                "0",
+                "40"
+              ]
+            },
+            {
+              "label": "Đại lý B",
+              "cells": [
+                "21",
+                "9",
+                "0",
+                "30"
+              ]
+            },
+            {
+              "label": "Giỏ chung",
+              "cells": [
+                "6",
+                "4",
+                "10",
+                "20"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Nhịp rà soát và tiêu chí điều chuyển"
+      },
+      {
+        "type": "p",
+        "text": "Rà soát hằng tuần trong giai đoạn mở bán và hai tuần một lần sau đó là nhịp phù hợp với nhiều dự án. Mỗi lần rà soát nên xem ba nhóm số liệu cho từng giỏ: số căn còn trống trong giỏ và thời gian tồn, số giữ chỗ và tỷ lệ chuyển thành đặt cọc, số giữ chỗ hết hạn hoặc bị hủy."
+      },
+      {
+        "type": "p",
+        "text": "Tiêu chí điều chuyển nên được thống nhất trong hợp đồng phân phối và công bố trước, ví dụ căn nằm trong giỏ quá một số tuần mà không có giữ chỗ nào sẽ được đưa về giỏ chung. Khi tiêu chí khách quan và có số liệu, việc thu hồi căn trở thành thao tác định kỳ thay vì cuộc đàm phán căng thẳng."
+      },
+      {
+        "type": "h2",
+        "text": "Thu hồi căn tồn đọng mà không gây xung đột"
+      },
+      {
+        "type": "p",
+        "text": "Thu hồi căn chỉ nên áp dụng cho căn đang trống, không có giữ chỗ hay giao dịch đang mở của đại lý. Thông báo thu hồi gửi trước một khoảng thời gian đã thỏa thuận, để đại lý kịp chốt khách đang tư vấn. Mọi thay đổi giỏ hàng cần được ghi lại: căn nào, chuyển từ đâu sang đâu, lý do, ai duyệt, hiệu lực từ ngày nào. Lịch sử này là căn cứ khi đại lý khiếu nại về hoa hồng hoặc khách hàng."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ: một vòng rà soát giỏ hàng"
+      },
+      {
+        "type": "p",
+        "text": "Giả sử sau ba tuần mở bán, đại lý A đã có giữ chỗ cho 22 trên 40 căn được giao, trong đó 15 giữ chỗ chuyển thành đặt cọc. Đại lý B có giữ chỗ cho 8 trên 30 căn, chỉ 3 thành đặt cọc, và 12 căn trong giỏ chưa từng có giữ chỗ nào. Giỏ chung đã bán hết phần căn dễ bán."
+      },
+      {
+        "type": "p",
+        "text": "Cuộc họp rà soát quyết định: chuyển 6 căn chưa có giữ chỗ của đại lý B về giỏ chung theo tiêu chí đã thỏa thuận, mở rộng giỏ của đại lý A thêm 8 căn từ giỏ chung với cơ cấu dễ bán và khó bán tương đương lúc đầu, và hẹn đại lý B một buổi làm việc để tìm hiểu nguyên nhân tỷ lệ chuyển đổi thấp. Mỗi thay đổi được lập thành đề nghị điều chỉnh giỏ, có người duyệt, có ngày hiệu lực và được thông báo cho đại lý trước khi thực hiện."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ phân bổ quỹ căn như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, đối tác đại lý được kích hoạt với kiểm soát bốn mắt, hợp đồng phân phối duyệt qua quy trình phê duyệt, và giỏ hàng được phân theo căn hoặc phân khu, kể cả độc quyền. Giữ chỗ qua kênh đại lý có hạn mức theo đại lý và chỉ trong giỏ được phân. Đại lý xem giỏ hàng được phân kèm trạng thái trên cổng đại lý. Dữ liệu giữ chỗ, đặt cọc và giao dịch theo đại lý có trong bộ dữ liệu bán hàng theo đại lý của Report Studio và trong dashboard, giúp ban kinh doanh rà soát giỏ hàng theo nhịp đã định."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nên chia đều quỹ căn cho mọi đại lý không?",
+        "a": "Không nên chia đều theo số lượng. Nên chia theo năng lực đã chứng minh và cân bằng cơ cấu sản phẩm, rồi điều chỉnh định kỳ theo tỷ lệ chuyển đổi trong giỏ."
+      },
+      {
+        "q": "Thước đo nào công bằng nhất để đánh giá đại lý khi phân bổ?",
+        "a": "Tỷ lệ chuyển đổi trên số căn được giao và tỷ lệ giữ chỗ thành đặt cọc thường công bằng hơn doanh số tuyệt đối, vì doanh số phụ thuộc số căn được giao."
+      },
+      {
+        "q": "Khi nào được thu hồi căn từ giỏ đại lý?",
+        "a": "Khi căn đang trống, không có giữ chỗ hay giao dịch mở, và đáp ứng tiêu chí đã thỏa thuận trong hợp đồng phân phối, kèm thông báo trước cho đại lý."
+      }
+    ]
+  },
+  "en": {
+    "slug": "allocating-units-to-real-estate-agencies",
+    "title": "Allocating Units to Agencies: Balancing Product Mix and Capacity",
+    "description": "How developers decide unit allocation to agencies: assessing capacity, balancing easy and hard-to-sell units, a regular review rhythm and reclaiming idle stock.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "A distribution contract answers what an agency may sell, for how long and on what terms. Before signing, the developer faces a harder question: how to split the stock fairly while still selling as fast as possible. Give a large agency too much and units sit idle in its allocation. Split evenly and the best units are fought over while hard-to-sell ones are left untouched. Allocate by relationship and both the in-house team and the best-performing agencies lose motivation."
+      },
+      {
+        "type": "p",
+        "text": "This article is not about distribution contract clauses but about the decision method: the input data, principles for balancing product mix, the review rhythm and how to reclaim idle units without conflict."
+      },
+      {
+        "type": "h2",
+        "text": "Allocation is a business decision, not an admin task"
+      },
+      {
+        "type": "p",
+        "text": "In many companies, allocation is done once before launch with a spreadsheet sent to each agency, and then barely changes. That ignores the fact that agency capacity changes week by week, demand shifts between product types, and some agencies hold units for show rather than to sell."
+      },
+      {
+        "type": "p",
+        "text": "Treat allocation as a recurring business decision: draft a plan, approve it, execute it in the system, measure results and adjust. Each adjustment has a reason, an approver and a recorded history."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "allocation-cycle",
+          "kind": "flow",
+          "title": "The unit allocation cycle for agencies",
+          "caption": "Allocation is reviewed on a fixed rhythm; each adjustment is based on holds, deposits and idle units in each allocation.",
+          "alt": "Five-step flow: assess agency capacity, plan a balanced product mix, approve and assign allocations, measure conversion within each allocation, reallocate or reclaim units.",
+          "steps": [
+            {
+              "label": "Assess capacity",
+              "detail": "Team size, past results"
+            },
+            {
+              "label": "Plan the mix",
+              "detail": "Balanced units per agency"
+            },
+            {
+              "label": "Approve and assign",
+              "detail": "Executed in the system"
+            },
+            {
+              "label": "Measure results",
+              "detail": "Holds, deposits, idle units"
+            },
+            {
+              "label": "Reallocate, reclaim",
+              "detail": "With reason and approval"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Input data for assessing agency capacity"
+      },
+      {
+        "type": "p",
+        "text": "Before allocating, keep a short capacity profile for each agency. For agencies you have worked with, the most important data is real results on previous projects: holds, hold-to-deposit rate, cancellations after deposit and average time from receiving an allocation to the first deal. For new agencies, use sales team size, experience with similar products and committed targets."
+      },
+      {
+        "type": "p",
+        "text": "A common mistake is judging agencies by absolute sales alone. A large agency sells more because it receives more units, yet its sales rate relative to allocated units may be lower than a small agency's. Conversion within the allocation is a fairer measure."
+      },
+      {
+        "type": "h2",
+        "text": "Balancing product mix in each allocation"
+      },
+      {
+        "type": "p",
+        "text": "Every project has easy-to-sell units (good floors, good orientation, popular sizes) and hard-to-sell ones (low floors, west-facing, large sizes). If agencies pick freely, the easy units go in the first week and the hard ones remain until the end. Some balancing principles:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Each allocation has a similar share of hard-to-sell units, based on product groups agreed in advance.",
+          "Special units (corners, top floors, units with gardens) can stay in a shared pool or with the in-house team and be released in rounds.",
+          "New agencies get smaller allocations that grow once they reach an agreed conversion rate.",
+          "Never give the same exclusive unit to two agencies; with a shared pool, the system must enforce first-hold-wins."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "allocation-mix",
+          "kind": "matrix",
+          "title": "Example allocation mix by product group",
+          "caption": "Hypothetical example. Each allocation holds a similar share of easy and hard-to-sell units; special units stay in a shared pool for staged release.",
+          "alt": "Hypothetical table of three allocations: agency A 40 units, agency B 30 units, shared pool 20 units, with easy, hard and special units in each.",
+          "corner": "Allocation",
+          "columns": [
+            "Easy",
+            "Hard",
+            "Special",
+            "Total"
+          ],
+          "rows": [
+            {
+              "label": "Agency A",
+              "cells": [
+                "28",
+                "12",
+                "0",
+                "40"
+              ]
+            },
+            {
+              "label": "Agency B",
+              "cells": [
+                "21",
+                "9",
+                "0",
+                "30"
+              ]
+            },
+            {
+              "label": "Shared pool",
+              "cells": [
+                "6",
+                "4",
+                "10",
+                "20"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Review rhythm and reallocation criteria"
+      },
+      {
+        "type": "p",
+        "text": "Weekly reviews during launch and fortnightly afterwards suit many projects. Each review should look at three sets of numbers per allocation: units still available and how long they have been idle, holds and their conversion to deposits, and holds that expired or were cancelled."
+      },
+      {
+        "type": "p",
+        "text": "Reallocation criteria should be agreed in the distribution contract and published in advance, for example units that sit in an allocation for a set number of weeks without any hold move back to the shared pool. With objective criteria and data, reclaiming units becomes routine rather than a tense negotiation."
+      },
+      {
+        "type": "h2",
+        "text": "Reclaiming idle units without conflict"
+      },
+      {
+        "type": "p",
+        "text": "Only reclaim units that are available, with no open hold or deal from the agency. Give notice within an agreed period so the agency can close buyers it is already advising. Every allocation change should be recorded: which unit, from where to where, why, who approved and from what date. That history is the reference point when an agency disputes commission or buyer ownership."
+      },
+      {
+        "type": "h2",
+        "text": "Example: one allocation review"
+      },
+      {
+        "type": "p",
+        "text": "Suppose that three weeks after launch, agency A has holds on 22 of its 40 units, 15 of which became deposits. Agency B has holds on 8 of 30 units, only 3 deposits, and 12 units with no hold at all. The shared pool has sold its easy units."
+      },
+      {
+        "type": "p",
+        "text": "The review decides to move 6 untouched units from agency B back to the shared pool under the agreed criteria, extend agency A's allocation by 8 units from the pool with a mix similar to the original, and meet agency B to understand its low conversion. Each change is a reallocation request with an approver, an effective date and advance notice to the agency."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports unit allocation"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, agency partners are activated with four-eyes control, distribution contracts are approved through a workflow, and allocations are assigned by unit or zone, including exclusive allocations. Agency holds are limited per agency and only within the allocated stock. Agencies see their allocated units and status in the agency portal. Holds, deposits and deals by agency are available in Report Studio's agency sales dataset and in dashboards, so sales leadership can review allocations on a set rhythm."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should stock be split evenly among agencies?",
+        "a": "Not by count. Allocate by proven capacity with a balanced product mix, then adjust regularly based on conversion within each allocation."
+      },
+      {
+        "q": "What is the fairest measure for allocation decisions?",
+        "a": "Conversion relative to allocated units and the hold-to-deposit rate are usually fairer than absolute sales, which depend on how many units an agency received."
+      },
+      {
+        "q": "When can units be reclaimed from an agency?",
+        "a": "When the unit is available, has no open hold or deal, meets the criteria agreed in the distribution contract, and the agency has been given notice."
+      }
+    ]
+  }
+}

@@ -20,9 +20,9 @@
  */
 import { log, realTime } from './lib.mjs';
 
-const ALL = ['org', 'rules', 'projects', 'pricing', 'crm', 'agency', 'sales', 'ops'];
+const ALL = ['org', 'rules', 'projects', 'pricing', 'crm', 'agency', 'sales', 'ops', 'dashboards'];
 const files = { org: './phase-00-org.mjs', rules: './phase-01-rules.mjs', projects: './phase-02-projects.mjs', pricing: './phase-03-pricing.mjs',
-  crm: './phase-04-crm.mjs', sales: './phase-05-sales.mjs', agency: './phase-06-agency.mjs', ops: './phase-07-ops.mjs' };
+  crm: './phase-04-crm.mjs', sales: './phase-05-sales.mjs', agency: './phase-06-agency.mjs', ops: './phase-07-ops.mjs', dashboards: './phase-08-dashboards.mjs' };
 const phases = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
 try {
   for (const p of phases) {

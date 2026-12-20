@@ -1,0 +1,369 @@
+{
+ "key": "user-training-plan-erp",
+ "published": "2026-10-17",
+ "topic": "real-estate-technology",
+ "cover": "approvals",
+ "modules": [
+  "administration",
+  "sales",
+  "finance"
+ ],
+ "related": [
+  "erp-implementation-roadmap-real-estate",
+  "guide-company-setup",
+  "sales-team-management"
+ ],
+ "vi": {
+  "slug": "ke-hoach-dao-tao-nguoi-dung-erp-bat-dong-san",
+  "title": "Kế hoạch đào tạo người dùng ERP bất động sản theo vai trò",
+  "description": "Kế hoạch đào tạo người dùng ERP bất động sản: ma trận vai trò – kỹ năng, người dùng chủ chốt, môi trường thực hành, kiểm tra, đào tạo nhân viên mới và đại lý.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 6,
+  "body": [
+   {
+    "type": "p",
+    "text": "Nhiều dự án ERP được cấu hình đúng, dữ liệu sạch, nhưng vẫn thất bại vì người dùng không dùng, hoặc dùng sai rồi quay lại bảng tính. Nguyên nhân thường không phải phần mềm khó, mà là đào tạo được làm như một buổi trình chiếu chung cho cả trăm người, hai tuần trước ngày chạy thật, rồi thôi."
+   },
+   {
+    "type": "p",
+    "text": "Đào tạo hiệu quả trong doanh nghiệp bất động sản cần được thiết kế theo vai trò, gắn với tình huống thật, có thực hành và có kiểm tra. Bài viết này đưa ra cách lập kế hoạch đào tạo từ giai đoạn triển khai đến khi vận hành ổn định, gồm cả nhân viên mới và người dùng bên ngoài như đại lý."
+   },
+   {
+    "type": "h2",
+    "text": "Bắt đầu từ ma trận vai trò – kỹ năng"
+   },
+   {
+    "type": "p",
+    "text": "Liệt kê các vai trò sẽ dùng hệ thống và với mỗi vai trò, những thao tác họ phải làm thành thạo trong tuần đầu. Không đào tạo mọi thứ cho mọi người: nhân viên kinh doanh không cần học khóa kỳ kế toán, kế toán thu không cần học cấu hình quy trình phê duyệt."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "training-matrix",
+     "kind": "matrix",
+     "title": "Ví dụ ma trận vai trò và nội dung đào tạo",
+     "caption": "Ví dụ minh họa: mỗi vai trò học đúng những thao tác cần cho công việc, kèm các kiểm soát mà họ phải hiểu vì sao tồn tại.",
+     "alt": "Bảng năm vai trò gồm nhân viên kinh doanh, trưởng nhóm, kế toán thu, pháp chế và quản trị viên, với thao tác chính, kiểm soát cần hiểu và hình thức kiểm tra.",
+     "corner": "Vai trò",
+     "columns": [
+      "Thao tác chính",
+      "Kiểm soát cần hiểu",
+      "Kiểm tra"
+     ],
+     "rows": [
+      {
+       "label": "Nhân viên kinh doanh",
+       "cells": [
+        "Lead, giữ chỗ, báo giá",
+        "Đồng ý dữ liệu, hạn giữ chỗ",
+        "Chạy một giao dịch mẫu"
+       ]
+      },
+      {
+       "label": "Trưởng nhóm",
+       "cells": [
+        "Duyệt chiết khấu, theo dõi",
+        "Thẩm quyền, không tự duyệt",
+        "Duyệt trong hộp duyệt"
+       ]
+      },
+      {
+       "label": "Kế toán thu",
+       "cells": [
+        "Phiếu thu, phân bổ, sao kê",
+        "Bốn mắt, thứ tự phân bổ",
+        "Đối chiếu một ngày"
+       ]
+      },
+      {
+       "label": "Pháp chế",
+       "cells": [
+        "Giấy tờ, hợp đồng, phụ lục",
+        "Xác minh hai người",
+        "Rà một hợp đồng mẫu"
+       ]
+      },
+      {
+       "label": "Quản trị viên",
+       "cells": [
+        "Người dùng, vai trò, quy tắc",
+        "Duyệt gán quyền trọng yếu",
+        "Cấp quyền nhân viên mới"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Người dùng chủ chốt và đào tạo giảng viên"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi bộ phận nên có một hoặc hai người dùng chủ chốt (key user), tham gia từ giai đoạn thiết kế quy tắc. Họ hiểu vì sao hệ thống được cấu hình như vậy, được đào tạo sâu trước, rồi trở thành người hướng dẫn và hỗ trợ tại chỗ cho đồng nghiệp. Mô hình này hiệu quả hơn để nhà cung cấp đào tạo trực tiếp toàn bộ người dùng, vì người dùng chủ chốt nói cùng ngôn ngữ nghiệp vụ với bộ phận mình và ở lại sau khi dự án kết thúc."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Chọn người am hiểu nghiệp vụ và được đồng nghiệp tin tưởng, không nhất thiết là người giỏi công nghệ nhất.",
+     "Dành cho họ thời gian thực, ví dụ một phần tuần làm việc trong giai đoạn triển khai, được trưởng bộ phận cam kết.",
+     "Họ chịu trách nhiệm viết tài liệu tình huống nội bộ và là đầu mối hỗ trợ cấp một sau chạy thật."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Thiết kế buổi đào tạo"
+   },
+   {
+    "type": "h3",
+    "text": "Thực hành trên môi trường riêng"
+   },
+   {
+    "type": "p",
+    "text": "Người học phải tự thao tác, không chỉ xem. Dùng một môi trường đào tạo tách biệt với dữ liệu mẫu giống thật: một dự án, vài phân khu, bảng giá đã duyệt, khách hàng giả. Mỗi người có tài khoản riêng với đúng vai trò sẽ dùng khi chạy thật, để họ gặp cả những thông báo từ chối do thiếu quyền hay do nguyên tắc bốn mắt."
+   },
+   {
+    "type": "h3",
+    "text": "Học theo tình huống, không theo menu"
+   },
+   {
+    "type": "p",
+    "text": "Đi theo luồng công việc thật: “khách gọi hỏi căn góc tầng cao, giữ chỗ, lập báo giá có chiết khấu vượt mức, chờ duyệt”, thay vì giới thiệu lần lượt từng màn hình. Ghép cặp các vai trò liên quan trong cùng buổi, ví dụ kinh doanh lập báo giá và trưởng nhóm duyệt, để mọi người thấy việc của mình ảnh hưởng người khác thế nào."
+   },
+   {
+    "type": "h3",
+    "text": "Giải thích lý do của kiểm soát"
+   },
+   {
+    "type": "p",
+    "text": "Người dùng dễ coi xác thực lại, người thứ hai xác nhận hay lý do bắt buộc là phiền phức. Dành thời gian giải thích rủi ro mà mỗi kiểm soát ngăn chặn: bán trùng căn, nhận tiền không vào sổ, chiết khấu vượt thẩm quyền. Người hiểu lý do sẽ ít tìm cách lách."
+   },
+   {
+    "type": "h2",
+    "text": "Lịch đào tạo quanh ngày chạy thật"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Bốn đến sáu tuần trước: đào tạo sâu cho người dùng chủ chốt, họ tham gia kiểm thử chấp nhận.",
+     "Hai đến ba tuần trước: đào tạo theo vai trò cho toàn bộ người dùng nội bộ, nhóm nhỏ, có thực hành.",
+     "Tuần trước chạy thật: bài kiểm tra thực hành; người chưa đạt được kèm thêm.",
+     "Tuần đầu chạy thật: người dùng chủ chốt hỗ trợ tại chỗ, ghi nhận câu hỏi lặp lại để bổ sung tài liệu.",
+     "Một tháng sau: buổi ôn tập tập trung vào lỗi thường gặp và tính năng chưa được dùng."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Nhân viên mới và người dùng bên ngoài"
+   },
+   {
+    "type": "p",
+    "text": "Doanh nghiệp bất động sản có tỷ lệ thay đổi nhân sự kinh doanh cao. Đóng gói nội dung đào tạo thành bộ tài liệu tình huống và bài thực hành để người dùng chủ chốt dùng lại cho mỗi nhân viên mới. Với đại lý, khách hàng và nhà cung cấp dùng cổng riêng, cần hướng dẫn ngắn tập trung vào vài thao tác họ thực sự làm: đăng nhập, bật xác thực hai lớp, xem giỏ hàng hoặc lịch thanh toán, gửi yêu cầu."
+   },
+   {
+    "type": "p",
+    "text": "Với đại lý, nên tổ chức một buổi trực tuyến ngắn trước mỗi đợt mở bán, vì đó là lúc họ cần dùng cổng nhiều nhất và cũng là lúc chính sách, giỏ hàng thay đổi. Ghi hình buổi hướng dẫn để nhân viên mới của đại lý xem lại."
+   },
+   {
+    "type": "h2",
+    "text": "Đo hiệu quả đào tạo"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tỷ lệ người đạt bài kiểm tra thực hành trước chạy thật.",
+     "Số câu hỏi hỗ trợ theo vai trò trong bốn tuần đầu; vai trò có nhiều câu hỏi cần đào tạo bổ sung.",
+     "Tỷ lệ thao tác bị từ chối vì sai quy trình, như tự duyệt hay thiếu lý do.",
+     "Số người dùng còn duy trì bảng tính song song sau một tháng."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ đào tạo như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Hướng dẫn người dùng theo từng phân hệ; nút Hướng dẫn trên thanh đầu trang mở đúng phần hướng dẫn của màn hình đang xem.",
+     "Ô tìm chức năng trên menu, gõ không dấu cũng tìm được; menu hiển thị theo quyền nên mỗi vai trò chỉ thấy phần việc của mình.",
+     "Thông báo lỗi nêu rõ lý do và cách xử lý, ví dụ không được tự duyệt hay chưa cấu hình quy tắc, giúp người dùng tự học từ thao tác sai.",
+     "Có thể dựng môi trường đào tạo riêng bằng cùng bộ cài đặt Docker, với tài khoản theo vai trò như khi chạy thật.",
+     "Trợ lý AI theo màn hình, khi doanh nghiệp đã bật theo chính sách được duyệt, trả lời câu hỏi về dữ liệu trong phạm vi quyền của người hỏi."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Một buổi đào tạo nên kéo dài bao lâu?",
+    "a": "Ngắn và tập trung: thường hai đến ba giờ cho một nhóm vai trò, phần lớn là thực hành. Nhiều buổi ngắn hiệu quả hơn một ngày dài."
+   },
+   {
+    "q": "Có nên đào tạo trên dữ liệu thật không?",
+    "a": "Không. Dùng môi trường đào tạo riêng với dữ liệu mẫu, để người học thử sai thoải mái mà không ảnh hưởng hệ thống chạy thật hay lộ thông tin khách hàng."
+   },
+   {
+    "q": "Ai chịu trách nhiệm đào tạo sau khi dự án triển khai kết thúc?",
+    "a": "Người dùng chủ chốt của từng bộ phận, dùng bộ tài liệu tình huống nội bộ, với sự hỗ trợ của quản trị viên hệ thống khi có thay đổi cấu hình."
+   }
+  ]
+ },
+ "en": {
+  "slug": "real-estate-erp-user-training-plan",
+  "title": "A role-based user training plan for a real estate ERP",
+  "description": "Planning user training for a real estate ERP: a role–skill matrix, key users, a practice environment, hands-on assessment, onboarding new staff and agencies.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Many ERP projects are configured correctly with clean data and still fail because people do not use the system, or use it wrongly and drift back to spreadsheets. The cause is rarely difficult software. It is training delivered as one slide show for a hundred people two weeks before go-live, and nothing after."
+   },
+   {
+    "type": "p",
+    "text": "Effective training in a real estate company is designed by role, built on real situations, hands-on and assessed. This article shows how to plan it from implementation to steady state, including new hires and external users such as agencies."
+   },
+   {
+    "type": "h2",
+    "text": "Start with a role–skill matrix"
+   },
+   {
+    "type": "p",
+    "text": "List the roles that will use the system and, for each, the actions they must master in week one. Do not train everyone on everything: salespeople do not need period closing, and receivables clerks do not need workflow configuration."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "training-matrix",
+     "kind": "matrix",
+     "title": "Example matrix of roles and training content",
+     "caption": "Illustrative example: each role learns the actions its job needs, plus the controls it must understand the reason for.",
+     "alt": "Table of five roles: salesperson, team lead, receivables clerk, legal and administrator, with main actions, controls to understand and the assessment used.",
+     "corner": "Role",
+     "columns": [
+      "Main actions",
+      "Controls to understand",
+      "Assessment"
+     ],
+     "rows": [
+      {
+       "label": "Salesperson",
+       "cells": [
+        "Leads, holds, quotes",
+        "Consent, hold expiry",
+        "Run one sample deal"
+       ]
+      },
+      {
+       "label": "Team lead",
+       "cells": [
+        "Approve discounts, monitor",
+        "Authority, no self-approval",
+        "Approve in the inbox"
+       ]
+      },
+      {
+       "label": "Receivables clerk",
+       "cells": [
+        "Receipts, allocation, statements",
+        "Four eyes, allocation order",
+        "Reconcile one day"
+       ]
+      },
+      {
+       "label": "Legal",
+       "cells": [
+        "Documents, contracts, addenda",
+        "Two-person verification",
+        "Review a sample contract"
+       ]
+      },
+      {
+       "label": "Administrator",
+       "cells": [
+        "Users, roles, rules",
+        "Critical role approval",
+        "Set up a new joiner"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Key users and train-the-trainer"
+   },
+   {
+    "type": "p",
+    "text": "Each department should have one or two key users involved from rule design onwards. They understand why the system is configured as it is, are trained in depth first and then coach colleagues on site. This works better than the vendor training everyone directly, because key users speak their department's language and stay after the project ends. Choose people with business knowledge and colleagues' trust, give them real time committed by their manager, and make them responsible for internal scenario notes and first-line support."
+   },
+   {
+    "type": "h2",
+    "text": "Designing the sessions"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Hands-on in a separate environment with realistic sample data: one project, a few sub-divisions, an approved price list, dummy buyers; each learner gets an account with their real role, so they also meet permission refusals and four-eyes blocks.",
+     "Follow work, not menus: “a buyer asks about a high-floor corner unit; hold it, quote with an above-limit discount, wait for approval”. Pair related roles in the same session.",
+     "Explain why controls exist: step-up, second-person confirmation and mandatory reasons prevent double selling, unrecorded cash and unauthorised discounts. People who understand the reason look for fewer shortcuts."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Schedule around go-live"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Four to six weeks before: in-depth training for key users, who join acceptance testing.",
+     "Two to three weeks before: role-based training for all internal users in small groups.",
+     "The week before: a hands-on assessment, with extra coaching for those who do not pass.",
+     "Go-live week: key users support on site and log recurring questions.",
+     "One month later: a refresher on common mistakes and unused features."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "New hires and external users"
+   },
+   {
+    "type": "p",
+    "text": "Sales staff turnover is high in real estate, so package the content into scenario notes and exercises key users can reuse for every new hire. Agencies, buyers and suppliers on portals need short guides for the few things they actually do: sign in, enable two-factor authentication, view their allocation or payment schedule, submit a request. Measure the result: assessment pass rate, support questions per role in the first four weeks, actions rejected for process reasons such as self-approval, and how many people still keep parallel spreadsheets after a month."
+   },
+   {
+    "type": "p",
+    "text": "For agencies, run a short online session before each launch, when portal use peaks and policies and allocations change, and record it for the agency's own new staff."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports training"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Module user guides; the Help button in the header opens the guide section for the current screen.",
+     "A menu search that works without Vietnamese diacritics; menus follow permissions so each role sees only its own work.",
+     "Error messages that state the reason and the fix, such as no self-approval or a rule not configured, so users learn from mistakes.",
+     "A separate training environment can be built with the same Docker setup, with role-based accounts as in production.",
+     "Where the company has enabled AI under an approved policy, the on-screen assistant answers data questions within the asker's permissions."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How long should a session be?",
+    "a": "Short and focused: usually two to three hours per role group, mostly hands-on. Several short sessions beat one long day."
+   },
+   {
+    "q": "Should we train on real data?",
+    "a": "No. Use a separate environment with sample data so people can make mistakes freely without affecting production or exposing buyer information."
+   },
+   {
+    "q": "Who owns training after the implementation project ends?",
+    "a": "Each department's key users, using the internal scenario notes, with the system administrator's help when configuration changes."
+   }
+  ]
+ }
+}

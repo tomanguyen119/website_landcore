@@ -1,0 +1,360 @@
+{
+  "key": "developer-cost-of-goods-sold",
+  "published": "2026-09-17",
+  "topic": "real-estate-management",
+  "cover": "trialBalance",
+  "modules": [
+    "accounting",
+    "operations",
+    "investment"
+  ],
+  "related": [
+    "real-estate-accounting-basics",
+    "project-budget-control",
+    "investment-feasibility-npv-irr"
+  ],
+  "vi": {
+    "slug": "gia-von-bat-dong-san-chu-dau-tu",
+    "title": "Giá vốn BĐS của chủ đầu tư: tập hợp, phân bổ và trích trước",
+    "description": "Giá vốn bất động sản bán ra: thành phần chi phí, tập hợp theo dự án, phân bổ cho từng căn, trích trước khi chi phí chưa đủ và điều kiểm toán hay hỏi.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Khi một căn hộ được bàn giao và doanh thu được ghi nhận, kế toán phải trả lời một câu hỏi tưởng đơn giản: căn này có giá vốn bao nhiêu? Với doanh nghiệp thương mại, giá vốn là giá mua hàng. Với chủ đầu tư bất động sản, giá vốn là kết quả của nhiều năm tập hợp chi phí đất, đền bù, hạ tầng, xây dựng, lãi vay và chi phí chung, rồi phân bổ cho hàng trăm, hàng nghìn sản phẩm có diện tích, vị trí và giá bán khác nhau, trong khi dự án thường chưa hoàn thành hết khi những căn đầu tiên đã bàn giao."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết trình bày khung tư duy về giá vốn bất động sản của chủ đầu tư từ góc độ quản trị. Đây không phải hướng dẫn hạch toán chi tiết; doanh nghiệp cần áp dụng theo chuẩn mực kế toán Việt Nam, chế độ kế toán đang dùng, quy định thuế hiện hành và ý kiến của kiểm toán."
+      },
+      {
+        "type": "h2",
+        "text": "Giá vốn gồm những gì"
+      },
+      {
+        "type": "p",
+        "text": "Chi phí tạo nên một sản phẩm bất động sản có thể nhóm thành các lớp. Không phải lớp nào cũng phân bổ theo cùng một cách, và việc xác định chi phí nào được tính vào giá vốn, chi phí nào là chi phí bán hàng hay quản lý doanh nghiệp, cần được kế toán trưởng quy định từ đầu dự án."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cogs-layers",
+          "kind": "stack",
+          "title": "Các lớp chi phí cấu thành giá vốn bất động sản",
+          "caption": "Ví dụ phân lớp. Phạm vi từng lớp và chi phí nào được vốn hóa vào giá trị sản phẩm phải theo chuẩn mực kế toán và chính sách kế toán của doanh nghiệp.",
+          "alt": "Ngăn xếp năm lớp chi phí: tiền sử dụng đất và đền bù, hạ tầng kỹ thuật và tiện ích chung, chi phí xây dựng công trình, lãi vay đủ điều kiện vốn hóa, chi phí chung của dự án.",
+          "layers": [
+            {
+              "label": "Đất và đền bù",
+              "detail": "Tiền sử dụng đất, tiền thuê đất, bồi thường"
+            },
+            {
+              "label": "Hạ tầng, tiện ích chung",
+              "detail": "Đường, cấp thoát nước, cảnh quan"
+            },
+            {
+              "label": "Xây dựng công trình",
+              "detail": "Theo tòa, khối, loại sản phẩm"
+            },
+            {
+              "label": "Lãi vay vốn hóa",
+              "detail": "Chỉ phần đủ điều kiện"
+            },
+            {
+              "label": "Chi phí chung dự án",
+              "detail": "Thiết kế, giám sát, quản lý dự án"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Chi phí bán hàng như hoa hồng đại lý, quảng cáo, sự kiện mở bán thường không nằm trong giá vốn mà là chi phí bán hàng. Ranh giới này quan trọng vì ảnh hưởng tới biên lợi nhuận gộp của từng sản phẩm và tới cách ban điều hành so sánh hiệu quả giữa các dự án."
+      },
+      {
+        "type": "h2",
+        "text": "Tập hợp chi phí theo dự án và mã chi phí"
+      },
+      {
+        "type": "p",
+        "text": "Nền tảng của mọi phép tính giá vốn là tập hợp chi phí đúng dự án, đúng hạng mục. Trong chế độ kế toán doanh nghiệp, chi phí đầu tư xây dựng sản phẩm bất động sản để bán thường được tập hợp vào chi phí sản xuất kinh doanh dở dang, chi tiết theo dự án. Để phân bổ được về sau, chi tiết theo dự án là chưa đủ; cần thêm chiều mã chi phí khớp với cấu trúc ngân sách: đất, hạ tầng, từng tòa, từng gói thầu."
+      },
+      {
+        "type": "p",
+        "text": "Điểm kiểm soát then chốt: mọi chứng từ chi phí đi vào dự án phải mang mã dự án và mã chi phí ngay từ đề nghị mua hoặc hợp đồng, không phải gán lại lúc khóa sổ. Một chi phí không gắn mã sẽ hoặc nằm sai chỗ, hoặc phải phân bổ tạm theo cảm tính."
+      },
+      {
+        "type": "h2",
+        "text": "Phân bổ chi phí cho từng sản phẩm"
+      },
+      {
+        "type": "p",
+        "text": "Khi đã tập hợp đủ, chi phí cần được phân bổ cho từng sản phẩm. Có hai cách tiếp cận phổ biến:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Theo diện tích bán: tổng chi phí của nhóm chia cho tổng diện tích bán được của nhóm, nhân với diện tích của từng sản phẩm. Đơn giản, dễ kiểm tra.",
+          "Theo hệ số hoặc giá trị: chi phí phân bổ có tính đến chênh lệch về vị trí, tầng, hướng, thường theo tỷ trọng giá bán dự kiến. Phản ánh sát hơn giá trị kinh tế nhưng phức tạp và cần giải trình."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Chi phí chung toàn dự án như đất và hạ tầng thường phân bổ cho mọi sản phẩm, còn chi phí xây dựng một tòa chỉ phân bổ cho sản phẩm trong tòa đó. Phương pháp đã chọn cần được áp dụng nhất quán và có văn bản."
+      },
+      {
+        "type": "h2",
+        "text": "Khi chi phí chưa phát sinh đủ: trích trước"
+      },
+      {
+        "type": "p",
+        "text": "Thực tế phổ biến là những căn đầu tiên được bàn giao khi dự án còn hạng mục chưa hoàn thành, chưa có hóa đơn hoặc chưa quyết toán với nhà thầu. Để ghi nhận giá vốn tương ứng với doanh thu, doanh nghiệp có thể trích trước phần chi phí chưa phát sinh dựa trên dự toán. Trích trước cần có cơ sở rõ ràng: dự toán được duyệt, phương pháp tính, và cam kết điều chỉnh khi có số liệu thực tế hoặc quyết toán."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cogs-flow",
+          "kind": "flow",
+          "title": "Từ tập hợp chi phí đến giá vốn khi bàn giao",
+          "caption": "Giá vốn của căn bàn giao gồm phần chi phí đã tập hợp được phân bổ và phần trích trước theo dự toán; khi quyết toán, chênh lệch được điều chỉnh.",
+          "alt": "Lưu đồ năm bước: tập hợp chi phí theo dự án và mã chi phí, cập nhật dự toán tổng, phân bổ cho sản phẩm, trích trước phần chưa phát sinh khi bàn giao, quyết toán và điều chỉnh chênh lệch.",
+          "steps": [
+            {
+              "label": "Tập hợp chi phí",
+              "detail": "Theo dự án, mã chi phí"
+            },
+            {
+              "label": "Dự toán tổng",
+              "detail": "Cập nhật định kỳ, có duyệt"
+            },
+            {
+              "label": "Phân bổ",
+              "detail": "Theo diện tích hoặc hệ số"
+            },
+            {
+              "label": "Trích trước",
+              "detail": "Phần chưa phát sinh"
+            },
+            {
+              "label": "Quyết toán",
+              "detail": "Điều chỉnh chênh lệch"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "Rủi ro lớn nhất ở đây là dự toán lạc hậu. Nếu dự toán tổng không được cập nhật khi chi phí thực tế vượt, giá vốn của các căn bàn giao sớm sẽ thấp, lợi nhuận ghi nhận sớm sẽ cao, và phần chênh lệch dồn vào các căn bàn giao cuối hoặc lúc quyết toán. Kiểm toán thường hỏi rất kỹ về cơ sở của dự toán và lịch sử điều chỉnh."
+      },
+      {
+        "type": "p",
+        "text": "Về thuế thu nhập doanh nghiệp, pháp luật có quy định riêng về điều kiện chi phí trích trước của hoạt động kinh doanh bất động sản được tính vào chi phí được trừ. Doanh nghiệp cần đối chiếu quy định hiện hành với tư vấn thuế, không mặc định số trích trước kế toán cũng là số được trừ khi tính thuế."
+      },
+      {
+        "type": "h2",
+        "text": "So sánh với phương án đầu tư"
+      },
+      {
+        "type": "p",
+        "text": "Giá vốn thực tế theo thời gian là thước đo trung thực nhất cho phương án đầu tư ban đầu. Nên định kỳ so sánh chi phí đã tập hợp cộng dự toán còn lại với tổng mức đầu tư trong phương án được duyệt, theo từng lớp chi phí. Chênh lệch ở lớp đất và hạ tầng thường lớn và đến sớm; chênh lệch ở lớp xây dựng thường đến muộn khi quyết toán gói thầu."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ đến đâu"
+      },
+      {
+        "type": "p",
+        "text": "LandCore không tự động tính giá vốn hay ghi nhận doanh thu bất động sản theo bàn giao, và không dựng sẵn báo cáo tài chính theo mẫu biểu. Những năng lực hỗ trợ việc tập hợp chi phí gồm: ngân sách dự án theo mã chi phí có phiên bản và duyệt, so sánh với cam kết để phát hiện chi phí vượt, ngoài ngân sách hoặc chưa gắn mã; đề nghị mua và đơn mua gắn dự án; công nợ phải trả với đối chiếu ba chiều; hệ thống tài khoản do doanh nghiệp khai báo với tùy chọn bắt buộc ghi dự án; bút toán thủ công lập và người thứ hai ghi sổ; hạch toán tự động lập bút toán nháp từ nhận hàng theo quy tắc kế toán khai báo; cân đối thử. Phương án đầu tư lưu tổng mức đầu tư để đối chiếu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Hoa hồng đại lý có tính vào giá vốn không?",
+        "a": "Thường là chi phí bán hàng, không phải giá vốn; doanh nghiệp cần quy định nhất quán trong chính sách kế toán và thống nhất với kiểm toán."
+      },
+      {
+        "q": "Khi nào cần trích trước giá vốn?",
+        "a": "Khi sản phẩm đã bàn giao và ghi nhận doanh thu nhưng một phần chi phí dự án chưa phát sinh đủ; trích trước cần dự toán được duyệt và được điều chỉnh khi quyết toán."
+      },
+      {
+        "q": "Phân bổ theo diện tích hay theo giá trị tốt hơn?",
+        "a": "Theo diện tích đơn giản và dễ kiểm tra; theo hệ số hoặc giá trị phản ánh sát hơn chênh lệch vị trí. Quan trọng là chọn một phương pháp, có văn bản và áp dụng nhất quán."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-developer-cost-of-sales",
+    "title": "Developer Cost of Sales: Accumulation, Allocation, Accruals",
+    "description": "Cost of sales for property developers: cost layers, accumulation by project, allocation to units, accruals when costs are incomplete, what auditors ask.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "When an apartment is handed over and revenue is recognised, accounting must answer a seemingly simple question: what did this unit cost? For a trader, cost of sales is the purchase price. For a developer, it results from years of accumulating land, compensation, infrastructure, construction, interest and overheads, then allocating them to hundreds or thousands of units with different areas, positions and prices, often while the project is still unfinished when the first units are handed over."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out a management view of developer cost of sales. It is not a detailed bookkeeping guide; apply Vietnamese Accounting Standards, your accounting regime, current tax rules and your auditor's advice."
+      },
+      {
+        "type": "h2",
+        "text": "What cost of sales includes"
+      },
+      {
+        "type": "p",
+        "text": "Costs that create a property product fall into layers. Not every layer is allocated the same way, and which costs go into cost of sales versus selling or administrative expenses should be set by the chief accountant at the start of the project."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cogs-layers",
+          "kind": "stack",
+          "title": "Cost layers in real estate cost of sales",
+          "caption": "Example layers. The scope of each layer and which costs are capitalised into product value must follow accounting standards and your accounting policy.",
+          "alt": "Five-layer stack: land use fees and compensation, technical infrastructure and shared amenities, building construction, borrowing costs eligible for capitalisation, project overheads.",
+          "layers": [
+            {
+              "label": "Land, compensation",
+              "detail": "Land use fees, land rent, compensation"
+            },
+            {
+              "label": "Infrastructure, amenities",
+              "detail": "Roads, utilities, landscaping"
+            },
+            {
+              "label": "Construction",
+              "detail": "By building, block, product type"
+            },
+            {
+              "label": "Capitalised interest",
+              "detail": "Eligible portion only"
+            },
+            {
+              "label": "Project overheads",
+              "detail": "Design, supervision, management"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Selling costs such as agency commission, advertising and launch events are usually selling expenses, not cost of sales. The boundary matters because it affects each product's gross margin and how management compares projects."
+      },
+      {
+        "type": "h2",
+        "text": "Accumulate by project and cost code"
+      },
+      {
+        "type": "p",
+        "text": "Every cost-of-sales calculation rests on accumulating costs in the right project and item. Under the Vietnamese accounting regime, construction costs of property built for sale are typically accumulated in work in progress, detailed by project. To allocate later, project detail is not enough; add a cost code dimension matching the budget structure: land, infrastructure, each building, each package."
+      },
+      {
+        "type": "p",
+        "text": "Key control: every cost document entering a project carries the project and cost code from the purchase request or contract, not reassigned at close. An uncoded cost either lands in the wrong place or gets allocated by guesswork."
+      },
+      {
+        "type": "h2",
+        "text": "Allocate to each unit"
+      },
+      {
+        "type": "p",
+        "text": "Once accumulated, costs are allocated to units. Two common approaches:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "By saleable area: group cost divided by the group's total saleable area, times each unit's area. Simple and easy to check.",
+          "By coefficient or value: allocation reflecting position, floor and orientation, often weighted by expected sale price. Closer to economic value but more complex and needs justification."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Project-wide costs such as land and infrastructure usually go to every unit, while a building's construction cost goes only to units in that building. Document the chosen method and apply it consistently."
+      },
+      {
+        "type": "h2",
+        "text": "When costs are incomplete: accruals"
+      },
+      {
+        "type": "p",
+        "text": "Often the first units are handed over while items remain unfinished, uninvoiced or unsettled with contractors. To match cost with revenue, the company may accrue costs not yet incurred based on the budget. Accruals need a clear basis: an approved budget, a calculation method and a commitment to adjust when actuals or final settlements arrive."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cogs-flow",
+          "kind": "flow",
+          "title": "From cost accumulation to cost of sales at handover",
+          "caption": "Cost of a handed-over unit combines allocated accumulated cost and accrued cost per the budget; differences are adjusted at final settlement.",
+          "alt": "Five-step flow: accumulate costs by project and cost code, update the total budget, allocate to units, accrue costs not yet incurred at handover, settle and adjust differences.",
+          "steps": [
+            {
+              "label": "Accumulate",
+              "detail": "By project, cost code"
+            },
+            {
+              "label": "Total budget",
+              "detail": "Updated, approved"
+            },
+            {
+              "label": "Allocate",
+              "detail": "By area or coefficient"
+            },
+            {
+              "label": "Accrue",
+              "detail": "Costs not yet incurred"
+            },
+            {
+              "label": "Settle",
+              "detail": "Adjust differences"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "The biggest risk is a stale budget. If the total budget is not updated when actual costs overrun, early units carry too little cost, early profit is overstated, and the difference lands on the last units or at settlement. Auditors ask closely about the basis of the budget and its revision history."
+      },
+      {
+        "type": "p",
+        "text": "For corporate income tax, the law has specific conditions for when accrued real estate costs are deductible. Check current rules with your tax adviser; do not assume the accounting accrual equals the deductible amount."
+      },
+      {
+        "type": "h2",
+        "text": "Compare with the investment case"
+      },
+      {
+        "type": "p",
+        "text": "Actual cost over time is the most honest test of the original investment case. Periodically compare accumulated cost plus remaining budget with total investment in the approved case, layer by layer. Land and infrastructure variances tend to be large and early; construction variances arrive late with package settlements."
+      },
+      {
+        "type": "h2",
+        "text": "How far LandCore helps"
+      },
+      {
+        "type": "p",
+        "text": "LandCore does not calculate cost of sales or recognise real estate revenue on handover automatically, and does not produce statutory financial statements. Capabilities that support cost accumulation: versioned, approved project budgets by cost code compared with commitments to flag overruns, out-of-budget or uncoded costs; purchase requests and orders tied to projects; payables with three-way matching; a company-defined chart of accounts with an option to require a project on postings; manual journals prepared by one person and posted by a second; auto-posting of draft journals from goods receipts under declared rules; and a trial balance. Investment cases store total investment for comparison."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is agency commission part of cost of sales?",
+        "a": "Usually it is a selling expense, not cost of sales; set it consistently in your accounting policy and agree it with the auditors."
+      },
+      {
+        "q": "When is a cost accrual needed?",
+        "a": "When units are handed over and revenue recognised but some project costs are not yet incurred; accruals need an approved budget and are adjusted at settlement."
+      },
+      {
+        "q": "Is allocation by area or by value better?",
+        "a": "Area is simple and easy to verify; coefficients or value better reflect position differences. Choose one, document it and apply it consistently."
+      }
+    ]
+  }
+}

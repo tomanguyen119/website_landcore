@@ -1,0 +1,410 @@
+{
+  "key": "repeat-buyers-referrals",
+  "published": "2026-10-17",
+  "topic": "real-estate-management",
+  "cover": "customerDetail",
+  "modules": [
+    "crm",
+    "pricing",
+    "handover"
+  ],
+  "related": [
+    "duplicate-customer-detection",
+    "sales-policy-discounts",
+    "lead-sources-real-estate"
+  ],
+  "vi": {
+    "slug": "khach-mua-lai-va-khach-gioi-thieu-bat-dong-san",
+    "title": "Khách mua lại và khách giới thiệu: chính sách và kiểm soát",
+    "description": "Chương trình khách mua lại và khách giới thiệu cho chủ đầu tư: nhận diện khách cũ, điều kiện ưu đãi, thời điểm trả thưởng, chống gian lận và vai trò hậu mãi.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Với chủ đầu tư có nhiều dự án, khách hàng cũ là nguồn khách có giá trị nhất. Họ đã biết doanh nghiệp, đã trải qua quá trình thanh toán và bàn giao, và nếu trải nghiệm tốt, họ quay lại mua tiếp hoặc giới thiệu người thân, bạn bè. Chi phí để có một giao dịch từ khách cũ thường thấp hơn nhiều so với khách từ quảng cáo, và tỷ lệ chuyển đổi cao hơn."
+      },
+      {
+        "type": "p",
+        "text": "Thế nhưng nhiều doanh nghiệp không khai thác được nguồn khách này một cách có hệ thống. Dữ liệu khách nằm rải rác ở từng dự án, không ai biết khách đang mua ở dự án mới đã từng mua ở dự án cũ. Chương trình giới thiệu được công bố nhưng thưởng trả chậm, hoặc ngược lại bị lợi dụng. Bài viết này trình bày cách thiết kế và vận hành chương trình khách mua lại và khách giới thiệu."
+      },
+      {
+        "type": "h2",
+        "text": "Bước đầu tiên: nhận diện đúng khách cũ"
+      },
+      {
+        "type": "p",
+        "text": "Không thể có chính sách cho khách cũ nếu hệ thống không nhận ra khách cũ. Điều kiện tiên quyết là một hồ sơ khách hàng duy nhất xuyên suốt các dự án và pháp nhân trong cùng doanh nghiệp, được kiểm soát trùng lặp bằng các thông tin định danh như số giấy tờ tùy thân, số điện thoại, email. Khi một lead mới được tạo, hệ thống nên cảnh báo nếu lead trùng với một khách đã có giao dịch."
+      },
+      {
+        "type": "p",
+        "text": "Việc nhận diện cần tôn trọng quy định bảo vệ dữ liệu cá nhân. Dùng dữ liệu khách cũ cho mục đích tiếp thị dự án mới cần có sự đồng ý phù hợp của khách cho mục đích đó; dữ liệu của khách thuộc pháp nhân khác trong tập đoàn cũng không được dùng tùy tiện."
+      },
+      {
+        "type": "h2",
+        "text": "Chính sách cho khách mua lại"
+      },
+      {
+        "type": "p",
+        "text": "Ưu đãi cho khách mua lại thường là một tỷ lệ chiết khấu hoặc quà tặng, áp dụng khi khách cũ mua thêm sản phẩm. Các điểm cần định nghĩa rõ:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thế nào là khách cũ: đã ký hợp đồng, đã thanh toán một tỷ lệ nhất định, hay đã nhận bàn giao.",
+          "Áp dụng cho người đứng tên hợp đồng cũ, hay cả người thân, đồng sở hữu.",
+          "Có cộng dồn với ưu đãi khác không, và trần tổng ưu đãi là bao nhiêu.",
+          "Khách cũ đã hủy giao dịch hoặc đang nợ quá hạn có được hưởng không."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ưu đãi khách cũ nên được cấu hình như một điều kiện của chương trình khuyến mãi, hệ thống tự kiểm tra, thay vì để nhân viên tự xác nhận khách “là khách cũ”."
+      },
+      {
+        "type": "h2",
+        "text": "Chương trình giới thiệu"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "referral-flow",
+          "kind": "flow",
+          "title": "Vòng đời một lượt giới thiệu",
+          "caption": "Thưởng giới thiệu chỉ phát sinh khi giao dịch đạt mốc đã công bố; mỗi bước được ghi nhận để tránh tranh chấp.",
+          "alt": "Lưu đồ năm bước: người giới thiệu đăng ký khách, hệ thống kiểm tra trùng, khách được giới thiệu ký hợp đồng, giao dịch đạt mốc thanh toán, duyệt và chi thưởng giới thiệu.",
+          "steps": [
+            {
+              "label": "Đăng ký giới thiệu",
+              "detail": "Gắn người giới thiệu"
+            },
+            {
+              "label": "Kiểm tra trùng",
+              "detail": "Khách chưa có trên hệ thống"
+            },
+            {
+              "label": "Ký hợp đồng",
+              "detail": "Khách được giới thiệu"
+            },
+            {
+              "label": "Đạt mốc thanh toán",
+              "detail": "Theo chính sách đã công bố"
+            },
+            {
+              "label": "Duyệt và chi thưởng",
+              "detail": "Có chứng từ, có duyệt"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Ghi nhận người giới thiệu ngay từ đầu"
+      },
+      {
+        "type": "p",
+        "text": "Người giới thiệu phải được gắn với lead ngay khi lead được tạo, và nên liên kết với hồ sơ khách hàng hiện có của người giới thiệu. Quy tắc xác định quyền giới thiệu cần rõ: nếu khách đã có trên hệ thống từ trước, lượt giới thiệu không được ghi nhận; nếu hai người cùng giới thiệu một khách, người đăng ký trước được tính."
+      },
+      {
+        "type": "h3",
+        "text": "Thời điểm trả thưởng"
+      },
+      {
+        "type": "p",
+        "text": "Trả thưởng ngay khi khách đặt cọc là hấp dẫn nhưng rủi ro, vì giao dịch có thể bị hủy. Phổ biến hơn là trả khi hợp đồng đã ký và khách đã thanh toán một tỷ lệ nhất định. Thời điểm này phải được công bố rõ trong thể lệ. Khoản thưởng cho cá nhân có thể phát sinh nghĩa vụ thuế thu nhập cá nhân; kế toán cần xác định cách khấu trừ và chứng từ phù hợp."
+      },
+      {
+        "type": "h2",
+        "text": "Chống gian lận"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "referral-controls",
+          "kind": "matrix",
+          "title": "Dấu hiệu gian lận và kiểm soát tương ứng",
+          "caption": "Ví dụ để tham khảo. Mỗi dấu hiệu có một kiểm soát cụ thể, ưu tiên kiểm soát tự động trên hệ thống thay vì kiểm tra thủ công.",
+          "alt": "Bảng bốn dấu hiệu gian lận: tự giới thiệu chính mình, nhân viên giới thiệu khách của mình, đại lý đổi nguồn sang giới thiệu, giới thiệu khách đã có trên hệ thống; với kiểm soát tương ứng.",
+          "corner": "Dấu hiệu",
+          "columns": [
+            "Kiểm soát",
+            "Thời điểm"
+          ],
+          "rows": [
+            {
+              "label": "Tự giới thiệu chính mình",
+              "cells": [
+                "Đối chiếu bên mua, đồng sở hữu",
+                "Khi duyệt thưởng"
+              ]
+            },
+            {
+              "label": "Nhân viên giới thiệu khách",
+              "cells": [
+                "Loại trừ theo quy chế nội bộ",
+                "Khi đăng ký"
+              ]
+            },
+            {
+              "label": "Đổi nguồn sang giới thiệu",
+              "cells": [
+                "Khóa nguồn, lưu lịch sử đổi",
+                "Sau khi tạo lead"
+              ]
+            },
+            {
+              "label": "Khách đã có trên hệ thống",
+              "cells": [
+                "Kiểm tra trùng",
+                "Khi đăng ký"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Ngoài các kiểm soát trên, người duyệt chi thưởng nên khác người lập đề nghị, và báo cáo tổng hợp thưởng giới thiệu theo người giới thiệu cần được xem định kỳ để phát hiện tập trung bất thường."
+      },
+      {
+        "type": "h2",
+        "text": "Hậu mãi quyết định khách có quay lại không"
+      },
+      {
+        "type": "p",
+        "text": "Không chương trình ưu đãi nào bù đắp được một trải nghiệm bàn giao tệ. Khách có lỗi bàn giao kéo dài, ticket không được phản hồi hay thông báo thu tiền sai sẽ không giới thiệu ai, dù thưởng cao đến đâu. Vì vậy, chỉ số hậu mãi như thời gian xử lý lỗi bàn giao, tỷ lệ ticket đóng đúng hạn nên được xem cùng kết quả chương trình giới thiệu. Thời điểm tốt để mời khách tham gia chương trình là ngay sau khi một yêu cầu của khách được giải quyết tốt, hoặc sau buổi bàn giao suôn sẻ."
+      },
+      {
+        "type": "h2",
+        "text": "Đo hiệu quả chương trình"
+      },
+      {
+        "type": "p",
+        "text": "Chương trình khách cũ và giới thiệu cần được đo như mọi kênh bán hàng khác. Các chỉ số nên theo dõi gồm: số lead giới thiệu theo kỳ, tỷ lệ lead giới thiệu chuyển thành hợp đồng so với các nguồn khác, tổng chi phí ưu đãi và thưởng trên mỗi hợp đồng, tỷ lệ khách cũ quay lại mua ở dự án mới. Khi so sánh chi phí trên mỗi hợp đồng của kênh giới thiệu với kênh quảng cáo, doanh nghiệp có căn cứ để quyết định có nên tăng mức thưởng hay mở rộng đối tượng tham gia."
+      },
+      {
+        "type": "p",
+        "text": "Cũng nên xem chương trình theo thời gian. Lượt giới thiệu thường tăng sau các đợt bàn giao, khi khách có trải nghiệm thực tế với sản phẩm. Nếu sau một đợt bàn giao lớn mà số giới thiệu không tăng, đó có thể là tín hiệu về chất lượng bàn giao cần được xem xét."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, khách hàng là hồ sơ dùng chung có chống trùng, không làm lộ khách của pháp nhân khác, với màn hình nghi trùng và gộp khách thận trọng; đồng ý xử lý dữ liệu cá nhân được ghi theo mục đích. Lead có nguồn theo danh mục, trong đó có giới thiệu. Khuyến mãi cấu hình được điều kiện khách cũ, quy tắc cộng dồn, trần tổng ưu đãi và ngân sách. Khoản chi được lập qua đề nghị thanh toán có phê duyệt. Bàn giao có checklist, lỗi tồn tại có ảnh trước và sau; ticket chăm sóc khách hàng có SLA và chỉ đóng khi khách xác nhận, giúp đo chất lượng hậu mãi."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Thế nào được coi là khách cũ để hưởng ưu đãi?",
+        "a": "Doanh nghiệp tự định nghĩa, ví dụ đã ký hợp đồng và thanh toán một tỷ lệ nhất định, không có giao dịch hủy hoặc nợ quá hạn. Điều kiện nên được hệ thống kiểm tra tự động."
+      },
+      {
+        "q": "Khi nào nên trả thưởng giới thiệu?",
+        "a": "Phổ biến là khi hợp đồng đã ký và khách được giới thiệu đã thanh toán một tỷ lệ nhất định, để tránh trả thưởng cho giao dịch bị hủy. Thời điểm phải công bố rõ trong thể lệ."
+      },
+      {
+        "q": "Có được dùng dữ liệu khách cũ để giới thiệu dự án mới không?",
+        "a": "Cần có sự đồng ý phù hợp của khách cho mục đích tiếp thị theo quy định bảo vệ dữ liệu cá nhân; pháp chế nên xác nhận cách thu thập đồng ý."
+      }
+    ]
+  },
+  "en": {
+    "slug": "repeat-buyers-referrals-real-estate",
+    "title": "Repeat Buyers and Referrals: Policies, Tracking and Controls",
+    "description": "Repeat buyer and referral programmes for developers: identifying past buyers, incentive conditions, when to pay rewards, fraud controls and after-sales.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "For developers with several projects, past customers are the most valuable source of buyers. They know the company, have been through payments and handover, and if the experience was good they come back or refer family and friends. A deal from a past customer usually costs far less than one from advertising, and converts better."
+      },
+      {
+        "type": "p",
+        "text": "Yet many companies do not use this source systematically. Customer data is scattered across projects, and nobody knows that a buyer in the new project bought in an earlier one. Referral programmes are announced but rewards are paid late, or the programme is gamed. This article covers how to design and run repeat buyer and referral programmes."
+      },
+      {
+        "type": "h2",
+        "text": "Step one: recognise past customers reliably"
+      },
+      {
+        "type": "p",
+        "text": "You cannot have a policy for past customers if the system cannot recognise them. The prerequisite is a single customer record across projects and legal entities within the company, with duplicate control on identifiers such as ID number, phone and email. When a new lead is created, the system should flag a match with a customer who already has a deal."
+      },
+      {
+        "type": "p",
+        "text": "Recognition must respect data protection rules. Using past customers' data to market a new project needs appropriate consent for that purpose, and data belonging to another legal entity in the group cannot be used freely."
+      },
+      {
+        "type": "h2",
+        "text": "Policy for repeat buyers"
+      },
+      {
+        "type": "p",
+        "text": "Repeat buyer incentives are usually a discount or gift when a past customer buys again. Define clearly:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Who counts as a past customer: signed a contract, paid a set share, or received handover.",
+          "Whether it applies to the contract holder only, or also relatives and co-owners.",
+          "Whether it stacks with other incentives and the cap on total incentives.",
+          "Whether customers with cancelled deals or overdue payments qualify."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Configure the incentive as a condition in the promotion so the system checks it, rather than letting salespeople confirm that someone \"is a past customer\"."
+      },
+      {
+        "type": "h2",
+        "text": "Referral programmes"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "referral-flow",
+          "kind": "flow",
+          "title": "The life of a referral",
+          "caption": "A referral reward arises only when the deal reaches the published milestone; each step is recorded to avoid disputes.",
+          "alt": "Five-step flow: referrer registers the buyer, system checks for duplicates, referred buyer signs the contract, deal reaches the payment milestone, reward approved and paid.",
+          "steps": [
+            {
+              "label": "Register referral",
+              "detail": "Referrer attached"
+            },
+            {
+              "label": "Duplicate check",
+              "detail": "Buyer not already known"
+            },
+            {
+              "label": "Contract signed",
+              "detail": "By the referred buyer"
+            },
+            {
+              "label": "Payment milestone",
+              "detail": "As published"
+            },
+            {
+              "label": "Approve and pay",
+              "detail": "With evidence and approval"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Record the referrer from the start"
+      },
+      {
+        "type": "p",
+        "text": "The referrer must be attached to the lead when it is created, ideally linked to the referrer's existing customer record. Ownership rules must be clear: if the buyer was already in the system, the referral does not count; if two people refer the same buyer, the first registration wins."
+      },
+      {
+        "type": "h3",
+        "text": "When to pay the reward"
+      },
+      {
+        "type": "p",
+        "text": "Paying at the deposit is attractive but risky, since the deal may be cancelled. More common is paying once the contract is signed and the buyer has paid a set share. The timing must be stated in the programme terms. Rewards to individuals may create personal income tax obligations; accounting should decide on withholding and documentation."
+      },
+      {
+        "type": "h2",
+        "text": "Fraud controls"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "referral-controls",
+          "kind": "matrix",
+          "title": "Fraud signals and matching controls",
+          "caption": "Example for reference. Each signal has a specific control, preferably automated in the system rather than checked by hand.",
+          "alt": "Table of four fraud signals: self-referral, staff referring their own buyers, agencies relabelling the source as referral, referring buyers already in the system; with matching controls.",
+          "corner": "Signal",
+          "columns": [
+            "Control",
+            "When"
+          ],
+          "rows": [
+            {
+              "label": "Self-referral",
+              "cells": [
+                "Check buyers and co-owners",
+                "At reward approval"
+              ]
+            },
+            {
+              "label": "Staff referring own buyers",
+              "cells": [
+                "Excluded by internal rules",
+                "At registration"
+              ]
+            },
+            {
+              "label": "Source relabelled",
+              "cells": [
+                "Lock source, keep change log",
+                "After lead creation"
+              ]
+            },
+            {
+              "label": "Buyer already known",
+              "cells": [
+                "Duplicate check",
+                "At registration"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "In addition, the person approving reward payments should differ from the requester, and a summary of rewards by referrer should be reviewed regularly to spot unusual concentrations."
+      },
+      {
+        "type": "h2",
+        "text": "After-sales decides whether customers return"
+      },
+      {
+        "type": "p",
+        "text": "No incentive makes up for a poor handover. Buyers with long-running defects, unanswered tickets or wrong payment notices will not refer anyone, however generous the reward. After-sales measures such as defect resolution time and on-time ticket closure should be reviewed alongside referral results. A good moment to invite customers into the programme is right after a request has been resolved well, or after a smooth handover."
+      },
+      {
+        "type": "h2",
+        "text": "Measuring the programme"
+      },
+      {
+        "type": "p",
+        "text": "Measure repeat and referral programmes like any other channel: referral leads per period, referral-to-contract conversion compared with other sources, total incentive and reward cost per contract, and the share of past customers buying again. Referrals often rise after handover waves; if they do not after a large handover, look at handover quality."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore helps"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, customers are shared records with duplicate detection that does not expose another legal entity's customers, a suspected-duplicates screen and careful merging; consent to data processing is recorded by purpose. Leads carry a source from a managed list, including referrals. Promotions can be conditioned on returning buyers, with stacking rules, a total cap and a budget. Payments go through approved payment requests. Handover uses checklists, defects carry before and after photos, and customer service tickets have SLAs and close only when the customer confirms, which helps measure after-sales quality."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Who counts as a past customer for incentives?",
+        "a": "Each company defines it, for example a signed contract with a set share paid and no cancellations or overdue amounts. The system should check the condition automatically."
+      },
+      {
+        "q": "When should referral rewards be paid?",
+        "a": "Commonly once the contract is signed and the referred buyer has paid a set share, to avoid paying for cancelled deals. State the timing clearly in the terms."
+      },
+      {
+        "q": "Can past customer data be used to promote a new project?",
+        "a": "Only with appropriate consent for marketing under data protection rules; legal should confirm how consent is collected."
+      }
+    ]
+  }
+}

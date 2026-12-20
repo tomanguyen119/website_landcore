@@ -1,0 +1,422 @@
+{
+  "key": "shophouse-sales-management",
+  "published": "2026-11-10",
+  "topic": "real-estate-management",
+  "cover": "propertyDetail",
+  "modules": [
+    "inventory",
+    "pricing",
+    "sales"
+  ],
+  "related": [
+    "project-phase-subdivision-structure",
+    "investor-vs-end-user-buyers",
+    "floor-price-and-discount-authority"
+  ],
+  "vi": {
+    "slug": "ban-shophouse-dinh-gia-phap-ly-giao-dich",
+    "title": "Bán shophouse: định giá, pháp lý sử dụng và quản lý giao dịch",
+    "description": "Bán shophouse cho chủ đầu tư: phân loại sản phẩm, mục đích và thời hạn sử dụng đất, định giá theo mặt tiền và vị trí góc, tư vấn khai thác, điều không cam kết.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Shophouse là dòng sản phẩm có giá trị cao trong nhiều dự án khu đô thị và chung cư. Một căn shophouse vừa có thể để ở, vừa có thể kinh doanh, nên thu hút cả hộ gia đình muốn mở cửa hàng lẫn nhà đầu tư tìm kiếm dòng tiền cho thuê. Nhưng chính tính chất “lai” này khiến việc bán shophouse phức tạp hơn căn hộ hay nhà phố thông thường: pháp lý sử dụng đất có thể khác nhau giữa các dự án, giá phụ thuộc mạnh vào vị trí từng căn, và khách thường đặt những câu hỏi mà nhân viên khó trả lời chính xác."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tổng hợp những điểm chủ đầu tư cần quản lý khi bán shophouse: phân loại sản phẩm, thông tin pháp lý cần làm rõ, yếu tố định giá, cách tư vấn về khai thác kinh doanh và những điều không nên cam kết. Nội dung mang tính tham khảo, không phải tư vấn pháp lý."
+      },
+      {
+        "type": "h2",
+        "text": "Shophouse là sản phẩm gì trong dữ liệu dự án?"
+      },
+      {
+        "type": "p",
+        "text": "Thuật ngữ shophouse được dùng cho nhiều loại sản phẩm khác nhau. Phổ biến nhất là nhà ở liền kề có tầng trệt dùng để kinh doanh, nằm trên các trục đường chính của khu đô thị. Ngoài ra còn có các căn thương mại ở khối đế tòa chung cư, thường là sở hữu riêng của chủ đầu tư và được bán theo cơ chế khác căn hộ. Ở một số dự án du lịch, sản phẩm gọi là shophouse lại nằm trên đất thương mại dịch vụ."
+      },
+      {
+        "type": "p",
+        "text": "Vì vậy, bước đầu tiên là phân loại rõ trong dữ liệu dự án: mỗi căn thuộc loại sản phẩm nào, trên loại đất nào, có cơ chế sở hữu ra sao. Phân loại này quyết định mẫu hợp đồng, cách tính giá, thời hạn sở hữu và cả nội dung tư vấn."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "shophouse-types",
+          "kind": "matrix",
+          "title": "Ba dạng shophouse thường gặp",
+          "caption": "Mô tả khái quát để phân loại dữ liệu. Cơ chế pháp lý cụ thể của từng dự án phải căn cứ hồ sơ dự án và được pháp chế xác nhận.",
+          "alt": "Bảng ba dạng shophouse: nhà liền kề có tầng kinh doanh, căn thương mại khối đế chung cư, shophouse trên đất thương mại dịch vụ; với đặc điểm, điểm cần làm rõ về pháp lý và lưu ý khi tư vấn.",
+          "corner": "Dạng sản phẩm",
+          "columns": [
+            "Điểm cần làm rõ",
+            "Lưu ý tư vấn"
+          ],
+          "rows": [
+            {
+              "label": "Liền kề có tầng kinh doanh",
+              "cells": [
+                "Mục đích, thời hạn đất",
+                "Điều kiện kinh doanh"
+              ]
+            },
+            {
+              "label": "Khối đế chung cư",
+              "cells": [
+                "Cơ chế sở hữu riêng",
+                "Phí, quy chế tòa nhà"
+              ]
+            },
+            {
+              "label": "Trên đất thương mại",
+              "cells": [
+                "Thời hạn sử dụng đất",
+                "Không đồng nhất với nhà ở"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Thông tin pháp lý cần làm rõ trước khi bán"
+      },
+      {
+        "type": "p",
+        "text": "Với mỗi nhóm shophouse, đội kinh doanh cần một bộ thông tin pháp lý đã được pháp chế duyệt, trả lời các câu hỏi khách chắc chắn sẽ hỏi:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Sản phẩm nằm trên loại đất nào và thời hạn sử dụng đất là bao lâu.",
+          "Hình thức giấy chứng nhận khách sẽ nhận được.",
+          "Sản phẩm có được dùng để ở, để kinh doanh, hay cả hai, và có điều kiện gì.",
+          "Quy chế quản lý khu vực hoặc tòa nhà ảnh hưởng đến hoạt động kinh doanh, như giờ hoạt động, biển hiệu, ngành nghề hạn chế."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Thông tin pháp lý này nên được ghi trên dữ liệu của từng sản phẩm hoặc thửa đất, lấy từ giấy tờ pháp lý đã xác minh, để báo giá, hợp đồng và tài liệu tư vấn dùng chung một nguồn. Khi khách hỏi về điều kiện kinh doanh cụ thể như phòng cháy chữa cháy hay giấy phép ngành nghề, nhân viên nên hướng khách tới quy định chuyên ngành và cơ quan có thẩm quyền, không tự khẳng định."
+      },
+      {
+        "type": "h2",
+        "text": "Yếu tố định giá shophouse"
+      },
+      {
+        "type": "p",
+        "text": "Giá shophouse phụ thuộc vào vị trí từng căn mạnh hơn nhiều so với căn hộ. Hai căn liền kề cùng diện tích có thể chênh lệch đáng kể vì một căn nằm ở góc giao lộ. Các yếu tố thường được dùng trong công thức định giá:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Độ rộng mặt tiền và chiều sâu lô.",
+          "Vị trí góc, số mặt tiếp giáp đường.",
+          "Trục đường và lưu lượng người qua lại dự kiến, gần cổng, gần tiện ích lớn.",
+          "Diện tích đất, diện tích xây dựng, số tầng.",
+          "Hướng và tầm nhìn."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "shophouse-pricing",
+          "kind": "flow",
+          "title": "Từ giá nền đến giá bán một căn shophouse",
+          "caption": "Giá từng căn được tính từ giá nền và các hệ số đã duyệt; thay đổi hệ số đi qua phiên bản mới thay vì sửa tay từng căn.",
+          "alt": "Lưu đồ năm bước: giá nền theo trục đường, hệ số mặt tiền và chiều sâu, hệ số vị trí góc, điều chỉnh hướng và tầm nhìn, ra giá bảng của từng căn trong phiên bản được duyệt.",
+          "steps": [
+            {
+              "label": "Giá nền theo trục",
+              "detail": "Theo nhóm vị trí"
+            },
+            {
+              "label": "Hệ số mặt tiền",
+              "detail": "Rộng, sâu của lô"
+            },
+            {
+              "label": "Hệ số góc",
+              "detail": "Số mặt tiếp giáp"
+            },
+            {
+              "label": "Điều chỉnh khác",
+              "detail": "Hướng, tầm nhìn"
+            },
+            {
+              "label": "Giá bảng từng căn",
+              "detail": "Phiên bản được duyệt"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "p",
+        "text": "Các hệ số nên được thống nhất và phê duyệt như một công thức có phiên bản. Khi thị trường phản hồi rằng căn góc được chấp nhận ở mức giá cao hơn dự kiến, doanh nghiệp điều chỉnh hệ số góc trong phiên bản mới, mô phỏng tác động lên toàn bộ quỹ căn còn lại, rồi mới áp dụng."
+      },
+      {
+        "type": "h2",
+        "text": "Tư vấn về khai thác kinh doanh: những điều không cam kết"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều khách mua shophouse với kỳ vọng cho thuê. Nhân viên có thể cung cấp thông tin khách quan như quy hoạch tiện ích, tiến độ hình thành dân cư theo kế hoạch đã công bố. Nhưng có những điều không nên cam kết nếu không có văn bản pháp lý rõ ràng do pháp chế soạn và duyệt:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mức giá cho thuê hay lợi suất cho thuê.",
+          "Cam kết thuê lại hoặc mua lại sản phẩm.",
+          "Thời điểm khu vực “đông dân, sầm uất”.",
+          "Khả năng chuyển đổi công năng ngoài nội dung đã được phê duyệt."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Những lời hứa miệng về dòng tiền cho thuê là nguồn tranh chấp phổ biến khi thực tế không như kỳ vọng."
+      },
+      {
+        "type": "h2",
+        "text": "Đặc thù giao dịch và thanh toán"
+      },
+      {
+        "type": "p",
+        "text": "Khách mua shophouse thường là nhà đầu tư hoặc hộ kinh doanh, có thể đứng tên cá nhân hoặc doanh nghiệp. Hồ sơ bên mua, đồng sở hữu và người bảo lãnh cần được ghi nhận đầy đủ. Giá trị giao dịch lớn khiến đề nghị chiết khấu thêm xuất hiện thường xuyên hơn, nên ma trận thẩm quyền chiết khấu và giá sàn càng quan trọng. Lịch thanh toán phải tuân theo trần thu tiền nếu sản phẩm là nhà ở hình thành trong tương lai."
+      },
+      {
+        "type": "h2",
+        "text": "Bàn giao và sau bàn giao"
+      },
+      {
+        "type": "p",
+        "text": "Shophouse thường được bàn giao ở mức hoàn thiện mặt ngoài và thô bên trong để khách tự thiết kế không gian kinh doanh. Biên bản bàn giao và checklist cần phản ánh đúng mức hoàn thiện đã cam kết trong hợp đồng. Sau bàn giao, các yêu cầu của chủ shophouse thường liên quan tới hạ tầng chung, vỉa hè, biển hiệu; doanh nghiệp nên có loại yêu cầu riêng để theo dõi và trả lời đúng hạn."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ bán shophouse như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, loại sản phẩm được quản lý theo nhóm, gồm căn hộ, shophouse, nhà phố, biệt thự, đất nền và các loại khác; trường tuỳ chỉnh cho phép ghi mặt tiền, chiều sâu, vị trí góc và lọc theo các trường này. Sổ thửa đất lưu mục đích và thời hạn sử dụng, giấy chứng nhận đính kèm, với xác minh pháp lý bởi người thứ hai. Bộ máy công thức có phiên bản, phê duyệt bốn mắt và mô phỏng hỗ trợ tính giá theo hệ số; bảng giá có phiên bản kích hoạt theo ngày hiệu lực. Báo giá, giao dịch có bên mua, đồng sở hữu, người bảo lãnh và chiết khấu vượt thẩm quyền đi qua phê duyệt. Bàn giao dùng checklist có phiên bản; ticket chăm sóc khách hàng có loại, ưu tiên và SLA. LandCore không có chức năng cho thuê hay quản lý vận hành sau bàn giao."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Shophouse có thời hạn sử dụng đất lâu dài không?",
+        "a": "Tùy dự án. Shophouse trên đất ở thường khác shophouse trên đất thương mại dịch vụ; thời hạn và hình thức giấy chứng nhận phải căn cứ hồ sơ dự án và được pháp chế xác nhận."
+      },
+      {
+        "q": "Có nên cam kết mức cho thuê khi bán shophouse không?",
+        "a": "Không nên cam kết lợi suất hay thuê lại nếu không có văn bản pháp lý rõ ràng được pháp chế soạn và duyệt; chỉ cung cấp thông tin khách quan đã công bố."
+      },
+      {
+        "q": "Vì sao giá shophouse nên tính bằng công thức hệ số?",
+        "a": "Vì giá phụ thuộc mạnh vào mặt tiền, vị trí góc và trục đường của từng căn. Công thức có phiên bản giúp điều chỉnh nhất quán và mô phỏng tác động trước khi áp dụng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "selling-shophouses-vietnam",
+    "title": "Selling Shophouses: Pricing, Use Rights and Deal Management",
+    "description": "Managing shophouse sales: product types, land use purpose and term, frontage-based pricing factors, advising on business use and what not to promise.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Shophouses are a high-value product in many township and apartment projects. A shophouse can be both a home and a business, attracting families who want to open a shop and investors seeking rental income. That hybrid nature makes shophouse sales more complex than apartments or ordinary townhouses: land use status can differ between projects, price depends heavily on each unit's position, and buyers ask questions that salespeople find hard to answer precisely."
+      },
+      {
+        "type": "p",
+        "text": "This article covers what developers need to manage when selling shophouses: product classification, legal information to clarify, pricing factors, how to advise on business use and what not to promise. It is for reference, not legal advice."
+      },
+      {
+        "type": "h2",
+        "text": "What is a shophouse in project data?"
+      },
+      {
+        "type": "p",
+        "text": "\"Shophouse\" is used for several kinds of product. The most common is a terraced house with a ground floor for business on a main street of a township. There are also commercial units in the podium of an apartment building, often owned by the developer and sold under different arrangements from apartments. In some resort projects, products called shophouses sit on commercial and service land."
+      },
+      {
+        "type": "p",
+        "text": "The first step is therefore to classify clearly in the project data: which product type, on what type of land, under what ownership arrangement. This classification determines the contract template, pricing, ownership term and sales advice."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "shophouse-types",
+          "kind": "matrix",
+          "title": "Three common kinds of shophouse",
+          "caption": "A general description for data classification. The legal arrangement of each project must follow its project files and be confirmed by legal.",
+          "alt": "Table of three shophouse kinds: terraced house with business floor, podium commercial unit, shophouse on commercial land; with legal points to clarify and advice notes.",
+          "corner": "Product kind",
+          "columns": [
+            "Points to clarify",
+            "Advice note"
+          ],
+          "rows": [
+            {
+              "label": "Terraced with shop floor",
+              "cells": [
+                "Land purpose, term",
+                "Business conditions"
+              ]
+            },
+            {
+              "label": "Apartment podium unit",
+              "cells": [
+                "Separate ownership",
+                "Fees, building rules"
+              ]
+            },
+            {
+              "label": "On commercial land",
+              "cells": [
+                "Land use term",
+                "Not the same as housing"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Legal information to clarify before selling"
+      },
+      {
+        "type": "p",
+        "text": "For each shophouse group, the sales team needs a legal information set approved by legal, answering questions buyers will certainly ask:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "What type of land the product is on and the land use term.",
+          "What form of certificate the buyer will receive.",
+          "Whether the product may be used to live in, for business, or both, and under what conditions.",
+          "Area or building rules that affect business, such as opening hours, signage or restricted trades."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Record this on each product or land parcel, taken from verified legal documents, so quotations, contracts and sales materials share one source. When buyers ask about specific business requirements such as fire safety or trade licences, staff should point them to the relevant regulations and authorities rather than make assertions."
+      },
+      {
+        "type": "h2",
+        "text": "Shophouse pricing factors"
+      },
+      {
+        "type": "p",
+        "text": "Shophouse prices depend on each unit's position far more than apartment prices do. Two adjacent units of the same size can differ significantly because one is on a corner. Common factors in the pricing formula:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Frontage width and plot depth.",
+          "Corner position and number of street-facing sides.",
+          "Street, expected footfall, proximity to gates and major amenities.",
+          "Land area, built area and number of floors.",
+          "Orientation and view."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "shophouse-pricing",
+          "kind": "flow",
+          "title": "From base price to a shophouse's sale price",
+          "caption": "Each unit's price comes from a base price and approved factors; factor changes go through a new version rather than manual edits per unit.",
+          "alt": "Five-step flow: base price by street, frontage and depth factor, corner factor, orientation and view adjustment, list price per unit in the approved version.",
+          "steps": [
+            {
+              "label": "Base price by street",
+              "detail": "By location group"
+            },
+            {
+              "label": "Frontage factor",
+              "detail": "Width and depth"
+            },
+            {
+              "label": "Corner factor",
+              "detail": "Street-facing sides"
+            },
+            {
+              "label": "Other adjustments",
+              "detail": "Orientation, view"
+            },
+            {
+              "label": "Unit list price",
+              "detail": "Approved version"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "p",
+        "text": "Factors should be agreed and approved as a versioned formula. When the market shows that corner units accept higher prices than expected, adjust the corner factor in a new version, simulate the effect on all remaining stock, and only then apply it."
+      },
+      {
+        "type": "h2",
+        "text": "Advising on business use: what not to promise"
+      },
+      {
+        "type": "p",
+        "text": "Many buyers purchase shophouses expecting to rent them out. Staff can share objective information such as planned amenities and the published population build-up timeline. Some things should not be promised without a clear legal document drafted and approved by legal:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Rental prices or rental yield.",
+          "Leaseback or buy-back commitments.",
+          "When the area will become \"busy and thriving\".",
+          "Changes of use beyond what has been approved."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Verbal promises about rental income are a frequent source of disputes when reality falls short."
+      },
+      {
+        "type": "h2",
+        "text": "Deal and payment specifics"
+      },
+      {
+        "type": "p",
+        "text": "Shophouse buyers are often investors or business households, buying as individuals or companies. Buyer, co-owner and guarantor details need to be complete. Large deal values make extra discount requests more frequent, so the discount authority matrix and floor prices matter even more. Payment schedules must follow collection caps if the product is off-plan housing."
+      },
+      {
+        "type": "h2",
+        "text": "Handover and after-sales"
+      },
+      {
+        "type": "p",
+        "text": "Shophouses are often handed over with a finished exterior and a basic interior so buyers can design their business space. Handover minutes and checklists must reflect exactly the finish level promised in the contract. After handover, owners' requests often concern shared infrastructure, pavements and signage; a dedicated request type helps track and answer them on time."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports shophouse sales"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, product types are managed by group, including apartments, shophouses, townhouses, villas, land plots and more; custom fields can record frontage, depth and corner position, with list filters on them. The land parcel register stores purpose, land use term and attached certificates, with legal verification by a second person. The versioned formula engine, with four-eyes approval and simulation, supports factor-based pricing; versioned price lists activate by effective date. Quotations and transactions record buyers, co-owners and guarantors, and discounts beyond authority go through approval. Handover uses versioned checklists, and customer service tickets have types, priorities and SLAs. LandCore does not provide leasing or building operations after handover."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do shophouses come with long-term land use?",
+        "a": "It depends on the project. Shophouses on residential land differ from those on commercial land; the term and certificate form must follow the project files and be confirmed by legal."
+      },
+      {
+        "q": "Should rental returns be promised when selling shophouses?",
+        "a": "No yield or leaseback promises without a clear legal document drafted and approved by legal; share only published, objective information."
+      },
+      {
+        "q": "Why price shophouses with a factor formula?",
+        "a": "Because price depends heavily on each unit's frontage, corner position and street. A versioned formula keeps adjustments consistent and lets you simulate the effect first."
+      }
+    ]
+  }
+}

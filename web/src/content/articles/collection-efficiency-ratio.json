@@ -1,0 +1,417 @@
+{
+ "key": "collection-efficiency-ratio",
+ "published": "2026-07-28",
+ "topic": "business-intelligence",
+ "cover": "receivables",
+ "modules": [
+  "finance",
+  "analytics"
+ ],
+ "related": [
+  "receivables-aging-real-estate",
+  "collection-by-installment",
+  "guide-month-end-collection-close"
+ ],
+ "vi": {
+  "slug": "ty-le-thu-tien-dung-han-hieu-qua-thu-no",
+  "title": "Tỷ lệ thu đúng hạn và hiệu quả thu tiền: 4 chỉ số cần phân biệt",
+  "description": "Tỷ lệ thu đúng hạn, hiệu quả thu tiền, tỷ lệ quá hạn và tỷ lệ đã thu trên giá trị hợp đồng: định nghĩa, công thức, thời gian ân hạn và cách đọc cho chủ đầu tư.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "“Tháng này thu được bao nhiêu phần trăm?” là câu hỏi kế toán trưởng nhận được trong mọi cuộc họp. Nhưng “phần trăm” của cái gì? Của số tiền đến hạn trong tháng, của tổng nợ đến hạn tính cả nợ cũ, hay của giá trị hợp đồng? Mỗi cách cho một con số khác nhau, và mỗi con số phục vụ một quyết định khác nhau."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này phân biệt bốn chỉ số thu tiền mà chủ đầu tư bất động sản thường dùng lẫn lộn, kèm công thức và cách đọc. Các chỉ số được định nghĩa trên lịch thanh toán theo đợt – mỗi đợt có ngày đến hạn, số phải thu và số đã thu được phân bổ."
+   },
+   {
+    "type": "h2",
+    "text": "Hai lựa chọn nền tảng trước khi tính"
+   },
+   {
+    "type": "h3",
+    "text": "Thời gian ân hạn"
+   },
+   {
+    "type": "p",
+    "text": "Nhiều hợp đồng cho phép khách thanh toán trễ một số ngày sau hạn mà không bị coi là quá hạn. Nếu chính sách có ân hạn, mọi chỉ số “đúng hạn” và “quá hạn” phải tính sau khi trừ ân hạn. Số ngày ân hạn là quy tắc nghiệp vụ do doanh nghiệp quyết định, không nên mặc định trong công thức."
+   },
+   {
+    "type": "h3",
+    "text": "Thành phần nào được tính"
+   },
+   {
+    "type": "p",
+    "text": "Một đợt thanh toán có thể gồm tiền cọc, tiền gốc theo hợp đồng, phí bảo trì, lãi chậm trả. Chỉ số hiệu quả thu tiền theo hợp đồng nên chỉ tính tiền cọc và tiền gốc; phí bảo trì là khoản thu hộ và lãi chậm trả là khoản phát sinh, nên theo dõi riêng."
+   },
+   {
+    "type": "h3",
+    "text": "Đợt thanh toán theo mốc tiến độ"
+   },
+   {
+    "type": "p",
+    "text": "Với các đợt gắn với mốc xây dựng, ngày đến hạn chỉ xác định khi mốc được xác nhận. Trước thời điểm đó, đợt chỉ có ngày dự kiến và nên nằm ngoài mẫu số của các chỉ số đúng hạn, quá hạn. Số tiền của các đợt này vẫn cần xuất hiện trong dự báo dòng tiền thu, nhưng với nhãn dự báo thay vì kế hoạch đã cam kết."
+   },
+   {
+    "type": "h2",
+    "text": "Bốn chỉ số và công thức"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "collection-ratios",
+     "kind": "matrix",
+     "title": "Bốn chỉ số thu tiền: công thức và câu hỏi trả lời",
+     "caption": "Chỉ tính tiền cọc và tiền gốc theo hợp đồng; đúng hạn và quá hạn xét sau thời gian ân hạn do doanh nghiệp quy định.",
+     "alt": "Bảng bốn chỉ số thu tiền gồm tỷ lệ thu đúng hạn, hiệu quả thu tiền, tỷ lệ quá hạn và tỷ lệ đã thu trên giá trị hợp đồng, kèm tử số, mẫu số và câu hỏi mỗi chỉ số trả lời.",
+     "columns": [
+      "Tử số",
+      "Mẫu số",
+      "Trả lời"
+     ],
+     "rows": [
+      {
+       "label": "Tỷ lệ thu đúng hạn",
+       "cells": [
+        "Đã thu đúng hạn",
+        "Phải thu theo lịch kỳ",
+        "Khách có trả đúng hạn?"
+       ]
+      },
+      {
+       "label": "Hiệu quả thu tiền",
+       "cells": [
+        "Thu trong kỳ vào nợ đến hạn",
+        "Dư nợ đầu kỳ + đến hạn mới",
+        "Đội thu tiền làm tốt?"
+       ]
+      },
+      {
+       "label": "Tỷ lệ quá hạn",
+       "cells": [
+        "Nợ quá hạn sau ân hạn",
+        "Dư nợ đến hạn",
+        "Rủi ro hiện tại?"
+       ]
+      },
+      {
+       "label": "Đã thu / giá trị HĐ",
+       "cells": [
+        "Lũy kế cọc và gốc đã thu",
+        "Giá trị HĐ hiệu lực",
+        "Gần trần thu chưa?"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Tỷ lệ thu đúng hạn"
+   },
+   {
+    "type": "p",
+    "text": "Đo kỷ luật thanh toán của khách. Tử số là số tiền đã thu đúng hạn (phiếu thu có ngày không muộn hơn ngày đến hạn cộng ân hạn) của các đợt có hạn trong kỳ; mẫu số là tổng phải thu theo lịch của các đợt đó. Chỉ số này không bị ảnh hưởng bởi nợ cũ, nên phản ánh đúng chất lượng của các đợt mới đến hạn."
+   },
+   {
+    "type": "h3",
+    "text": "Hiệu quả thu tiền trong kỳ"
+   },
+   {
+    "type": "p",
+    "text": "Đo năng lực của đội thu tiền. Tử số là tổng tiền thu trong kỳ được phân bổ vào các đợt đã đến hạn – gồm cả thu nợ cũ; mẫu số là dư nợ đến hạn đầu kỳ cộng phải thu đến hạn mới trong kỳ. Một đội thu tiền giỏi có thể có tỷ lệ đúng hạn thấp (do khách) nhưng hiệu quả thu cao (do đòi được nợ cũ)."
+   },
+   {
+    "type": "h3",
+    "text": "Tỷ lệ quá hạn"
+   },
+   {
+    "type": "p",
+    "text": "Đo mức rủi ro tại một thời điểm: nợ quá hạn sau ân hạn chia cho tổng dư nợ đến hạn. Đây là số tại thời điểm, nên khi so sánh giữa các tháng phải dùng cùng mốc, ví dụ ngày cuối tháng."
+   },
+   {
+    "type": "h3",
+    "text": "Tỷ lệ đã thu trên giá trị hợp đồng"
+   },
+   {
+    "type": "p",
+    "text": "Lũy kế tiền cọc và tiền gốc đã thu chia cho giá trị hợp đồng đang hiệu lực. Chỉ số này dùng để đối chiếu với các mức trần thu tiền theo quy định và theo hợp đồng, nhưng không thay thế bước kiểm tra trần thu trên từng hợp đồng."
+   },
+   {
+    "type": "h2",
+    "text": "Đọc các chỉ số cùng nhau"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Đúng hạn cao, quá hạn thấp: danh mục khách tốt, lịch thanh toán phù hợp.",
+     "Đúng hạn giảm, hiệu quả thu vẫn cao: khách bắt đầu trễ nhưng đội thu tiền đang theo kịp; cần xem nguyên nhân trễ (tín dụng ngân hàng, tiến độ xây dựng, chính sách).",
+     "Hiệu quả thu giảm, quá hạn tăng: nợ đang tích tụ; ưu tiên phân loại theo tuổi nợ và lập kế hoạch xử lý.",
+     "Tỷ lệ đã thu trên giá trị hợp đồng tiến gần trần ở nhiều hợp đồng: cần kiểm tra lịch đợt sau trước khi phát hành thông báo thu."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Nên cắt các chỉ số theo dự án, phân khu, kênh bán và đại lý. Tỷ lệ đúng hạn thấp tập trung ở khách của một kênh có thể cho thấy chất lượng sàng lọc khách khác nhau giữa các kênh."
+   },
+   {
+    "type": "h2",
+    "text": "Những sai lầm làm sai chỉ số"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Tính phiếu thu chưa được xác nhận vào số đã thu: tiền chỉ được coi là đã thu khi phiếu thu được người thứ hai xác nhận và phân bổ vào đợt.",
+     "Cộng phí bảo trì và lãi chậm trả vào tử số, khiến hiệu quả thu tiền trông cao hơn thực tế.",
+     "Dùng ngày ghi sổ thay vì ngày tiền về để xét đúng hạn.",
+     "Không đảo phân bổ khi phiếu thu bị hủy, khiến số đã thu bị đếm hai lần.",
+     "So sánh tỷ lệ quá hạn của hai thời điểm khác nhau trong tháng."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Đưa chỉ số vào nhịp làm việc"
+   },
+   {
+    "type": "p",
+    "text": "Hằng tuần, đội thu tiền xem danh sách đợt sắp đến hạn và đợt vừa quá hạn. Hằng tháng, kế toán trưởng chốt bốn chỉ số trên theo dự án sau khi mọi phiếu thu trong tháng đã được xác nhận. Hằng quý, ban điều hành xem xu hướng và quyết định điều chỉnh chính sách nhắc nợ, phạt chậm trả hoặc hỗ trợ khách gặp khó khăn."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ đo hiệu quả thu tiền ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Lịch cọc và lịch hợp đồng chia theo đợt; phiếu thu do một người ghi, người thứ hai xác nhận; phân bổ tự động theo thứ tự quy tắc, phân bổ tay và đảo phân bổ.",
+     "Dashboard điều hành có KPI tiền thực thu, phải thu đến hạn, nợ quá hạn và tỷ lệ quá hạn; tuổi nợ tính từ ngày đến hạn với mốc do doanh nghiệp cấu hình.",
+     "Report Studio có bộ dữ liệu đợt thanh toán, phiếu thu và tuổi nợ để dựng tỷ lệ thu đúng hạn và hiệu quả thu theo dự án, kênh, đại lý.",
+     "Nhắc hạn qua SMS và Zalo cho khách đã đồng ý; phạt chậm thanh toán theo chính sách có phiên bản, có ân hạn và tính thử."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Tỷ lệ thu đúng hạn khác hiệu quả thu tiền thế nào?",
+    "a": "Tỷ lệ thu đúng hạn chỉ xét các đợt có hạn trong kỳ và tiền thu đúng hạn; hiệu quả thu tiền tính cả việc thu nợ cũ trên tổng dư nợ đến hạn."
+   },
+   {
+    "q": "Có nên tính phí bảo trì vào hiệu quả thu tiền?",
+    "a": "Không nên. Phí bảo trì là khoản thu hộ và lãi chậm trả là khoản phát sinh; hãy theo dõi riêng để chỉ số hợp đồng phản ánh đúng."
+   },
+   {
+    "q": "Thời gian ân hạn ảnh hưởng thế nào đến chỉ số?",
+    "a": "Mọi chỉ số đúng hạn và quá hạn nên tính sau ân hạn. Số ngày ân hạn là quy tắc do doanh nghiệp quyết định và áp dụng nhất quán."
+   },
+   {
+    "q": "Khi nào tiền được coi là đã thu?",
+    "a": "Khi phiếu thu đã được xác nhận và phân bổ vào đợt thanh toán. Phiếu thu đang chờ xác nhận không nên tính vào số đã thu."
+   }
+  ]
+ },
+ "en": {
+  "slug": "collection-efficiency-on-time-ratio",
+  "title": "On-time collection and collection efficiency: four ratios",
+  "description": "On-time collection rate, collection efficiency, overdue ratio and collected share of contract value: definitions, formulas, grace periods and how to read them.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "“What percentage did we collect this month?” is the question every chief accountant hears. A percentage of what – amounts falling due this month, all amounts due including arrears, or contract value? Each gives a different number for a different decision."
+   },
+   {
+    "type": "p",
+    "text": "This article separates four collection ratios developers often mix up, with formulas and interpretation. All are defined on instalment schedules: each instalment has a due date, an amount due and allocated receipts."
+   },
+   {
+    "type": "h2",
+    "text": "Two choices before calculating"
+   },
+   {
+    "type": "h3",
+    "text": "Grace period"
+   },
+   {
+    "type": "p",
+    "text": "Many contracts let buyers pay a few days late without being overdue. If the policy has a grace period, every “on time” and “overdue” ratio must apply it. The number of grace days is a business rule decided by the company, not something hard-coded in a formula."
+   },
+   {
+    "type": "h3",
+    "text": "Which components count"
+   },
+   {
+    "type": "p",
+    "text": "An instalment may include deposit, contract principal, maintenance fee and late interest. Contract collection ratios should count only deposit and principal; the maintenance fee is collected on behalf of others and late interest is incidental, so track them separately."
+   },
+   {
+    "type": "h3",
+    "text": "Milestone-based instalments"
+   },
+   {
+    "type": "p",
+    "text": "For instalments tied to construction milestones, the due date exists only once the milestone is confirmed. Until then the instalment has a planned date and should stay out of on-time and overdue denominators. Its amount still belongs in the cash-inflow forecast, labelled as a forecast rather than a committed plan."
+   },
+   {
+    "type": "h2",
+    "text": "Four ratios and their formulas"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "collection-ratios",
+     "kind": "matrix",
+     "title": "Four collection ratios: formulas and questions",
+     "caption": "Count only deposit and contract principal; on-time and overdue are judged after the grace period set by the company.",
+     "alt": "Table of four collection ratios – on-time collection rate, collection efficiency, overdue ratio and collected share of contract value – with numerator, denominator and the question each answers.",
+     "columns": [
+      "Numerator",
+      "Denominator",
+      "Answers"
+     ],
+     "rows": [
+      {
+       "label": "On-time collection rate",
+       "cells": [
+        "Collected on time",
+        "Scheduled due in period",
+        "Do buyers pay on time?"
+       ]
+      },
+      {
+       "label": "Collection efficiency",
+       "cells": [
+        "Receipts applied to dues",
+        "Opening due + newly due",
+        "Is the team effective?"
+       ]
+      },
+      {
+       "label": "Overdue ratio",
+       "cells": [
+        "Overdue after grace",
+        "Total due balance",
+        "How much risk now?"
+       ]
+      },
+      {
+       "label": "Collected / contract",
+       "cells": [
+        "Cumulative deposit, principal",
+        "Active contract value",
+        "Near the cap?"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "On-time collection rate"
+   },
+   {
+    "type": "p",
+    "text": "Measures buyer payment discipline. The numerator is amounts collected on time (receipt date no later than due date plus grace) for instalments due in the period; the denominator is the scheduled amount of those instalments. Arrears do not affect it, so it reflects the quality of newly due instalments."
+   },
+   {
+    "type": "h3",
+    "text": "Collection efficiency in the period"
+   },
+   {
+    "type": "p",
+    "text": "Measures the collection team. The numerator is all receipts in the period allocated to due instalments, including arrears; the denominator is opening due balance plus newly due amounts. A strong team can have a low on-time rate (caused by buyers) and high efficiency (recovering arrears)."
+   },
+   {
+    "type": "h3",
+    "text": "Overdue ratio"
+   },
+   {
+    "type": "p",
+    "text": "Measures risk at a point in time: overdue balance after grace divided by total due balance. It is a snapshot, so compare months at the same cut-off, such as month end."
+   },
+   {
+    "type": "h3",
+    "text": "Collected share of contract value"
+   },
+   {
+    "type": "p",
+    "text": "Cumulative deposit and principal collected divided by active contract value. It is used to check against legal and contractual collection caps, but does not replace the cap check on each contract."
+   },
+   {
+    "type": "h2",
+    "text": "Reading the ratios together"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "High on-time, low overdue: a healthy buyer book and suitable payment plans.",
+     "On-time falling, efficiency still high: buyers are starting to pay late but the team keeps up; look at why (bank credit, construction progress, policy).",
+     "Efficiency falling, overdue rising: debt is building; prioritise by ageing bucket and plan actions.",
+     "Collected share nearing the cap on many contracts: check upcoming instalments before issuing payment notices."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Slice by project, subdivision, channel and agency. Low on-time rates concentrated in one channel can reveal differences in buyer screening."
+   },
+   {
+    "type": "h2",
+    "text": "Mistakes that distort the ratios"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Counting unconfirmed receipts as collected: money counts only once a second person has confirmed the receipt and it is allocated to an instalment.",
+     "Adding maintenance fees and late interest to the numerator, inflating efficiency.",
+     "Using posting date instead of value date to judge timeliness.",
+     "Not reversing allocations when a receipt is cancelled, double-counting collections.",
+     "Comparing overdue ratios taken at different points in the month."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Putting the ratios into a routine"
+   },
+   {
+    "type": "p",
+    "text": "Weekly, the collection team reviews instalments about to fall due and those just overdue. Monthly, the chief accountant closes the four ratios by project after all receipts are confirmed. Quarterly, management reviews trends and decides on changes to reminders, late-payment penalties or support for buyers in difficulty."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports collection measurement"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Deposit and contract schedules are split into instalments; receipts are recorded by one person and confirmed by a second; allocation follows the configured order, with manual allocation and reversal.",
+     "The executive dashboard shows cash collected, amounts due, overdue balance and overdue ratio; ageing runs from the due date with buckets configured by the company.",
+     "Report Studio provides instalment, receipt and receivable-ageing datasets to build on-time and efficiency ratios by project, channel and agency.",
+     "SMS and Zalo reminders go to consenting buyers; late-payment penalties follow versioned policies with grace periods and trial calculation."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How does on-time rate differ from collection efficiency?",
+    "a": "On-time rate covers only instalments due in the period and money received on time; efficiency includes recovery of arrears against the total due balance."
+   },
+   {
+    "q": "Should maintenance fees count in collection efficiency?",
+    "a": "No. Maintenance fees are collected on behalf of others and late interest is incidental; track them separately so contract ratios stay accurate."
+   },
+   {
+    "q": "How does the grace period affect the ratios?",
+    "a": "Apply it to every on-time and overdue ratio. The number of grace days is a company rule applied consistently."
+   },
+   {
+    "q": "When is money counted as collected?",
+    "a": "When the receipt has been confirmed and allocated to an instalment. Receipts awaiting confirmation should not count."
+   }
+  ]
+ }
+}

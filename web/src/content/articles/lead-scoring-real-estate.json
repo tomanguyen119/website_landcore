@@ -1,0 +1,439 @@
+{
+  "key": "lead-scoring-real-estate",
+  "published": "2026-09-07",
+  "topic": "real-estate-management",
+  "cover": "leadDetail",
+  "modules": [
+    "crm",
+    "marketing",
+    "analytics"
+  ],
+  "related": [
+    "customer-qualification-criteria",
+    "lead-sources-real-estate",
+    "lead-management-sla"
+  ],
+  "vi": {
+    "slug": "cham-diem-lead-bat-dong-san-theo-quy-tac",
+    "title": "Chấm điểm lead bất động sản theo quy tắc: tiêu chí và trọng số",
+    "description": "Mô hình chấm điểm lead bất động sản theo quy tắc: điểm phù hợp, điểm tương tác, suy giảm theo thời gian, hiệu chỉnh trọng số bằng dữ liệu và cách dùng điểm.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Khi số lead vượt quá khả năng xử lý của đội kinh doanh, câu hỏi không còn là có gọi hết hay không, mà là gọi ai trước. Chấm điểm lead là cách trả lời câu hỏi đó một cách nhất quán: mỗi lead nhận một điểm dựa trên mức độ phù hợp và mức độ quan tâm, và đội kinh doanh ưu tiên theo điểm. Nhiều doanh nghiệp nghĩ chấm điểm lead phải dùng trí tuệ nhân tạo, nhưng một mô hình chấm điểm theo quy tắc, được thiết kế cẩn thận và hiệu chỉnh bằng dữ liệu thật, thường đủ tốt và dễ giải thích hơn nhiều."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này hướng dẫn xây một mô hình chấm điểm theo quy tắc cho lead bất động sản: chọn tiêu chí, đặt trọng số, xử lý suy giảm theo thời gian, hiệu chỉnh bằng dữ liệu chuyển đổi và dùng điểm trong vận hành hằng ngày."
+      },
+      {
+        "type": "h2",
+        "text": "Chấm điểm khác đánh giá khách hàng tiềm năng ở đâu?"
+      },
+      {
+        "type": "p",
+        "text": "Đánh giá khách hàng tiềm năng là cuộc trò chuyện có cấu trúc giữa nhân viên và khách, cho ra kết luận khách sẵn sàng, đang cân nhắc hay chưa phù hợp. Chấm điểm là phép tính tự động hoặc bán tự động trên dữ liệu đã có, chạy cả trước khi nhân viên kịp gọi. Hai công cụ bổ sung cho nhau: điểm giúp quyết định gọi ai trước, còn đánh giá sau cuộc gọi cập nhật lại điểm bằng thông tin chính xác hơn."
+      },
+      {
+        "type": "h2",
+        "text": "Hai nhóm điểm: phù hợp và tương tác"
+      },
+      {
+        "type": "p",
+        "text": "Mô hình nên tách hai nhóm điểm, vì chúng trả lời hai câu hỏi khác nhau. Điểm phù hợp trả lời khách này có phải người mua của dự án không. Điểm tương tác trả lời khách này đang quan tâm đến mức nào."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "score-model",
+          "kind": "matrix",
+          "title": "Ví dụ mô hình chấm điểm lead theo quy tắc",
+          "caption": "Ví dụ giả định. Điểm phù hợp dựa trên thông tin khách cung cấp; điểm tương tác dựa trên hành vi gần đây và suy giảm theo thời gian.",
+          "alt": "Bảng ví dụ giả định với hai nhóm tiêu chí: phù hợp gồm ngân sách khớp quỹ căn, loại sản phẩm khớp, khu vực; tương tác gồm đến xem nhà mẫu, yêu cầu báo giá, gọi lại hotline; kèm điểm và ghi chú.",
+          "corner": "Tiêu chí",
+          "columns": [
+            "Nhóm",
+            "Điểm",
+            "Ghi chú"
+          ],
+          "rows": [
+            {
+              "label": "Ngân sách khớp quỹ căn",
+              "cells": [
+                "Phù hợp",
+                "+20",
+                "Theo khoảng giá còn bán"
+              ]
+            },
+            {
+              "label": "Loại sản phẩm khớp",
+              "cells": [
+                "Phù hợp",
+                "+15",
+                "Còn căn đúng nhu cầu"
+              ]
+            },
+            {
+              "label": "Đến xem nhà mẫu",
+              "cells": [
+                "Tương tác",
+                "+25",
+                "Giảm dần sau 30 ngày"
+              ]
+            },
+            {
+              "label": "Yêu cầu báo giá",
+              "cells": [
+                "Tương tác",
+                "+20",
+                "Giảm dần sau 14 ngày"
+              ]
+            },
+            {
+              "label": "Không liên lạc được 3 lần",
+              "cells": [
+                "Tương tác",
+                "−15",
+                "Xem lại thông tin"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Tiêu chí phù hợp"
+      },
+      {
+        "type": "p",
+        "text": "Các tiêu chí phù hợp thường gồm: ngân sách so với khoảng giá còn bán, loại sản phẩm và diện tích so với quỹ căn còn lại, khu vực quan tâm, mục đích mua, khả năng tài chính. Điểm phù hợp nên được tính lại khi quỹ căn thay đổi. Một khách cần căn ba phòng ngủ có điểm cao khi dự án còn nhiều căn ba phòng ngủ, nhưng điểm phải giảm khi loại căn đó đã bán hết."
+      },
+      {
+        "type": "h3",
+        "text": "Tiêu chí tương tác"
+      },
+      {
+        "type": "p",
+        "text": "Tiêu chí tương tác dựa trên hành vi: đến xem nhà mẫu, yêu cầu báo giá, tham dự sự kiện, chủ động gọi lại, phản hồi tin nhắn. Các hành vi có giá trị khác nhau; đến xem nhà mẫu cùng người quyết định thường có giá trị cao hơn nhiều so với một lần mở tài liệu giới thiệu."
+      },
+      {
+        "type": "h2",
+        "text": "Suy giảm theo thời gian"
+      },
+      {
+        "type": "p",
+        "text": "Một khách đến xem nhà mẫu ba tháng trước mà không có tương tác gì thêm không còn “nóng” như tuần đầu. Điểm tương tác vì vậy nên suy giảm theo thời gian, ví dụ giảm một nửa sau mỗi khoảng thời gian nhất định. Không có suy giảm, danh sách điểm cao sẽ đầy những khách đã nguội, và đội kinh doanh mất niềm tin vào mô hình."
+      },
+      {
+        "type": "h2",
+        "text": "Hiệu chỉnh trọng số bằng dữ liệu chuyển đổi"
+      },
+      {
+        "type": "p",
+        "text": "Trọng số ban đầu dựa trên kinh nghiệm của đội kinh doanh. Sau một đến hai quý, cần kiểm tra lại bằng dữ liệu: các lead điểm cao có thật sự chuyển đổi tốt hơn không?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "score-calibration",
+          "kind": "bars",
+          "title": "Ví dụ tỷ lệ thành giữ chỗ theo nhóm điểm",
+          "caption": "Ví dụ giả định. Nếu tỷ lệ chuyển đổi tăng đều theo nhóm điểm, mô hình đang phân loại tốt; nếu không, cần xem lại trọng số.",
+          "alt": "Biểu đồ cột ví dụ giả định tỷ lệ lead thành giữ chỗ theo nhóm điểm: dưới 20 điểm 1%, 20 đến 39 điểm 4%, 40 đến 59 điểm 9%, từ 60 điểm 18%.",
+          "unit": "%",
+          "note": "Ví dụ giả định",
+          "items": [
+            {
+              "label": "Dưới 20 điểm",
+              "value": 1,
+              "tone": "muted"
+            },
+            {
+              "label": "20–39 điểm",
+              "value": 4,
+              "tone": "base"
+            },
+            {
+              "label": "40–59 điểm",
+              "value": 9,
+              "tone": "base"
+            },
+            {
+              "label": "Từ 60 điểm",
+              "value": 18,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Cách kiểm tra đơn giản: chia lead của một kỳ thành các nhóm điểm, tính tỷ lệ thành giữ chỗ hoặc đặt cọc của từng nhóm. Nếu tỷ lệ tăng đều theo điểm, mô hình hoạt động. Nếu một tiêu chí được cho điểm cao nhưng lead có tiêu chí đó không chuyển đổi tốt hơn, hãy giảm trọng số. Mỗi lần thay đổi trọng số nên được ghi lại thành phiên bản, để so sánh được trước và sau."
+      },
+      {
+        "type": "h2",
+        "text": "Dùng điểm trong vận hành"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Sắp xếp danh sách lead của mỗi nhân viên theo điểm, kết hợp với SLA liên hệ.",
+          "Đặt ngưỡng chuyển lead điểm cao cho nhân viên có kinh nghiệm hơn.",
+          "Dùng điểm làm một yếu tố khi xem lại lead bị đánh dấu mất, để tìm lại khách có tiềm năng.",
+          "Không dùng điểm để bỏ qua lead điểm thấp hoàn toàn; vẫn cần liên hệ tối thiểu theo SLA."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Điểm cũng cần được giải thích được. Khi trưởng nhóm hỏi vì sao lead này 65 điểm, câu trả lời phải là danh sách các tiêu chí cụ thể, không phải “hệ thống tính ra thế”."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm khi triển khai chấm điểm"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quá nhiều tiêu chí ngay từ đầu, khiến không ai giải thích được điểm và khó hiệu chỉnh. Nên bắt đầu với năm đến tám tiêu chí.",
+          "Cho điểm cao cho hành vi dễ đo nhưng ít ý nghĩa, như mở tin nhắn, trong khi hành vi có ý nghĩa như xem nhà mẫu cùng người quyết định lại thiếu dữ liệu.",
+          "Không thông báo cho đội kinh doanh cách tính, dẫn tới nhân viên nghi ngờ và bỏ qua điểm.",
+          "Dùng điểm để đánh giá nhân viên, khiến nhân viên có động cơ ghi nhận hoạt động không trung thực."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ chấm điểm lead như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore hiện không chấm điểm lead bằng AI. Doanh nghiệp có thể áp dụng mô hình theo quy tắc trên nền dữ liệu CRM của LandCore: lead có nguồn theo danh mục, máy trạng thái và SLA liên hệ; hoạt động như gọi điện, gặp mặt, xem nhà mẫu được ghi với loại và kết quả theo danh mục; trường tuỳ chỉnh và danh mục động cho phép lưu tiêu chí phù hợp và hạng lead, lọc theo các trường này trong danh sách. Cơ hội đóng thắng hoặc thua kèm lý do hai cấp. Report Studio với bộ dữ liệu lead và phễu marketing, có pivot và chỉ số tính toán, giúp đội kinh doanh kiểm tra tỷ lệ chuyển đổi theo nhóm và hiệu chỉnh trọng số định kỳ."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có cần AI để chấm điểm lead bất động sản không?",
+        "a": "Không nhất thiết. Mô hình theo quy tắc, thiết kế cẩn thận và hiệu chỉnh bằng dữ liệu chuyển đổi thật, thường đủ tốt và dễ giải thích hơn, nhất là khi dữ liệu lịch sử còn ít."
+      },
+      {
+        "q": "Vì sao điểm tương tác cần suy giảm theo thời gian?",
+        "a": "Vì mức quan tâm của khách giảm dần nếu không có tương tác mới. Không có suy giảm, danh sách điểm cao sẽ đầy khách đã nguội."
+      },
+      {
+        "q": "Bao lâu nên hiệu chỉnh trọng số một lần?",
+        "a": "Sau một đến hai quý có đủ dữ liệu, so sánh tỷ lệ chuyển đổi theo nhóm điểm, rồi điều chỉnh và lưu thành phiên bản mới."
+      },
+      {
+        "q": "Lead điểm thấp có bị bỏ qua không?",
+        "a": "Không nên. Điểm dùng để ưu tiên thứ tự, nhưng mọi lead vẫn cần được liên hệ tối thiểu theo SLA."
+      }
+    ]
+  },
+  "en": {
+    "slug": "rule-based-lead-scoring-real-estate",
+    "title": "Rule-Based Lead Scoring for Real Estate: Criteria and Weights",
+    "description": "Building a rule-based lead scoring model for real estate: fit and engagement scores, time decay, calibrating weights with conversion data and daily use.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "When leads exceed what the sales team can handle, the question is no longer whether to call everyone but whom to call first. Lead scoring answers that consistently: each lead receives a score for fit and interest, and the team prioritises by score. Many companies assume lead scoring requires artificial intelligence, yet a carefully designed rule-based model, calibrated with real data, is often good enough and far easier to explain."
+      },
+      {
+        "type": "p",
+        "text": "This article shows how to build a rule-based scoring model for real estate leads: choosing criteria, setting weights, handling decay over time, calibrating with conversion data and using scores day to day."
+      },
+      {
+        "type": "h2",
+        "text": "How is scoring different from qualification?"
+      },
+      {
+        "type": "p",
+        "text": "Qualification is a structured conversation between salesperson and buyer that concludes whether the buyer is ready, considering or not a fit. Scoring is an automatic or semi-automatic calculation on existing data, running even before anyone has called. The two complement each other: the score decides whom to call first, and qualification after the call updates the score with better information."
+      },
+      {
+        "type": "h2",
+        "text": "Two groups: fit and engagement"
+      },
+      {
+        "type": "p",
+        "text": "Keep two separate groups of points because they answer different questions. Fit answers whether this person is a buyer for the project. Engagement answers how interested they are right now."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "score-model",
+          "kind": "matrix",
+          "title": "Example rule-based lead scoring model",
+          "caption": "Hypothetical example. Fit points come from information the buyer provided; engagement points come from recent behaviour and decay over time.",
+          "alt": "Hypothetical table with two criteria groups: fit includes budget matching stock, product type match and location; engagement includes show unit visit, quotation request and hotline callback; with points and notes.",
+          "corner": "Criterion",
+          "columns": [
+            "Group",
+            "Points",
+            "Note"
+          ],
+          "rows": [
+            {
+              "label": "Budget matches stock",
+              "cells": [
+                "Fit",
+                "+20",
+                "Against prices still on sale"
+              ]
+            },
+            {
+              "label": "Product type matches",
+              "cells": [
+                "Fit",
+                "+15",
+                "Suitable units remain"
+              ]
+            },
+            {
+              "label": "Visited show unit",
+              "cells": [
+                "Engagement",
+                "+25",
+                "Decays after 30 days"
+              ]
+            },
+            {
+              "label": "Requested a quotation",
+              "cells": [
+                "Engagement",
+                "+20",
+                "Decays after 14 days"
+              ]
+            },
+            {
+              "label": "Unreachable 3 times",
+              "cells": [
+                "Engagement",
+                "−15",
+                "Check contact details"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Fit criteria"
+      },
+      {
+        "type": "p",
+        "text": "Fit criteria usually include budget against the price range still on sale, product type and size against remaining stock, preferred location, purpose and financial capacity. Fit should be recalculated when stock changes. A buyer looking for three bedrooms scores high while many three-bedroom units remain, but the score should drop once they sell out."
+      },
+      {
+        "type": "h3",
+        "text": "Engagement criteria"
+      },
+      {
+        "type": "p",
+        "text": "Engagement criteria are behavioural: show unit visits, quotation requests, event attendance, proactive callbacks, message replies. They carry different value; visiting the show unit with the decision-maker is usually worth far more than opening a brochure once."
+      },
+      {
+        "type": "h2",
+        "text": "Decay over time"
+      },
+      {
+        "type": "p",
+        "text": "A buyer who visited the show unit three months ago with no further contact is no longer as \"hot\" as in the first week. Engagement points should therefore decay, for example halving after each set period. Without decay, the high-score list fills with cold leads and the team stops trusting the model."
+      },
+      {
+        "type": "h2",
+        "text": "Calibrate weights with conversion data"
+      },
+      {
+        "type": "p",
+        "text": "Initial weights come from the sales team's experience. After one or two quarters, test them with data: do high-scoring leads really convert better?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "score-calibration",
+          "kind": "bars",
+          "title": "Example hold rate by score band",
+          "caption": "Hypothetical example. If conversion rises steadily with score band, the model sorts well; if not, revisit the weights.",
+          "alt": "Hypothetical bar chart of lead-to-hold rate by score band: below 20 points 1%, 20 to 39 points 4%, 40 to 59 points 9%, 60 points and above 18%.",
+          "unit": "%",
+          "note": "Hypothetical example",
+          "items": [
+            {
+              "label": "Below 20",
+              "value": 1,
+              "tone": "muted"
+            },
+            {
+              "label": "20–39",
+              "value": 4,
+              "tone": "base"
+            },
+            {
+              "label": "40–59",
+              "value": 9,
+              "tone": "base"
+            },
+            {
+              "label": "60 and above",
+              "value": 18,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "A simple test: split one period's leads into score bands and calculate each band's hold or deposit rate. If the rate rises steadily with score, the model works. If a criterion earns many points but leads with it do not convert better, reduce its weight. Record every weight change as a version so you can compare before and after."
+      },
+      {
+        "type": "h2",
+        "text": "Using scores in daily work"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Sort each salesperson's lead list by score, combined with the contact SLA.",
+          "Set a threshold that routes high-scoring leads to more experienced staff.",
+          "Use score as one factor when reviewing leads marked lost, to recover promising buyers.",
+          "Never ignore low scores entirely; every lead still gets minimum contact under the SLA."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Scores must be explainable. When a team lead asks why a lead has 65 points, the answer should be a list of specific criteria, not \"the system says so\"."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports lead scoring"
+      },
+      {
+        "type": "p",
+        "text": "LandCore does not currently score leads with AI. Companies can apply a rule-based model on LandCore's CRM data: leads carry a source from a managed list, a status lifecycle and a contact SLA; activities such as calls, meetings and show unit visits are logged with types and outcomes from lists; custom fields and dynamic lists can hold fit criteria and a lead grade, with list filters on those fields. Opportunities close as won or lost with two-level reasons. Report Studio's leads and marketing funnel datasets, with pivots and calculated measures, help the team check conversion by band and recalibrate weights regularly."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do you need AI to score real estate leads?",
+        "a": "Not necessarily. A well-designed rule-based model calibrated on real conversion data is often good enough and easier to explain, especially with limited history."
+      },
+      {
+        "q": "Why should engagement points decay?",
+        "a": "Because interest fades without new contact. Without decay, the high-score list fills with cold leads."
+      },
+      {
+        "q": "How often should weights be recalibrated?",
+        "a": "After one or two quarters of data, compare conversion by score band, adjust and save a new version."
+      },
+      {
+        "q": "Are low-scoring leads ignored?",
+        "a": "They should not be. Scores set priority, but every lead still needs minimum contact under the SLA."
+      }
+    ]
+  }
+}

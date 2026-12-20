@@ -1,0 +1,357 @@
+{
+ "key": "guide-new-sales-staff-onboarding",
+ "published": "2026-11-10",
+ "topic": "guides",
+ "cover": "leadDetail",
+ "modules": [
+  "crm",
+  "sales",
+  "administration"
+ ],
+ "related": [
+  "sales-team-management",
+  "lead-management-sla",
+  "role-based-access-real-estate"
+ ],
+ "vi": {
+  "slug": "huong-dan-tiep-nhan-nhan-vien-kinh-doanh-moi",
+  "title": "Hướng dẫn tiếp nhận nhân viên kinh doanh mới trên hệ thống",
+  "description": "Các bước tiếp nhận nhân viên kinh doanh mới: tạo tài khoản, gán vai trò đúng phạm vi, đào tạo CRM và bán hàng, kèm cặp, giao lead theo SLA và đánh giá.",
+  "category": "Hướng dẫn thực hành",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Phòng kinh doanh bất động sản tuyển người liên tục, nhất là trước các đợt mở bán. Mỗi nhân viên mới là một rủi ro kép: nếu được cấp quyền quá rộng, họ có thể nhìn thấy dữ liệu khách hàng không thuộc phạm vi của mình; nếu được cấp quyền quá muộn hoặc đào tạo sơ sài, họ để lead nguội và ghi chép sai ngay từ những tuần đầu."
+   },
+   {
+    "type": "p",
+    "text": "Hướng dẫn này đưa ra quy trình tiếp nhận chuẩn cho nhân viên kinh doanh nội bộ, từ trước ngày làm việc đầu tiên đến hết tháng thứ nhất. Với nhân viên của đại lý, quy trình khác vì họ làm việc trên cổng đại lý và thuộc trách nhiệm của đối tác."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "sales-onboarding",
+     "kind": "flow",
+     "title": "Lộ trình tiếp nhận nhân viên kinh doanh mới",
+     "caption": "Tài khoản và quyền sẵn sàng trước ngày đầu; tuần đầu học trên dữ liệu thật dưới sự kèm cặp; từ tuần thứ hai nhận lead và được đánh giá theo SLA.",
+     "alt": "Sơ đồ năm bước tiếp nhận nhân viên kinh doanh mới: chuẩn bị tài khoản, gán vai trò và phạm vi, đào tạo CRM và bán hàng, kèm cặp trên giao dịch thật, nhận lead độc lập và đánh giá.",
+     "highlight": 3,
+     "steps": [
+      {
+       "label": "Tài khoản",
+       "detail": "Trước ngày đầu, bật 2FA"
+      },
+      {
+       "label": "Vai trò, phạm vi",
+       "detail": "Đúng pháp nhân, đúng dự án"
+      },
+      {
+       "label": "Đào tạo",
+       "detail": "Lead, khách hàng, giữ chỗ, báo giá"
+      },
+      {
+       "label": "Kèm cặp",
+       "detail": "Làm cùng người hướng dẫn"
+      },
+      {
+       "label": "Nhận lead",
+       "detail": "Theo SLA, đánh giá sau 30 ngày"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Bước 1: Chuẩn bị tài khoản trước ngày đầu tiên"
+   },
+   {
+    "type": "p",
+    "text": "Người thực hiện: quản trị viên hệ thống, theo yêu cầu bằng văn bản của trưởng phòng kinh doanh."
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Ở màn hình Người dùng, thêm người dùng nội bộ với tên đăng nhập, họ tên, email công ty, mật khẩu ban đầu và pháp nhân được làm việc.",
+     "Gửi mật khẩu ban đầu qua một kênh an toàn, tách khỏi kênh gửi tên đăng nhập. Ở lần đăng nhập đầu, nhân viên bắt buộc đổi mật khẩu.",
+     "Nếu vai trò kinh doanh được thiết lập bắt buộc xác thực hai lớp, nhân viên đăng ký ứng dụng xác thực và lưu mã khôi phục ngay trong buổi đầu tiên.",
+     "Lập hồ sơ nhân viên trong Sơ đồ tổ chức: mã nhân viên, phòng ban, chức danh, quản lý trực tiếp, ngày vào làm."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Hồ sơ nhân viên không chỉ để tra cứu. Nếu quy trình phê duyệt dùng người duyệt là quản lý trực tiếp hoặc trưởng phòng của người trình, thì một hồ sơ thiếu quản lý trực tiếp sẽ làm đề nghị chiết khấu đầu tiên của nhân viên mới bị kẹt."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 2: Gán vai trò đúng phạm vi"
+   },
+   {
+    "type": "p",
+    "text": "Nguyên tắc là cấp đủ quyền để làm việc, không hơn. Nhân viên kinh doanh mới thường cần quyền làm việc với lead, khách hàng, giữ chỗ và báo giá, nhưng không cần quyền xuất toàn bộ danh sách khách hàng, duyệt chiết khấu hay mở lại lead đã mất."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Gán vai trò bán hàng chuẩn của doanh nghiệp thay vì tạo vai trò riêng cho từng người.",
+     "Chọn phạm vi là pháp nhân của dự án mà nhân viên phụ trách, không chọn toàn doanh nghiệp nếu không cần.",
+     "Đặt ngày hiệu lực trùng ngày vào làm.",
+     "Vai trò có quyền trọng yếu sẽ được gửi duyệt và quản trị viên thứ hai xử lý trong Hộp duyệt; nên gửi sớm để không chậm ngày đầu."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Dữ liệu cá nhân của khách hàng được che theo mặc định. Muốn xem đầy đủ, nhân viên phải có quyền, nhập lý do xem và mỗi lần xem được ghi nhật ký, có hạn mức theo giờ. Cần giải thích điều này ngay từ đầu để nhân viên không hiểu nhầm là lỗi hệ thống."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 3: Đào tạo nghiệp vụ trên hệ thống"
+   },
+   {
+    "type": "p",
+    "text": "Đào tạo nên làm trên môi trường thử nghiệm hoặc dữ liệu mẫu, theo đúng thứ tự công việc hằng ngày. Mỗi nội dung kết thúc bằng một bài tập thao tác thật."
+   },
+   {
+    "type": "h3",
+    "text": "Lead và khách hàng"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Nhận phụ trách lead, ghi hoạt động với loại, nội dung, kết quả; hiểu hạn liên hệ đầu theo SLA.",
+     "Xử lý cảnh báo nghi trùng khi thêm lead hoặc khách hàng, không tạo bản ghi mới tùy tiện.",
+     "Ghi nhận đồng ý xử lý dữ liệu cá nhân đúng mục đích và hình thức; hiểu rằng rút đồng ý không hoàn tác.",
+     "Đánh dấu lead mất kèm lý do theo danh mục, để báo cáo phễu phản ánh đúng thực tế."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Giữ chỗ, báo giá, đặt cọc"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Giữ chỗ cho khách, theo dõi thời gian còn lại, gia hạn khi quy tắc cho phép, hủy khi khách không mua.",
+     "Lập báo giá từ phương thức thanh toán đã duyệt, đọc kết quả tính giá và lịch thanh toán.",
+     "Hiểu chiết khấu nào cần trình duyệt và ai duyệt; người lập không bao giờ tự duyệt.",
+     "Biết rằng tiền cọc chỉ được ghi nhận qua phiếu thu do kế toán xác nhận, không nhập tay ở giao dịch."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Bước 4: Kèm cặp trên giao dịch thật"
+   },
+   {
+    "type": "p",
+    "text": "Trong tuần đầu tiên, nhân viên mới làm việc cùng một người hướng dẫn có kinh nghiệm. Người hướng dẫn giao lại cho nhân viên mới một số lead đang chăm sóc, cùng gọi điện, cùng lập báo giá, và rà lại ghi chép hoạt động mỗi cuối ngày. Mục tiêu là hình thành thói quen ghi chép ngay sau mỗi lần liên hệ, vì đây là điều khó sửa nhất về sau."
+   },
+   {
+    "type": "p",
+    "text": "Ứng dụng di động giúp nhân viên tra bảng hàng và thông tin khách khi đang ở nhà mẫu hoặc gặp khách bên ngoài. Hướng dẫn cách dùng trong tuần đầu để nhân viên không phải ghi chép ra giấy rồi nhập lại."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 5: Giao lead độc lập và đánh giá sau 30 ngày"
+   },
+   {
+    "type": "p",
+    "text": "Từ tuần thứ hai, nhân viên nhận lead mới theo quy tắc phân bổ của phòng. Trưởng nhóm theo dõi ba chỉ số đơn giản: tỷ lệ lead được liên hệ trong hạn SLA, tỷ lệ lead có hoạt động ghi đầy đủ, và số lead chuyển sang báo giá. Sau 30 ngày, buổi đánh giá dựa trên các chỉ số này và trên chất lượng ghi chép, không chỉ dựa trên số căn bán được."
+   },
+   {
+    "type": "p",
+    "text": "Khi nhân viên nghỉ việc, quy trình ngược lại cũng quan trọng không kém: khóa tài khoản ngay ngày nghỉ, cập nhật ngày nghỉ việc trong hồ sơ nhân viên, và chuyển các lead đang mở cho người khác để khách không bị bỏ rơi."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ tiếp nhận nhân viên như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tài khoản nội bộ với mật khẩu ban đầu bắt buộc đổi, xác thực hai lớp bắt buộc theo vai trò, mã khôi phục.",
+     "Vai trò gán theo phạm vi pháp nhân và ngày hiệu lực; vai trò trọng yếu cần quản trị viên thứ hai duyệt.",
+     "Hồ sơ nhân viên có quản lý trực tiếp và phòng ban, dùng làm người duyệt trong quy trình phê duyệt.",
+     "Dữ liệu cá nhân che mặc định, xem đầy đủ phải nêu lý do và được ghi nhật ký; SLA liên hệ đầu theo quy tắc."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Nên tạo tài khoản trước ngày làm việc đầu tiên bao lâu?",
+    "a": "Ít nhất một đến hai ngày làm việc, để kịp gửi duyệt vai trò trọng yếu nếu có và để nhân viên đăng nhập, đổi mật khẩu, bật xác thực hai lớp ngay buổi sáng đầu tiên."
+   },
+   {
+    "q": "Có nên cấp quyền rộng cho nhân viên mới để họ khỏi vướng?",
+    "a": "Không. Quyền thừa khó thu hồi và làm tăng rủi ro lộ dữ liệu khách hàng. Nên cấp vai trò chuẩn theo phạm vi dự án, bổ sung khi có nhu cầu cụ thể."
+   },
+   {
+    "q": "Nhân viên đại lý có đi theo quy trình này không?",
+    "a": "Không hoàn toàn. Nhân viên đại lý làm việc trên cổng đại lý, tài khoản do đối tác và đầu mối quản lý đại lý phụ trách, với phạm vi là giỏ hàng được phân."
+   },
+   {
+    "q": "Đánh giá nhân viên mới sau tháng đầu dựa trên gì?",
+    "a": "Tỷ lệ liên hệ lead trong hạn SLA, chất lượng ghi chép hoạt động và số lead chuyển sang báo giá, ngoài kết quả bán hàng."
+   }
+  ]
+ },
+ "en": {
+  "slug": "guide-new-sales-staff-onboarding",
+  "title": "Guide: onboarding new sales staff on your real estate ERP",
+  "description": "Steps to onboard new real estate sales staff: create the account, assign a scoped role, train on CRM and sales, shadow a mentor, hand over leads under SLA.",
+  "category": "Guides",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Real estate sales teams hire continuously, especially before launches. Each new hire is a double risk: give them too much access and they see customer data outside their scope; give it too late or train them poorly and leads go cold and records are wrong from the first week."
+   },
+   {
+    "type": "p",
+    "text": "This guide sets out a standard onboarding process for in-house sales staff, from before day one to the end of the first month. Agency staff follow a different path, since they work in the agency portal under the partner's responsibility."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "sales-onboarding",
+     "kind": "flow",
+     "title": "Onboarding path for a new sales employee",
+     "caption": "Account and access are ready before day one; week one is hands-on with a mentor; from week two the new hire takes leads and is measured against SLAs.",
+     "alt": "Five-step flow for onboarding a new sales employee: prepare the account, assign role and scope, train on CRM and sales, shadow real transactions with a mentor, take leads independently and review.",
+     "highlight": 3,
+     "steps": [
+      {
+       "label": "Account",
+       "detail": "Before day one, 2FA on"
+      },
+      {
+       "label": "Role and scope",
+       "detail": "Right entity, right projects"
+      },
+      {
+       "label": "Training",
+       "detail": "Leads, customers, holds, quotes"
+      },
+      {
+       "label": "Shadowing",
+       "detail": "Work alongside a mentor"
+      },
+      {
+       "label": "Own leads",
+       "detail": "Under SLA, review at 30 days"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Step 1: Prepare the account before day one"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "In Users, add an internal user with username, full name, company email, initial password and the legal entities they may work in.",
+     "Send the initial password through a separate secure channel; the user must change it at first login.",
+     "If the sales role enforces two-factor authentication, the new hire registers an authenticator app and stores recovery codes in the first session.",
+     "Create the employee record in the org chart: employee code, department, title, direct manager and start date."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "The employee record matters: if approval chains route to the submitter's direct manager or department head, a missing manager will block the new hire's first discount request."
+   },
+   {
+    "type": "p",
+    "text": "Ask the head of sales for a written request that names the projects and legal entities the new hire will cover. It becomes the reference when the role is assigned and later, during periodic access reviews."
+   },
+   {
+    "type": "h2",
+    "text": "Step 2: Assign a scoped role"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Assign the company's standard sales role rather than a personal one.",
+     "Scope it to the legal entity of the projects they cover, not the whole company unless needed.",
+     "Set the effective date to the start date.",
+     "Roles with critical permissions are sent for approval by a second administrator, so submit early."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Customer personal data is masked by default. Viewing it in full requires permission and a stated reason, each view is logged and there is an hourly quota. Explain this upfront so it is not mistaken for a bug."
+   },
+   {
+    "type": "h2",
+    "text": "Step 3: Train on the daily workflow"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Leads and customers: claim a lead, log activities, respect the first-contact SLA, handle duplicate warnings, record consent correctly and mark lost leads with a reason.",
+     "Holds, quotations and deposits: hold a unit, watch the countdown, build a quotation from an approved payment plan, know which discounts need approval and that deposits are recorded only through receipts confirmed by finance."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Train on a test environment or sample data, in the order of daily work, with a hands-on exercise after each topic."
+   },
+   {
+    "type": "p",
+    "text": "Two habits deserve extra attention. First, duplicates: when the system warns that an open lead or customer may already exist, the new hire should check the list before creating a record, because merging later is only possible while the duplicate has no transactions, quotations or documents. Second, lost reasons: marking a lead as lost with a reason from the catalogue keeps the funnel report honest, and the team learns why customers walk away."
+   },
+   {
+    "type": "h2",
+    "text": "Step 4: Shadow real transactions"
+   },
+   {
+    "type": "p",
+    "text": "In week one the new hire works alongside an experienced mentor: shared calls, joint quotations and an end-of-day review of activity notes. The goal is the habit of logging immediately after every contact. Show the mobile app early so inventory and customer details can be checked at the show unit without paper notes."
+   },
+   {
+    "type": "h2",
+    "text": "Step 5: Hand over leads and review at 30 days"
+   },
+   {
+    "type": "p",
+    "text": "From week two the new hire receives leads under the team's allocation rules. Team leads track three simple measures: leads contacted within SLA, leads with complete activity logs and leads moving to quotation. The 30-day review uses these and note quality, not just units sold. When someone leaves, lock the account that day, record the leaving date and reassign open leads."
+   },
+   {
+    "type": "p",
+    "text": "Keep the onboarding checklist itself as a shared document and update it after every intake, so the next cohort benefits from what the last one struggled with."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports onboarding"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Internal accounts with forced password change, role-enforced two-factor authentication and recovery codes.",
+     "Roles scoped by legal entity and effective date; critical roles need a second administrator's approval.",
+     "Employee records with direct manager and department, used as approvers in workflows.",
+     "Masked personal data with reasoned, logged full views; first-contact SLA driven by rules."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How early should the account be created?",
+    "a": "At least one or two working days ahead, so critical role approvals can complete and the new hire can log in, change the password and enable two-factor authentication on the first morning."
+   },
+   {
+    "q": "Should new hires get broad access to avoid friction?",
+    "a": "No. Excess access is hard to take back and raises the risk of customer data exposure. Grant the standard role scoped to their projects and extend it when there is a specific need."
+   },
+   {
+    "q": "Do agency staff follow this process?",
+    "a": "Not fully. Agency staff use the agency portal, their accounts are managed by the partner and the agency channel lead, and their scope is the allocated inventory."
+   },
+   {
+    "q": "What should the 30-day review be based on?",
+    "a": "Leads contacted within SLA, quality of activity logging and leads converted to quotations, alongside sales results."
+   }
+  ]
+ }
+}

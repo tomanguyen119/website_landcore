@@ -1,0 +1,424 @@
+{
+  "key": "project-launch-event-management",
+  "published": "2026-06-11",
+  "topic": "real-estate-management",
+  "cover": "holds",
+  "modules": [
+    "sales",
+    "inventory",
+    "brokers"
+  ],
+  "related": [
+    "guide-launching-a-project-for-sale",
+    "unit-hold-reservation",
+    "sales-inventory-management"
+  ],
+  "vi": {
+    "slug": "van-hanh-su-kien-mo-ban-bat-dong-san",
+    "title": "Vận hành sự kiện mở bán bất động sản: trước, trong và sau ngày",
+    "description": "Cách vận hành sự kiện mở bán bất động sản: luồng khách, quy tắc chọn căn, phòng điều phối bảng hàng, phân vai thu tiền và đối soát sau sự kiện trong 48 giờ.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Sự kiện mở bán là ngày mà mọi khâu chuẩn bị của dự án bị kiểm tra cùng lúc. Trong vài giờ, hàng trăm khách hàng, hàng chục đại lý và nhân viên cùng chọn căn, giữ chỗ, ký thỏa thuận và chuyển tiền. Phần sân khấu, âm thanh, ánh sáng thường được chuẩn bị rất kỹ, nhưng phần vận hành giao dịch phía sau lại hay bị coi là việc “tự chạy”. Chỉ cần bảng hàng hiển thị chậm vài phút hoặc hai quầy cùng chốt một căn, trải nghiệm của khách và uy tín của chủ đầu tư bị ảnh hưởng ngay tại chỗ."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tập trung vào vận hành giao dịch trong ngày sự kiện: thiết kế luồng khách, quy tắc chọn căn, phòng điều phối bảng hàng, phân vai thu tiền và đối soát sau sự kiện. Việc chuẩn bị pháp lý, bảng giá và giỏ hàng trước mở bán được trình bày trong bài hướng dẫn chuẩn bị mở bán riêng."
+      },
+      {
+        "type": "h2",
+        "text": "Sự kiện mở bán là một ca vận hành, không chỉ là một buổi ra mắt"
+      },
+      {
+        "type": "p",
+        "text": "Mục tiêu của sự kiện là chuyển quan tâm thành giao dịch có kiểm soát: khách chọn được căn mong muốn, căn được giữ đúng một lần, tiền cọc được ghi nhận đúng người đúng căn, và đến cuối ngày ban điều hành có con số tin được. Vì vậy, nên coi sự kiện như một ca vận hành có trưởng ca, có kịch bản, có quy tắc xử lý ngoại lệ và có biên bản kết thúc ca."
+      },
+      {
+        "type": "p",
+        "text": "Một nguyên tắc nền tảng là chỉ dùng một nguồn bảng hàng. Màn hình lớn trên sân khấu, máy tính bảng của nhân viên và điện thoại của đại lý đều phải đọc cùng một trạng thái. Bảng hàng in sẵn hay tệp tính toán gửi qua nhóm chat là nguồn sai lệch nhanh nhất trong ngày mở bán."
+      },
+      {
+        "type": "h2",
+        "text": "Thiết kế luồng khách tại sự kiện"
+      },
+      {
+        "type": "p",
+        "text": "Luồng khách nên được vẽ ra trước, với thời gian dự kiến cho từng bước và số quầy cần thiết. Các bước điển hình như sau:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "launch-day-flow",
+          "kind": "flow",
+          "title": "Luồng khách trong ngày mở bán",
+          "caption": "Mỗi bước có một quầy và một người chịu trách nhiệm; trạng thái căn chỉ đổi qua thao tác trên hệ thống, không qua lời báo.",
+          "alt": "Lưu đồ sáu bước: check-in theo danh sách đăng ký, tư vấn và chọn căn, giữ chỗ trên hệ thống, ký thỏa thuận đặt cọc, nộp tiền và xác nhận, nhận xác nhận giao dịch.",
+          "steps": [
+            {
+              "label": "Check-in",
+              "detail": "Theo danh sách đăng ký"
+            },
+            {
+              "label": "Tư vấn, chọn căn",
+              "detail": "Xem bảng hàng trực tiếp"
+            },
+            {
+              "label": "Giữ chỗ",
+              "detail": "Một căn chỉ một giữ chỗ"
+            },
+            {
+              "label": "Thỏa thuận cọc",
+              "detail": "Từ mẫu đã duyệt"
+            },
+            {
+              "label": "Nộp tiền",
+              "detail": "Kế toán xác nhận"
+            },
+            {
+              "label": "Xác nhận giao dịch",
+              "detail": "Khách nhận thông tin"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "p",
+        "text": "Điểm nghẽn thường nằm ở hai chỗ: quầy thu tiền và quầy ký thỏa thuận. Nếu hai quầy này thiếu người, khách đã chọn căn phải chờ lâu, giữ chỗ có thể hết hạn trước khi kịp đặt cọc. Vì thế, thời hạn giữ chỗ trong ngày sự kiện nên được cấu hình phù hợp với năng lực quầy thu tiền, không lấy nguyên thời hạn của ngày thường."
+      },
+      {
+        "type": "h2",
+        "text": "Quy tắc chọn căn phải được công bố trước"
+      },
+      {
+        "type": "p",
+        "text": "Tranh chấp lớn nhất trong ngày mở bán thường là hai khách cùng muốn một căn. Quy tắc giải quyết phải rõ ràng và được thông báo cho khách và đại lý trước sự kiện, chẳng hạn:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thứ tự chọn căn theo thứ tự đăng ký hoặc theo lượt đã công bố, không theo người đến quầy trước.",
+          "Đại lý chỉ giữ chỗ cho căn trong giỏ hàng được phân, trong hạn mức đã thỏa thuận.",
+          "Căn đã được giữ trên hệ thống thì quầy khác không thể giữ, dù khách đang đứng trước mặt.",
+          "Giữ chỗ hết hạn mà chưa đặt cọc thì căn tự động trở lại trạng thái mở bán và được thông báo trên bảng hàng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Quy tắc chỉ có ý nghĩa khi hệ thống thực thi được nó. Nếu chặn bán trùng chỉ dựa vào việc nhân viên nhìn bảng hàng rồi gọi điện xác nhận, quy tắc sẽ vỡ ngay trong giờ cao điểm."
+      },
+      {
+        "type": "h2",
+        "text": "Phòng điều phối bảng hàng và phân vai"
+      },
+      {
+        "type": "p",
+        "text": "Sự kiện cần một phòng điều phối, thường gồm trưởng ca kinh doanh, người phụ trách bảng hàng, kế toán thu tiền và đại diện pháp chế. Phòng điều phối không tự thao tác thay quầy, mà theo dõi số liệu, xử lý ngoại lệ và ra quyết định trong phạm vi được ủy quyền."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "launch-roles",
+          "kind": "matrix",
+          "title": "Phân vai trong phòng điều phối",
+          "caption": "Ví dụ phân vai. Mỗi vai có quyền rõ ràng; ngoại lệ về giá hoặc chính sách vẫn đi qua phê duyệt, kể cả trong ngày sự kiện.",
+          "alt": "Bảng phân vai: trưởng ca theo dõi tốc độ bán và quyết định ngoại lệ trong ủy quyền; phụ trách bảng hàng theo dõi giữ chỗ sắp hết hạn; kế toán xác nhận tiền về; pháp chế xử lý thỏa thuận đặt cọc đặc biệt.",
+          "corner": "Vai trò",
+          "columns": [
+            "Theo dõi",
+            "Được quyết định"
+          ],
+          "rows": [
+            {
+              "label": "Trưởng ca kinh doanh",
+              "cells": [
+                "Tốc độ bán, tồn căn",
+                "Ngoại lệ trong ủy quyền"
+              ]
+            },
+            {
+              "label": "Phụ trách bảng hàng",
+              "cells": [
+                "Giữ chỗ sắp hết hạn",
+                "Không đổi trạng thái tay"
+              ]
+            },
+            {
+              "label": "Kế toán thu tiền",
+              "cells": [
+                "Tiền về theo sao kê",
+                "Xác nhận phiếu thu"
+              ]
+            },
+            {
+              "label": "Pháp chế",
+              "cells": [
+                "Thỏa thuận đặc biệt",
+                "Điều chỉnh điều khoản"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Một điểm hay bị bỏ qua là chiết khấu ngoài chính sách. Trong không khí sự kiện, áp lực “chốt ngay” rất lớn. Nếu trưởng ca có thể đồng ý miệng mức chiết khấu cao hơn, doanh nghiệp sẽ mất kiểm soát giá ngay trong ngày quan trọng nhất. Thẩm quyền chiết khấu cần được thiết lập trước và đi qua phê duyệt trên hệ thống, kể cả khi người duyệt đang ở ngay trong phòng."
+      },
+      {
+        "type": "h2",
+        "text": "Kịch bản sự cố cần diễn tập"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mạng hoặc thiết bị gặp sự cố: có đường truyền dự phòng và thiết bị dự phòng, quy định rõ không ghi tay trạng thái căn.",
+          "Khách đổi ý sau khi giữ chỗ: hủy giữ chỗ trên hệ thống ngay để căn trở lại bảng hàng.",
+          "Khách chuyển khoản thiếu hoặc sai nội dung: phiếu thu chỉ được xác nhận khi đối chiếu đủ tiền; giao dịch chờ bổ sung.",
+          "Đại lý giữ chỗ vượt hạn mức: hệ thống chặn, trưởng ca quyết định có điều chuyển căn hay không theo quy trình."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Sau sự kiện: đối soát trong 48 giờ"
+      },
+      {
+        "type": "p",
+        "text": "Sự kiện chưa kết thúc khi khách ra về. Trong 24 đến 48 giờ sau, cần rà soát các giữ chỗ chưa thành đặt cọc, các phiếu thu chưa được xác nhận, các giao dịch có chiết khấu đặc biệt chờ duyệt và kết quả theo từng đại lý. Biên bản kết thúc ca nên có số căn đã giữ, đã đặt cọc, tiền đã xác nhận, các ngoại lệ đã xử lý và các việc còn mở có người chịu trách nhiệm."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ ngày mở bán như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, bảng hàng theo dự án hiển thị màu theo trạng thái và bảng tổng hợp phân khu × loại × trạng thái, cùng đọc một nguồn dữ liệu. Giữ chỗ được tuần tự hóa ở cơ sở dữ liệu nên chỉ một yêu cầu thành công cho mỗi căn, có hạn mức theo nhân viên và theo đại lý, hết hạn tự động. Báo giá tính từ bảng giá, chính sách, khuyến mãi; chiết khấu vượt thẩm quyền đi qua quy trình phê duyệt. Đặt cọc chỉ thực hiện khi cổng bán hàng mở ở mức đặt cọc; phiếu thu do một người ghi và người thứ hai xác nhận. Dashboard kinh doanh và Report Studio giúp tổng hợp kết quả sau sự kiện theo đại lý và theo phân khu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên dùng bảng hàng in sẵn làm dự phòng trong ngày mở bán không?",
+        "a": "Có thể in để khách tham khảo, nhưng không dùng để chốt căn. Trạng thái căn chỉ nên thay đổi trên hệ thống; nếu có sự cố, tạm dừng giữ chỗ còn hơn ghi tay song song."
+      },
+      {
+        "q": "Thời hạn giữ chỗ trong ngày sự kiện nên đặt bao lâu?",
+        "a": "Phụ thuộc năng lực quầy ký thỏa thuận và thu tiền. Nên tính thời gian xử lý trung bình một khách và đặt thời hạn đủ để hoàn tất đặt cọc, không quá dài để căn bị chiếm chỗ."
+      },
+      {
+        "q": "Trưởng ca có được duyệt chiết khấu ngay tại sự kiện không?",
+        "a": "Được nếu nằm trong thẩm quyền đã thiết lập trước, và vẫn nên ghi nhận qua phê duyệt trên hệ thống để có lịch sử. Mức ngoài thẩm quyền phải chuyển cấp trên."
+      },
+      {
+        "q": "Sau sự kiện cần báo cáo những gì?",
+        "a": "Số căn đã giữ, đã đặt cọc, tiền đã xác nhận, giữ chỗ hết hạn, ngoại lệ đã duyệt và kết quả theo đại lý, phân khu, cùng danh sách việc còn mở có người phụ trách."
+      }
+    ]
+  },
+  "en": {
+    "slug": "running-a-real-estate-launch-event",
+    "title": "Running a Real Estate Launch Event: Before, During and After",
+    "description": "How to run a real estate launch event: buyer flow, unit selection rules, an inventory control room, payment roles and a 48-hour reconciliation after the event.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "A launch event is the day when every part of a project's preparation is tested at once. In a few hours, hundreds of buyers and dozens of agencies and staff select units, place holds, sign agreements and transfer money. The stage, sound and lighting are usually prepared in detail, while the transaction operations behind them are often assumed to \"just work\". A few minutes of lag on the inventory screen, or two desks closing the same unit, is enough to hurt the buyer experience and the developer's reputation on the spot."
+      },
+      {
+        "type": "p",
+        "text": "This article focuses on transaction operations on the day: the buyer flow, unit selection rules, the inventory control room, payment roles and post-event reconciliation. Legal, pricing and allocation preparation before a launch is covered in a separate launch guide."
+      },
+      {
+        "type": "h2",
+        "text": "A launch event is an operating shift, not just a ceremony"
+      },
+      {
+        "type": "p",
+        "text": "The goal is to turn interest into controlled transactions: buyers get the unit they want, each unit is held exactly once, deposits are recorded against the right person and unit, and by the end of the day management has numbers it can trust. Treat the event as an operating shift with a shift lead, a script, rules for exceptions and closing minutes."
+      },
+      {
+        "type": "p",
+        "text": "A basic principle is a single inventory source. The big screen on stage, staff tablets and agency phones must all read the same status. Printed inventory sheets or spreadsheets passed around chat groups are the fastest route to errors on launch day."
+      },
+      {
+        "type": "h2",
+        "text": "Designing the buyer flow"
+      },
+      {
+        "type": "p",
+        "text": "Draw the buyer flow in advance, with expected time per step and the number of desks needed. Typical steps are:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "launch-day-flow",
+          "kind": "flow",
+          "title": "Buyer flow on launch day",
+          "caption": "Each step has a desk and an owner; unit status changes only through actions in the system, never by word of mouth.",
+          "alt": "Six-step flow: check-in from the registration list, consultation and unit selection, hold in the system, deposit agreement, payment and confirmation, deal confirmation to the buyer.",
+          "steps": [
+            {
+              "label": "Check-in",
+              "detail": "From the registration list"
+            },
+            {
+              "label": "Advise, select unit",
+              "detail": "Live inventory view"
+            },
+            {
+              "label": "Place hold",
+              "detail": "One hold per unit"
+            },
+            {
+              "label": "Deposit agreement",
+              "detail": "From an approved template"
+            },
+            {
+              "label": "Payment",
+              "detail": "Accounting confirms"
+            },
+            {
+              "label": "Deal confirmed",
+              "detail": "Buyer gets details"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "p",
+        "text": "Bottlenecks usually appear at the payment desk and the agreement desk. If they are understaffed, buyers who have chosen a unit wait too long and holds may expire before the deposit. Hold duration on the day should match payment desk capacity rather than the normal business-day setting."
+      },
+      {
+        "type": "h2",
+        "text": "Publish unit selection rules in advance"
+      },
+      {
+        "type": "p",
+        "text": "The biggest dispute on launch day is two buyers wanting the same unit. The rule for resolving it must be clear and shared with buyers and agencies before the event, for example:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Selection order follows registration order or published rounds, not whoever reaches the desk first.",
+          "Agencies may only hold units in their allocated stock, within the agreed limit.",
+          "A unit held in the system cannot be held by another desk, even if the buyer is standing there.",
+          "A hold that expires without a deposit returns the unit to sale automatically and shows on the inventory."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Rules only matter if the system enforces them. If double-selling is prevented only by staff watching a screen and phoning to confirm, the rules will break at peak time."
+      },
+      {
+        "type": "h2",
+        "text": "The inventory control room and roles"
+      },
+      {
+        "type": "p",
+        "text": "The event needs a control room, usually with a sales shift lead, an inventory owner, a cashier from accounting and a legal representative. The control room does not act on behalf of the desks; it watches the numbers, handles exceptions and decides within delegated authority."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "launch-roles",
+          "kind": "matrix",
+          "title": "Roles in the control room",
+          "caption": "Example roles. Each role has clear rights; price or policy exceptions still go through approval, even on launch day.",
+          "alt": "Role table: shift lead watches sales pace and decides exceptions within authority; inventory owner watches expiring holds; cashier confirms money received; legal handles special deposit agreements.",
+          "corner": "Role",
+          "columns": [
+            "Watches",
+            "May decide"
+          ],
+          "rows": [
+            {
+              "label": "Sales shift lead",
+              "cells": [
+                "Sales pace, stock",
+                "Exceptions within authority"
+              ]
+            },
+            {
+              "label": "Inventory owner",
+              "cells": [
+                "Holds about to expire",
+                "No manual status edits"
+              ]
+            },
+            {
+              "label": "Cashier",
+              "cells": [
+                "Money per bank statement",
+                "Confirms receipts"
+              ]
+            },
+            {
+              "label": "Legal",
+              "cells": [
+                "Special agreements",
+                "Clause adjustments"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "One point often missed is discounts outside policy. The pressure to \"close now\" is intense at an event. If a shift lead can verbally approve a deeper discount, the company loses price control on its most important day. Discount authority should be set in advance and go through approval in the system, even when the approver is in the room."
+      },
+      {
+        "type": "h2",
+        "text": "Incident scenarios to rehearse"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Network or device failure: backup connection and devices, and a clear rule that unit status is never recorded by hand.",
+          "A buyer changes their mind after a hold: release the hold in the system immediately so the unit returns to the inventory.",
+          "A short or mislabelled transfer: the receipt is confirmed only when the full amount is matched; the deal waits.",
+          "An agency exceeds its hold limit: the system blocks it, and the shift lead decides on any reallocation through the process."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "After the event: reconcile within 48 hours"
+      },
+      {
+        "type": "p",
+        "text": "The event does not end when buyers leave. Within 24 to 48 hours, review holds that did not become deposits, receipts not yet confirmed, deals with special discounts awaiting approval and results by agency. The closing minutes should record units held, units deposited, money confirmed, exceptions handled and open items with an owner."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports launch day"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, the project inventory grid is colour-coded by status, with a summary by zone, type and status, all read from one data source. Holds are serialised in the database so only one request per unit succeeds, with limits per salesperson and per agency and automatic expiry. Quotations are calculated from the price list, policies and promotions; discounts beyond authority go through an approval workflow. Deposits are possible only when the sales gate is open at the deposit level, and receipts are recorded by one person and confirmed by a second. Sales dashboards and Report Studio summarise results after the event by agency and by zone."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should printed inventory sheets be used as a backup on launch day?",
+        "a": "They can be printed for buyers to browse, but not used to close units. Status should change only in the system; if there is an outage, pause holds rather than keep a parallel manual record."
+      },
+      {
+        "q": "How long should holds last on event day?",
+        "a": "It depends on agreement and payment desk capacity. Estimate the average handling time per buyer and set a duration long enough to complete the deposit but short enough to avoid idle holds."
+      },
+      {
+        "q": "Can the shift lead approve discounts at the event?",
+        "a": "Yes, within authority set in advance, and ideally still recorded through approval in the system for history. Anything beyond that authority goes up the chain."
+      },
+      {
+        "q": "What should be reported after the event?",
+        "a": "Units held and deposited, money confirmed, expired holds, approved exceptions and results by agency and zone, plus open items with an owner."
+      }
+    ]
+  }
+}

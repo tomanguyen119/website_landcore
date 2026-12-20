@@ -1,0 +1,397 @@
+{
+  "key": "on-premise-vs-cloud-erp",
+  "published": "2026-11-13",
+  "topic": "real-estate-technology",
+  "cover": "security",
+  "modules": [
+    "administration",
+    "documents"
+  ],
+  "related": [
+    "choosing-real-estate-software",
+    "erp-implementation-roadmap-real-estate",
+    "two-factor-authentication-enterprise"
+  ],
+  "vi": {
+    "slug": "erp-on-premise-hay-cloud",
+    "title": "ERP on-premise hay cloud: chọn mô hình triển khai nào?",
+    "description": "So sánh triển khai ERP bất động sản trên cloud và on-premise: tổng chi phí sở hữu, vị trí dữ liệu, bảo mật, năng lực đội IT và tiêu chí chọn mô hình phù hợp.",
+    "category": "Công nghệ bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Khi lựa chọn phần mềm quản trị, câu hỏi về chức năng thường được bàn kỹ, còn câu hỏi hệ thống sẽ chạy ở đâu lại để đến cuối. Với doanh nghiệp bất động sản, đây không phải chi tiết kỹ thuật thuần túy. Hệ thống chứa hợp đồng trị giá hàng nghìn tỷ đồng, thông tin cá nhân của khách hàng, lịch sử dòng tiền và hồ sơ pháp lý dự án. Nơi đặt dữ liệu, người vận hành và cách sao lưu ảnh hưởng trực tiếp đến rủi ro và chi phí trong nhiều năm."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết so sánh hai mô hình triển khai phổ biến, cloud và on-premise, trên các tiêu chí chi phí, dữ liệu, bảo mật và năng lực vận hành, kèm gợi ý khi nào nên chọn mô hình nào."
+      },
+      {
+        "type": "h2",
+        "text": "Hai mô hình khác nhau ở đâu"
+      },
+      {
+        "type": "p",
+        "text": "Với mô hình cloud, phần mềm chạy trên hạ tầng do nhà cung cấp dịch vụ hoặc đối tác của họ vận hành; doanh nghiệp truy cập qua trình duyệt và trả phí theo kỳ. Với mô hình on-premise, phần mềm được cài trên máy chủ do doanh nghiệp quản lý, đặt tại văn phòng hoặc thuê chỗ trong trung tâm dữ liệu; đội IT của doanh nghiệp chịu trách nhiệm vận hành. Giữa hai mô hình còn có phương án kết hợp, ví dụ cloud riêng tại nhà cung cấp hạ tầng trong nước do doanh nghiệp tự quản trị."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "deploy-compare",
+          "kind": "matrix",
+          "title": "So sánh triển khai cloud và on-premise",
+          "caption": "Không có mô hình tốt hơn tuyệt đối; lựa chọn phụ thuộc vào yêu cầu dữ liệu, năng lực đội IT và cách doanh nghiệp muốn phân bổ chi phí.",
+          "alt": "Bảng so sánh cloud và on-premise theo chi phí ban đầu, người vận hành, vị trí dữ liệu, cập nhật phiên bản và khả năng mở rộng.",
+          "corner": "Tiêu chí",
+          "columns": [
+            "Cloud",
+            "On-premise"
+          ],
+          "rows": [
+            {
+              "label": "Chi phí ban đầu",
+              "cells": [
+                "Thấp hơn, trả theo kỳ",
+                "Cao hơn: máy chủ, bản quyền"
+              ]
+            },
+            {
+              "label": "Ai vận hành",
+              "cells": [
+                "Nhà cung cấp dịch vụ",
+                "Đội IT của doanh nghiệp"
+              ]
+            },
+            {
+              "label": "Vị trí dữ liệu",
+              "cells": [
+                "Hạ tầng nhà cung cấp",
+                "Máy chủ doanh nghiệp quản lý"
+              ]
+            },
+            {
+              "label": "Cập nhật phiên bản",
+              "cells": [
+                "Đều đặn, ít can thiệp",
+                "Theo lịch doanh nghiệp chọn"
+              ]
+            },
+            {
+              "label": "Mở rộng",
+              "cells": [
+                "Linh hoạt theo nhu cầu",
+                "Cần mua thêm hạ tầng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Chi phí: nhìn tổng chi phí sở hữu, không chỉ giá bản quyền"
+      },
+      {
+        "type": "p",
+        "text": "So sánh chỉ dựa trên phí phần mềm thường dẫn đến kết luận sai. Nên tính tổng chi phí trong ba đến năm năm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hạ tầng: máy chủ, lưu trữ, mạng, bản quyền hệ điều hành và hệ quản trị cơ sở dữ liệu với on-premise; phí dịch vụ theo kỳ với cloud.",
+          "Nhân sự vận hành: thời gian của đội IT cho cập nhật bản vá, sao lưu, giám sát, xử lý sự cố.",
+          "Sao lưu và khôi phục: nơi lưu bản sao thứ hai, thời gian khôi phục mục tiêu, diễn tập định kỳ.",
+          "Nâng cấp: chi phí và công sức áp dụng phiên bản mới, kiểm thử lại tích hợp.",
+          "Chi phí rủi ro: thời gian ngừng hệ thống trong mùa mở bán có thể tốn kém hơn mọi khoản tiết kiệm."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Dữ liệu, bảo mật và trách nhiệm"
+      },
+      {
+        "type": "p",
+        "text": "On-premise thường được chọn vì doanh nghiệp muốn dữ liệu nằm trên máy chủ do mình kiểm soát. Đây là lý do chính đáng, nhưng cần hiểu rằng kiểm soát đi kèm trách nhiệm: doanh nghiệp tự chịu trách nhiệm về bản vá bảo mật, cấu hình tường lửa, chứng chỉ mã hóa, quyền quản trị máy chủ và việc sao lưu có thực sự khôi phục được hay không."
+      },
+      {
+        "type": "p",
+        "text": "Với cloud, trách nhiệm được chia sẻ: nhà cung cấp lo hạ tầng và nền tảng, doanh nghiệp vẫn chịu trách nhiệm về người dùng, phân quyền, mật khẩu và xác thực hai lớp. Dù chọn mô hình nào, các nguyên tắc sau đều cần thiết:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dữ liệu nhạy cảm như thông tin cá nhân khách hàng được mã hóa, xem đầy đủ cần quyền và để lại dấu vết.",
+          "Xác thực hai lớp bắt buộc với vai trò quản trị và tài chính.",
+          "Nhật ký thao tác chỉ ghi thêm, không ai sửa được, kể cả quản trị hệ thống.",
+          "Nếu dữ liệu cá nhân được chuyển ra nước ngoài, ví dụ khi dùng dịch vụ AI, cần đánh giá nghĩa vụ theo quy định bảo vệ dữ liệu cá nhân hiện hành."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Năng lực vận hành của đội IT"
+      },
+      {
+        "type": "p",
+        "text": "Câu hỏi thực tế nhất khi cân nhắc on-premise là doanh nghiệp có làm được các việc sau một cách đều đặn hay không:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Cập nhật bản vá hệ điều hành, cơ sở dữ liệu và phiên bản ứng dụng theo lịch.",
+          "Sao lưu cơ sở dữ liệu và kho tệp, lưu bản sao ở vị trí khác, diễn tập khôi phục định kỳ.",
+          "Giám sát tài nguyên, lỗi và cảnh báo; có người trực khi sự cố xảy ra ngoài giờ.",
+          "Quản lý chứng chỉ mã hóa, tài khoản quản trị máy chủ và nhật ký truy cập.",
+          "Lập kế hoạch dự phòng cho mùa cao điểm như mở bán hay khóa sổ cuối năm."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nếu câu trả lời là chưa chắc, cloud hoặc mô hình có dịch vụ vận hành đi kèm thường an toàn hơn trong giai đoạn đầu."
+      },
+      {
+        "type": "h2",
+        "text": "Khi nào nên chọn mô hình nào"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cloud phù hợp khi doanh nghiệp muốn triển khai nhanh, đội IT mỏng, ưu tiên chi phí theo kỳ và không có yêu cầu bắt buộc đặt dữ liệu trên máy chủ riêng.",
+          "On-premise phù hợp khi chính sách nội bộ hoặc yêu cầu của cổ đông, đối tác đòi hỏi dữ liệu trên hạ tầng doanh nghiệp, và đội IT đủ năng lực vận hành.",
+          "Kết hợp phù hợp với tập đoàn đã có trung tâm dữ liệu hoặc cloud riêng, muốn tự quản trị nhưng tận dụng hạ tầng sẵn có."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Dù chọn mô hình nào, nên yêu cầu nhà cung cấp phần mềm cho biết rõ yêu cầu hạ tầng, quy trình sao lưu và khôi phục, cách cập nhật phiên bản và khả năng chuyển đổi giữa các mô hình về sau."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore triển khai được theo cả hai mô hình"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Triển khai cloud hoặc trên máy chủ của doanh nghiệp: Docker trên Linux, hoặc Windows Server với IIS; cơ sở dữ liệu SQL Server từ phiên bản 2014.",
+          "Kho tệp tương thích S3, dùng được với nhiều nhà cung cấp hạ tầng, kể cả nhà cung cấp trong nước; tệp được quét virus.",
+          "Sao lưu, khôi phục và giám sát theo tài liệu vận hành; dữ liệu cách ly theo pháp nhân bằng Row-Level Security.",
+          "Xác thực hai lớp bắt buộc theo vai trò, khóa API đối tác có hạn dùng, nhật ký kiểm toán chỉ ghi thêm.",
+          "Trợ lý AI tắt theo mặc định; khi bật, khóa dịch vụ AI do doanh nghiệp cấu hình và dữ liệu cá nhân được che trước khi gửi."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Đội LandCore khảo sát hạ tầng và đề xuất cấu hình trước khi triển khai. LandCore không công bố cam kết SLA hay chứng nhận bảo mật chưa có; doanh nghiệp nên thống nhất phạm vi vận hành và hỗ trợ trong hợp đồng."
+      }
+    ],
+    "faq": [
+      {
+        "q": "On-premise có an toàn hơn cloud không?",
+        "a": "Không mặc nhiên. On-premise cho doanh nghiệp quyền kiểm soát hạ tầng nhưng cũng chuyển toàn bộ trách nhiệm bản vá, sao lưu và giám sát sang đội IT nội bộ. Mức an toàn phụ thuộc vào cách vận hành."
+      },
+      {
+        "q": "Có thể chuyển từ cloud sang on-premise sau này không?",
+        "a": "Có thể, nếu phần mềm hỗ trợ cả hai mô hình và dữ liệu xuất được đầy đủ. Nên hỏi rõ nhà cung cấp về quy trình chuyển đổi trước khi ký hợp đồng."
+      },
+      {
+        "q": "Chạy LandCore on-premise cần chuẩn bị gì?",
+        "a": "Một máy chủ Linux chạy Docker, hoặc Windows Server với IIS, cùng SQL Server 2014 trở lên. Đội LandCore khảo sát và đề xuất cấu hình cụ thể trước khi triển khai."
+      },
+      {
+        "q": "Bật AI khi chạy on-premise thì dữ liệu có ra ngoài không?",
+        "a": "Khi bật AI, câu hỏi và dữ liệu cần thiết được gửi tới nhà cung cấp mô hình theo chính sách dữ liệu đã duyệt, với dữ liệu cá nhân được che. AI tắt theo mặc định."
+      }
+    ]
+  },
+  "en": {
+    "slug": "on-premise-vs-cloud-erp",
+    "title": "On-premise vs cloud ERP: choosing a deployment model",
+    "description": "Comparing cloud and on-premise deployment for real estate ERP: total cost of ownership, data location, security, IT capability and criteria for choosing.",
+    "category": "Real Estate Technology",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "When choosing management software, functionality gets debated at length while the question of where the system will run is left to the end. For a real estate business this is not a purely technical detail. The system holds contracts worth thousands of billions of dong, customer personal data, cash history and project legal records. Where data sits, who runs it and how it is backed up affect risk and cost for years."
+      },
+      {
+        "type": "p",
+        "text": "This article compares the two common deployment models, cloud and on-premise, on cost, data, security and operational capability, with guidance on when each makes sense."
+      },
+      {
+        "type": "h2",
+        "text": "How the two models differ"
+      },
+      {
+        "type": "p",
+        "text": "In the cloud model, software runs on infrastructure operated by the provider or its partners; the company uses it through a browser and pays per period. In the on-premise model, software is installed on servers the company manages, in its office or in a rented data-centre space, and the company’s IT team operates it. Between the two sit hybrid options, such as a private cloud at a domestic infrastructure provider that the company administers itself."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "deploy-compare",
+          "kind": "matrix",
+          "title": "Cloud versus on-premise deployment",
+          "caption": "Neither model is better in absolute terms; the choice depends on data requirements, IT capability and how the company wants to spread costs.",
+          "alt": "Table comparing cloud and on-premise by upfront cost, who operates it, data location, version updates and scalability.",
+          "corner": "Criterion",
+          "columns": [
+            "Cloud",
+            "On-premise"
+          ],
+          "rows": [
+            {
+              "label": "Upfront cost",
+              "cells": [
+                "Lower, paid per period",
+                "Higher: servers, licences"
+              ]
+            },
+            {
+              "label": "Who operates it",
+              "cells": [
+                "The service provider",
+                "The company’s IT team"
+              ]
+            },
+            {
+              "label": "Data location",
+              "cells": [
+                "Provider infrastructure",
+                "Servers the company manages"
+              ]
+            },
+            {
+              "label": "Version updates",
+              "cells": [
+                "Regular, little effort",
+                "On the company’s schedule"
+              ]
+            },
+            {
+              "label": "Scaling",
+              "cells": [
+                "Flexible on demand",
+                "Requires more hardware"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Cost: look at total cost of ownership"
+      },
+      {
+        "type": "p",
+        "text": "Comparing licence fees alone leads to wrong conclusions. Estimate total cost over three to five years:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Infrastructure: servers, storage, network, operating system and database licences for on-premise; periodic service fees for cloud.",
+          "Operations staff: IT time for patching, backups, monitoring and incidents.",
+          "Backup and recovery: a second copy location, recovery time objectives, regular drills.",
+          "Upgrades: effort to apply new versions and retest integrations.",
+          "Cost of risk: downtime during a sales launch can cost more than any savings."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Data, security and responsibility"
+      },
+      {
+        "type": "p",
+        "text": "On-premise is often chosen because the company wants data on servers it controls. That is a valid reason, but control comes with responsibility: security patches, firewall configuration, TLS certificates, server admin rights and whether backups actually restore all fall on the company."
+      },
+      {
+        "type": "p",
+        "text": "In the cloud, responsibility is shared: the provider handles infrastructure and platform, while the company still owns users, permissions, passwords and two-factor authentication. Whichever model you choose, these principles apply:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Sensitive data such as customer personal data is encrypted, fully visible only with permission and leaves a trail.",
+          "Two-factor authentication is mandatory for admin and finance roles.",
+          "An append-only activity log that nobody can edit, including system administrators.",
+          "If personal data leaves the country, for example when using an AI service, assess the obligations under current personal data protection rules."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "IT operational capability"
+      },
+      {
+        "type": "p",
+        "text": "The most practical on-premise question is whether the company can do the following consistently:"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Patch the operating system, database and application versions on schedule.",
+          "Back up the database and file store, keep a copy elsewhere and rehearse restores regularly.",
+          "Monitor resources, errors and alerts, with someone on call outside office hours.",
+          "Manage TLS certificates, server admin accounts and access logs.",
+          "Plan capacity for peaks such as sales launches or year-end close."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If the answer is uncertain, cloud or a model with managed operations is usually safer at the start."
+      },
+      {
+        "type": "h2",
+        "text": "When to choose which"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cloud suits companies that want to go live quickly, have a lean IT team, prefer periodic costs and have no mandatory requirement to keep data on their own servers.",
+          "On-premise suits companies whose internal policy, shareholders or partners require data on company infrastructure, and whose IT team can run it.",
+          "Hybrid suits groups that already have a data centre or private cloud and want to self-manage on existing infrastructure."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Either way, ask the software vendor for clear infrastructure requirements, backup and restore procedures, the upgrade process and whether you can switch models later."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore supports both models"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Deployment in the cloud or on the company’s own servers: Docker on Linux, or Windows Server with IIS; SQL Server 2014 or later.",
+          "S3-compatible file storage that works with many infrastructure providers, including domestic ones; files are virus-scanned.",
+          "Backup, restore and monitoring per the operations runbook; data isolated by legal entity with Row-Level Security.",
+          "Role-based mandatory two-factor authentication, expiring partner API keys and an append-only audit log.",
+          "The AI assistant is off by default; when enabled, the AI service key is configured by the company and personal data is masked before sending."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The LandCore team assesses the infrastructure and proposes a configuration before deployment. LandCore does not claim SLA commitments or security certifications it does not hold; operations and support scope should be agreed in the contract."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is on-premise more secure than cloud?",
+        "a": "Not by default. On-premise gives control of the infrastructure but moves all responsibility for patching, backups and monitoring to the internal IT team. Security depends on how it is run."
+      },
+      {
+        "q": "Can we move from cloud to on-premise later?",
+        "a": "Yes, if the software supports both models and data can be exported completely. Ask the vendor about the migration process before signing."
+      },
+      {
+        "q": "What does running LandCore on-premise require?",
+        "a": "A Linux server running Docker, or Windows Server with IIS, plus SQL Server 2014 or later. The LandCore team assesses and proposes a specific configuration before deployment."
+      },
+      {
+        "q": "If AI is enabled on-premise, does data leave our servers?",
+        "a": "When AI is enabled, questions and the necessary data are sent to the model provider under the approved data policy, with personal data masked. AI is off by default."
+      }
+    ]
+  }
+}

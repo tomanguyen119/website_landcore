@@ -68,6 +68,7 @@ export async function run() {
   for (let i = 0; i < 48; i++) await ensureCustomer(i, SALES[i % 6]);
   // ---- leads – 110
   await leads();
+  await duplicates();
   save();
   log(`customers: ${Object.keys(state.customers).length}, leads: ${Object.keys(state.leads).length}`);
 }
@@ -160,5 +161,22 @@ async function leads() {
       await tryDo('task', () => s.post('/api/v1/crm/activities', { leadId: l.id, activityType: 'MEETING', subject: 'Hẹn gặp ký phiếu giữ chỗ', dueAt: new Date(Date.now() + int(1, 7) * 86400000).toISOString(), done: false }));
     }
     save();
+  }
+}
+
+/** A second web-form / hotline entry for some still-open leads (same phone, spelling varies) – created with allowDuplicate, which is how
+ *  LandBase records the pair in crm.DuplicateCandidate for the "Nghi trùng" review screen. */
+export async function duplicates() {
+  state.dupLeads ??= {};
+  const mkt = await as('marketing');
+  const VARIANT = (n) => n.replace('Thị ', '').replace(/^(\S+) (\S+) (\S+)$/, '$1 $3');
+  for (const i of [0, 1, 2, 3, 4, 5, 6, 7, 8, 10, 11, 12, 13, 14]) {
+    const key = `D${i}`;
+    if (state.dupLeads[key] || !state.leads?.[`L${i}`]) continue;
+    const prj = LEAD_PROJECTS[i % LEAD_PROJECTS.length];
+    const p = person(500 + i);
+    const l = await tryDo(`dup lead ${i}`, () => mkt.post('/api/v1/crm/leads', { legalEntityId: state.le.dev, projectId: state.projects[prj], fullName: i % 3 ? VARIANT(p.fullName) : p.fullName,
+      phone: p.phone, email: null, sourceChannel: pick(['HOTLINE', 'WEBSITE', 'ZALO', 'FACEBOOK']), note: 'Khách để lại số lần hai qua kênh khác', allowDuplicate: true }));
+    if (l) { state.dupLeads[key] = l.id; save(); }
   }
 }

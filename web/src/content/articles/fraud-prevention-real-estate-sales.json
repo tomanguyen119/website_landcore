@@ -1,0 +1,457 @@
+{
+  "key": "fraud-prevention-real-estate-sales",
+  "published": "2026-10-29",
+  "topic": "real-estate-management",
+  "cover": "holds",
+  "modules": [
+    "sales",
+    "finance",
+    "brokers",
+    "crm"
+  ],
+  "related": [
+    "unit-hold-reservation",
+    "duplicate-customer-detection",
+    "commission-calculation"
+  ],
+  "vi": {
+    "slug": "phong-chong-gian-lan-ban-hang-bat-dong-san",
+    "title": "Phòng chống gian lận bán hàng BĐS: dấu hiệu và kiểm soát",
+    "description": "Các kiểu gian lận thường gặp trong bán hàng bất động sản, từ ôm căn, cọc ảo đến chuyển hướng tiền khách, hoa hồng khống, cùng dấu hiệu và kiểm soát.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Bán hàng bất động sản là môi trường có nhiều cơ hội cho gian lận: giá trị giao dịch lớn, nhu cầu thị trường biến động tạo ra chênh lệch giá, nhiều bên trung gian, tiền khách đi qua nhiều kênh và hoa hồng tính theo nhiều điều kiện. Phần lớn nhân viên và đối tác làm việc trung thực, nhưng chỉ cần một vài trường hợp là đủ gây thiệt hại tài chính, tranh chấp với khách hàng và tổn hại uy tín dự án."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết mô tả các kiểu gian lận thường gặp trong chu trình bán hàng của chủ đầu tư, dấu hiệu nhận biết từ dữ liệu, và các kiểm soát giúp phòng ngừa. Mục đích là thiết kế quy trình để gian lận khó xảy ra và dễ bị phát hiện, không phải để nghi ngờ đội ngũ."
+      },
+      {
+        "type": "h2",
+        "text": "Bản đồ các kiểu gian lận"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "fraud-schemes",
+          "kind": "matrix",
+          "title": "Các kiểu gian lận thường gặp, dấu hiệu và kiểm soát",
+          "caption": "Tổng hợp định tính. Dấu hiệu chỉ là căn cứ để rà soát, không phải bằng chứng sai phạm; kiểm soát phòng ngừa hiệu quả hơn phát hiện sau.",
+          "alt": "Ma trận sáu kiểu gian lận: ôm căn, cọc ảo, chuyển hướng tiền khách, chiết khấu ngoài chính sách, hoa hồng khống, đổi tài khoản nhận tiền; cột dấu hiệu và kiểm soát chính.",
+          "corner": "Kiểu gian lận",
+          "columns": [
+            "Dấu hiệu",
+            "Kiểm soát chính"
+          ],
+          "rows": [
+            {
+              "label": "Ôm căn",
+              "cells": [
+                "Giữ chỗ gia hạn liên tục",
+                "Hạn mức, hết hạn tự động"
+              ]
+            },
+            {
+              "label": "Cọc ảo",
+              "cells": [
+                "Đã cọc nhưng chưa có tiền",
+                "Chỉ cọc khi phiếu thu xác nhận"
+              ]
+            },
+            {
+              "label": "Chuyển hướng tiền",
+              "cells": [
+                "Khách nói đã nộp, sổ chưa có",
+                "Chỉ tài khoản công bố"
+              ]
+            },
+            {
+              "label": "Chiết khấu ngoại lệ",
+              "cells": [
+                "Tập trung ở một người",
+                "Duyệt theo thẩm quyền"
+              ]
+            },
+            {
+              "label": "Hoa hồng khống",
+              "cells": [
+                "Khách trùng, nguồn đổi",
+                "Chống trùng, khóa nguồn"
+              ]
+            },
+            {
+              "label": "Đổi tài khoản nhận",
+              "cells": [
+                "Đổi ngay trước khi chi",
+                "Duyệt riêng, xác minh"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Gian lận quanh quỹ căn"
+      },
+      {
+        "type": "h3",
+        "text": "Ôm căn để bán chênh"
+      },
+      {
+        "type": "p",
+        "text": "Khi dự án hút khách, căn đẹp trở nên khan hiếm. Nhân viên hoặc đại lý có thể giữ chỗ căn cho người quen hoặc cho chính mình, rồi bán lại suất giữ chỗ cho khách thật với giá chênh. Dấu hiệu: cùng một người giữ chỗ nhiều căn, giữ chỗ được gia hạn liên tục, căn được giữ rồi thả đúng lúc một khách cụ thể xuất hiện."
+      },
+      {
+        "type": "p",
+        "text": "Kiểm soát: giữ chỗ có thời hạn và hạn mức theo người, theo đại lý; hết hạn tự động, không phụ thuộc người giữ tự thả; gia hạn chỉ trong giới hạn quy tắc; thả giữ chỗ của người khác cần quyền riêng; giữ chỗ yêu cầu khách đã được định danh."
+      },
+      {
+        "type": "h3",
+        "text": "Cọc ảo"
+      },
+      {
+        "type": "p",
+        "text": "Căn được báo là đã cọc để khóa trên bảng hàng, trong khi tiền chưa về hoặc khách chỉ là danh nghĩa. Kiểm soát hiệu quả nhất là quy tắc: trạng thái đã cọc chỉ đạt được khi phiếu thu đã được người thứ hai xác nhận và phân bổ đủ, không bao giờ bằng thao tác đổi trạng thái tay."
+      },
+      {
+        "type": "h2",
+        "text": "Gian lận quanh tiền của khách"
+      },
+      {
+        "type": "h3",
+        "text": "Chuyển hướng tiền khách"
+      },
+      {
+        "type": "p",
+        "text": "Nhân viên nhận tiền mặt hoặc đề nghị khách chuyển vào tài khoản cá nhân với lý do “làm nhanh”. Đây là kiểu gian lận gây hậu quả nặng nhất vì khách là nạn nhân và tranh chấp thường kéo về chủ đầu tư. Kiểm soát: công bố rõ với khách rằng chỉ nộp vào tài khoản của chủ đầu tư, ghi trên mọi phiếu báo; hạn chế tiền mặt; và cho khách tự xem các khoản đã được ghi nhận trên cổng khách hàng. Khi khách thấy khoản mình đã nộp chưa xuất hiện, họ sẽ hỏi ngay, thay vì vài tháng sau."
+      },
+      {
+        "type": "h3",
+        "text": "Hoàn tiền sai người"
+      },
+      {
+        "type": "p",
+        "text": "Hồ sơ hoàn tiền với tài khoản nhận không phải của khách, hoặc hoàn nhiều hơn số đã thu. Kiểm soát: tổng hoàn không vượt số đã thu đã xác nhận; tài khoản nhận được đối chiếu với hồ sơ khách; duyệt và chi là hai bước của hai người."
+      },
+      {
+        "type": "h2",
+        "text": "Gian lận quanh giá và hoa hồng"
+      },
+      {
+        "type": "h3",
+        "text": "Chiết khấu ngoài chính sách"
+      },
+      {
+        "type": "p",
+        "text": "Nhân viên cho khách chiết khấu ngoài chính sách để nhận lại một phần dưới bàn, hoặc để đạt chỉ tiêu. Dấu hiệu: tỷ lệ giao dịch có chiết khấu ngoại lệ tập trung ở một số người, giá bán bình quân của một người thấp bất thường so với cùng loại căn. Kiểm soát: giá được hệ thống tính từ bảng giá, chính sách và khuyến mãi đã duyệt; mọi ngoại lệ đi qua quy trình duyệt có thẩm quyền và được báo cáo."
+      },
+      {
+        "type": "h3",
+        "text": "Hoa hồng khống hoặc tranh khách"
+      },
+      {
+        "type": "p",
+        "text": "Đại lý khai khách tự đến là khách của mình, hoặc tạo hồ sơ khách trùng để hưởng hoa hồng. Kiểm soát: chống trùng khách khi tạo hồ sơ; nguồn khách và đại lý gắn với giao dịch được khóa sau một mốc nhất định; hoa hồng tính từ dữ liệu giao dịch theo chính sách có phiên bản, có cơ chế thu hồi khi giao dịch bị hủy."
+      },
+      {
+        "type": "h2",
+        "text": "Gian lận phía chi"
+      },
+      {
+        "type": "p",
+        "text": "Một kiểu gian lận ngày càng phổ biến là giả mạo yêu cầu đổi tài khoản ngân hàng của nhà cung cấp hoặc đại lý ngay trước một khoản thanh toán lớn. Kiểm soát: đổi tài khoản nhận tiền phải qua quy trình duyệt riêng, xác minh độc lập với đối tác qua kênh đã biết, và không chi cho tài khoản chưa được duyệt."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "fraud-response",
+          "kind": "flow",
+          "title": "Quy trình xử lý khi phát hiện dấu hiệu gian lận",
+          "caption": "Bảo toàn bằng chứng trước khi hành động; người xử lý độc lập với bộ phận liên quan; kết thúc bằng sửa kiểm soát, không chỉ xử lý cá nhân.",
+          "alt": "Lưu đồ sáu bước: tiếp nhận dấu hiệu từ báo cáo hoặc tố giác, bảo toàn dữ liệu và nhật ký, xác minh độc lập, khoanh vùng ảnh hưởng tới khách, xử lý theo quy định, sửa kiểm soát.",
+          "steps": [
+            {
+              "label": "Tiếp nhận dấu hiệu",
+              "detail": "Báo cáo ngoại lệ, tố giác"
+            },
+            {
+              "label": "Bảo toàn bằng chứng",
+              "detail": "Nhật ký, chứng từ"
+            },
+            {
+              "label": "Xác minh độc lập",
+              "detail": "Không phải bộ phận liên quan"
+            },
+            {
+              "label": "Khoanh vùng",
+              "detail": "Khách, giao dịch bị ảnh hưởng"
+            },
+            {
+              "label": "Xử lý",
+              "detail": "Theo quy định, pháp luật"
+            },
+            {
+              "label": "Sửa kiểm soát",
+              "detail": "Ngăn lặp lại"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Phát hiện: báo cáo ngoại lệ và kênh tố giác"
+      },
+      {
+        "type": "p",
+        "text": "Không có kiểm soát nào hoàn hảo, nên cần cơ chế phát hiện. Hai công cụ hiệu quả nhất là báo cáo ngoại lệ định kỳ chạy trên dữ liệu hệ thống, như giữ chỗ gia hạn nhiều lần, chiết khấu ngoại lệ theo người, phiếu thu bị đảo, hoàn tiền, đổi tài khoản nhà cung cấp; và một kênh tố giác cho nhân viên, đại lý và khách hàng, có bảo vệ người tố giác. Khi có dấu hiệu, bước đầu tiên là bảo toàn bằng chứng: nhật ký hệ thống không sửa xóa được là tài sản quý nhất lúc này."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ phòng chống gian lận ra sao"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, giữ chỗ được cơ sở dữ liệu tuần tự hóa để chống bán trùng, có hạn mức, gia hạn theo quy tắc và hết hạn bằng tác vụ tự động; thả giữ chỗ của người khác cần quyền riêng; kênh đại lý có hạn mức riêng. Báo giá tính từ bảng giá, chính sách, khuyến mãi đã duyệt; chiết khấu vượt thẩm quyền đi qua workflow. Đặt cọc chỉ hoàn tất khi phiếu thu được người thứ hai, không phải người bán, xác nhận. Hoàn tiền không vượt số đã thu đã xác nhận và chi qua hai lần duyệt. Đổi tài khoản ngân hàng nhà cung cấp phải qua duyệt. Khách hàng được chống trùng; hoa hồng tính theo chính sách có phiên bản, có thu hồi khi hủy. Cổng khách hàng hiển thị các khoản đã xác nhận; nhật ký hoạt động chỉ ghi thêm."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Cách đơn giản nhất để chống chuyển hướng tiền khách là gì?",
+        "a": "Công bố rõ chỉ nộp vào tài khoản của chủ đầu tư trên mọi phiếu báo, hạn chế tiền mặt và cho khách tự xem các khoản đã được ghi nhận để phát hiện sớm sai lệch."
+      },
+      {
+        "q": "Làm sao phát hiện nhân viên ôm căn?",
+        "a": "Theo dõi giữ chỗ theo người: số căn giữ cùng lúc, số lần gia hạn, căn giữ rồi thả lặp lại; kết hợp hạn mức và hết hạn tự động để phòng ngừa."
+      },
+      {
+        "q": "Khi phát hiện dấu hiệu gian lận, việc đầu tiên cần làm là gì?",
+        "a": "Bảo toàn bằng chứng như nhật ký và chứng từ, rồi giao người độc lập với bộ phận liên quan xác minh trước khi hành động."
+      }
+    ]
+  },
+  "en": {
+    "slug": "fraud-prevention-real-estate-sales",
+    "title": "Preventing Fraud in Real Estate Sales: Red Flags and Controls",
+    "description": "Common fraud schemes in property sales, from unit hoarding and fake deposits to diverted payments and false commission, with red flags and controls.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Property sales offer plenty of room for fraud: high transaction values, demand swings that create price gaps, many intermediaries, buyer money flowing through several channels and commission calculated on many conditions. Most staff and partners are honest, but a few cases are enough to cause financial loss, buyer disputes and reputational damage."
+      },
+      {
+        "type": "p",
+        "text": "This article describes common fraud schemes in a developer's sales cycle, the red flags visible in data, and the controls that prevent them. The aim is to design processes where fraud is hard to commit and easy to detect, not to distrust the team."
+      },
+      {
+        "type": "h2",
+        "text": "A map of fraud schemes"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "fraud-schemes",
+          "kind": "matrix",
+          "title": "Common fraud schemes, red flags and controls",
+          "caption": "Qualitative summary. Red flags are grounds for review, not proof of wrongdoing; preventive controls beat detection after the fact.",
+          "alt": "Matrix of six schemes: unit hoarding, fake deposits, diverted payments, off-policy discounts, false commission, changed payee accounts; columns show red flags and key controls.",
+          "corner": "Scheme",
+          "columns": [
+            "Red flag",
+            "Key control"
+          ],
+          "rows": [
+            {
+              "label": "Unit hoarding",
+              "cells": [
+                "Holds extended repeatedly",
+                "Quotas, automatic expiry"
+              ]
+            },
+            {
+              "label": "Fake deposit",
+              "cells": [
+                "Deposited but no money",
+                "Only via confirmed receipt"
+              ]
+            },
+            {
+              "label": "Diverted payments",
+              "cells": [
+                "Buyer paid, books do not show",
+                "Published accounts only"
+              ]
+            },
+            {
+              "label": "Discount exceptions",
+              "cells": [
+                "Concentrated in one person",
+                "Approval by authority"
+              ]
+            },
+            {
+              "label": "False commission",
+              "cells": [
+                "Duplicate buyers, source moved",
+                "Dedupe, locked source"
+              ]
+            },
+            {
+              "label": "Payee account change",
+              "cells": [
+                "Changed just before payment",
+                "Separate approval, verify"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Fraud around inventory"
+      },
+      {
+        "type": "h3",
+        "text": "Hoarding units to resell"
+      },
+      {
+        "type": "p",
+        "text": "When a project is hot, good units become scarce. A salesperson or agency may hold units for friends or themselves, then sell the reservation to real buyers at a premium. Red flags: one person holding many units, holds extended repeatedly, units released exactly when a particular buyer appears."
+      },
+      {
+        "type": "p",
+        "text": "Controls: time-limited holds with quotas per person and agency; automatic expiry, not dependent on the holder releasing; extensions only within rule limits; releasing others' holds requires a separate permission; holds require an identified buyer."
+      },
+      {
+        "type": "h3",
+        "text": "Fake deposits"
+      },
+      {
+        "type": "p",
+        "text": "A unit is reported as deposited to lock it on the inventory while the money has not arrived or the buyer is nominal. The most effective control is a rule: \"deposited\" is reached only when a receipt is confirmed by a second person and fully allocated, never by manually changing a status."
+      },
+      {
+        "type": "h2",
+        "text": "Fraud around buyer money"
+      },
+      {
+        "type": "h3",
+        "text": "Diverted payments"
+      },
+      {
+        "type": "p",
+        "text": "A salesperson takes cash or asks the buyer to transfer to a personal account \"to speed things up\". This has the worst consequences because the buyer is the victim and the dispute lands on the developer. Controls: tell buyers clearly, on every notice, to pay only the developer's account; limit cash; and let buyers see recorded payments on the customer portal. A buyer who sees their payment missing asks at once, not months later."
+      },
+      {
+        "type": "h3",
+        "text": "Refunds to the wrong party"
+      },
+      {
+        "type": "p",
+        "text": "Refund files naming an account that is not the buyer's, or refunding more than was collected. Controls: total refunds capped at confirmed collections; payee account checked against the buyer record; approval and payment by two different people."
+      },
+      {
+        "type": "h2",
+        "text": "Fraud around price and commission"
+      },
+      {
+        "type": "h3",
+        "text": "Off-policy discounts"
+      },
+      {
+        "type": "p",
+        "text": "A salesperson grants an off-policy discount in return for a kickback, or to hit a target. Red flags: exception discounts concentrated in a few people, one person's average price unusually low for the same unit type. Controls: prices calculated by the system from approved price lists, policies and promotions; every exception goes through approval by authority and is reported."
+      },
+      {
+        "type": "h3",
+        "text": "False commission and buyer poaching"
+      },
+      {
+        "type": "p",
+        "text": "An agency claims a walk-in buyer, or creates a duplicate buyer record to earn commission. Controls: duplicate checks at record creation; the buyer's source and agency locked after a set milestone; commission calculated from transaction data under versioned policies, with clawback on cancellation."
+      },
+      {
+        "type": "h2",
+        "text": "Fraud on the payment side"
+      },
+      {
+        "type": "p",
+        "text": "An increasingly common scheme is a fake request to change a supplier's or agency's bank account just before a large payment. Controls: payee account changes go through separate approval, are verified independently with the partner through a known channel, and no payment goes to an unapproved account."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "fraud-response",
+          "kind": "flow",
+          "title": "Responding to signs of fraud",
+          "caption": "Preserve evidence before acting; investigators are independent of the department involved; finish by fixing controls, not only dealing with individuals.",
+          "alt": "Six-step flow: receive the signal from exception reports or whistleblowing, preserve data and logs, verify independently, scope affected buyers, act under the rules, fix controls.",
+          "steps": [
+            {
+              "label": "Receive signal",
+              "detail": "Exception report, tip-off"
+            },
+            {
+              "label": "Preserve evidence",
+              "detail": "Logs, documents"
+            },
+            {
+              "label": "Verify",
+              "detail": "Independent of the department"
+            },
+            {
+              "label": "Scope",
+              "detail": "Affected buyers, deals"
+            },
+            {
+              "label": "Act",
+              "detail": "Per policy and law"
+            },
+            {
+              "label": "Fix controls",
+              "detail": "Prevent recurrence"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Detection: exception reports and whistleblowing"
+      },
+      {
+        "type": "p",
+        "text": "No control is perfect, so you need detection. The two most effective tools are periodic exception reports on system data, such as repeatedly extended holds, exception discounts by person, reversed receipts, refunds and supplier account changes; and a whistleblowing channel for staff, agencies and buyers that protects reporters. When a signal appears, first preserve evidence: an append-only system log is the most valuable asset at that moment."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports fraud prevention"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, holds are serialised by the database to prevent double sales, with quotas, rule-based extensions and expiry by a scheduled job; releasing someone else's hold needs a separate permission; the agency channel has its own quotas. Quotations are calculated from approved price lists, policies and promotions; discounts beyond authority go through a workflow. A deposit completes only when a receipt is confirmed by a second person who is not the seller. Refunds cannot exceed confirmed collections and are paid after two approvals. Supplier bank account changes require approval. Customers are de-duplicated; commission follows versioned policies with clawback on cancellation. The customer portal shows confirmed payments, and the activity log is append-only."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the simplest defence against diverted payments?",
+        "a": "State on every notice that buyers pay only the developer's account, limit cash, and let buyers see recorded payments so gaps surface early."
+      },
+      {
+        "q": "How can hoarding of units be detected?",
+        "a": "Track holds by person: units held at once, extensions, units held and released repeatedly; prevent it with quotas and automatic expiry."
+      },
+      {
+        "q": "What comes first when fraud is suspected?",
+        "a": "Preserve evidence such as logs and documents, then have someone independent of the department verify before acting."
+      }
+    ]
+  }
+}

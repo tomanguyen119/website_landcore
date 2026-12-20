@@ -1,0 +1,380 @@
+{
+ "key": "inventory-aging-analysis",
+ "published": "2026-06-26",
+ "topic": "business-intelligence",
+ "cover": "propertyStatus",
+ "modules": [
+  "inventory",
+  "analytics",
+  "pricing"
+ ],
+ "related": [
+  "property-status-lifecycle",
+  "sales-inventory-management",
+  "price-list-versioning"
+ ],
+ "vi": {
+  "slug": "phan-tich-tuoi-hang-ton-bat-dong-san",
+  "title": "Phân tích tuổi hàng tồn bất động sản: căn nào đang “đứng”",
+  "description": "Tuổi hàng tồn đo số ngày một căn mở bán mà chưa ký hợp đồng. Cách tính, chia nhóm tuổi, tìm nguyên nhân hàng đứng lâu và hành động cho từng nhóm.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Báo cáo bảng hàng thường cho biết còn bao nhiêu căn trống. Nhưng 200 căn trống có thể là 200 căn vừa mở bán tuần trước, hoặc là 200 căn đã chào bán hơn một năm mà không ai mua. Hai tình huống cần hai hành động khác nhau, và chỉ số giúp phân biệt chúng là tuổi hàng tồn."
+   },
+   {
+    "type": "p",
+    "text": "Tuổi hàng tồn với bảng hàng giống như tuổi nợ với công nợ phải thu: thay vì chỉ nhìn tổng số, ta nhìn số đó đã “nằm” bao lâu. Hàng càng tồn lâu, chi phí cơ hội càng lớn, áp lực lên dòng tiền càng tăng và nguy cơ phải giảm giá càng cao."
+   },
+   {
+    "type": "h2",
+    "text": "Định nghĩa và cách tính"
+   },
+   {
+    "type": "p",
+    "text": "Tuổi tồn của một sản phẩm là số ngày từ lần gần nhất sản phẩm chuyển sang trạng thái mở bán còn trống đến ngày báo cáo. Chỉ tính cho sản phẩm đang ở trạng thái còn trống; sản phẩm đã ký hợp đồng không còn tuổi tồn."
+   },
+   {
+    "type": "p",
+    "text": "Có ba quy ước cần chốt trước:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mốc bắt đầu: ngày mở bán lần đầu hay lần gần nhất trở lại trạng thái còn trống. Nếu một căn được giữ chỗ rồi hủy, có nên tính lại từ đầu không? Cách phổ biến là giữ ngày mở bán lần đầu cho chỉ số tuổi tồn gốc, và theo dõi thêm “số lần quay lại rổ hàng” như một tín hiệu riêng.",
+     "Thời gian bị khóa: nếu căn bị khóa ba tháng vì điều chỉnh thiết kế, ba tháng đó có tính vào tuổi không. Nên loại trừ, vì trong thời gian khóa đội kinh doanh không được chào bán.",
+     "Căn đang giữ chỗ hoặc đặt cọc: tạm dừng đếm tuổi khi căn đang trong giao dịch; nếu giao dịch hủy, tiếp tục đếm."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Từ tuổi từng căn, có thể tính tuổi tồn bình quân của rổ hàng và tỷ trọng hàng theo từng nhóm tuổi. Tương tự mọi chỉ số tồn kho, đây là số tại một thời điểm – không cộng dồn giữa các tháng."
+   },
+   {
+    "type": "h2",
+    "text": "Chia nhóm tuổi và hành động cho từng nhóm"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "aging-buckets",
+     "kind": "matrix",
+     "title": "Nhóm tuổi hàng tồn và hành động gợi ý",
+     "caption": "Ngưỡng nhóm tuổi chỉ là ví dụ; mỗi doanh nghiệp tự đặt theo loại sản phẩm và ghi thành quy tắc dùng chung.",
+     "alt": "Bảng bốn nhóm tuổi hàng tồn từ dưới 90 ngày đến trên 365 ngày, mỗi nhóm kèm tín hiệu cần đọc và hành động gợi ý như theo dõi, rà soát nguyên nhân, điều chỉnh chính sách và xem lại sản phẩm.",
+     "note": "Ngưỡng ví dụ, do doanh nghiệp tự cấu hình",
+     "columns": [
+      "Tín hiệu",
+      "Hành động gợi ý"
+     ],
+     "rows": [
+      {
+       "label": "Dưới 90 ngày",
+       "cells": [
+        "Bình thường sau mở bán",
+        "Theo dõi tốc độ bán"
+       ]
+      },
+      {
+       "label": "91–180 ngày",
+       "cells": [
+        "Bắt đầu chậm",
+        "Rà soát nguyên nhân theo nhóm"
+       ]
+      },
+      {
+       "label": "181–365 ngày",
+       "cells": [
+        "Hàng khó bán",
+        "Điều chỉnh giá, chính sách, kênh"
+       ]
+      },
+      {
+       "label": "Trên 365 ngày",
+       "cells": [
+        "Tồn đọng kéo dài",
+        "Xem lại sản phẩm, pháp lý"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Ngưỡng của từng nhóm do giám đốc kinh doanh quyết định và nên ghi thành quy tắc, không đặt tùy theo từng báo cáo. Ngưỡng hợp lý phụ thuộc loại sản phẩm: căn hộ đô thị thường quay vòng nhanh hơn biệt thự hay đất nền nghỉ dưỡng, nên có thể cần bộ ngưỡng khác nhau cho từng loại."
+   },
+   {
+    "type": "h2",
+    "text": "Tìm nguyên nhân hàng tồn lâu"
+   },
+   {
+    "type": "p",
+    "text": "Khi đã lọc được nhóm hàng tồn lâu, bước tiếp theo là tìm điểm chung. Thường có năm nhóm nguyên nhân:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Sản phẩm: tầng quá thấp hoặc quá cao, hướng nóng, view bị che, diện tích lệch nhu cầu.",
+     "Giá: hệ số tầng, hướng đặt quá cao so với chênh lệch giá trị khách cảm nhận.",
+     "Pháp lý: sản phẩm thuộc khu vực chưa đủ điều kiện bán hoặc có vướng mắc giấy tờ, nên đội kinh doanh ngại chào.",
+     "Phân phối: căn nằm trong giỏ hàng của đại lý ít hoạt động, nên thực tế không ai chào bán.",
+     "Thông tin: dữ liệu bảng hàng sai (diện tích, hướng, ảnh), khiến khách hiểu sai về sản phẩm."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Lọc hàng tồn lâu theo loại căn, tầng, hướng và đại lý đang giữ giỏ sẽ nhanh chóng chỉ ra nhóm nguyên nhân chiếm phần lớn."
+   },
+   {
+    "type": "h3",
+    "text": "Buổi rà soát hàng tồn hằng tháng"
+   },
+   {
+    "type": "p",
+    "text": "Nên có một buổi rà soát ngắn mỗi tháng giữa kinh doanh, định giá và pháp lý, chỉ tập trung vào hai nhóm tuổi cao nhất. Với mỗi nhóm căn, cuộc họp ghi lại nguyên nhân được thống nhất, hành động cụ thể, người phụ trách và thời hạn. Tháng sau, kiểm tra xem các căn đó đã chuyển trạng thái chưa. Cách làm này biến báo cáo tuổi hàng tồn từ một bảng số thành một danh sách việc cần làm, và tránh tình trạng cả phòng kinh doanh biết căn nào khó bán nhưng không ai chịu trách nhiệm xử lý."
+   },
+   {
+    "type": "h2",
+    "text": "Tuổi hàng tồn trong báo cáo điều hành"
+   },
+   {
+    "type": "p",
+    "text": "Ban điều hành không cần danh sách từng căn. Ba con số thường là đủ: tỷ trọng giá trị hàng trống thuộc nhóm tồn lâu nhất, tuổi tồn bình quân của từng dự án và xu hướng của hai con số này qua các tháng. Nếu tỷ trọng hàng tồn lâu tăng liên tục, dự án đang tích tụ những căn khó bán – thường là dấu hiệu cần xem lại chiến lược giá hoặc sản phẩm trước khi mở đợt mới."
+   },
+   {
+    "type": "p",
+    "text": "Nên trình bày tuổi tồn cùng với tỷ lệ hấp thụ: hấp thụ cao nhưng hàng tồn lâu vẫn tăng nghĩa là dự án đang bán tốt phần hàng “dễ” và để lại phần hàng “khó”. Đây là tình huống phổ biến ở cuối mỗi giai đoạn bán hàng, khi những căn còn lại thường là những căn kém hấp dẫn nhất về tầng, hướng hoặc diện tích."
+   },
+   {
+    "type": "h2",
+    "text": "Những sai lầm khi đo tuổi hàng tồn"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tính tuổi từ ngày tạo sản phẩm trong hệ thống thay vì ngày mở bán.",
+     "Tính cả thời gian khóa và thời gian chưa mở bán vào tuổi.",
+     "Reset tuổi mỗi khi căn được giữ chỗ rồi hủy, làm hàng khó bán trông như hàng mới.",
+     "Chỉ nhìn số căn mà không nhìn giá trị, trong khi hàng tồn lâu thường là các căn giá trị lớn.",
+     "Giảm giá đồng loạt thay vì xử lý theo nguyên nhân của từng nhóm hàng."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ phân tích tuổi hàng tồn ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mỗi sản phẩm có trạng thái bán và lịch sử chuyển trạng thái có thời điểm, làm cơ sở xác định ngày mở bán, thời gian bị khóa và các lần quay lại rổ hàng.",
+     "Trạng thái sản phẩm được quản lý đa chiều (bán hàng, pháp lý, xây dựng, bàn giao), nên lọc được hàng tồn có vướng mắc pháp lý.",
+     "Giỏ hàng phân cho đại lý được ghi theo hợp đồng phân phối, cho biết căn tồn lâu đang nằm trong giỏ của ai.",
+     "Report Studio dựng bảng tuổi hàng tồn theo nhóm từ bộ dữ liệu kho căn; bảng giá có phiên bản giúp đối chiếu hàng tồn trước và sau mỗi lần điều chỉnh giá."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Tuổi hàng tồn khác tuổi nợ phải thu ở điểm nào?",
+    "a": "Tuổi hàng tồn đo thời gian một sản phẩm còn trống kể từ khi mở bán; tuổi nợ đo thời gian một khoản phải thu quá hạn. Cách chia nhóm tương tự nhưng hành động khác nhau."
+   },
+   {
+    "q": "Có nên tính lại tuổi khi căn được giữ chỗ rồi hủy?",
+    "a": "Không nên reset hoàn toàn. Giữ ngày mở bán lần đầu, tạm dừng đếm khi căn đang trong giao dịch và theo dõi thêm số lần căn quay lại rổ hàng."
+   },
+   {
+    "q": "Ngưỡng nhóm tuổi nên đặt thế nào?",
+    "a": "Do giám đốc kinh doanh quyết định theo loại sản phẩm và ghi thành quy tắc. Căn hộ đô thị và biệt thự nghỉ dưỡng thường cần ngưỡng khác nhau."
+   },
+   {
+    "q": "Hàng tồn lâu có nên giảm giá ngay?",
+    "a": "Không nhất thiết. Hãy tìm nguyên nhân trước: sản phẩm, giá, pháp lý, phân phối hay dữ liệu. Giảm giá chỉ hiệu quả khi nguyên nhân là giá."
+   }
+  ]
+ },
+ "en": {
+  "slug": "real-estate-inventory-aging-analysis",
+  "title": "Real estate inventory aging: find the units that are not moving",
+  "description": "Inventory aging counts the days a unit has been on offer without a signed contract: how to calculate it, set age buckets, find root causes and act on each.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Inventory reports usually say how many units are available. But 200 available units could be 200 units released last week or 200 units on offer for more than a year with no takers. The two need different actions, and the metric that separates them is inventory aging."
+   },
+   {
+    "type": "p",
+    "text": "Inventory aging is to stock what receivables aging is to debt: instead of a total, you see how long each part has been sitting. The longer a unit sits, the higher the opportunity cost, the pressure on cash flow and the risk of a price cut."
+   },
+   {
+    "type": "h2",
+    "text": "Definition and calculation"
+   },
+   {
+    "type": "p",
+    "text": "A unit’s age is the number of days from when it became available for sale to the report date. Only available units have an age; signed units do not."
+   },
+   {
+    "type": "p",
+    "text": "Agree three conventions first:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Start date: first release or the latest return to available? If a unit is held and the hold is cancelled, should the clock restart? A common approach keeps the first release date for the core metric and tracks “times returned to stock” as a separate signal.",
+     "Locked time: if a unit was locked for three months for a design change, does that count? Exclude it – the sales team could not offer it.",
+     "Units on hold or deposited: pause the clock while a deal is in progress and resume it if the deal is cancelled."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "From unit ages you get the average age of the stock and the share of stock in each age bucket. Like every stock metric it is a point-in-time figure and does not add up across months."
+   },
+   {
+    "type": "h2",
+    "text": "Age buckets and actions"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "aging-buckets",
+     "kind": "matrix",
+     "title": "Inventory age buckets and suggested actions",
+     "caption": "Thresholds are examples only; each company sets them per product type and records them as a shared rule.",
+     "alt": "Table of four inventory age buckets from under 90 days to over 365 days, each with the signal to read and a suggested action such as monitoring, root-cause review, policy change and product review.",
+     "note": "Example thresholds, configured by each company",
+     "columns": [
+      "Signal",
+      "Suggested action"
+     ],
+     "rows": [
+      {
+       "label": "Under 90 days",
+       "cells": [
+        "Normal after release",
+        "Track sales speed"
+       ]
+      },
+      {
+       "label": "91–180 days",
+       "cells": [
+        "Starting to slow",
+        "Review causes by group"
+       ]
+      },
+      {
+       "label": "181–365 days",
+       "cells": [
+        "Hard to sell",
+        "Adjust price, policy, channel"
+       ]
+      },
+      {
+       "label": "Over 365 days",
+       "cells": [
+        "Long-standing stock",
+        "Review product and legal"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "The sales director sets the bucket thresholds and records them as a rule rather than choosing them per report. Sensible thresholds depend on product: urban apartments usually turn over faster than villas or resort land, so different product types may need different buckets."
+   },
+   {
+    "type": "h2",
+    "text": "Finding why units sit"
+   },
+   {
+    "type": "p",
+    "text": "Once the slow group is isolated, look for what it has in common. Causes usually fall into five groups:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Product: floors too low or too high, hot orientation, blocked view, size out of line with demand.",
+     "Price: floor and view premiums higher than the value buyers perceive.",
+     "Legal: units in an area not yet eligible for sale or with document issues, so sales staff avoid them.",
+     "Distribution: units sitting in the allocation of an inactive agency, so nobody actually offers them.",
+     "Information: wrong inventory data (area, orientation, images) misleads buyers."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Filtering aged stock by unit type, floor, orientation and holding agency quickly shows which cause dominates."
+   },
+   {
+    "type": "h3",
+    "text": "A monthly aged-stock review"
+   },
+   {
+    "type": "p",
+    "text": "Hold a short monthly review with sales, pricing and legal, focused only on the two oldest buckets. For each group of units, record the agreed cause, a specific action, an owner and a deadline; next month, check whether those units have moved. This turns the aging report from a table into a to-do list and stops the situation where everyone knows which units are hard to sell but nobody owns the fix."
+   },
+   {
+    "type": "h2",
+    "text": "Inventory aging in management reporting"
+   },
+   {
+    "type": "p",
+    "text": "Executives do not need unit lists. Three numbers usually suffice: the share of available value in the oldest bucket, average age per project, and the trend of both over the months. If the oldest share keeps rising, the project is accumulating hard-to-sell units – a sign to revisit pricing or product before the next release."
+   },
+   {
+    "type": "p",
+    "text": "Show aging next to absorption: high absorption with growing aged stock means the project is selling the “easy” units and leaving the “hard” ones, which is common at the end of each sales phase."
+   },
+   {
+    "type": "h2",
+    "text": "Mistakes when measuring inventory age"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Counting from the date the unit was created in the system instead of its release date.",
+     "Including locked and pre-release time.",
+     "Resetting age every time a hold is cancelled, making hard-to-sell units look new.",
+     "Looking at unit counts but not value, although aged stock is often the large-ticket units.",
+     "Cutting prices across the board instead of addressing each group’s cause."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports inventory aging"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Each unit has a sales status and a timestamped status history, the basis for release dates, locked periods and returns to stock.",
+     "Units carry multi-dimensional status (sales, legal, construction, handover), so aged stock with legal issues can be filtered out.",
+     "Agency allocations are recorded under distribution contracts, showing whose allocation an aged unit sits in.",
+     "Report Studio builds age-bucket tables from the inventory dataset; versioned price lists let you compare aged stock before and after each price change."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How is inventory aging different from receivables aging?",
+    "a": "Inventory aging measures how long a unit has been available since release; receivables aging measures how long an amount has been overdue. The buckets look similar but the actions differ."
+   },
+   {
+    "q": "Should age restart when a hold is cancelled?",
+    "a": "Not fully. Keep the first release date, pause counting while a deal is in progress and track how often the unit returns to stock."
+   },
+   {
+    "q": "How should age buckets be set?",
+    "a": "By the sales director, per product type, written down as a rule. Urban apartments and resort villas usually need different thresholds."
+   },
+   {
+    "q": "Should aged units be discounted straight away?",
+    "a": "Not necessarily. Find the cause first – product, price, legal, distribution or data. Discounts only help when price is the cause."
+   }
+  ]
+ }
+}

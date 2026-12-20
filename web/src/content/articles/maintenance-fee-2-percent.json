@@ -1,0 +1,384 @@
+{
+  "key": "maintenance-fee-2-percent",
+  "published": "2026-08-06",
+  "topic": "real-estate-management",
+  "cover": "receivables",
+  "modules": [
+    "finance",
+    "pricing",
+    "handover"
+  ],
+  "related": [
+    "collection-by-installment",
+    "handover-planning",
+    "vat-on-real-estate-sales"
+  ],
+  "vi": {
+    "slug": "kinh-phi-bao-tri-2-phan-tram-chung-cu",
+    "title": "Kinh phí bảo trì 2% chung cư: thu, giữ và bàn giao minh bạch",
+    "description": "Quản lý kinh phí bảo trì 2% chung cư: dòng riêng trên bảng giá, đợt thu riêng, tài khoản riêng, sổ chi tiết theo căn và bàn giao cho ban quản trị.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Kinh phí bảo trì phần sở hữu chung nhà chung cư, thường gọi là “phí bảo trì 2%”, là khoản tiền mà mọi người mua căn hộ đều biết nhưng ít ai theo dõi được đến nơi đến chốn. Đây cũng là một trong những nguồn tranh chấp kéo dài giữa chủ đầu tư và cư dân: số tiền đã thu bao nhiêu, đang gửi ở đâu, lãi phát sinh thế nào, khi nào và bàn giao bao nhiêu cho ban quản trị nhà chung cư."
+      },
+      {
+        "type": "p",
+        "text": "Điểm đặc biệt của khoản tiền này là nó không phải doanh thu của chủ đầu tư. Chủ đầu tư thu hộ, giữ hộ và có nghĩa vụ bàn giao. Vì vậy, cách quản lý phải khác hẳn tiền bán hàng: tách riêng từ bảng giá đến tài khoản ngân hàng và sổ sách. Bài viết trình bày cách tổ chức vận hành để khoản tiền này luôn minh bạch. Nội dung mang tính tham khảo; căn cứ cụ thể cần được pháp chế xác nhận theo Luật Nhà ở 2023 và văn bản hướng dẫn."
+      },
+      {
+        "type": "h2",
+        "text": "Căn cứ pháp lý cơ bản"
+      },
+      {
+        "type": "p",
+        "text": "Luật Nhà ở quy định kinh phí bảo trì phần sở hữu chung của nhà chung cư là 2% giá trị căn hộ hoặc phần diện tích khác mà chủ đầu tư bán, cho thuê mua. Khoản này được tính vào tiền bán và được ghi rõ trong hợp đồng mua bán. Với phần diện tích chủ đầu tư giữ lại không bán, chủ đầu tư cũng có nghĩa vụ đóng kinh phí bảo trì tương ứng."
+      },
+      {
+        "type": "p",
+        "text": "Chủ đầu tư phải gửi kinh phí bảo trì vào tài khoản mở tại tổ chức tín dụng theo quy định và chuyển giao cho ban quản trị nhà chung cư sau khi ban quản trị được thành lập. Cơ sở tính 2% (giá trị trước thuế hay sau thuế, có gồm giá trị đất hay không), thời điểm thu và thời hạn bàn giao cần được đối chiếu với văn bản hướng dẫn hiện hành và thể hiện thống nhất trong mẫu hợp đồng."
+      },
+      {
+        "type": "h2",
+        "text": "Thể hiện trên bảng giá và hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Kinh phí bảo trì nên là một dòng riêng trên bảng giá, tính bằng quy tắc thống nhất trên cơ sở đã được pháp chế xác nhận, không cộng gộp vào giá bán. Báo giá, hợp đồng và lịch thanh toán đều phải thể hiện dòng này riêng biệt. Khi giá bán thay đổi do chiết khấu hoặc phụ lục, khoản kinh phí bảo trì cũng phải được tính lại theo đúng quy tắc, và tính lại một cách tự động thay vì để nhân viên nhớ."
+      },
+      {
+        "type": "h2",
+        "text": "Đợt thu và phân bổ tiền riêng"
+      },
+      {
+        "type": "p",
+        "text": "Trong thực tế, kinh phí bảo trì thường được thu ở một đợt riêng, phổ biến là đợt gắn với bàn giao. Điểm cần kiểm soát là phân bổ phiếu thu. Nếu khách chuyển một khoản tiền gộp cho cả đợt thanh toán giá bán và kinh phí bảo trì, thứ tự phân bổ phải được quy định rõ: tiền vào khoản nào trước, có cho phép thiếu kinh phí bảo trì mà vẫn bàn giao hay không."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "maintenance-flow",
+          "kind": "flow",
+          "title": "Dòng đi của kinh phí bảo trì 2%",
+          "caption": "Kinh phí bảo trì đi trên một đường riêng từ bảng giá đến tài khoản ngân hàng và được bàn giao cho ban quản trị kèm danh sách chi tiết theo căn.",
+          "alt": "Lưu đồ năm bước: dòng riêng trên bảng giá, đợt thu riêng trong lịch thanh toán, phiếu thu được phân bổ đúng khoản, gửi tài khoản riêng tại tổ chức tín dụng, bàn giao cho ban quản trị kèm sổ chi tiết.",
+          "steps": [
+            {
+              "label": "Dòng riêng trên bảng giá",
+              "detail": "Tính theo quy tắc"
+            },
+            {
+              "label": "Đợt thu riêng",
+              "detail": "Thường gắn với bàn giao"
+            },
+            {
+              "label": "Phân bổ đúng khoản",
+              "detail": "Theo thứ tự quy định"
+            },
+            {
+              "label": "Tài khoản riêng",
+              "detail": "Tại tổ chức tín dụng"
+            },
+            {
+              "label": "Bàn giao cho BQT",
+              "detail": "Kèm sổ chi tiết theo căn"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "Điều kiện tài chính để bàn giao căn nên nêu rõ kinh phí bảo trì đã thu đủ hay chưa. Nhiều tranh chấp phát sinh vì căn đã bàn giao trong khi kinh phí bảo trì chưa thu, và sau đó rất khó thu lại."
+      },
+      {
+        "type": "h2",
+        "text": "Sổ chi tiết theo căn"
+      },
+      {
+        "type": "p",
+        "text": "Sổ chi tiết kinh phí bảo trì theo từng căn là tài liệu quan trọng nhất khi bàn giao cho ban quản trị. Mỗi dòng nên có: mã căn, chủ sở hữu, giá trị làm cơ sở tính, số kinh phí phải thu, số đã thu, ngày thu, chứng từ. Với căn chủ đầu tư giữ lại, sổ ghi phần chủ đầu tư đóng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "maintenance-ledger",
+          "kind": "matrix",
+          "title": "Ví dụ tổng hợp kinh phí bảo trì theo tòa",
+          "caption": "Ví dụ giả định. Tổng hợp theo tòa giúp đối chiếu với số dư tài khoản riêng và chuẩn bị hồ sơ bàn giao cho ban quản trị.",
+          "alt": "Bảng ví dụ giả định hai tòa và phần chủ đầu tư giữ lại, với số phải thu, đã thu và còn phải thu kinh phí bảo trì.",
+          "corner": "Phạm vi",
+          "columns": [
+            "Phải thu",
+            "Đã thu",
+            "Còn phải thu"
+          ],
+          "rows": [
+            {
+              "label": "Tòa A",
+              "cells": [
+                "18,4 tỷ",
+                "17,9 tỷ",
+                "0,5 tỷ"
+              ]
+            },
+            {
+              "label": "Tòa B",
+              "cells": [
+                "16,2 tỷ",
+                "15,1 tỷ",
+                "1,1 tỷ"
+              ]
+            },
+            {
+              "label": "Phần CĐT giữ lại",
+              "cells": [
+                "1,3 tỷ",
+                "1,3 tỷ",
+                "0"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Hằng tháng, kế toán nên đối chiếu tổng sổ chi tiết với số dư tài khoản riêng, có tính lãi tiền gửi phát sinh. Chênh lệch nào cũng cần giải thích ngay, không để dồn đến thời điểm bàn giao."
+      },
+      {
+        "type": "h2",
+        "text": "Bàn giao cho ban quản trị"
+      },
+      {
+        "type": "p",
+        "text": "Khi ban quản trị nhà chung cư được thành lập, chủ đầu tư chuẩn bị hồ sơ bàn giao gồm sổ chi tiết theo căn, sao kê tài khoản, chứng từ thu và biên bản đối chiếu. Một bộ hồ sơ rõ ràng giúp rút ngắn thời gian bàn giao và giảm nguy cơ tranh chấp. Các khoản chủ đầu tư đã chi bảo trì trước khi bàn giao (nếu có, theo đúng quy định) cần có chứng từ và được trình bày riêng."
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Gộp kinh phí bảo trì vào giá bán trên bảng giá gửi khách, khiến khách hiểu nhầm.",
+          "Thu kinh phí bảo trì vào tài khoản thu tiền bán hàng, rồi chuyển sang tài khoản riêng muộn.",
+          "Không tính lại kinh phí bảo trì khi giá bán thay đổi qua phụ lục.",
+          "Không theo dõi phần kinh phí của diện tích chủ đầu tư giữ lại."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ quản lý kinh phí bảo trì như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, bảng giá có phiên bản tính kinh phí bảo trì như một thành phần riêng theo quy tắc doanh nghiệp khai báo và phê duyệt; LandCore không cài sẵn tỷ lệ hay cơ sở tính pháp lý. Mẫu lịch thanh toán cho phép đặt đợt thu riêng, phiếu thu được phân bổ theo quy tắc thứ tự phân bổ do doanh nghiệp cấu hình, do một người ghi và người thứ hai xác nhận. Điều kiện tài chính để bàn giao được kiểm tra theo quy tắc cấu hình, với kiểm tra điều kiện bốn mắt. Sổ quỹ và tài khoản ngân hàng cho phép theo dõi tài khoản riêng và nhập sao kê để đối chiếu; Report Studio với bộ dữ liệu đợt thanh toán và phiếu thu hỗ trợ lập sổ chi tiết theo căn. LandCore không cung cấp chức năng quản lý vận hành tòa nhà sau bàn giao."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Kinh phí bảo trì 2% có phải doanh thu của chủ đầu tư không?",
+        "a": "Không. Đây là khoản chủ đầu tư thu và giữ để bàn giao cho ban quản trị nhà chung cư theo Luật Nhà ở, nên cần tách riêng trên bảng giá, tài khoản và sổ sách."
+      },
+      {
+        "q": "Có nên bàn giao căn khi khách chưa nộp đủ kinh phí bảo trì không?",
+        "a": "Nên quy định rõ trong điều kiện tài chính để bàn giao. Bàn giao khi chưa thu đủ thường dẫn tới khó thu lại và phát sinh tranh chấp khi chuyển giao cho ban quản trị."
+      },
+      {
+        "q": "Căn chủ đầu tư giữ lại có phải đóng kinh phí bảo trì không?",
+        "a": "Có. Với phần diện tích chủ đầu tư giữ lại không bán, chủ đầu tư có nghĩa vụ đóng kinh phí bảo trì tương ứng; pháp chế nên xác nhận cơ sở tính."
+      },
+      {
+        "q": "Khi giá bán thay đổi qua phụ lục thì sao?",
+        "a": "Kinh phí bảo trì cần được tính lại theo cùng quy tắc trên giá trị mới và thể hiện trong phụ lục, lịch thanh toán."
+      }
+    ]
+  },
+  "en": {
+    "slug": "apartment-maintenance-fund-2-percent",
+    "title": "The 2% Apartment Maintenance Fund: Collect, Hold, Hand Over",
+    "description": "Managing the 2% apartment maintenance fund: a separate price line, its own installment and account, a per-unit ledger and handover to the owners' board.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "The maintenance fund for common areas of apartment buildings, usually called the \"2% maintenance fee\", is something every apartment buyer knows about but few can trace end to end. It is also a long-running source of disputes between developers and residents: how much was collected, where it is held, what interest it earned and when, and how much was handed over to the owners' board."
+      },
+      {
+        "type": "p",
+        "text": "The defining feature of this money is that it is not the developer's revenue. The developer collects and holds it on behalf of owners and must hand it over. It therefore needs different handling from sales proceeds: separated from the price list through to the bank account and the books. This article sets out how to organise operations so the fund stays transparent. It is for reference; the specific basis should be confirmed by legal under the 2023 Law on Housing and its guidance."
+      },
+      {
+        "type": "h2",
+        "text": "The basic legal frame"
+      },
+      {
+        "type": "p",
+        "text": "The Law on Housing sets the maintenance fund for common areas of apartment buildings at 2% of the value of the apartment or other area sold or lease-purchased by the developer. It is included in the amount the buyer pays and stated clearly in the sale contract. For areas the developer keeps rather than sells, the developer must also pay the corresponding contribution."
+      },
+      {
+        "type": "p",
+        "text": "The developer must deposit the fund in an account at a credit institution as required and transfer it to the owners' board once the board is formed. The basis for the 2% (pre-tax or post-tax value, with or without land value), the collection point and the handover deadline should be checked against current guidance and applied consistently in the contract template."
+      },
+      {
+        "type": "h2",
+        "text": "Presenting it on the price list and contract"
+      },
+      {
+        "type": "p",
+        "text": "The maintenance fund should be a separate line on the price list, calculated by one rule on the basis confirmed by legal, never merged into the sale price. Quotations, contracts and payment schedules should all show it separately. When the price changes through a discount or addendum, the fund must be recalculated by the same rule, automatically rather than from memory."
+      },
+      {
+        "type": "h2",
+        "text": "Its own installment and allocation"
+      },
+      {
+        "type": "p",
+        "text": "In practice the fund is usually collected in a separate installment, often tied to handover. The point to control is receipt allocation. If a buyer transfers one amount covering both a price installment and the maintenance fund, the allocation order must be defined: which item is paid first, and whether handover can proceed with the fund unpaid."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "maintenance-flow",
+          "kind": "flow",
+          "title": "How the 2% maintenance fund flows",
+          "caption": "The fund follows its own path from the price list to a dedicated bank account and is handed to the owners' board with a per-unit ledger.",
+          "alt": "Five-step flow: separate price list line, separate installment in the payment schedule, receipts allocated to the right item, dedicated account at a credit institution, handover to the owners' board with a detailed ledger.",
+          "steps": [
+            {
+              "label": "Separate price line",
+              "detail": "Calculated by rule"
+            },
+            {
+              "label": "Own installment",
+              "detail": "Often at handover"
+            },
+            {
+              "label": "Correct allocation",
+              "detail": "In the defined order"
+            },
+            {
+              "label": "Dedicated account",
+              "detail": "At a credit institution"
+            },
+            {
+              "label": "Hand over to board",
+              "detail": "With a per-unit ledger"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "The financial conditions for handing over a unit should state whether the maintenance fund has been paid in full. Many disputes start because a unit was handed over with the fund unpaid, and it is hard to collect afterwards."
+      },
+      {
+        "type": "h2",
+        "text": "A per-unit ledger"
+      },
+      {
+        "type": "p",
+        "text": "The per-unit maintenance fund ledger is the most important document at handover to the owners' board. Each line should show unit code, owner, value used as the basis, amount due, amount collected, date and evidence. For units the developer keeps, the ledger shows the developer's contribution."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "maintenance-ledger",
+          "kind": "matrix",
+          "title": "Example maintenance fund summary by building",
+          "caption": "Hypothetical example. A summary by building helps reconcile with the dedicated account balance and prepare the handover file for the owners' board.",
+          "alt": "Hypothetical table of two buildings and the developer-retained area, with maintenance fund due, collected and outstanding.",
+          "corner": "Scope",
+          "columns": [
+            "Due",
+            "Collected",
+            "Outstanding"
+          ],
+          "rows": [
+            {
+              "label": "Building A",
+              "cells": [
+                "VND 18.4bn",
+                "VND 17.9bn",
+                "VND 0.5bn"
+              ]
+            },
+            {
+              "label": "Building B",
+              "cells": [
+                "VND 16.2bn",
+                "VND 15.1bn",
+                "VND 1.1bn"
+              ]
+            },
+            {
+              "label": "Developer-retained",
+              "cells": [
+                "VND 1.3bn",
+                "VND 1.3bn",
+                "0"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Each month, accounting should reconcile the ledger total with the dedicated account balance, including deposit interest. Any difference should be explained straight away rather than left until handover."
+      },
+      {
+        "type": "h2",
+        "text": "Handing over to the owners' board"
+      },
+      {
+        "type": "p",
+        "text": "When the owners' board is formed, the developer prepares a handover file with the per-unit ledger, bank statements, receipts and a reconciliation record. A clear file shortens the handover and reduces dispute risk. Any maintenance spending by the developer before handover (where permitted) needs supporting documents and should be shown separately."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Merging the fund into the sale price on buyer price lists, causing confusion.",
+          "Collecting the fund into the sales collection account and moving it late.",
+          "Not recalculating the fund when the price changes through an addendum.",
+          "Not tracking the contribution for developer-retained areas."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore helps manage the maintenance fund"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, versioned price lists calculate the maintenance fund as a separate component under rules the company declares and approves; LandCore ships no preset legal rates or bases. Payment schedule templates allow a separate installment, and receipts are allocated using the allocation order rule the company configures, recorded by one person and confirmed by a second. Financial conditions for handover are checked against configured rules, with four-eyes eligibility checks. Cash books and bank accounts let you track the dedicated account and import statements for reconciliation; Report Studio's installment and receipt datasets support the per-unit ledger. LandCore does not provide building management after handover."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is the 2% maintenance fund the developer's revenue?",
+        "a": "No. The developer collects and holds it for handover to the owners' board under the Law on Housing, so it should be separated on the price list, bank account and books."
+      },
+      {
+        "q": "Should a unit be handed over before the fund is paid?",
+        "a": "Define this in the financial conditions for handover. Handing over unpaid units often makes the fund hard to collect and causes disputes at transfer to the board."
+      },
+      {
+        "q": "Does the developer pay the fund for units it keeps?",
+        "a": "Yes. For areas the developer retains, it must pay the corresponding contribution; have legal confirm the basis."
+      },
+      {
+        "q": "What happens when the price changes through an addendum?",
+        "a": "Recalculate the fund on the new value by the same rule and show it in the addendum and payment schedule."
+      }
+    ]
+  }
+}

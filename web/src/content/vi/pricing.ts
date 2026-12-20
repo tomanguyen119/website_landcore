@@ -94,6 +94,7 @@ export const pricing = {
   tableEyebrow: 'So sánh',
   tableTitle: 'Phân hệ theo từng gói',
   tableLead: 'Bảng tham khảo dựa trên các phân hệ thực có của LandCore. Cách đóng gói cuối cùng được chốt trong báo giá theo nhu cầu của doanh nghiệp.',
+  tablePick: 'Xem phân hệ của gói',
   tableModule: 'Phân hệ',
   cells: { yes: 'Bao gồm', option: 'Tùy chọn', no: 'Không gồm' } as Record<Cell, string>,
   tableGroups: [
@@ -145,19 +146,19 @@ export const pricing = {
       metaTitle: 'Liên hệ LandCore – trao đổi với chuyên gia', metaDescription: 'Liên hệ đội ngũ LandCore để trao đổi về nền tảng quản trị doanh nghiệp bất động sản: dự án, giỏ hàng, bán hàng, hợp đồng, tài chính và AI.',
       eyebrow: 'Liên hệ', title: 'Trao đổi với chuyên gia LandCore',
       lead: 'Cho chúng tôi biết về doanh nghiệp và nhu cầu của bạn. Chuyên viên LandCore sẽ liên hệ để tìm hiểu và đề xuất hướng triển khai phù hợp.',
-      submit: 'GỬI YÊU CẦU', aside: ['Trao đổi về quy trình hiện tại và điểm nghẽn', 'Đề xuất phân hệ và lộ trình triển khai', 'Không ràng buộc, không chia sẻ thông tin cho bên thứ ba'],
+      submit: 'Gửi yêu cầu', aside: ['Trao đổi về quy trình hiện tại và điểm nghẽn', 'Đề xuất phân hệ và lộ trình triển khai', 'Không ràng buộc, không chia sẻ thông tin cho bên thứ ba'],
     },
     demo: {
       metaTitle: 'Đặt lịch Demo LandCore', metaDescription: 'Đặt lịch demo LandCore: xem quy trình dự án, giỏ hàng, giữ chỗ, hợp đồng, thu tiền, báo cáo và AI trên hệ thống thật với dữ liệu demo.',
       eyebrow: 'Đặt lịch Demo', title: 'Xem LandCore vận hành trên hệ thống thật',
       lead: 'Buổi demo trực tuyến tập trung vào các phân hệ bạn chọn, trình diễn trên hệ thống LandCore với dữ liệu demo.',
-      submit: 'ĐẶT LỊCH DEMO', aside: ['Demo theo đúng phân hệ doanh nghiệp quan tâm', 'Hỏi đáp trực tiếp với chuyên viên sản phẩm', 'Gợi ý lộ trình triển khai sau buổi demo'],
+      submit: 'Đặt lịch Demo', aside: ['Demo theo đúng phân hệ doanh nghiệp quan tâm', 'Hỏi đáp trực tiếp với chuyên viên sản phẩm', 'Gợi ý lộ trình triển khai sau buổi demo'],
     },
     quote: {
       metaTitle: 'Nhận báo giá LandCore theo nhu cầu', metaDescription: 'Gửi yêu cầu báo giá LandCore: chọn gói Starter, Business, Professional, Enterprise hoặc On-Premise; chuyên viên LandCore liên hệ làm rõ phạm vi trước khi gửi báo giá.',
       eyebrow: 'Nhận báo giá', title: 'Nhận báo giá theo nhu cầu',
       lead: 'Chia sẻ quy mô, số dự án, phân hệ và hình thức triển khai mong muốn. Báo giá được tách bạch theo từng hạng mục.',
-      submit: 'GỬI YÊU CẦU BÁO GIÁ', aside: ['Báo giá theo người dùng, dự án, phân hệ', 'Tách bạch triển khai, tích hợp, AI, hỗ trợ', 'Demo trên hệ thống thật trước khi quyết định'],
+      submit: 'Gửi yêu cầu báo giá', aside: ['Báo giá theo người dùng, dự án, phân hệ', 'Tách bạch triển khai, tích hợp, AI, hỗ trợ', 'Demo trên hệ thống thật trước khi quyết định'],
     },
   } as Record<'contact' | 'demo' | 'quote', LeadPageText>,
 };

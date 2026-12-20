@@ -1,0 +1,411 @@
+{
+  "key": "bank-reconciliation-collections",
+  "published": "2026-11-12",
+  "topic": "real-estate-management",
+  "cover": "cash",
+  "modules": [
+    "finance",
+    "accounting"
+  ],
+  "related": [
+    "receipt-confirmation-four-eyes",
+    "guide-month-end-collection-close",
+    "collection-by-installment"
+  ],
+  "vi": {
+    "slug": "doi-chieu-sao-ke-ngan-hang-tien-thu-khach-hang",
+    "title": "Đối chiếu sao kê ngân hàng với tiền thu của khách mua nhà",
+    "description": "Đối chiếu sao kê ngân hàng với phiếu thu cho chủ đầu tư: quy ước nội dung chuyển khoản, nhập sao kê, khớp có xác nhận, tiền chưa xác định và nhịp làm hằng ngày.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Mỗi ngày, tài khoản thu tiền của một dự án lớn có thể nhận hàng chục đến hàng trăm giao dịch: khách nộp đợt thanh toán, ngân hàng giải ngân khoản vay của khách, đại lý chuyển hộ, khách chuyển nhầm. Với mỗi dòng trên sao kê, bộ phận thu tiền phải trả lời: tiền này của ai, cho căn nào, đợt nào, đã có phiếu thu chưa. Khi việc này làm bằng mắt trên bảng tính, những dòng khó bị để lại “xử lý sau”, và cuối tháng là một danh sách dài các khoản tiền chưa xác định."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết tập trung vào đối chiếu ngân hàng trong thu tiền: cách giúp mỗi dòng sao kê tìm được phiếu thu của nó nhanh và chính xác, và cách quản lý những dòng chưa tìm được."
+      },
+      {
+        "type": "h2",
+        "text": "Bắt đầu từ nội dung chuyển khoản"
+      },
+      {
+        "type": "p",
+        "text": "Đối chiếu dễ hay khó được quyết định từ trước khi tiền về: khách ghi gì trong nội dung chuyển khoản. Một quy ước rõ ràng, in trên mọi phiếu báo thanh toán, giúp phần lớn giao dịch tự khớp:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mã giao dịch hoặc mã hợp đồng là thông tin bắt buộc, đặt ở đầu nội dung.",
+          "Mã căn và họ tên người mua là thông tin bổ sung.",
+          "Mỗi lần chuyển khoản chỉ cho một giao dịch; nộp cho nhiều căn thì chuyển nhiều lần hoặc báo trước."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Phiếu báo nên in sẵn chuỗi nội dung chuyển khoản cho từng khách để khách sao chép, thay vì để khách tự soạn."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình đối chiếu hằng ngày"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "bank-rec-flow",
+          "kind": "flow",
+          "title": "Đối chiếu sao kê với phiếu thu mỗi ngày",
+          "caption": "Hệ thống gợi ý, con người xác nhận; dòng chưa xác định vào hàng chờ có hạn xử lý thay vì bị để lại cuối tháng.",
+          "alt": "Lưu đồ sáu bước: tải sao kê, loại dòng trùng, gợi ý chứng từ khớp, người dùng xác nhận hoặc chọn chứng từ khác, dòng chưa khớp vào hàng chờ tra cứu, phiếu thu mới được lập và xác nhận.",
+          "steps": [
+            {
+              "label": "Tải sao kê",
+              "detail": "Tệp từ ngân hàng"
+            },
+            {
+              "label": "Loại dòng trùng",
+              "detail": "Không nhập hai lần"
+            },
+            {
+              "label": "Gợi ý khớp",
+              "detail": "Theo số tiền, nội dung, ngày"
+            },
+            {
+              "label": "Xác nhận khớp",
+              "detail": "Hoặc chọn chứng từ khác"
+            },
+            {
+              "label": "Hàng chờ",
+              "detail": "Tiền chưa xác định"
+            },
+            {
+              "label": "Lập phiếu thu",
+              "detail": "Người thứ hai xác nhận"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Nhập sao kê và loại trùng"
+      },
+      {
+        "type": "p",
+        "text": "Sao kê được tải từ ngân hàng và nhập vào hệ thống theo từng tài khoản. Vì sao kê các ngày thường chồng lấn nhau, hệ thống cần nhận diện dòng đã nhập để không ghi hai lần, dựa trên tổ hợp ngày, số tiền, nội dung và số tham chiếu."
+      },
+      {
+        "type": "h3",
+        "text": "Gợi ý và xác nhận khớp"
+      },
+      {
+        "type": "p",
+        "text": "Với mỗi dòng, hệ thống gợi ý chứng từ có khả năng khớp dựa trên số tiền, mã trong nội dung và ngày. Người đối chiếu xác nhận gợi ý, chọn chứng từ khác, hoặc bỏ qua dòng không liên quan như phí ngân hàng. Hủy một lần khớp đã xác nhận phải có lý do. Nguyên tắc quan trọng: máy gợi ý, người quyết định; khớp tự động không xác nhận dễ biến một lỗi nhỏ thành sai lệch công nợ."
+      },
+      {
+        "type": "h3",
+        "text": "Hai chiều của đối chiếu"
+      },
+      {
+        "type": "p",
+        "text": "Đối chiếu có hai chiều cần theo dõi. Chiều thứ nhất: dòng sao kê chưa có phiếu thu, tức tiền đã về nhưng chưa ghi nhận. Chiều thứ hai: phiếu thu đã lập nhưng chưa thấy trên sao kê, tức có thể ghi nhận nhầm, ghi nhận trước khi tiền về, hoặc tiền vào tài khoản khác. Chiều thứ hai thường bị bỏ qua nhưng lại là nơi phát hiện những phiếu thu không có thật."
+      },
+      {
+        "type": "h3",
+        "text": "Ai được đối chiếu"
+      },
+      {
+        "type": "p",
+        "text": "Người đối chiếu sao kê nên thuộc bộ phận tài chính, độc lập với đội kinh doanh, và không phải người đã lập phiếu thu cần khớp. Quyền tải sao kê và quyền hủy khớp nên được giới hạn cho một nhóm nhỏ, mọi thao tác được ghi nhật ký. Sao kê là bằng chứng gốc về tiền; nếu người có lợi ích từ giao dịch có thể chạm vào khâu này, mọi kiểm soát phía sau đều yếu đi."
+      },
+      {
+        "type": "h2",
+        "text": "Tiền chưa xác định: hàng chờ có hạn"
+      },
+      {
+        "type": "p",
+        "text": "Dù quy ước tốt đến đâu vẫn sẽ có những khoản không xác định được ngay: khách ghi sai mã, người thân nộp hộ, ngân hàng cắt ngắn nội dung. Những khoản này cần một hàng chờ riêng với người phụ trách và hạn tra cứu. Cách tra cứu thường dùng: tìm theo số tiền khớp với đợt đến hạn, theo tên người chuyển trong danh sách khách và đồng sở hữu, liên hệ ngân hàng lấy thêm thông tin."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "unidentified-aging",
+          "kind": "bars",
+          "title": "Ví dụ tuổi của các khoản tiền chưa xác định",
+          "caption": "Số liệu minh họa, không phải dữ liệu thực. Mục tiêu là hàng chờ luôn nhỏ và không có khoản nằm quá lâu; khoản lâu ngày cần leo thang.",
+          "alt": "Biểu đồ cột minh họa số khoản tiền chưa xác định theo tuổi: dưới 3 ngày nhiều nhất, 3 đến 7 ngày, 8 đến 30 ngày, trên 30 ngày ít nhất.",
+          "unit": "khoản",
+          "note": "Ví dụ giả định",
+          "items": [
+            {
+              "label": "Dưới 3 ngày",
+              "value": 24,
+              "tone": "base"
+            },
+            {
+              "label": "3–7 ngày",
+              "value": 9
+            },
+            {
+              "label": "8–30 ngày",
+              "value": 4
+            },
+            {
+              "label": "Trên 30 ngày",
+              "value": 2,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Khoản nằm trong hàng chờ quá lâu ảnh hưởng tới khách: họ đã nộp nhưng vẫn bị nhắc nợ, thậm chí bị tính phạt. Vì vậy hàng chờ nên được rà hằng ngày và khoản quá hạn tra cứu cần leo thang lên trưởng bộ phận."
+      },
+      {
+        "type": "h2",
+        "text": "Các tình huống đặc biệt"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giải ngân từ ngân hàng cho vay: nội dung thường mang mã của ngân hàng, cần đối chiếu với danh sách khách vay và cam kết giải ngân.",
+          "Một lần chuyển cho nhiều căn: tách thành nhiều phiếu thu theo căn trước khi xác nhận.",
+          "Khách nộp thiếu do phí chuyển khoản bị trừ: quy định trước cách xử lý phần chênh nhỏ.",
+          "Tiền chuyển nhầm của người không phải khách: hoàn trả theo quy trình có duyệt, không bù trừ tùy ý."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Nhịp làm và chỉ số"
+      },
+      {
+        "type": "p",
+        "text": "Đối chiếu nên làm hằng ngày, không dồn cuối tuần hay cuối tháng. Ba chỉ số giúp quản lý: tỷ lệ dòng sao kê khớp trong ngày, số lượng và giá trị tiền chưa xác định theo tuổi, số phiếu thu chưa thấy trên sao kê sau một số ngày nhất định. Cuối tháng, số dư theo sổ quỹ và tài khoản ngân hàng phải giải thích được hoàn toàn bằng các khoản đang chờ."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ đối chiếu ngân hàng ra sao"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, sổ quỹ và tài khoản ngân hàng được quản lý theo pháp nhân; sao kê nhập từ tệp CSV hoặc XLSX do người dùng tải lên, dòng trùng cùng dấu vân tay được bỏ qua. Hệ thống gợi ý chứng từ khớp; người dùng xác nhận, chọn chứng từ khác, bỏ qua dòng, hoặc hủy khớp có lý do. LandCore chưa kết nối API ngân hàng. Phiếu thu chuyển khoản, tiền mặt, POS do một người ghi và người thứ hai, không phải người bán, xác nhận; phân bổ theo quy tắc đã duyệt. Phiếu báo thanh toán tạo từ mẫu Word có thể in sẵn nội dung chuyển khoản theo trường trộn."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên để hệ thống tự khớp sao kê với phiếu thu?",
+        "a": "Nên để hệ thống gợi ý, nhưng người đối chiếu xác nhận; khớp tự động không xác nhận dễ biến lỗi nhỏ thành sai lệch công nợ."
+      },
+      {
+        "q": "Tiền về nhưng không xác định được của ai thì làm gì?",
+        "a": "Đưa vào hàng chờ có người phụ trách và hạn tra cứu, rà hằng ngày, leo thang khoản quá hạn; không để dồn tới cuối tháng."
+      },
+      {
+        "q": "Vì sao phải theo dõi phiếu thu chưa thấy trên sao kê?",
+        "a": "Vì đó có thể là phiếu thu ghi nhầm, ghi trước khi tiền về hoặc tiền vào tài khoản khác; đây là nơi phát hiện phiếu thu không có thật."
+      }
+    ]
+  },
+  "en": {
+    "slug": "bank-reconciliation-buyer-collections",
+    "title": "Bank Reconciliation for Buyer Collections: A Daily Routine",
+    "description": "Bank reconciliation for developer collections: transfer references, statement import, confirmed matches, unidentified receipts and a daily rhythm.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Every day, a large project's collection account may receive dozens or hundreds of transactions: buyers paying installments, banks disbursing buyers' loans, agencies paying on someone's behalf, mistaken transfers. For each statement line, collections must answer: whose money is this, for which unit and installment, and is there a receipt yet? Done by eye in a spreadsheet, the hard lines are left \"for later\", and month-end brings a long list of unidentified money."
+      },
+      {
+        "type": "p",
+        "text": "This article focuses on bank reconciliation for collections: how to help each statement line find its receipt quickly and accurately, and how to manage the lines that cannot."
+      },
+      {
+        "type": "h2",
+        "text": "Start with the transfer reference"
+      },
+      {
+        "type": "p",
+        "text": "Whether reconciliation is easy is decided before the money arrives: by what the buyer writes in the transfer reference. A clear convention, printed on every payment notice, lets most transactions match themselves:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The transaction or contract code is mandatory and comes first.",
+          "The unit code and buyer name are supplementary.",
+          "One transfer per transaction; for several units, transfer separately or tell collections in advance."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Print the exact reference string on each buyer's notice so they can copy it rather than compose their own."
+      },
+      {
+        "type": "h2",
+        "text": "The daily routine"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "bank-rec-flow",
+          "kind": "flow",
+          "title": "Reconciling the statement with receipts daily",
+          "caption": "The system suggests, people confirm; unidentified lines go into a queue with a deadline instead of waiting for month-end.",
+          "alt": "Six-step flow: load the statement, skip duplicate lines, suggest matching documents, user confirms or picks another document, unmatched lines go to an investigation queue, new receipts are recorded and confirmed.",
+          "steps": [
+            {
+              "label": "Load statement",
+              "detail": "File from the bank"
+            },
+            {
+              "label": "Skip duplicates",
+              "detail": "Never import twice"
+            },
+            {
+              "label": "Suggest matches",
+              "detail": "Amount, reference, date"
+            },
+            {
+              "label": "Confirm match",
+              "detail": "Or choose another document"
+            },
+            {
+              "label": "Queue",
+              "detail": "Unidentified money"
+            },
+            {
+              "label": "Record receipt",
+              "detail": "Second person confirms"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Importing and de-duplicating"
+      },
+      {
+        "type": "p",
+        "text": "Statements are downloaded from the bank and imported per account. Because daily statements overlap, the system must recognise lines already imported, based on date, amount, reference and bank reference number."
+      },
+      {
+        "type": "h3",
+        "text": "Suggesting and confirming matches"
+      },
+      {
+        "type": "p",
+        "text": "For each line, the system suggests likely documents from the amount, the code in the reference and the date. The reconciler confirms, chooses another document, or skips unrelated lines such as bank fees. Undoing a confirmed match requires a reason. The key principle: the machine suggests, a person decides; unconfirmed auto-matching turns small errors into balance discrepancies."
+      },
+      {
+        "type": "h3",
+        "text": "Both directions"
+      },
+      {
+        "type": "p",
+        "text": "Reconciliation has two directions. First: statement lines without a receipt, money received but not recorded. Second: receipts recorded but not yet seen on the statement, possibly recorded in error, recorded before the money arrived, or paid into another account. The second is often ignored, yet it is where receipts that never happened are found."
+      },
+      {
+        "type": "h3",
+        "text": "Who reconciles"
+      },
+      {
+        "type": "p",
+        "text": "The reconciler should sit in finance, independent of sales, and not be the person who recorded the receipts being matched. Rights to upload statements and undo matches should be limited to a small group, with every action logged. The statement is the primary evidence of cash; if someone with an interest in a deal can touch this step, every later control weakens."
+      },
+      {
+        "type": "h2",
+        "text": "Unidentified money: a queue with deadlines"
+      },
+      {
+        "type": "p",
+        "text": "However good the convention, some amounts cannot be identified at once: wrong codes, relatives paying, banks truncating references. They need a dedicated queue with an owner and an investigation deadline. Common techniques: search by amount matching a due installment, by payer name among buyers and co-owners, or ask the bank for more details."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "unidentified-aging",
+          "kind": "bars",
+          "title": "Example aging of unidentified receipts",
+          "caption": "Illustrative figures, not real data. The aim is a small queue with nothing sitting long; old items need escalation.",
+          "alt": "Illustrative bar chart of unidentified amounts by age: under 3 days most, 3 to 7 days, 8 to 30 days, over 30 days fewest.",
+          "unit": "items",
+          "note": "Hypothetical example",
+          "items": [
+            {
+              "label": "Under 3 days",
+              "value": 24,
+              "tone": "base"
+            },
+            {
+              "label": "3–7 days",
+              "value": 9
+            },
+            {
+              "label": "8–30 days",
+              "value": 4
+            },
+            {
+              "label": "Over 30 days",
+              "value": 2,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Items left in the queue hurt buyers: they have paid yet still receive reminders or even penalties. Review the queue daily and escalate items past their deadline."
+      },
+      {
+        "type": "h2",
+        "text": "Special cases"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Loan disbursements: references usually carry the bank's codes; match against the list of borrowing buyers and disbursement commitments.",
+          "One transfer for several units: split into receipts per unit before confirmation.",
+          "Short payments because transfer fees were deducted: decide in advance how to treat small differences.",
+          "Money sent by mistake by non-buyers: refund through an approved process, never offset at will."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Rhythm and metrics"
+      },
+      {
+        "type": "p",
+        "text": "Reconcile daily, not weekly or monthly. Three metrics help: share of statement lines matched the same day, number and value of unidentified items by age, and receipts not seen on the statement after a set number of days. At month-end, the cash book and bank balances must be fully explained by items in progress."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports bank reconciliation"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, cash books and bank accounts are managed by legal entity; statements are imported from CSV or XLSX files uploaded by the user, and duplicate lines with the same fingerprint are skipped. The system suggests matching documents; users confirm, choose another document, skip a line, or undo a match with a reason. LandCore does not connect to bank APIs. Transfer, cash and card receipts are recorded by one person and confirmed by a second who is not the seller, then allocated by the approved rule. Payment notices generated from Word templates can print the transfer reference as a merge field."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should the system match statements to receipts automatically?",
+        "a": "Let it suggest, but have a person confirm; unconfirmed auto-matching turns small errors into balance discrepancies."
+      },
+      {
+        "q": "What if money arrives and nobody knows whose it is?",
+        "a": "Put it in a queue with an owner and deadline, review daily and escalate overdue items; do not leave it to month-end."
+      },
+      {
+        "q": "Why track receipts not yet seen on the statement?",
+        "a": "They may be recorded in error, before the money arrived or against another account; this is where fictitious receipts are found."
+      }
+    ]
+  }
+}

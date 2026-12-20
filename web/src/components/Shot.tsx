@@ -1,14 +1,18 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ChevronLeft, ChevronRight, ImageOff, Lock, Maximize2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Lock, Maximize2, X } from 'lucide-react';
 import { isMobileShot, shotSize, shotSrc, shotSrcSet, type ShotId } from '../content/shots';
 import { useLocale } from '../i18n/context';
+import { LandGrid, MasterPlanLines } from './motifs';
+import { LogoMark } from './Logo';
 
 /**
  * A REAL LandCore screenshot (content/shots.ts) in a browser frame (desktop) or phone frame (mobile).
  * Width/height attributes are always set (CLS 0). If the file is missing (e.g. dev before capture), a branded placeholder
  * with the same aspect ratio is shown instead of a broken image – never a drawn "fake" dashboard.
  */
-function useImageOk() {
+/** Tracks whether a screenshot file failed to load – including errors that fired BEFORE hydration on prerendered pages
+ * (React never sees those events, so the image is checked on mount: `complete && naturalWidth === 0`). */
+export function useShotStatus() {
   const ref = useRef<HTMLImageElement>(null);
   const [missing, setMissing] = useState(false);
   useEffect(() => {
@@ -17,24 +21,53 @@ function useImageOk() {
   }, []);
   return { ref, missing, onError: () => setMissing(true) };
 }
+type ShotStatus = ReturnType<typeof useShotStatus>;
 
-function Missing({ ratio, label }: { ratio: string; label: string }) {
+/**
+ * Client-side availability probe for optional visuals (mobile captures, overlay crops). Returns `null` until checked (and
+ * always on the server), then the set of ids whose file loaded. Use it for elements that should APPEAR only when the real
+ * capture exists, e.g. the hero phone and the mobile showcase – nothing is rendered in the prerendered HTML.
+ */
+export function useShotsAvailable(ids: readonly ShotId[]): Set<ShotId> | null {
+  const [ok, setOk] = useState<Set<ShotId> | null>(null);
+  const key = ids.join(',');
+  useEffect(() => {
+    let alive = true;
+    const found = new Set<ShotId>();
+    let pending = ids.length;
+    if (!pending) { setOk(found); return; }
+    for (const id of ids) {
+      const img = new Image();
+      const done = (good: boolean) => { if (good) found.add(id); if (--pending === 0 && alive) setOk(new Set(found)); };
+      img.onload = () => done(img.naturalWidth > 0);
+      img.onerror = () => done(false);
+      img.src = isMobileShot(id) ? shotSrc(id) : shotSrc(id, true);
+    }
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  return ok;
+}
+
+/** Branded placeholder while a capture is not available: deep navy, land grid, contour lines, the LandCore mark. */
+function Missing({ ratio, label, mobile = false }: { ratio: string; label: string; mobile?: boolean }) {
   return (
-    <div className="relative flex w-full items-center justify-center overflow-hidden bg-navy-50 text-navy-500" style={{ aspectRatio: ratio }}>
-      <div className="lc-grid-light absolute inset-0" aria-hidden="true" />
-      <span className="relative inline-flex items-center gap-2 rounded-md bg-white/90 px-3 py-1.5 text-xs font-medium ring-1 ring-line">
-        <ImageOff className="h-4 w-4" aria-hidden="true" />{label}
-      </span>
+    <div className="on-dark relative isolate flex w-full flex-col items-center justify-center gap-4 overflow-hidden bg-navy-deep text-white" style={{ aspectRatio: ratio }} role="img" aria-label={label}>
+      <LandGrid className="absolute inset-0 -z-10 opacity-70" cell={mobile ? 28 : 40} highlights={false} />
+      <MasterPlanLines className="absolute inset-0 -z-10 h-full w-full opacity-70" />
+      <span className="rounded-2xl bg-navy-950/50 p-3.5 ring-1 ring-white/10 backdrop-blur-sm"><LogoMark className={mobile ? 'h-7 w-auto' : 'h-9 w-auto'} /></span>
+      <span className="max-w-[80%] text-center text-[12px] font-medium tracking-wide text-white/55">{label}</span>
     </div>
   );
 }
 
-export function ShotImage({ id, priority = false, sizes, className = '' }: { id: ShotId; priority?: boolean; sizes?: string; className?: string }) {
+export function ShotImage({ id, priority = false, sizes, className = '', status }: { id: ShotId; priority?: boolean; sizes?: string; className?: string; status?: ShotStatus }) {
   const { c } = useLocale();
   const t = c.shots[id];
   const { width, height } = shotSize(id);
-  const { ref, missing, onError } = useImageOk();
-  if (missing) return <Missing ratio={`${width} / ${height}`} label={c.ui.shotPending} />;
+  const own = useShotStatus();
+  const { ref, missing, onError } = status ?? own;
+  if (missing) return <Missing ratio={`${width} / ${height}`} label={c.ui.shotPending} mobile={isMobileShot(id)} />;
   return (
     <img ref={ref} src={shotSrc(id)} srcSet={shotSrcSet(id)} sizes={sizes} width={width} height={height} alt={t?.alt ?? ''} onError={onError}
       loading={priority ? 'eager' : 'lazy'} decoding="async" {...(priority ? { fetchpriority: 'high' } : {})} className={`block h-auto w-full ${className}`} />
@@ -49,7 +82,7 @@ export function BrowserFrame({ children, dark = false, className = '', label = '
         <span className="flex gap-1.5">
           <span className={`h-2.5 w-2.5 rounded-full ${dark ? 'bg-white/20' : 'bg-cloud-400'}`} /><span className={`h-2.5 w-2.5 rounded-full ${dark ? 'bg-white/20' : 'bg-cloud-400'}`} /><span className={`h-2.5 w-2.5 rounded-full ${dark ? 'bg-white/20' : 'bg-cloud-400'}`} />
         </span>
-        <span className={`mx-auto inline-flex h-5 min-w-0 max-w-[60%] flex-1 items-center justify-center gap-1.5 rounded-md px-3 text-[10.5px] font-medium ${dark ? 'bg-white/5 text-white/45' : 'bg-white text-ink-soft ring-1 ring-line'}`}>
+        <span className={`mx-auto inline-flex h-5 min-w-0 max-w-[60%] flex-1 items-center justify-center gap-1.5 rounded-md px-3 text-[11.5px] font-medium ${dark ? 'bg-white/5 text-white/70' : 'bg-white text-ink-soft ring-1 ring-line'}`}>
           <Lock className="h-2.5 w-2.5" />{label}
         </span>
         <span className="w-[42px]" />
@@ -75,11 +108,12 @@ export function ShotFrame({ id, priority = false, sizes = '(min-width: 1280px) 1
   const { c } = useLocale();
   const t = c.shots[id];
   const mobile = isMobileShot(id);
-  const img = <ShotImage id={id} priority={priority} sizes={mobile ? '300px' : sizes} />;
+  const status = useShotStatus();
+  const img = <ShotImage id={id} priority={priority} sizes={mobile ? '300px' : sizes} status={status} />;
   const frame = mobile ? <PhoneFrame>{img}</PhoneFrame> : <BrowserFrame dark={dark}>{img}</BrowserFrame>;
   return (
     <figure className={className}>
-      {onOpen ? (
+      {onOpen && !status.missing ? (
         <button type="button" onClick={onOpen} className="group relative block w-full rounded-xl text-left" aria-label={`${c.ui.gallery.open}: ${t?.alt ?? ''}`}>
           {frame}
           <span className="pointer-events-none absolute right-3 top-11 inline-flex items-center gap-1 rounded-md bg-navy/85 px-2 py-1 text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
@@ -87,7 +121,7 @@ export function ShotFrame({ id, priority = false, sizes = '(min-width: 1280px) 1
           </span>
         </button>
       ) : frame}
-      {caption && t && <figcaption className={`mt-3 text-[13.5px] leading-relaxed ${dark ? 'text-white/65' : 'text-ink-soft'}`}>{t.caption}</figcaption>}
+      {caption && t && !status.missing && <figcaption className={`mt-3 text-[13.5px] leading-relaxed ${dark ? 'text-white/65' : 'text-ink-soft'}`}>{t.caption}</figcaption>}
     </figure>
   );
 }
@@ -150,5 +184,35 @@ export function Gallery({ ids, dark = false }: { ids: ShotId[]; dark?: boolean }
       </div>
       {node}
     </>
+  );
+}
+
+/**
+ * Featured gallery: one large frame with caption + a strip of thumbnails (click = show large; large = lightbox).
+ * Use instead of an N × 2 wall of equal frames on long pages.
+ */
+export function FeatureGallery({ ids, dark = false }: { ids: ShotId[]; dark?: boolean }) {
+  const { c } = useLocale();
+  const [active, setActive] = useState(0);
+  const { openAt, node } = useLightbox(ids);
+  if (!ids.length) return null;
+  return (
+    <div className="grid gap-5">
+      <ShotFrame key={ids[active]} id={ids[active]} caption dark={dark} onOpen={() => openAt(active)} sizes="(min-width: 1280px) 1216px, 100vw" />
+      {ids.length > 1 && (
+        <ul className="lc-scroll-x -mx-5 flex gap-3 px-5 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-6" aria-label={c.ui.gallery.viewer}>
+          {ids.map((id, i) => (
+            <li key={id} className="w-44 shrink-0 sm:w-auto">
+              <button type="button" onClick={() => setActive(i)} aria-pressed={i === active} aria-label={c.shots[id]?.alt}
+                className={`group block w-full overflow-hidden rounded-lg text-left ring-1 transition ${i === active ? (dark ? 'ring-2 ring-gold' : 'ring-2 ring-gold shadow-card') : (dark ? 'ring-white/15 hover:ring-white/40' : 'ring-line hover:ring-navy/30')}`}>
+                <ShotImage id={id} sizes="240px" className={`transition ${i === active ? '' : 'opacity-80 group-hover:opacity-100'}`} />
+                <span className={`block truncate px-3 py-2 text-[12.5px] font-medium ${dark ? 'bg-navy-900 text-white/80' : 'bg-white text-ink-muted'}`}>{c.shots[id]?.caption.replace(/ \((dữ liệu demo|demo data)\)$/, '').split(' – ')[0]}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {node}
+    </div>
   );
 }

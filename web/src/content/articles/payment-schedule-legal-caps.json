@@ -1,0 +1,468 @@
+{
+  "key": "payment-schedule-legal-caps",
+  "published": "2026-06-03",
+  "topic": "real-estate-management",
+  "cover": "contractDetail",
+  "modules": [
+    "pricing",
+    "finance",
+    "contracts"
+  ],
+  "related": [
+    "payment-schedule-design",
+    "real-estate-business-law-2023",
+    "deposit-process-control"
+  ],
+  "vi": {
+    "slug": "tran-thu-tien-theo-luat-kiem-soat-vong-doi-hop-dong",
+    "title": "Trần thu tiền theo luật: kiểm soát suốt vòng đời hợp đồng",
+    "description": "Lịch thanh toán đúng trần lúc ký chưa đủ. Cách theo dõi trần thu tiền nhà ở hình thành trong tương lai khi giá, diện tích, phương thức hay tiến độ thay đổi.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Nhiều chủ đầu tư kiểm tra trần thu tiền một lần duy nhất: khi duyệt mẫu lịch thanh toán. Nếu các đợt cộng lại không vượt mức luật cho phép tại từng giai đoạn, mẫu được duyệt và đưa vào sử dụng. Nhưng hợp đồng mua bán nhà ở hình thành trong tương lai thường kéo dài hai đến bốn năm, và trong khoảng thời gian đó giá trị hợp đồng, lịch thanh toán và số tiền thực thu đều có thể thay đổi. Một hợp đồng đúng trần lúc ký vẫn có thể vượt trần ở năm thứ hai."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này không nhắc lại cách thiết kế lịch thanh toán, mà tập trung vào câu hỏi vận hành: làm sao để biết từng hợp đồng đang chạy vẫn nằm trong giới hạn, và những sự kiện nào buộc phải kiểm tra lại."
+      },
+      {
+        "type": "h2",
+        "text": "Nhắc lại các mốc trần và bản chất lũy kế"
+      },
+      {
+        "type": "p",
+        "text": "Với nhà ở, công trình xây dựng hình thành trong tương lai, Luật Kinh doanh bất động sản 2023 giới hạn số tiền bên bán được thu theo từng giai đoạn: lần thanh toán đầu tiên, gồm cả tiền đặt cọc, không quá 30% giá trị hợp đồng; tổng số tiền thu trước khi bàn giao không quá 70% giá trị hợp đồng (không quá 50% nếu bên bán là doanh nghiệp có vốn đầu tư nước ngoài); và trước khi bên mua được cấp giấy chứng nhận, không thu quá 95% giá trị hợp đồng. Tiền đặt cọc có giới hạn riêng so với giá bán."
+      },
+      {
+        "type": "p",
+        "text": "Điểm quan trọng cho vận hành là các mức này mang tính lũy kế. Câu hỏi không phải “đợt này bao nhiêu phần trăm” mà là “tính đến thời điểm này, tổng đã thu và đã đến hạn là bao nhiêu so với giá trị hợp đồng hiện hành”. Vì vậy, kiểm tra trần là một phép tính lặp lại, không phải một dấu tích trên mẫu lịch."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết mang tính tham khảo nghiệp vụ. Cơ sở tính trần (giá trước hay sau thuế, có tính kinh phí bảo trì hay không) và cách áp dụng cho từng loại sản phẩm cần được bộ phận pháp chế xác nhận theo văn bản hiện hành."
+      },
+      {
+        "type": "h2",
+        "text": "Những sự kiện làm thay đổi phép tính"
+      },
+      {
+        "type": "p",
+        "text": "Có hai cách một hợp đồng đang tuân thủ trở thành vượt trần: mẫu số (giá trị hợp đồng) giảm, hoặc tử số (số tiền thu lũy kế ở một giai đoạn) tăng. Trên thực tế, cả hai đều xảy ra thường xuyên hơn người ta nghĩ."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cap-recheck-events",
+          "kind": "matrix",
+          "title": "Sự kiện cần kiểm tra lại trần thu tiền",
+          "caption": "Mỗi sự kiện làm thay đổi giá trị hợp đồng hoặc số tiền thu lũy kế theo giai đoạn đều cần chạy lại phép kiểm tra trần, tính cả số tiền đã thu.",
+          "alt": "Ma trận sáu sự kiện: chiết khấu sau ký, đổi phương thức thanh toán, chênh lệch diện tích, khách nộp trước hạn, điều chỉnh tiến độ, thanh lý một phần; cột cho biết sự kiện ảnh hưởng giá trị hợp đồng, lịch thu hay cả hai.",
+          "corner": "Sự kiện",
+          "columns": [
+            "Ảnh hưởng",
+            "Thời điểm kiểm tra"
+          ],
+          "rows": [
+            {
+              "label": "Chiết khấu sau ký",
+              "cells": [
+                "Giảm giá trị hợp đồng",
+                "Trước khi duyệt phụ lục"
+              ]
+            },
+            {
+              "label": "Đổi phương thức thanh toán",
+              "cells": [
+                "Thay lịch phần chưa thu",
+                "Khi trình đề nghị"
+              ]
+            },
+            {
+              "label": "Chênh lệch diện tích",
+              "cells": [
+                "Tăng hoặc giảm giá trị",
+                "Khi chốt diện tích bàn giao"
+              ]
+            },
+            {
+              "label": "Khách nộp trước hạn",
+              "cells": [
+                "Tăng tiền thu lũy kế",
+                "Trước khi phân bổ"
+              ]
+            },
+            {
+              "label": "Tiến độ bàn giao lùi",
+              "cells": [
+                "Kéo dài giai đoạn 70%",
+                "Khi đổi kế hoạch bàn giao"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Chiết khấu và ưu đãi phát sinh sau ký"
+      },
+      {
+        "type": "p",
+        "text": "Một chương trình tri ân hay một khoản giảm giá thỏa thuận sau ký làm giá trị hợp đồng nhỏ đi. Số tiền đã thu không đổi, nên tỷ lệ đã thu tăng lên. Nếu khách đã nộp sát mức trần của giai đoạn hiện tại, khoản giảm giá có thể đẩy tỷ lệ vượt ngưỡng ngay lập tức."
+      },
+      {
+        "type": "h3",
+        "text": "Đổi phương thức thanh toán"
+      },
+      {
+        "type": "p",
+        "text": "Khi khách chuyển từ phương thức theo tiến độ sang phương thức thanh toán nhanh, phần chưa thu được xếp lại. Lịch mới thường dồn tiền về trước, đúng là chỗ dễ chạm trần trước bàn giao. Vì thế đề nghị đổi phương thức phải được kiểm tra trần trên lịch mới cộng với số đã thu, không chỉ trên lịch mới đứng riêng."
+      },
+      {
+        "type": "h3",
+        "text": "Chênh lệch diện tích khi bàn giao"
+      },
+      {
+        "type": "p",
+        "text": "Diện tích thực tế đo khi bàn giao có thể khác diện tích tạm tính trong hợp đồng, dẫn tới điều chỉnh giá trị theo điều khoản đã ký. Nếu giá trị giảm, các đợt đã thu cần được đối chiếu lại với mốc 95% trước khi cấp giấy chứng nhận."
+      },
+      {
+        "type": "h3",
+        "text": "Khách tự nguyện nộp trước"
+      },
+      {
+        "type": "p",
+        "text": "Đây là tình huống khó xử nhất: khách có tiền nhàn rỗi và muốn nộp luôn nhiều đợt. Doanh nghiệp không nên để kế toán tự quyết theo từng trường hợp. Cần một quy định thống nhất, được pháp chế duyệt: nhận hay từ chối phần vượt mức, và nếu đã lỡ nhận thì xử lý thế nào."
+      },
+      {
+        "type": "h2",
+        "text": "Theo dõi trần theo từng hợp đồng, không theo mẫu"
+      },
+      {
+        "type": "p",
+        "text": "Kiểm tra ở cấp mẫu lịch giúp loại bỏ lỗi thiết kế, nhưng không thay thế được kiểm tra ở cấp hợp đồng. Một cách làm thực tế là duy trì cho mỗi hợp đồng ba con số: giá trị hợp đồng hiện hành, tổng đã thu và đã phân bổ, tổng đã đến hạn theo lịch hiện hành; rồi so với mức trần của giai đoạn mà căn đang ở (chưa bàn giao, đã bàn giao chưa có giấy chứng nhận, đã có giấy chứng nhận)."
+      },
+      {
+        "type": "p",
+        "text": "Giai đoạn của căn không nên suy ra từ lịch thanh toán, mà nên lấy từ trạng thái bàn giao và trạng thái pháp lý thực tế của sản phẩm. Lịch có thể ghi đợt bàn giao đã đến hạn, nhưng nếu biên bản bàn giao chưa hoàn tất thì căn vẫn đang ở giai đoạn trần 70%."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cap-check-flow",
+          "kind": "flow",
+          "title": "Kiểm tra trần khi có thay đổi trên hợp đồng",
+          "caption": "Phép kiểm tra chạy trước khi thay đổi có hiệu lực; vi phạm trần chặn đề nghị thay vì cảnh báo sau khi đã thu tiền.",
+          "alt": "Lưu đồ năm bước: đề nghị thay đổi, tính giá trị hợp đồng mới, cộng tiền đã thu với lịch mới theo giai đoạn, so với trần của giai đoạn hiện tại, duyệt hoặc chặn.",
+          "steps": [
+            {
+              "label": "Đề nghị thay đổi",
+              "detail": "Giá, lịch, diện tích"
+            },
+            {
+              "label": "Giá trị hợp đồng mới",
+              "detail": "Theo cơ sở tính đã khai báo"
+            },
+            {
+              "label": "Lũy kế theo giai đoạn",
+              "detail": "Đã thu cộng lịch mới"
+            },
+            {
+              "label": "So với trần",
+              "detail": "Theo giai đoạn thực tế của căn"
+            },
+            {
+              "label": "Duyệt hoặc chặn",
+              "detail": "Vi phạm thì không trình được"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Ai chịu trách nhiệm và kiểm tra khi nào"
+      },
+      {
+        "type": "p",
+        "text": "Trần thu tiền thường rơi vào khoảng trống giữa ba bộ phận: kinh doanh thiết kế ưu đãi, pháp chế soạn phụ lục, kế toán thu tiền. Mỗi bên nghĩ bên kia đã kiểm tra. Nên phân định rõ:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Pháp chế khai báo và duyệt quy tắc trần (mức, cơ sở tính, ngoại lệ cho bên bán có vốn nước ngoài).",
+          "Kinh doanh không được phát hành chính sách ưu đãi sau ký nếu chưa chạy thử trên danh sách hợp đồng bị ảnh hưởng.",
+          "Kế toán thu tiền kiểm tra trước khi phân bổ khoản nộp trước hạn và đưa các trường hợp sát trần vào danh sách theo dõi.",
+          "Kiểm soát nội bộ rà soát định kỳ theo mẫu: chọn ngẫu nhiên hợp đồng, tính lại tỷ lệ, đối chiếu giai đoạn thực tế của căn."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Khi phát hiện hợp đồng đã vượt trần"
+      },
+      {
+        "type": "p",
+        "text": "Phát hiện muộn vẫn tốt hơn không phát hiện. Cách xử lý cụ thể phụ thuộc ý kiến pháp chế, nhưng về vận hành nên có các bước: khoanh vùng danh sách hợp đồng bị ảnh hưởng, ghi nhận nguyên nhân (sự kiện nào gây ra), tạm dừng các thông báo thu tiền tiếp theo của những hợp đồng đó, và đề xuất phương án xử lý qua quy trình duyệt có hồ sơ. Không nên sửa tay lịch thanh toán hay xóa phiếu thu để “làm đẹp” số liệu; lịch sử phải giữ nguyên để giải trình khi cần."
+      },
+      {
+        "type": "p",
+        "text": "Song song, nên tìm nguyên nhân gốc ở quy trình: chính sách nào được phát hành mà không chạy thử, đề nghị nào được duyệt mà không kiểm tra lại trần. Sửa quy trình quan trọng hơn sửa từng hợp đồng."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ kiểm soát trần thu tiền ra sao"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, trần thu tiền là một quy tắc nghiệp vụ do doanh nghiệp khai báo và người có thẩm quyền duyệt, gồm cả mức riêng cho bên bán có vốn nước ngoài; chưa khai báo quy tắc thì thao tác bị chặn thay vì tự giả định. Mẫu phương thức thanh toán được kiểm tra trần khi trình. Đề nghị đổi phương thức thanh toán hoặc phụ lục điều chỉnh giá sau ký được so sánh trước và sau, kiểm tra trần trên giá mới tính cả tiền đã thu, và duyệt bốn mắt; sau ký chỉ phần chưa thu được xếp lại. Trạng thái bàn giao và pháp lý của căn được theo dõi trên các chiều trạng thái riêng, biên bản bàn giao ghi nhận diện tích bàn giao. Phiếu thu chỉ được phân bổ sau khi người thứ hai xác nhận, theo thứ tự phân bổ đã duyệt."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Trần thu tiền tính trên giá trị hợp đồng ban đầu hay hiện hành?",
+        "a": "Về vận hành, nên kiểm tra trên giá trị hợp đồng hiện hành sau mọi điều chỉnh, vì giảm giá làm tỷ lệ đã thu tăng lên. Cơ sở tính cụ thể cần pháp chế xác nhận."
+      },
+      {
+        "q": "Khách muốn nộp trước nhiều đợt thì có nhận không?",
+        "a": "Doanh nghiệp nên có quy định thống nhất do pháp chế duyệt về việc nhận hay từ chối phần vượt mức trần của giai đoạn, thay vì để kế toán quyết theo từng trường hợp."
+      },
+      {
+        "q": "Kiểm tra trần ở mẫu lịch đã đủ chưa?",
+        "a": "Chưa. Mẫu lịch đúng lúc duyệt, nhưng chiết khấu sau ký, đổi phương thức, chênh lệch diện tích hay nộp trước hạn đều có thể làm từng hợp đồng vượt trần sau đó."
+      },
+      {
+        "q": "Giai đoạn của căn nên lấy từ đâu?",
+        "a": "Từ trạng thái bàn giao và pháp lý thực tế của sản phẩm, không suy ra từ việc đợt bàn giao trên lịch đã đến hạn."
+      }
+    ]
+  },
+  "en": {
+    "slug": "statutory-payment-caps-contract-lifecycle",
+    "title": "Statutory Payment Caps: Control Across the Contract Lifecycle",
+    "description": "A compliant schedule at signing is not enough. How to keep off-plan collections within the legal caps when price, area, payment method or handover date change.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Many developers check the statutory payment caps exactly once: when the payment plan template is approved. If the installments stay within the permitted percentage at each stage, the template goes live. But an off-plan sale and purchase agreement often runs for two to four years, and during that time the contract value, the schedule and the cash actually collected can all change. A contract that was within the caps at signing can breach them in year two."
+      },
+      {
+        "type": "p",
+        "text": "This article does not repeat how to design a payment schedule. It focuses on the operational question: how do you know each live contract is still within the limits, and which events force a re-check?"
+      },
+      {
+        "type": "h2",
+        "text": "The caps, and why they are cumulative"
+      },
+      {
+        "type": "p",
+        "text": "For off-plan housing and buildings, Vietnam's Law on Real Estate Business 2023 limits what the seller may collect at each stage: the first payment, including the deposit, may not exceed 30% of the contract value; total collections before handover may not exceed 70% (50% where the seller is a foreign-invested enterprise); and before the buyer receives the certificate, collections may not exceed 95%. Deposits have their own limit relative to the sale price."
+      },
+      {
+        "type": "p",
+        "text": "Operationally, what matters is that these are cumulative limits. The question is not \"what percentage is this installment\" but \"as of now, how much has been collected and fallen due compared with the current contract value\". Checking the caps is a repeated calculation, not a tick on the template."
+      },
+      {
+        "type": "p",
+        "text": "This is operational guidance only. The basis for the calculation (before or after VAT, with or without the maintenance fund) and how it applies to each product type should be confirmed by your legal team against current regulations."
+      },
+      {
+        "type": "h2",
+        "text": "Events that change the calculation"
+      },
+      {
+        "type": "p",
+        "text": "A compliant contract can breach the caps in two ways: the denominator (contract value) falls, or the numerator (cumulative collections at a stage) rises. Both happen more often than people expect."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cap-recheck-events",
+          "kind": "matrix",
+          "title": "Events that require a payment-cap re-check",
+          "caption": "Any event that changes the contract value or the cumulative amount collected by stage should trigger a new cap check, including money already received.",
+          "alt": "Matrix of five events: post-signing discount, payment method change, area difference, early payment by the buyer, delayed handover; columns show what each affects and when to check.",
+          "corner": "Event",
+          "columns": [
+            "Effect",
+            "When to check"
+          ],
+          "rows": [
+            {
+              "label": "Post-signing discount",
+              "cells": [
+                "Lowers contract value",
+                "Before approving the addendum"
+              ]
+            },
+            {
+              "label": "Payment method change",
+              "cells": [
+                "Reschedules unpaid part",
+                "When the request is submitted"
+              ]
+            },
+            {
+              "label": "Area difference",
+              "cells": [
+                "Raises or lowers value",
+                "When handover area is final"
+              ]
+            },
+            {
+              "label": "Buyer pays early",
+              "cells": [
+                "Raises cumulative cash",
+                "Before allocation"
+              ]
+            },
+            {
+              "label": "Handover delayed",
+              "cells": [
+                "Extends the 70% stage",
+                "When the handover plan moves"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Discounts granted after signing"
+      },
+      {
+        "type": "p",
+        "text": "A loyalty programme or a negotiated price reduction after signing makes the contract value smaller. Cash collected stays the same, so the collected percentage rises. If the buyer has paid close to the current stage cap, the discount can push them over immediately."
+      },
+      {
+        "type": "h3",
+        "text": "Payment method changes"
+      },
+      {
+        "type": "p",
+        "text": "When a buyer moves from a progress-based plan to a fast-payment plan, the unpaid part is rescheduled, usually front-loaded, which is exactly where the pre-handover cap is easy to hit. The request must be checked on the new schedule plus what has already been paid, not on the new schedule alone."
+      },
+      {
+        "type": "h3",
+        "text": "Area differences at handover"
+      },
+      {
+        "type": "p",
+        "text": "The measured area at handover may differ from the provisional area in the contract, adjusting the value under the signed terms. If the value falls, collections must be compared again with the 95% limit before the certificate is issued."
+      },
+      {
+        "type": "h3",
+        "text": "Buyers who want to pay early"
+      },
+      {
+        "type": "p",
+        "text": "This is the trickiest case: a buyer with spare cash wants to pay several installments at once. Do not leave it to individual accountants. Have one rule, approved by legal: accept or decline amounts above the stage cap, and what to do if such money has already been received."
+      },
+      {
+        "type": "h2",
+        "text": "Monitor caps per contract, not per template"
+      },
+      {
+        "type": "p",
+        "text": "Template-level checks remove design errors, but they do not replace contract-level checks. A practical approach is to maintain three figures for every contract: current contract value, total collected and allocated, and total due under the current schedule, then compare them with the cap of the stage the unit is actually in (not handed over, handed over without certificate, certificate issued)."
+      },
+      {
+        "type": "p",
+        "text": "The stage should not be inferred from the schedule; take it from the unit's real handover and legal status. The schedule may show the handover installment as due, but if the handover minutes are not completed, the unit is still in the 70% stage."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cap-check-flow",
+          "kind": "flow",
+          "title": "Checking the caps when a contract changes",
+          "caption": "The check runs before the change takes effect; a breach blocks the request instead of producing a warning after the money is in.",
+          "alt": "Five-step flow: change request, new contract value, collected plus new schedule by stage, compare with the cap for the current stage, approve or block.",
+          "steps": [
+            {
+              "label": "Change request",
+              "detail": "Price, schedule, area"
+            },
+            {
+              "label": "New contract value",
+              "detail": "On the declared calculation basis"
+            },
+            {
+              "label": "Cumulative by stage",
+              "detail": "Collected plus new schedule"
+            },
+            {
+              "label": "Compare with cap",
+              "detail": "For the unit's actual stage"
+            },
+            {
+              "label": "Approve or block",
+              "detail": "A breach cannot be submitted"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Who is responsible, and when"
+      },
+      {
+        "type": "p",
+        "text": "Payment caps tend to fall into the gap between three teams: sales designs incentives, legal drafts addenda, collections receives the money. Each assumes another has checked. Make it explicit:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Legal declares and approves the cap rule (levels, calculation basis, the foreign-invested seller exception).",
+          "Sales does not issue a post-signing incentive without first simulating it on the affected contracts.",
+          "Collections checks before allocating early payments and keeps contracts close to a cap on a watch list.",
+          "Internal control samples contracts periodically, recalculates the ratios and checks each unit's real stage."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "When a contract is found above a cap"
+      },
+      {
+        "type": "p",
+        "text": "Finding it late is better than not finding it. The remedy depends on legal advice, but operationally you should: identify the affected contracts, record the cause, pause further payment notices for those contracts, and propose a resolution through a documented approval. Never edit schedules or delete receipts to tidy the numbers; the history must remain intact."
+      },
+      {
+        "type": "p",
+        "text": "In parallel, look for the root cause in the process: which policy went out without simulation, which request was approved without a cap check. Fixing the process matters more than fixing one contract."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports payment-cap control"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, the payment cap is a business rule declared by the company and approved by an authorised person, including the separate level for foreign-invested sellers; if the rule is missing, the action is blocked rather than assumed. Payment plan templates are checked against the caps when submitted. Payment method changes and post-signing price addenda show a before-and-after comparison, are checked against the caps on the new price including money already collected, and go through four-eyes approval; after signing only the unpaid part is rescheduled. Handover and legal status are tracked as separate status dimensions of each unit, and the handover minutes record the handed-over area. Receipts are allocated only after a second person confirms them, following the approved allocation order."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Are caps calculated on the original or the current contract value?",
+        "a": "Operationally, check on the current value after all adjustments, because a discount raises the collected percentage. The exact basis should be confirmed by your legal team."
+      },
+      {
+        "q": "Should we accept a buyer's early payment of several installments?",
+        "a": "Have one rule approved by legal on accepting or declining amounts above the stage cap, rather than leaving each case to an accountant."
+      },
+      {
+        "q": "Is checking the template enough?",
+        "a": "No. Post-signing discounts, method changes, area differences or early payments can each push an individual contract over a cap later."
+      },
+      {
+        "q": "Where should the unit's stage come from?",
+        "a": "From the unit's actual handover and legal status, not from whether the handover installment on the schedule has fallen due."
+      }
+    ]
+  }
+}

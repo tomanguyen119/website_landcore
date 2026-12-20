@@ -8,6 +8,7 @@ export const agentDetailLabels: AgentDetailLabels = {
   permissionsNote: 'A user needs at least one of these permissions; the data returned stays within their own permissions and legal-entity scope.',
   questions: 'Example questions', questionsNote: 'Questions are routed to the agent by keywords and by the screen being viewed.',
   limits: 'Limits & guardrails', limitsLead: 'The agent’s own guardrails, on top of the platform guardrails:',
+  platformTitle: 'Platform-wide guardrails',
   platformLimits: [
     'Never approves, signs, pays, posts, deletes data, changes permissions or confirms sales eligibility – such requests are refused before any model call.',
     'Never invents legal, tax or accounting rules; a rule that is not configured is reported as missing.',

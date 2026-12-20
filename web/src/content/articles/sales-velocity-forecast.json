@@ -1,0 +1,372 @@
+{
+ "key": "sales-velocity-forecast",
+ "published": "2026-07-04",
+ "topic": "business-intelligence",
+ "cover": "dashSales",
+ "modules": [
+  "sales",
+  "analytics",
+  "investment"
+ ],
+ "related": [
+  "sensitivity-analysis-price-velocity",
+  "cash-flow-planning-developers",
+  "sales-targets-vs-actual"
+ ],
+ "vi": {
+  "slug": "du-bao-toc-do-ban-hang-bat-dong-san",
+  "title": "Dự báo tốc độ bán hàng bất động sản: từ số thực tế đến kịch bản",
+  "description": "Cách dự báo tốc độ bán của dự án bất động sản: đo tốc độ thực tế, chọn cửa sổ bình quân, dựng ba kịch bản, gắn với dòng tiền và ghi rõ giả định trong báo cáo.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Kế hoạch dòng tiền của chủ đầu tư phụ thuộc vào một giả định quan trọng hơn mọi giả định khác: mỗi tháng sẽ bán được bao nhiêu sản phẩm. Tiền cọc, tiền thu theo đợt, thời điểm đủ vốn cho giai đoạn xây dựng tiếp theo – tất cả đều bắt nguồn từ tốc độ bán. Vậy mà trong nhiều doanh nghiệp, con số này vẫn được đặt theo cảm tính hoặc lấy từ phương án kinh doanh lập trước khi mở bán và không được cập nhật."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này trình bày một cách làm thực tế: đo tốc độ bán thực tế, chọn phương pháp dự báo đơn giản, dựng kịch bản và gắn kết quả vào kế hoạch dòng tiền, với nhãn “dự báo” rõ ràng."
+   },
+   {
+    "type": "h2",
+    "text": "Đo tốc độ bán thực tế"
+   },
+   {
+    "type": "p",
+    "text": "Tốc độ bán là số sản phẩm ký hợp đồng mua bán trong một đơn vị thời gian, thường là tháng. Có hai biến thể nên theo dõi song song:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tốc độ gộp: số sản phẩm ký trong tháng.",
+     "Tốc độ ròng: số sản phẩm ký trừ số hợp đồng chấm dứt hoặc đổi căn ra trong tháng, ghi nhận ở kỳ chấm dứt."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Vì số theo tháng dao động mạnh – nhất là quanh các sự kiện mở bán – nên dùng bình quân trượt ba tháng làm thước đo nền. Bình quân trượt ba tháng là tổng số sản phẩm ký trong ba tháng gần nhất chia cho ba; nó cũng là mẫu số của chỉ số số tháng tồn kho."
+   },
+   {
+    "type": "p",
+    "text": "Nên tách tốc độ theo loại sản phẩm và theo phân khu. Tốc độ bình quân của cả dự án chỉ dùng được khi cơ cấu hàng còn lại giống cơ cấu hàng đã bán – điều hiếm khi đúng ở giai đoạn cuối."
+   },
+   {
+    "type": "p",
+    "text": "Cũng nên tách tốc độ theo kênh bán: đội kinh doanh nội bộ và từng đại lý phân phối. Khi một đại lý lớn ngừng hoạt động hoặc hợp đồng phân phối kết thúc, tốc độ của cả dự án có thể giảm mạnh dù nhu cầu thị trường không đổi. Biết phần tốc độ đến từ đâu giúp dự báo phản ánh đúng thay đổi trong mạng lưới phân phối, thay vì chỉ kéo dài xu hướng cũ."
+   },
+   {
+    "type": "h2",
+    "text": "Quy trình dự báo năm bước"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "velocity-forecast-flow",
+     "kind": "flow",
+     "title": "Quy trình dự báo tốc độ bán năm bước",
+     "caption": "Dự báo bắt đầu từ số thực tế, điều chỉnh theo cơ cấu hàng còn lại và sự kiện đã biết, rồi trình bày bằng ba kịch bản gắn với dòng tiền.",
+     "alt": "Lưu đồ năm bước: đo tốc độ ròng thực tế, chọn đường nền theo cơ cấu hàng còn lại, thêm sự kiện đã biết, dựng ba kịch bản và gắn với dòng tiền, sau đó so sánh hằng tháng.",
+     "highlight": 3,
+     "steps": [
+      {
+       "label": "Đo tốc độ thực tế",
+       "detail": "Gộp và ròng, bình quân trượt 3 tháng"
+      },
+      {
+       "label": "Chọn đường nền",
+       "detail": "Điều chỉnh theo cơ cấu hàng còn lại"
+      },
+      {
+       "label": "Thêm sự kiện đã biết",
+       "detail": "Mở đợt, chính sách mới, mốc xây dựng"
+      },
+      {
+       "label": "Dựng ba kịch bản",
+       "detail": "Cơ sở, thận trọng, tích cực"
+      },
+      {
+       "label": "Gắn với dòng tiền",
+       "detail": "Áp lịch thanh toán, so sánh hằng tháng"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Chọn đường nền"
+   },
+   {
+    "type": "p",
+    "text": "Đường nền là tốc độ bạn kỳ vọng nếu không có thay đổi lớn: thường là bình quân trượt ba tháng của tốc độ ròng, điều chỉnh theo cơ cấu hàng còn lại. Nếu hàng còn lại chủ yếu là căn khó bán, đường nền phải thấp hơn tốc độ lịch sử."
+   },
+   {
+    "type": "h3",
+    "text": "Thêm các sự kiện đã biết"
+   },
+   {
+    "type": "p",
+    "text": "Mở đợt hàng mới, ra mắt chính sách thanh toán, thời điểm cất nóc hoặc bàn giao mẫu là những sự kiện thường làm tăng tốc độ bán trong vài tháng. Ghi chúng vào lịch dự báo với mức tác động do giám đốc kinh doanh ước tính, kèm lý do."
+   },
+   {
+    "type": "h3",
+    "text": "Dựng ba kịch bản"
+   },
+   {
+    "type": "p",
+    "text": "Thay vì một con số, hãy trình bày ba kịch bản: cơ sở, thận trọng và tích cực. Mỗi kịch bản là một giả định tốc độ theo tháng cho từng nhóm sản phẩm. Khoảng cách giữa các kịch bản phản ánh mức độ không chắc chắn; một dự án mới mở bán có khoảng cách rộng hơn dự án đã bán ổn định nhiều tháng."
+   },
+   {
+    "type": "h2",
+    "text": "Gắn dự báo tốc độ với dòng tiền"
+   },
+   {
+    "type": "p",
+    "text": "Từ số sản phẩm dự kiến ký mỗi tháng, áp lịch thanh toán chuẩn của dự án để ra dòng tiền thu dự kiến: tiền cọc ở tháng ký, các đợt tiếp theo theo lịch hoặc theo mốc tiến độ. Cộng với dòng tiền thu từ hợp đồng đã ký – vốn có lịch cụ thể – ta được dự báo thu cho cả dự án."
+   },
+   {
+    "type": "p",
+    "text": "Hai nguồn này cần được giữ tách biệt trong báo cáo. Tiền thu theo hợp đồng đã ký là số theo kế hoạch có cam kết; tiền thu từ hàng chưa bán là số dự báo phụ thuộc giả định tốc độ. Gộp chung hai nguồn mà không ghi chú sẽ khiến ban điều hành đánh giá quá cao độ chắc chắn của dòng tiền."
+   },
+   {
+    "type": "h2",
+    "text": "So sánh dự báo với thực tế"
+   },
+   {
+    "type": "p",
+    "text": "Một dự báo chỉ có giá trị nếu được kiểm tra lại. Mỗi tháng, so sánh số sản phẩm ký thực tế với kịch bản cơ sở; nếu lệch liên tục theo một hướng trong ba tháng, hãy cập nhật đường nền thay vì chờ đến kỳ lập kế hoạch năm. Lưu lại từng phiên bản dự báo để sau này biết dự báo nào được lập khi nào, với giả định gì."
+   },
+   {
+    "type": "p",
+    "text": "Sai số dự báo cũng là một chỉ số đáng theo dõi. Sau vài quý, doanh nghiệp sẽ biết dự báo của mình thường lạc quan hay thận trọng, lệch nhiều ở giai đoạn nào của dự án, và từ đó điều chỉnh cách đặt giả định cho các dự án sau."
+   },
+   {
+    "type": "h2",
+    "text": "Những điều không nên làm"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Dùng tốc độ của tháng mở bán làm đường nền cho cả năm.",
+     "Dùng tốc độ bình quân của dự án khác mà không điều chỉnh theo sản phẩm và thời điểm.",
+     "Trình bày dự báo như số thực tế, không ghi nhãn và giả định.",
+     "Không cập nhật dự báo khi chính sách bán hàng hoặc bảng giá thay đổi."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ dự báo tốc độ bán ra sao"
+   },
+   {
+    "type": "p",
+    "text": "LandCore không có mô hình học máy dự báo doanh số; dự báo vẫn do con người lập với giả định rõ ràng. Hệ thống hỗ trợ ở phần dữ liệu và phân tích:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Số sản phẩm ký, hợp đồng chấm dứt và đổi căn được ghi theo sự kiện, nên tốc độ gộp và ròng có nguồn chính xác; dashboard bán hàng và Report Studio cho phép xem theo tháng, loại sản phẩm, phân khu.",
+     "Kế hoạch và chỉ tiêu bán hàng có phiên bản, duyệt bốn mắt, nhập từ Excel; dashboard hiển thị so với kế hoạch.",
+     "Phân tích hiệu quả đầu tư nhận lịch dòng tiền theo kịch bản cơ sở, lạc quan, bi quan và có bảng độ nhạy giá bán × tốc độ bán.",
+     "Dòng tiền dự kiến và so sánh kế hoạch – thực tế giúp theo dõi ảnh hưởng của tốc độ bán lên tiền thu."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Nên dùng bình quân bao nhiêu tháng để đo tốc độ bán?",
+    "a": "Bình quân trượt ba tháng là lựa chọn phổ biến vì cân bằng giữa độ ổn định và độ nhạy. Tránh dùng riêng số của tháng mở bán."
+   },
+   {
+    "q": "Tốc độ gộp và tốc độ ròng khác nhau thế nào?",
+    "a": "Tốc độ gộp đếm sản phẩm ký trong kỳ; tốc độ ròng trừ thêm hợp đồng chấm dứt và đổi căn ra, ghi ở kỳ chấm dứt."
+   },
+   {
+    "q": "Vì sao cần ba kịch bản thay vì một con số?",
+    "a": "Tốc độ bán luôn không chắc chắn. Ba kịch bản giúp ban điều hành thấy mức độ rủi ro và chuẩn bị phương án cho dòng tiền."
+   },
+   {
+    "q": "LandCore có tự động dự báo doanh số không?",
+    "a": "Không. LandCore cung cấp dữ liệu sự kiện bán hàng, kế hoạch có phiên bản, phân tích kịch bản và độ nhạy; giả định dự báo do con người lập và chịu trách nhiệm."
+   }
+  ]
+ },
+ "en": {
+  "slug": "real-estate-sales-velocity-forecast",
+  "title": "Forecasting real estate sales velocity: from actuals to scenarios",
+  "description": "How to forecast a project’s sales velocity: measure actual pace, pick an averaging window, build three scenarios, link them to cash flow and label assumptions.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "A developer’s cash-flow plan rests on one assumption above all others: how many units will sell each month. Deposits, instalments and the timing of funding for the next construction phase all flow from sales velocity. Yet in many companies the number is still set by feel, or copied from the pre-launch business plan and never updated."
+   },
+   {
+    "type": "p",
+    "text": "This article sets out a practical approach: measure actual velocity, use a simple forecasting method, build scenarios and feed the result into the cash-flow plan, clearly labelled as a forecast."
+   },
+   {
+    "type": "h2",
+    "text": "Measuring actual velocity"
+   },
+   {
+    "type": "p",
+    "text": "Velocity is the number of units with a signed sale contract per period, usually a month. Track two variants side by side:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Gross velocity: units signed in the month.",
+     "Net velocity: units signed minus contracts terminated or swapped out in the month, booked in the termination period."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Monthly figures swing widely, especially around launches, so use a three-month moving average as the base measure: units signed in the last three months divided by three. It is also the denominator of months of supply."
+   },
+   {
+    "type": "p",
+    "text": "Split velocity by product type and subdivision. A project-wide average only works if the remaining mix resembles what has sold – rarely true late in a project."
+   },
+   {
+    "type": "p",
+    "text": "Split it by channel too: the in-house team and each distribution agency. When a large agency goes quiet or its distribution contract ends, project velocity can drop sharply although market demand has not changed. Knowing where the pace comes from lets the forecast reflect changes in the distribution network instead of extending the old trend."
+   },
+   {
+    "type": "h2",
+    "text": "A five-step forecasting process"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "velocity-forecast-flow",
+     "kind": "flow",
+     "title": "Five-step sales velocity forecasting process",
+     "caption": "The forecast starts from actuals, adjusts for remaining mix and known events, then is presented as three scenarios linked to cash flow.",
+     "alt": "Five-step flow: measure actual net velocity, choose a baseline adjusted for remaining mix, add known events, build three scenarios and link them to cash flow, then compare monthly.",
+     "highlight": 3,
+     "steps": [
+      {
+       "label": "Measure actual pace",
+       "detail": "Gross and net, three-month moving average"
+      },
+      {
+       "label": "Choose the baseline",
+       "detail": "Adjust for the remaining product mix"
+      },
+      {
+       "label": "Add known events",
+       "detail": "Releases, new policies, construction milestones"
+      },
+      {
+       "label": "Build three scenarios",
+       "detail": "Base, cautious, optimistic"
+      },
+      {
+       "label": "Link to cash flow",
+       "detail": "Apply payment plans, compare monthly"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Choose the baseline"
+   },
+   {
+    "type": "p",
+    "text": "The baseline is the pace you expect without major change: usually the three-month moving average of net velocity, adjusted for the remaining mix. If what is left is mostly hard-to-sell units, the baseline must be below history."
+   },
+   {
+    "type": "h3",
+    "text": "Add known events"
+   },
+   {
+    "type": "p",
+    "text": "New releases, payment-plan launches, topping-out or show-unit handovers typically lift sales for a few months. Put them on the forecast calendar with an impact estimated by the sales director and a stated reason."
+   },
+   {
+    "type": "h3",
+    "text": "Build three scenarios"
+   },
+   {
+    "type": "p",
+    "text": "Present base, cautious and optimistic scenarios instead of one number, each a monthly velocity assumption per product group. The spread reflects uncertainty; a newly launched project has a wider spread than one that has sold steadily for months."
+   },
+   {
+    "type": "h2",
+    "text": "Linking velocity to cash flow"
+   },
+   {
+    "type": "p",
+    "text": "Apply the project’s standard payment plan to forecast signings to get expected inflows: deposits in the signing month, later instalments by date or construction milestone. Add inflows from contracts already signed, which have concrete schedules, for the project total."
+   },
+   {
+    "type": "p",
+    "text": "Keep the two sources separate in reports. Inflows from signed contracts are committed plan figures; inflows from unsold stock are forecasts that depend on velocity assumptions. Mixing them without a note makes cash flow look more certain than it is."
+   },
+   {
+    "type": "h2",
+    "text": "Comparing forecast with actual"
+   },
+   {
+    "type": "p",
+    "text": "A forecast is only useful if it is checked. Each month compare units signed with the base scenario; if actuals deviate in the same direction for three months, update the baseline rather than waiting for the annual plan. Keep each forecast version so you know who made which forecast, when and on what assumptions."
+   },
+   {
+    "type": "p",
+    "text": "Forecast error is worth tracking too. After a few quarters you will know whether your forecasts tend to be optimistic or cautious, and at which project stage they miss most – and you can set assumptions better on the next project."
+   },
+   {
+    "type": "h2",
+    "text": "What not to do"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Use the launch month’s pace as the baseline for the year.",
+     "Borrow another project’s average velocity without adjusting for product and timing.",
+     "Present forecasts as actuals, without labels or assumptions.",
+     "Leave the forecast unchanged after a sales-policy or price-list change."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports velocity forecasting"
+   },
+   {
+    "type": "p",
+    "text": "LandCore has no machine-learning sales forecast; forecasts are made by people with explicit assumptions. The system supports the data and analysis:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Signings, terminations and unit swaps are recorded as events, so gross and net velocity have an exact source; the sales dashboard and Report Studio show them by month, product type and subdivision.",
+     "Sales plans and targets are versioned, approved by two people and importable from Excel; dashboards show performance versus plan.",
+     "Investment analytics accepts cash-flow schedules for base, optimistic and pessimistic scenarios and includes a price × sales-velocity sensitivity table.",
+     "Expected cash flow and plan-versus-actual tracking show how velocity affects collections."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "What averaging window should I use for velocity?",
+    "a": "A three-month moving average is common because it balances stability and responsiveness. Avoid relying on the launch month alone."
+   },
+   {
+    "q": "What is the difference between gross and net velocity?",
+    "a": "Gross counts units signed in the period; net also subtracts terminated contracts and swapped-out units, booked in the termination period."
+   },
+   {
+    "q": "Why three scenarios instead of one number?",
+    "a": "Sales velocity is always uncertain. Scenarios show management the range of risk and help prepare cash-flow responses."
+   },
+   {
+    "q": "Does LandCore forecast sales automatically?",
+    "a": "No. LandCore provides sales-event data, versioned plans, scenario analysis and sensitivity tables; forecast assumptions are made and owned by people."
+   }
+  ]
+ }
+}

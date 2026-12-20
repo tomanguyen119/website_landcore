@@ -1,0 +1,428 @@
+{
+ "key": "board-reporting-real-estate",
+ "published": "2026-08-13",
+ "topic": "business-intelligence",
+ "cover": "dashExecutive",
+ "modules": [
+  "analytics",
+  "finance",
+  "investment"
+ ],
+ "related": [
+  "executive-dashboard-real-estate",
+  "portfolio-reporting-multi-project",
+  "real-estate-kpi-framework"
+ ],
+ "vi": {
+  "slug": "bao-cao-hoi-dong-quan-tri-bat-dong-san",
+  "title": "Báo cáo hội đồng quản trị doanh nghiệp bất động sản: cấu trúc",
+  "description": "Cấu trúc báo cáo quý cho hội đồng quản trị chủ đầu tư bất động sản: tóm tắt, bán hàng, thu tiền, dòng tiền, đầu tư, rủi ro, nhãn loại số và quy trình chốt số.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Dashboard điều hành phục vụ ban giám đốc hằng ngày, hằng tuần. Hội đồng quản trị cần một thứ khác: một bộ báo cáo định kỳ, thường theo quý, đủ ngắn để đọc trong một buổi, đủ chặt để làm căn cứ ra nghị quyết và đủ ổn định để so sánh giữa các kỳ. Nhiều doanh nghiệp bất động sản vẫn lập bộ báo cáo này bằng cách chụp màn hình dashboard và ghép slide, dẫn đến số liệu không khớp giữa các trang và không ai trả lời được số nào được chốt lúc nào."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này đề xuất cấu trúc một bộ báo cáo hội đồng quản trị cho chủ đầu tư bất động sản và quy trình chốt số liệu để bộ báo cáo đáng tin cậy."
+   },
+   {
+    "type": "h2",
+    "text": "Báo cáo hội đồng quản trị khác dashboard ở đâu"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Kỳ cố định và số liệu được chốt: số trong báo cáo quý không thay đổi sau khi phát hành, kể cả khi dữ liệu gốc được điều chỉnh sau đó.",
+     "Tập trung vào xu hướng và so với kế hoạch đã được hội đồng duyệt, không vào vận hành chi tiết.",
+     "Có phần rủi ro và đề xuất cần hội đồng quyết định.",
+     "Mỗi con số có nhãn loại số và định nghĩa, vì thành viên hội đồng thường không làm việc với hệ thống hằng ngày."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Cấu trúc đề xuất"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "board-pack",
+     "kind": "stack",
+     "title": "Cấu trúc bộ báo cáo quý cho hội đồng quản trị",
+     "caption": "Đi từ tóm tắt đến chi tiết; mọi con số lấy từ một lần trích số liệu đã chốt và mang nhãn loại số.",
+     "alt": "Sơ đồ năm tầng của bộ báo cáo hội đồng quản trị: tóm tắt điều hành, bán hàng và quỹ hàng, thu tiền và dòng tiền, đầu tư và tiến độ, rủi ro và đề xuất.",
+     "layers": [
+      {
+       "label": "Tóm tắt điều hành",
+       "detail": "5–7 chỉ số so kế hoạch, điểm nổi bật, đề xuất"
+      },
+      {
+       "label": "Bán hàng và quỹ hàng",
+       "detail": "Doanh số ký, hấp thụ, hàng còn lại, hủy"
+      },
+      {
+       "label": "Thu tiền và dòng tiền",
+       "detail": "Thực thu, quá hạn, vị thế tiền, dự báo"
+      },
+      {
+       "label": "Đầu tư và tiến độ",
+       "detail": "Hiệu quả phương án, ngân sách, mốc pháp lý"
+      },
+      {
+       "label": "Rủi ro và đề xuất",
+       "detail": "Danh mục rủi ro, nội dung cần nghị quyết"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Tóm tắt điều hành"
+   },
+   {
+    "type": "p",
+    "text": "Một trang: năm đến bảy chỉ số chính so với kế hoạch quý và cùng kỳ năm trước, ba điểm nổi bật, ba điểm cần chú ý, danh sách đề xuất cần quyết định."
+   },
+   {
+    "type": "h3",
+    "text": "Bán hàng và quỹ hàng"
+   },
+   {
+    "type": "p",
+    "text": "Doanh số ký và số sản phẩm ký theo dự án so với kế hoạch, tỷ lệ hấp thụ, quỹ hàng còn lại theo giá trị niêm yết, tỷ lệ hủy, chiết khấu bình quân."
+   },
+   {
+    "type": "h3",
+    "text": "Thu tiền và công nợ"
+   },
+   {
+    "type": "p",
+    "text": "Tiền thực thu so với kế hoạch, tỷ lệ quá hạn và tuổi nợ, các khoản nợ lớn có rủi ro, tình hình xử lý."
+   },
+   {
+    "type": "h3",
+    "text": "Dòng tiền và nguồn vốn"
+   },
+   {
+    "type": "p",
+    "text": "Vị thế tiền cuối kỳ, dòng tiền kế hoạch – thực tế, dự báo các quý tới theo kịch bản, nhu cầu vốn và nguồn đáp ứng."
+   },
+   {
+    "type": "h3",
+    "text": "Đầu tư và tiến độ dự án"
+   },
+   {
+    "type": "p",
+    "text": "Hiệu quả đầu tư theo phương án đã duyệt so với cập nhật mới nhất, ngân sách dự án so với cam kết, các mốc tiến độ và pháp lý quan trọng."
+   },
+   {
+    "type": "h3",
+    "text": "Rủi ro và đề xuất"
+   },
+   {
+    "type": "p",
+    "text": "Danh mục rủi ro có người phụ trách, mức độ, biện pháp; đề xuất cần hội đồng phê duyệt kèm số liệu hỗ trợ."
+   },
+   {
+    "type": "h3",
+    "text": "Trình bày xu hướng và nhiều pháp nhân"
+   },
+   {
+    "type": "p",
+    "text": "Với mỗi chỉ số chính, nên trình bày chuỗi bốn đến tám quý gần nhất thay vì chỉ một con số của quý này; hội đồng quan tâm hướng đi hơn là một điểm dữ liệu. Với tập đoàn có nhiều pháp nhân dự án, mỗi phần nên có một bảng tổng theo pháp nhân và một dòng tổng cộng, kèm ghi chú rằng số tổng cộng là số cộng gộp quản trị, chưa phải số hợp nhất theo chuẩn mực kế toán. Các phần giải trình chênh lệch nên do người phụ trách từng mảng viết ngắn gọn, tập trung vào nguyên nhân và hành động, không lặp lại con số đã có trong bảng."
+   },
+   {
+    "type": "h2",
+    "text": "Nhãn loại số: điều thường bị bỏ qua"
+   },
+   {
+    "type": "p",
+    "text": "Trong cùng một trang báo cáo, “doanh thu” có thể là doanh số ký hợp đồng, tiền thực thu hoặc doanh thu kế toán ghi nhận khi bàn giao. Ba con số này khác nhau rất nhiều ở doanh nghiệp bất động sản, vì tiền thu theo tiến độ trong khi doanh thu kế toán chỉ ghi nhận khi bàn giao. Mỗi con số trong báo cáo nên kèm nhãn:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Thực tế: đã xảy ra, ghi nhận từ chứng từ – ví dụ tiền thực thu.",
+     "Đã cam kết: đã ký hoặc đã duyệt nhưng chưa thành tiền – ví dụ doanh số ký, dư nợ theo hợp đồng.",
+     "Kế hoạch: chỉ tiêu, ngân sách, lịch thanh toán theo hợp đồng.",
+     "Dự báo: ước tính có giả định – ví dụ dòng tiền các quý tới, số tháng tồn kho."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Không cộng, trừ hay so sánh tỷ lệ giữa các lớp doanh thu nếu không có định nghĩa chính thức. Đặt doanh số ký cạnh tiền thực thu là hợp lý; cộng hai con số đó lại là sai."
+   },
+   {
+    "type": "h2",
+    "text": "Quy trình chốt số liệu"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Khóa kỳ nghiệp vụ: phiếu thu, phiếu chi, bút toán của quý đã được xác nhận và kỳ kế toán được khóa.",
+     "Trích số liệu từ một nguồn: mọi trang báo cáo lấy từ cùng một lần trích, ghi thời điểm trích.",
+     "Đối chiếu chéo: tổng doanh số theo dự án khớp tổng toàn công ty; tiền thu khớp sổ quỹ và sao kê ngân hàng.",
+     "Rà soát và ký: giám đốc tài chính và người phụ trách từng phần xác nhận số liệu trước khi phát hành.",
+     "Lưu bản phát hành: lưu bộ báo cáo đã phát hành cùng số liệu trích, để kỳ sau so sánh với đúng số đã báo cáo."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Khi số liệu quý trước được điều chỉnh sau khi phát hành – ví dụ một hợp đồng chấm dứt hồi tố – nên ghi nhận điều chỉnh vào kỳ hiện tại và giải thích, thay vì sửa lại báo cáo cũ."
+   },
+   {
+    "type": "h2",
+    "text": "Những sai lầm thường gặp"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Báo cáo quá dài, đưa chi tiết vận hành vào bộ báo cáo hội đồng.",
+     "Số liệu trên các trang lấy ở các thời điểm khác nhau.",
+     "Không có phần so với kế hoạch đã được hội đồng duyệt.",
+     "Trình bày dự báo như số thực tế, không nêu giả định."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ báo cáo hội đồng quản trị ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Dashboard điều hành với các KPI định nghĩa trong hệ thống, lọc theo dự án, kỳ và pháp nhân; so với kế hoạch và so với kỳ trước cùng độ dài.",
+     "Kế hoạch và chỉ tiêu có phiên bản và duyệt bốn mắt; khóa kỳ kế toán có xác thực lại; phân tích hiệu quả đầu tư có snapshot đóng băng khi duyệt phương án.",
+     "Report Studio xuất Excel có ghi nhật ký và gửi báo cáo định kỳ qua email; mọi số liệu theo quyền người xem.",
+     "LandCore chưa có báo cáo tài chính theo chuẩn mực kế toán dựng sẵn; phần báo cáo tài chính chính thức vẫn lấy từ hệ thống kế toán của doanh nghiệp."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Báo cáo hội đồng quản trị nên dài bao nhiêu?",
+    "a": "Đủ để đọc trong một buổi họp: một trang tóm tắt và mỗi phần vài trang. Chi tiết vận hành nên để ở phụ lục hoặc dashboard."
+   },
+   {
+    "q": "Vì sao cần nhãn loại số?",
+    "a": "Vì doanh số ký, tiền thực thu và doanh thu kế toán khác nhau nhiều trong bất động sản. Nhãn thực tế, đã cam kết, kế hoạch, dự báo giúp hội đồng hiểu đúng từng con số."
+   },
+   {
+    "q": "Có được sửa báo cáo quý đã phát hành không?",
+    "a": "Không nên. Ghi nhận điều chỉnh vào kỳ hiện tại và giải thích, để kỳ sau so sánh với đúng số đã báo cáo."
+   },
+   {
+    "q": "Có thể dùng dashboard thay cho báo cáo hội đồng?",
+    "a": "Dashboard là nguồn số liệu tốt, nhưng báo cáo hội đồng cần số liệu chốt theo kỳ, phần rủi ro và đề xuất, nên vẫn là một sản phẩm riêng."
+   }
+  ]
+ },
+ "en": {
+  "slug": "board-reporting-real-estate",
+  "title": "Board reporting for real estate companies: a quarterly structure",
+  "description": "A quarterly board pack for real estate developers: summary, sales, collections, cash, investment and risks, with number-type labels and a figure-close process.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "The executive dashboard serves management daily and weekly. The board needs something else: a periodic pack, usually quarterly, short enough to read in one sitting, rigorous enough to support resolutions and stable enough to compare across periods. Many real estate companies still assemble it from dashboard screenshots pasted into slides, so figures disagree between pages and nobody can say when each was frozen."
+   },
+   {
+    "type": "p",
+    "text": "This article proposes a board-pack structure for developers and a close process that makes it trustworthy."
+   },
+   {
+    "type": "h2",
+    "text": "How board reporting differs from dashboards"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "A fixed period with frozen figures: numbers in the quarterly pack do not change after issue, even if source data is later adjusted.",
+     "Focus on trends and performance against the plan the board approved, not on operational detail.",
+     "A section on risks and proposals for board decision.",
+     "Every number carries a type label and a definition, because board members do not use the system daily."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Proposed structure"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "board-pack",
+     "kind": "stack",
+     "title": "Structure of a quarterly board pack",
+     "caption": "From summary to detail; every figure comes from one frozen extraction and carries a number-type label.",
+     "alt": "Five-layer diagram of a board pack: executive summary, sales and inventory, collections and cash, investment and progress, risks and proposals.",
+     "layers": [
+      {
+       "label": "Executive summary",
+       "detail": "5–7 metrics vs plan, highlights, decisions"
+      },
+      {
+       "label": "Sales and inventory",
+       "detail": "Contract value, absorption, stock, cancellations"
+      },
+      {
+       "label": "Collections and cash",
+       "detail": "Collected, overdue, cash position, forecast"
+      },
+      {
+       "label": "Investment and progress",
+       "detail": "Case returns, budget, legal milestones"
+      },
+      {
+       "label": "Risks and proposals",
+       "detail": "Risk register, items for resolution"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Executive summary"
+   },
+   {
+    "type": "p",
+    "text": "One page: five to seven key metrics against the quarterly plan and the same quarter last year, three highlights, three concerns and the list of decisions requested."
+   },
+   {
+    "type": "h3",
+    "text": "Sales and inventory"
+   },
+   {
+    "type": "p",
+    "text": "Contract value and units signed by project versus plan, absorption, remaining stock at list value, cancellation rate and average discount."
+   },
+   {
+    "type": "h3",
+    "text": "Collections and receivables"
+   },
+   {
+    "type": "p",
+    "text": "Cash collected versus plan, overdue ratio and ageing, large at-risk balances and actions taken."
+   },
+   {
+    "type": "h3",
+    "text": "Cash and funding"
+   },
+   {
+    "type": "p",
+    "text": "Closing cash position, plan-versus-actual cash flow, scenario forecasts for coming quarters, funding needs and sources."
+   },
+   {
+    "type": "h3",
+    "text": "Investment and project progress"
+   },
+   {
+    "type": "p",
+    "text": "Investment returns of the approved case versus the latest update, project budget versus commitments, key construction and legal milestones."
+   },
+   {
+    "type": "h3",
+    "text": "Risks and proposals"
+   },
+   {
+    "type": "p",
+    "text": "A risk register with owners, severity and mitigation; proposals for board approval with supporting figures."
+   },
+   {
+    "type": "h3",
+    "text": "Trends and multiple legal entities"
+   },
+   {
+    "type": "p",
+    "text": "For each key metric, show the last four to eight quarters rather than a single figure; the board cares about direction more than one data point. For groups with several project companies, each section should have a table by legal entity and a total line, noting that the total is a management aggregation, not an accounting consolidation. Variance commentary should be short, written by each section owner and focused on causes and actions rather than repeating the table."
+   },
+   {
+    "type": "h2",
+    "text": "Number-type labels: the step most often skipped"
+   },
+   {
+    "type": "p",
+    "text": "On one page, “revenue” may mean contract value, cash collected or accounting revenue recognised at handover. In real estate these differ greatly, because cash follows the payment schedule while accounting revenue is recognised only on handover. Label every figure:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Actual: happened and recorded from documents – cash collected, for example.",
+     "Confirmed: signed or approved but not yet cash – contract value, contractual balance.",
+     "Plan: targets, budgets, contractual schedules.",
+     "Forecast: estimates with assumptions – cash flow for coming quarters, months of supply."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Never add, subtract or compute ratios across revenue layers without an official definition. Showing contract value next to cash collected is fine; adding them is wrong."
+   },
+   {
+    "type": "h2",
+    "text": "Closing the figures"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Close the business period: receipts, payments and journals for the quarter confirmed and the accounting period locked.",
+     "Extract from one source: every page uses the same extraction, with its timestamp recorded.",
+     "Cross-check: project totals match the company total; collections match cash books and bank statements.",
+     "Review and sign off: the CFO and each section owner confirm figures before issue.",
+     "Archive the issued pack with its extracted data, so next quarter compares against what was actually reported."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "When a prior-quarter figure changes after issue – a retroactive contract termination, say – record the adjustment in the current period with an explanation instead of rewriting the old pack."
+   },
+   {
+    "type": "h2",
+    "text": "Common mistakes"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Packs that are too long, carrying operational detail.",
+     "Figures on different pages taken at different times.",
+     "No comparison against the board-approved plan.",
+     "Forecasts presented as actuals without assumptions."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports board reporting"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The executive dashboard shows KPIs defined in the system, filtered by project, period and legal entity, with versus-plan and prior-period comparisons.",
+     "Plans and targets are versioned and approved by two people; accounting periods lock with step-up authentication; investment analytics freezes a snapshot when a case is approved.",
+     "Report Studio exports to Excel with an audit trail and emails scheduled reports; every figure respects the viewer’s permissions.",
+     "LandCore does not yet provide statutory financial statements out of the box; official financial reporting still comes from the company’s accounting system."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How long should a board pack be?",
+    "a": "Readable in one meeting: a one-page summary and a few pages per section. Operational detail belongs in appendices or dashboards."
+   },
+   {
+    "q": "Why label number types?",
+    "a": "Because contract value, cash collected and accounting revenue differ greatly in real estate. Actual, confirmed, plan and forecast labels help the board read each figure correctly."
+   },
+   {
+    "q": "Can an issued quarterly pack be corrected?",
+    "a": "Better not. Record adjustments in the current period with an explanation, so the next quarter compares against what was reported."
+   },
+   {
+    "q": "Can dashboards replace the board pack?",
+    "a": "Dashboards are a good source, but the board needs frozen period figures, risks and proposals, so the pack remains a separate product."
+   }
+  ]
+ }
+}

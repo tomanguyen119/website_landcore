@@ -1,0 +1,358 @@
+{
+ "key": "backup-disaster-recovery",
+ "published": "2026-06-11",
+ "topic": "real-estate-technology",
+ "cover": "auditLog",
+ "modules": [
+  "administration",
+  "documents",
+  "finance"
+ ],
+ "related": [
+  "cloud-security-real-estate-data",
+  "audit-trail-real-estate",
+  "contract-document-archiving"
+ ],
+ "vi": {
+  "slug": "sao-luu-khoi-phuc-sau-su-co-erp-bat-dong-san",
+  "title": "Sao lưu và khôi phục sau sự cố cho ERP bất động sản: RPO, RTO",
+  "description": "Thiết kế sao lưu và khôi phục cho hệ thống quản trị bất động sản: RPO, RTO, sao lưu full, diff, log, khôi phục tới thời điểm, lưu ngoài và diễn tập định kỳ.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Với một chủ đầu tư bất động sản, hệ thống quản trị lưu những dữ liệu không thể dựng lại từ trí nhớ: căn nào đã giữ chỗ, khách nào đã nộp bao nhiêu tiền cho đợt nào, hợp đồng nào đã ký và phụ lục nào đã duyệt. Mất vài giờ dữ liệu vào ngày mở bán có thể dẫn tới bán trùng căn; mất phiếu thu đã xác nhận có thể dẫn tới tranh chấp với khách hàng."
+   },
+   {
+    "type": "p",
+    "text": "Hầu hết doanh nghiệp đều “có sao lưu”. Câu hỏi đúng là: nếu máy chủ hỏng lúc 10 giờ sáng nay, chúng ta mất tối đa bao nhiêu phút dữ liệu, cần bao lâu để chạy lại, và lần gần nhất ai đã thử khôi phục thật? Bài viết này trình bày cách trả lời ba câu hỏi đó bằng một thiết kế cụ thể."
+   },
+   {
+    "type": "h2",
+    "text": "Bắt đầu từ hai con số: RPO và RTO"
+   },
+   {
+    "type": "p",
+    "text": "RPO (Recovery Point Objective) là lượng dữ liệu tối đa doanh nghiệp chấp nhận mất, tính bằng thời gian. RTO (Recovery Time Objective) là thời gian tối đa hệ thống được phép ngừng. Hai con số này do ban điều hành quyết định dựa trên tác động nghiệp vụ, không phải do bộ phận CNTT tự đặt."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Hỏi phòng kinh doanh: trong ngày mở bán, mất 15 phút giữ chỗ có chấp nhận được không, nếu không thì phương án dự phòng thủ công là gì?",
+     "Hỏi kế toán: phiếu thu xác nhận trong ngày có bằng chứng gốc nào khác (sao kê, ủy nhiệm chi) để nhập lại không?",
+     "Hỏi ban điều hành: hệ thống ngừng nửa ngày làm việc ảnh hưởng gì đến khách hàng và đối tác?",
+     "Ghi kết quả thành văn bản, có chữ ký người có thẩm quyền, và xem lại mỗi năm hoặc khi mô hình kinh doanh thay đổi."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Một mốc thường được đề xuất cho ERP bất động sản là RPO khoảng 15 phút và RTO vài giờ khi phải dựng máy chủ mới. Đây là điểm khởi đầu để thảo luận, không phải con số áp dụng cho mọi doanh nghiệp."
+   },
+   {
+    "type": "h2",
+    "text": "Ba loại bản sao lưu và lịch chạy"
+   },
+   {
+    "type": "p",
+    "text": "Với cơ sở dữ liệu quan hệ như SQL Server, một thiết kế phổ biến kết hợp ba loại bản sao lưu, chạy ở chế độ khôi phục đầy đủ (FULL recovery):"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "backup-chain",
+     "kind": "matrix",
+     "title": "Ví dụ lịch sao lưu cơ sở dữ liệu ERP",
+     "caption": "Ví dụ minh họa: bản full làm nền, bản diff rút ngắn chuỗi khôi phục, bản log giữ RPO ở mức phút và cho phép khôi phục tới một thời điểm.",
+     "alt": "Bảng ba loại sao lưu full, differential và log với tần suất, nội dung và vai trò trong việc khôi phục dữ liệu.",
+     "corner": "Loại sao lưu",
+     "columns": [
+      "Tần suất ví dụ",
+      "Chứa gì",
+      "Vai trò"
+     ],
+     "rows": [
+      {
+       "label": "Full",
+       "cells": [
+        "Mỗi đêm",
+        "Toàn bộ cơ sở dữ liệu",
+        "Điểm bắt đầu chuỗi"
+       ]
+      },
+      {
+       "label": "Differential",
+       "cells": [
+        "Vài lần mỗi ngày",
+        "Thay đổi từ bản full",
+        "Rút ngắn thời gian khôi phục"
+       ]
+      },
+      {
+       "label": "Log giao dịch",
+       "cells": [
+        "Mỗi 15 phút",
+        "Từng giao dịch đã ghi",
+        "RPO tính bằng phút"
+       ]
+      },
+      {
+       "label": "Tệp tài liệu",
+       "cells": [
+        "Mỗi giờ, tăng dần",
+        "Hồ sơ, bản scan, biên bản",
+        "Đi cùng dữ liệu nghiệp vụ"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Mỗi bản sao lưu nên được kiểm tra tính toàn vẹn ngay sau khi tạo, tính mã băm để phát hiện tệp hỏng, và đẩy ra kho lưu trữ ngoài máy chủ trong vài phút. Bản sao lưu chỉ nằm trên cùng máy chủ với cơ sở dữ liệu thì không bảo vệ được gì khi chính máy chủ đó hỏng."
+   },
+   {
+    "type": "h2",
+    "text": "Khôi phục tới một thời điểm"
+   },
+   {
+    "type": "p",
+    "text": "Không phải sự cố nào cũng là máy chủ hỏng. Tình huống thường gặp hơn là một thao tác sai: nhập nhầm tệp, cấu hình sai một quy tắc, hoặc cần tra cứu dữ liệu đúng như lúc 8 giờ 30 sáng hôm qua. Nhờ chuỗi log giao dịch, có thể khôi phục ra một cơ sở dữ liệu riêng tại đúng thời điểm cần, tra cứu hoặc trích lại dữ liệu, mà không ảnh hưởng hệ thống đang chạy."
+   },
+   {
+    "type": "p",
+    "text": "Nguyên tắc quan trọng: không sửa tay dữ liệu nghiệp vụ trực tiếp trong cơ sở dữ liệu để “chữa cháy”. Dữ liệu đúng được lấy từ bản khôi phục, còn việc điều chỉnh nghiệp vụ đi qua ứng dụng để có nhật ký kiểm toán. Ghi đè cơ sở dữ liệu đang chạy chỉ dành cho sự cố nghiêm trọng và cần phê duyệt bằng văn bản của người có thẩm quyền."
+   },
+   {
+    "type": "h2",
+    "text": "Bảo vệ chính bản sao lưu"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mã hóa bản sao lưu, hoặc dùng mã hóa phía kho lưu trữ nếu phiên bản cơ sở dữ liệu không hỗ trợ.",
+     "Bật khóa đối tượng hoặc lưu phiên bản ở kho ngoài để bản sao lưu không bị xóa hay ghi đè, kể cả khi tài khoản quản trị bị lộ.",
+     "Dùng tài khoản riêng cho sao lưu, chỉ có quyền sao lưu, không đọc dữ liệu nghiệp vụ.",
+     "Lưu khóa mã hóa, chứng chỉ và tệp cấu hình bí mật ở két riêng, tách khỏi bản sao lưu dữ liệu. Thiếu khóa giải mã thì bản sao lưu vô dụng.",
+     "Thời hạn lưu giữ do kế toán trưởng xác nhận, nhất là bản cuối tháng cần giữ lâu theo quy định lưu trữ chứng từ."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Diễn tập khôi phục: bằng chứng duy nhất đáng tin"
+   },
+   {
+    "type": "p",
+    "text": "Một bản sao lưu chưa từng được khôi phục thử chỉ là một giả định. Diễn tập nên được tự động hóa và chạy định kỳ, tối thiểu mỗi tháng, tốt hơn là mỗi tuần."
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Khôi phục chuỗi sao lưu mới nhất vào một cơ sở dữ liệu tạm, khóa không cho người dùng truy cập.",
+     "Chạy kiểm tra tính toàn vẹn của cơ sở dữ liệu.",
+     "So phiên bản cấu trúc, số bảng và số dòng của các bảng lớn nhất với hệ thống đang chạy.",
+     "Ghi biên bản kết quả ĐẠT hoặc KHÔNG ĐẠT kèm thời gian thực hiện, làm bằng chứng cho RTO.",
+     "Xóa cơ sở dữ liệu tạm và cảnh báo ngay nếu kết quả không đạt."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Mỗi quý, nên diễn tập đầy đủ trên một máy chủ khác: cài nền tảng, khôi phục bí mật từ két, kéo bản sao lưu từ kho ngoài, khôi phục cơ sở dữ liệu và tệp tài liệu, khởi động, kiểm tra đăng nhập và bấm giờ từng bước. Đây là cách duy nhất để biết RTO thực tế."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ sao lưu và khôi phục như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Bộ script sao lưu full, differential và log cho SQL Server, kiểm tra VERIFYONLY, tính SHA-256 và đẩy lên kho ngoài; tệp tài liệu đồng bộ tăng dần.",
+     "Khôi phục tới thời điểm ra cơ sở dữ liệu riêng để tra cứu, có chế độ chạy thử xem kế hoạch trước.",
+     "Script diễn tập khôi phục tự động: khôi phục vào cơ sở dữ liệu tạm, chạy DBCC CHECKDB, so số dòng các bảng lớn, ghi biên bản kèm thời gian.",
+     "Tài khoản sao lưu tách riêng; hỗ trợ mã hóa bản sao lưu bằng chứng chỉ trên phiên bản SQL Server có tính năng này.",
+     "Runbook vận hành mô tả lịch cron đề xuất, cảnh báo khi không có bản log mới, quy trình dựng lại trên máy chủ mới và quy trình xử lý sự cố. RPO và RTO cụ thể do doanh nghiệp chốt."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Sao lưu mỗi đêm có đủ không?",
+    "a": "Chỉ đủ nếu doanh nghiệp chấp nhận mất cả ngày dữ liệu. Với giữ chỗ, đặt cọc và phiếu thu phát sinh liên tục, nên bổ sung sao lưu log giao dịch theo phút."
+   },
+   {
+    "q": "Đồng bộ máy chủ dự phòng có thay được sao lưu không?",
+    "a": "Không. Đồng bộ sao chép cả thao tác sai và dữ liệu bị mã hóa tống tiền sang máy dự phòng. Sao lưu có phiên bản mới cho phép quay về trước thời điểm sự cố."
+   },
+   {
+    "q": "Bao lâu nên diễn tập khôi phục một lần?",
+    "a": "Tối thiểu mỗi tháng cho diễn tập tự động và mỗi quý cho diễn tập dựng lại trên máy chủ khác, kèm biên bản lưu cho kiểm toán."
+   }
+  ]
+ },
+ "en": {
+  "slug": "backup-disaster-recovery-real-estate-erp",
+  "title": "Backup and disaster recovery for a real estate ERP: RPO and RTO",
+  "description": "Designing backup and recovery for a real estate management system: RPO, RTO, full, differential and log backups, point-in-time restore, offsite copies, drills.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "A developer's management system holds data nobody can rebuild from memory: which units are on hold, how much each buyer has paid against which instalment, which contracts are signed and which addenda approved. Losing a few hours of data on launch day can mean a unit sold twice; losing confirmed receipts can mean a dispute with a buyer."
+   },
+   {
+    "type": "p",
+    "text": "Almost every company “has backups”. The real questions are: if the server fails at 10 a.m. today, how many minutes of data do we lose at most, how long until we are running again, and when did someone last actually restore one?"
+   },
+   {
+    "type": "h2",
+    "text": "Start with two numbers: RPO and RTO"
+   },
+   {
+    "type": "p",
+    "text": "RPO (Recovery Point Objective) is the most data, measured in time, the business accepts losing. RTO (Recovery Time Objective) is the longest acceptable outage. Management sets both from business impact; IT should not set them alone."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Ask sales: on launch day, could we accept losing 15 minutes of holds, and what is the manual fallback?",
+     "Ask accounting: do receipts confirmed today have other source evidence, such as statements, to re-enter them?",
+     "Ask management: what does half a day of downtime mean for buyers and partners?",
+     "Write the answer down, have it signed, and review it yearly."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "A common starting point for a real estate ERP is an RPO of around 15 minutes and an RTO of a few hours when a new server has to be built. Treat it as a basis for discussion, not a universal figure."
+   },
+   {
+    "type": "h2",
+    "text": "Three backup types and a schedule"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "backup-chain",
+     "kind": "matrix",
+     "title": "Example backup schedule for an ERP database",
+     "caption": "Illustrative example: the full backup is the base, differentials shorten the restore chain, log backups keep RPO in minutes and allow point-in-time restore.",
+     "alt": "Table of full, differential and log backups with frequency, contents and role in recovery, plus document files.",
+     "corner": "Backup type",
+     "columns": [
+      "Example frequency",
+      "Contains",
+      "Role"
+     ],
+     "rows": [
+      {
+       "label": "Full",
+       "cells": [
+        "Nightly",
+        "The whole database",
+        "Start of the chain"
+       ]
+      },
+      {
+       "label": "Differential",
+       "cells": [
+        "Several times a day",
+        "Changes since the full",
+        "Shorter restore time"
+       ]
+      },
+      {
+       "label": "Transaction log",
+       "cells": [
+        "Every 15 minutes",
+        "Every committed transaction",
+        "Minute-level RPO, point in time"
+       ]
+      },
+      {
+       "label": "Document files",
+       "cells": [
+        "Hourly, incremental",
+        "Legal files, scans, minutes",
+        "Travel with business data"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Verify each backup right after it is taken, compute a checksum to detect corrupt files and push it off the server within minutes. A backup that lives only on the database server protects nothing when that server fails."
+   },
+   {
+    "type": "h2",
+    "text": "Point-in-time restore"
+   },
+   {
+    "type": "p",
+    "text": "Many incidents are not hardware failures but mistakes: a wrong file import, a misconfigured rule, or a need to see data exactly as it was at 8:30 yesterday. With the log chain you can restore to a separate database at that moment and look things up without touching production. Never patch business data directly in the database; corrections go through the application so they are audited. Overwriting production is reserved for serious incidents with written approval."
+   },
+   {
+    "type": "h2",
+    "text": "Protect the backups themselves"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Encrypt backups, or use storage-side encryption where the database edition cannot.",
+     "Enable object lock or versioning offsite so backups cannot be deleted, even with stolen admin credentials.",
+     "Use a dedicated backup login that cannot read business data.",
+     "Keep encryption keys, certificates and secret configuration in a separate vault; without them a backup is useless.",
+     "Have the chief accountant confirm retention, especially for month-end copies kept under document retention rules."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Restore drills: the only evidence that counts"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Restore the latest chain into a temporary, locked database.",
+     "Run a database integrity check.",
+     "Compare schema version, table count and row counts of the largest tables with production.",
+     "Record PASS or FAIL with the elapsed time as evidence of RTO.",
+     "Drop the temporary database and alert on failure."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Automate this at least monthly, ideally weekly. Each quarter, rehearse a full rebuild on another server, from restoring secrets to signing in, timing every step: that is the only way to know your real RTO."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports backup and recovery"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Scripts for SQL Server full, differential and log backups with VERIFYONLY, SHA-256 and offsite push; incremental sync of document files.",
+     "Point-in-time restore to a separate database, with a dry run that shows the plan first.",
+     "An automated restore drill: restore to a temporary database, DBCC CHECKDB, row-count comparison and a timed report.",
+     "A separate backup login and certificate-based backup encryption on SQL Server editions that support it.",
+     "An operations runbook with a suggested cron schedule, alerts for missing log backups, rebuild and incident procedures. Specific RPO and RTO targets are set by the customer."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Is a nightly backup enough?",
+    "a": "Only if the business accepts losing a full day of data. With holds, deposits and receipts happening all day, add transaction log backups every few minutes."
+   },
+   {
+    "q": "Can a replicated standby server replace backups?",
+    "a": "No. Replication copies mistakes and ransomware-encrypted data to the standby too. Versioned backups let you go back to before the incident."
+   },
+   {
+    "q": "How often should we run restore drills?",
+    "a": "At least monthly for automated drills and quarterly for a full rebuild on another server, keeping the reports for audit."
+   }
+  ]
+ }
+}

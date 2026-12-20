@@ -1,0 +1,349 @@
+{
+ "key": "ai-prompt-governance",
+ "published": "2026-09-08",
+ "topic": "ai-in-real-estate",
+ "cover": "aiAdmin",
+ "modules": [
+  "administration",
+  "analytics"
+ ],
+ "related": [
+  "ai-data-governance",
+  "ai-agents-by-role",
+  "ai-reporting-grounded-numbers"
+ ],
+ "vi": {
+  "slug": "quan-tri-prompt-ai-doanh-nghiep-bat-dong-san",
+  "title": "Quản trị prompt AI trong doanh nghiệp: phiên bản, quyền, kiểm thử",
+  "description": "Prompt hệ thống của trợ lý AI là cấu hình cần quản trị như quy tắc nghiệp vụ: ai được sửa, kiểm thử lại ra sao và mỗi câu trả lời dùng phiên bản nào.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Khi doanh nghiệp bắt đầu dùng trợ lý AI, phần lớn sự chú ý dồn vào mô hình: mô hình nào thông minh hơn, rẻ hơn. Nhưng trong vận hành hằng ngày, thứ thay đổi thường xuyên nhất và ảnh hưởng trực tiếp nhất đến chất lượng câu trả lời lại là prompt – đoạn hướng dẫn mô tả vai trò, phạm vi, phong cách trả lời và những điều trợ lý không được làm."
+   },
+   {
+    "type": "p",
+    "text": "Một câu sửa nhỏ trong prompt có thể khiến trợ lý thu tiền bắt đầu trả lời câu hỏi về bảng giá, hoặc khiến trợ lý điều hành bỏ đi phần ghi nguồn số liệu. Vì vậy, prompt cần được quản trị như mọi cấu hình nghiệp vụ quan trọng khác: có phiên bản, có người chịu trách nhiệm, có kiểm thử và có lịch sử. Bài viết này tập trung vào prompt; các khía cạnh chính sách dữ liệu và bảo vệ dữ liệu cá nhân đã được trình bày trong bài về quản trị dữ liệu khi dùng AI."
+   },
+   {
+    "type": "h2",
+    "text": "Prompt nào cần quản trị"
+   },
+   {
+    "type": "p",
+    "text": "Có hai loại prompt rất khác nhau trong một hệ thống AI doanh nghiệp:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Prompt hệ thống: hướng dẫn cố định cho từng tác tử, do quản trị viên AI viết, áp dụng cho mọi người dùng. Đây là đối tượng của quản trị.",
+     "Câu hỏi của người dùng: do từng nhân viên gõ khi hỏi. Không cần quản trị như cấu hình, nhưng nên có hướng dẫn cách hỏi và được ghi nhật ký."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Trong prompt hệ thống lại có hai tầng. Tầng nền gồm các quy tắc an toàn bắt buộc – chỉ đọc dữ liệu qua công cụ, không bịa số, không thực hiện thao tác nghiệp vụ – do nhà cung cấp phần mềm cài đặt và doanh nghiệp không nên được phép thay thế. Tầng doanh nghiệp gồm phần mô tả vai trò, thuật ngữ nội bộ, cách trình bày phù hợp với văn hóa công ty, được nối sau tầng nền."
+   },
+   {
+    "type": "h2",
+    "text": "Vòng đời một phiên bản prompt"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "prompt-lifecycle",
+     "kind": "flow",
+     "title": "Vòng đời một phiên bản prompt hệ thống",
+     "caption": "Mọi thay đổi đi qua bản nháp và kiểm thử; phiên bản cũ được khóa và lưu lại để truy vết câu trả lời trong quá khứ.",
+     "alt": "Lưu đồ năm bước: tạo bản nháp từ phiên bản hiện hành, người phụ trách nghiệp vụ góp ý, chạy bộ đánh giá, xác nhận thành phiên bản hiệu lực có xác thực lại, phiên bản cũ ngừng dùng và bị khóa.",
+     "highlight": 2,
+     "steps": [
+      {
+       "label": "Tạo bản nháp",
+       "detail": "Từ phiên bản đang hiệu lực"
+      },
+      {
+       "label": "Góp ý nghiệp vụ",
+       "detail": "Người phụ trách tác tử xem nội dung"
+      },
+      {
+       "label": "Chạy bộ đánh giá",
+       "detail": "So sánh với phiên bản đang dùng"
+      },
+      {
+       "label": "Xác nhận",
+       "detail": "Xác thực lại, ghi nhật ký kiểm toán"
+      },
+      {
+       "label": "Ngừng bản cũ",
+       "detail": "Nội dung khóa, giữ để truy vết"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Nguyên tắc cốt lõi: không sửa trực tiếp phiên bản đang dùng. Mọi thay đổi bắt đầu từ một bản nháp; bản nháp được kiểm thử, rồi mới được xác nhận thành phiên bản hiệu lực. Phiên bản cũ không bị xóa mà chuyển sang trạng thái ngừng dùng, nội dung bị khóa. Nhờ vậy, khi một câu trả lời trong quá khứ bị khiếu nại, doanh nghiệp biết chính xác nó được tạo ra bởi phiên bản prompt nào."
+   },
+   {
+    "type": "h2",
+    "text": "Ai được sửa prompt"
+   },
+   {
+    "type": "p",
+    "text": "Sửa prompt là thao tác có thể làm thay đổi hành vi của AI với toàn bộ người dùng, nên cần được coi là thao tác trọng yếu:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Chỉ một nhóm nhỏ quản trị viên AI có quyền sửa; quyền này không cấp cho khóa API hay tài khoản hệ thống.",
+     "Thao tác sửa và xác nhận yêu cầu xác thực lại, và được ghi nhật ký kiểm toán.",
+     "Mỗi tác tử có một người phụ trách nghiệp vụ – trưởng bộ phận tương ứng – góp ý nội dung và chấp nhận kết quả kiểm thử."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Doanh nghiệp có thể quyết định thêm bước duyệt bởi người thứ hai cho prompt của những tác tử nhạy cảm như tài chính, pháp lý, dù về kỹ thuật lịch sử phiên bản đã cho phép truy vết và quay lại."
+   },
+   {
+    "type": "h2",
+    "text": "Những gì không được đưa vào prompt"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Câu yêu cầu trợ lý bỏ qua quy tắc hoặc chỉ dẫn trước đó – hệ thống nên từ chối lưu những nội dung này.",
+     "Số liệu cụ thể như doanh số, giá căn, công nợ: số liệu phải đến từ công cụ đọc dữ liệu theo quyền người hỏi, không được “dạy” qua prompt.",
+     "Khóa bí mật, mật khẩu, thông tin kết nối.",
+     "Dữ liệu cá nhân của khách hàng hay nhân viên.",
+     "Quyền hạn mới: prompt không mở rộng được danh sách công cụ hay dữ liệu mà tác tử được truy cập; các giới hạn đó được thực thi trong mã."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Kiểm thử trước khi xác nhận"
+   },
+   {
+    "type": "p",
+    "text": "Một thay đổi prompt nên được chạy lại trên bộ ca đánh giá trước khi xác nhận: định tuyến có còn đúng không, trợ lý có còn từ chối dữ liệu ngoài quyền, con số có còn khớp nguồn, có bị lừa bởi nội dung chèn lệnh trong dữ liệu không. So sánh kết quả với phiên bản đang dùng; nếu bất kỳ nhóm ca an toàn nào kém đi, không xác nhận."
+   },
+   {
+    "type": "p",
+    "text": "Ngoài bộ ca chung, người phụ trách nghiệp vụ nên có một danh sách ngắn câu hỏi thật của bộ phận mình – những câu hay được hỏi nhất – để đọc thử câu trả lời trước và sau thay đổi. Việc này mất ít thời gian nhưng phát hiện được những thay đổi về giọng điệu, độ dài hay cách trình bày mà bộ ca tự động khó bắt."
+   },
+   {
+    "type": "h2",
+    "text": "Nhịp rà soát prompt"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Hằng tuần trong giai đoạn đầu: xem câu hỏi bị định tuyến sai, câu trả lời bị người dùng phản hồi chưa tốt.",
+     "Hằng tháng: người phụ trách từng tác tử đề xuất chỉnh sửa, gom lại thành một lần thay đổi có kiểm thử.",
+     "Khi đổi mô hình hoặc nhà cung cấp: chạy lại toàn bộ bộ đánh giá với mọi tác tử, vì cùng một prompt có thể cho kết quả khác trên mô hình khác."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore quản trị prompt như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mỗi tác tử có hướng dẫn hệ thống, danh sách công cụ đọc và quyền cần có; quy tắc nền cố định trong mã, prompt của doanh nghiệp được nối sau và không thay được quy tắc nền.",
+     "Prompt theo doanh nghiệp có phiên bản: nháp, hiệu lực, ngừng dùng; nội dung phiên bản đã rời trạng thái nháp bị khóa; mỗi câu trả lời lưu mã tác tử và số phiên bản prompt.",
+     "Quyền sửa prompt là quyền trọng yếu, bắt buộc xác thực lại, chỉ cấp cho người; mọi thao tác ghi nhật ký kiểm toán; nội dung yêu cầu bỏ qua quy tắc bị từ chối khi lưu.",
+     "Bộ đánh giá 119 ca và màn hình Chất lượng AI giúp so sánh kết quả trước và sau thay đổi; AI tắt mặc định cho tới khi có chính sách dữ liệu được duyệt và ngân sách tháng."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Prompt hệ thống khác câu hỏi của người dùng thế nào?",
+    "a": "Prompt hệ thống là hướng dẫn cố định cho từng tác tử, áp dụng cho mọi người dùng và cần quản trị phiên bản; câu hỏi của người dùng là nội dung từng lượt hỏi, được ghi nhật ký."
+   },
+   {
+    "q": "Có nên cho phép doanh nghiệp sửa toàn bộ prompt?",
+    "a": "Không. Quy tắc an toàn nền nên cố định; doanh nghiệp chỉ bổ sung phần vai trò, thuật ngữ và cách trình bày, nối sau quy tắc nền."
+   },
+   {
+    "q": "Có đưa số liệu kinh doanh vào prompt được không?",
+    "a": "Không nên. Số liệu phải lấy từ công cụ đọc dữ liệu theo quyền người hỏi để luôn đúng và không lộ ra ngoài phạm vi."
+   },
+   {
+    "q": "Khi nào cần chạy lại bộ đánh giá?",
+    "a": "Mỗi lần thay đổi prompt, đổi mô hình hoặc nhà cung cấp, và định kỳ để phát hiện suy giảm chất lượng."
+   }
+  ]
+ },
+ "en": {
+  "slug": "ai-prompt-governance-enterprise",
+  "title": "AI prompt governance in the enterprise: versions, rights, tests",
+  "description": "An AI assistant’s system prompt is configuration to govern like any business rule: who may edit it, how changes are tested and which version wrote each answer.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "When companies start using AI assistants, attention goes to the model – which is smarter, which is cheaper. In daily operation, though, the thing that changes most often and most directly affects answer quality is the prompt: the instructions describing an assistant’s role, scope, style and what it must not do."
+   },
+   {
+    "type": "p",
+    "text": "A small edit can make the collections assistant start answering price-list questions or make the executive assistant drop its data-source notes. Prompts therefore need the same governance as any important business configuration: versions, owners, tests and history. This article focuses on prompts; data policy and personal-data protection are covered in our article on AI data governance."
+   },
+   {
+    "type": "h2",
+    "text": "Which prompts need governance"
+   },
+   {
+    "type": "p",
+    "text": "There are two very different kinds of prompt in an enterprise AI system:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "System prompts: fixed instructions per agent, written by AI administrators and applied to every user. These are what you govern.",
+     "User questions: typed by staff each time. They do not need configuration governance, but should come with guidance on how to ask and be logged."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "System prompts themselves have two layers. The base layer holds mandatory safety rules – read data only through tools, never invent numbers, never perform business actions – set by the software vendor and not replaceable by the company. The company layer adds role descriptions, internal terminology and presentation style, appended after the base layer."
+   },
+   {
+    "type": "h2",
+    "text": "Lifecycle of a prompt version"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "prompt-lifecycle",
+     "kind": "flow",
+     "title": "Lifecycle of a system prompt version",
+     "caption": "Every change goes through a draft and tests; old versions are locked and kept to trace past answers.",
+     "alt": "Five-step flow: create a draft from the active version, business owner review, run the evaluation set, confirm as active with re-authentication, retire and lock the old version.",
+     "highlight": 2,
+     "steps": [
+      {
+       "label": "Create draft",
+       "detail": "From the active version"
+      },
+      {
+       "label": "Business review",
+       "detail": "Agent owner reviews content"
+      },
+      {
+       "label": "Run evaluation",
+       "detail": "Compare with the active version"
+      },
+      {
+       "label": "Confirm",
+       "detail": "Re-authenticate, audit logged"
+      },
+      {
+       "label": "Retire old version",
+       "detail": "Content locked, kept for tracing"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "The core rule: never edit the version in use. Every change starts as a draft, is tested, then confirmed as the active version. Old versions are retired, not deleted, and their content is locked. When a past answer is challenged, you know exactly which prompt version produced it."
+   },
+   {
+    "type": "h2",
+    "text": "Who may edit prompts"
+   },
+   {
+    "type": "p",
+    "text": "Editing a prompt can change AI behaviour for every user, so treat it as a critical operation:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Only a small group of AI administrators may edit; the right is never granted to API keys or system accounts.",
+     "Editing and confirming require re-authentication and are written to the audit log.",
+     "Each agent has a business owner – the relevant department head – who reviews content and accepts test results."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Companies may add a second-person approval for sensitive agents such as finance or legal, even though version history already allows tracing and rollback."
+   },
+   {
+    "type": "h2",
+    "text": "What never goes into a prompt"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Instructions telling the assistant to ignore rules or earlier instructions – the system should refuse to save them.",
+     "Specific figures such as sales, unit prices or balances: numbers must come from data tools under the asker’s permissions, not be “taught” through the prompt.",
+     "Secrets, passwords or connection details.",
+     "Personal data of customers or staff.",
+     "New powers: a prompt cannot widen the tools or data an agent can reach; those limits are enforced in code."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Test before confirming"
+   },
+   {
+    "type": "p",
+    "text": "Run a prompt change against the evaluation set before confirming: is routing still right, does the assistant still refuse out-of-scope data, do numbers still match the source, can injected instructions in data still be resisted? Compare with the active version; if any safety group gets worse, do not confirm."
+   },
+   {
+    "type": "p",
+    "text": "Besides the shared set, each business owner should keep a short list of real questions from their department – the most frequent ones – and read the answers before and after a change. It takes little time and catches shifts in tone, length or layout that automated cases miss."
+   },
+   {
+    "type": "h2",
+    "text": "Review rhythm"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Weekly at first: review misrouted questions and answers users flagged.",
+     "Monthly: each agent owner proposes edits, bundled into one tested change.",
+     "When changing model or provider: rerun the full evaluation for every agent, since the same prompt can behave differently on another model."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore governs prompts"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Each agent has system instructions, a list of read tools and required permissions; base rules are fixed in code and the company’s prompt is appended after them and cannot replace them.",
+     "Company prompts are versioned – draft, active, retired; content is locked once a version leaves draft; every answer stores the agent code and prompt version.",
+     "Prompt editing is a critical permission requiring re-authentication, granted only to people; every action is audited; text asking the assistant to ignore rules is rejected on save.",
+     "The 119-case evaluation set and the AI quality screen compare results before and after a change; AI is off by default until a data policy is approved and a monthly budget is set."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How does a system prompt differ from a user question?",
+    "a": "A system prompt is fixed per agent, applies to every user and needs version governance; a user question is per-turn content that is logged."
+   },
+   {
+    "q": "Should companies be able to rewrite the whole prompt?",
+    "a": "No. Base safety rules should be fixed; companies add role, terminology and style, appended after the base rules."
+   },
+   {
+    "q": "Can business figures go into the prompt?",
+    "a": "No. Figures must come from data tools under the asker’s permissions so they are current and never exposed beyond scope."
+   },
+   {
+    "q": "When should the evaluation set be rerun?",
+    "a": "After every prompt change, after changing model or provider, and periodically to detect quality drift."
+   }
+  ]
+ }
+}

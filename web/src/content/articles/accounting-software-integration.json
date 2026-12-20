@@ -1,0 +1,344 @@
+{
+ "key": "accounting-software-integration",
+ "published": "2026-07-13",
+ "topic": "real-estate-technology",
+ "cover": "autoPosting",
+ "modules": [
+  "accounting",
+  "finance",
+  "analytics"
+ ],
+ "related": [
+  "real-estate-accounting-basics",
+  "api-integration-real-estate",
+  "receipt-confirmation-four-eyes"
+ ],
+ "vi": {
+  "slug": "ket-noi-erp-bat-dong-san-voi-phan-mem-ke-toan",
+  "title": "Kết nối ERP bất động sản với phần mềm kế toán đang dùng",
+  "description": "Giữ phần mềm kế toán hiện có bên cạnh ERP bất động sản: chọn sổ gốc, ánh xạ mã tài khoản, khách hàng, dự án, cách chuyển dữ liệu, chốt kỳ và đối chiếu.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 6,
+  "body": [
+   {
+    "type": "p",
+    "text": "Phần lớn chủ đầu tư bất động sản khi triển khai ERP đã có sẵn một phần mềm kế toán quen thuộc, dùng để lập báo cáo tài chính, quyết toán thuế và xuất hóa đơn. Bộ phận kế toán thường không muốn bỏ công cụ đó, và cũng không nên bỏ ngay khi ERP mới chưa chạy ổn định. Câu hỏi thực tế vì vậy không phải “dùng phần mềm nào” mà là “hai hệ thống chia việc với nhau thế nào”."
+   },
+   {
+    "type": "p",
+    "text": "Nếu không thiết kế rõ, kết quả quen thuộc là cùng một phiếu thu được nhập hai lần ở hai nơi, cuối tháng số dư công nợ khách hàng trên ERP lệch với số dư tài khoản phải thu trên sổ kế toán, và không ai biết bên nào đúng. Bài viết này trình bày cách chọn mô hình, ánh xạ dữ liệu, chuyển dữ liệu và đối chiếu để tránh tình trạng đó."
+   },
+   {
+    "type": "h2",
+    "text": "Câu hỏi đầu tiên: đâu là sổ gốc của từng loại dữ liệu"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi loại dữ liệu chỉ nên có một nơi được tạo và sửa, gọi là sổ gốc. Nơi còn lại chỉ nhận bản sao. Với doanh nghiệp bất động sản, cách phân chia phổ biến là để ERP làm sổ gốc cho nghiệp vụ đặc thù (căn hộ, hợp đồng, lịch thanh toán, phiếu thu theo đợt, hoa hồng đại lý), còn phần mềm kế toán làm sổ gốc cho sổ cái pháp định, hóa đơn và thuế."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "integration-models",
+     "kind": "matrix",
+     "title": "Ba mô hình phối hợp ERP và phần mềm kế toán",
+     "caption": "Ví dụ minh họa: mô hình sổ phụ là điểm khởi đầu phổ biến; doanh nghiệp có thể chuyển dần sang ghi sổ trên ERP khi quy tắc hạch toán đã ổn định.",
+     "alt": "Bảng so sánh ba mô hình: ERP làm sổ phụ chuyển bút toán tổng hợp, ERP làm sổ cái chính, và chạy song song tạm thời, theo nơi ghi sổ cái, dữ liệu chuyển và rủi ro chính.",
+     "corner": "Mô hình",
+     "columns": [
+      "Sổ cái pháp định",
+      "Dữ liệu chuyển",
+      "Rủi ro chính"
+     ],
+     "rows": [
+      {
+       "label": "ERP làm sổ phụ",
+       "cells": [
+        "Phần mềm kế toán",
+        "Bút toán tổng hợp theo kỳ",
+        "Ánh xạ mã sai"
+       ]
+      },
+      {
+       "label": "ERP làm sổ cái",
+       "cells": [
+        "ERP",
+        "Số dư cho báo cáo pháp định",
+        "Thiếu báo cáo dựng sẵn"
+       ]
+      },
+      {
+       "label": "Song song tạm thời",
+       "cells": [
+        "Cả hai",
+        "Đối chiếu, không chuyển",
+        "Nhập hai lần, lệch số"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Mô hình song song chỉ nên dùng trong vài kỳ đầu để kiểm chứng, có ngày kết thúc rõ ràng. Kéo dài nó là cách chắc chắn nhất để phòng kế toán quá tải."
+   },
+   {
+    "type": "h2",
+    "text": "Ánh xạ mã: phần việc quyết định thành bại"
+   },
+   {
+    "type": "p",
+    "text": "Hai hệ thống hiếm khi dùng chung bộ mã. Trước khi chuyển bất kỳ dữ liệu nào, kế toán trưởng cần duyệt một bảng ánh xạ cho từng nhóm danh mục, và bảng này phải được quản lý như tài liệu có phiên bản."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Hệ thống tài khoản: tài khoản trên ERP tương ứng tài khoản và tiểu khoản nào trên phần mềm kế toán; tốt nhất là dùng chung một hệ thống tài khoản do doanh nghiệp khai báo.",
+     "Đối tượng công nợ: mã khách hàng, nhà cung cấp, đại lý; quyết định theo dõi chi tiết đến từng khách hay theo nhóm.",
+     "Đối tượng chi phí và doanh thu: mã dự án, phân khu, mã chi phí ngân sách.",
+     "Pháp nhân: mỗi pháp nhân là một bộ sổ riêng; không bao giờ gộp bút toán của hai công ty dự án.",
+     "Quy ước tên và mã mới: ai được thêm mã, thêm ở đâu trước, mất bao lâu để bên kia có mã tương ứng."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Chuyển dữ liệu: tệp hay API"
+   },
+   {
+    "type": "h3",
+    "text": "Xuất tệp theo kỳ"
+   },
+   {
+    "type": "p",
+    "text": "Cách đơn giản nhất là xuất định kỳ một tệp chứa bút toán hoặc chứng từ đã được duyệt từ ERP, theo định dạng phần mềm kế toán nhập được. Tệp phải chứa mã (không chỉ tên), có tổng kiểm tra và chỉ lấy dữ liệu đã chốt. Ưu điểm là dễ kiểm soát, kế toán xem trước được; nhược điểm là có độ trễ và cần người thao tác."
+   },
+   {
+    "type": "h3",
+    "text": "Tích hợp qua API"
+   },
+   {
+    "type": "p",
+    "text": "Khi khối lượng lớn, có thể viết một chương trình trung gian đọc dữ liệu từ ERP qua API và ghi vào phần mềm kế toán. Chương trình này cần một khóa API riêng với quyền tối thiểu, ghi nhật ký mọi lần chuyển, chống chuyển trùng và dừng lại khi gặp mã chưa ánh xạ thay vì tự tạo mã mới."
+   },
+   {
+    "type": "h3",
+    "text": "Chuyển mức tổng hợp hay chi tiết"
+   },
+   {
+    "type": "p",
+    "text": "Không nhất thiết chuyển từng phiếu thu. Nhiều doanh nghiệp chỉ chuyển bút toán tổng hợp theo ngày hoặc theo kỳ, theo pháp nhân, dự án và tài khoản; chi tiết đến từng khách và từng đợt vẫn tra cứu trên ERP. Mức tổng hợp càng cao thì dữ liệu chuyển càng ít, nhưng đối chiếu chi tiết càng phải dựa vào báo cáo ERP."
+   },
+   {
+    "type": "h2",
+    "text": "Chốt kỳ và đối chiếu hằng tháng"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Đến ngày chốt, mọi phiếu thu, phiếu chi trong kỳ phải được người thứ hai xác nhận trên ERP.",
+     "Khóa kỳ trên ERP để không ai sửa chứng từ của kỳ đã chuyển.",
+     "Xuất hoặc chuyển dữ liệu kỳ sang phần mềm kế toán, lưu tệp và tổng kiểm tra.",
+     "Đối chiếu: tổng công nợ phải thu theo hợp đồng trên ERP so với số dư tài khoản phải thu; tổng tiền thu theo tài khoản ngân hàng so với sổ tiền gửi.",
+     "Mọi chênh lệch được giải thích bằng văn bản và xử lý bằng chứng từ điều chỉnh ở sổ gốc, không sửa tay bên nhận."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Những sai lầm thường gặp"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Cho phép sửa chứng từ ở cả hai hệ thống, rồi không biết bản nào đúng.",
+     "Ánh xạ mã nằm trong một tệp bảng tính cá nhân, không có phiên bản.",
+     "Chuyển cả dữ liệu chưa được duyệt hoặc chưa xác nhận tiền về.",
+     "Không khóa kỳ, để chứng từ của tháng đã chốt bị sửa sau khi đã chuyển.",
+     "Bỏ qua chênh lệch nhỏ hằng tháng cho đến khi chúng cộng dồn thành con số khó giải thích."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore phối hợp với phần mềm kế toán như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "LandCore có phân hệ kế toán riêng: hệ thống tài khoản do doanh nghiệp khai báo, kỳ tháng, khóa kỳ có xác thực lại, bút toán thủ công do người thứ hai ghi sổ, cân đối thử.",
+     "Hạch toán tự động tạo bút toán nháp từ phiếu thu, phiếu nhận hàng, khấu hao và hoa hồng theo quy tắc định khoản do kế toán khai báo; kế toán duyệt trước khi ghi sổ.",
+     "Report Studio xuất CSV hoặc Excel có kèm cột mã để nhập vào phần mềm khác, mọi lần xuất được ghi nhật ký; có thể đặt lịch gửi định kỳ qua thư điện tử.",
+     "Khóa API đối tác cho chương trình tích hợp trung gian, quyền tối thiểu, có hạn dùng và thu hồi được.",
+     "LandCore chưa có kết nối dựng sẵn với một phần mềm kế toán cụ thể, chưa có báo cáo tài chính theo Thông tư 200 dựng sẵn, hóa đơn điện tử hay tờ khai thuế; các phần này tiếp tục thực hiện trên công cụ kế toán doanh nghiệp đang dùng."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Có nên bỏ phần mềm kế toán cũ khi dùng ERP bất động sản?",
+    "a": "Không cần vội. Hãy xác định sổ gốc cho từng loại dữ liệu, chạy ổn định vài kỳ, rồi mới quyết định thu gọn công cụ dựa trên nhu cầu báo cáo pháp định và hóa đơn."
+   },
+   {
+    "q": "Nên chuyển bút toán chi tiết hay tổng hợp?",
+    "a": "Phụ thuộc yêu cầu theo dõi công nợ chi tiết trên sổ kế toán. Nhiều doanh nghiệp chuyển tổng hợp theo dự án và tài khoản, còn chi tiết từng khách tra cứu trên ERP."
+   },
+   {
+    "q": "Phát hiện chênh lệch sau khi đã chuyển dữ liệu thì xử lý ở đâu?",
+    "a": "Ở sổ gốc, bằng chứng từ điều chỉnh có duyệt, sau đó chuyển lại phần điều chỉnh. Không sửa tay ở hệ thống nhận vì sẽ làm hai bên lệch nhau lâu dài."
+   }
+  ]
+ },
+ "en": {
+  "slug": "real-estate-erp-accounting-software-integration",
+  "title": "Connecting a real estate ERP with existing accounting software",
+  "description": "Keeping accounting software next to a real estate ERP: choosing the book of record, mapping accounts and codes, moving data, closing periods and reconciling.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Most developers implementing an ERP already run familiar accounting software for financial statements, tax filings and invoices. Accounting rarely wants to drop it, and should not while the new ERP is still settling in. The practical question is not which tool to use but how the two systems divide the work."
+   },
+   {
+    "type": "p",
+    "text": "Without a clear design, the same receipt gets entered twice, customer receivables in the ERP disagree with the receivables account at month end, and nobody knows which is right. This article covers choosing a model, mapping data, moving it and reconciling."
+   },
+   {
+    "type": "h2",
+    "text": "First question: which system is the book of record"
+   },
+   {
+    "type": "p",
+    "text": "Each kind of data should be created and changed in exactly one place, its book of record; the other system only receives copies. A common split in real estate is the ERP for industry-specific operations (units, contracts, payment schedules, instalment receipts, agency commissions) and the accounting software for the statutory ledger, invoices and tax."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "integration-models",
+     "kind": "matrix",
+     "title": "Three ways to combine an ERP and accounting software",
+     "caption": "Illustrative example: the sub-ledger model is a common starting point; companies can move to posting in the ERP once posting rules are stable.",
+     "alt": "Table comparing three models: ERP as sub-ledger sending summary entries, ERP as main ledger, and temporary parallel running, by statutory ledger, data moved and main risk.",
+     "corner": "Model",
+     "columns": [
+      "Statutory ledger",
+      "Data moved",
+      "Main risk"
+     ],
+     "rows": [
+      {
+       "label": "ERP as sub-ledger",
+       "cells": [
+        "Accounting software",
+        "Periodic summary entries",
+        "Wrong code mapping"
+       ]
+      },
+      {
+       "label": "ERP as main ledger",
+       "cells": [
+        "ERP",
+        "Balances for statutory reports",
+        "No prebuilt statements"
+       ]
+      },
+      {
+       "label": "Temporary parallel",
+       "cells": [
+        "Both",
+        "Reconciliation only",
+        "Double entry, mismatches"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Run in parallel only for the first few periods, with a fixed end date; letting it drag on is the surest way to overload the accounting team."
+   },
+   {
+    "type": "h2",
+    "text": "Code mapping decides success"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Chart of accounts: which ERP account maps to which account and sub-account; ideally both use one chart defined by the company.",
+     "Counterparties: customer, supplier and agency codes, and whether to track per customer or per group.",
+     "Cost and revenue objects: project, sub-division and budget cost codes.",
+     "Legal entities: each is a separate set of books; never merge entries of two project companies.",
+     "New codes: who may add them, where first, and how quickly the other side gets a match."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "The chief accountant should approve the mapping before any data moves and manage it as a versioned document."
+   },
+   {
+    "type": "h2",
+    "text": "Moving data: files or API"
+   },
+   {
+    "type": "p",
+    "text": "The simplest route is a periodic export of approved entries or documents in a format the accounting software can import, carrying codes rather than names, with control totals and only closed data. It is easy to check but involves a delay and a person. At higher volumes, a small middleware program can read the ERP through its API and write to the accounting software. It needs its own least-privilege API key, logs every transfer, prevents double transfers and stops on unmapped codes instead of inventing new ones. Many companies move daily or period summaries by legal entity, project and account, leaving per-buyer detail in the ERP."
+   },
+   {
+    "type": "h2",
+    "text": "Monthly close and reconciliation"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "By the cut-off date every receipt and payment in the period is confirmed by a second person in the ERP.",
+     "Lock the period in the ERP so transferred documents cannot change.",
+     "Export or transfer the period, keeping the file and control totals.",
+     "Reconcile contract receivables in the ERP with the receivables account, and receipts per bank account with the bank ledger.",
+     "Explain every difference in writing and correct it with an approved adjustment in the book of record, never by hand in the receiving system."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Common mistakes"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Allowing edits in both systems.",
+     "Keeping the mapping in a personal spreadsheet without versions.",
+     "Transferring unapproved documents or unconfirmed receipts.",
+     "Not locking periods, so closed months change after transfer.",
+     "Ignoring small monthly differences until they add up."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore works with accounting software"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "LandCore has its own accounting module: a company-defined chart of accounts, monthly periods, period locks with step-up, manual journals posted by a second person and a trial balance.",
+     "Auto-posting creates draft entries from receipts, goods receipts, depreciation and commissions using posting rules defined by accounting; accountants approve before posting.",
+     "Report Studio exports CSV or Excel with code columns for import elsewhere, with every export logged and optional scheduled email delivery.",
+     "Partner API keys for middleware, with minimal roles, expiry and revocation.",
+     "LandCore has no prebuilt connector to a specific accounting package, no prebuilt Circular 200 financial statements, e-invoicing or tax returns; those stay in the accounting tool you already use."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Should we retire our old accounting software when adopting a real estate ERP?",
+    "a": "Not in a hurry. Define the book of record for each kind of data, run stably for a few periods, then decide based on statutory reporting and invoicing needs."
+   },
+   {
+    "q": "Should we transfer detailed or summary entries?",
+    "a": "It depends on how much receivable detail the ledger must hold. Many companies transfer summaries by project and account and look up per-buyer detail in the ERP."
+   },
+   {
+    "q": "Where do we fix a difference found after transfer?",
+    "a": "In the book of record, with an approved adjustment that is then transferred. Editing the receiving system by hand keeps the two out of step."
+   }
+  ]
+ }
+}

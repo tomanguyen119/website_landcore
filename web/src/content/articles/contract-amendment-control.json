@@ -1,0 +1,430 @@
+{
+  "key": "contract-amendment-control",
+  "published": "2026-07-16",
+  "topic": "real-estate-management",
+  "cover": "contractDetail",
+  "modules": [
+    "contracts",
+    "documents",
+    "finance"
+  ],
+  "related": [
+    "sale-purchase-contract-management",
+    "contract-template-governance",
+    "signing-authority-two-person"
+  ],
+  "vi": {
+    "slug": "kiem-soat-phu-luc-hop-dong-mua-ban-bat-dong-san",
+    "title": "Kiểm soát phụ lục hợp đồng mua bán BĐS: loại, duyệt, hiệu lực",
+    "description": "Phụ lục là nơi hợp đồng mua bán bất động sản bị thay đổi nhiều nhất. Cách phân loại phụ lục, ma trận duyệt, kiểm tra nhất quán, ngày hiệu lực và lưu vết.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Hợp đồng mua bán bất động sản thường được soạn kỹ, rà soát nhiều vòng và ký với đủ thẩm quyền. Phụ lục thì khác. Trong vòng đời hai đến bốn năm của một hợp đồng, có thể phát sinh nhiều phụ lục: đổi phương thức thanh toán, điều chỉnh giá theo chính sách mới, chốt diện tích bàn giao, bổ sung đồng sở hữu, thay đổi thông tin liên hệ. Mỗi phụ lục được soạn trong một bối cảnh khác nhau, bởi những người khác nhau, và không ít trường hợp được ký trước rồi mới cập nhật vào hệ thống."
+      },
+      {
+        "type": "p",
+        "text": "Kết quả là hợp đồng gốc được kiểm soát tốt nhưng hợp đồng thực tế đang có hiệu lực, tức hợp đồng gốc cộng tất cả phụ lục, lại không ai nắm chắc. Bài viết đề xuất cách kiểm soát phụ lục như một nghiệp vụ riêng, có phân loại, có ma trận duyệt và có lưu vết."
+      },
+      {
+        "type": "h2",
+        "text": "Phân loại phụ lục theo mức độ tác động"
+      },
+      {
+        "type": "p",
+        "text": "Không phải phụ lục nào cũng có rủi ro như nhau. Phân loại giúp áp dụng mức kiểm soát phù hợp, tránh vừa làm chậm những thay đổi đơn giản, vừa buông lỏng những thay đổi quan trọng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "amendment-types",
+          "kind": "matrix",
+          "title": "Phân loại phụ lục và mức kiểm soát",
+          "caption": "Ví dụ phân loại. Phụ lục ảnh hưởng giá trị hoặc lịch thanh toán cần kiểm tra trần thu tiền và duyệt bốn mắt; phụ lục hành chính có thể đơn giản hơn.",
+          "alt": "Ma trận bốn nhóm phụ lục: tài chính gồm giá và lịch thanh toán; sản phẩm gồm diện tích và đặc điểm; chủ thể gồm bên mua và đồng sở hữu; hành chính gồm thông tin liên hệ; cột ví dụ, kiểm tra bắt buộc và cấp duyệt.",
+          "corner": "Nhóm",
+          "columns": [
+            "Ví dụ",
+            "Kiểm tra bắt buộc",
+            "Cấp duyệt"
+          ],
+          "rows": [
+            {
+              "label": "Tài chính",
+              "cells": [
+                "Giá, phương thức thanh toán",
+                "Trần thu tiền, đã thu",
+                "Tài chính, bốn mắt"
+              ]
+            },
+            {
+              "label": "Sản phẩm",
+              "cells": [
+                "Diện tích, đặc điểm căn",
+                "Đối chiếu biên bản đo",
+                "Kỹ thuật, pháp chế"
+              ]
+            },
+            {
+              "label": "Chủ thể",
+              "cells": [
+                "Bên mua, đồng sở hữu",
+                "Chống trùng, đồng ý dữ liệu",
+                "Pháp chế"
+              ]
+            },
+            {
+              "label": "Hành chính",
+              "cells": [
+                "Địa chỉ liên hệ",
+                "Xác minh yêu cầu của khách",
+                "Trưởng bộ phận"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Phụ lục tài chính"
+      },
+      {
+        "type": "p",
+        "text": "Gồm thay đổi giá, chiết khấu sau ký, đổi phương thức thanh toán, giãn hoặc chia đợt. Đây là nhóm rủi ro cao nhất vì ảnh hưởng trực tiếp tới công nợ, doanh thu, hoa hồng và trần thu tiền theo luật. Nguyên tắc quan trọng: phụ lục tài chính chỉ được xếp lại phần chưa thu, không được động tới các khoản đã thu và đã phân bổ."
+      },
+      {
+        "type": "h3",
+        "text": "Phụ lục về sản phẩm"
+      },
+      {
+        "type": "p",
+        "text": "Thường phát sinh khi chốt diện tích thực tế lúc bàn giao hoặc thay đổi hạng mục hoàn thiện. Cần đối chiếu với biên bản đo đạc và điều khoản điều chỉnh giá theo diện tích đã ký trong hợp đồng gốc."
+      },
+      {
+        "type": "h3",
+        "text": "Phụ lục về chủ thể"
+      },
+      {
+        "type": "p",
+        "text": "Bổ sung, rút bớt đồng sở hữu hoặc thay đổi bên mua. Những thay đổi này có tính pháp lý cao và cần pháp chế kiểm tra điều kiện; dữ liệu khách mới phải đi qua kiểm tra trùng và ghi nhận đồng ý xử lý dữ liệu cá nhân."
+      },
+      {
+        "type": "h2",
+        "text": "Phụ lục phải sinh ra từ dữ liệu, không phải ngược lại"
+      },
+      {
+        "type": "p",
+        "text": "Sai lầm phổ biến nhất là soạn phụ lục bằng tay trên tệp Word, ký với khách, rồi mới nhờ ai đó cập nhật hệ thống. Khi đó, hệ thống và văn bản có thể lệch nhau ở từng con số. Quy trình đúng đi theo chiều ngược lại: thay đổi được đề nghị và duyệt trên hệ thống trước, phụ lục được tạo từ mẫu đã duyệt với dữ liệu trộn từ đề nghị, sau đó mới in và ký."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "amendment-flow",
+          "kind": "flow",
+          "title": "Vòng đời một phụ lục có kiểm soát",
+          "caption": "Dữ liệu được duyệt trước, văn bản sinh sau; thay đổi chỉ có hiệu lực khi việc ký được ghi nhận và xác nhận.",
+          "alt": "Lưu đồ sáu bước: đề nghị thay đổi, kiểm tra nhất quán và trần thu tiền, duyệt theo loại phụ lục, tạo phụ lục từ mẫu, khách ký và ghi nhận ngày ký, thay đổi có hiệu lực.",
+          "steps": [
+            {
+              "label": "Đề nghị thay đổi",
+              "detail": "Loại phụ lục, lý do"
+            },
+            {
+              "label": "Kiểm tra",
+              "detail": "Nhất quán, trần thu tiền"
+            },
+            {
+              "label": "Duyệt",
+              "detail": "Theo ma trận thẩm quyền"
+            },
+            {
+              "label": "Tạo phụ lục",
+              "detail": "Từ mẫu, dữ liệu đã duyệt"
+            },
+            {
+              "label": "Ký và ghi nhận",
+              "detail": "Ngày ký trên phụ lục"
+            },
+            {
+              "label": "Có hiệu lực",
+              "detail": "Lịch, giá, chủ thể mới"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Ngày ký, ngày hiệu lực và ký lùi ngày"
+      },
+      {
+        "type": "p",
+        "text": "Phụ lục thường được ký sau khi duyệt vài ngày, đôi khi vài tuần. Câu hỏi đặt ra: thay đổi có hiệu lực từ ngày nào? Với phụ lục tài chính, ngày hiệu lực quyết định đợt nào đã đến hạn theo lịch mới, có phát sinh phạt chậm thanh toán hay không. Nên quy định rõ ngày ký ghi trên phụ lục là ngày hiệu lực, không được sau ngày ghi nhận và không được trước ngày ký hợp đồng gốc."
+      },
+      {
+        "type": "p",
+        "text": "Ký lùi ngày là thực tế khó tránh hoàn toàn, nhưng cần được giới hạn. Doanh nghiệp nên đặt số ngày tối đa được phép ghi nhận lùi so với ngày hiện tại; vượt quá phải có giải trình và duyệt riêng. Khi ghi nhận ngày ký, hệ thống nên cho xem trước những đợt nào sẽ đến hạn ngay theo lịch mới để người ghi nhận và khách không bị bất ngờ."
+      },
+      {
+        "type": "h2",
+        "text": "Phụ lục chờ ký và các thay đổi chồng chéo"
+      },
+      {
+        "type": "p",
+        "text": "Một phụ lục đã duyệt nhưng khách chưa ký là trạng thái nhạy cảm. Trong thời gian này, nếu một đề nghị khác được tạo trên cùng hợp đồng, rất dễ phát sinh chồng chéo. Nên quy định: khi có phụ lục tài chính đang chờ ký, không tạo đề nghị tài chính mới; muốn thay đổi thì hủy phụ lục chờ ký trước. Danh sách phụ lục chờ ký quá một số ngày nhất định nên được rà định kỳ."
+      },
+      {
+        "type": "h2",
+        "text": "Bản ký và lưu trữ"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi phụ lục sau khi ký cần được quét và lưu cùng hợp đồng gốc, có phiên bản và không ghi đè. Bản ký nên được đối chiếu với bản đã tạo từ hệ thống trước khi ghi nhận hiệu lực: nếu khách sửa tay một điều khoản khi ký, đó là một thay đổi mới cần quay lại bước duyệt, không phải chi tiết để bỏ qua. Người ghi nhận việc ký và người xác nhận nên là hai người khác nhau, như với hợp đồng gốc."
+      },
+      {
+        "type": "h2",
+        "text": "Bức tranh hợp đồng đang hiệu lực"
+      },
+      {
+        "type": "p",
+        "text": "Mục tiêu cuối cùng là bất kỳ ai có quyền cũng xem được hợp đồng đang hiệu lực: giá trị hiện hành, lịch thanh toán hiện hành, các bên hiện hành, cùng danh sách phụ lục theo thứ tự thời gian và bản ký của từng phụ lục. Kiểm toán, pháp chế khi tranh chấp và bộ phận chăm sóc khách hàng đều cần bức tranh này."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ kiểm soát phụ lục ra sao"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, đổi phương thức thanh toán và điều chỉnh giá sau ký được lập thành đề nghị có so sánh trước và sau, kiểm tra trần thu tiền tính cả tiền đã thu, duyệt bốn mắt. Phụ lục chỉ in được khi đề nghị đã duyệt; khi khách ký, người dùng ghi nhận ngày ký trên phụ lục, hệ thống chặn ngày ký trong tương lai, trước ngày ký hợp đồng hoặc lùi quá số ngày theo quy tắc doanh nghiệp khai báo, và cho kiểm tra các đợt đến hạn ngay. Khi có phụ lục đã duyệt đang chờ ký, đề nghị mới bị chặn cho tới khi ghi nhận ký hoặc hủy. Văn bản được tạo từ mẫu Word đã duyệt, lưu vào kho tài liệu kèm mã băm SHA-256; mọi thao tác được ghi nhật ký."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Phụ lục tài chính có được sửa các khoản đã thu không?",
+        "a": "Không nên. Nguyên tắc an toàn là phụ lục chỉ xếp lại phần chưa thu; số đã thu và đã phân bổ giữ nguyên, nếu sai thì xử lý bằng nghiệp vụ đảo có duyệt."
+      },
+      {
+        "q": "Phụ lục có hiệu lực từ ngày duyệt hay ngày ký?",
+        "a": "Nên lấy ngày ký ghi trên phụ lục, với giới hạn không ở tương lai, không trước ngày ký hợp đồng gốc và không lùi quá số ngày doanh nghiệp cho phép."
+      },
+      {
+        "q": "Vì sao không nên soạn phụ lục bằng tay rồi cập nhật hệ thống sau?",
+        "a": "Vì văn bản ký với khách và dữ liệu trên hệ thống dễ lệch nhau. Duyệt dữ liệu trước, tạo phụ lục từ mẫu sau giúp hai bên luôn khớp."
+      },
+      {
+        "q": "Có nên cho tạo nhiều phụ lục tài chính cùng lúc?",
+        "a": "Không nên. Khi một phụ lục tài chính đang chờ ký, đề nghị mới nên bị chặn cho tới khi phụ lục đó được ký hoặc hủy."
+      }
+    ]
+  },
+  "en": {
+    "slug": "sale-contract-addendum-control",
+    "title": "Sale Contract Addenda: Types, Approval and Effective Dates",
+    "description": "Addenda are where property sale contracts change most. How to classify them, set an approval matrix, manage effective dates and keep an audit trail.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Property sale contracts are usually drafted carefully, reviewed several times and signed with proper authority. Addenda are different. Over a two-to-four-year contract life many can arise: payment method changes, price adjustments under new policies, final handover area, added co-owners, changed contact details. Each is drafted in a different context, by different people, and often signed first and entered in the system later."
+      },
+      {
+        "type": "p",
+        "text": "The result: the original contract is well controlled, but the contract actually in force, the original plus every addendum, is something nobody is sure of. This article proposes controlling addenda as a process of its own, with classification, an approval matrix and an audit trail."
+      },
+      {
+        "type": "h2",
+        "text": "Classify addenda by impact"
+      },
+      {
+        "type": "p",
+        "text": "Not every addendum carries the same risk. Classification lets you apply proportionate control, neither slowing simple changes nor loosening important ones."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "amendment-types",
+          "kind": "matrix",
+          "title": "Addendum types and control levels",
+          "caption": "Example classification. Addenda that affect value or schedule need a payment-cap check and four-eyes approval; administrative ones can be simpler.",
+          "alt": "Matrix of four addendum groups: financial (price, payment method), product (area, specifications), parties (buyer, co-owners), administrative (contact details); columns show examples, mandatory checks and approval level.",
+          "corner": "Group",
+          "columns": [
+            "Examples",
+            "Mandatory check",
+            "Approval"
+          ],
+          "rows": [
+            {
+              "label": "Financial",
+              "cells": [
+                "Price, payment method",
+                "Payment caps, amounts paid",
+                "Finance, four eyes"
+              ]
+            },
+            {
+              "label": "Product",
+              "cells": [
+                "Area, unit specification",
+                "Measurement record",
+                "Technical, legal"
+              ]
+            },
+            {
+              "label": "Parties",
+              "cells": [
+                "Buyer, co-owners",
+                "Duplicates, data consent",
+                "Legal"
+              ]
+            },
+            {
+              "label": "Administrative",
+              "cells": [
+                "Contact address",
+                "Verify buyer request",
+                "Department head"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Financial addenda"
+      },
+      {
+        "type": "p",
+        "text": "Price changes, post-signing discounts, payment method changes, deferred or split installments. The highest-risk group because it directly affects receivables, revenue, commission and the statutory payment caps. Key principle: a financial addendum reschedules only the unpaid part; amounts already collected and allocated are not touched."
+      },
+      {
+        "type": "h3",
+        "text": "Product addenda"
+      },
+      {
+        "type": "p",
+        "text": "Usually arise when the actual area is fixed at handover or finishing specifications change. Check against the measurement record and the area-based price adjustment clause of the original contract."
+      },
+      {
+        "type": "h3",
+        "text": "Party addenda"
+      },
+      {
+        "type": "p",
+        "text": "Adding or removing co-owners or changing the buyer. These are legally significant and need legal to check the conditions; new buyer data must go through duplicate checks and consent recording."
+      },
+      {
+        "type": "h2",
+        "text": "Addenda come from data, not the other way round"
+      },
+      {
+        "type": "p",
+        "text": "The most common mistake is drafting an addendum by hand in Word, signing it with the buyer, then asking someone to update the system. System and document can then diverge on any figure. The right flow is reversed: the change is requested and approved in the system first, the addendum is generated from an approved template with data merged from the request, then printed and signed."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "amendment-flow",
+          "kind": "flow",
+          "title": "Life cycle of a controlled addendum",
+          "caption": "Data is approved first and the document generated second; the change takes effect only when signing is recorded and confirmed.",
+          "alt": "Six-step flow: change request, consistency and payment-cap checks, approval by addendum type, addendum generated from template, buyer signs and signing date recorded, change takes effect.",
+          "steps": [
+            {
+              "label": "Change request",
+              "detail": "Addendum type, reason"
+            },
+            {
+              "label": "Checks",
+              "detail": "Consistency, payment caps"
+            },
+            {
+              "label": "Approval",
+              "detail": "Per the authority matrix"
+            },
+            {
+              "label": "Generate addendum",
+              "detail": "Template, approved data"
+            },
+            {
+              "label": "Sign and record",
+              "detail": "Date on the addendum"
+            },
+            {
+              "label": "In force",
+              "detail": "New schedule, price, parties"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Signing date, effective date and backdating"
+      },
+      {
+        "type": "p",
+        "text": "Addenda are often signed days or weeks after approval. From which date does the change apply? For financial addenda the effective date decides which installments are due under the new schedule and whether late penalties arise. Define the date written on the addendum as the effective date, not later than the date it is recorded and not earlier than the original contract's signing."
+      },
+      {
+        "type": "p",
+        "text": "Backdating is hard to eliminate entirely, but it should be limited. Set a maximum number of days a signing date may lie in the past; beyond that, require justification and separate approval. When recording the date, the system should preview which installments become due immediately under the new schedule so neither the recorder nor the buyer is surprised."
+      },
+      {
+        "type": "h2",
+        "text": "Pending addenda and overlapping changes"
+      },
+      {
+        "type": "p",
+        "text": "An approved addendum the buyer has not yet signed is a sensitive state. If another request is created on the same contract meanwhile, overlaps are easy. Rule: while a financial addendum awaits signature, no new financial request; to change course, cancel the pending addendum first. Review addenda pending signature for more than a set number of days periodically."
+      },
+      {
+        "type": "h2",
+        "text": "Signed copies and storage"
+      },
+      {
+        "type": "p",
+        "text": "Every signed addendum should be scanned and stored with the original contract, versioned and never overwritten. Compare the signed copy with the system-generated version before recording it as effective: if the buyer amended a clause by hand when signing, that is a new change that goes back to approval, not a detail to ignore. The person recording the signing and the person confirming it should be different, as for the original contract."
+      },
+      {
+        "type": "h2",
+        "text": "The picture of the contract in force"
+      },
+      {
+        "type": "p",
+        "text": "The goal is that anyone authorised can see the contract in force: current value, current schedule, current parties, plus the addenda in date order with the signed copy of each. Auditors, legal in a dispute and customer service all need this picture."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports addendum control"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, post-signing payment method changes and price adjustments are requests with a before-and-after comparison, a payment-cap check that includes money already collected, and four-eyes approval. The addendum can be printed only once the request is approved; when the buyer signs, the user records the date on the addendum, and the system blocks dates in the future, before the contract signing date or further back than the company's configured limit, and lets the user check which installments fall due immediately. While an approved addendum awaits signature, new requests are blocked until it is signed or cancelled. Documents are generated from approved Word templates and stored with a SHA-256 hash; every action is logged."
+      }
+    ],
+    "faq": [
+      {
+        "q": "May a financial addendum change amounts already collected?",
+        "a": "It should not. The safe principle is that addenda reschedule only the unpaid part; collected and allocated amounts stay, and errors are fixed through approved reversals."
+      },
+      {
+        "q": "Does an addendum take effect on approval or on signing?",
+        "a": "Use the signing date on the addendum, limited to no future dates, no dates before the original contract and no backdating beyond the company's limit."
+      },
+      {
+        "q": "Why not draft by hand and update the system later?",
+        "a": "Because the signed document and system data easily diverge. Approving data first and generating the addendum from a template keeps them aligned."
+      },
+      {
+        "q": "Should several financial addenda be allowed at once?",
+        "a": "No. While one financial addendum awaits signature, new requests should be blocked until it is signed or cancelled."
+      }
+    ]
+  }
+}

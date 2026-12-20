@@ -1,0 +1,472 @@
+{
+  "key": "complaint-handling-sla",
+  "published": "2026-09-10",
+  "topic": "real-estate-management",
+  "cover": "tickets",
+  "modules": [
+    "handover",
+    "analytics",
+    "documents"
+  ],
+  "related": [
+    "after-sales-customer-service",
+    "approval-workflow-design",
+    "audit-trail-real-estate"
+  ],
+  "vi": {
+    "slug": "xu-ly-khieu-nai-khach-hang-phan-tang-leo-thang",
+    "title": "Khiếu nại khách hàng BĐS: phân tầng, leo thang và hạn xử lý",
+    "description": "Quy trình khiếu nại cho doanh nghiệp bất động sản: phân tầng mức độ, hạn phản hồi và xử lý, khi nào leo thang lên pháp chế, ban điều hành và học từ khiếu nại.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Không phải mọi yêu cầu của khách hàng đều là khiếu nại, và không phải mọi khiếu nại đều giống nhau. Một khách phàn nàn nhân viên trả lời chậm khác hẳn một khách cho rằng bị tính phạt sai, và càng khác một nhóm cư dân cùng ký đơn phản ánh chậm cấp sổ hồng. Khi doanh nghiệp xử lý tất cả bằng một quy trình và một hạn xử lý chung, những khiếu nại nghiêm trọng bị chìm giữa hàng trăm yêu cầu thông thường, cho đến khi xuất hiện trên mạng xã hội hoặc trên bàn của cơ quan quản lý."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết đề xuất cách quản trị khiếu nại theo tầng mức độ, với hạn xử lý, người chịu trách nhiệm và ngưỡng leo thang khác nhau cho từng tầng, cùng cách biến dữ liệu khiếu nại thành cải tiến."
+      },
+      {
+        "type": "h2",
+        "text": "Khiếu nại khác yêu cầu ở điểm nào"
+      },
+      {
+        "type": "p",
+        "text": "Yêu cầu là khi khách cần một việc được làm: sửa cửa, cấp bản sao hợp đồng, giải thích phiếu báo. Khiếu nại là khi khách cho rằng doanh nghiệp đã làm sai hoặc chưa làm điều đã cam kết, và mong muốn được khắc phục hoặc bồi hoàn. Sự khác biệt này quan trọng vì khiếu nại có thể dẫn tới tranh chấp, và cách doanh nghiệp phản hồi trong những ngày đầu thường quyết định khiếu nại có leo thang hay không."
+      },
+      {
+        "type": "p",
+        "text": "Vì vậy, khiếu nại nên được ghi nhận như một loại riêng, có quy trình chặt hơn: người xử lý có thẩm quyền cao hơn, phản hồi bằng văn bản và lưu đầy đủ trao đổi."
+      },
+      {
+        "type": "h2",
+        "text": "Phân tầng mức độ khiếu nại"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "complaint-tiers",
+          "kind": "matrix",
+          "title": "Ví dụ phân tầng khiếu nại và hạn xử lý",
+          "caption": "Ví dụ giả định. Hạn cụ thể là quyết định của doanh nghiệp, khai báo thành quy tắc SLA; tầng cao có thể cần thời gian xử lý dài hơn nhưng phản hồi ban đầu phải nhanh hơn.",
+          "alt": "Ma trận bốn tầng khiếu nại: dịch vụ, tài chính, pháp lý, tập thể hoặc công khai; cột ví dụ, phản hồi ban đầu, người chịu trách nhiệm.",
+          "corner": "Tầng",
+          "columns": [
+            "Ví dụ",
+            "Phản hồi ban đầu",
+            "Chủ trì"
+          ],
+          "rows": [
+            {
+              "label": "1. Dịch vụ",
+              "cells": [
+                "Thái độ, chậm trả lời",
+                "Trong ngày làm việc",
+                "Trưởng nhóm chăm sóc"
+              ]
+            },
+            {
+              "label": "2. Tài chính",
+              "cells": [
+                "Phạt, công nợ, hoàn tiền",
+                "Trong ngày làm việc",
+                "Kế toán, chăm sóc"
+              ]
+            },
+            {
+              "label": "3. Pháp lý",
+              "cells": [
+                "Vi phạm hợp đồng, giấy tờ",
+                "Trong vài giờ",
+                "Pháp chế"
+              ]
+            },
+            {
+              "label": "4. Tập thể, công khai",
+              "cells": [
+                "Đơn tập thể, báo chí",
+                "Ngay lập tức",
+                "Ban điều hành"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Tầng 1: dịch vụ"
+      },
+      {
+        "type": "p",
+        "text": "Phàn nàn về thái độ, thời gian chờ, thông tin chưa rõ. Xử lý trong bộ phận chăm sóc khách hàng, mục tiêu là xin lỗi đúng mức, khắc phục và ngăn lặp lại."
+      },
+      {
+        "type": "h3",
+        "text": "Tầng 2: tài chính"
+      },
+      {
+        "type": "p",
+        "text": "Khách cho rằng bị tính phạt sai, phân bổ tiền sai, chưa được hoàn tiền đúng hạn. Cần kế toán kiểm tra số liệu gốc trước khi trả lời, và câu trả lời phải dẫn được tới chứng từ. Người xử lý không nên là người đã thực hiện nghiệp vụ bị khiếu nại."
+      },
+      {
+        "type": "h3",
+        "text": "Tầng 3: pháp lý"
+      },
+      {
+        "type": "p",
+        "text": "Khách viện dẫn vi phạm hợp đồng, yêu cầu bồi thường, đe dọa khởi kiện. Pháp chế chủ trì; mọi văn bản trả lời phải được pháp chế duyệt. Bộ phận chăm sóc khách hàng không tự đưa ra cam kết."
+      },
+      {
+        "type": "h3",
+        "text": "Tầng 4: tập thể hoặc công khai"
+      },
+      {
+        "type": "p",
+        "text": "Đơn có chữ ký của nhiều cư dân, khiếu nại gửi cơ quan quản lý, phản ánh trên báo chí hoặc mạng xã hội. Ban điều hành phải được báo ngay và chỉ định người phát ngôn; các bộ phận không tự trả lời riêng lẻ."
+      },
+      {
+        "type": "h2",
+        "text": "Hạn phản hồi và hạn xử lý"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi khiếu nại nên có hai hạn: hạn phản hồi ban đầu, tức thời điểm khách được xác nhận đã tiếp nhận và biết ai đang xử lý; và hạn xử lý, tức thời điểm có kết quả. Phản hồi ban đầu nhanh có tác dụng xoa dịu lớn hơn nhiều doanh nghiệp nghĩ."
+      },
+      {
+        "type": "p",
+        "text": "Hai điều cần quy định rõ khi tính hạn. Thứ nhất, thời gian chờ khách cung cấp thông tin không nên tính vào thời gian xử lý của doanh nghiệp, nhưng việc chuyển sang trạng thái chờ khách phải ghi rõ đã hỏi gì. Thứ hai, khi khách không hài lòng với kết quả, khiếu nại được mở lại chứ không tạo mới, để số lần mở lại phản ánh chất lượng xử lý."
+      },
+      {
+        "type": "h2",
+        "text": "Leo thang có điều kiện, không theo cảm tính"
+      },
+      {
+        "type": "p",
+        "text": "Leo thang nên được kích hoạt bởi điều kiện rõ ràng, không phụ thuộc vào việc nhân viên có dám báo cấp trên hay không:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quá hạn phản hồi hoặc quá hạn xử lý: tự động báo trưởng bộ phận.",
+          "Khiếu nại bị mở lại lần thứ hai: chuyển lên tầng cao hơn.",
+          "Khách đề cập khởi kiện, cơ quan quản lý hoặc báo chí: chuyển tầng 3 hoặc 4 ngay.",
+          "Nhiều khiếu nại cùng nội dung từ một tòa trong thời gian ngắn: gộp thành vấn đề chung, báo ban điều hành."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "complaint-escalation",
+          "kind": "flow",
+          "title": "Luồng tiếp nhận và leo thang khiếu nại",
+          "caption": "Phân tầng ngay khi tiếp nhận; điều kiện leo thang được kiểm tra liên tục; khiếu nại chỉ đóng khi khách xác nhận kết quả hoặc có quyết định cuối cùng được ghi nhận.",
+          "alt": "Lưu đồ sáu bước: tiếp nhận và ghi nhận, phân tầng mức độ, phản hồi ban đầu, xử lý với người chủ trì theo tầng, leo thang khi đủ điều kiện, đóng khi khách xác nhận.",
+          "steps": [
+            {
+              "label": "Tiếp nhận",
+              "detail": "Ghi nhận đầy đủ, gắn căn"
+            },
+            {
+              "label": "Phân tầng",
+              "detail": "Dịch vụ, tài chính, pháp lý, tập thể"
+            },
+            {
+              "label": "Phản hồi ban đầu",
+              "detail": "Xác nhận, người phụ trách"
+            },
+            {
+              "label": "Xử lý",
+              "detail": "Chủ trì theo tầng"
+            },
+            {
+              "label": "Leo thang",
+              "detail": "Quá hạn, mở lại, rủi ro"
+            },
+            {
+              "label": "Đóng",
+              "detail": "Khách xác nhận kết quả"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Học từ khiếu nại"
+      },
+      {
+        "type": "p",
+        "text": "Khiếu nại là dữ liệu miễn phí về những chỗ quy trình đang hỏng. Mỗi tháng, ban điều hành nên xem một báo cáo ngắn: số khiếu nại theo tầng và theo nguyên nhân, tỷ lệ quá hạn, tỷ lệ mở lại, và ba nguyên nhân gốc lặp lại nhiều nhất cùng hành động khắc phục. Nếu khiếu nại về phạt chậm thanh toán tăng, có thể phiếu báo chưa rõ ràng; nếu khiếu nại về bàn giao tăng ở một tòa, có thể chất lượng hoàn thiện của tòa đó có vấn đề."
+      },
+      {
+        "type": "p",
+        "text": "Điều quan trọng là phân biệt nguyên nhân trực tiếp và nguyên nhân gốc. “Nhân viên trả lời sai” là nguyên nhân trực tiếp; “tài liệu hướng dẫn trả lời chưa cập nhật chính sách mới” mới là nguyên nhân gốc cần sửa."
+      },
+      {
+        "type": "h2",
+        "text": "Lưu vết để tự bảo vệ"
+      },
+      {
+        "type": "p",
+        "text": "Khi khiếu nại trở thành tranh chấp, hồ sơ xử lý là bằng chứng. Mọi trao đổi với khách, thời điểm phản hồi, kết luận và văn bản đã gửi cần được lưu đầy đủ, không sửa xóa. Trao đổi nội bộ cần tách bạch với nội dung gửi khách."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ xử lý khiếu nại ra sao"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, khiếu nại là một loại ticket với phân loại chi tiết theo danh mục doanh nghiệp khai báo, mức ưu tiên và kênh tiếp nhận; hạn phản hồi và hạn xử lý tính theo quy tắc SLA được duyệt. Ticket có trạng thái chờ khách với nội dung đã hỏi, chỉ đóng khi khách xác nhận kết quả kèm kênh xác nhận và đánh giá, mở lại phải có lý do và số lần mở lại được đếm. Trao đổi nội bộ tách với nội dung khách xem trên cổng. Văn bản trả lời có thể tạo từ mẫu Word đã duyệt, nhật ký hoạt động chỉ ghi thêm, và Report Studio có bộ dữ liệu ticket để phân tích theo loại, dự án và thời gian xử lý."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Khiếu nại khác yêu cầu thông thường thế nào?",
+        "a": "Yêu cầu là khách cần một việc được làm; khiếu nại là khách cho rằng doanh nghiệp đã làm sai hoặc chưa làm điều đã cam kết, nên cần quy trình chặt hơn và người xử lý có thẩm quyền hơn."
+      },
+      {
+        "q": "Thời gian chờ khách có tính vào hạn xử lý không?",
+        "a": "Thường không, nhưng khi chuyển sang trạng thái chờ khách phải ghi rõ đã hỏi gì để tránh lạm dụng."
+      },
+      {
+        "q": "Khi nào khiếu nại phải báo ngay ban điều hành?",
+        "a": "Khi là khiếu nại tập thể, gửi cơ quan quản lý hoặc xuất hiện trên báo chí, mạng xã hội; khi đó cần một đầu mối phát ngôn thống nhất."
+      },
+      {
+        "q": "Có nên tạo ticket mới khi khách chưa hài lòng?",
+        "a": "Không nên. Mở lại ticket cũ có lý do để lịch sử liền mạch và số lần mở lại phản ánh chất lượng xử lý."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-complaint-handling-escalation",
+    "title": "Handling Buyer Complaints: Tiers, Escalation and Deadlines",
+    "description": "Complaint handling for real estate firms: severity tiers, response and resolution deadlines, when to escalate to legal or management, and what to learn.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "Not every customer request is a complaint, and not every complaint is alike. A buyer unhappy with slow replies is very different from one who believes a penalty was wrongly charged, and different again from residents jointly petitioning about delayed certificates. When a company runs all of them through one process and one deadline, serious complaints disappear among hundreds of routine requests, until they surface on social media or a regulator's desk."
+      },
+      {
+        "type": "p",
+        "text": "This article proposes managing complaints by severity tier, with different deadlines, owners and escalation thresholds per tier, and turning complaint data into improvement."
+      },
+      {
+        "type": "h2",
+        "text": "How complaints differ from requests"
+      },
+      {
+        "type": "p",
+        "text": "A request is when the buyer needs something done: fix a door, provide a contract copy, explain a notice. A complaint is when the buyer believes the company did something wrong or failed to deliver what it promised, and wants it put right or compensated. The difference matters because complaints can become disputes, and the first days of response often decide whether they escalate."
+      },
+      {
+        "type": "p",
+        "text": "So log complaints as a separate type with a tighter process: a more senior handler, written responses and a complete record of exchanges."
+      },
+      {
+        "type": "h2",
+        "text": "Severity tiers"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "complaint-tiers",
+          "kind": "matrix",
+          "title": "Example complaint tiers and deadlines",
+          "caption": "Hypothetical example. Exact deadlines are a company decision declared as SLA rules; higher tiers may take longer to resolve but need a faster first response.",
+          "alt": "Matrix of four complaint tiers: service, financial, legal, collective or public; columns show examples, first response and owner.",
+          "corner": "Tier",
+          "columns": [
+            "Examples",
+            "First response",
+            "Owner"
+          ],
+          "rows": [
+            {
+              "label": "1. Service",
+              "cells": [
+                "Attitude, slow replies",
+                "Same business day",
+                "Customer care lead"
+              ]
+            },
+            {
+              "label": "2. Financial",
+              "cells": [
+                "Penalty, balance, refund",
+                "Same business day",
+                "Accounting, care"
+              ]
+            },
+            {
+              "label": "3. Legal",
+              "cells": [
+                "Contract breach, documents",
+                "Within hours",
+                "Legal"
+              ]
+            },
+            {
+              "label": "4. Collective, public",
+              "cells": [
+                "Petition, media",
+                "Immediately",
+                "Management"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Tier 1: service"
+      },
+      {
+        "type": "p",
+        "text": "Complaints about attitude, waiting times or unclear information. Handled within customer service; the aim is a proportionate apology, a fix and prevention."
+      },
+      {
+        "type": "h3",
+        "text": "Tier 2: financial"
+      },
+      {
+        "type": "p",
+        "text": "The buyer believes a penalty was wrong, money was misallocated or a refund is late. Accounting checks the source data before replying, and the answer must point to documents. The handler should not be the person who performed the disputed transaction."
+      },
+      {
+        "type": "h3",
+        "text": "Tier 3: legal"
+      },
+      {
+        "type": "p",
+        "text": "The buyer cites a contract breach, claims compensation or threatens litigation. Legal leads; every written reply is approved by legal. Customer service makes no commitments on its own."
+      },
+      {
+        "type": "h3",
+        "text": "Tier 4: collective or public"
+      },
+      {
+        "type": "p",
+        "text": "Petitions signed by many residents, complaints to regulators, press or social media coverage. Management must be told at once and appoint a spokesperson; departments do not reply individually."
+      },
+      {
+        "type": "h2",
+        "text": "Response and resolution deadlines"
+      },
+      {
+        "type": "p",
+        "text": "Each complaint should have two deadlines: first response, when the buyer is told it was received and who is handling it; and resolution, when there is an outcome. A fast first response calms things far more than many companies expect."
+      },
+      {
+        "type": "p",
+        "text": "Define two things for the clock. First, time waiting for the buyer's information should not count against the company, but moving to \"waiting for customer\" must record what was asked. Second, when the buyer is unhappy with the outcome, the complaint is reopened, not recreated, so the reopen count reflects handling quality."
+      },
+      {
+        "type": "h2",
+        "text": "Escalation by condition, not by courage"
+      },
+      {
+        "type": "p",
+        "text": "Escalation should be triggered by clear conditions, not by whether staff dare to tell their manager:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Response or resolution deadline missed: notify the department head automatically.",
+          "Complaint reopened a second time: move to a higher tier.",
+          "Buyer mentions litigation, regulators or the press: move to tier 3 or 4 immediately.",
+          "Several complaints with the same content from one building in a short time: treat as a common issue and inform management."
+        ]
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "complaint-escalation",
+          "kind": "flow",
+          "title": "Complaint intake and escalation",
+          "caption": "Tier on intake; escalation conditions are checked continuously; a complaint closes only when the buyer confirms the outcome or a final decision is recorded.",
+          "alt": "Six-step flow: intake and logging, tier assignment, first response, handling by the tier owner, escalation when conditions are met, closure when the buyer confirms.",
+          "steps": [
+            {
+              "label": "Intake",
+              "detail": "Full record, linked to unit"
+            },
+            {
+              "label": "Assign tier",
+              "detail": "Service, financial, legal, public"
+            },
+            {
+              "label": "First response",
+              "detail": "Acknowledge, name owner"
+            },
+            {
+              "label": "Handle",
+              "detail": "Owner per tier"
+            },
+            {
+              "label": "Escalate",
+              "detail": "Overdue, reopened, risk"
+            },
+            {
+              "label": "Close",
+              "detail": "Buyer confirms outcome"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Learning from complaints"
+      },
+      {
+        "type": "p",
+        "text": "Complaints are free data about where processes are broken. Each month management should see a short report: complaints by tier and cause, overdue share, reopen rate, and the three most frequent root causes with corrective actions. Rising complaints about late penalties may mean unclear notices; rising handover complaints in one building may mean finishing quality problems there."
+      },
+      {
+        "type": "p",
+        "text": "Separate the direct cause from the root cause. \"The agent gave a wrong answer\" is direct; \"the answer guide was not updated for the new policy\" is the root cause to fix."
+      },
+      {
+        "type": "h2",
+        "text": "Keep a trail to protect yourself"
+      },
+      {
+        "type": "p",
+        "text": "When a complaint becomes a dispute, the handling record is evidence. Every exchange with the buyer, response time, conclusion and letter sent must be kept in full, never edited or deleted. Internal discussion stays separate from what is sent to the buyer."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports complaint handling"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, a complaint is a ticket type with a detail category from a company-defined list, a priority and an intake channel; response and resolution deadlines follow approved SLA rules. Tickets have a waiting-for-customer state that records what was asked, close only when the customer confirms the outcome with confirmation channel and rating, require a reason to reopen and count reopenings. Internal notes are separate from what the customer sees on the portal. Reply letters can be generated from approved Word templates, the activity log is append-only, and Report Studio's ticket dataset supports analysis by type, project and handling time."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How is a complaint different from a request?",
+        "a": "A request needs something done; a complaint claims the company did something wrong or failed to deliver, so it needs a tighter process and a more senior handler."
+      },
+      {
+        "q": "Does time waiting for the customer count?",
+        "a": "Usually not, but moving to \"waiting for customer\" must record what was asked to prevent abuse."
+      },
+      {
+        "q": "When must management be told immediately?",
+        "a": "For collective complaints, complaints to regulators, or press and social media coverage; then a single spokesperson is needed."
+      },
+      {
+        "q": "Should a new ticket be created when the buyer is still unhappy?",
+        "a": "No. Reopen the original with a reason so the history stays intact and the reopen count reflects quality."
+      }
+    ]
+  }
+}

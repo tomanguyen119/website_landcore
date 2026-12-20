@@ -1,0 +1,360 @@
+{
+ "key": "absorption-rate-metric",
+ "published": "2026-06-02",
+ "topic": "business-intelligence",
+ "cover": "inventoryProject",
+ "modules": [
+  "analytics",
+  "inventory",
+  "sales"
+ ],
+ "related": [
+  "sales-dashboard-metrics",
+  "metric-dictionary",
+  "sensitivity-analysis-price-velocity"
+ ],
+ "vi": {
+  "slug": "ty-le-hap-thu-du-an-bat-dong-san",
+  "title": "Tỷ lệ hấp thụ dự án bất động sản: công thức và cách đọc đúng",
+  "description": "Tỷ lệ hấp thụ đo phần hàng đang chào bán được ký trong tháng. Bài viết nêu công thức, cách chọn tử số, mẫu số, số tháng tồn kho và các lỗi làm số liệu sai.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Trong mọi cuộc họp kinh doanh của chủ đầu tư, câu hỏi “dự án đang bán nhanh hay chậm” luôn xuất hiện. Câu trả lời thường là một con số số căn bán trong tháng. Nhưng 40 căn trên một rổ hàng 100 căn và 40 căn trên rổ hàng 1.000 căn là hai tình huống hoàn toàn khác nhau. Tỷ lệ hấp thụ ra đời để trả lời câu hỏi đó một cách công bằng: trong số hàng đang thực sự chào bán, bao nhiêu phần đã được thị trường “hấp thụ” trong kỳ."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này tập trung vào tỷ lệ hấp thụ ở cấp dự án – chỉ số tính được từ dữ liệu bảng hàng và giao dịch của chính doanh nghiệp. Tỷ lệ hấp thụ của cả thị trường (toàn khu vực, toàn phân khúc) cần dữ liệu bên ngoài và nằm ngoài phạm vi bài viết."
+   },
+   {
+    "type": "h2",
+    "text": "Định nghĩa và công thức chuẩn"
+   },
+   {
+    "type": "p",
+    "text": "Tỷ lệ hấp thụ tháng là số sản phẩm được ký hợp đồng mua bán trong tháng chia cho tổng số sản phẩm có thể bán trong tháng đó. “Có thể bán” gồm hàng còn trống đầu tháng cộng hàng mở bán mới trong tháng."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "absorption-formula",
+     "kind": "stack",
+     "title": "Công thức tỷ lệ hấp thụ tháng ở cấp dự án",
+     "caption": "Tử số là sản phẩm ký hợp đồng trong tháng; mẫu số là hàng có thể bán trong tháng. Hàng khóa và hàng chưa mở bán không tính.",
+     "alt": "Sơ đồ ba tầng: tử số là số sản phẩm ký hợp đồng trong tháng, mẫu số là hàng còn trống đầu tháng cộng hàng mở bán mới trong tháng, kết quả là tỷ lệ hấp thụ tính theo phần trăm.",
+     "layers": [
+      {
+       "label": "Tử số",
+       "detail": "Số sản phẩm ký hợp đồng mua bán trong tháng"
+      },
+      {
+       "label": "Mẫu số",
+       "detail": "Hàng còn trống đầu tháng + hàng mở bán mới trong tháng"
+      },
+      {
+       "label": "Loại khỏi mẫu số",
+       "detail": "Hàng khóa, chưa mở bán, đã ký từ kỳ trước"
+      },
+      {
+       "label": "Kết quả",
+       "detail": "Tỷ lệ hấp thụ (%) = Tử số / Mẫu số"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Có ba lý do mẫu số phải gồm cả hàng mở mới. Thứ nhất, nếu chỉ lấy hàng tồn đầu tháng, tháng mở bán một phân khu mới sẽ cho tỷ lệ trên 100% – vô nghĩa. Thứ hai, chỉ số phải phản ánh đúng lượng hàng đội kinh doanh được phép chào. Thứ ba, khi so sánh giữa các tháng, mẫu số nhất quán giúp loại trừ ảnh hưởng của lịch mở bán."
+   },
+   {
+    "type": "h3",
+    "text": "Những gì không nằm trong mẫu số"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Sản phẩm chưa mở bán hoặc mới ở trạng thái sẵn sàng mở bán.",
+     "Sản phẩm bị khóa (giữ lại cho chủ đầu tư, đang tranh chấp, chờ điều chỉnh thiết kế).",
+     "Sản phẩm đã ký hợp đồng từ các kỳ trước."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Sản phẩm đang giữ chỗ hoặc đặt cọc đầu tháng là vùng xám: chúng không còn trống, nhưng có thể quay lại rổ hàng nếu giao dịch hủy. Cách làm đơn giản và nhất quán là để chúng ngoài mẫu số; khi giao dịch hủy và căn trở lại trạng thái còn trống, căn đó sẽ xuất hiện trong mẫu số của tháng sau."
+   },
+   {
+    "type": "h2",
+    "text": "Chọn tử số: ký hợp đồng hay đặt cọc"
+   },
+   {
+    "type": "p",
+    "text": "Định nghĩa phổ biến dùng số sản phẩm ký hợp đồng trong tháng làm tử số. Ưu điểm là đây là cam kết pháp lý, ít biến động. Nhược điểm là độ trễ: một căn đặt cọc trong tháng 3 có thể chỉ ký hợp đồng vào tháng 4 hoặc tháng 5."
+   },
+   {
+    "type": "p",
+    "text": "Một số đội kinh doanh muốn dùng số giao dịch đặt cọc vì phản ánh nhu cầu nhanh hơn. Cả hai đều hợp lệ, miễn là doanh nghiệp chọn một định nghĩa làm chuẩn, đặt tên rõ ràng và không trộn lẫn. Nếu muốn theo dõi cả hai, hãy gọi là “tỷ lệ hấp thụ theo ký” và “tỷ lệ hấp thụ theo cọc”, ghi vào từ điển chỉ số kèm người sở hữu – thường là giám đốc kinh doanh."
+   },
+   {
+    "type": "h2",
+    "text": "Số tháng tồn kho: mặt kia của tỷ lệ hấp thụ"
+   },
+   {
+    "type": "p",
+    "text": "Tỷ lệ hấp thụ cho biết tốc độ; số tháng tồn kho cho biết còn bao lâu để bán hết với tốc độ đó. Công thức thường dùng: số sản phẩm còn trống chia cho bình quân số sản phẩm ký trong ba tháng gần nhất."
+   },
+   {
+    "type": "p",
+    "text": "Đây là chỉ số dự báo, không phải số thực tế, vì nó giả định tốc độ ba tháng gần nhất sẽ tiếp diễn. Khi trình bày cho ban điều hành, nên ghi rõ nhãn “dự báo” và giả định đi kèm. Một dự án có 300 căn còn trống và bình quân ký 25 căn mỗi tháng sẽ có khoảng 12 tháng tồn kho – con số này cần đặt cạnh tiến độ xây dựng và lịch thu tiền để thấy rủi ro dòng tiền."
+   },
+   {
+    "type": "h2",
+    "text": "Đọc tỷ lệ hấp thụ theo nhiều chiều"
+   },
+   {
+    "type": "p",
+    "text": "Một con số hấp thụ cho cả dự án che giấu nhiều thông tin. Nên cắt theo:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Phân khu, tòa hoặc giai đoạn: phát hiện khu vực bán chậm để điều chỉnh chính sách riêng.",
+     "Loại sản phẩm: căn hộ một phòng ngủ, hai phòng ngủ, nhà phố, biệt thự thường có tốc độ rất khác nhau.",
+     "Khoảng giá hoặc tầng, hướng: kiểm tra bảng giá có đang đặt quá cao ở một nhóm sản phẩm.",
+     "Kênh bán: so sánh hàng được phân cho đại lý với hàng do đội nội bộ bán."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Tỷ lệ hấp thụ là chỉ số tỷ lệ nên không cộng được giữa các phân khu. Muốn có số của cả dự án, phải cộng tử số và mẫu số riêng rồi mới chia lại – không lấy trung bình các tỷ lệ."
+   },
+   {
+    "type": "h2",
+    "text": "Những lỗi khiến tỷ lệ hấp thụ sai lệch"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Tính hàng khóa vào mẫu số: dự án có nhiều căn khóa sẽ trông như bán chậm dù hàng thực chào bán đang đi tốt.",
+     "Không trừ giao dịch hủy đúng kỳ: nếu sửa lại số của tháng cũ khi hợp đồng chấm dứt, báo cáo đã chốt sẽ thay đổi. Nên ghi nhận phần hủy vào kỳ chấm dứt và theo dõi riêng tỷ lệ hấp thụ ròng.",
+     "Dùng tồn kho tại thời điểm xem báo cáo thay vì tồn kho đầu tháng: con số thay đổi mỗi lần mở lại báo cáo.",
+     "So sánh tháng mở bán với tháng thường: tháng mở bán luôn cao đột biến; hãy so sánh các tháng ở cùng “tuổi” kể từ khi mở bán.",
+     "Lấy trung bình tỷ lệ giữa các dự án có quy mô khác nhau."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Dữ liệu cần có và cách LandCore hỗ trợ"
+   },
+   {
+    "type": "p",
+    "text": "Để tính đúng, hệ thống phải lưu được trạng thái từng căn theo thời gian và sự kiện giao dịch có ngày rõ ràng. Trên LandCore:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Bảng hàng quản lý trạng thái bán của từng sản phẩm, kèm lịch sử chuyển trạng thái, nên xác định được hàng còn trống, hàng khóa và hàng mở mới trong kỳ.",
+     "Doanh số và số sản phẩm ký được ghi theo sự kiện; giao dịch hủy ghi âm vào kỳ hủy, không sửa kỳ đã chốt.",
+     "Report Studio có bộ dữ liệu kho căn và sự kiện bán hàng để dựng bảng hấp thụ theo phân khu, loại sản phẩm, kênh; chỉ số tính toán giúp lưu công thức dùng chung.",
+     "Dashboard điều hành hiển thị các KPI kho căn và bán hàng như số căn còn trống, đang giao dịch và số sản phẩm ký trong kỳ, lọc theo dự án và pháp nhân."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Tỷ lệ hấp thụ của toàn thị trường cần dữ liệu bên ngoài và không có sẵn trong LandCore; doanh nghiệp nên lấy từ báo cáo nghiên cứu thị trường và ghi rõ nguồn khi đặt cạnh số nội bộ."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Tỷ lệ hấp thụ bao nhiêu là tốt?",
+    "a": "Không có ngưỡng chung cho mọi dự án. Hãy so sánh với kế hoạch bán hàng đã duyệt, với các phân khu khác cùng dự án và với chính dự án ở cùng tuổi kể từ khi mở bán."
+   },
+   {
+    "q": "Nên dùng số ký hợp đồng hay số đặt cọc làm tử số?",
+    "a": "Cả hai đều dùng được. Quan trọng là chọn một định nghĩa chuẩn, đặt tên rõ và không trộn lẫn; nếu theo dõi cả hai thì gọi tên khác nhau."
+   },
+   {
+    "q": "Có cộng tỷ lệ hấp thụ của các phân khu để ra số dự án được không?",
+    "a": "Không. Cộng riêng tử số và mẫu số của các phân khu rồi chia lại; không lấy trung bình các tỷ lệ."
+   },
+   {
+    "q": "Số tháng tồn kho có phải số thực tế không?",
+    "a": "Không. Đây là chỉ số dự báo dựa trên giả định tốc độ bán gần đây tiếp diễn, nên cần ghi nhãn dự báo và nêu giả định."
+   }
+  ]
+ },
+ "en": {
+  "slug": "real-estate-absorption-rate",
+  "title": "Project absorption rate in real estate: formula and pitfalls",
+  "description": "Absorption rate measures how much stock on offer is signed each month: the formula, numerator and denominator choices, months of supply and common errors.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "In every developer sales meeting someone asks whether the project is selling fast or slow. The answer is usually a count of units sold this month. But 40 units out of 100 on offer and 40 out of 1,000 are very different situations. Absorption rate answers the question fairly: of the stock actually on offer, how much did the market absorb in the period?"
+   },
+   {
+    "type": "p",
+    "text": "This article covers project-level absorption – a metric you can compute from your own inventory and transaction data. Market-wide absorption across a district or segment needs external data and is out of scope."
+   },
+   {
+    "type": "h2",
+    "text": "Definition and standard formula"
+   },
+   {
+    "type": "p",
+    "text": "Monthly absorption is the number of units with a signed sale and purchase contract in the month, divided by the units that could be sold in that month: units available at the start of the month plus units newly released during it."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "absorption-formula",
+     "kind": "stack",
+     "title": "Monthly project absorption rate formula",
+     "caption": "The numerator is units signed in the month; the denominator is stock that could be sold in the month. Locked and unreleased units are excluded.",
+     "alt": "Three-layer diagram: numerator is units with a signed contract in the month, denominator is units available at month start plus units released during the month, giving the absorption rate as a percentage.",
+     "layers": [
+      {
+       "label": "Numerator",
+       "detail": "Units with a signed sale contract in the month"
+      },
+      {
+       "label": "Denominator",
+       "detail": "Available at month start + newly released during the month"
+      },
+      {
+       "label": "Excluded",
+       "detail": "Locked, unreleased, and units signed in earlier periods"
+      },
+      {
+       "label": "Result",
+       "detail": "Absorption rate (%) = numerator / denominator"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "The denominator includes new releases for three reasons. Without them, a month that opens a new phase can exceed 100% – a meaningless result. The metric should reflect the stock the sales team was allowed to offer. And a consistent denominator removes the effect of the release calendar when comparing months."
+   },
+   {
+    "type": "h3",
+    "text": "What stays out of the denominator"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Units not yet released or only ready for release.",
+     "Locked units (retained by the developer, in dispute, awaiting design changes).",
+     "Units signed in earlier periods."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Units on hold or deposited at the start of the month are a grey zone: they are not available, but may return if the deal is cancelled. The simple, consistent approach is to leave them out; if a deal is cancelled and the unit becomes available again, it enters the next month’s denominator."
+   },
+   {
+    "type": "h2",
+    "text": "Choosing the numerator: contracts or deposits"
+   },
+   {
+    "type": "p",
+    "text": "The common definition counts units with a signed contract. It is a legal commitment and stable, but it lags: a unit deposited in March may only sign in April or May."
+   },
+   {
+    "type": "p",
+    "text": "Some sales teams prefer deposits because they show demand earlier. Both are valid, provided one definition is the standard, clearly named and never mixed. If you track both, call them “absorption by contract” and “absorption by deposit” and record each in the metric dictionary with an owner – usually the sales director."
+   },
+   {
+    "type": "h2",
+    "text": "Months of supply: the other side of absorption"
+   },
+   {
+    "type": "p",
+    "text": "Absorption tells you speed; months of supply tells you how long it would take to sell what is left at that speed. The usual formula is available units divided by the average units signed over the last three months."
+   },
+   {
+    "type": "p",
+    "text": "This is a forecast, not an actual, because it assumes recent speed continues. Label it as a forecast and state the assumption. A project with 300 available units signing 25 a month on average has about 12 months of supply – a figure to read alongside construction progress and the collection schedule."
+   },
+   {
+    "type": "h2",
+    "text": "Reading absorption across dimensions"
+   },
+   {
+    "type": "p",
+    "text": "One project-wide number hides a lot. Slice it by:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Subdivision, tower or phase, to spot slow areas that need their own policy.",
+     "Product type: one-bed, two-bed, townhouses and villas move at very different speeds.",
+     "Price band, floor or orientation, to test whether part of the price list is set too high.",
+     "Channel, comparing stock allocated to agencies with stock sold in-house."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Absorption is a ratio, so it does not add up across subdivisions. For a project figure, sum numerators and denominators first and divide again – never average the ratios."
+   },
+   {
+    "type": "h2",
+    "text": "Errors that distort absorption"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Counting locked units in the denominator, which makes a project look slow even when the stock on offer is moving well.",
+     "Rewriting old months when contracts terminate. Book cancellations in the termination period and track net absorption separately, so closed reports never change.",
+     "Using stock at the time the report is opened instead of stock at month start, so the number changes every time.",
+     "Comparing a launch month with a normal month. Launch months always spike; compare months of the same age since release.",
+     "Averaging ratios across projects of different sizes."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Data you need and how LandCore helps"
+   },
+   {
+    "type": "p",
+    "text": "A correct calculation needs each unit’s status over time and dated transaction events. In LandCore:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The sales inventory keeps each unit’s sales status with a status history, so available, locked and newly released units can be identified for any period.",
+     "Signed units and contract value are recorded as events; cancellations are booked negatively in the cancellation period without changing closed periods.",
+     "Report Studio provides inventory and sales-event datasets to build absorption tables by subdivision, product type and channel, with calculated metrics to keep one shared formula.",
+     "The executive dashboard shows inventory and sales KPIs such as available units, units in process and units signed in the period, filtered by project and legal entity."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Market-wide absorption requires external data and is not built into LandCore; take it from market research and cite the source when placing it next to internal figures."
+   }
+  ],
+  "faq": [
+   {
+    "q": "What is a good absorption rate?",
+    "a": "There is no universal threshold. Compare against the approved sales plan, other subdivisions of the same project and the same project at the same age since release."
+   },
+   {
+    "q": "Should the numerator use contracts or deposits?",
+    "a": "Either works. Choose one as the standard, name it clearly and never mix them; if you track both, give them different names."
+   },
+   {
+    "q": "Can I add subdivision absorption rates to get the project rate?",
+    "a": "No. Sum the numerators and denominators across subdivisions and divide again; do not average ratios."
+   },
+   {
+    "q": "Is months of supply an actual figure?",
+    "a": "No. It is a forecast that assumes recent sales speed continues, so label it as such and state the assumption."
+   }
+  ]
+ }
+}

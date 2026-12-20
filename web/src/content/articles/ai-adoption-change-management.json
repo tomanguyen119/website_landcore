@@ -1,0 +1,389 @@
+{
+ "key": "ai-adoption-change-management",
+ "published": "2026-11-19",
+ "topic": "ai-in-real-estate",
+ "cover": "aiAssistant",
+ "modules": [
+  "administration",
+  "analytics"
+ ],
+ "related": [
+  "ai-in-real-estate-business",
+  "erp-implementation-roadmap-real-estate",
+  "ai-agents-by-role"
+ ],
+ "vi": {
+  "slug": "quan-tri-thay-doi-khi-ap-dung-ai-doanh-nghiep-bat-dong-san",
+  "title": "Quản trị thay đổi khi áp dụng AI: nhân viên dùng thật, dùng đúng",
+  "description": "Bật AI chưa đủ để nhân viên dùng. Lộ trình quản trị thay đổi: người dẫn dắt, đào tạo theo vai trò, quy tắc sử dụng, vòng phản hồi và đo mức độ áp dụng.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Nhiều doanh nghiệp bật trợ lý AI trên hệ thống, gửi một email thông báo, rồi vài tháng sau nhận ra chỉ một số ít người dùng thường xuyên. Phần còn lại thử vài câu, nhận một câu trả lời chưa đúng ý, rồi quay về cách làm cũ. Một số khác lại dùng quá đà – sao chép câu trả lời của AI vào văn bản gửi khách mà không kiểm tra. Cả hai tình huống đều không phải vấn đề công nghệ, mà là vấn đề quản trị thay đổi."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này đề xuất một lộ trình quản trị thay đổi khi đưa trợ lý AI vào doanh nghiệp bất động sản, để nhân viên dùng thật và dùng đúng."
+   },
+   {
+    "type": "h2",
+    "text": "Vì sao áp dụng AI khác áp dụng phần mềm thông thường"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Kết quả không hoàn toàn cố định: cùng một câu hỏi diễn đạt khác nhau có thể cho câu trả lời trình bày khác nhau, nên người dùng cần được giải thích trước để không mất niềm tin.",
+     "Người dùng phải học cách hỏi, không chỉ học cách bấm nút.",
+     "Ranh giới trách nhiệm cần rõ: AI gợi ý, con người quyết định và chịu trách nhiệm.",
+     "Nỗi lo bị thay thế: nhân viên cần nghe rõ AI được dùng để giảm việc tra cứu, không phải để cắt giảm nhân sự – nếu đó đúng là ý định của doanh nghiệp."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Lộ trình năm giai đoạn"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "adoption-phases",
+     "kind": "flow",
+     "title": "Lộ trình năm giai đoạn áp dụng trợ lý AI",
+     "caption": "Mỗi giai đoạn có người phụ trách và tiêu chí chuyển tiếp; phản hồi của giai đoạn trước dùng để điều chỉnh giai đoạn sau.",
+     "alt": "Lưu đồ năm giai đoạn: chuẩn bị nền tảng với chính sách dữ liệu và ngân sách, thí điểm với nhóm dẫn dắt, đào tạo theo vai trò, mở rộng có kiểm soát, vận hành và cải tiến.",
+     "highlight": 1,
+     "steps": [
+      {
+       "label": "Chuẩn bị nền tảng",
+       "detail": "Chính sách dữ liệu, ngân sách, phân quyền"
+      },
+      {
+       "label": "Thí điểm",
+       "detail": "Một hai bộ phận, nhóm dẫn dắt"
+      },
+      {
+       "label": "Đào tạo theo vai trò",
+       "detail": "Câu hỏi mẫu, giới hạn, quy tắc"
+      },
+      {
+       "label": "Mở rộng theo đợt",
+       "detail": "Cập nhật hướng dẫn và ca kiểm thử"
+      },
+      {
+       "label": "Vận hành, cải tiến",
+       "detail": "Báo cáo sử dụng, vòng phản hồi"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Chuẩn bị nền tảng"
+   },
+   {
+    "type": "p",
+    "text": "Trước khi bất kỳ nhân viên nào dùng AI, doanh nghiệp cần duyệt chính sách dữ liệu – loại dữ liệu nào được gửi tới nhà cung cấp mô hình, nơi lưu trữ, thời hạn lưu – và đặt ngân sách tháng. Đồng thời rà soát phân quyền: AI chạy theo quyền của người hỏi, nên nếu phân quyền đang quá rộng, AI sẽ làm lộ điều đó nhanh hơn."
+   },
+   {
+    "type": "h3",
+    "text": "Thí điểm với nhóm dẫn dắt"
+   },
+   {
+    "type": "p",
+    "text": "Chọn một hoặc hai bộ phận có nhiều câu hỏi lặp lại – thường là thu tiền và kinh doanh – và trong mỗi bộ phận chọn vài người dẫn dắt: người dùng giỏi, có uy tín với đồng nghiệp, sẵn sàng góp ý. Thí điểm bốn đến sáu tuần với mục tiêu rõ ràng và người phụ trách nghiệp vụ cho từng tác tử."
+   },
+   {
+    "type": "h3",
+    "text": "Đào tạo theo vai trò"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi vai trò cần một buổi đào tạo ngắn với câu hỏi mẫu từ chính công việc của họ, không phải bài giảng chung về AI. Nội dung tối thiểu: AI làm được gì cho vai trò này, cách hỏi tốt, cách đọc nguồn và cảnh báo trong câu trả lời, những việc AI không làm, quy tắc sử dụng."
+   },
+   {
+    "type": "h3",
+    "text": "Mở rộng có kiểm soát"
+   },
+   {
+    "type": "p",
+    "text": "Mở cho các bộ phận khác theo từng đợt, mỗi đợt có người dẫn dắt riêng. Trước mỗi đợt, cập nhật hướng dẫn của tác tử và bộ ca kiểm thử dựa trên phản hồi của đợt trước."
+   },
+   {
+    "type": "h3",
+    "text": "Vận hành và cải tiến"
+   },
+   {
+    "type": "p",
+    "text": "Sau khi mở rộng, AI trở thành một phần của vận hành: có người quản trị, có báo cáo sử dụng và chi phí hằng tháng, có kênh phản hồi và lịch rà soát chất lượng."
+   },
+   {
+    "type": "h3",
+    "text": "Vai trò của lãnh đạo"
+   },
+   {
+    "type": "p",
+    "text": "Thái độ của cấp quản lý quyết định phần lớn mức độ áp dụng. Khi giám đốc kinh doanh tự dùng trợ lý trong họp tuần để tra số, nhân viên sẽ thấy đó là công cụ làm việc thật. Ngược lại, khi lãnh đạo vẫn yêu cầu nhân viên gửi bảng tính tổng hợp cho những câu hỏi mà trợ lý trả lời được, thông điệp ngầm là AI không quan trọng. Lãnh đạo cũng cần nói rõ kỳ vọng: AI được dùng để giảm việc tra cứu và soạn thảo lặp lại, còn trách nhiệm với quyết định vẫn thuộc về con người."
+   },
+   {
+    "type": "h2",
+    "text": "Quy tắc sử dụng nên ban hành"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Số liệu từ AI dùng để tra cứu và chuẩn bị; văn bản đối ngoại và báo cáo chính thức lấy từ báo cáo hệ thống.",
+     "Bản nháp do AI soạn phải được người dùng đọc và chỉnh sửa trước khi sử dụng; người gửi chịu trách nhiệm nội dung.",
+     "Không đưa thông tin cá nhân không cần thiết vào câu hỏi.",
+     "Khi thấy câu trả lời sai hoặc có cảnh báo số liệu không khớp, báo lại qua kênh phản hồi.",
+     "Không dùng công cụ AI bên ngoài chưa được duyệt cho dữ liệu của doanh nghiệp."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Vòng phản hồi: biến lỗi thành cải tiến"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi câu trả lời sai là một cơ hội cải tiến nếu được ghi lại. Một vòng phản hồi đơn giản: người dùng báo câu hỏi và vấn đề; quản trị viên AI xem nhật ký để biết trợ lý đã dùng tác tử và công cụ nào; nếu lỗi do định tuyến hoặc hướng dẫn, cập nhật và bổ sung ca kiểm thử; nếu lỗi do dữ liệu nguồn, chuyển cho bộ phận sở hữu dữ liệu. Thông báo lại cho người báo lỗi khi đã xử lý – điều này quan trọng để duy trì thói quen phản hồi."
+   },
+   {
+    "type": "h2",
+    "text": "Đo mức độ áp dụng"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tỷ lệ người dùng hoạt động hằng tuần trên số người được cấp quyền, theo bộ phận.",
+     "Số người dùng quay lại sau tuần đầu tiên.",
+     "Nhóm câu hỏi phổ biến và câu hỏi bị từ chối do ngoài phạm vi.",
+     "Tỷ lệ câu trả lời có cảnh báo số liệu và số phản hồi lỗi được xử lý.",
+     "Chi phí trên mỗi người dùng hoạt động."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Đừng đặt mục tiêu “càng nhiều lượt hỏi càng tốt”. Mục tiêu là các câu hỏi lặp lại giữa các phòng giảm đi và thời gian tra cứu ngắn lại."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ áp dụng AI có kiểm soát ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "AI tắt mặc định; bật khi có chính sách dữ liệu được người thứ hai duyệt và ngân sách tháng; có thể bật dần theo tác tử và vai trò.",
+     "Trợ lý theo màn hình với nút hỏi nhanh giúp người dùng mới bắt đầu bằng câu hỏi mẫu gắn với bản ghi đang xem; câu trả lời hiển thị nguồn và cảnh báo số liệu.",
+     "Màn hình quản trị AI theo dõi chi phí theo tác tử, người dùng, pháp nhân; hướng dẫn tác tử có phiên bản; bộ đánh giá 119 ca và màn hình Chất lượng AI hỗ trợ vòng cải tiến.",
+     "AI chỉ đọc, gợi ý và soạn nháp; không ghi dữ liệu, không duyệt, không gửi tin cho khách."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Nên bắt đầu áp dụng AI ở bộ phận nào?",
+    "a": "Ở bộ phận có nhiều câu hỏi lặp lại và dữ liệu tốt, thường là thu tiền hoặc kinh doanh, với một nhóm người dẫn dắt có uy tín."
+   },
+   {
+    "q": "Có cần quy tắc sử dụng AI bằng văn bản không?",
+    "a": "Có. Quy tắc ngắn về cách dùng số liệu, bản nháp, dữ liệu cá nhân và báo lỗi giúp nhân viên dùng đúng và giảm rủi ro."
+   },
+   {
+    "q": "Làm sao để nhân viên không mất niềm tin khi AI trả lời sai?",
+    "a": "Giải thích trước rằng AI có giới hạn, hướng dẫn đọc nguồn và cảnh báo, và có vòng phản hồi để lỗi được xử lý và thông báo lại."
+   },
+   {
+    "q": "Đo thành công của việc áp dụng AI thế nào?",
+    "a": "Theo tỷ lệ người dùng hoạt động, người dùng quay lại, câu hỏi lặp lại giữa các phòng giảm và thời gian tra cứu ngắn lại, không chỉ theo số lượt hỏi."
+   }
+  ]
+ },
+ "en": {
+  "slug": "ai-adoption-change-management",
+  "title": "Change management for AI adoption: real use, right use",
+  "description": "Switching AI on is not enough to get staff using it. A change path: champions, role-based training, usage rules, a feedback loop and adoption metrics.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Many companies switch on an AI assistant, send an announcement email, and months later find only a few people use it regularly. The rest tried a few questions, got an answer that missed the point and went back to old habits. Others overuse it – pasting AI answers into buyer letters without checking. Neither is a technology problem; both are change-management problems."
+   },
+   {
+    "type": "p",
+    "text": "This article proposes a change path for bringing an AI assistant into a real estate company so that people use it, and use it correctly."
+   },
+   {
+    "type": "h2",
+    "text": "Why AI adoption differs from ordinary software"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Results are not fully fixed: the same question phrased differently may be presented differently, so users need to know this upfront to keep trust.",
+     "Users must learn how to ask, not only which button to press.",
+     "Responsibility must be clear: AI suggests, people decide and are accountable.",
+     "Fear of replacement: staff need to hear that AI is there to cut lookup work, not headcount – if that is genuinely the intention."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "A five-stage path"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "adoption-phases",
+     "kind": "flow",
+     "title": "A five-stage path to AI assistant adoption",
+     "caption": "Each stage has an owner and exit criteria; feedback from one stage adjusts the next.",
+     "alt": "Five-stage flow: prepare foundations with data policy and budget, pilot with champions, role-based training, controlled roll-out, operate and improve.",
+     "highlight": 1,
+     "steps": [
+      {
+       "label": "Prepare foundations",
+       "detail": "Data policy, budget, permissions"
+      },
+      {
+       "label": "Pilot",
+       "detail": "One or two departments, champions"
+      },
+      {
+       "label": "Role-based training",
+       "detail": "Sample questions, limits, rules"
+      },
+      {
+       "label": "Roll out in waves",
+       "detail": "Update instructions and test cases"
+      },
+      {
+       "label": "Operate and improve",
+       "detail": "Usage reports, feedback loop"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Prepare the foundations"
+   },
+   {
+    "type": "p",
+    "text": "Before anyone uses AI, approve a data policy – which data may go to the model provider, where it is stored, for how long – and set a monthly budget. Review permissions too: AI runs under the asker’s permissions, so overly broad access will surface faster."
+   },
+   {
+    "type": "h3",
+    "text": "Pilot with champions"
+   },
+   {
+    "type": "p",
+    "text": "Pick one or two departments with many repetitive questions – usually collections and sales – and a few champions in each: skilled, respected users willing to give feedback. Pilot for four to six weeks with clear goals and a business owner per agent."
+   },
+   {
+    "type": "h3",
+    "text": "Role-based training"
+   },
+   {
+    "type": "p",
+    "text": "Each role needs a short session with sample questions from its own work, not a general AI lecture. Minimum content: what AI can do for this role, how to ask well, how to read sources and warnings, what AI does not do, and the usage rules."
+   },
+   {
+    "type": "h3",
+    "text": "Controlled roll-out"
+   },
+   {
+    "type": "p",
+    "text": "Open to other departments in waves, each with its own champions. Before each wave, update agent instructions and test cases based on the previous wave’s feedback."
+   },
+   {
+    "type": "h3",
+    "text": "Operate and improve"
+   },
+   {
+    "type": "p",
+    "text": "After roll-out, AI is part of operations: an administrator, monthly usage and cost reports, a feedback channel and a quality review schedule."
+   },
+   {
+    "type": "h3",
+    "text": "The role of leaders"
+   },
+   {
+    "type": "p",
+    "text": "Management attitude drives much of adoption. When the sales director uses the assistant in the weekly meeting to look up figures, staff see a real work tool. When leaders still demand spreadsheet summaries for questions the assistant can answer, the unspoken message is that AI does not matter. Leaders should also state expectations clearly: AI cuts repetitive lookup and drafting, while responsibility for decisions stays with people."
+   },
+   {
+    "type": "h2",
+    "text": "Usage rules to publish"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "AI figures are for lookup and preparation; external documents and official reports use system reports.",
+     "AI drafts must be read and edited before use; the sender owns the content.",
+     "Do not put unnecessary personal data into questions.",
+     "Report wrong answers or unmatched-number warnings through the feedback channel.",
+     "Do not use unapproved external AI tools with company data."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "A feedback loop that turns errors into improvements"
+   },
+   {
+    "type": "p",
+    "text": "Every wrong answer is a chance to improve if it is recorded. A simple loop: users report the question and issue; the AI administrator checks the log for the agent and tools used; routing or instruction issues lead to updates and new test cases; source-data issues go to the data owner. Tell the reporter when it is fixed – it keeps the feedback habit alive."
+   },
+   {
+    "type": "h2",
+    "text": "Measuring adoption"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Weekly active users as a share of users with access, by department.",
+     "Users who return after the first week.",
+     "Common question groups and questions refused as out of scope.",
+     "Share of answers with number warnings and feedback items resolved.",
+     "Cost per active user."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Do not aim for “as many questions as possible”. Aim for fewer repeat questions between departments and shorter lookup times."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports controlled AI adoption"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "AI is off by default; it is enabled once a data policy is approved by a second person and a monthly budget is set, and can be opened gradually by agent and role.",
+     "The screen-aware assistant’s quick-ask buttons give new users sample questions tied to the record they are viewing; answers show sources and number warnings.",
+     "AI administration tracks cost by agent, user and legal entity; agent instructions are versioned; the 119-case evaluation set and AI quality screen support the improvement loop.",
+     "AI only reads, suggests and drafts; it does not write data, approve or message buyers."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Where should AI adoption start?",
+    "a": "In a department with many repetitive questions and good data, usually collections or sales, with a group of respected champions."
+   },
+   {
+    "q": "Do we need written AI usage rules?",
+    "a": "Yes. Short rules on using figures, drafts, personal data and error reporting help staff use AI correctly and reduce risk."
+   },
+   {
+    "q": "How do we keep trust when AI gets something wrong?",
+    "a": "Explain the limits upfront, teach users to read sources and warnings, and run a feedback loop that fixes errors and reports back."
+   },
+   {
+    "q": "How should adoption success be measured?",
+    "a": "By active and returning users, fewer repeat questions between departments and shorter lookup times – not by question count alone."
+   }
+  ]
+ }
+}

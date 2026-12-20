@@ -1,0 +1,410 @@
+{
+  "key": "investor-vs-end-user-buyers",
+  "published": "2026-10-25",
+  "topic": "real-estate-management",
+  "cover": "transactions",
+  "modules": [
+    "crm",
+    "sales",
+    "analytics"
+  ],
+  "related": [
+    "customer-qualification-criteria",
+    "sales-policy-discounts",
+    "receivables-aging-real-estate"
+  ],
+  "vi": {
+    "slug": "nha-dau-tu-va-nguoi-mua-de-o-bat-dong-san",
+    "title": "Nhà đầu tư và người mua để ở: phân khúc khách trong một dự án",
+    "description": "Phân biệt nhà đầu tư và người mua để ở trong dự án bất động sản: khác biệt hành vi, tác động tới thanh toán, bàn giao, cách theo dõi cơ cấu khách và chính sách.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Trong cùng một dự án, hai khách mua hai căn liền kề có thể có mục đích hoàn toàn khác nhau. Một người mua để ở, quan tâm trường học gần đó, tiện ích nội khu và ngày bàn giao. Người kia mua để đầu tư, quan tâm giá vốn, khả năng chuyển nhượng và tốc độ tăng giá. Hai nhóm này phản ứng khác nhau với chính sách bán hàng, có hành vi thanh toán khác nhau và tạo ra những rủi ro khác nhau cho chủ đầu tư."
+      },
+      {
+        "type": "p",
+        "text": "Nhiều doanh nghiệp không phân biệt hai nhóm trong dữ liệu. Kết quả là ban điều hành không biết dự án đang có bao nhiêu phần trăm khách đầu tư, chỉ nhận ra khi thị trường thứ cấp xuất hiện nhiều căn rao bán cạnh tranh với đợt mở bán tiếp theo của chính mình. Bài viết này trình bày cách phân khúc, theo dõi và thiết kế chính sách cho hai nhóm khách."
+      },
+      {
+        "type": "h2",
+        "text": "Hai nhóm khách khác nhau ở đâu?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "buyer-segments",
+          "kind": "matrix",
+          "title": "So sánh người mua để ở và nhà đầu tư",
+          "caption": "Mô tả xu hướng chung, không áp dụng cho mọi khách. Mục đích của khách nên được ghi nhận từ buổi tư vấn, không suy đoán.",
+          "alt": "Bảng so sánh người mua để ở và nhà đầu tư theo năm tiêu chí: điều quan tâm chính, nhạy cảm với chính sách, số căn mỗi khách, hành vi sau ký và rủi ro chính cho chủ đầu tư.",
+          "corner": "Tiêu chí",
+          "columns": [
+            "Người mua để ở",
+            "Nhà đầu tư"
+          ],
+          "rows": [
+            {
+              "label": "Quan tâm chính",
+              "cells": [
+                "Tiện ích, bàn giao",
+                "Giá vốn, thanh khoản"
+              ]
+            },
+            {
+              "label": "Nhạy với chính sách",
+              "cells": [
+                "Lịch thanh toán, vay",
+                "Chiết khấu, giá đợt đầu"
+              ]
+            },
+            {
+              "label": "Số căn mỗi khách",
+              "cells": [
+                "Thường một căn",
+                "Có thể nhiều căn"
+              ]
+            },
+            {
+              "label": "Sau khi ký",
+              "cells": [
+                "Theo đến bàn giao",
+                "Có thể chuyển nhượng"
+              ]
+            },
+            {
+              "label": "Rủi ro chính",
+              "cells": [
+                "Khiếu nại bàn giao",
+                "Chậm trả khi thị trường xấu"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Sự khác biệt rõ nhất nằm ở phản ứng với chính sách. Người mua để ở quan tâm lịch thanh toán dễ chịu, hỗ trợ vay ngân hàng và chất lượng bàn giao. Nhà đầu tư quan tâm giá vào sớm, chiết khấu thanh toán nhanh và khả năng chuyển nhượng hợp đồng trước khi bàn giao. Một chính sách hấp dẫn với nhóm này có thể không có ý nghĩa với nhóm kia."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao cơ cấu khách quan trọng với chủ đầu tư?"
+      },
+      {
+        "type": "p",
+        "text": "Tỷ lệ nhà đầu tư cao giúp bán nhanh trong đợt đầu, nhưng mang theo một số rủi ro cần quản lý:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Khi thị trường chậm lại, nhà đầu tư nắm nhiều căn có thể chậm thanh toán hoặc xin hủy cùng lúc, tạo áp lực lên dòng tiền dự án.",
+          "Căn rao bán lại trên thị trường thứ cấp có thể cạnh tranh trực tiếp với đợt mở bán tiếp theo.",
+          "Tỷ lệ căn bỏ trống sau bàn giao cao ảnh hưởng tới cộng đồng cư dân và hình ảnh dự án.",
+          "Nhiều giao dịch chuyển nhượng hợp đồng làm tăng khối lượng thủ tục cho bộ phận hợp đồng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ngược lại, tỷ lệ người mua để ở cao giúp cộng đồng ổn định nhưng tốc độ bán có thể chậm hơn và đòi hỏi chính sách tài chính linh hoạt hơn. Không có cơ cấu đúng cho mọi dự án; điều quan trọng là doanh nghiệp biết cơ cấu thực tế và chủ động điều chỉnh."
+      },
+      {
+        "type": "h2",
+        "text": "Ghi nhận mục đích mua và theo dõi cơ cấu"
+      },
+      {
+        "type": "p",
+        "text": "Mục đích mua nên được hỏi và ghi nhận trong buổi tư vấn, như một trường dữ liệu có danh mục: để ở, đầu tư cho thuê, đầu tư chờ tăng giá, mua cho người thân. Không nên suy đoán mục đích từ hành vi, vì dễ sai và có thể dẫn tới đối xử không công bằng với khách."
+      },
+      {
+        "type": "p",
+        "text": "Bên cạnh mục đích khai báo, một số chỉ báo khách quan cũng hữu ích: số căn mỗi khách hoặc nhóm khách liên quan đang nắm trong dự án, tỷ lệ chọn phương thức thanh toán nhanh, số yêu cầu chuyển nhượng hợp đồng. Những chỉ báo này không dùng để gắn nhãn từng khách mà để theo dõi cơ cấu chung của dự án."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "mix-by-release",
+          "kind": "bars",
+          "title": "Ví dụ tỷ lệ khách khai báo mua đầu tư theo đợt mở bán",
+          "caption": "Ví dụ giả định. Tỷ lệ khách đầu tư tăng mạnh ở một đợt là tín hiệu cần xem lại chính sách và theo dõi sát công nợ của đợt đó.",
+          "alt": "Biểu đồ cột ví dụ giả định tỷ lệ khách khai báo mua đầu tư theo đợt: đợt 1 là 38%, đợt 2 là 52%, đợt 3 là 29%.",
+          "unit": "%",
+          "note": "Ví dụ giả định",
+          "items": [
+            {
+              "label": "Đợt 1",
+              "value": 38,
+              "tone": "base"
+            },
+            {
+              "label": "Đợt 2",
+              "value": 52,
+              "tone": "accent"
+            },
+            {
+              "label": "Đợt 3",
+              "value": 29,
+              "tone": "base"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Thiết kế chính sách theo phân khúc"
+      },
+      {
+        "type": "p",
+        "text": "Khi biết cơ cấu khách, doanh nghiệp có thể thiết kế chính sách có chủ đích hơn:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chính sách hỗ trợ vay và lịch thanh toán dài hướng tới người mua để ở.",
+          "Giới hạn số căn mỗi khách trong đợt mở bán đầu nếu muốn tránh tập trung quá mức.",
+          "Điều kiện chuyển nhượng hợp đồng rõ ràng, có phí và thủ tục minh bạch.",
+          "Theo dõi riêng công nợ của khách nắm nhiều căn, để phát hiện sớm dấu hiệu chậm trả."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Mọi giới hạn hay điều kiện đều cần được công bố rõ và áp dụng nhất quán, phù hợp quy định pháp luật; pháp chế nên rà soát trước khi ban hành."
+      },
+      {
+        "type": "h2",
+        "text": "Theo dõi công nợ và hành vi sau ký"
+      },
+      {
+        "type": "p",
+        "text": "Giai đoạn sau ký là nơi khác biệt giữa hai nhóm thể hiện rõ nhất. Báo cáo tuổi nợ theo mục đích mua, theo số căn mỗi khách giúp ban tài chính thấy nhóm nào đang chậm trả nhiều hơn. Khi thị trường có biến động, đây là danh sách đầu tiên cần được chăm sóc chủ động: liên hệ sớm, tìm phương án thanh toán phù hợp trong khuôn khổ hợp đồng, thay vì chờ đến khi nợ quá hạn dài."
+      },
+      {
+        "type": "h3",
+        "text": "Bàn giao và sau bàn giao"
+      },
+      {
+        "type": "p",
+        "text": "Khác biệt giữa hai nhóm còn thể hiện ở giai đoạn bàn giao. Người mua để ở thường đến nhận nhà đúng hẹn, kiểm tra kỹ và yêu cầu khắc phục lỗi chi tiết. Nhà đầu tư có thể ủy quyền cho người khác nhận bàn giao hoặc đề nghị dời lịch. Kế hoạch bàn giao nên tính đến cơ cấu này khi dự kiến số lượt hẹn, số căn cần xử lý ủy quyền và nguồn lực xử lý lỗi tồn tại."
+      },
+      {
+        "type": "p",
+        "text": "Trong mọi trường hợp, phân khúc khách là công cụ để hiểu và phục vụ khách tốt hơn, không phải để đối xử phân biệt. Chính sách nào cũng cần minh bạch, áp dụng theo điều kiện công bố và nhất quán cho mọi khách thỏa điều kiện."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, doanh nghiệp có thể thêm trường tuỳ chỉnh và danh mục động cho mục đích mua, lọc theo trường tuỳ chỉnh trong danh sách khách hàng; thẻ khách hàng giúp nhóm khách theo đặc điểm. Giao dịch ghi nhận bên mua, đồng sở hữu và người bảo lãnh. Khuyến mãi và chính sách bán hàng cấu hình được điều kiện áp dụng. Công nợ theo đợt có báo cáo tuổi nợ; nhắc hạn qua SMS và Zalo chỉ gửi cho khách đã đồng ý. Report Studio với bộ dữ liệu kho căn, hợp đồng, đợt thanh toán và tuổi nợ phải thu hỗ trợ phân tích cơ cấu khách và công nợ theo nhóm."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên hỏi khách mục đích mua không?",
+        "a": "Nên, như một câu hỏi tư vấn bình thường, và ghi thành trường có danh mục. Không nên suy đoán mục đích từ hành vi để gắn nhãn khách."
+      },
+      {
+        "q": "Tỷ lệ nhà đầu tư cao có phải là xấu không?",
+        "a": "Không hẳn. Nhà đầu tư giúp bán nhanh, nhưng doanh nghiệp cần theo dõi rủi ro dòng tiền, cạnh tranh trên thị trường thứ cấp và tỷ lệ căn bỏ trống sau bàn giao."
+      },
+      {
+        "q": "Có được giới hạn số căn mỗi khách không?",
+        "a": "Doanh nghiệp có thể đặt chính sách giới hạn trong đợt mở bán nếu được công bố rõ và áp dụng nhất quán; pháp chế nên rà soát trước khi ban hành."
+      }
+    ]
+  },
+  "en": {
+    "slug": "investors-vs-end-users-real-estate",
+    "title": "Investors vs End Users: Segmenting Buyers in One Project",
+    "description": "Telling investors and owner-occupiers apart in a property project: behaviour, effects on payments and handover, tracking buyer mix and designing policy.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 3,
+    "body": [
+      {
+        "type": "p",
+        "text": "In the same project, two buyers of adjacent units may have completely different goals. One buys to live in and cares about nearby schools, on-site amenities and the handover date. The other buys to invest and cares about entry price, the ability to transfer and the pace of price growth. The two groups respond differently to sales policies, pay differently and create different risks for the developer."
+      },
+      {
+        "type": "p",
+        "text": "Many companies do not distinguish the two groups in their data. Management does not know what share of buyers are investors until the secondary market fills with resale listings competing with the next release. This article explains how to segment, track and design policies for the two groups."
+      },
+      {
+        "type": "h2",
+        "text": "How do the two groups differ?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "buyer-segments",
+          "kind": "matrix",
+          "title": "Owner-occupiers compared with investors",
+          "caption": "General tendencies, not true of every buyer. Purpose should be recorded from the consultation, not guessed.",
+          "alt": "Table comparing owner-occupiers and investors on five criteria: main concern, policy sensitivity, units per buyer, behaviour after signing and main risk for the developer.",
+          "corner": "Criterion",
+          "columns": [
+            "Owner-occupier",
+            "Investor"
+          ],
+          "rows": [
+            {
+              "label": "Main concern",
+              "cells": [
+                "Amenities, handover",
+                "Entry price, liquidity"
+              ]
+            },
+            {
+              "label": "Policy sensitivity",
+              "cells": [
+                "Payment plan, loans",
+                "Discounts, launch price"
+              ]
+            },
+            {
+              "label": "Units per buyer",
+              "cells": [
+                "Usually one",
+                "May be several"
+              ]
+            },
+            {
+              "label": "After signing",
+              "cells": [
+                "Stays to handover",
+                "May transfer"
+              ]
+            },
+            {
+              "label": "Main risk",
+              "cells": [
+                "Handover complaints",
+                "Late payment in a downturn"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The clearest difference is how each responds to policy. Owner-occupiers value comfortable payment schedules, mortgage support and handover quality. Investors value early entry prices, fast-payment discounts and the option to transfer the contract before handover. A policy attractive to one group may mean little to the other."
+      },
+      {
+        "type": "h2",
+        "text": "Why buyer mix matters to the developer"
+      },
+      {
+        "type": "p",
+        "text": "A high share of investors speeds up the first release but brings risks to manage:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "In a slowdown, investors holding several units may pay late or ask to cancel at the same time, straining project cash flow.",
+          "Resale listings on the secondary market can compete directly with the next release.",
+          "A high share of empty units after handover affects the resident community and the project's image.",
+          "Many contract transfers increase the workload of the contracts team."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Conversely, a high share of owner-occupiers stabilises the community but may slow sales and require more flexible financing. There is no right mix for every project; what matters is knowing the actual mix and adjusting deliberately."
+      },
+      {
+        "type": "h2",
+        "text": "Recording purpose and tracking the mix"
+      },
+      {
+        "type": "p",
+        "text": "Ask about purpose during consultation and record it as a field with a fixed list: to live in, to rent out, to hold for capital growth, for a family member. Do not infer purpose from behaviour; it is error-prone and can lead to unfair treatment."
+      },
+      {
+        "type": "p",
+        "text": "Alongside declared purpose, some objective indicators help: units held in the project by a buyer or related group, share choosing fast-payment plans, number of transfer requests. These are not for labelling individual buyers but for tracking the project's overall mix."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "mix-by-release",
+          "kind": "bars",
+          "title": "Example share of buyers declaring investment by release",
+          "caption": "Hypothetical example. A sharp rise in investors in one release signals a need to review policy and watch that release's receivables closely.",
+          "alt": "Hypothetical bar chart of buyers declaring investment purpose by release: release 1 38%, release 2 52%, release 3 29%.",
+          "unit": "%",
+          "note": "Hypothetical example",
+          "items": [
+            {
+              "label": "Release 1",
+              "value": 38,
+              "tone": "base"
+            },
+            {
+              "label": "Release 2",
+              "value": 52,
+              "tone": "accent"
+            },
+            {
+              "label": "Release 3",
+              "value": 29,
+              "tone": "base"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Designing policy by segment"
+      },
+      {
+        "type": "p",
+        "text": "Knowing the mix lets the company design more deliberate policies:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mortgage support and longer payment schedules aimed at owner-occupiers.",
+          "A cap on units per buyer in the first release to avoid excessive concentration.",
+          "Clear contract transfer conditions with transparent fees and procedures.",
+          "Separate monitoring of receivables from buyers holding several units, to spot early signs of late payment."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Any cap or condition must be published clearly, applied consistently and comply with the law; legal should review it before release."
+      },
+      {
+        "type": "h2",
+        "text": "Tracking receivables and behaviour after signing"
+      },
+      {
+        "type": "p",
+        "text": "The period after signing is where the two groups differ most. Aging reports by purpose and by units per buyer show finance which group pays late more often. When the market turns, this is the first list for proactive care: contact early and look for a payment solution within the contract, rather than waiting for long overdue balances."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore helps"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, companies can add custom fields and dynamic lists for purchase purpose and filter customer lists by them; customer tags group buyers by characteristics. Transactions record buyers, co-owners and guarantors. Promotions and sales policies can be conditioned. Installment receivables come with aging reports, and SMS and Zalo reminders go only to customers who have consented. Report Studio's inventory, contracts, installments and receivable aging datasets support analysis of buyer mix and receivables by group."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should salespeople ask buyers about their purpose?",
+        "a": "Yes, as a normal consultation question, recorded as a field with a fixed list. Do not infer purpose from behaviour to label buyers."
+      },
+      {
+        "q": "Is a high share of investors bad?",
+        "a": "Not necessarily. Investors speed up sales, but the company should watch cash-flow risk, secondary-market competition and empty units after handover."
+      },
+      {
+        "q": "Can a developer cap units per buyer?",
+        "a": "It can set a cap for a release if it is published clearly and applied consistently; legal should review it before release."
+      }
+    ]
+  }
+}
