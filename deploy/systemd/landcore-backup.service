@@ -1,0 +1,9 @@
+# /etc/systemd/system/landcore-backup.service – full backup of the website database.
+[Unit]
+Description=LandCore website database backup
+
+[Service]
+Type=oneshot
+# Runs as root: the .bak files belong to the SQL Server container user (uid 10001).
+EnvironmentFile=/etc/landcore/publish.env
+ExecStart=/usr/local/bin/landcore-backup-db

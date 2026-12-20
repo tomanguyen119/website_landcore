@@ -1,0 +1,10 @@
+# /etc/systemd/system/landcore-publish.timer – every day 06:05 Vietnam time (articles dated that day go live).
+[Unit]
+Description=Daily LandCore website build
+
+[Timer]
+OnCalendar=*-*-* 06:05:00 Asia/Ho_Chi_Minh
+Persistent=true
+
+[Install]
+WantedBy=timers.target

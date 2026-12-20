@@ -1,0 +1,14 @@
+{
+  "Root": "C:\\landcore",
+  "Branch": "main",
+  "SiteName": "landcore-web",
+  "ApiSiteName": "landcore-api",
+  "SiteHost": "www.landcore.vn",
+  "KeepReleases": 5,
+  "SqlConnection": "Server=.\\SQLEXPRESS;Database=LandcoreWebsite;Integrated Security=True",
+  "Database": "LandcoreWebsite",
+  "BackupDir": "C:\\landcore\\backup",
+  "BackupKeepDays": 14,
+  "OffsiteDir": "",
+  "GitSshKey": "C:\\landcore\\secrets\\deploy_key"
+}

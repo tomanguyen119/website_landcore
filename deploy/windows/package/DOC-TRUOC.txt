@@ -1,0 +1,135 @@
+﻿GÓI CÀI ĐẶT WEBSITE LANDCORE CHO IIS (Windows Server 2016 trở lên)
+=================================================================
+
+Gói này đã build sẵn: website và API nhận form.
+Máy chủ KHÔNG cần cài Node.js, .NET SDK hay Git.
+
+Website chạy tách riêng khỏi LandCore ERP:
+  - site IIS riêng;
+  - cơ sở dữ liệu riêng (LandcoreWebsite).
+Script không sửa các site IIS khác.
+
+LƯU Ý: Windows Server 2016 hết hỗ trợ bảo mật ngày 12/01/2027.
+       Nên dùng Windows Server 2022/2025 (các bước giống hệt).
+
+
+BƯỚC 1. Cài 4 phần mềm (chỉ làm một lần; tải ở trang chính thức của Microsoft)
+------------------------------------------------------------------------------
+  a) IIS URL Rewrite 2.1 (x64)
+  b) Application Request Routing 3.0 (x64)
+  c) ASP.NET Core 8.0 Runtime - Windows Hosting Bundle
+     Nếu máy chưa có IIS: chạy cai-dat.ps1 một lần trước (script tự bật IIS rồi báo thiếu),
+     sau đó mới cài Hosting Bundle.
+  d) SQL Server - chọn MỘT trong hai cách:
+
+     Cách 1 (khuyên dùng): cài thêm SQL Server 2022 Express (miễn phí).
+       - chọn kiểu cài "Basic", tên instance mặc định là SQLEXPRESS;
+       - tài khoản Windows đang cài sẽ là quản trị SQL;
+       - chạy song song, KHÔNG ảnh hưởng SQL Server 2014 đang chạy ERP.
+       Lý do khuyên: SQL Server 2014 đã hết hỗ trợ bảo mật từ 09/07/2024.
+
+     Cách 2: dùng luôn SQL Server 2014 đang có.
+       - website tạo cơ sở dữ liệu RIÊNG tên LandcoreWebsite, không đụng CSDL của ERP;
+       - nên cập nhật SQL Server 2014 lên Service Pack 3 (bản cuối, hỗ trợ TLS 1.2).
+         Kiểm tra: SELECT @@VERSION có chữ "SP3";
+       - tài khoản Windows chạy cài đặt phải là quản trị SQL (sysadmin);
+       - ở bước 3 thêm tham số -SqlInstance (xem bước 3).
+
+Cài xong thì KHỞI ĐỘNG LẠI máy chủ.
+
+
+BƯỚC 2. Chép gói lên máy chủ
+----------------------------
+Giải nén file zip vào một thư mục bất kỳ, ví dụ C:\cai-dat\landcore-iis
+
+
+BƯỚC 3. Chạy cài đặt
+--------------------
+Mở PowerShell bằng "Run as administrator", rồi gõ:
+
+    cd C:\cai-dat\landcore-iis
+    powershell -ExecutionPolicy Bypass -File .\cai-dat.ps1
+
+Nếu dùng SQL Server 2014 có sẵn (cách 2 ở bước 1), thêm -SqlInstance vào cuối lệnh:
+    powershell -ExecutionPolicy Bypass -File .\cai-dat.ps1 -SqlInstance "."
+Tên instance lấy từ lệnh: Get-Service MSSQL*
+  - thấy MSSQLSERVER    -> dùng -SqlInstance "."
+  - thấy MSSQL$TENKHAC  -> dùng -SqlInstance ".\TENKHAC"
+
+Script sẽ hỏi email và mật khẩu (ít nhất 12 ký tự) cho người quản trị website,
+dùng để đăng nhập trang /admin xem khách hàng để lại thông tin.
+
+Script tự làm các việc sau:
+  - bật IIS;
+  - chép website vào C:\landcore\site\<phiên bản>;
+  - chép API vào C:\landcore\api\current;
+  - tạo site "landcore-web" (www.landcore.vn và landcore.vn, cổng 80);
+  - tạo site "landcore-api" (chỉ nội bộ 127.0.0.1:5090);
+  - tạo cơ sở dữ liệu LandcoreWebsite;
+  - đặt lịch sao lưu hằng ngày lúc 02:15 vào C:\landcore\backup.
+Thấy dòng "DONE" là xong. Nhật ký cài đặt nằm ở C:\landcore\logs.
+
+Kiểm tra API nhận form, gõ trong PowerShell:
+    Invoke-RestMethod http://127.0.0.1:5090/api/health
+Kết quả đúng: status = ok
+
+
+BƯỚC 4. Trỏ tên miền
+--------------------
+Tại nơi quản lý DNS của landcore.vn, sửa bản ghi A:
+  @   -> IP máy chủ
+  www -> IP máy chủ
+KHÔNG sửa bản ghi MX/TXT của email và các tên miền con của ERP.
+
+
+BƯỚC 5. Bật HTTPS (miễn phí, tự gia hạn)
+----------------------------------------
+Tải win-acme (bản x64 "pluggable"), giải nén, chạy wacs.exe bằng quyền Administrator:
+  - chọn N;
+  - chọn site landcore-web;
+  - giữ cả hai tên www.landcore.vn và landcore.vn;
+  - nhập email quản trị để nhận cảnh báo hết hạn.
+Xong: mở https://www.landcore.vn
+
+
+BƯỚC 6. Bật email báo khách hàng mới (khi có tài khoản SMTP)
+------------------------------------------------------------
+Chưa làm bước này thì website vẫn nhận và lưu thông tin khách hàng.
+Xem tại https://www.landcore.vn/admin
+
+Để bật email báo:
+  1. Mở bằng Notepad (Run as administrator): C:\landcore\secrets\appsettings.Production.json
+  2. Trong phần "Email", điền:
+       "Mode": "Smtp",
+       "From": "<địa chỉ gửi thật>",
+       "SmtpHost": "<máy chủ SMTP>",
+       "SmtpUser": "<tài khoản SMTP>",
+       "SmtpPassword": "<mật khẩu SMTP>",
+       "SalesRecipients": [ "<email phòng kinh doanh>" ]
+  3. Chạy lại cai-dat.ps1.
+
+
+CẬP NHẬT PHIÊN BẢN MỚI
+----------------------
+Giải nén gói mới, chạy lại cai-dat.ps1 như bước 3. Script:
+  - không hỏi lại mật khẩu;
+  - giữ nguyên dữ liệu khách hàng;
+  - giữ 3 phiên bản website gần nhất.
+Muốn quay về bản cũ: IIS Manager -> site landcore-web -> Basic Settings
+-> chọn thư mục cũ trong C:\landcore\site
+
+Bài viết hẹn giờ: gói build ngày nào chỉ chứa bài đã tới ngày đăng tính đến ngày đó.
+Muốn bài mới lên, cài gói mới hơn (ví dụ mỗi tuần một lần).
+
+
+SAO LƯU
+-------
+Hằng ngày 02:15, bản sao lưu được ghi vào C:\landcore\backup (giữ 14 ngày).
+Nên chép thư mục này sang máy khác hoặc ổ lưu trữ của công ty.
+
+
+GẶP LỖI
+-------
+  - Xem C:\landcore\logs\install-<ngày>.log
+  - Xem Event Viewer -> Windows Logs -> Application (nguồn "IIS AspNetCore Module V2")
+  - Báo thiếu module: cài đủ các phần mềm ở bước 1, khởi động lại máy, chạy lại script.
