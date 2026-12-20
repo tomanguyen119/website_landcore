@@ -1,0 +1,400 @@
+{
+  "key": "commission-calculation",
+  "published": "2026-10-27",
+  "topic": "real-estate-management",
+  "cover": "commission",
+  "modules": [
+    "brokers",
+    "finance",
+    "accounting"
+  ],
+  "related": [
+    "broker-agency-management",
+    "agency-sales-performance",
+    "formula-engine-pricing"
+  ],
+  "vi": {
+    "slug": "tinh-hoa-hong-dai-ly-bat-dong-san",
+    "title": "Tính hoa hồng đại lý bất động sản: chính sách, ghi nhận, đối soát",
+    "description": "Cách tính hoa hồng đại lý bất động sản: chính sách có phiên bản, phần trăm, bậc thang, thưởng chỉ tiêu, giai đoạn ghi nhận, thu hồi khi hủy và bảng kê đối soát.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Hoa hồng là động lực chính của kênh phân phối bất động sản, và cũng là nguồn tranh chấp phổ biến nhất giữa chủ đầu tư và đại lý. Đại lý cho rằng mình đủ điều kiện nhận hoa hồng khi khách đặt cọc; chủ đầu tư cho rằng phải đến khi ký hợp đồng. Đại lý tính theo giá niêm yết; kế toán tính theo giá sau chiết khấu. Một giao dịch bị hủy sau khi hoa hồng đã chi thì thu hồi thế nào? Khi các câu hỏi này được trả lời bằng email và bảng tính, mỗi kỳ đối soát kéo dài hàng tuần và niềm tin giữa hai bên bị bào mòn."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách thiết kế chính sách hoa hồng rõ ràng, tính được tự động và đối soát minh bạch."
+      },
+      {
+        "type": "h2",
+        "text": "Chính sách hoa hồng gồm những thành phần nào?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "commission-policy",
+          "kind": "tree",
+          "title": "Thành phần của chính sách hoa hồng đại lý",
+          "caption": "Chính sách hoa hồng nên được mô tả đủ chi tiết để máy tính được; mọi điểm còn mơ hồ sẽ thành tranh chấp ở kỳ đối soát.",
+          "alt": "Sơ đồ cây chính sách hoa hồng gồm bốn nhánh: phạm vi áp dụng, cách tính, giai đoạn ghi nhận, điều chỉnh và thu hồi.",
+          "root": "Chính sách hoa hồng",
+          "children": [
+            {
+              "label": "Phạm vi",
+              "children": [
+                "Đại lý, dự án, phân khu",
+                "Thời gian hiệu lực",
+                "Độ ưu tiên"
+              ]
+            },
+            {
+              "label": "Cách tính",
+              "children": [
+                "% trên cơ sở giá",
+                "Cố định mỗi căn",
+                "Bậc thang, lũy tiến",
+                "Thưởng chỉ tiêu, trần"
+              ]
+            },
+            {
+              "label": "Giai đoạn ghi nhận",
+              "children": [
+                "Khi đặt cọc",
+                "Khi ký hợp đồng",
+                "Khi thu đủ % giá trị",
+                "Khi bàn giao"
+              ]
+            },
+            {
+              "label": "Điều chỉnh",
+              "children": [
+                "Thu hồi khi hủy",
+                "Đổi căn",
+                "Khiếu nại"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Phạm vi và độ ưu tiên"
+      },
+      {
+        "type": "p",
+        "text": "Một đại lý có thể chịu nhiều chính sách: chính sách chung của dự án, chính sách riêng cho phân khu khó bán, chính sách thưởng cho đợt mở bán. Cần quy định chính sách nào áp dụng khi nhiều chính sách cùng khớp, thường bằng độ ưu tiên hoặc phạm vi cụ thể hơn thắng."
+      },
+      {
+        "type": "h3",
+        "text": "Cách tính"
+      },
+      {
+        "type": "p",
+        "text": "Các dạng phổ biến gồm phần trăm trên một cơ sở giá (giá trước VAT, giá sau chiết khấu), số tiền cố định mỗi căn, bậc thang theo số lượng hoặc doanh số trong kỳ (áp cho cả kỳ hoặc lũy tiến từng bậc), thưởng khi đạt chỉ tiêu và trần hoa hồng. Cơ sở giá là điểm hay gây tranh cãi nhất, nên phải được viết rõ trong hợp đồng phân phối."
+      },
+      {
+        "type": "h3",
+        "text": "Giai đoạn ghi nhận"
+      },
+      {
+        "type": "p",
+        "text": "Hoa hồng có thể được ghi nhận một lần hoặc chia theo giai đoạn: một phần khi đặt cọc, một phần khi ký hợp đồng, phần còn lại khi khách thanh toán đủ một tỷ lệ nhất định hoặc khi bàn giao. Chia giai đoạn giúp chủ đầu tư giảm rủi ro chi trước cho giao dịch có thể hủy. Với đại lý, giai đoạn càng xa thì dòng tiền hoa hồng càng chậm; vì vậy tỷ lệ chia giữa các giai đoạn là điểm cần thương lượng rõ ngay khi ký hợp đồng phân phối, tránh hiểu lầm về thời điểm nhận tiền."
+      },
+      {
+        "type": "h3",
+        "text": "Thu hồi khi hủy"
+      },
+      {
+        "type": "p",
+        "text": "Khi giao dịch bị hủy sau khi hoa hồng đã ghi nhận hoặc đã chi, chính sách cần quy định thu hồi toàn bộ, một phần hay không thu hồi. Thu hồi nên được thể hiện bằng dòng điều chỉnh âm ở kỳ hủy, không sửa lại kỳ đã chốt."
+      },
+      {
+        "type": "h2",
+        "text": "Phiên bản và tính lại"
+      },
+      {
+        "type": "p",
+        "text": "Chính sách hoa hồng thay đổi theo thời gian. Mỗi phiên bản cần được duyệt bởi người thứ hai và trở nên bất biến khi đã áp dụng cho giao dịch. Khi tính lại hoa hồng, ví dụ sau khi phát hiện dữ liệu giao dịch sai, việc tính phải cho cùng một kết quả nếu chạy nhiều lần, và không được thay đổi các kỳ đã chốt. Điều chỉnh phát sinh được đưa vào kỳ hiện tại."
+      },
+      {
+        "type": "h2",
+        "text": "Bảng kê và đối soát với đại lý"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "commission-cycle",
+          "kind": "flow",
+          "title": "Chu kỳ tính và đối soát hoa hồng",
+          "caption": "Đại lý xác nhận hoặc khiếu nại bảng kê trên cổng; bảng kê được duyệt bởi người thứ hai trước khi kế toán ghi nhận chi trả.",
+          "alt": "Lưu đồ sáu bước: giao dịch đạt giai đoạn ghi nhận, hệ thống tính hoa hồng theo chính sách, lập bảng kê theo đại lý và kỳ, đại lý xác nhận hoặc khiếu nại, duyệt bảng kê, kế toán ghi nhận đã chi.",
+          "steps": [
+            {
+              "label": "Đạt giai đoạn",
+              "detail": "Cọc, ký, % thanh toán, bàn giao"
+            },
+            {
+              "label": "Tính hoa hồng",
+              "detail": "Theo phiên bản chính sách"
+            },
+            {
+              "label": "Lập bảng kê",
+              "detail": "Theo đại lý và kỳ"
+            },
+            {
+              "label": "Đại lý xác nhận",
+              "detail": "Hoặc khiếu nại trên cổng"
+            },
+            {
+              "label": "Duyệt bảng kê",
+              "detail": "Người thứ hai"
+            },
+            {
+              "label": "Ghi nhận đã chi",
+              "detail": "Kế toán, tách nhiệm vụ"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "Cuối mỗi kỳ, hệ thống lập bảng kê hoa hồng theo đại lý: từng giao dịch, cơ sở tính, tỷ lệ, giai đoạn, số tiền, điều chỉnh. Đại lý xem bảng kê trên cổng và xác nhận hoặc khiếu nại từng dòng. Sau khi xử lý khiếu nại, bảng kê được duyệt bởi người thứ hai rồi mới chuyển cho kế toán. Quyền ghi nhận đã chi nên thuộc về kế toán, tách khỏi người tính và người duyệt."
+      },
+      {
+        "type": "h2",
+        "text": "Thuế và hóa đơn"
+      },
+      {
+        "type": "p",
+        "text": "Hoa hồng trả cho doanh nghiệp đại lý thường đi kèm hóa đơn giá trị gia tăng; hoa hồng trả cho cá nhân có thể phải khấu trừ thuế thu nhập cá nhân theo quy định. Với cá nhân môi giới, cần lưu ý thêm các điều kiện hành nghề theo Luật Kinh doanh bất động sản 2023. Các tham số thuế, cách ghi nhận chi phí hoa hồng (ghi ngay hay phân bổ theo doanh thu) là quyết định của kế toán trưởng, nên được khai báo thành quy tắc thay vì mặc định trong phần mềm."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ minh họa"
+      },
+      {
+        "type": "p",
+        "text": "Giả sử chính sách áp dụng cho đại lý A: 2% trên giá trước VAT sau chiết khấu, ghi nhận 50% khi ký hợp đồng và 50% khi khách thanh toán đủ 30% giá trị hợp đồng; thưởng thêm 0,5% cho toàn bộ giao dịch trong quý nếu đại lý đạt từ 20 hợp đồng. Trong quý, đại lý A có 22 hợp đồng đã ký, trong đó 15 hợp đồng khách đã thanh toán đủ 30%. Bảng kê quý sẽ có 22 dòng phần đầu, 15 dòng phần sau và dòng thưởng chỉ tiêu. Nếu một giao dịch bị thanh lý trong quý sau, dòng thu hồi xuất hiện ở bảng kê quý sau, còn bảng kê quý này giữ nguyên. Đây là ví dụ giả định để minh họa cách tổ chức dữ liệu."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ tính hoa hồng như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore có hoa hồng đại lý cấu hình được: chính sách có phiên bản, phạm vi và độ ưu tiên, duyệt bốn mắt, bất biến khi áp dụng; quy tắc phần trăm theo cơ sở giá, cố định mỗi căn, bậc thang (cả kỳ hoặc lũy tiến), thưởng chỉ tiêu, ghi đè và trần; giai đoạn ghi nhận theo cọc, ký hợp đồng, phần trăm thanh toán, bàn giao; thu hồi khi hủy; tính lại idempotent, không tính lại kỳ đã chốt; thử chính sách. Bảng kê theo đại lý và kỳ, đại lý xác nhận hoặc khiếu nại trên cổng, duyệt bốn mắt, ghi nhận đã chi do kế toán. Tham số thuế và cách ghi nhận chi phí là quy tắc do kế toán trưởng duyệt, thiếu thì hệ thống chặn; hệ thống không tự chuyển tiền."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Hoa hồng nên tính trên giá nào?",
+        "a": "Doanh nghiệp tự quy định, phổ biến là giá trước VAT sau chiết khấu. Điều quan trọng là cơ sở giá được ghi rõ trong hợp đồng phân phối và cấu hình nhất quán."
+      },
+      {
+        "q": "Khi nào đại lý được ghi nhận hoa hồng?",
+        "a": "Theo giai đoạn trong chính sách, có thể khi ký hợp đồng, khi khách thanh toán đủ một tỷ lệ hoặc khi bàn giao. Chia giai đoạn giúp giảm rủi ro chi trước cho giao dịch có thể hủy."
+      },
+      {
+        "q": "Giao dịch bị hủy sau khi đã chi hoa hồng thì sao?",
+        "a": "Áp dụng điều khoản thu hồi trong chính sách, thể hiện bằng dòng điều chỉnh âm ở kỳ hủy, không sửa lại kỳ đã chốt."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-agency-commission-calculation",
+    "title": "Real Estate Agency Commission: Policies, Earning and Statements",
+    "description": "How to calculate real estate agency commission: versioned policies, percentages, tiers, target bonuses, earning stages, clawbacks and statement reconciliation.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Commission drives real estate distribution and is also the most common source of disputes between developers and agencies. The agency believes it has earned commission at the deposit; the developer says only at signing. The agency calculates on list price; accounting on the discounted price. How is commission clawed back when a deal is cancelled after payout? When these questions are settled by email and spreadsheet, every reconciliation takes weeks and trust erodes."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to design a commission policy that is clear, calculated automatically and reconciled transparently."
+      },
+      {
+        "type": "h2",
+        "text": "What makes up a commission policy?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "commission-policy",
+          "kind": "tree",
+          "title": "Components of an agency commission policy",
+          "caption": "A commission policy should be detailed enough for a machine to calculate; anything left vague becomes a dispute at reconciliation.",
+          "alt": "Tree diagram of a commission policy with four branches: scope, calculation, earning stages, adjustments and clawbacks.",
+          "root": "Commission policy",
+          "children": [
+            {
+              "label": "Scope",
+              "children": [
+                "Agency, project, zone",
+                "Validity period",
+                "Priority"
+              ]
+            },
+            {
+              "label": "Calculation",
+              "children": [
+                "% of a price base",
+                "Fixed per unit",
+                "Tiers, progressive",
+                "Target bonus, cap"
+              ]
+            },
+            {
+              "label": "Earning stages",
+              "children": [
+                "At deposit",
+                "At signing",
+                "At % of payment",
+                "At handover"
+              ]
+            },
+            {
+              "label": "Adjustments",
+              "children": [
+                "Clawback on cancel",
+                "Unit swap",
+                "Disputes"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Scope and priority"
+      },
+      {
+        "type": "p",
+        "text": "An agency may fall under several policies: the project's general policy, a special one for a slow subdivision, a bonus for a launch. Define which applies when several match, usually by priority or by the more specific scope winning."
+      },
+      {
+        "type": "h3",
+        "text": "Calculation"
+      },
+      {
+        "type": "p",
+        "text": "Common forms are a percentage of a price base (pre-VAT, after discount), a fixed amount per unit, tiers by volume or value in the period (applied to the whole period or progressively per tier), target bonuses and a cap. The price base is the most disputed point and must be written into the distribution contract."
+      },
+      {
+        "type": "h3",
+        "text": "Earning stages"
+      },
+      {
+        "type": "p",
+        "text": "Commission may be earned once or in stages: part at deposit, part at signing, the rest when the buyer has paid a set percentage or at handover. Staging reduces the risk of paying out on deals that may be cancelled. For agencies, later stages mean slower commission cash, so the split between stages should be negotiated clearly when the distribution contract is signed."
+      },
+      {
+        "type": "h3",
+        "text": "Clawback on cancellation"
+      },
+      {
+        "type": "p",
+        "text": "When a deal is cancelled after commission has been earned or paid, the policy must say whether it is clawed back fully, partly or not at all. Clawbacks should appear as negative adjustments in the period of cancellation, never by reopening closed periods."
+      },
+      {
+        "type": "h2",
+        "text": "Versions and recalculation"
+      },
+      {
+        "type": "p",
+        "text": "Policies change. Each version should be approved by a second person and become immutable once applied to deals. When commission is recalculated, for example after a data correction, the calculation must give the same result however many times it runs and must not change closed periods. Resulting adjustments go into the current period."
+      },
+      {
+        "type": "h2",
+        "text": "Statements and reconciliation with agencies"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "commission-cycle",
+          "kind": "flow",
+          "title": "The commission calculation and reconciliation cycle",
+          "caption": "Agencies confirm or dispute statements on the portal; statements are approved by a second person before accounting records payment.",
+          "alt": "Six-step flow: deal reaches an earning stage, system calculates commission by policy, statement by agency and period, agency confirms or disputes, statement approved, accounting records payment.",
+          "steps": [
+            {
+              "label": "Stage reached",
+              "detail": "Deposit, signing, % paid, handover"
+            },
+            {
+              "label": "Calculate",
+              "detail": "By policy version"
+            },
+            {
+              "label": "Statement",
+              "detail": "By agency and period"
+            },
+            {
+              "label": "Agency confirms",
+              "detail": "Or disputes on the portal"
+            },
+            {
+              "label": "Approve statement",
+              "detail": "Second person"
+            },
+            {
+              "label": "Record payment",
+              "detail": "Accounting, segregated"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "At each period end, the system produces a commission statement per agency: each deal, base, rate, stage, amount and adjustments. The agency reviews it on the portal and confirms or disputes each line. After disputes are resolved, a second person approves the statement before it goes to accounting. The right to record payment should belong to accounting, separate from whoever calculates and approves."
+      },
+      {
+        "type": "h2",
+        "text": "Tax and invoices"
+      },
+      {
+        "type": "p",
+        "text": "Commission paid to agency firms is usually invoiced with VAT; commission paid to individuals may require personal income tax withholding. For individual brokers, also mind the practising conditions of the 2023 Law on Real Estate Business. Tax parameters and how commission expense is recognised (immediately or matched to revenue) are the chief accountant's decisions and should be declared as rules rather than defaults in software."
+      },
+      {
+        "type": "h2",
+        "text": "A worked example"
+      },
+      {
+        "type": "p",
+        "text": "Suppose agency A's policy is 2% of the pre-VAT price after discount, earned 50% at signing and 50% once the buyer has paid 30% of the contract value, plus a 0.5% bonus on all deals in the quarter if the agency reaches 20 contracts. In the quarter, agency A has 22 signed contracts, 15 of which have reached 30% paid. The quarterly statement has 22 first-stage lines, 15 second-stage lines and a target bonus line. If a deal is liquidated next quarter, the clawback appears on next quarter's statement while this one stays unchanged. This is a hypothetical example to show how the data is organised."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports commission calculation"
+      },
+      {
+        "type": "p",
+        "text": "LandCore has configurable agency commission: versioned policies with scope and priority, four-eyes approval and immutability once applied; rules for percentage of a price base, fixed per unit, tiers (whole period or progressive), target bonus, override and cap; earning stages at deposit, signing, payment percentage and handover; clawback on cancellation; idempotent recalculation that never reopens closed periods; and policy testing. Statements by agency and period are confirmed or disputed by agencies on the portal, approved under four eyes, and payment is recorded by accounting. Tax parameters and expense recognition are rules approved by the chief accountant, and the system blocks when they are missing; it never transfers money itself."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which price should commission be based on?",
+        "a": "Your choice, commonly the pre-VAT price after discount. What matters is that the base is written into the distribution contract and configured consistently."
+      },
+      {
+        "q": "When does an agency earn commission?",
+        "a": "At the stages in the policy, such as signing, a payment percentage or handover. Staging reduces the risk of paying out on deals that may be cancelled."
+      },
+      {
+        "q": "What if a deal is cancelled after commission was paid?",
+        "a": "Apply the policy's clawback terms as a negative adjustment in the period of cancellation, without reopening closed periods."
+      }
+    ]
+  }
+}

@@ -1,0 +1,312 @@
+{
+ "key": "document-management-real-estate",
+ "published": "2026-11-10",
+ "topic": "real-estate-technology",
+ "cover": "documents",
+ "modules": [
+  "documents",
+  "legal",
+  "contracts"
+ ],
+ "related": [
+  "contract-document-archiving",
+  "legal-document-checklist-developers",
+  "land-bank-legal-tracking"
+ ],
+ "vi": {
+  "slug": "quan-ly-tai-lieu-doanh-nghiep-bat-dong-san",
+  "title": "Quản lý tài liệu cho doanh nghiệp bất động sản: gắn vào nghiệp vụ",
+  "description": "Hồ sơ pháp lý dự án, giấy tờ khách hàng, biên bản bàn giao: cách tổ chức tài liệu bất động sản gắn với dự án, căn và hợp đồng, có phân quyền và chia sẻ an toàn.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Một dự án bất động sản tạo ra hàng nghìn tài liệu: quyết định chủ trương đầu tư, quyết định giao đất, giấy phép xây dựng, hồ sơ thiết kế, văn bản đủ điều kiện kinh doanh, hợp đồng mua bán, phụ lục, biên bản bàn giao, ảnh nghiệm thu, giấy tờ tùy thân của khách. Ở nhiều doanh nghiệp, những tài liệu này nằm trong ổ đĩa chung với cấu trúc thư mục do mỗi phòng tự đặt, trong email và trong điện thoại của nhân viên."
+   },
+   {
+    "type": "p",
+    "text": "Hậu quả quen thuộc: mất nhiều giờ để tìm bản scan của một hợp đồng, không biết bản nào là bản cuối, tài liệu nhạy cảm bị chia sẻ qua liên kết công khai không thời hạn. Bài viết này đề xuất cách tổ chức tài liệu bất động sản theo nghiệp vụ thay vì theo thư mục."
+   },
+   {
+    "type": "h2",
+    "text": "Nguyên tắc 1: tài liệu gắn với đối tượng nghiệp vụ"
+   },
+   {
+    "type": "p",
+    "text": "Thay vì hỏi “file này nằm ở thư mục nào”, hãy hỏi “file này thuộc về cái gì”. Mỗi tài liệu nên được gắn với một đối tượng: dự án, thửa đất, căn, khách hàng, hợp đồng, giao dịch, đợt bàn giao, nhà cung cấp. Khi mở màn hình hợp đồng, người dùng thấy ngay hợp đồng đã ký, phụ lục, phiếu thu, biên bản bàn giao liên quan – không cần tìm trong ổ đĩa."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "doc-tree",
+     "kind": "tree",
+     "title": "Tài liệu gắn với đối tượng nghiệp vụ",
+     "caption": "Mỗi tài liệu thuộc về một đối tượng cụ thể; người dùng tìm tài liệu từ dự án, căn hay hợp đồng thay vì từ cây thư mục.",
+     "alt": "Sơ đồ cây tài liệu gắn với đối tượng nghiệp vụ: dự án có hồ sơ pháp lý và thiết kế; thửa đất có giấy chứng nhận; hợp đồng có bản ký, phụ lục, phiếu thu; bàn giao có biên bản và ảnh.",
+     "root": "Dự án",
+     "children": [
+      {
+       "label": "Hồ sơ pháp lý",
+       "children": [
+        "Chủ trương, giao đất, giấy phép"
+       ]
+      },
+      {
+       "label": "Thửa đất",
+       "children": [
+        "Giấy chứng nhận, trích lục"
+       ]
+      },
+      {
+       "label": "Hợp đồng",
+       "children": [
+        "Bản ký, phụ lục, phiếu thu"
+       ]
+      },
+      {
+       "label": "Bàn giao",
+       "children": [
+        "Biên bản, ảnh, danh mục kiểm tra"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Nguyên tắc 2: phân loại và thời hạn"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi loại tài liệu nên có định nghĩa: tên, bắt buộc hay không ở giai đoạn nào, có thời hạn hiệu lực không. Ví dụ, giấy phép xây dựng có thời hạn khởi công; văn bản thẩm định có thể cần cập nhật khi điều chỉnh thiết kế. Khi loại tài liệu có thời hạn, hệ thống có thể nhắc trước khi hết hạn. Khi loại tài liệu là điều kiện mở bán, việc thiếu tài liệu có thể chặn thao tác mở bán."
+   },
+   {
+    "type": "h2",
+    "text": "Nguyên tắc 3: phân quyền theo nội dung, không theo thư mục"
+   },
+   {
+    "type": "p",
+    "text": "Không phải ai cũng được xem mọi tài liệu. Giấy tờ tùy thân của khách là dữ liệu cá nhân, chỉ người phụ trách và người có nhiệm vụ mới được xem. Hồ sơ pháp lý nội bộ có thể chỉ dành cho pháp chế và ban điều hành. Quyền xem tài liệu nên đi theo quyền xem đối tượng mà tài liệu gắn vào – ai xem được hợp đồng thì xem được tài liệu của hợp đồng đó, trong phạm vi dự án và pháp nhân của họ."
+   },
+   {
+    "type": "h2",
+    "text": "Nguyên tắc 4: chia sẻ ra ngoài có kiểm soát"
+   },
+   {
+    "type": "p",
+    "text": "Doanh nghiệp thường phải gửi tài liệu cho khách, ngân hàng, đối tác, cơ quan nhà nước. Gửi qua email đính kèm hoặc liên kết công khai không thời hạn đều có rủi ro. Cách an toàn hơn là liên kết chia sẻ có thời hạn, có thể thu hồi, ghi nhận ai đã tạo và khi nào. Với khách hàng đã mua, cổng khách hàng là nơi phù hợp để xem hợp đồng và thông báo của chính họ."
+   },
+   {
+    "type": "h2",
+    "text": "Nguyên tắc 5: mẫu văn bản và bản đã phát hành"
+   },
+   {
+    "type": "p",
+    "text": "Hợp đồng, thông báo, biên bản nên được tạo từ mẫu được quản lý phiên bản, điền dữ liệu từ hệ thống. Bản đã phát hành – đã gửi khách hoặc đã ký – phải được lưu cố định, không bị thay đổi khi mẫu được cập nhật. Đây là bằng chứng quan trọng khi có tranh chấp."
+   },
+   {
+    "type": "h2",
+    "text": "Tìm kiếm và lưu trữ dài hạn"
+   },
+   {
+    "type": "p",
+    "text": "Khi tài liệu gắn với đối tượng, việc tìm kiếm trở nên tự nhiên: mở khách hàng để thấy giấy tờ của khách, mở căn để thấy hợp đồng và biên bản bàn giao, mở dự án để thấy toàn bộ hồ sơ pháp lý. Ngoài ra, mỗi tài liệu nên có vài thuộc tính chuẩn – loại, ngày ban hành, cơ quan ban hành, số hiệu – để lọc nhanh khi cần, ví dụ liệt kê mọi văn bản của một cơ quan trong năm."
+   },
+   {
+    "type": "p",
+    "text": "Về lưu trữ dài hạn, hồ sơ dự án và hợp đồng cần được giữ trong nhiều năm, kể cả sau khi dự án đã bàn giao xong. Hãy xác định thời hạn lưu trữ cho từng loại tài liệu theo quy định về kế toán, lưu trữ và nhu cầu pháp lý của doanh nghiệp, và có cơ chế sao lưu định kỳ ra nơi lưu trữ độc lập. Một kho tài liệu tốt không chỉ dễ tìm hôm nay mà còn phải còn nguyên vẹn sau mười năm."
+   },
+   {
+    "type": "h2",
+    "text": "Lộ trình chuyển đổi từ ổ đĩa chung"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Thống nhất danh mục loại tài liệu và tài liệu bắt buộc theo giai đoạn dự án.",
+     "Bắt đầu với tài liệu mới: từ một ngày cụ thể, tài liệu mới được tải lên đúng đối tượng.",
+     "Chuyển dần tài liệu cũ quan trọng: hồ sơ pháp lý dự án, hợp đồng đang hiệu lực.",
+     "Giữ ổ đĩa cũ ở chế độ chỉ đọc để tra cứu trong giai đoạn chuyển tiếp.",
+     "Rà soát liên kết chia sẻ công khai cũ và thu hồi những liên kết không còn cần."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore quản lý tài liệu ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tài liệu gắn với dự án, thửa đất, khách hàng, hợp đồng và các đối tượng nghiệp vụ; lưu trên kho lưu trữ tương thích S3.",
+     "Danh mục loại tài liệu pháp lý có hạn hiệu lực; hồ sơ pháp lý là điều kiện của sàn pháp lý trước khi mở bán.",
+     "Liên kết chia sẻ ra ngoài có kiểm soát; cổng khách hàng cho khách xem hợp đồng và thông tin của mình.",
+     "Mẫu văn bản .docx có quản lý, điền dữ liệu từ hệ thống; quyền xem theo vai trò, pháp nhân và giới hạn dữ liệu theo dòng."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Có nên bỏ hoàn toàn ổ đĩa chung không?",
+    "a": "Không cần bỏ ngay. Bắt đầu với tài liệu mới gắn vào đối tượng nghiệp vụ, chuyển dần tài liệu quan trọng và giữ ổ đĩa cũ chỉ đọc trong giai đoạn chuyển tiếp."
+   },
+   {
+    "q": "Ai được xem giấy tờ tùy thân của khách hàng?",
+    "a": "Chỉ người phụ trách và người có nhiệm vụ liên quan, theo quyền xem hồ sơ khách hàng. Đây là dữ liệu cá nhân cần được bảo vệ theo quy định."
+   },
+   {
+    "q": "Gửi tài liệu cho ngân hàng, đối tác thế nào cho an toàn?",
+    "a": "Dùng liên kết chia sẻ có thời hạn, có thể thu hồi và có ghi nhận người tạo, thay vì đính kèm email hoặc liên kết công khai không thời hạn."
+   }
+  ]
+ },
+ "en": {
+  "slug": "document-management-real-estate",
+  "title": "Document management for real estate companies: tied to the work",
+  "description": "Project legal files, customer IDs, handover minutes: organising real estate documents around projects, units and contracts, with access control and safe sharing.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "A real estate project generates thousands of documents: investment approvals, land allocation decisions, building permits, design files, sale-eligibility letters, sale contracts, addenda, handover minutes, inspection photos, customers’ IDs. In many companies these live on a shared drive with folders each department names its own way, in email and on staff phones."
+   },
+   {
+    "type": "p",
+    "text": "The familiar result: hours to find a contract scan, uncertainty about which version is final, sensitive files shared through public links that never expire. This article proposes organising real estate documents around the business rather than around folders."
+   },
+   {
+    "type": "h2",
+    "text": "Principle 1: documents belong to business objects"
+   },
+   {
+    "type": "p",
+    "text": "Instead of asking “which folder is this file in?”, ask “what does this file belong to?” Each document is attached to an object: project, parcel, unit, customer, contract, transaction, handover wave, supplier. Opening a contract shows its signed copy, addenda, receipts and handover minutes – no drive search needed."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "doc-tree",
+     "kind": "tree",
+     "title": "Documents attached to business objects",
+     "caption": "Each document belongs to a specific object; users find documents from the project, unit or contract rather than a folder tree.",
+     "alt": "Tree of documents attached to business objects: a project has legal and design files; parcels have certificates; contracts have signed copies, addenda and receipts; handovers have minutes and photos.",
+     "root": "Project",
+     "children": [
+      {
+       "label": "Legal file",
+       "children": [
+        "Approvals, land, permits"
+       ]
+      },
+      {
+       "label": "Parcels",
+       "children": [
+        "Certificates, cadastral extracts"
+       ]
+      },
+      {
+       "label": "Contracts",
+       "children": [
+        "Signed copy, addenda, receipts"
+       ]
+      },
+      {
+       "label": "Handover",
+       "children": [
+        "Minutes, photos, checklists"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Principle 2: types and validity"
+   },
+   {
+    "type": "p",
+    "text": "Each document type needs a definition: name, whether it is mandatory at which stage, whether it expires. A building permit has a construction-start deadline; an appraisal may need updating after a design change. With validity dates, the system can remind before expiry. When a type is a condition for sale, a missing document can block the release."
+   },
+   {
+    "type": "h2",
+    "text": "Principle 3: access by content, not by folder"
+   },
+   {
+    "type": "p",
+    "text": "Not everyone may see every document. Customer IDs are personal data, visible only to the account owner and those with a task. Internal legal files may be limited to legal and management. Document access should follow access to the object it belongs to – whoever may view a contract may view its documents, within their project and legal entity."
+   },
+   {
+    "type": "h2",
+    "text": "Principle 4: controlled external sharing"
+   },
+   {
+    "type": "p",
+    "text": "Companies must send documents to customers, banks, partners and authorities. Email attachments and never-expiring public links are both risky. Safer: share links that expire, can be revoked and record who created them and when. For buyers, a customer portal is the right place to view their own contract and notices."
+   },
+   {
+    "type": "h2",
+    "text": "Principle 5: templates and issued copies"
+   },
+   {
+    "type": "p",
+    "text": "Contracts, notices and minutes should be generated from versioned templates filled with system data. Issued copies – sent or signed – are stored as fixed records, unaffected by later template changes. They are key evidence in disputes."
+   },
+   {
+    "type": "h2",
+    "text": "Search and long-term retention"
+   },
+   {
+    "type": "p",
+    "text": "With documents attached to objects, finding them becomes natural: open the customer for their papers, the unit for its contract and handover minutes, the project for its whole legal file. Each document should also carry a few standard attributes – type, issue date, issuing authority, reference number – for quick filtering, such as listing every letter from one authority in a year."
+   },
+   {
+    "type": "p",
+    "text": "Project and contract files must be kept for many years, even after handover is complete. Set a retention period per document type based on accounting and archiving rules and your legal needs, and back up regularly to independent storage. A good document store is not only easy to search today; it must still be intact in ten years."
+   },
+   {
+    "type": "h2",
+    "text": "Moving off the shared drive"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Agree the list of document types and mandatory documents by project stage.",
+     "Start with new documents: from a set date, uploads go to the right object.",
+     "Move important old documents gradually: project legal files, live contracts.",
+     "Keep the old drive read-only for lookup during transition.",
+     "Review old public share links and revoke those no longer needed."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore manages documents"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Documents attach to projects, parcels, customers, contracts and other business objects, stored on S3-compatible storage.",
+     "A list of legal document types with validity periods; the legal file is a condition of the sales gate before release.",
+     "Controlled external share links; a customer portal where buyers see their own contract and information.",
+     "Managed .docx templates filled with system data; access by role, legal entity and row-level data limits."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Should we abandon the shared drive entirely?",
+    "a": "Not at once. Start with new documents attached to business objects, move important old ones gradually and keep the drive read-only during transition."
+   },
+   {
+    "q": "Who may see customers’ ID documents?",
+    "a": "Only the account owner and people with a related task, following access to the customer record. This is personal data that must be protected."
+   },
+   {
+    "q": "How do we send documents to banks and partners safely?",
+    "a": "Use share links that expire, can be revoked and record their creator, instead of email attachments or never-expiring public links."
+   }
+  ]
+ }
+}

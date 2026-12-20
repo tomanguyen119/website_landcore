@@ -1,0 +1,419 @@
+{
+  "key": "customer-portal-transparency",
+  "published": "2026-11-27",
+  "topic": "real-estate-management",
+  "cover": "customerPortal",
+  "modules": [
+    "portals",
+    "crm",
+    "finance",
+    "handover"
+  ],
+  "related": [
+    "after-sales-customer-service",
+    "customer-journey-real-estate",
+    "collection-by-installment"
+  ],
+  "vi": {
+    "slug": "cong-khach-hang-chu-dau-tu-minh-bach",
+    "title": "Cổng khách hàng cho chủ đầu tư: minh bạch thanh toán, bàn giao",
+    "description": "Cổng khách hàng giúp người mua tự xem giao dịch, lịch thanh toán, phiếu thu đã xác nhận, lịch bàn giao và gửi yêu cầu hỗ trợ; cần thiết kế thế nào cho an toàn.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Người mua nhà hình thành trong tương lai thường phải chờ hai đến ba năm từ khi ký hợp đồng đến khi nhận nhà. Trong thời gian đó, họ thanh toán nhiều đợt với tổng số tiền rất lớn, nhưng thông tin họ nhận được thường rời rạc: một tin nhắn nhắc hạn, một phiếu thu giấy, một cuộc gọi từ nhân viên kinh doanh. Muốn biết mình đã nộp bao nhiêu, còn bao nhiêu, khi nào bàn giao, khách phải gọi điện và chờ."
+      },
+      {
+        "type": "p",
+        "text": "Cổng khách hàng là kênh để khách tự tra cứu thông tin của chính mình bất cứ lúc nào. Với chủ đầu tư, cổng khách hàng không chỉ giảm tải tổng đài mà còn là cam kết minh bạch, một yếu tố ngày càng quan trọng với người mua. Bài viết này trình bày cổng khách hàng nên có gì và cần thiết kế thế nào để an toàn."
+      },
+      {
+        "type": "h2",
+        "text": "Khách hàng cần xem gì?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "portal-content",
+          "kind": "tree",
+          "title": "Nội dung của một cổng khách hàng bất động sản",
+          "caption": "Cổng khách hàng tập trung vào thông tin của chính khách: giao dịch, tài chính, bàn giao và yêu cầu hỗ trợ.",
+          "alt": "Sơ đồ cây cổng khách hàng với bốn nhánh: giao dịch của tôi, thanh toán, bàn giao và yêu cầu hỗ trợ, mỗi nhánh có các nội dung cụ thể.",
+          "root": "Cổng khách hàng",
+          "children": [
+            {
+              "label": "Giao dịch",
+              "children": [
+                "Căn đã mua",
+                "Vai trò, tỷ lệ sở hữu"
+              ]
+            },
+            {
+              "label": "Thanh toán",
+              "children": [
+                "Lịch thanh toán hiện hành",
+                "Đã trả, còn phải trả",
+                "Phiếu thu đã xác nhận"
+              ]
+            },
+            {
+              "label": "Bàn giao",
+              "children": [
+                "Lịch hẹn đã thông báo",
+                "Số lỗi đang xử lý"
+              ]
+            },
+            {
+              "label": "Hỗ trợ",
+              "children": [
+                "Gửi yêu cầu",
+                "Theo dõi trao đổi"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Giao dịch và sở hữu"
+      },
+      {
+        "type": "p",
+        "text": "Khách thấy các căn mình đang là bên mua, vai trò của mình trong giao dịch và tỷ lệ sở hữu khi có đồng sở hữu. Thông tin nội bộ như nhân viên bán, kênh bán, đại lý không cần hiển thị."
+      },
+      {
+        "type": "h3",
+        "text": "Lịch thanh toán và phiếu thu"
+      },
+      {
+        "type": "p",
+        "text": "Đây là phần khách quan tâm nhất: lịch thanh toán hiện hành theo hợp đồng, từng đợt đã trả bao nhiêu, còn phải trả bao nhiêu. Phiếu thu chỉ nên hiển thị khi đã được kế toán xác nhận. Nếu hiển thị phiếu thu chưa xác nhận, rồi sau đó phiếu bị điều chỉnh, khách sẽ mất niềm tin."
+      },
+      {
+        "type": "h3",
+        "text": "Bàn giao"
+      },
+      {
+        "type": "p",
+        "text": "Khách xem lịch hẹn bàn giao khi thông báo chính thức đã được gửi, và số lỗi đang được xử lý sau kiểm tra. Trạng thái bàn giao do chủ đầu tư ghi nhận; cổng chỉ hiển thị, không cho khách tự đánh dấu."
+      },
+      {
+        "type": "h3",
+        "text": "Yêu cầu hỗ trợ"
+      },
+      {
+        "type": "p",
+        "text": "Khách gửi yêu cầu trực tiếp trên cổng, xem các trao đổi gửi cho mình và nhắn thêm khi yêu cầu chưa đóng. Ghi chú nội bộ giữa các bộ phận được ẩn."
+      },
+      {
+        "type": "h2",
+        "text": "Những gì cổng không nên làm"
+      },
+      {
+        "type": "p",
+        "text": "Cổng khách hàng là kênh thông tin, không phải nơi thực hiện mọi giao dịch. Một số thao tác nên giữ ở kênh có kiểm soát chặt hơn, ít nhất ở giai đoạn đầu:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Khách không tự đóng hay đánh dấu giải quyết yêu cầu; việc đóng do nhân viên thực hiện khi khách xác nhận.",
+          "Khách không ký hợp đồng hay phụ lục trên cổng nếu doanh nghiệp chưa triển khai quy trình ký điện tử phù hợp.",
+          "Khách không sửa thông tin cá nhân trực tiếp; thay đổi cần qua yêu cầu và được kiểm tra, vì thông tin này gắn với hợp đồng.",
+          "Cổng không thay thế thông báo chính thức bằng văn bản theo hợp đồng."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Thiết kế an toàn"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "portal-security",
+          "kind": "compare",
+          "title": "Cổng thiếu kiểm soát và cổng an toàn",
+          "caption": "Cổng khách hàng mở dữ liệu ra bên ngoài, vì vậy phải được thiết kế để mỗi khách chỉ thấy dữ liệu của mình.",
+          "alt": "So sánh cổng thiếu kiểm soát, dùng chung API nội bộ và nhận mã khách từ trình duyệt, với cổng an toàn có tài khoản riêng, lọc theo khách trên phiên đăng nhập và không truy cập API nội bộ.",
+          "left": {
+            "title": "Thiếu kiểm soát",
+            "items": [
+              "Dùng chung giao diện nội bộ",
+              "Nhận mã khách từ trình duyệt",
+              "Hiện phiếu thu chưa xác nhận",
+              "Tài khoản tự đăng ký tùy ý"
+            ]
+          },
+          "right": {
+            "title": "An toàn",
+            "items": [
+              "Khung giao diện riêng",
+              "Lọc theo khách trên phiên",
+              "Chỉ phiếu thu đã xác nhận",
+              "Tài khoản do nhân viên cấp"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "Cổng khách hàng mở dữ liệu ra ngoài doanh nghiệp, nên rủi ro rò rỉ cao hơn hệ thống nội bộ. Một lỗi phổ biến là hệ thống nhận mã khách hàng từ trình duyệt; khi đó chỉ cần sửa một con số, người dùng có thể xem dữ liệu của khách khác. Cách an toàn là mọi truy vấn đều lọc theo khách gắn với tài khoản đang đăng nhập, và tài khoản cổng không truy cập được giao diện lập trình nội bộ."
+      },
+      {
+        "type": "p",
+        "text": "Tài khoản cổng nên do nhân viên có quyền cấp cho khách đã được xác minh, khách đổi mật khẩu ở lần đăng nhập đầu. Nếu khách có giao dịch với nhiều pháp nhân trong cùng tập đoàn, cổng có thể hiển thị gộp, nhưng vẫn chỉ dữ liệu của chính khách đó."
+      },
+      {
+        "type": "h2",
+        "text": "Lợi ích cho doanh nghiệp"
+      },
+      {
+        "type": "p",
+        "text": "Khi khách tự tra cứu được, số cuộc gọi hỏi thông tin cơ bản giảm, nhân viên tập trung vào các yêu cầu phức tạp hơn. Yêu cầu qua cổng tự động thành ticket có SLA, không bị thất lạc. Quan trọng hơn, cổng buộc doanh nghiệp giữ dữ liệu chính xác: khi khách nhìn thấy lịch thanh toán và phiếu thu của mình, mọi sai lệch sẽ được phát hiện sớm thay vì đến lúc bàn giao."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ và checklist triển khai"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ: chị Hoa mua một căn hộ hình thành trong tương lai. Sau khi ký hợp đồng, chị nhận tài khoản cổng do nhân viên cấp. Mỗi khi đến hạn, chị nhận tin nhắc và vào cổng xem số tiền đợt này, số đã nộp. Sau khi chuyển khoản và kế toán xác nhận, phiếu thu hiện trên cổng. Khi có thông báo bàn giao, chị xem lịch hẹn, và sau buổi kiểm tra theo dõi số lỗi đang xử lý. Khi phát hiện thấm nước, chị gửi yêu cầu trên cổng và theo dõi trao đổi."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Xác định nội dung hiển thị và nội dung không hiển thị.",
+          "Chỉ hiển thị phiếu thu đã xác nhận.",
+          "Cấp tài khoản cho khách đã xác minh, bắt đổi mật khẩu lần đầu.",
+          "Kiểm thử để bảo đảm khách không xem được dữ liệu của khách khác.",
+          "Chuẩn bị quy trình hỗ trợ khách quên mật khẩu, đổi thông tin liên hệ."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ cổng khách hàng ra sao"
+      },
+      {
+        "type": "p",
+        "text": "LandCore có cổng khách hàng riêng với khung giao diện không có menu nội bộ. Tài khoản cổng do nhân viên có quyền tạo cho khách đã liên kết với pháp nhân, khách đổi mật khẩu ở lần đăng nhập đầu; mọi truy vấn lọc theo khách trên tài khoản, không nhận mã khách từ yêu cầu, và tài khoản cổng không vào được API nội bộ. Khách xem giao dịch mình là bên hiện hành, lịch thanh toán đã trả và còn phải trả, chỉ phiếu thu đã xác nhận, lịch hẹn bàn giao khi đã gửi thông báo và số lỗi đang xử lý; khách tạo yêu cầu hỗ trợ và nhắn thêm. Cổng không đóng ticket, không ký, không thanh toán, không sửa thông tin cá nhân. LandCore cũng có cổng đại lý và cổng nhà cung cấp riêng."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Cổng khách hàng có thay thế thông báo chính thức không?",
+        "a": "Không. Cổng là kênh tra cứu; thông báo theo hợp đồng vẫn cần gửi theo hình thức đã thỏa thuận."
+      },
+      {
+        "q": "Vì sao chỉ hiển thị phiếu thu đã xác nhận?",
+        "a": "Phiếu chưa xác nhận có thể còn điều chỉnh; hiển thị sớm dễ gây hiểu nhầm và giảm niềm tin của khách."
+      },
+      {
+        "q": "Khách có tự đăng ký tài khoản cổng được không?",
+        "a": "Nên để nhân viên có quyền cấp tài khoản cho khách đã xác minh, tránh người không liên quan truy cập dữ liệu."
+      }
+    ]
+  },
+  "en": {
+    "slug": "developer-customer-portal-transparency",
+    "title": "Customer Portals: Transparent Payments and Handover",
+    "description": "A customer portal lets buyers view deals, payment schedules, confirmed receipts and handover dates and submit requests; here is how to design it safely.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Buyers of off-plan homes often wait two to three years from contract to keys. In that time they pay many installments totalling a large sum, yet the information they receive is fragmented: a reminder message, a paper receipt, a call from a salesperson. To know how much they have paid, what remains and when handover is, they must phone and wait."
+      },
+      {
+        "type": "p",
+        "text": "A customer portal lets buyers look up their own information at any time. For developers, it reduces hotline load and is a commitment to transparency, which matters more and more to buyers. This article covers what a portal should include and how to design it safely."
+      },
+      {
+        "type": "h2",
+        "text": "What do buyers need to see?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "portal-content",
+          "kind": "tree",
+          "title": "Contents of a real estate customer portal",
+          "caption": "A customer portal focuses on the buyer's own information: deals, finances, handover and support requests.",
+          "alt": "Tree of a customer portal with four branches: my deals, payments, handover and support, each with specific content.",
+          "root": "Customer portal",
+          "children": [
+            {
+              "label": "Deals",
+              "children": [
+                "Units purchased",
+                "Role, ownership share"
+              ]
+            },
+            {
+              "label": "Payments",
+              "children": [
+                "Current schedule",
+                "Paid and outstanding",
+                "Confirmed receipts"
+              ]
+            },
+            {
+              "label": "Handover",
+              "children": [
+                "Notified appointment",
+                "Open defect count"
+              ]
+            },
+            {
+              "label": "Support",
+              "children": [
+                "Submit requests",
+                "Follow replies"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Deals and ownership"
+      },
+      {
+        "type": "p",
+        "text": "Buyers see the units where they are a current party, their role in the deal and their ownership share where there are co-owners. Internal details such as salesperson, channel or agency need not be shown."
+      },
+      {
+        "type": "h3",
+        "text": "Payment schedule and receipts"
+      },
+      {
+        "type": "p",
+        "text": "This matters most to buyers: the current contractual schedule, what was paid per installment and what remains. Receipts should appear only once accounting has confirmed them. Showing unconfirmed receipts that are later adjusted destroys trust."
+      },
+      {
+        "type": "h3",
+        "text": "Handover"
+      },
+      {
+        "type": "p",
+        "text": "Buyers see their handover appointment once the formal notice has been sent, and the number of defects being worked on after inspection. Handover status is recorded by the developer; the portal shows it but never lets buyers set it."
+      },
+      {
+        "type": "h3",
+        "text": "Support requests"
+      },
+      {
+        "type": "p",
+        "text": "Buyers submit requests directly, see replies addressed to them and add messages while the request is open. Internal notes between teams stay hidden."
+      },
+      {
+        "type": "h2",
+        "text": "What a portal should not do"
+      },
+      {
+        "type": "p",
+        "text": "A customer portal is an information channel, not the place for every transaction. Some actions should stay in more tightly controlled channels, at least initially:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Buyers do not close or resolve requests; staff close them when the buyer confirms.",
+          "Buyers do not sign contracts or addenda in the portal unless a suitable e-signature process is in place.",
+          "Buyers do not edit personal data directly; changes go through a request and are checked, because the data is tied to the contract.",
+          "The portal does not replace formal written notices required by the contract."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Designing for safety"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "portal-security",
+          "kind": "compare",
+          "title": "An uncontrolled portal vs a safe one",
+          "caption": "A customer portal exposes data outside the business, so it must be designed so each buyer sees only their own data.",
+          "alt": "Comparison of an uncontrolled portal sharing internal APIs and trusting customer IDs from the browser with a safe portal using separate accounts, session-based filtering and no internal API access.",
+          "left": {
+            "title": "Uncontrolled",
+            "items": [
+              "Shares the internal interface",
+              "Trusts customer ID from browser",
+              "Shows unconfirmed receipts",
+              "Open self-registration"
+            ]
+          },
+          "right": {
+            "title": "Safe",
+            "items": [
+              "Separate interface shell",
+              "Filters by session customer",
+              "Confirmed receipts only",
+              "Staff-issued accounts"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "A portal exposes data outside the business, so the leak risk is higher than for internal systems. A common flaw is trusting a customer ID sent from the browser; change one number and a user sees another buyer's data. The safe approach filters every query by the customer tied to the signed-in account, and portal accounts cannot reach internal APIs."
+      },
+      {
+        "type": "p",
+        "text": "Portal accounts should be issued by authorised staff to verified buyers, who change their password at first login. If a buyer has deals with several legal entities in one group, the portal can show them together, still limited to that buyer's own data."
+      },
+      {
+        "type": "h2",
+        "text": "Benefits for the business"
+      },
+      {
+        "type": "p",
+        "text": "When buyers can look things up, calls for basic information drop and staff focus on complex requests. Portal requests become tickets with SLAs and do not get lost. More importantly, the portal forces accurate data: when buyers see their own schedule and receipts, discrepancies surface early instead of at handover."
+      },
+      {
+        "type": "h2",
+        "text": "Example and rollout checklist"
+      },
+      {
+        "type": "p",
+        "text": "Example: Ms Hoa buys an off-plan apartment. After signing, she receives a portal account issued by staff. At each due date she gets a reminder and checks the portal for the installment amount and what she has paid. After her transfer is confirmed by accounting, the receipt appears. When the handover notice is sent, she sees her appointment and, after inspection, follows open defects. When she finds a leak, she submits a request in the portal and follows the replies."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Decide what is shown and what is not.",
+          "Show only confirmed receipts.",
+          "Issue accounts to verified buyers and force a password change at first login.",
+          "Test that buyers cannot see other buyers' data.",
+          "Prepare support for forgotten passwords and contact detail changes."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports customer portals"
+      },
+      {
+        "type": "p",
+        "text": "LandCore has a separate customer portal with its own interface shell and no internal menus. Portal accounts are created by authorised staff for customers linked to a legal entity, and buyers change their password at first login; every query filters by the customer on the account, never by an ID from the request, and portal accounts cannot reach internal APIs. Buyers see deals where they are a current party, schedules with paid and outstanding amounts, confirmed receipts only, handover appointments once notified and open defect counts; they create support requests and add messages. The portal does not close tickets, sign, take payments or edit personal data. LandCore also has separate agency and supplier portals."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does the portal replace formal notices?",
+        "a": "No. The portal is for lookups; contractual notices still go out in the agreed form."
+      },
+      {
+        "q": "Why show only confirmed receipts?",
+        "a": "Unconfirmed receipts may still be adjusted; showing them early confuses buyers and erodes trust."
+      },
+      {
+        "q": "Can buyers self-register?",
+        "a": "Better to have authorised staff issue accounts to verified buyers, so unrelated people cannot access the data."
+      }
+    ]
+  }
+}

@@ -1,273 +1,277 @@
-/*
- * Captures the product screenshots used by the website from a RUNNING LandCore ERP (web + API) with DEMO data.
- * Nothing here is mocked: every image is the real ERP screen.
+#!/usr/bin/env node
+/**
+ * Captures the REAL LandBase screens (demo tenant seeded by scripts/demo-data/seed-landbase-demo.mjs) for the LandCore website.
  *
- *   ERP_WEB=http://localhost:5173 ERP_TENANT=DEMO ERP_USER=admin ERP_PASS=... node scripts/capture-screenshots.cjs
+ *   LB_WEB=http://127.0.0.1:5173 LB_API=http://localhost:5132 LB_TENANT=DEMO LB_USER=giamdoc LB_USER_PASSWORD=... \
+ *   LB_STATE=<seed state json> SHARP_DIR=<dir containing node_modules/sharp> \
+ *   node scripts/capture-screenshots.cjs [id ...]          # no id = everything; --explore = raw PNG only (no WebP)
  *
- * Requirements: Playwright (Chromium) and ImageMagick `convert` with WebP support.
- * Output: public/images/product/<module>/<name>.webp (1600 px wide) and <name>-800.webp (800 px wide).
- * BIM shots use model 10004 (public BIM4LCA office IFC, © 2024 Nordic Innovation, CC BY-SA 4.0) uploaded to project 57 and linked to its WBS;
- * carbon shots use the illustrative emission factors and activity data prepared for project 57 (factors DEMO_*, values for demo only);
- * subcontract and document shots use project 57: approved BOQ EB-D00056 split into packages GT-001…004, subcontract RFQs answered from
- * demo supplier portal accounts (one still sealed), contracts HDTP-57-01/03, payment claim 10003, schematic demo drawings (KT-101…, marked
- * "bản vẽ mẫu") with versions, published to the client portal, and approval request PDCDT-2026-00001 (asked for more info, resubmitted);
- * the VAT return shot needs one draft return (Sổ sách kế toán → Tờ khai thuế → Lập bản nháp).
- * Work-management shots need scripts/demo-data/seed-work-demo.mjs (+ backdate-work-demo.sql) on project 35; task 10008 is the task it
- * gives a checklist and comments (adjust the id to the one the seed prints).
- * Ids in the manifest (project 35, BOQ 155/156, …) are the DEMO database prepared by scripts/demo-data/seed-estimate-demo.mjs
- * on top of the ERP demo seed (database/demo/seed-demo-data.sql in the ERP repository). Adjust them for another demo database.
+ * Outputs (WebP, quality 82; sharp is NOT a dependency of the website – install it in a scratch dir and point SHARP_DIR there):
+ *   public/images/modules/<shotFiles[id]>.webp      1600×1000 (viewport 1600×1000 @1x) + <...>-800.webp 800×500
+ *   public/images/mobile/<shotFiles[id]>.webp       780×1688  (viewport 390×844 @2x) for the mobile* ids
+ *   public/images/screenshots/desktop-1920/<name>.webp  1920×1080   public/images/screenshots/tablet/<name>.webp  1024×1366
+ * Before each shot: network idle, no spinner / skeleton / toast / open menu, the main table or chart rendered.
  */
-const { chromium } = require('playwright');
-const { execFileSync } = require('child_process');
-const fs = require('fs');
 const path = require('path');
+const fs = require('fs');
+const { chromium } = require('playwright');
+const sharp = require(path.join(process.env.SHARP_DIR || process.cwd(), 'node_modules', 'sharp'));
 
-const WEB = process.env.ERP_WEB || 'http://localhost:5173';
-const TENANT = process.env.ERP_TENANT || 'DEMO';
-const USER = process.env.ERP_USER || 'admin';
-const PASS = process.env.ERP_PASS;
-if (!PASS) { console.error('Set ERP_PASS (demo admin password).'); process.exit(1); }
-const OUT = path.join(__dirname, '..', 'public', 'images', 'product');
-const TMP = fs.mkdtempSync(path.join(require('os').tmpdir(), 'cb-shots-'));
-const only = process.argv.slice(2);
+const WEB = process.env.LB_WEB || 'http://127.0.0.1:5173';
+const ROOT = path.resolve(__dirname, '..');
+const OUT = { modules: path.join(ROOT, 'public/images/modules'), mobile: path.join(ROOT, 'public/images/mobile'), shots: path.join(ROOT, 'public/images/screenshots') };
+const RAW = process.env.RAW_DIR || path.join(require('os').tmpdir(), 'landbase-capture-raw');
+const state = JSON.parse(fs.readFileSync(process.env.LB_STATE, 'utf8'));
+const S = state.capture || {};   // ids resolved by the seed (contract, customer … with the richest data)
 
-/** [folder, file, route, options] */
-const SHOTS = [
-  ['dashboard', 'landcore-dashboard', '/'],
-  ['dashboard', 'landcore-executive-360', '/intelligence'],
-  ['dashboard', 'landcore-apps', '/apps'],
-  ['bidding', 'landcore-opportunities', '/crm'],
-  ['bidding', 'landcore-tender-packages', '/tenders'],
-  ['bidding', 'landcore-tender-detail', '/tenders/70'],
-  ['bidding', 'landcore-bid-results', '/tenders/results'],
-  ['estimate', 'landcore-estimate', '/boqs/155/sheet'],
-  ['estimate', 'landcore-estimate-dossier', '/estimate-files/4'],
-  ['estimate', 'landcore-estimate-compare', '/boqs/155/compare/156'],
-  ['estimate', 'landcore-norm-library', '/est-library/norm-sets/5'],
-  ['estimate', 'landcore-price-library', '/est-library/price-sets/6'],
-  ['estimate', 'landcore-estimate-boq', '/boqs/155'],
-  ['estimate', 'landcore-unit-price-analysis', '/boqs/155/sheet', { action: 'analysis' }],
-  ['project', 'landcore-project-management', '/projects'],
-  ['project', 'landcore-project-overview', '/projects/35'],
-  ['project', 'landcore-wbs-progress', '/projects/35?tab=progress'],
-  ['project', 'landcore-project-360', '/projects/35?tab=intel'],
-  ['construction', 'landcore-construction', '/projects/35?tab=field'],
-  ['construction', 'landcore-site-diary', '/projects/35?tab=diary'],
-  ['construction', 'landcore-quality', '/projects/35?tab=quality'],
-  ['construction', 'landcore-subcontract-packages', '/work-packages'],
-  ['construction', 'landcore-acceptance', '/acceptances'],
-  ['construction', 'landcore-equipment', '/equipment'],
-  ['procurement', 'landcore-procurement', '/purchase-requests'],
-  ['procurement', 'landcore-rfq', '/rfqs'],
-  ['procurement', 'landcore-purchase-order', '/purchase-orders/1'],
-  ['procurement', 'landcore-purchase-plan', '/purchase-plans'],
-  ['materials', 'landcore-materials', '/materials'],
-  ['materials', 'landcore-warehouses', '/warehouses'],
-  ['materials', 'landcore-stock-documents', '/stock-documents'],
-  ['materials', 'landcore-stock-count', '/stock-counts'],
-  ['contracts', 'landcore-contracts', '/contracts'],
-  ['contracts', 'landcore-investor-contracts', '/contracts/revenue'],
-  ['contracts', 'landcore-contract-detail', '/contracts/120'],
-  ['cost-management', 'landcore-cost-control', '/projects/35?tab=finance'],
-  ['cost-management', 'landcore-project-ledger', '/projects/35?tab=cost'],
-  ['cost-management', 'landcore-profitability', '/projects/35?tab=profit'],
-  ['cost-management', 'landcore-cost-codes', '/cost-codes'],
-  ['finance', 'landcore-finance', '/payment-claims'],
-  ['finance', 'landcore-payment-plan', '/payment-plans'],
-  ['finance', 'landcore-payables', '/payables'],
-  ['finance', 'landcore-cashflow', '/cashflow'],
-  ['finance', 'landcore-project-cashflow', '/projects/35?tab=cashflow'],
-  ['reports', 'landcore-reporting', '/studio'],
-  ['reports', 'landcore-dashboards', '/dashboards'],
-  ['reports', 'landcore-reports', '/reports'],
-  ['reports', 'landcore-benchmark', '/benchmark'],
-  ['reports', 'landcore-financial-statements', '/gl/statements'],
-  // Report Studio dashboards built from the stock templates (Report Studio → "Tạo từ mẫu"); the ids are those of the demo database
-  ['reports', 'landcore-dashboard-executive', '/studio/dashboards/26', { action: 'studio-dashboard', anchor: /^Số liệu tính lúc/ }],
-  ['reports', 'landcore-dashboard-project-control', '/studio/dashboards/27', { action: 'studio-dashboard', anchor: /^Số liệu tính lúc/ }],
-  ['reports', 'landcore-dashboard-cost-wbs', '/studio/dashboards/28', { action: 'studio-dashboard', anchor: /^Chi phí dự án$/ }],
-  ['reports', 'landcore-dashboard-procurement', '/studio/dashboards/30', { action: 'studio-dashboard', anchor: /^Số liệu tính lúc/ }],
-  ['ai', 'landcore-ai', '/ai/os'],
-  ['ai', 'landcore-ai-assistant', '/ai'],
-  ['work', 'landcore-work-gantt', '/work-management?view=gantt&project=35', { action: 'gantt-baseline' }],
-  ['work', 'landcore-work-kanban', '/work-management?view=board&project=35'],
-  ['work', 'landcore-work-list', '/work-management?view=list', { action: 'list-search' }],
-  ['work', 'landcore-work-task', '/work-management?view=board&project=35&task=10008', { action: 'task-checklist' }],
-  ['work', 'landcore-work-workflow', '/work-management?view=settings'],
-  ['work', 'landcore-mobile-work', '/work-management?view=board&project=35', { mobile: true }],
-  ['assets', 'landcore-assets', '/equipment'],
-  ['assets', 'landcore-asset-detail', '/equipment/125'],
-  ['assets', 'landcore-asset-count', '/asset-counts/2'],
-  ['assets', 'landcore-depreciation', '/equipment-depreciation', { action: 'depreciation-preview' }],
-  ['accounting', 'landcore-general-journal', '/gl/journal'],
-  ['accounting', 'landcore-trial-balance', '/gl/reports'],
-  ['accounting', 'landcore-vat-return', '/gl/tax-returns/1'],
-  ['accounting', 'landcore-accounting-setup', '/gl/setup'],
-  ['approvals', 'landcore-approval-inbox', '/approvals'],
-  ['approvals', 'landcore-approval-workflows', '/admin/workflows', { action: 'workflow-list' }],
-  // diagram designer (V094/V095) of the demo purchase-request workflow: condition on value, parallel QS + finance check, notify node
-  ['approvals', 'landcore-approval-steps', '/admin/workflows/10026', { action: 'workflow-designer' }],
-  ['approvals', 'landcore-mobile-approvals', '/approvals', { mobile: true }],
-  ['bim', 'landcore-bim-4d-model', '/bim/models/10004', { action: 'bim-4d' }],
-  ['bim', 'landcore-bim-model', '/bim/models/10004', { action: 'bim-view' }],
-  ['bim', 'landcore-bim-schedule', '/bim/models/10004?tab=fourd'],
-  ['bim', 'landcore-bim-links', '/bim/models/10004?tab=links'],
-  ['quality-safety', 'landcore-safety', '/projects/35?tab=safety'],
-  ['portals', 'landcore-client-portal', '/projects/57?tab=client-portal'],
-  ['portals', 'landcore-supplier-registry', '/vendors'],
-  ['carbon', 'landcore-carbon-project', '/projects/57?tab=carbon'],
-  ['carbon', 'landcore-carbon-dashboard', '/sustainability', { action: 'scroll-chart' }],
-  ['carbon', 'landcore-emission-factors', '/sustainability?tab=factors'],
-  ['carbon', 'landcore-carbon-insights', '/sustainability?tab=insights'],
-  ['carbon', 'landcore-carbon-targets', '/sustainability?tab=targets'],
-  ['subcontracts', 'landcore-work-packages', '/work-packages?projectId=57'],
-  ['subcontracts', 'landcore-subcontract-package', '/work-packages/10004'],
-  ['subcontracts', 'landcore-subcontract-sealed-rfq', '/rfqs/10003', { action: 'tab-quotes' }],
-  ['subcontracts', 'landcore-subcontract-comparison', '/rfqs/10002'],
-  ['subcontracts', 'landcore-subcontract-contract', '/contracts/10002'],
-  ['subcontracts', 'landcore-subcontract-claim', '/payment-claims/10003'],
-  ['documents', 'landcore-project-documents', '/projects/57?tab=documents'],
-  ['documents', 'landcore-document-versions', '/projects/57?tab=documents', { action: 'doc-versions' }],
-  ['documents', 'landcore-client-publications', '/projects/57?tab=client-portal', { action: 'cpt-publications' }],
-  ['documents', 'landcore-drawing-approval', '/projects/57?tab=client-portal', { action: 'cpt-approval' }],
-  ['dashboard', 'landcore-mobile-dashboard', '/', { mobile: true }],
-  ['construction', 'landcore-mobile-field', '/projects/35?tab=field', { mobile: true }],
-];
+// shotFiles is parsed from src/content/shots.ts (single source of truth for ids → file names)
+const shotsTs = fs.readFileSync(path.join(ROOT, 'src/content/shots.ts'), 'utf8');
+const shotFiles = Object.fromEntries([...shotsTs.matchAll(/^\s+(\w+): '([^']+)',/gm)].map((m) => [m[1], m[2]]));
+
+const P = state.projects;
+/** id → route (+ optional steps). `tab` clicks a tab / button by visible text; `scroll` scrolls the main area; `wait` = extra selector. */
+const SHOTS = {
+  home: { path: '/app' },
+  dashExecutive: { path: () => `/app/dashboards/${S.dashExec}` },
+  dashSales: { path: () => `/app/dashboards/${S.dashSales}` },
+  dashboardList: { path: '/app/dashboards' },
+  approvals: { path: '/app/approvals' },
+  projects: { path: '/app/projects' },
+  projectDetail: { path: `/app/projects/${P.SRR}` },
+  projectStructure: { path: `/app/projects/${P.SDG}`, tab: ['Cấu trúc', 'Phân khu'] },
+  projectForm: { path: `/app/projects/${P.HLV}`, tab: ['Thông tin', 'Chung'] },
+  milestones: { path: '/app/ops/milestones' },
+  inventoryGrid: { path: '/app/inventory' },
+  inventoryProject: { path: `/app/inventory/${P.SRR}` },
+  properties: { path: '/app/properties' },
+  propertyDetail: { path: () => `/app/properties/${S.property}` },
+  propertyStatus: { path: () => `/app/properties/${S.property}`, tab: ['Lịch sử', 'Lịch sử trạng thái'] },
+  propertyTypes: { path: '/app/property-types' },
+  parcels: { path: '/app/land/parcels' },
+  parcelDetail: { path: '/app/land/parcels', click: 'tbody tr >> nth=0' },
+  adminUnits: { path: '/app/admin/admin-units' },
+  legalDocuments: { path: '/app/legal-documents' },
+  legalDocTypes: { path: '/app/legal-document-types' },
+  salesGate: { path: '/app/sales-gate' },
+  priceLists: { path: '/app/price-lists' },
+  priceListVersion: { path: () => `/app/price-list-versions/${state.priceVersions?.SRR ?? 2}` },
+  salesPolicies: { path: '/app/sales-policies' },
+  promotions: { path: '/app/promotions' },
+  paymentPlans: { path: '/app/payment-plans' },
+  leads: { path: '/app/leads' },
+  leadDetail: { path: () => `/app/leads/${S.lead}` },
+  customers: { path: '/app/customers' },
+  customerDetail: { path: () => `/app/customers/${S.customer}` },
+  crmDuplicates: { path: '/app/crm-duplicates' },
+  holds: { path: '/app/holds' },
+  transactions: { path: '/app/transactions' },
+  transactionDetail: { path: () => `/app/transactions/${S.transaction}` },
+  quote: { path: () => `/app/transactions/${S.transaction}`, tab: ['Báo giá'] },
+  campaigns: { path: '/app/campaigns' },
+  campaignDetail: { path: () => `/app/campaigns/${S.campaign}` },
+  agencies: { path: '/app/agency' },
+  agencyContract: { path: () => `/app/agency-contracts/${S.agencyContract}` },
+  commission: { path: '/app/agency-commission' },
+  contracts: { path: '/app/contracts' },
+  contractDetail: { path: () => `/app/contracts/${S.contract}` },
+  contractTemplates: { path: '/app/contract-templates' },
+  signingAuthorities: { path: '/app/signing-authorities' },
+  receipts: { path: '/app/receipts' },
+  receivables: { path: '/app/receivables' },
+  reminders: { path: '/app/reminders' },
+  latePenalties: { path: '/app/late-penalties' },
+  payables: { path: '/app/fin/payables' },
+  paymentRequests: { path: '/app/fin/payment-requests' },
+  cash: { path: '/app/fin/cash' },
+  refunds: { path: '/app/fin/refunds' },
+  planActual: { path: '/app/fin/plan-actual' },
+  cashFlow: { path: '/app/cash-flow' },
+  journals: { path: '/app/gl/entries' },
+  trialBalance: { path: '/app/gl/trial-balance' },
+  autoPosting: { path: '/app/gl/auto-posting' },
+  accounts: { path: '/app/gl/accounts' },
+  investmentCases: { path: '/app/ivm/cases' },
+  investmentAnalytics: { path: () => `/app/ivm/cases/${S.ivmCase}/analytics` },
+  budgets: { path: '/app/bud/budgets' },
+  purchaseRequests: { path: '/app/pur/requests' },
+  suppliers: { path: '/app/pur/suppliers' },
+  assets: { path: '/app/ast/assets' },
+  handoverPlans: { path: '/app/handover-plans' },
+  handoverDetail: { path: () => `/app/handover-plans/${S.handoverPlan}` },
+  checklistTemplates: { path: '/app/checklist-templates' },
+  tickets: { path: '/app/tickets' },
+  documents: { path: '/app/documents' },
+  workflows: { path: '/app/admin/workflows' },
+  delegations: { path: '/app/delegations' },
+  reportStudio: { path: '/app/report-studio' },
+  targets: { path: '/app/targets' },
+  aiAdmin: { path: '/app/admin/ai' },
+  aiEval: { path: '/app/admin/ai/eval' },
+  users: { path: '/app/admin/users' },
+  roles: { path: '/app/admin/roles' },
+  auditLog: { path: '/app/admin/audit-log' },
+  rules: { path: '/app/admin/rules' },
+  formulas: { path: '/app/admin/formulas' },
+  orgChart: { path: '/app/hr/org' },
+  automations: { path: '/app/admin/automation-rules' },
+  apiKeys: { path: '/app/admin/api-keys' },
+  security: { path: '/app/security' },
+  // extras appended to shots.ts
+  depreciation: { path: '/app/ast/depreciation' },
+  legalEntities: { path: '/app/admin/legal-entities' },
+  catalogues: { path: '/app/admin/catalogues' },
+  customFields: { path: '/app/admin/custom-fields' },
+  // mobile (390×844 @2x)
+  mobileHome: { path: '/app', mobile: true },
+  mobileInventory: { path: `/app/inventory/${P.SDG}`, mobile: true },
+  mobileCustomer: { path: () => `/app/customers/${S.customer}`, mobile: true },
+  mobileApprovals: { path: '/app/approvals', mobile: true },
+};
+/** 1920×1080 and tablet (1024×1366 @1x) marketing shots: name → shot id whose route is reused. */
+const WIDE = { 'landcore-home': 'home', 'landcore-inventory-grid': 'inventoryProject', 'landcore-transactions': 'transactions', 'landcore-contract-detail': 'contractDetail',
+  'landcore-receivables': 'receivables', 'landcore-customers': 'customers', 'landcore-leads': 'leads', 'landcore-executive-dashboard': 'dashExecutive',
+  'landcore-agency-commission': 'commission', 'landcore-investment-analytics': 'investmentAnalytics', 'landcore-approval-inbox': 'approvals', 'landcore-projects': 'projects' };
+const TABLET = { 'landcore-home': 'home', 'landcore-inventory-grid': 'inventoryProject', 'landcore-customer-detail': 'customerDetail', 'landcore-transaction-detail': 'transactionDetail',
+  'landcore-receivables': 'receivables', 'landcore-approval-inbox': 'approvals' };
+
+/** --group <name>[,<name>] selects these ids ('desktop-1920' / 'tablet' are pseudo ids for the marketing extras). */
+const GROUPS = {
+  dashboard: ['home', 'dashExecutive', 'dashSales', 'dashboardList', 'approvals'],
+  projects: ['projects', 'projectDetail', 'projectStructure', 'projectForm', 'milestones'],
+  inventory: ['inventoryGrid', 'inventoryProject', 'properties', 'propertyDetail', 'propertyStatus', 'propertyTypes', 'parcels', 'parcelDetail', 'adminUnits'],
+  legal: ['legalDocuments', 'legalDocTypes', 'salesGate'],
+  pricing: ['priceLists', 'priceListVersion', 'salesPolicies', 'promotions', 'paymentPlans'],
+  crm: ['leads', 'leadDetail', 'customers', 'customerDetail', 'crmDuplicates'],
+  sales: ['holds', 'transactions', 'transactionDetail', 'quote'],
+  marketing: ['campaigns', 'campaignDetail'],
+  agency: ['agencies', 'agencyContract', 'commission', 'agencyPortal'],
+  contracts: ['contracts', 'contractDetail', 'contractTemplates', 'signingAuthorities'],
+  finance: ['receipts', 'receivables', 'reminders', 'latePenalties', 'payables', 'paymentRequests', 'cash', 'refunds', 'planActual', 'cashFlow'],
+  accounting: ['journals', 'trialBalance', 'autoPosting', 'accounts'],
+  investment: ['investmentCases', 'investmentAnalytics', 'budgets'],
+  procurement: ['purchaseRequests', 'suppliers', 'assets', 'depreciation'],
+  handover: ['handoverPlans', 'handoverDetail', 'checklistTemplates', 'tickets', 'customerPortal'],
+  documents: ['documents', 'workflows', 'delegations'],
+  reports: ['reportStudio', 'targets'],
+  ai: ['aiAssistant', 'aiAdmin', 'aiEval'],
+  admin: ['users', 'roles', 'auditLog', 'rules', 'formulas', 'orgChart', 'automations', 'apiKeys', 'security', 'legalEntities', 'catalogues', 'customFields'],
+  mobile: ['mobileHome', 'mobileInventory', 'mobileCustomer', 'mobileApprovals'],
+  extras: ['desktop-1920', 'tablet'],
+};
+
+const HIDE_CSS = `
+  [data-sonner-toaster], .toast, [role="status"][aria-live], [data-testid="dev-banner"], vite-error-overlay, #vite-error-overlay { display: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; caret-color: transparent !important; }`;
 
 async function login(page) {
-  await page.goto(`${WEB}/login`);
-  // Since ERP V083 each enterprise signs in on its own link (no enterprise-code field); older builds still ask for it.
-  const tenant = page.getByLabel('Mã doanh nghiệp');
-  if (await tenant.count()) await tenant.fill(TENANT);
-  await page.getByLabel('Tên đăng nhập').fill(USER);
-  await page.getByLabel(/^Mật khẩu\*?$/).fill(PASS);
-  await page.getByRole('button', { name: 'Đăng nhập' }).click();
-  await page.getByRole('heading', { name: 'Bảng điều khiển' }).waitFor({ timeout: 30000 });
+  await page.goto(`${WEB}/auth/login`, { waitUntil: 'networkidle' });
+  const inputs = page.locator('form input');
+  await inputs.nth(0).fill(process.env.LB_TENANT || 'DEMO');
+  await inputs.nth(1).fill(process.env.LB_USER || 'giamdoc');
+  await inputs.nth(2).fill(process.env.LB_USER_PASSWORD);
+  await page.locator('form button[type="submit"]').click();
+  await page.waitForURL((u) => !u.pathname.startsWith('/auth'), { timeout: 30000 });
+  await page.waitForLoadState('networkidle');
 }
 
 async function settle(page) {
-  await page.waitForLoadState('networkidle').catch(() => {});
-  await page.waitForTimeout(1200);
-  // hide toasts / the "skip to content" link so they never appear in marketing images
-  await page.addStyleTag({ content: '[role=status][aria-live]{display:none!important}' }).catch(() => {});
+  await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
+  await page.addStyleTag({ content: HIDE_CSS }).catch(() => {});
+  for (let i = 0; i < 40; i++) {
+    const busy = await page.evaluate(() => !!document.querySelector('[aria-busy="true"], .animate-spin, .animate-pulse, [data-loading="true"]')).catch(() => false);
+    if (!busy) break;
+    await page.waitForTimeout(250);
+  }
+  await page.keyboard.press('Escape').catch(() => {});
+  await page.mouse.move(0, 0);
+  await page.waitForTimeout(600);
 }
 
-async function runAction(page, action, opt = {}) {
-  if (action === 'studio-dashboard') {
-    // let every chart finish drawing, then scroll past the filter card to the charts
-    await page.locator('svg.recharts-surface').first().waitFor({ timeout: 30000 });
-    await page.waitForTimeout(2500);
-    await page.getByText(opt.anchor).first().evaluate(el => { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -76); });
-    await page.waitForTimeout(1000);
+async function open(page, spec) {
+  const p = typeof spec.path === 'function' ? spec.path() : spec.path;
+  if (p.includes('undefined')) throw new Error(`no id for ${p}`);
+  await page.goto(WEB + p, { waitUntil: 'domcontentloaded' });
+  await settle(page);
+  for (const t of [].concat(spec.tab ?? [])) {
+    const tab = page.getByRole('tab', { name: t, exact: false }).or(page.getByRole('button', { name: t, exact: true })).first();
+    if (await tab.count()) { await tab.click(); await settle(page); break; }
   }
-  if (action === 'gantt-baseline') {
-    // compare with the saved plan version (scripts/demo-data/seed-work-demo.mjs saves "Kế hoạch được duyệt")
-    await page.getByLabel('So sánh với phiên bản kế hoạch').selectOption({ index: 1 });
-    await page.waitForTimeout(1500);
-  }
-  if (action === 'list-search') {
-    await page.getByPlaceholder(/Tìm theo mã/).fill('CV-2026');
-    await page.waitForTimeout(1500);
-  }
-  if (action === 'task-checklist') {
-    await page.getByRole('dialog').getByRole('tab', { name: /Kiểm tra/ }).click();
-    await page.waitForTimeout(800);
-  }
-  if (action === 'depreciation-preview') {
-    // preview only – "Xem trước" writes nothing; the run itself is never clicked
-    await page.getByRole('button', { name: 'Trích khấu hao' }).click();
-    const dlg = page.getByRole('dialog');
-    const period = dlg.getByLabel(/Kỳ kế toán/);
-    await period.locator('option').nth(1).waitFor({ state: 'attached', timeout: 15000 }); // periods load after the dialog opens
-    // pick a demo period that has already ended (the dialog refuses periods still running)
-    const label = await period.locator('option').evaluateAll(os => (os.find(o => o.textContent.includes('CFP-D00017')) || os[1]).textContent);
-    await period.selectOption({ label });
-    await dlg.getByRole('button', { name: 'Xem trước' }).click();
-    await page.waitForTimeout(1800);
-  }
-  if (action === 'workflow-list') {
-    // bring the multi-step purchase-request diagram workflow to the top of the list
-    await page.getByText(/^Phê duyệt đề nghị mua hàng/).first().evaluate(el => { el.scrollIntoView({ block: 'start' }); window.scrollBy(0, -170); });
-    await page.waitForTimeout(800);
-  }
-  if (action === 'workflow-designer') {
-    // read-only look at the diagram: collapse the sidebar, fit the diagram, select one approval node to show its settings; nothing is saved
-    await page.locator('.react-flow__node').first().waitFor({ timeout: 30000 });
-    await page.getByRole('button', { name: 'Thu gọn thanh bên' }).click(); await page.waitForTimeout(800);
-    await page.locator('.react-flow__controls-fitview').click(); await page.waitForTimeout(600);
-    await page.locator('.react-flow__node').filter({ hasText: 'Ban lãnh đạo phê duyệt' }).click(); await page.waitForTimeout(1000);
-  }
-  if (action === 'bim-view' || action === 'bim-4d') {
-    // the IFC model streams in after the page settles; colour by verified 4D progress, then bring the 3D viewer into view
-    await page.locator('canvas').first().waitFor({ timeout: 60000 });
-    if (action === 'bim-4d') await page.locator('select').filter({ has: page.locator('option[value=fourd]') }).selectOption('fourd');
-    await page.waitForTimeout(12000);
-    await page.getByRole('button', { name: 'Phóng to' }).click(); await page.waitForTimeout(500);
-    if (action === 'bim-4d') await page.locator('canvas').first().evaluate(el => el.scrollIntoView({ block: 'center' }));
-    await page.waitForTimeout(1500);
-  }
-  if (action === 'scroll-chart') {
-    // monthly trend chart below the KPI cards
-    await page.getByText('Xu hướng theo tháng').first().evaluate(el => el.scrollIntoView({ block: 'start' }));
-    await page.waitForTimeout(800);
-  }
-  if (action === 'tab-quotes') {
-    // sealed RFQ: who submitted and when – amounts stay hidden until the seal is opened
-    await page.getByRole('tab', { name: /Báo giá/ }).click();
-    await page.waitForTimeout(1000);
-  }
-  if (action === 'doc-versions') {
-    await page.getByRole('table').getByText('KT-101 – Mặt bằng tầng 1').click();
-    await page.getByRole('dialog').waitFor();
-    await page.waitForTimeout(1000);
-  }
-  if (action === 'cpt-publications' || action === 'cpt-approval') {
-    await page.getByRole('tab', { name: action === 'cpt-approval' ? /Phê duyệt/ : /Nội dung công bố/ }).click();
-    await page.waitForTimeout(1200);
-    if (action === 'cpt-approval') {
-      await page.getByText('PDCDT-2026-00001').first().click();
-      await page.getByRole('dialog').waitFor();
-      await page.waitForTimeout(1000);
-    }
-  }
-  if (action === 'analysis') {
-    const grid = page.getByRole('grid');
-    await grid.waitFor();
-    // row 7 = line 5 (bê tông móng); column 2 = description
-    await page.locator('[role=row][aria-rowindex="8"] [role=gridcell][aria-colindex="3"]').click();
-    await page.getByRole('button', { name: 'Phân tích đơn giá' }).click();
-    await page.getByRole('dialog').waitFor();
-    await page.waitForTimeout(1500);
-  }
+  if (spec.click) { const el = page.locator(spec.click).first(); if (await el.count()) { await el.click(); await settle(page); } }
+  const problem = await page.evaluate(() => {
+    const txt = document.body.innerText;
+    if (/Không có dữ liệu|Chưa có dữ liệu|No data/i.test(txt) && !document.querySelector('tbody tr, svg.recharts-surface, canvas')) return 'empty';
+    if (/Đã xảy ra lỗi|Lỗi máy chủ|INTERNAL_ERROR|Không tìm thấy trang/i.test(txt)) return 'error';
+    return null;
+  });
+  return problem;
 }
 
-function toWebp(png, dest, width) {
-  execFileSync('convert', [png, '-resize', `${width}x`, '-strip', '-quality', '82', '-define', 'webp:method=6', dest]);
+async function save(buf, file, w, h) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  await sharp(buf).resize(w, h, { fit: 'cover', position: 'top' }).webp({ quality: 82 }).toFile(file);
 }
 
 (async () => {
+  const argv = process.argv.slice(2);
+  const opt = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : argv.find((a) => a.startsWith(k + '='))?.slice(k.length + 1); };
+  const args = argv.filter((a, i) => !a.startsWith('--') && !['--only', '--group'].includes(argv[i - 1]));
+  const explore = argv.includes('--explore');
+  const picked = [...args, ...(opt('--only')?.split(',') ?? []), ...(opt('--group')?.split(',').flatMap((g) => GROUPS[g] ?? []) ?? [])];
+  const only = picked.length ? new Set(picked) : null;
+  fs.mkdirSync(RAW, { recursive: true });
   const browser = await chromium.launch();
-  const desk = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, locale: 'vi-VN' });
-  const mob = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'vi-VN' });
-  const dp = await desk.newPage(); await login(dp);
-  const mp = await mob.newPage(); await login(mp);
-  const problems = [];
-  for (const p of [dp, mp]) p.on('pageerror', e => problems.push(e.message));
-  for (const [folder, name, route, opt = {}] of SHOTS) {
-    if (only.length && !only.includes(name)) continue;
-    const page = opt.mobile ? mp : dp;
-    await page.goto(WEB + route);
-    await settle(page);
-    if (opt.action) await runAction(page, opt.action, opt);
-    const png = path.join(TMP, `${name}.png`);
-    await page.screenshot({ path: png });
-    if (opt.action === 'workflow-designer') await page.getByRole('button', { name: 'Mở rộng thanh bên' }).click(); // later shots keep the full sidebar
-    fs.mkdirSync(path.join(OUT, folder), { recursive: true });
-    if (opt.mobile) toWebp(png, path.join(OUT, folder, `${name}.webp`), 780);
-    else { toWebp(png, path.join(OUT, folder, `${name}.webp`), 1600); toWebp(png, path.join(OUT, folder, `${name}-800.webp`), 800); }
-    console.log(`✔ ${folder}/${name}  ←  ${route}`);
+  const report = [];
+  const desk = await browser.newContext({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh' });
+  const page = await desk.newPage();
+  await login(page);
+  const storage = await desk.storageState();
+
+  for (const [id, spec] of Object.entries(SHOTS)) {
+    if (spec.mobile || (only && !only.has(id))) continue;
+    if (!shotFiles[id]) { report.push([id, 'not in shots.ts']); continue; }
+    try {
+      const problem = await open(page, spec);
+      const buf = await page.screenshot({ type: 'png' });
+      fs.writeFileSync(path.join(RAW, `${id}.png`), buf);
+      if (!explore) {
+        await save(buf, path.join(OUT.modules, `${shotFiles[id]}.webp`), 1600, 1000);
+        await save(buf, path.join(OUT.modules, `${shotFiles[id]}-800.webp`), 800, 500);
+      }
+      report.push([id, problem ?? 'ok']);
+    } catch (e) { report.push([id, `FAIL ${e.message.split('\n')[0]}`]); }
+    console.log(report.at(-1).join('\t'));
+  }
+
+  const mob = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh', storageState: storage });
+  const mpage = await mob.newPage();
+  for (const [id, spec] of Object.entries(SHOTS)) {
+    if (!spec.mobile || (only && !only.has(id))) continue;
+    try {
+      const problem = await open(mpage, spec);
+      const buf = await mpage.screenshot({ type: 'png' });
+      fs.writeFileSync(path.join(RAW, `${id}.png`), buf);
+      if (!explore) await save(buf, path.join(OUT.mobile, `${shotFiles[id]}.webp`), 780, 1688);
+      report.push([id, problem ?? 'ok']);
+    } catch (e) { report.push([id, `FAIL ${e.message.split('\n')[0]}`]); }
+    console.log(report.at(-1).join('\t'));
+  }
+
+  for (const [kind, map, vp, w, h] of [['desktop-1920', WIDE, { width: 1920, height: 1080 }, 1920, 1080], ['tablet', TABLET, { width: 1024, height: 1366 }, 1024, 1366]]) {
+    if (only && !only.has(kind)) continue;
+    const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh', storageState: storage });
+    const pg = await ctx.newPage();
+    for (const [name, id] of Object.entries(map)) {
+      try {
+        const problem = await open(pg, SHOTS[id]);
+        const buf = await pg.screenshot({ type: 'png' });
+        fs.writeFileSync(path.join(RAW, `${kind}-${name}.png`), buf);
+        if (!explore) await save(buf, path.join(OUT.shots, kind, `${name}.webp`), w, h);
+        report.push([`${kind}/${name}`, problem ?? 'ok']);
+      } catch (e) { report.push([`${kind}/${name}`, `FAIL ${e.message.split('\n')[0]}`]); }
+      console.log(report.at(-1).join('\t'));
+    }
+    await ctx.close();
   }
   await browser.close();
-  fs.rmSync(TMP, { recursive: true, force: true });
-  if (problems.length) { console.error('Page errors:\n' + problems.join('\n')); process.exitCode = 1; }
+  fs.writeFileSync(path.join(RAW, 'report.tsv'), report.map((r) => r.join('\t')).join('\n'));
 })();

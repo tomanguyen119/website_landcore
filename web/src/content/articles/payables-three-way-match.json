@@ -1,0 +1,438 @@
+{
+  "key": "payables-three-way-match",
+  "published": "2026-12-11",
+  "topic": "real-estate-management",
+  "cover": "payables",
+  "modules": [
+    "finance",
+    "accounting",
+    "operations"
+  ],
+  "related": [
+    "procurement-for-developers",
+    "project-budget-control",
+    "cash-and-bank-management"
+  ],
+  "vi": {
+    "slug": "cong-no-phai-tra-doi-chieu-ba-chieu",
+    "title": "Công nợ phải trả và đối chiếu ba chiều cho chủ đầu tư",
+    "description": "Cách kiểm soát công nợ phải trả: hóa đơn theo đơn mua hoặc hợp đồng, đối chiếu ba chiều với đơn và nhận hàng, đề nghị thanh toán và chi đúng tài khoản.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Chủ đầu tư bất động sản chi trả cho rất nhiều bên: nhà thầu thi công, nhà cung cấp vật tư, đơn vị tư vấn, đại lý, đối tác quảng cáo. Mỗi tháng, phòng kế toán nhận hàng trăm hóa đơn và đề nghị thanh toán. Trong áp lực tiến độ, những rủi ro quen thuộc xuất hiện: thanh toán cho hóa đơn vượt giá trị đơn mua, thanh toán cho hàng chưa nhận, thanh toán hai lần cho cùng một hóa đơn, hoặc chuyển tiền đến tài khoản ngân hàng đã bị thay đổi bởi kẻ gian giả danh nhà cung cấp."
+      },
+      {
+        "type": "p",
+        "text": "Đối chiếu ba chiều là kỹ thuật kiểm soát cơ bản để ngăn những rủi ro này. Bài viết này giải thích đối chiếu ba chiều và quy trình từ hóa đơn đến phiếu chi."
+      },
+      {
+        "type": "h2",
+        "text": "Đối chiếu ba chiều là gì?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "three-way",
+          "kind": "flow",
+          "title": "Đối chiếu ba chiều trước khi thanh toán",
+          "caption": "Hóa đơn chỉ được đưa vào thanh toán khi khớp với đơn mua và phiếu nhận hàng trong dung sai cho phép.",
+          "alt": "Lưu đồ bốn bước: đơn mua đã phát hành, phiếu nhận hàng, hóa đơn nhà cung cấp, kết quả đối chiếu khớp, trong dung sai, lệch hoặc không có đơn mua.",
+          "steps": [
+            {
+              "label": "Đơn mua",
+              "detail": "Giá trị đã đặt"
+            },
+            {
+              "label": "Nhận hàng",
+              "detail": "Giá trị đã nhận"
+            },
+            {
+              "label": "Hóa đơn",
+              "detail": "Giá trị nhà cung cấp đòi"
+            },
+            {
+              "label": "Kết quả đối chiếu",
+              "detail": "Khớp, dung sai, lệch"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "Ba chứng từ được so sánh: đơn mua cho biết doanh nghiệp đã đặt gì, giá bao nhiêu; phiếu nhận hàng cho biết thực tế đã nhận gì; hóa đơn cho biết nhà cung cấp đòi bao nhiêu. Tổng hóa đơn đã chấp nhận của một đơn không nên vượt giá trị nhỏ hơn giữa giá trị đặt và giá trị đã nhận. Nếu vượt, hóa đơn bị đánh dấu lệch, kèm số vượt, và không được đưa vào thanh toán cho đến khi được giải quyết, ví dụ nhận nốt hàng hoặc nhà cung cấp điều chỉnh hóa đơn."
+      },
+      {
+        "type": "h3",
+        "text": "Dung sai"
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp có thể cho phép một dung sai nhỏ theo phần trăm hoặc số tiền, cho các chênh lệch làm tròn hoặc phí vận chuyển nhỏ. Khi có cả hai mức, nên áp mức chặt hơn. Nếu chưa quyết định, mặc định an toàn là khớp tuyệt đối."
+      },
+      {
+        "type": "h3",
+        "text": "Hóa đơn không có đơn mua"
+      },
+      {
+        "type": "p",
+        "text": "Trong xây dựng, nhiều khoản thanh toán theo hợp đồng nhà thầu chứ không theo đơn mua. Hóa đơn loại này cần gắn số hợp đồng và dự án, và được kiểm soát qua quy trình duyệt thanh toán; đối chiếu ba chiều không áp dụng nhưng phải được ghi rõ là “không có đơn mua”."
+      },
+      {
+        "type": "h2",
+        "text": "Từ hóa đơn đến phiếu chi"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "ap-steps",
+          "kind": "matrix",
+          "title": "Các bước và kiểm soát trong chi trả",
+          "caption": "Mỗi bước có kiểm soát riêng; điểm then chốt là người chấp nhận, người duyệt và người chi đều khác người lập ở bước trước.",
+          "alt": "Bảng các bước chi trả: ghi nhận hóa đơn, chấp nhận hóa đơn, đề nghị thanh toán, duyệt, phiếu chi, với kiểm soát chính ở từng bước.",
+          "corner": "Bước",
+          "columns": [
+            "Kiểm soát chính",
+            "Người thực hiện"
+          ],
+          "rows": [
+            {
+              "label": "Ghi nhận hóa đơn",
+              "cells": [
+                "Theo đơn hoặc hợp đồng",
+                "Kế toán công nợ"
+              ]
+            },
+            {
+              "label": "Chấp nhận hóa đơn",
+              "cells": [
+                "Khác người ghi nhận",
+                "Người xem xét"
+              ]
+            },
+            {
+              "label": "Đề nghị thanh toán",
+              "cells": [
+                "Không vượt phần còn lại",
+                "Kế toán"
+              ]
+            },
+            {
+              "label": "Duyệt",
+              "cells": [
+                "Khác người lập",
+                "Quản lý theo ngưỡng"
+              ]
+            },
+            {
+              "label": "Phiếu chi",
+              "cells": [
+                "Tài khoản đã duyệt",
+                "Thủ quỹ, ngân hàng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Ghi nhận và chấp nhận hóa đơn"
+      },
+      {
+        "type": "p",
+        "text": "Hóa đơn được ghi nhận từ cổng nhà cung cấp hoặc do kế toán nhập, theo đơn mua đã phát hành hoặc theo hợp đồng. Người chấp nhận hóa đơn khác người ghi nhận. Hạn thanh toán được xác định theo điều khoản, ví dụ từ ngày nhận hàng cộng số ngày thanh toán trên đơn mua."
+      },
+      {
+        "type": "h3",
+        "text": "Đề nghị thanh toán"
+      },
+      {
+        "type": "p",
+        "text": "Đề nghị thanh toán phân bổ vào các hóa đơn đã chấp nhận, không vượt phần còn chưa đề nghị hoặc chưa trả. Hóa đơn bị lệch không được đưa vào. Đề nghị có dự án và mã chi phí được so với ngân sách. Người lập không duyệt đề nghị của chính mình."
+      },
+      {
+        "type": "h3",
+        "text": "Phiếu chi và tài khoản đã duyệt"
+      },
+      {
+        "type": "p",
+        "text": "Phiếu chi chỉ lập từ đề nghị đã duyệt, bởi người khác người lập đề nghị. Chuyển khoản chỉ được thực hiện tới tài khoản ngân hàng của nhà cung cấp đã được duyệt. Nếu tài khoản nhà cung cấp thay đổi sau khi đề nghị được lập, việc chi phải dừng lại để kiểm tra. Đây là lớp bảo vệ quan trọng trước thủ đoạn giả mạo email yêu cầu đổi tài khoản nhận tiền."
+      },
+      {
+        "type": "p",
+        "text": "Phiếu chi không sửa, không xóa; nếu sai, lập phiếu đảo có lý do, đề nghị trở về trạng thái đã duyệt và hóa đơn được mở lại."
+      },
+      {
+        "type": "h2",
+        "text": "Tuổi nợ phải trả"
+      },
+      {
+        "type": "p",
+        "text": "Ngoài kiểm soát từng khoản, kế toán cần nhìn tổng thể: phải trả bao nhiêu, cho ai, khi nào đến hạn, khoản nào quá hạn. Báo cáo tuổi nợ phải trả và sổ chi tiết theo nhà cung cấp giúp lập kế hoạch dòng tiền và giữ quan hệ tốt với nhà cung cấp quan trọng."
+      },
+      {
+        "type": "h2",
+        "text": "Lập kế hoạch chi"
+      },
+      {
+        "type": "p",
+        "text": "Khi biết hạn thanh toán của từng hóa đơn đã chấp nhận, kế toán có thể lập lịch chi theo tuần, ưu tiên các khoản sắp đến hạn và các nhà cung cấp quan trọng cho tiến độ công trường. Kết hợp với lịch thu tiền từ khách và số dư các tài khoản, ban tài chính quyết định được đợt chi nào thực hiện ngay, đợt nào cần thương lượng giãn. Điều này giúp tránh hai thái cực: chi sớm khi chưa cần làm căng dòng tiền, hoặc chi trễ làm ảnh hưởng uy tín với nhà thầu."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ và checklist"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ: đơn mua vật tư hoàn thiện 1,2 tỷ đồng trước thuế, đã nhận 1,0 tỷ. Nhà cung cấp gửi hóa đơn 1,2 tỷ qua cổng. Đối chiếu cho thấy hóa đơn vượt giá trị đã nhận 0,2 tỷ, kết quả là lệch. Hóa đơn vẫn có thể được chấp nhận nhưng không thể đưa vào đề nghị thanh toán. Hai tuần sau, phần hàng còn lại được nhận; đối chiếu tính lại và chuyển thành khớp. Kế toán lập đề nghị thanh toán, quản lý duyệt, thủ quỹ lập ủy nhiệm chi tới tài khoản đã duyệt của nhà cung cấp."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hóa đơn nào cũng gắn đơn mua hoặc hợp đồng và dự án.",
+          "Dung sai đối chiếu được kế toán trưởng quyết định.",
+          "Người chấp nhận, người duyệt, người chi đều khác người lập.",
+          "Chỉ chi tới tài khoản nhà cung cấp đã duyệt.",
+          "Sai thì đảo có lý do, không xóa."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ công nợ phải trả thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore ghi nhận hóa đơn nhà cung cấp từ cổng hoặc nội bộ, theo đơn mua đã phát hành hoặc theo số hợp đồng và dự án; người chấp nhận khác người ghi nhận. Đối chiếu ba chiều trước thuế trả kết quả khớp, trong dung sai, lệch kèm số vượt, hoặc không có đơn mua; dung sai theo cấu hình, mặc định khớp tuyệt đối; hóa đơn lệch không được đề nghị thanh toán hay chi. Đề nghị thanh toán duyệt qua quy trình PAYMENT_REQUEST, so với ngân sách theo mã chi phí với chế độ cảnh báo hoặc chặn. Phiếu chi do người khác người lập đề nghị, chỉ tới tài khoản đã duyệt, đảo có lý do. Có báo cáo tuổi nợ phải trả, sổ chi tiết nhà cung cấp, và bút toán nháp theo quy tắc kế toán khai báo."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Đối chiếu ba chiều có chặn việc chấp nhận hóa đơn không?",
+        "a": "Có thể thiết kế để chặn ở bước thanh toán: hóa đơn lệch vẫn được ghi nhận, nhưng không được đưa vào đề nghị thanh toán."
+      },
+      {
+        "q": "Hóa đơn của nhà thầu theo hợp đồng thì đối chiếu thế nào?",
+        "a": "Ghi nhận theo số hợp đồng và dự án, đánh dấu không có đơn mua và kiểm soát qua quy trình duyệt thanh toán."
+      },
+      {
+        "q": "Làm sao phòng ngừa lừa đảo đổi tài khoản nhận tiền?",
+        "a": "Chỉ chi tới tài khoản đã duyệt, việc đổi tài khoản phải qua phê duyệt và hệ thống kiểm tra lại tài khoản lúc chi."
+      }
+    ]
+  },
+  "en": {
+    "slug": "accounts-payable-three-way-match",
+    "title": "Accounts Payable and Three-Way Matching for Developers",
+    "description": "How to control payables: invoices against orders or contracts, three-way match with orders and receipts, payment requests and payments to approved accounts.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Real estate developers pay many parties: contractors, material suppliers, consultants, agencies and advertising partners. Each month, accounting receives hundreds of invoices and payment requests. Under schedule pressure, familiar risks arise: paying invoices above the order value, paying for goods not received, paying the same invoice twice, or sending money to a bank account changed by a fraudster posing as the supplier."
+      },
+      {
+        "type": "p",
+        "text": "Three-way matching is the basic control against these risks. This article explains it and the process from invoice to payment."
+      },
+      {
+        "type": "h2",
+        "text": "What is a three-way match?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "three-way",
+          "kind": "flow",
+          "title": "Three-way match before payment",
+          "caption": "An invoice enters payment only when it matches the purchase order and goods receipt within the allowed tolerance.",
+          "alt": "Four-step flow: issued purchase order, goods receipt, supplier invoice, match result of matched, within tolerance, mismatch or no purchase order.",
+          "steps": [
+            {
+              "label": "Purchase order",
+              "detail": "Value ordered"
+            },
+            {
+              "label": "Goods receipt",
+              "detail": "Value received"
+            },
+            {
+              "label": "Invoice",
+              "detail": "Value billed"
+            },
+            {
+              "label": "Match result",
+              "detail": "Matched, tolerance, mismatch"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "Three documents are compared: the order shows what was ordered and at what price; the receipt shows what actually arrived; the invoice shows what the supplier is billing. Total accepted invoices for an order should not exceed the lower of ordered and received value. If they do, the invoice is flagged as a mismatch with the excess and cannot be paid until resolved, for example when the remaining goods arrive or the supplier corrects the invoice."
+      },
+      {
+        "type": "h3",
+        "text": "Tolerance"
+      },
+      {
+        "type": "p",
+        "text": "A business can allow a small tolerance by percentage or amount for rounding or minor freight. With both, apply the stricter. If undecided, the safe default is an exact match."
+      },
+      {
+        "type": "h3",
+        "text": "Invoices without a purchase order"
+      },
+      {
+        "type": "p",
+        "text": "In construction, many payments follow contractor agreements rather than orders. Such invoices should carry the contract number and project and be controlled through payment approval; the three-way match does not apply, but the invoice must be clearly marked \"no purchase order\"."
+      },
+      {
+        "type": "h2",
+        "text": "From invoice to payment"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "ap-steps",
+          "kind": "matrix",
+          "title": "Steps and controls in paying suppliers",
+          "caption": "Each step has its own control; the key is that the acceptor, approver and payer each differ from the person who prepared the previous step.",
+          "alt": "Table of payment steps: record invoice, accept invoice, payment request, approval, payment, with the main control and performer for each.",
+          "corner": "Step",
+          "columns": [
+            "Main control",
+            "Performed by"
+          ],
+          "rows": [
+            {
+              "label": "Record invoice",
+              "cells": [
+                "Against order or contract",
+                "Payables accountant"
+              ]
+            },
+            {
+              "label": "Accept invoice",
+              "cells": [
+                "Not the recorder",
+                "Reviewer"
+              ]
+            },
+            {
+              "label": "Payment request",
+              "cells": [
+                "Within remaining balance",
+                "Accountant"
+              ]
+            },
+            {
+              "label": "Approve",
+              "cells": [
+                "Not the preparer",
+                "Manager by threshold"
+              ]
+            },
+            {
+              "label": "Payment",
+              "cells": [
+                "Approved bank account",
+                "Cashier, bank"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Recording and accepting invoices"
+      },
+      {
+        "type": "p",
+        "text": "Invoices are recorded from the supplier portal or by accounting, against an issued order or a contract. The acceptor differs from the recorder. The due date follows the terms, for example the receipt date plus the payment days on the order."
+      },
+      {
+        "type": "h3",
+        "text": "Payment requests"
+      },
+      {
+        "type": "p",
+        "text": "A payment request allocates to accepted invoices without exceeding what remains unrequested or unpaid. Mismatched invoices are excluded. Requests with a project and cost code are checked against budget. Preparers cannot approve their own requests."
+      },
+      {
+        "type": "h3",
+        "text": "Payments and approved accounts"
+      },
+      {
+        "type": "p",
+        "text": "Payments come only from approved requests, made by someone other than the request preparer. Transfers go only to the supplier's approved bank account. If the supplier's account changed after the request was prepared, payment stops for checking. This is a vital defence against fake emails asking to change the receiving account."
+      },
+      {
+        "type": "p",
+        "text": "Payments are never edited or deleted; mistakes are reversed with a reason, the request returns to approved and the invoice reopens."
+      },
+      {
+        "type": "h2",
+        "text": "Payables aging"
+      },
+      {
+        "type": "p",
+        "text": "Beyond individual controls, accounting needs the overall view: how much is owed, to whom, when it falls due and what is overdue. A payables aging report and supplier ledger support cash planning and good relations with key suppliers."
+      },
+      {
+        "type": "h2",
+        "text": "Planning payments"
+      },
+      {
+        "type": "p",
+        "text": "Knowing the due date of each accepted invoice, accounting can plan weekly payment runs, prioritising items close to due and suppliers critical to site progress. Combined with buyer collection schedules and account balances, finance can decide which payments go now and which need renegotiation. This avoids both extremes: paying early and straining cash, or paying late and damaging contractor relationships."
+      },
+      {
+        "type": "h2",
+        "text": "Example and checklist"
+      },
+      {
+        "type": "p",
+        "text": "Example: an order for finishing materials is 1.2 billion dong before tax, with 1.0 billion received. The supplier submits a 1.2 billion invoice through the portal. The match shows the invoice exceeds received value by 0.2 billion: mismatch. The invoice can still be accepted but cannot enter a payment request. Two weeks later the remaining goods arrive; the match recalculates as matched. Accounting raises a payment request, a manager approves, and the cashier issues a transfer to the supplier's approved account."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Every invoice is linked to an order or contract and a project.",
+          "Match tolerance is set by the chief accountant.",
+          "Acceptor, approver and payer each differ from the preparer.",
+          "Pay only to approved supplier accounts.",
+          "Reverse mistakes with a reason, never delete."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports payables"
+      },
+      {
+        "type": "p",
+        "text": "LandCore records supplier invoices from the portal or internally, against issued orders or a contract number and project; the acceptor differs from the recorder. The pre-tax three-way match returns matched, within tolerance, mismatch with the excess, or no purchase order; tolerance is configurable with exact match as default; mismatched invoices cannot be requested or paid. Payment requests go through the PAYMENT_REQUEST workflow and are checked against budget by cost code in warn or block mode. Payments are made by someone other than the request preparer, only to approved accounts, and reversed with a reason. There is a payables aging report, a supplier ledger and draft journal entries from posting rules defined by accounting."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does the three-way match block invoice acceptance?",
+        "a": "It can block at payment instead: mismatched invoices are recorded but cannot enter a payment request."
+      },
+      {
+        "q": "How are contractor invoices matched?",
+        "a": "They are recorded against the contract number and project, marked as no purchase order and controlled through payment approval."
+      },
+      {
+        "q": "How do we prevent bank account change fraud?",
+        "a": "Pay only to approved accounts, require approval for account changes and recheck the account at payment time."
+      }
+    ]
+  }
+}

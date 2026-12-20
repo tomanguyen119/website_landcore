@@ -1,0 +1,386 @@
+{
+ "key": "erp-implementation-roadmap-real-estate",
+ "published": "2026-10-21",
+ "topic": "real-estate-technology",
+ "cover": "projects",
+ "modules": [
+  "projects",
+  "administration",
+  "sales"
+ ],
+ "related": [
+  "data-migration-excel-to-erp",
+  "guide-company-setup",
+  "choosing-real-estate-software"
+ ],
+ "vi": {
+  "slug": "lo-trinh-trien-khai-erp-bat-dong-san",
+  "title": "Lộ trình triển khai ERP bất động sản: 6 giai đoạn, ai làm gì",
+  "description": "Lộ trình 6 giai đoạn triển khai ERP cho doanh nghiệp bất động sản: khảo sát, thiết kế quy tắc, cấu hình, chuyển dữ liệu, đào tạo, chạy thật và vai trò từng bên.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Phần lớn dự án ERP không thất bại vì phần mềm, mà vì cách triển khai: phạm vi mở rộng liên tục, quyết định nghiệp vụ bị trì hoãn, dữ liệu chuyển sang không sạch và người dùng chính không được tham gia đủ sớm. Trong ngành bất động sản, rủi ro còn cao hơn vì hệ thống chạm vào tiền của khách hàng, hợp đồng và trạng thái của từng căn."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này đề xuất một lộ trình sáu giai đoạn cho chủ đầu tư hoặc doanh nghiệp phân phối bất động sản triển khai ERP, kèm vai trò của từng bên và các điểm kiểm soát trước khi chuyển giai đoạn. Lộ trình có thể rút gọn với doanh nghiệp nhỏ, nhưng thứ tự các giai đoạn nên được giữ nguyên."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "roadmap",
+     "kind": "flow",
+     "title": "Sáu giai đoạn triển khai ERP bất động sản",
+     "caption": "Mỗi giai đoạn kết thúc bằng một điểm kiểm soát có người ký xác nhận trước khi chuyển sang giai đoạn tiếp theo.",
+     "alt": "Sơ đồ sáu giai đoạn triển khai ERP bất động sản: khảo sát và phạm vi, thiết kế quy tắc và quy trình, cấu hình hệ thống, chuyển dữ liệu và đối chiếu, đào tạo theo vai trò, chạy thật và hỗ trợ.",
+     "steps": [
+      {
+       "label": "Khảo sát, phạm vi",
+       "detail": "Rủi ro ưu tiên, chỉ số thành công"
+      },
+      {
+       "label": "Thiết kế quy tắc",
+       "detail": "Quy trình duyệt, phân quyền"
+      },
+      {
+       "label": "Cấu hình",
+       "detail": "Pháp nhân, danh mục, dự án"
+      },
+      {
+       "label": "Chuyển dữ liệu",
+       "detail": "Làm sạch, nhập thử, đối chiếu"
+      },
+      {
+       "label": "Đào tạo",
+       "detail": "Theo vai trò, trên tình huống thật"
+      },
+      {
+       "label": "Chạy thật",
+       "detail": "Hỗ trợ, đo lường, mở rộng"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Giai đoạn 1: Khảo sát và xác định phạm vi"
+   },
+   {
+    "type": "p",
+    "text": "Mục tiêu: thống nhất hệ thống sẽ giải quyết vấn đề gì trước. Đầu ra là tài liệu phạm vi gồm các quy trình trong giai đoạn đầu, các dự án áp dụng, chỉ số đo thành công và danh sách người dùng chính."
+   },
+   {
+    "type": "p",
+    "text": "Lời khuyên: chọn phạm vi giai đoạn đầu theo rủi ro – thường là bảng hàng, giữ chỗ, đặt cọc, phiếu thu – thay vì cố triển khai mọi phân hệ cùng lúc. Đo trạng thái hiện tại (thời gian tổng hợp báo cáo, số lần bán trùng, độ lệch số liệu) để có mốc so sánh."
+   },
+   {
+    "type": "h2",
+    "text": "Giai đoạn 2: Thiết kế quy tắc nghiệp vụ và quy trình"
+   },
+   {
+    "type": "p",
+    "text": "Đây là giai đoạn quyết định chất lượng của cả dự án, và thường bị đánh giá thấp. Các quyết định cần có:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Vòng đời trạng thái căn và ai được đổi trạng thái nào.",
+     "Quy tắc thu cọc, lịch thanh toán, trần thu tiền, phạt chậm trả.",
+     "Quy trình phê duyệt cho từng loại chứng từ: bước, ngưỡng, người duyệt.",
+     "Danh sách vai trò, phạm vi và các điểm tách nhiệm vụ.",
+     "Định nghĩa các chỉ số báo cáo chính."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Điểm kiểm soát: người có thẩm quyền của kinh doanh, kế toán, pháp chế ký xác nhận các quy tắc. Không chuyển sang cấu hình khi quy tắc còn bỏ ngỏ."
+   },
+   {
+    "type": "h2",
+    "text": "Giai đoạn 3: Cấu hình hệ thống"
+   },
+   {
+    "type": "p",
+    "text": "Cấu hình theo thứ tự: pháp nhân và tổ chức, người dùng và vai trò, quy tắc nghiệp vụ, danh mục, dự án và sản phẩm, bảng giá và chính sách. Mọi cấu hình được làm trên môi trường kiểm thử trước."
+   },
+   {
+    "type": "p",
+    "text": "Sau khi cấu hình, chạy thử trọn một vòng giao dịch trên dữ liệu mẫu: giữ chỗ, đặt cọc, lập hợp đồng, phát hành lịch thanh toán, ghi nhận phiếu thu, xác nhận thu, in thông báo. Mỗi bước nên do chính người dùng nghiệp vụ thực hiện, không phải nhà cung cấp, để phát hiện sớm những chỗ quy tắc chưa đúng với cách làm thực tế. Ghi lại các tình huống kiểm thử này; chúng sẽ trở thành tài liệu đào tạo ở giai đoạn 5."
+   },
+   {
+    "type": "h2",
+    "text": "Giai đoạn 4: Chuyển dữ liệu và đối chiếu"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Làm sạch dữ liệu nguồn: khách hàng trùng, căn có hai trạng thái, công nợ lệch sổ kế toán.",
+     "Nhập thử một dự án đại diện, dùng bước xem trước để phát hiện dòng lỗi.",
+     "Đối chiếu số căn theo trạng thái, tiền đã thu theo hợp đồng, công nợ theo đợt."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Điểm kiểm soát: biên bản đối chiếu được chủ sở hữu dữ liệu ký."
+   },
+   {
+    "type": "h2",
+    "text": "Giai đoạn 5: Đào tạo theo vai trò"
+   },
+   {
+    "type": "p",
+    "text": "Đào tạo theo nhóm công việc, trên tình huống thật của doanh nghiệp: kinh doanh với bảng hàng và báo giá, kế toán thu với phiếu thu và xác nhận, trưởng phòng với hộp duyệt và dashboard, quản trị hệ thống với vai trò và quy tắc. Mỗi nhóm có bài kiểm tra thực hành ngắn trước khi chạy thật."
+   },
+   {
+    "type": "h2",
+    "text": "Giai đoạn 6: Chạy thật và mở rộng"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Chọn ngày chuyển đổi, khóa file cũ ở chế độ chỉ đọc.",
+     "Có đội hỗ trợ trong hai đến bốn tuần đầu, ghi nhận và xử lý vướng mắc hằng ngày.",
+     "Sau 30 ngày, đo lại các chỉ số đã chọn ở giai đoạn 1.",
+     "Mở rộng sang phân hệ tiếp theo: hợp đồng, công nợ, đại lý, báo cáo, phân tích đầu tư."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Vai trò của từng bên"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Ban điều hành: tài trợ dự án, ra quyết định khi các phòng ban bất đồng, dùng hệ thống trong các cuộc họp.",
+     "Chủ sở hữu nghiệp vụ: thiết kế quy tắc, xác nhận dữ liệu, dẫn dắt người dùng trong bộ phận mình.",
+     "IT nội bộ: hạ tầng, tích hợp, bảo mật, quản trị người dùng.",
+     "Nhà cung cấp: cấu hình, chuyển dữ liệu kỹ thuật, đào tạo, hỗ trợ."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Rủi ro thường gặp và cách giảm"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Phạm vi phình to: chốt phạm vi giai đoạn đầu bằng văn bản, mọi yêu cầu mới đưa vào danh sách giai đoạn sau.",
+     "Quyết định chậm: đặt hạn cho từng quyết định nghiệp vụ, quá hạn thì chuyển lên ban điều hành.",
+     "Người dùng chống đối: mời người dùng chính tham gia từ giai đoạn thiết kế, không chỉ ở giai đoạn đào tạo.",
+     "Dữ liệu bẩn: dành đủ thời gian làm sạch, không đẩy việc này sang sau khi chạy thật."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ triển khai ra sao"
+   },
+   {
+    "type": "p",
+    "text": "LandCore có hướng dẫn sử dụng tiếng Việt theo phân hệ kèm thứ tự thiết lập doanh nghiệp mới; quy tắc nghiệp vụ lập – duyệt có căn cứ và ngày hiệu lực; quy tắc chưa cấu hình thì hệ thống chặn thay vì tự giả định; nhập sản phẩm hàng loạt có xem trước; kế hoạch, chỉ tiêu và lịch dòng tiền nhập được từ Excel. Hệ thống triển khai được trên cloud hoặc máy chủ riêng của doanh nghiệp, kể cả Windows Server với IIS và SQL Server."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Triển khai ERP bất động sản mất bao lâu?",
+    "a": "Phụ thuộc phạm vi, số dự án và tốc độ ra quyết định nghiệp vụ. Nên chia giai đoạn, giai đoạn đầu tập trung vào bảng hàng và giao dịch để sớm tạo giá trị."
+   },
+   {
+    "q": "Có nên triển khai tất cả phân hệ cùng lúc không?",
+    "a": "Thường không nên. Triển khai theo thứ tự rủi ro giúp người dùng làm quen dần và giảm rủi ro dữ liệu."
+   },
+   {
+    "q": "Giai đoạn nào hay bị đánh giá thấp nhất?",
+    "a": "Thiết kế quy tắc nghiệp vụ và làm sạch dữ liệu. Đây là hai giai đoạn quyết định chất lượng của cả hệ thống."
+   }
+  ]
+ },
+ "en": {
+  "slug": "real-estate-erp-implementation-roadmap",
+  "title": "Real estate ERP implementation roadmap: 6 phases, who does what",
+  "description": "A six-phase ERP roadmap for real estate companies: discovery, rule design, configuration, data migration, training and go-live, with each party’s role.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Most ERP projects do not fail because of the software but because of how they are run: scope keeps growing, business decisions are postponed, migrated data is dirty and key users join too late. In real estate the risk is higher because the system touches customers’ money, contracts and the status of every unit."
+   },
+   {
+    "type": "p",
+    "text": "This article proposes a six-phase roadmap for developers and distributors implementing an ERP, with each party’s role and the checkpoints before moving on. Smaller companies can compress it, but the order of phases should stay."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "roadmap",
+     "kind": "flow",
+     "title": "Six phases of a real estate ERP implementation",
+     "caption": "Each phase ends with a checkpoint signed off before the next begins.",
+     "alt": "Six-phase ERP implementation flow: discovery and scope, rule and process design, configuration, data migration and reconciliation, role-based training, go-live and support.",
+     "steps": [
+      {
+       "label": "Discovery, scope",
+       "detail": "Priority risks, success measures"
+      },
+      {
+       "label": "Rule design",
+       "detail": "Approvals, access control"
+      },
+      {
+       "label": "Configuration",
+       "detail": "Entities, lists, projects"
+      },
+      {
+       "label": "Data migration",
+       "detail": "Cleanse, trial load, reconcile"
+      },
+      {
+       "label": "Training",
+       "detail": "By role, on real scenarios"
+      },
+      {
+       "label": "Go-live",
+       "detail": "Support, measure, extend"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Phase 1: Discovery and scope"
+   },
+   {
+    "type": "p",
+    "text": "Goal: agree which problems the system solves first. Output: a scope document listing first-phase processes, projects in scope, success measures and key users."
+   },
+   {
+    "type": "p",
+    "text": "Choose first-phase scope by risk – usually inventory, holds, deposits and receipts – rather than every module at once. Measure the current state (report preparation time, double sales, data variances) as a baseline."
+   },
+   {
+    "type": "h2",
+    "text": "Phase 2: Business rule and process design"
+   },
+   {
+    "type": "p",
+    "text": "This phase determines the quality of the whole project and is usually underestimated. Decisions needed:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The unit status lifecycle and who may change which status.",
+     "Deposit rules, payment schedules, collection caps, late-payment penalties.",
+     "Approval workflows per document type: steps, thresholds, approvers.",
+     "Roles, scopes and segregation-of-duties points.",
+     "Definitions of the main reporting metrics."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Checkpoint: authorised people from sales, accounting and legal sign off the rules. Do not start configuration with rules still open."
+   },
+   {
+    "type": "h2",
+    "text": "Phase 3: Configuration"
+   },
+   {
+    "type": "p",
+    "text": "Configure in order: legal entities and organisation, users and roles, business rules, master lists, projects and units, price lists and policies – always in a test environment first."
+   },
+   {
+    "type": "p",
+    "text": "Then run one full transaction cycle on sample data: hold, deposit, contract, payment schedule, receipt, receipt confirmation, notice. Business users – not the vendor – should perform each step, so rules that do not match real practice surface early. Record these test cases; they become the training material for phase 5."
+   },
+   {
+    "type": "h2",
+    "text": "Phase 4: Data migration and reconciliation"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Cleanse source data: duplicate customers, units with two statuses, receivables that disagree with the ledger.",
+     "Trial-load one representative project, using the preview step to catch faulty rows.",
+     "Reconcile units by status, cash collected per contract and receivables by instalment."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Checkpoint: reconciliation minutes signed by the data owners."
+   },
+   {
+    "type": "h2",
+    "text": "Phase 5: Role-based training"
+   },
+   {
+    "type": "p",
+    "text": "Train by job group on your own scenarios: sales on inventory and quotes, receivables on receipts and confirmation, managers on the approval inbox and dashboards, administrators on roles and rules. Each group passes a short practical test before go-live."
+   },
+   {
+    "type": "h2",
+    "text": "Phase 6: Go-live and extension"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Pick a cut-over date and make old files read-only.",
+     "Provide a support team for the first two to four weeks, logging and resolving issues daily.",
+     "After 30 days, re-measure the phase 1 indicators.",
+     "Extend to the next modules: contracts, receivables, agencies, reporting, investment analysis."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Who does what"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Management: sponsors the project, decides when departments disagree, uses the system in meetings.",
+     "Business owners: design rules, sign off data, lead users in their departments.",
+     "Internal IT: infrastructure, integration, security, user administration.",
+     "Vendor: configuration, technical migration, training, support."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Common risks and mitigations"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Scope creep: fix phase-one scope in writing; new requests go to a later-phase list.",
+     "Slow decisions: set a deadline for each business decision and escalate when missed.",
+     "User resistance: involve key users from the design phase, not only in training.",
+     "Dirty data: allow enough time to cleanse; never postpone it until after go-live."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports implementation"
+   },
+   {
+    "type": "p",
+    "text": "LandCore provides Vietnamese user guides per module with a setup order for new companies; business rules are drafted and approved with a basis and an effective date; unconfigured rules block the process instead of assuming values; bulk unit import has a preview; plans, targets and cash-flow schedules can be imported from Excel. It can run in the cloud or on the company’s own servers, including Windows Server with IIS and SQL Server."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How long does a real estate ERP implementation take?",
+    "a": "It depends on scope, number of projects and how fast business decisions are made. Phase it, with the first phase focused on inventory and transactions to deliver value early."
+   },
+   {
+    "q": "Should all modules go live at once?",
+    "a": "Usually not. Rolling out by risk lets users adapt and reduces data risk."
+   },
+   {
+    "q": "Which phase is most underestimated?",
+    "a": "Business rule design and data cleansing – the two phases that determine the quality of the whole system."
+   }
+  ]
+ }
+}

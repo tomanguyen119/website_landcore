@@ -1,0 +1,390 @@
+{
+  "key": "personal-data-protection-real-estate",
+  "published": "2026-11-07",
+  "topic": "real-estate-management",
+  "cover": "security",
+  "modules": [
+    "crm",
+    "administration",
+    "documents"
+  ],
+  "related": [
+    "real-estate-crm-guide",
+    "ai-data-governance",
+    "role-based-access-real-estate"
+  ],
+  "vi": {
+    "slug": "bao-ve-du-lieu-ca-nhan-doanh-nghiep-bat-dong-san",
+    "title": "Bảo vệ dữ liệu cá nhân trong doanh nghiệp bất động sản",
+    "description": "Doanh nghiệp bất động sản cần làm gì để bảo vệ dữ liệu khách hàng theo Nghị định 13/2023 và Luật Bảo vệ dữ liệu cá nhân: đồng ý, mã hóa, phân quyền, nhật ký.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Ít ngành nào thu thập nhiều dữ liệu cá nhân như bất động sản. Một giao dịch mua căn hộ cần họ tên, ngày sinh, số giấy tờ tùy thân, địa chỉ thường trú, số điện thoại, email, thông tin hôn nhân, đồng sở hữu, đôi khi cả thông tin thu nhập để vay ngân hàng. Dữ liệu này đi qua nhiều tay: nhân viên kinh doanh, đại lý, kế toán, pháp chế, bộ phận bàn giao, ngân hàng đối tác. Mỗi lần dữ liệu được sao chép ra một tệp Excel hay gửi qua ứng dụng nhắn tin là một lần rủi ro rò rỉ tăng lên."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tóm tắt những việc doanh nghiệp bất động sản nên làm để bảo vệ dữ liệu cá nhân khách hàng, ở góc độ vận hành và hệ thống. Bài viết không thay thế tư vấn pháp lý; doanh nghiệp nên làm việc với pháp chế hoặc luật sư để xác định nghĩa vụ cụ thể."
+      },
+      {
+        "type": "h2",
+        "text": "Khung pháp lý tại Việt Nam"
+      },
+      {
+        "type": "p",
+        "text": "Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân có hiệu lực từ ngày 01/7/2023, lần đầu đặt ra khung tương đối đầy đủ về xử lý dữ liệu cá nhân, phân biệt dữ liệu cá nhân cơ bản và nhạy cảm, quy định quyền của chủ thể dữ liệu và nghĩa vụ của bên xử lý. Luật Bảo vệ dữ liệu cá nhân được Quốc hội thông qua năm 2025 và có hiệu lực từ ngày 01/01/2026 nâng các nguyên tắc này lên tầm luật. Doanh nghiệp cần theo dõi các văn bản hướng dẫn thi hành để cập nhật quy trình."
+      },
+      {
+        "type": "p",
+        "text": "Một số nguyên tắc chung xuyên suốt: xử lý dữ liệu phải có căn cứ hợp pháp, trong đó sự đồng ý của chủ thể là căn cứ phổ biến; chỉ thu thập dữ liệu cần thiết cho mục đích đã nêu; bảo đảm an toàn dữ liệu; tôn trọng quyền của chủ thể như quyền được biết, quyền rút lại đồng ý, quyền yêu cầu xóa trong các trường hợp luật định."
+      },
+      {
+        "type": "h2",
+        "text": "Dữ liệu nào cần bảo vệ đặc biệt?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "pii-map",
+          "kind": "matrix",
+          "title": "Bản đồ dữ liệu cá nhân trong vòng đời khách hàng",
+          "caption": "Ví dụ tham khảo để lập bản đồ dữ liệu; phân loại cụ thể theo quy định hiện hành do pháp chế xác nhận.",
+          "alt": "Bảng ví dụ dữ liệu cá nhân theo giai đoạn lead, giao dịch, hợp đồng và sau bán, với ví dụ trường dữ liệu và bộ phận cần truy cập.",
+          "corner": "Giai đoạn",
+          "columns": [
+            "Ví dụ dữ liệu",
+            "Bộ phận cần dùng"
+          ],
+          "rows": [
+            {
+              "label": "Lead, tư vấn",
+              "cells": [
+                "Tên, điện thoại, email",
+                "Marketing, kinh doanh"
+              ]
+            },
+            {
+              "label": "Giữ chỗ, đặt cọc",
+              "cells": [
+                "Giấy tờ tùy thân, địa chỉ",
+                "Kinh doanh, kế toán"
+              ]
+            },
+            {
+              "label": "Hợp đồng",
+              "cells": [
+                "Đồng sở hữu, hôn nhân",
+                "Hợp đồng, pháp chế"
+              ]
+            },
+            {
+              "label": "Thanh toán",
+              "cells": [
+                "Tài khoản, khoản vay",
+                "Kế toán, thu tiền"
+              ]
+            },
+            {
+              "label": "Bàn giao, sau bán",
+              "cells": [
+                "Liên hệ, lịch hẹn",
+                "Bàn giao, CSKH"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Bước đầu tiên là lập bản đồ dữ liệu: dữ liệu nào được thu thập ở giai đoạn nào, lưu ở đâu, ai truy cập, chia sẻ cho bên thứ ba nào. Không có bản đồ này thì mọi biện pháp bảo vệ đều chỉ là chắp vá."
+      },
+      {
+        "type": "h2",
+        "text": "Biện pháp vận hành và kỹ thuật"
+      },
+      {
+        "type": "h3",
+        "text": "Thu thập tối thiểu và đồng ý theo mục đích"
+      },
+      {
+        "type": "p",
+        "text": "Chỉ thu thập dữ liệu cần thiết cho từng giai đoạn. Ở giai đoạn lead, không cần số giấy tờ tùy thân. Sự đồng ý nên được ghi nhận theo từng mục đích: tư vấn dự án, nhắc hạn thanh toán, nhận thông tin khuyến mãi, chia sẻ cho ngân hàng đối tác. Khi khách rút lại đồng ý cho một mục đích, hệ thống dừng xử lý cho mục đích đó."
+      },
+      {
+        "type": "h3",
+        "text": "Mã hóa và che dữ liệu"
+      },
+      {
+        "type": "p",
+        "text": "Các trường nhạy cảm nên được mã hóa trong cơ sở dữ liệu. Trên giao diện, mặc định hiển thị dạng che. Xem đầy đủ là một hành động có kiểm soát: cần quyền riêng, xác thực lại, nhập lý do, có hạn mức số lần và được ghi nhật ký. Cách này vừa giảm rủi ro nhìn trộm, vừa tạo dấu vết khi cần điều tra."
+      },
+      {
+        "type": "h3",
+        "text": "Phân quyền theo vai trò và phạm vi"
+      },
+      {
+        "type": "p",
+        "text": "Nhân viên chỉ truy cập dữ liệu khách thuộc dự án, kênh hoặc pháp nhân mình phụ trách. Đại lý chỉ thấy khách của mình qua cổng đại lý. Tài khoản dùng chung phải bị loại bỏ."
+      },
+      {
+        "type": "h3",
+        "text": "Kiểm soát xuất dữ liệu"
+      },
+      {
+        "type": "p",
+        "text": "Xuất danh sách khách ra Excel là con đường rò rỉ phổ biến nhất. Nên giới hạn quyền xuất, che dữ liệu nhạy cảm trong tệp xuất khi không cần thiết và ghi nhật ký mỗi lần xuất."
+      },
+      {
+        "type": "h3",
+        "text": "Tài liệu và tệp đính kèm"
+      },
+      {
+        "type": "p",
+        "text": "Bản scan giấy tờ tùy thân, hợp đồng có chứa dữ liệu cá nhân cần được phân loại mật, tải xuống qua liên kết có thời hạn và không được chia sẻ ra ngoài qua liên kết công khai."
+      },
+      {
+        "type": "h3",
+        "text": "Bên thứ ba"
+      },
+      {
+        "type": "p",
+        "text": "Đại lý, ngân hàng đối tác, nhà cung cấp dịch vụ tin nhắn và nhà cung cấp công nghệ đều có thể xử lý dữ liệu khách hàng của doanh nghiệp. Hợp đồng với các bên này nên nêu rõ mục đích, biện pháp bảo mật và cách xử lý dữ liệu khi chấm dứt hợp tác; doanh nghiệp cần biết chính xác từng bên nhận những dữ liệu nào."
+      },
+      {
+        "type": "h2",
+        "text": "AI và dữ liệu cá nhân"
+      },
+      {
+        "type": "p",
+        "text": "Khi doanh nghiệp dùng trợ lý AI trên dữ liệu khách hàng, cần thêm các lớp kiểm soát: AI chỉ đọc dữ liệu trong phạm vi quyền của người hỏi, dữ liệu cá nhân được che trước khi gửi tới mô hình, có chính sách dữ liệu được duyệt trước khi bật AI và nhật ký các lần gọi."
+      },
+      {
+        "type": "h2",
+        "text": "Checklist tự đánh giá nhanh"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Đã có bản đồ dữ liệu cá nhân theo giai đoạn và bộ phận chưa?",
+          "Sự đồng ý có được ghi nhận theo mục đích và có cơ chế rút lại không?",
+          "Trường nhạy cảm có được mã hóa và che mặc định không?",
+          "Xem đầy đủ và xuất dữ liệu có được ghi nhật ký không?",
+          "Có còn tài khoản dùng chung hay tệp khách hàng gửi qua ứng dụng nhắn tin không?",
+          "Hợp đồng với đại lý, nhà cung cấp dịch vụ có điều khoản bảo vệ dữ liệu không?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ bảo vệ dữ liệu cá nhân thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore mã hóa dữ liệu cá nhân của khách bằng AES-GCM kèm giá trị băm để tra trùng; xem đầy đủ cần quyền, xác thực lại, lý do, có hạn mức và nhật ký. Sự đồng ý được ghi theo các mục đích doanh nghiệp khai báo và được dùng khi gửi tin nhắn. Phân quyền theo vai trò, pháp nhân và dự án, đại lý và khách hàng dùng cổng riêng. Trường tùy chỉnh chặn khai báo trường dữ liệu cá nhân. Tài liệu có mức mật, tải qua liên kết ký có hạn, chia sẻ ngoài không áp dụng cho tài liệu mật. Xuất báo cáo có nhật ký, nhật ký hoạt động che dữ liệu cá nhân. Trợ lý AI tắt mặc định, chỉ bật khi có chính sách dữ liệu được duyệt, che dữ liệu cá nhân và chạy theo quyền người hỏi."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Doanh nghiệp có cần sự đồng ý của khách để gửi tin nhắc hạn thanh toán không?",
+        "a": "Cần có căn cứ xử lý hợp pháp; sự đồng ý theo mục đích là căn cứ phổ biến. Pháp chế nên xác định căn cứ phù hợp cho từng loại tin."
+      },
+      {
+        "q": "Có nên cho nhân viên kinh doanh xuất danh sách khách ra Excel?",
+        "a": "Nên hạn chế; chỉ người có nhu cầu công việc được xuất, dữ liệu nhạy cảm được che và mỗi lần xuất được ghi nhật ký."
+      },
+      {
+        "q": "Luật Bảo vệ dữ liệu cá nhân có hiệu lực khi nào?",
+        "a": "Luật Bảo vệ dữ liệu cá nhân có hiệu lực từ ngày 01/01/2026; doanh nghiệp nên theo dõi văn bản hướng dẫn và cập nhật quy trình cùng pháp chế."
+      }
+    ]
+  },
+  "en": {
+    "slug": "personal-data-protection-real-estate-vietnam",
+    "title": "Personal Data Protection for Real Estate Businesses in Vietnam",
+    "description": "What real estate businesses should do to protect customer data under Decree 13/2023 and the Law on Personal Data Protection: consent, encryption, access, logs.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Few industries collect as much personal data as real estate. Buying an apartment requires name, date of birth, ID number, permanent address, phone, email, marital status, co-owners and sometimes income details for a mortgage. The data passes through many hands: sales, agencies, accounting, legal, handover and partner banks. Every copy pasted into a spreadsheet or sent through a messaging app increases the risk of a leak."
+      },
+      {
+        "type": "p",
+        "text": "This article summarises what real estate businesses should do to protect customer data from an operational and system perspective. It does not replace legal advice; work with your legal team or counsel to determine your specific obligations."
+      },
+      {
+        "type": "h2",
+        "text": "The legal frame in Vietnam"
+      },
+      {
+        "type": "p",
+        "text": "Decree 13/2023/ND-CP on personal data protection, effective from 1 July 2023, set out the first fairly complete framework for processing personal data, distinguishing basic and sensitive data and defining data subjects' rights and controllers' obligations. The Law on Personal Data Protection, passed in 2025 and in force from 1 January 2026, raises these principles to the level of law. Businesses should follow implementing regulations and update their processes."
+      },
+      {
+        "type": "p",
+        "text": "Some principles run throughout: processing needs a lawful basis, with consent a common one; collect only what the stated purpose needs; keep data secure; respect data subjects' rights, such as the right to be informed, to withdraw consent and to request deletion where the law provides."
+      },
+      {
+        "type": "h2",
+        "text": "Which data needs special protection?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "pii-map",
+          "kind": "matrix",
+          "title": "Personal data across the customer lifecycle",
+          "caption": "A reference example for data mapping; the exact classification under current rules should be confirmed by legal.",
+          "alt": "Example table of personal data by stage: lead, transaction, contract, payment and after-sales, with example fields and the teams that need access.",
+          "corner": "Stage",
+          "columns": [
+            "Example data",
+            "Teams that need it"
+          ],
+          "rows": [
+            {
+              "label": "Lead, advice",
+              "cells": [
+                "Name, phone, email",
+                "Marketing, sales"
+              ]
+            },
+            {
+              "label": "Hold, deposit",
+              "cells": [
+                "ID document, address",
+                "Sales, accounting"
+              ]
+            },
+            {
+              "label": "Contract",
+              "cells": [
+                "Co-owners, marital status",
+                "Contracts, legal"
+              ]
+            },
+            {
+              "label": "Payments",
+              "cells": [
+                "Bank account, loan",
+                "Accounting, collections"
+              ]
+            },
+            {
+              "label": "Handover, service",
+              "cells": [
+                "Contacts, appointments",
+                "Handover, service"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The first step is a data map: which data is collected at which stage, where it is stored, who accesses it and which third parties receive it. Without that map, every protection measure is a patch."
+      },
+      {
+        "type": "h2",
+        "text": "Operational and technical measures"
+      },
+      {
+        "type": "h3",
+        "text": "Minimal collection and consent by purpose"
+      },
+      {
+        "type": "p",
+        "text": "Collect only what each stage needs. A lead does not require an ID number. Record consent per purpose: project advice, payment reminders, promotions, sharing with partner banks. When a buyer withdraws consent for one purpose, processing for that purpose stops."
+      },
+      {
+        "type": "h3",
+        "text": "Encryption and masking"
+      },
+      {
+        "type": "p",
+        "text": "Sensitive fields should be encrypted in the database and masked by default on screen. Full view should be a controlled action: a specific permission, re-authentication, a reason, a quota and an audit log. This reduces casual exposure and leaves a trail for investigations."
+      },
+      {
+        "type": "h3",
+        "text": "Role and scope-based access"
+      },
+      {
+        "type": "p",
+        "text": "Staff should only access customers in their projects, channels or legal entities. Agencies should see only their own buyers through the agency portal. Shared accounts must go."
+      },
+      {
+        "type": "h3",
+        "text": "Export control"
+      },
+      {
+        "type": "p",
+        "text": "Exporting customer lists to Excel is the most common leak. Limit export rights, mask sensitive fields in exports when not needed and log every export."
+      },
+      {
+        "type": "h3",
+        "text": "Documents and attachments"
+      },
+      {
+        "type": "p",
+        "text": "Scanned IDs and contracts containing personal data should be classified as confidential, downloaded through expiring links and never shared externally through public links."
+      },
+      {
+        "type": "h3",
+        "text": "Third parties"
+      },
+      {
+        "type": "p",
+        "text": "Agencies, partner banks, SMS providers and IT vendors may all process your customers' data. Contracts with them should state the purpose, security measures and what happens to the data when the relationship ends, and you should know exactly which data each receives."
+      },
+      {
+        "type": "h2",
+        "text": "AI and personal data"
+      },
+      {
+        "type": "p",
+        "text": "When an AI assistant works on customer data, add further controls: AI reads only within the asking user's permissions, personal data is masked before reaching the model, an approved data policy is required before AI is switched on, and every call is logged."
+      },
+      {
+        "type": "h2",
+        "text": "A quick self-assessment checklist"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Do you have a personal data map by stage and team?",
+          "Is consent recorded per purpose, with a way to withdraw it?",
+          "Are sensitive fields encrypted and masked by default?",
+          "Are full views and exports logged?",
+          "Are there still shared accounts or customer files sent through chat apps?",
+          "Do contracts with agencies and service providers include data protection clauses?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports personal data protection"
+      },
+      {
+        "type": "p",
+        "text": "LandCore encrypts customer personal data with AES-GCM plus hashes for duplicate lookup; full view requires permission, re-authentication and a reason, with quotas and an audit log. Consent is recorded against purposes the business defines and is checked before messages are sent. Access is by role, legal entity and project, and agencies and customers use separate portals. Custom fields block personal data fields. Documents carry confidentiality levels, download through signed expiring links, and external sharing is unavailable for confidential documents. Report exports are logged and the activity log masks personal data. The AI assistant is off by default, switched on only with an approved data policy, masks personal data and runs within the asking user's permissions."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do we need consent to send payment reminders?",
+        "a": "You need a lawful basis; consent per purpose is a common one. Legal should determine the appropriate basis for each message type."
+      },
+      {
+        "q": "Should salespeople be able to export customer lists to Excel?",
+        "a": "Restrict it; only people with a business need should export, with sensitive fields masked and every export logged."
+      },
+      {
+        "q": "When does the Law on Personal Data Protection take effect?",
+        "a": "It has been in force since 1 January 2026; follow the implementing regulations and update processes with your legal team."
+      }
+    ]
+  }
+}

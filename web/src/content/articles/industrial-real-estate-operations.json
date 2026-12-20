@@ -1,0 +1,330 @@
+{
+ "key": "industrial-real-estate-operations",
+ "published": "2026-11-23",
+ "topic": "real-estate-management",
+ "cover": "parcels",
+ "modules": [
+  "projects",
+  "legal",
+  "investment"
+ ],
+ "related": [
+  "residential-vs-industrial-sales-models",
+  "land-parcel-management",
+  "land-law-2024-developers"
+ ],
+ "vi": {
+  "slug": "van-hanh-bat-dong-san-cong-nghiep",
+  "title": "Vận hành bất động sản công nghiệp: những dữ liệu cần quản lý",
+  "description": "Khu công nghiệp có chu kỳ đầu tư dài, khách là doanh nghiệp, giao dịch tính bằng hecta. Những dữ liệu, quy trình cốt lõi chủ đầu tư hạ tầng công nghiệp cần quản trị.",
+  "category": "Quản trị doanh nghiệp bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Bất động sản công nghiệp – khu công nghiệp, cụm công nghiệp, nhà xưởng xây sẵn – vận hành rất khác bất động sản nhà ở. Khách hàng là doanh nghiệp sản xuất, thường là nhà đầu tư nước ngoài; diện tích giao dịch tính bằng hecta; thời gian đàm phán kéo dài nhiều tháng; và quan hệ với khách hàng kéo dài hàng chục năm sau khi ký hợp đồng. Chủ đầu tư hạ tầng vừa là nhà phát triển, vừa là đơn vị cung cấp dịch vụ hạ tầng trong suốt vòng đời khu."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này tổng hợp những dữ liệu và quy trình cốt lõi mà doanh nghiệp bất động sản công nghiệp cần quản trị, và những điểm khác biệt so với mô hình nhà ở."
+   },
+   {
+    "type": "h2",
+    "text": "Đặc thù của bất động sản công nghiệp"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Chu kỳ đầu tư dài: từ quy hoạch, giải phóng mặt bằng, đầu tư hạ tầng tới lấp đầy có thể mất cả thập kỷ.",
+     "Quỹ đất lớn, chia thành nhiều lô với diện tích và chức năng khác nhau; ranh giới lô có thể điều chỉnh theo nhu cầu nhà đầu tư.",
+     "Giao dịch phức tạp: thỏa thuận nguyên tắc, đặt cọc, hợp đồng thuê lại đất có hạ tầng hoặc chuyển nhượng, với điều khoản về tiến độ đầu tư của khách.",
+     "Pháp lý nhiều lớp: quy hoạch chung, quy hoạch chi tiết, quyết định thành lập khu, giấy chứng nhận đăng ký đầu tư của nhà đầu tư thứ cấp.",
+     "Dòng tiền đặc thù: thanh toán tiền thuê đất một lần hoặc theo nhiều đợt lớn, cộng phí sử dụng hạ tầng và phí dịch vụ định kỳ."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "industrial-data",
+     "kind": "tree",
+     "title": "Dữ liệu cốt lõi của một khu công nghiệp",
+     "caption": "Dữ liệu được tổ chức quanh dự án và từng lô đất; mỗi lô có pháp lý, trạng thái thương mại và lịch thanh toán riêng.",
+     "alt": "Sơ đồ cây dữ liệu cốt lõi của khu công nghiệp: dự án gồm hồ sơ pháp lý, các phân khu và lô đất, nhà đầu tư thứ cấp và hợp đồng, kế hoạch đầu tư hạ tầng và phân tích hiệu quả.",
+     "root": "Khu công nghiệp",
+     "children": [
+      {
+       "label": "Pháp lý dự án",
+       "children": [
+        "Quy hoạch, thành lập khu"
+       ]
+      },
+      {
+       "label": "Phân khu, lô đất",
+       "children": [
+        "Diện tích, chức năng, trạng thái"
+       ]
+      },
+      {
+       "label": "Nhà đầu tư, hợp đồng",
+       "children": [
+        "Đàm phán, cọc, lịch thanh toán"
+       ]
+      },
+      {
+       "label": "Đầu tư hạ tầng",
+       "children": [
+        "Ngân sách, tiến độ, hiệu quả"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Dữ liệu cốt lõi cần quản lý"
+   },
+   {
+    "type": "h3",
+    "text": "Lô đất và trạng thái"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi lô cần có mã, diện tích, chức năng theo quy hoạch, vị trí, hiện trạng hạ tầng và trạng thái thương mại: còn trống, đang đàm phán, đã đặt cọc, đã ký hợp đồng, đã bàn giao đất. Khi nhà đầu tư cần diện tích không trùng với lô có sẵn, việc tách, gộp lô phải được ghi nhận để không mất dấu diện tích."
+   },
+   {
+    "type": "h3",
+    "text": "Pháp lý theo lô và theo dự án"
+   },
+   {
+    "type": "p",
+    "text": "Hồ sơ pháp lý của khu công nghiệp có thời hạn và điều kiện riêng. Theo dõi pháp lý theo dự án và theo lô – lô nào đã có giấy chứng nhận, lô nào đang chờ – giúp kinh doanh biết lô nào có thể cam kết thời gian bàn giao đất với nhà đầu tư."
+   },
+   {
+    "type": "h3",
+    "text": "Quan hệ nhà đầu tư"
+   },
+   {
+    "type": "p",
+    "text": "Một giao dịch công nghiệp có nhiều vòng: khảo sát, đề xuất, thỏa thuận nguyên tắc, đặt cọc, hợp đồng. Mỗi vòng có tài liệu và người quyết định. Quản lý cơ hội theo giai đoạn giúp ban điều hành nhìn thấy “phễu” diện tích: bao nhiêu hecta đang đàm phán, bao nhiêu đã cọc, dự kiến ký trong quý."
+   },
+   {
+    "type": "h3",
+    "text": "Đầu tư hạ tầng và hiệu quả"
+   },
+   {
+    "type": "p",
+    "text": "Ngân sách đầu tư hạ tầng theo hạng mục, tiến độ thi công và thanh toán nhà thầu, so với phương án tài chính đã duyệt. Phân tích hiệu quả theo kịch bản tốc độ lấp đầy và giá thuê là công cụ chính để quyết định đầu tư giai đoạn tiếp theo."
+   },
+   {
+    "type": "h2",
+    "text": "Khác biệt với nhà ở"
+   },
+   {
+    "type": "p",
+    "text": "Ở dự án nhà ở, đơn vị giao dịch là căn, khối lượng giao dịch lớn, chính sách bán hàng chuẩn hóa. Ở khu công nghiệp, mỗi giao dịch gần như được đàm phán riêng, số lượng ít nhưng giá trị lớn, và phần doanh thu định kỳ từ phí hạ tầng, dịch vụ chiếm tỷ trọng đáng kể trong dài hạn. Vì vậy, phần mềm cho bất động sản công nghiệp cần mạnh ở quản lý quỹ đất, pháp lý, quan hệ nhà đầu tư và phân tích đầu tư hơn là bảng hàng tốc độ cao."
+   },
+   {
+    "type": "h2",
+    "text": "Quan hệ dài hạn sau khi ký"
+   },
+   {
+    "type": "p",
+    "text": "Khác với nhà ở, nơi quan hệ với khách thường kết thúc ở bàn giao và cấp giấy, quan hệ với nhà đầu tư thứ cấp trong khu công nghiệp kéo dài suốt thời hạn thuê đất. Chủ đầu tư hạ tầng cần theo dõi tiến độ xây dựng nhà máy của khách theo cam kết, các yêu cầu về đấu nối điện, nước, xử lý nước thải, và các thủ tục hành chính mà khách cần hỗ trợ. Một hồ sơ nhà đầu tư đầy đủ – hợp đồng, phụ lục, thư từ, yêu cầu hỗ trợ – giúp đội quản lý khu phục vụ khách nhất quán dù nhân sự thay đổi qua nhiều năm."
+   },
+   {
+    "type": "h2",
+    "text": "Báo cáo cho ban điều hành"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tỷ lệ lấp đầy theo diện tích cho thuê, theo phân khu.",
+     "Phễu diện tích theo giai đoạn đàm phán, so với kế hoạch năm.",
+     "Tiền thu theo hợp đồng, công nợ quá hạn của nhà đầu tư thứ cấp.",
+     "Tiến độ và giải ngân đầu tư hạ tầng so với ngân sách.",
+     "Hồ sơ pháp lý sắp hết hạn hoặc còn thiếu."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore phù hợp đến đâu với bất động sản công nghiệp"
+   },
+   {
+    "type": "p",
+    "text": "LandCore hỗ trợ các phần cốt lõi: quản lý thửa đất và hồ sơ pháp lý có hạn hiệu lực; cấu trúc dự án, phân kỳ, phân khu và sản phẩm; hợp đồng, lịch thanh toán và công nợ theo đợt; ngân sách dự án, mua sắm và đề nghị thanh toán; phân tích hiệu quả đầu tư theo kịch bản với NPV, IRR, vốn đỉnh; dashboard và Report Studio. LandCore hiện chưa có phân hệ chuyên biệt cho cho thuê với hóa đơn tiền thuê, phí dịch vụ định kỳ; doanh nghiệp có nhu cầu này nên trao đổi cụ thể khi đánh giá."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Khu công nghiệp có dùng được phần mềm quản lý bất động sản nhà ở không?",
+    "a": "Dùng được phần quỹ đất, pháp lý, hợp đồng, công nợ và phân tích đầu tư. Cần đánh giá kỹ phần cho thuê và phí dịch vụ định kỳ, vốn đặc thù của khu công nghiệp."
+   },
+   {
+    "q": "Chỉ số quan trọng nhất của khu công nghiệp là gì?",
+    "a": "Tỷ lệ lấp đầy theo diện tích, phễu diện tích đang đàm phán, tiền thu theo hợp đồng và tiến độ đầu tư hạ tầng so với ngân sách."
+   },
+   {
+    "q": "Vì sao cần theo dõi pháp lý theo từng lô?",
+    "a": "Vì khả năng cam kết thời gian bàn giao đất với nhà đầu tư phụ thuộc vào tình trạng pháp lý của từng lô, không chỉ của cả dự án."
+   }
+  ]
+ },
+ "en": {
+  "slug": "industrial-real-estate-operations",
+  "title": "Running an industrial real estate business: the data to manage",
+  "description": "Industrial parks have long investment cycles, corporate customers and deals measured in hectares. The core data and processes industrial developers must manage.",
+  "category": "Real Estate Management",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Industrial real estate – industrial parks, clusters, ready-built factories – runs very differently from housing. Customers are manufacturers, often foreign investors; deals are measured in hectares; negotiations take months; and the customer relationship lasts decades after signing. The infrastructure developer is both developer and infrastructure service provider for the park’s whole life."
+   },
+   {
+    "type": "p",
+    "text": "This article sets out the core data and processes an industrial real estate company must manage, and how they differ from housing."
+   },
+   {
+    "type": "h2",
+    "text": "What makes industrial different"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Long investment cycles: from planning, site clearance and infrastructure to full occupancy can take a decade.",
+     "Large land banks split into many plots of different sizes and uses; plot boundaries may change to suit investors.",
+     "Complex deals: memoranda, deposits, sub-lease of serviced land or transfer, with clauses on the tenant’s own investment schedule.",
+     "Layered legal files: master and detailed plans, park establishment decisions, secondary investors’ investment registration certificates.",
+     "Distinct cash flows: land rent paid up front or in a few large instalments, plus periodic infrastructure and service fees."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "industrial-data",
+     "kind": "tree",
+     "title": "Core data of an industrial park",
+     "caption": "Data is organised around the project and each plot; every plot has its own legal status, commercial status and payment schedule.",
+     "alt": "Tree of core industrial park data: the project with legal files, zones and plots, secondary investors and contracts, infrastructure investment plans and returns analysis.",
+     "root": "Industrial park",
+     "children": [
+      {
+       "label": "Project legal file",
+       "children": [
+        "Plans, establishment"
+       ]
+      },
+      {
+       "label": "Zones, plots",
+       "children": [
+        "Area, use, status"
+       ]
+      },
+      {
+       "label": "Investors, contracts",
+       "children": [
+        "Talks, deposit, schedule"
+       ]
+      },
+      {
+       "label": "Infrastructure",
+       "children": [
+        "Budget, progress, returns"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Core data to manage"
+   },
+   {
+    "type": "h3",
+    "text": "Plots and status"
+   },
+   {
+    "type": "p",
+    "text": "Each plot needs a code, area, planned use, location, infrastructure status and commercial status: available, in negotiation, deposited, contracted, land handed over. When an investor needs an area that does not match existing plots, splits and merges must be recorded so no area is lost."
+   },
+   {
+    "type": "h3",
+    "text": "Legal status by plot and project"
+   },
+   {
+    "type": "p",
+    "text": "Park legal files have their own deadlines and conditions. Tracking legal status by project and by plot – which plots have certificates, which are pending – tells sales which plots can carry a land-handover commitment."
+   },
+   {
+    "type": "h3",
+    "text": "Investor relationships"
+   },
+   {
+    "type": "p",
+    "text": "An industrial deal has many rounds: site visit, proposal, memorandum, deposit, contract. Each has documents and a decision-maker. Managing opportunities by stage shows management the “hectare funnel”: how much is in negotiation, deposited and expected to sign this quarter."
+   },
+   {
+    "type": "h3",
+    "text": "Infrastructure investment and returns"
+   },
+   {
+    "type": "p",
+    "text": "Infrastructure budgets by package, construction progress and contractor payments, against the approved financial case. Returns analysis by occupancy speed and rent scenarios is the main tool for deciding the next phase. Because infrastructure is built ahead of demand, peak capital and the speed of occupancy matter more than in most housing projects, and both should be reviewed against the approved case at least every quarter."
+   },
+   {
+    "type": "h2",
+    "text": "How it differs from housing"
+   },
+   {
+    "type": "p",
+    "text": "In housing the unit is an apartment, volumes are high and sales policies are standardised. In industrial parks almost every deal is negotiated individually, volumes are low but values high, and recurring infrastructure and service fees matter greatly over time. Software for industrial real estate therefore needs strength in land bank, legal, investor relations and investment analysis more than a high-speed inventory grid."
+   },
+   {
+    "type": "h2",
+    "text": "The long relationship after signing"
+   },
+   {
+    "type": "p",
+    "text": "Unlike housing, where the customer relationship mostly ends at handover and certification, the relationship with secondary investors lasts the whole land-lease term. The developer tracks the investor’s factory construction against commitments, requests for power, water and wastewater connections, and administrative procedures the investor needs help with. A complete investor file – contract, addenda, correspondence, support requests – lets the park team serve customers consistently even as staff change over the years."
+   },
+   {
+    "type": "h2",
+    "text": "Management reporting"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Occupancy by leasable area and zone.",
+     "The hectare funnel by negotiation stage versus the annual plan.",
+     "Collections by contract and secondary investors’ overdue amounts.",
+     "Infrastructure progress and spending versus budget.",
+     "Legal documents expiring or missing."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How far LandCore fits industrial real estate"
+   },
+   {
+    "type": "p",
+    "text": "LandCore supports the core pieces: land parcels and legal documents with validity dates; project structure, phases, zones and units; contracts, payment schedules and receivables by instalment; project budgets, procurement and payment requests; scenario-based investment analysis with NPV, IRR and peak capital; dashboards and Report Studio. LandCore does not yet have a dedicated leasing module with rent invoicing and recurring service fees; companies needing this should discuss it specifically during evaluation."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can an industrial park use housing-oriented real estate software?",
+    "a": "For land bank, legal, contracts, receivables and investment analysis, yes. Evaluate leasing and recurring service fees carefully, as these are industrial-specific."
+   },
+   {
+    "q": "What are the key industrial park metrics?",
+    "a": "Occupancy by area, the hectare funnel in negotiation, collections by contract and infrastructure progress versus budget."
+   },
+   {
+    "q": "Why track legal status per plot?",
+    "a": "Because the ability to commit a land-handover date to an investor depends on each plot’s legal status, not only the project’s."
+   }
+  ]
+ }
+}

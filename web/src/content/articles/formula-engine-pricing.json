@@ -1,0 +1,372 @@
+{
+ "key": "formula-engine-pricing",
+ "published": "2026-11-08",
+ "topic": "real-estate-technology",
+ "cover": "formulas",
+ "modules": [
+  "pricing",
+  "administration",
+  "brokers"
+ ],
+ "related": [
+  "price-list-versioning",
+  "commission-calculation",
+  "business-rules-configuration"
+ ],
+ "vi": {
+  "slug": "cong-thuc-tinh-gia-hoa-hong-bat-dong-san",
+  "title": "Công thức tính giá, hoa hồng: quản trị thay vì Excel cá nhân",
+  "description": "Giá theo tầng, hướng, vị trí, hoa hồng nhiều bậc: vì sao công thức nên có phiên bản, duyệt bốn mắt, chạy thử và lưu ảnh chụp kết quả thay vì nằm trong Excel.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Trong bất động sản, rất nhiều con số quan trọng được tính bằng công thức: giá căn hộ bằng đơn giá cơ sở nhân hệ số tầng, hệ số hướng, hệ số view; hoa hồng đại lý theo bậc doanh số; phí quản lý theo diện tích; phạt chậm trả theo số ngày. Ở nhiều doanh nghiệp, những công thức này nằm trong file Excel của một hai người, và mỗi lần điều chỉnh là một lần rủi ro: sửa nhầm một ô, quên cập nhật một tab, hoặc không ai nhớ bảng giá tháng trước được tính theo hệ số nào."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này trình bày cách quản trị công thức tính toán như một tài sản của doanh nghiệp: có phiên bản, có người duyệt, có chạy thử và lưu lại kết quả tại thời điểm áp dụng."
+   },
+   {
+    "type": "h2",
+    "text": "Những công thức phổ biến trong bất động sản"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Giá bán: đơn giá cơ sở × diện tích × hệ số tầng × hệ số hướng × hệ số vị trí, cộng chênh lệch cho căn góc hoặc căn có sân vườn.",
+     "Chiết khấu: theo phương thức thanh toán, theo số lượng, theo thời điểm, có trần tổng chiết khấu.",
+     "Hoa hồng: tỷ lệ theo bậc doanh số, thưởng vượt chỉ tiêu, thu hồi khi giao dịch hủy.",
+     "Phạt chậm trả: tỷ lệ theo ngày trên số tiền chậm, có trần theo hợp đồng.",
+     "Phí quản lý, phí dịch vụ: theo diện tích, theo loại sản phẩm."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Vấn đề của công thức trong Excel cá nhân"
+   },
+   {
+    "type": "p",
+    "text": "Excel là công cụ tuyệt vời để thử nghiệm, nhưng không phù hợp làm nơi lưu công thức chính thức:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Không có lịch sử phiên bản đáng tin: file được lưu đè, đổi tên tùy ý.",
+     "Không có người duyệt: người lập công thức cũng là người áp dụng.",
+     "Khó kiểm tra: công thức lồng nhau nhiều tầng, tham chiếu sang tab khác.",
+     "Không gắn với giao dịch: sau vài tháng, không ai chứng minh được giá của một căn đã bán được tính theo phiên bản công thức nào."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "formula-lifecycle",
+     "kind": "flow",
+     "title": "Quản trị công thức tính toán theo vòng đời",
+     "caption": "Công thức được chạy thử trên dữ liệu thật trước khi duyệt; kết quả lưu ảnh chụp kèm phiên bản để giải thích sau này.",
+     "alt": "Sơ đồ năm bước quản trị công thức: soạn công thức, chạy thử trên dữ liệu mẫu, người thứ hai duyệt, áp dụng có phiên bản, lưu ảnh chụp kết quả để tra cứu và kiểm toán.",
+     "highlight": 2,
+     "steps": [
+      {
+       "label": "Soạn công thức",
+       "detail": "Biến, hệ số, điều kiện"
+      },
+      {
+       "label": "Chạy thử",
+       "detail": "So kết quả cũ và mới"
+      },
+      {
+       "label": "Duyệt bốn mắt",
+       "detail": "Người thứ hai xác nhận"
+      },
+      {
+       "label": "Áp dụng có phiên bản",
+       "detail": "Từ ngày hiệu lực"
+      },
+      {
+       "label": "Lưu ảnh chụp",
+       "detail": "Kết quả tại thời điểm tính"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Bốn nguyên tắc quản trị công thức"
+   },
+   {
+    "type": "h3",
+    "text": "Có phiên bản"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi lần thay đổi tạo phiên bản mới, phiên bản cũ được giữ nguyên. Bảng giá, hoa hồng hay khoản phạt đã tính theo phiên bản nào thì luôn tra được phiên bản đó."
+   },
+   {
+    "type": "h3",
+    "text": "Chạy thử trước khi áp dụng"
+   },
+   {
+    "type": "p",
+    "text": "Trước khi duyệt, chạy công thức mới trên dữ liệu thật – ví dụ toàn bộ căn của một tòa – và so sánh với kết quả của phiên bản hiện hành. Người duyệt nhìn thấy: bao nhiêu căn tăng giá, bao nhiêu giảm, mức thay đổi lớn nhất. Những thay đổi bất thường, như một căn tăng 30% vì nhầm hệ số, được phát hiện trước khi gây hậu quả."
+   },
+   {
+    "type": "h3",
+    "text": "Duyệt bốn mắt"
+   },
+   {
+    "type": "p",
+    "text": "Người soạn công thức không tự duyệt. Với công thức giá và hoa hồng, người duyệt nên là trưởng kinh doanh hoặc giám đốc tài chính, tùy tác động."
+   },
+   {
+    "type": "h3",
+    "text": "Lưu ảnh chụp kết quả"
+   },
+   {
+    "type": "p",
+    "text": "Khi một con số được tính và dùng cho giao dịch – giá trong báo giá, hoa hồng trong bảng kê – hệ thống lưu lại kết quả cùng phiên bản công thức và giá trị đầu vào tại thời điểm đó. Nếu sau này công thức thay đổi, giao dịch cũ không bị tính lại âm thầm."
+   },
+   {
+    "type": "h2",
+    "text": "Ví dụ: điều chỉnh hệ số tầng"
+   },
+   {
+    "type": "p",
+    "text": "Giả sử ban kinh doanh muốn tăng hệ số cho các tầng cao từ tầng 20 trở lên thêm 2%. Với cách quản trị trên, quy trình như sau: chuyên viên định giá tạo phiên bản mới với hệ số điều chỉnh; chạy thử trên tòa đang mở bán, thấy 120 căn tăng giá trung bình 2%, không căn nào thay đổi ngoài dự kiến; trưởng kinh doanh duyệt; bảng giá phiên bản mới được lập từ công thức mới và đi qua quy trình duyệt bảng giá. Các báo giá đã phát hành trước đó vẫn giữ giá cũ."
+   },
+   {
+    "type": "h2",
+    "text": "Công thức và pháp luật"
+   },
+   {
+    "type": "p",
+    "text": "Một số công thức chịu ràng buộc pháp lý hoặc hợp đồng. Mức phạt chậm thanh toán phải theo điều khoản đã ký trong hợp đồng mua bán; tổng số tiền thu theo các đợt không được vượt trần của Luật Kinh doanh bất động sản 2023; hoa hồng phải khớp hợp đồng đại lý. Vì vậy, khi soạn công thức, nên ghi rõ căn cứ của từng tham số – điều khoản hợp đồng, quyết định của ban điều hành hay quy định pháp luật – để người duyệt và kiểm toán viên đối chiếu được."
+   },
+   {
+    "type": "p",
+    "text": "Cũng nên tách tham số khỏi cấu trúc công thức. Cấu trúc (giá bằng đơn giá nhân diện tích nhân các hệ số) ít thay đổi; tham số (giá trị từng hệ số) thay đổi thường xuyên hơn. Khi hai phần được tách bạch, phần lớn điều chỉnh chỉ là cập nhật bảng tham số, dễ chạy thử và dễ duyệt hơn nhiều so với viết lại công thức. Người duyệt cũng nhìn thấy ngay thay đổi nằm ở đâu."
+   },
+   {
+    "type": "h2",
+    "text": "Ai được làm gì"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Chuyên viên định giá hoặc tài chính: soạn và chạy thử công thức.",
+     "Trưởng kinh doanh, giám đốc tài chính: duyệt công thức theo phạm vi.",
+     "Kinh doanh, đại lý: chỉ thấy kết quả – giá, hoa hồng – không sửa được công thức.",
+     "Kiểm toán nội bộ: xem lịch sử phiên bản và ảnh chụp kết quả."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore quản trị công thức ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Bộ máy công thức có phiên bản, duyệt bốn mắt, lưu ảnh chụp kết quả và chạy thử trước khi áp dụng.",
+     "Bảng giá có phiên bản và quy trình duyệt; chính sách bán hàng, khuyến mãi có kiểm soát ngân sách.",
+     "Hoa hồng đại lý tính theo hợp đồng đại lý và giao dịch; đại lý xem kết quả trên cổng đại lý.",
+     "Quy tắc nghiệp vụ như phạt chậm trả được lập – duyệt có căn cứ và ngày hiệu lực; mọi thay đổi ghi nhật ký kiểm toán."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Vì sao cần chạy thử công thức trước khi duyệt?",
+    "a": "Để người duyệt thấy tác động thật trên dữ liệu – bao nhiêu căn thay đổi, thay đổi bao nhiêu – và phát hiện sai sót như nhầm hệ số trước khi áp dụng."
+   },
+   {
+    "q": "Thay đổi công thức có làm thay đổi giá đã báo cho khách không?",
+    "a": "Không nên. Kết quả đã dùng cho giao dịch được lưu ảnh chụp cùng phiên bản công thức, nên giao dịch cũ không bị tính lại."
+   },
+   {
+    "q": "Có nên bỏ hẳn Excel khi định giá không?",
+    "a": "Excel vẫn hữu ích để phân tích và thử ý tưởng. Nhưng công thức chính thức dùng cho giao dịch nên được quản trị trong hệ thống có phiên bản và người duyệt."
+   }
+  ]
+ },
+ "en": {
+  "slug": "formula-engine-pricing-commission",
+  "title": "Pricing and commission formulas: governance, not personal Excel",
+  "description": "Floor, orientation and location factors, tiered commissions: why formulas should be versioned, approved, simulated and snapshotted instead of living in Excel.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "In real estate many important numbers come from formulas: an apartment’s price is a base rate times floor, orientation and view factors; agency commission follows sales tiers; management fees follow area; late penalties follow days overdue. In many companies these formulas live in one or two people’s Excel files, and every change is a risk: a wrong cell, a forgotten tab, or nobody remembering which factors last month’s price list used."
+   },
+   {
+    "type": "p",
+    "text": "This article shows how to govern formulas as a company asset: versioned, approved, simulated and with results stored at the time they are applied."
+   },
+   {
+    "type": "h2",
+    "text": "Common formulas in real estate"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Price: base rate × area × floor factor × orientation factor × location factor, plus premiums for corner or garden units.",
+     "Discounts: by payment method, volume or timing, with a total discount cap.",
+     "Commission: tiered rates, over-target bonuses, clawback on cancellation.",
+     "Late penalties: a daily rate on the overdue amount, capped per contract.",
+     "Management and service fees: by area or product type."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "The problem with formulas in personal Excel"
+   },
+   {
+    "type": "p",
+    "text": "Excel is great for experiments but not as the official home of formulas:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "No reliable version history: files get overwritten and renamed.",
+     "No approver: the author also applies the formula.",
+     "Hard to review: deeply nested formulas referencing other tabs.",
+     "Not tied to transactions: months later nobody can prove which formula version priced a sold unit."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "formula-lifecycle",
+     "kind": "flow",
+     "title": "Governing formulas through their lifecycle",
+     "caption": "Formulas are simulated on real data before approval; results are snapshotted with the version for later explanation.",
+     "alt": "Five-step formula governance: draft the formula, simulate on sample data, second-person approval, apply with a version, snapshot results for lookup and audit.",
+     "highlight": 2,
+     "steps": [
+      {
+       "label": "Draft",
+       "detail": "Variables, factors, conditions"
+      },
+      {
+       "label": "Simulate",
+       "detail": "Compare old and new results"
+      },
+      {
+       "label": "Four-eyes approval",
+       "detail": "Second person confirms"
+      },
+      {
+       "label": "Apply with version",
+       "detail": "From the effective date"
+      },
+      {
+       "label": "Snapshot",
+       "detail": "Results at calculation time"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Four governance principles"
+   },
+   {
+    "type": "h3",
+    "text": "Versioned"
+   },
+   {
+    "type": "p",
+    "text": "Every change creates a new version and keeps the old. Whatever version priced a unit, a commission or a penalty can always be looked up."
+   },
+   {
+    "type": "h3",
+    "text": "Simulate before applying"
+   },
+   {
+    "type": "p",
+    "text": "Before approval, run the new formula on real data – say every unit in a tower – and compare with the current version. The approver sees how many units go up or down and the largest change. Anomalies, such as a unit up 30% because of a wrong factor, surface before they cause harm."
+   },
+   {
+    "type": "h3",
+    "text": "Four-eyes approval"
+   },
+   {
+    "type": "p",
+    "text": "The author does not approve. For price and commission formulas, the approver should be the head of sales or the CFO, depending on impact."
+   },
+   {
+    "type": "h3",
+    "text": "Snapshot results"
+   },
+   {
+    "type": "p",
+    "text": "When a number is calculated and used in a transaction – a quoted price, a commission line – the system stores the result with the formula version and inputs at that moment. If the formula later changes, old transactions are not silently recalculated."
+   },
+   {
+    "type": "h2",
+    "text": "Example: adjusting the floor factor"
+   },
+   {
+    "type": "p",
+    "text": "Suppose sales leadership wants floors 20 and above priced 2% higher. The pricing analyst creates a new version with the adjusted factor; simulation on the tower on sale shows 120 units up an average of 2% and no unexpected changes; the head of sales approves; a new price-list version is built from the new formula and goes through price-list approval. Quotes already issued keep the old price."
+   },
+   {
+    "type": "h2",
+    "text": "Formulas and the law"
+   },
+   {
+    "type": "p",
+    "text": "Some formulas are bound by law or contract. Late penalties must follow the signed sale contract; total instalment collections may not exceed the caps of the 2023 Law on Real Estate Business; commissions must match agency contracts. When drafting a formula, record the basis of each parameter – a contract clause, a management decision or a legal provision – so approvers and auditors can check it."
+   },
+   {
+    "type": "p",
+    "text": "Separate parameters from formula structure. The structure (price equals rate times area times factors) rarely changes; parameter values change often. With the two separated, most adjustments are simply parameter-table updates, far easier to simulate and approve than rewriting the formula, and the approver sees exactly what changed."
+   },
+   {
+    "type": "h2",
+    "text": "Who does what"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Pricing or finance analysts: draft and simulate formulas.",
+     "Head of sales, CFO: approve formulas within their scope.",
+     "Sales and agencies: see results – prices, commissions – but cannot edit formulas.",
+     "Internal audit: review version history and result snapshots."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore governs formulas"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "A formula engine with versions, four-eyes approval, result snapshots and simulation before use.",
+     "Versioned price lists with approval; sales policies and promotions with budget control.",
+     "Agency commission calculated from agency contracts and transactions; agencies see results in the agency portal.",
+     "Business rules such as late penalties are drafted and approved with a basis and effective date; all changes are audit-logged."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Why simulate a formula before approval?",
+    "a": "So the approver sees the real impact on data – how many units change and by how much – and catches errors such as a wrong factor before use."
+   },
+   {
+    "q": "Does changing a formula change prices already quoted?",
+    "a": "It should not. Results used in transactions are snapshotted with the formula version, so old transactions are not recalculated."
+   },
+   {
+    "q": "Should we drop Excel for pricing entirely?",
+    "a": "Excel remains useful for analysis and trying ideas. But official formulas used in transactions should be governed in a system with versions and approvers."
+   }
+  ]
+ }
+}

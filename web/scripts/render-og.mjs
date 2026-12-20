@@ -28,7 +28,7 @@ const dataUri = (file, mime) => `data:${mime};base64,${fs.readFileSync(file).toS
 
 /** Inline fonts as data URIs (file:// is blocked in setContent pages). Same rule as the site (src/index.css):
  *  Sora for English headings, Lexend for Vietnamese headings (Sora has no Vietnamese letters), Inter for text.
- *  Falls back to Manrope when the design-system font files are missing. */
+ *  Fails if the LandCore font files (src/assets/fonts) are missing – no fallback font. */
 function fontCss() {
   const css = [];
   const local = path.join(root, 'src/assets/fonts');
@@ -39,14 +39,7 @@ function fontCss() {
   const hasVi = pick('OG Display vi', /^lexend.*\.woff2$/i);
   const inter = files.find(f => /^inter.*\.woff2$/i.test(f));
   if (inter) css.push(face('OG Text', inter));
-  for (const [pkg, fams] of [['@fontsource-variable/inter/index.css', inter ? [] : ['OG Text']], ['@fontsource-variable/manrope/index.css', [...(hasEn ? [] : ['OG Display en']), ...(hasVi ? [] : ['OG Display vi'])]]]) {
-    if (!fams.length) continue;
-    let p;
-    try { p = require.resolve(pkg); } catch { continue; }
-    const s = fs.readFileSync(p, 'utf8').split('/*').filter(b => /latin|vietnamese/.test(b)).map(b => '/*' + b).join('')
-      .replace(/url\(\.\/files\/([^)]+)\)/g, (_, n) => `url(data:font/woff2;base64,${fs.readFileSync(path.join(path.dirname(p), 'files', n)).toString('base64')})`);
-    for (const fam of fams) css.push(s.replace(/font-family: '[^']+'/g, `font-family: '${fam}'`));
-  }
+  if (!hasEn || !hasVi || !inter) throw new Error('LandCore fonts missing in src/assets/fonts (need sora-*, lexend-*, inter-*.woff2)');
   return css.join('\n');
 }
 const fonts = fontCss();

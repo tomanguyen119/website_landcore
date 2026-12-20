@@ -1,0 +1,350 @@
+{
+ "key": "contract-document-archiving",
+ "published": "2026-11-21",
+ "topic": "real-estate-technology",
+ "cover": "contractTemplates",
+ "modules": [
+  "contracts",
+  "documents",
+  "legal"
+ ],
+ "related": [
+  "sale-purchase-contract-management",
+  "contract-template-governance",
+  "document-management-real-estate"
+ ],
+ "vi": {
+  "slug": "luu-tru-ho-so-hop-dong-bat-dong-san",
+  "title": "Lưu trữ hồ sơ hợp đồng bất động sản: bản ký, phụ lục, bằng chứng",
+  "description": "Hợp đồng mua bán bất động sản kéo dài nhiều năm, nhiều phụ lục. Cách lưu bản ký, phụ lục, thông báo, bằng chứng thanh toán để tra cứu nhanh và đủ khi tranh chấp.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Một hợp đồng mua bán căn hộ hình thành trong tương lai có thể kéo dài ba đến năm năm từ khi ký tới khi khách nhận giấy chứng nhận. Trong thời gian đó, hồ sơ của hợp đồng lớn dần: bản hợp đồng đã ký, phụ lục điều chỉnh tiến độ, phụ lục đổi căn, thông báo thanh toán từng đợt, phiếu thu, biên bản bàn giao, thư từ trao đổi với khách. Khi có tranh chấp – về tiến độ, chất lượng, phạt chậm trả – khả năng xuất trình đầy đủ hồ sơ đúng thứ tự thời gian thường quyết định kết quả."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này trình bày cách tổ chức lưu trữ hồ sơ hợp đồng bất động sản sao cho tra cứu nhanh, không mất bản gốc, và đủ làm bằng chứng khi cần."
+   },
+   {
+    "type": "h2",
+    "text": "Hồ sơ hợp đồng gồm những gì"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Văn bản gốc: hợp đồng đã ký bởi các bên, kèm bản scan có đủ chữ ký và dấu.",
+     "Phụ lục: mọi phụ lục điều chỉnh giá, tiến độ, căn, phương thức thanh toán, đánh số theo thứ tự.",
+     "Tài liệu tạo lập hợp đồng: phiếu giữ chỗ, văn bản thỏa thuận đặt cọc, báo giá, chính sách bán hàng áp dụng tại thời điểm ký.",
+     "Thông báo và thư từ: thông báo thanh toán, thông báo chậm trả, thông báo bàn giao, phản hồi của khách.",
+     "Bằng chứng thanh toán: phiếu thu đã xác nhận, đối chiếu với sao kê ngân hàng.",
+     "Biên bản: bàn giao, nghiệm thu lỗi, thanh lý (nếu có)."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "contract-file",
+     "kind": "tree",
+     "title": "Cấu trúc hồ sơ của một hợp đồng mua bán",
+     "caption": "Mọi tài liệu gắn với hợp đồng, sắp theo thời gian; bản đã phát hành được lưu cố định, không bị ghi đè khi mẫu thay đổi.",
+     "alt": "Sơ đồ cây hồ sơ hợp đồng mua bán: hợp đồng gốc và bản scan, các phụ lục đánh số, thông báo đã gửi, phiếu thu đã xác nhận và biên bản bàn giao.",
+     "root": "Hợp đồng mua bán",
+     "children": [
+      {
+       "label": "Bản ký",
+       "children": [
+        "Bản gốc, bản scan đủ chữ ký"
+       ]
+      },
+      {
+       "label": "Phụ lục",
+       "children": [
+        "Đánh số theo thứ tự"
+       ]
+      },
+      {
+       "label": "Thông báo đã gửi",
+       "children": [
+        "Thanh toán, chậm trả, bàn giao"
+       ]
+      },
+      {
+       "label": "Phiếu thu",
+       "children": [
+        "Đã xác nhận, khớp sao kê"
+       ]
+      },
+      {
+       "label": "Biên bản",
+       "children": [
+        "Bàn giao, nghiệm thu lỗi"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Nguyên tắc 1: bản đã phát hành là bất biến"
+   },
+   {
+    "type": "p",
+    "text": "Khi một văn bản đã được gửi cho khách hoặc đã ký, nó phải được lưu nguyên trạng. Nếu hệ thống sinh văn bản từ mẫu và dữ liệu, việc sửa mẫu hoặc sửa dữ liệu sau đó không được làm thay đổi văn bản đã phát hành. Mọi điều chỉnh tạo ra một văn bản mới – phụ lục, thông báo mới – chứ không ghi đè văn bản cũ."
+   },
+   {
+    "type": "h2",
+    "text": "Nguyên tắc 2: mẫu hợp đồng có phiên bản và người duyệt"
+   },
+   {
+    "type": "p",
+    "text": "Mẫu hợp đồng là văn bản pháp lý quan trọng nhất của doanh nghiệp bất động sản. Mỗi thay đổi mẫu cần pháp chế duyệt, có phiên bản và ngày áp dụng. Hồ sơ hợp đồng nên ghi rõ hợp đồng được tạo từ phiên bản mẫu nào, để khi xem xét tranh chấp biết được điều khoản chuẩn tại thời điểm đó."
+   },
+   {
+    "type": "h2",
+    "text": "Nguyên tắc 3: ai ký, có thẩm quyền không"
+   },
+   {
+    "type": "p",
+    "text": "Hợp đồng ký bởi người không có thẩm quyền có thể bị tranh chấp về hiệu lực. Hồ sơ nên lưu thông tin người ký phía doanh nghiệp, căn cứ thẩm quyền (người đại diện theo pháp luật hoặc văn bản ủy quyền còn hiệu lực), và với hợp đồng giá trị lớn, nguyên tắc hai người cùng xác nhận trước khi phát hành."
+   },
+   {
+    "type": "h2",
+    "text": "Nguyên tắc 4: bản giấy và bản số"
+   },
+   {
+    "type": "p",
+    "text": "Phần lớn hợp đồng bất động sản hiện vẫn được ký trên giấy. Bản gốc giấy cần được lưu kho có mã vị trí, và mỗi bản gốc có một bản scan gắn với hợp đồng trên hệ thống. Khi cần mượn bản gốc – để công chứng, nộp hồ sơ cấp giấy – việc mượn và trả nên được ghi nhận để tránh thất lạc. Đối chiếu định kỳ giữa danh sách hợp đồng trên hệ thống và kho bản gốc giúp phát hiện sớm hợp đồng thiếu bản giấy."
+   },
+   {
+    "type": "h2",
+    "text": "Nguyên tắc 5: thời hạn lưu trữ và quyền truy cập"
+   },
+   {
+    "type": "p",
+    "text": "Hồ sơ hợp đồng cần được lưu trong nhiều năm, kể cả sau khi khách đã nhận giấy chứng nhận, theo quy định về kế toán, lưu trữ và nhu cầu giải quyết tranh chấp. Quyền xem hồ sơ theo vai trò và phạm vi: kinh doanh xem hợp đồng khách mình phụ trách, pháp chế và kế toán xem theo nhiệm vụ, khách hàng xem hợp đồng của chính mình qua cổng khách hàng. Hồ sơ chứa dữ liệu cá nhân, nên việc tải xuống hàng loạt cần được ghi nhật ký."
+   },
+   {
+    "type": "h2",
+    "text": "Khi có tranh chấp: chuẩn bị hồ sơ trong một giờ"
+   },
+   {
+    "type": "p",
+    "text": "Với hồ sơ được tổ chức tốt, khi pháp chế cần chuẩn bị hồ sơ cho một tranh chấp, họ mở hợp đồng và thấy ngay toàn bộ dòng thời gian: ngày ký, các phụ lục, các đợt thanh toán đến hạn và thực thu, các thông báo đã gửi và ngày gửi, lịch sử phê duyệt các ngoại lệ. Thay vì nhiều ngày lục tìm email và ổ đĩa, việc chuẩn bị chỉ mất khoảng một giờ – và quan trọng hơn, không bỏ sót tài liệu nào."
+   },
+   {
+    "type": "h2",
+    "text": "Lộ trình cải thiện"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Rà soát hợp đồng đang hiệu lực, bổ sung bản scan thiếu.",
+     "Chuẩn hóa đặt tên và phân loại tài liệu hợp đồng.",
+     "Gắn mọi tài liệu mới vào hợp đồng ngay khi phát sinh.",
+     "Lập sổ theo dõi kho bản gốc và việc mượn trả.",
+     "Đối chiếu định kỳ mỗi quý."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ lưu trữ hợp đồng ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Quản lý hợp đồng mua bán, phụ lục và lịch sử phê duyệt trên trang chi tiết hợp đồng.",
+     "Mẫu văn bản .docx có quản lý phiên bản, điền dữ liệu từ hệ thống; thẩm quyền ký và nguyên tắc hai người cho văn bản quan trọng.",
+     "Tài liệu gắn với hợp đồng, lưu trên kho tương thích S3; liên kết chia sẻ ra ngoài có kiểm soát.",
+     "Phiếu thu đã xác nhận bốn mắt; khách xem hợp đồng và khoản đã xác nhận trên cổng khách hàng; nhật ký kiểm toán cho thao tác quan trọng."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Có cần lưu bản giấy khi đã có bản scan không?",
+    "a": "Có. Bản gốc giấy có giá trị pháp lý riêng và cần thiết cho nhiều thủ tục; bản scan giúp tra cứu nhanh nhưng không thay thế bản gốc."
+   },
+   {
+    "q": "Sửa mẫu hợp đồng có ảnh hưởng hợp đồng đã ký không?",
+    "a": "Không được ảnh hưởng. Văn bản đã phát hành phải được lưu nguyên trạng; thay đổi mẫu chỉ áp dụng cho văn bản phát hành sau đó."
+   },
+   {
+    "q": "Hồ sơ hợp đồng nên lưu bao lâu?",
+    "a": "Theo quy định về kế toán, lưu trữ và nhu cầu giải quyết tranh chấp, thường nhiều năm sau khi hợp đồng hoàn tất. Pháp chế của doanh nghiệp nên xác định thời hạn cụ thể."
+   }
+  ]
+ },
+ "en": {
+  "slug": "real-estate-contract-archiving",
+  "title": "Archiving real estate contracts: signed copies, addenda, evidence",
+  "description": "Sale contracts run for years and gather many addenda. How to archive signed copies, addenda, notices and payment evidence for fast lookup and dispute readiness.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "An off-plan apartment sale contract can run three to five years from signing until the buyer receives the certificate. Over that time the file grows: the signed contract, schedule addenda, unit-swap addenda, payment notices, receipts, handover minutes, correspondence. In a dispute – over timing, quality or late penalties – producing the full file in chronological order often decides the outcome."
+   },
+   {
+    "type": "p",
+    "text": "This article shows how to organise contract archives for fast lookup, no lost originals and evidence when needed."
+   },
+   {
+    "type": "h2",
+    "text": "What a contract file contains"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Originals: the contract signed by all parties, with a scan showing every signature and seal.",
+     "Addenda: every change of price, schedule, unit or payment method, numbered in order.",
+     "Formation documents: hold slip, deposit agreement, quote and the sales policy in force at signing.",
+     "Notices and correspondence: payment notices, late notices, handover notices, customer replies.",
+     "Payment evidence: confirmed receipts matched to bank statements.",
+     "Minutes: handover, defect acceptance, termination if any."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "contract-file",
+     "kind": "tree",
+     "title": "Structure of a sale contract file",
+     "caption": "Every document is attached to the contract in date order; issued copies are fixed and not overwritten when templates change.",
+     "alt": "Tree of a sale contract file: signed original and scan, numbered addenda, notices sent, confirmed receipts and handover minutes.",
+     "root": "Sale contract",
+     "children": [
+      {
+       "label": "Signed copy",
+       "children": [
+        "Original, full-signature scan"
+       ]
+      },
+      {
+       "label": "Addenda",
+       "children": [
+        "Numbered in order"
+       ]
+      },
+      {
+       "label": "Notices sent",
+       "children": [
+        "Payment, late, handover"
+       ]
+      },
+      {
+       "label": "Receipts",
+       "children": [
+        "Confirmed, matched to bank"
+       ]
+      },
+      {
+       "label": "Minutes",
+       "children": [
+        "Handover, defect acceptance"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Principle 1: issued documents are immutable"
+   },
+   {
+    "type": "p",
+    "text": "Once sent or signed, a document is stored as is. If the system generates documents from templates and data, later template or data edits must not change issued copies. Any change produces a new document – an addendum, a new notice – never an overwrite."
+   },
+   {
+    "type": "h2",
+    "text": "Principle 2: versioned, approved templates"
+   },
+   {
+    "type": "p",
+    "text": "The contract template is a developer’s most important legal document. Every change needs legal approval, a version and an effective date. The file should record which template version created the contract, so in a dispute you know the standard terms at the time."
+   },
+   {
+    "type": "h2",
+    "text": "Principle 3: who signed, with what authority"
+   },
+   {
+    "type": "p",
+    "text": "A contract signed without authority may be challenged. Record the company signatory, the basis of authority (legal representative or a valid power of attorney) and, for large contracts, two-person confirmation before issue."
+   },
+   {
+    "type": "h2",
+    "text": "Principle 4: paper and digital"
+   },
+   {
+    "type": "p",
+    "text": "Most real estate contracts are still signed on paper. Originals go to storage with a location code, and each has a scan attached to the contract in the system. Borrowing originals – for notarisation or certificate applications – should be logged to avoid loss. Periodic reconciliation between system contracts and the originals store catches missing paper early."
+   },
+   {
+    "type": "h2",
+    "text": "Principle 5: retention and access"
+   },
+   {
+    "type": "p",
+    "text": "Contract files must be kept for many years, even after certification, per accounting and archiving rules and dispute needs. Access follows role and scope: sales see their customers’ contracts, legal and accounting by task, buyers their own through the customer portal. Files hold personal data, so bulk downloads should be logged."
+   },
+   {
+    "type": "h2",
+    "text": "In a dispute: the file in one hour"
+   },
+   {
+    "type": "p",
+    "text": "With a well-organised archive, legal opens the contract and sees the whole timeline: signing date, addenda, instalments due and collected, notices sent and when, approval history of exceptions. Instead of days digging through email and drives, preparation takes about an hour – and nothing is missed."
+   },
+   {
+    "type": "h2",
+    "text": "Improvement roadmap"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Review live contracts and add missing scans.",
+     "Standardise naming and document types, for example contract number, document type and date in every file name.",
+     "Attach every new document to its contract as it arises, not in a monthly batch.",
+     "Keep a register of originals and loans, with who borrowed which original, why and when it came back.",
+     "Reconcile quarterly between the system and the originals store, and report gaps to legal."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Assign one owner for the archive – usually legal or the contracts team – so gaps are somebody’s job to close rather than everybody’s problem."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports contract archiving"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Sale contracts, addenda and approval history on the contract detail page.",
+     "Versioned .docx templates filled with system data; signing authority and two-person control for important documents.",
+     "Documents attached to contracts on S3-compatible storage; controlled external share links.",
+     "Four-eyes confirmed receipts; buyers see their contract and confirmed payments in the customer portal; an audit log for important actions."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Do we still need paper originals if we have scans?",
+    "a": "Yes. Paper originals have their own legal value and are needed for many procedures; scans speed up lookup but do not replace them."
+   },
+   {
+    "q": "Does editing a template affect signed contracts?",
+    "a": "It must not. Issued documents are stored as is; template changes apply only to documents issued afterwards."
+   },
+   {
+    "q": "How long should contract files be kept?",
+    "a": "Per accounting and archiving rules and dispute needs, usually many years after completion. Your legal team should set the exact period."
+   }
+  ]
+ }
+}

@@ -1,0 +1,374 @@
+{
+ "key": "data-migration-excel-to-erp",
+ "published": "2026-11-03",
+ "topic": "real-estate-technology",
+ "cover": "inventoryGrid",
+ "modules": [
+  "inventory",
+  "administration",
+  "finance"
+ ],
+ "related": [
+  "erp-implementation-roadmap-real-estate",
+  "data-quality-real-estate",
+  "real-estate-erp-vs-spreadsheets"
+ ],
+ "vi": {
+  "slug": "chuyen-du-lieu-tu-excel-sang-erp-bat-dong-san",
+  "title": "Chuyển dữ liệu Excel sang ERP bất động sản: làm sạch, đối chiếu",
+  "description": "Hướng dẫn chuyển bảng hàng, khách hàng, hợp đồng và công nợ từ Excel sang ERP bất động sản: làm sạch, nhập thử, đối chiếu, chốt số và khóa file cũ đúng cách.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Với phần lớn chủ đầu tư và sàn phân phối, dữ liệu trước khi có ERP nằm trong hàng chục file Excel: bảng hàng của từng dự án, danh sách khách hàng của từng nhân viên, file theo dõi hợp đồng của pháp chế, file công nợ của kế toán. Mỗi file có cấu trúc riêng, cách đặt mã riêng và một vài “mẹo” chỉ người tạo ra nó hiểu."
+   },
+   {
+    "type": "p",
+    "text": "Chuyển dữ liệu sang ERP vì vậy không phải thao tác sao chép, mà là một dự án nhỏ với mục tiêu rõ ràng: dữ liệu trong hệ thống mới phải đúng, đầy đủ và khớp với thực tế tại ngày chuyển đổi. Bài viết này trình bày quy trình chuyển dữ liệu năm bước và những lỗi thường gặp trong ngành bất động sản."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 1: Kiểm kê nguồn dữ liệu và chọn ngày chuyển đổi"
+   },
+   {
+    "type": "p",
+    "text": "Liệt kê mọi file đang được dùng để vận hành, ai là chủ sở hữu, dữ liệu nào là “bản chuẩn” khi hai file mâu thuẫn. Thường gặp: bảng hàng của kinh doanh và bảng hàng của kế toán khác nhau ở trạng thái vài chục căn; danh sách khách hàng nằm ở cả kinh doanh và chăm sóc khách hàng với thông tin khác nhau."
+   },
+   {
+    "type": "p",
+    "text": "Chọn ngày chuyển đổi – thường là cuối tháng – và thống nhất: mọi giao dịch đến ngày này được nhập vào hệ thống mới; từ ngày hôm sau, mọi giao dịch phát sinh trên hệ thống mới. Tránh chọn ngày chuyển đổi trùng đợt mở bán lớn hoặc kỳ chốt sổ quý, khi mọi người đã quá tải."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 2: Làm sạch dữ liệu"
+   },
+   {
+    "type": "p",
+    "text": "Làm sạch là phần tốn công nhất và quan trọng nhất. Những vấn đề điển hình:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mã căn không thống nhất: “A-12-05”, “A1205”, “Tòa A tầng 12 căn 5” cho cùng một căn.",
+     "Một căn có hai trạng thái ở hai file, hoặc có hai khách cùng ghi đã đặt cọc.",
+     "Khách hàng trùng: cùng người nhưng ghi số điện thoại hoặc giấy tờ khác nhau, hoặc tên viết không dấu.",
+     "Diện tích, giá ghi dạng chữ hoặc có ký tự lạ, khiến không tính toán được.",
+     "Công nợ trong file kinh doanh không khớp với sổ kế toán.",
+     "Địa chỉ theo đơn vị hành chính cũ, chưa có mã theo danh mục 34 tỉnh từ 01/07/2025."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Mỗi vấn đề cần một người có thẩm quyền quyết định giá trị đúng, không để người nhập liệu tự đoán. Lập một bảng theo dõi các quyết định làm sạch để sau này giải thích được vì sao dữ liệu trong hệ thống khác file cũ."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "migration-flow",
+     "kind": "flow",
+     "title": "Năm bước chuyển dữ liệu từ Excel sang ERP",
+     "caption": "Nhập thử và đối chiếu được lặp lại cho tới khi số liệu khớp; chỉ khi đó mới nhập chính thức và khóa file cũ.",
+     "alt": "Sơ đồ năm bước chuyển dữ liệu từ Excel sang ERP bất động sản: kiểm kê nguồn, làm sạch, nhập thử có xem trước, đối chiếu số liệu, nhập chính thức và khóa file cũ ở chế độ chỉ đọc.",
+     "highlight": 4,
+     "steps": [
+      {
+       "label": "Kiểm kê nguồn",
+       "detail": "Chủ sở hữu, bản chuẩn"
+      },
+      {
+       "label": "Làm sạch",
+       "detail": "Mã căn, khách trùng, công nợ"
+      },
+      {
+       "label": "Nhập thử",
+       "detail": "Xem trước, sửa dòng lỗi"
+      },
+      {
+       "label": "Đối chiếu",
+       "detail": "Số căn, số tiền, công nợ"
+      },
+      {
+       "label": "Nhập chính thức",
+       "detail": "Khóa file cũ chỉ đọc"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Bước 3: Nhập thử với một dự án đại diện"
+   },
+   {
+    "type": "p",
+    "text": "Chọn một dự án có đủ loại tình huống: căn đã bán, đang giữ chỗ, đã hủy, đổi căn, hợp đồng có phụ lục, khách trả trước hạn hoặc chậm hạn. Dùng mẫu nhập do hệ thống cung cấp và chức năng xem trước để phát hiện dòng lỗi trước khi ghi dữ liệu. Thứ tự nhập nên theo phụ thuộc:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Danh mục: loại sản phẩm, hướng, phân khu, đơn vị hành chính.",
+     "Dự án, cấu trúc phân kỳ, sản phẩm.",
+     "Khách hàng và đại lý.",
+     "Giao dịch, hợp đồng, lịch thanh toán.",
+     "Phiếu thu đã xác nhận và số dư công nợ."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Bước 4: Đối chiếu"
+   },
+   {
+    "type": "p",
+    "text": "Đối chiếu là bước quyết định dữ liệu có được chấp nhận hay không. Tối thiểu cần khớp:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Số căn theo từng trạng thái, theo từng phân khu.",
+     "Tổng giá trị hợp đồng đã ký.",
+     "Tổng tiền đã thu theo hợp đồng, khớp với sổ kế toán.",
+     "Công nợ theo đợt và theo tuổi nợ.",
+     "Số khách hàng sau khi gộp trùng."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Mỗi chênh lệch phải được giải thích hoặc sửa. Biên bản đối chiếu do chủ sở hữu dữ liệu – trưởng kinh doanh, kế toán trưởng – ký xác nhận. Nếu chênh lệch còn lớn, lặp lại bước làm sạch và nhập thử thay vì “chấp nhận tạm”."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 5: Nhập chính thức và khóa file cũ"
+   },
+   {
+    "type": "p",
+    "text": "Sau khi đối chiếu đạt, nhập chính thức toàn bộ dự án theo cùng quy trình. Ngay sau ngày chuyển đổi, chuyển các file Excel cũ sang chế độ chỉ đọc và lưu trữ ở một nơi cố định. Nếu file cũ vẫn được sửa song song, chỉ sau vài tuần doanh nghiệp sẽ lại có hai nguồn số liệu mâu thuẫn – đúng vấn đề mà ERP được triển khai để giải quyết."
+   },
+   {
+    "type": "p",
+    "text": "Trong hai đến bốn tuần đầu, nên có một đầu mối tiếp nhận các trường hợp người dùng phát hiện dữ liệu chưa đúng. Mỗi trường hợp được sửa trên hệ thống mới, ghi nhận nguyên nhân, và nếu là lỗi có hệ thống thì rà lại toàn bộ dữ liệu cùng loại."
+   },
+   {
+    "type": "h2",
+    "text": "Những lỗi thường gặp và cách tránh"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Chuyển cả dữ liệu rác: những dự án đã đóng nhiều năm, khách hàng tiềm năng cũ không còn liên lạc được. Cân nhắc chỉ chuyển dữ liệu đang dùng, lưu trữ phần còn lại.",
+     "Để nhà cung cấp tự làm sạch: họ không biết căn nào là trạng thái đúng. Nghiệp vụ phải quyết định.",
+     "Bỏ qua lịch sử thanh toán: chỉ nhập số dư sẽ khiến không tính được phạt chậm trả và tuổi nợ.",
+     "Chuyển đổi đúng kỳ cao điểm: chọn thời điểm ít giao dịch.",
+     "Không đào tạo trước ngày chuyển đổi: người dùng quay lại Excel vì chưa biết dùng hệ thống mới."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ chuyển dữ liệu ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Nhập sản phẩm hàng loạt có bước xem trước, phát hiện dòng lỗi trước khi ghi dữ liệu.",
+     "Phát hiện khách hàng trùng theo số điện thoại, giấy tờ, email và gộp hồ sơ có kiểm soát.",
+     "Kế hoạch, chỉ tiêu, lịch dòng tiền của phân tích đầu tư nhập được từ Excel; danh mục đơn vị hành chính nạp theo trình tự kiểm tra – xem trước – xác nhận.",
+     "Nhật ký kiểm toán ghi lại thao tác nhập và chỉnh sửa; báo cáo đối chiếu xuất Excel cho người có quyền."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Có nên chuyển toàn bộ lịch sử từ Excel sang ERP không?",
+    "a": "Nên chuyển dữ liệu còn dùng cho vận hành: giao dịch đang hiệu lực, lịch sử thanh toán của hợp đồng đang thu. Dữ liệu dự án đã đóng có thể lưu trữ riêng."
+   },
+   {
+    "q": "Ai chịu trách nhiệm làm sạch dữ liệu?",
+    "a": "Chủ sở hữu nghiệp vụ – kinh doanh, kế toán, pháp chế – quyết định giá trị đúng; nhà cung cấp hỗ trợ kỹ thuật nhập liệu."
+   },
+   {
+    "q": "Làm sao biết dữ liệu đã chuyển đúng?",
+    "a": "Đối chiếu số căn theo trạng thái, tổng giá trị hợp đồng, tiền đã thu và công nợ với nguồn gốc, có biên bản ký xác nhận của chủ sở hữu dữ liệu."
+   }
+  ]
+ },
+ "en": {
+  "slug": "data-migration-excel-to-real-estate-erp",
+  "title": "Migrating from Excel to a real estate ERP: cleanse, reconcile",
+  "description": "How to migrate inventory, customers, contracts and receivables from Excel to a real estate ERP: cleanse, trial-load, reconcile, sign off and lock the old files.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "For most developers and agencies, pre-ERP data lives in dozens of Excel files: each project’s inventory, each salesperson’s customer list, legal’s contract tracker, accounting’s receivables file. Each has its own structure, its own codes and a few tricks only its author understands."
+   },
+   {
+    "type": "p",
+    "text": "Migration is therefore not copying but a small project with a clear goal: data in the new system must be correct, complete and match reality on the cut-over date. This article sets out a five-step migration process and the mistakes common in real estate."
+   },
+   {
+    "type": "h2",
+    "text": "Step 1: Inventory sources and pick a cut-over date"
+   },
+   {
+    "type": "p",
+    "text": "List every file used to run the business, its owner and which one is the “master” when two disagree. Typically sales and accounting inventories disagree on dozens of unit statuses, and customer lists exist in both sales and customer service with different details."
+   },
+   {
+    "type": "p",
+    "text": "Pick a cut-over date – usually month end – and agree: everything up to that date is loaded; from the next day all transactions happen in the new system. Avoid a cut-over that clashes with a big launch or quarter-end close."
+   },
+   {
+    "type": "h2",
+    "text": "Step 2: Cleanse"
+   },
+   {
+    "type": "p",
+    "text": "Cleansing is the most laborious and most important step. Typical problems:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Inconsistent unit codes: “A-12-05”, “A1205”, “Tower A floor 12 unit 5” for one unit.",
+     "One unit with two statuses in two files, or two customers both recorded as depositing.",
+     "Duplicate customers with different phones or IDs, or names typed without diacritics.",
+     "Areas and prices typed as text or with stray characters.",
+     "Receivables in the sales file not matching the ledger.",
+     "Addresses under old administrative units, without codes from the 34-province list effective 1 July 2025."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Each issue needs an authorised person to decide the right value – never the data-entry clerk guessing. Keep a log of cleansing decisions so you can later explain why system data differs from the old file."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "migration-flow",
+     "kind": "flow",
+     "title": "Five steps from Excel to ERP",
+     "caption": "Trial loads and reconciliation repeat until numbers match; only then load for real and lock the old files.",
+     "alt": "Five-step migration from Excel to a real estate ERP: inventory sources, cleanse, trial load with preview, reconcile figures, final load and lock old files read-only.",
+     "highlight": 4,
+     "steps": [
+      {
+       "label": "Inventory sources",
+       "detail": "Owners, master file"
+      },
+      {
+       "label": "Cleanse",
+       "detail": "Unit codes, duplicates, receivables"
+      },
+      {
+       "label": "Trial load",
+       "detail": "Preview, fix faulty rows"
+      },
+      {
+       "label": "Reconcile",
+       "detail": "Units, amounts, receivables"
+      },
+      {
+       "label": "Final load",
+       "detail": "Lock old files read-only"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Step 3: Trial-load a representative project"
+   },
+   {
+    "type": "p",
+    "text": "Pick a project with every situation: sold, held, cancelled, swapped units, contracts with addenda, early and late payers. Use the system’s import template and preview to catch faulty rows before writing. Load in dependency order:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Lists: product types, orientations, subdivisions, administrative units.",
+     "Projects, phase structure, units.",
+     "Customers and agencies.",
+     "Transactions, contracts, payment schedules.",
+     "Confirmed receipts and receivable balances."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Step 4: Reconcile"
+   },
+   {
+    "type": "p",
+    "text": "Reconciliation decides whether data is accepted. At minimum match:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Units by status and subdivision.",
+     "Total value of signed contracts.",
+     "Cash collected per contract, agreeing with the ledger.",
+     "Receivables by instalment and aging bucket.",
+     "Customer count after merging duplicates."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Every difference is explained or fixed. Data owners – head of sales, chief accountant – sign the reconciliation. If gaps remain large, cleanse and trial-load again rather than “accepting for now”."
+   },
+   {
+    "type": "h2",
+    "text": "Step 5: Final load and lock old files"
+   },
+   {
+    "type": "p",
+    "text": "Once reconciliation passes, load all projects the same way. Right after cut-over, make the old Excel files read-only and archive them in one place. If old files keep being edited, within weeks you will again have two conflicting sources – the very problem the ERP was meant to solve."
+   },
+   {
+    "type": "p",
+    "text": "For the first two to four weeks, have one contact point for users who spot wrong data. Fix each case in the new system, record the cause and, if it is systematic, recheck all data of that type."
+   },
+   {
+    "type": "h2",
+    "text": "Common mistakes"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Migrating junk: long-closed projects, stale prospects. Consider migrating only live data and archiving the rest.",
+     "Letting the vendor cleanse: they cannot know which status is right. The business decides.",
+     "Skipping payment history: balances alone make penalties and aging impossible.",
+     "Cutting over at peak season: choose a quiet period.",
+     "No training before cut-over: users drift back to Excel."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports migration"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Bulk unit import with a preview step that catches faulty rows before writing.",
+     "Duplicate customer detection by phone, ID and email, with controlled merging.",
+     "Plans, targets and investment cash-flow schedules import from Excel; administrative lists load through check – preview – confirm.",
+     "The audit log records imports and edits; reconciliation reports export to Excel for authorised users."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Should all history move from Excel to the ERP?",
+    "a": "Move data still needed to operate: live transactions and payment history of contracts still collecting. Closed-project data can be archived separately."
+   },
+   {
+    "q": "Who is responsible for cleansing?",
+    "a": "Business owners – sales, accounting, legal – decide the correct values; the vendor supports the technical load."
+   },
+   {
+    "q": "How do we know migration is correct?",
+    "a": "Reconcile units by status, contract value, cash collected and receivables against the source, with sign-off by the data owners."
+   }
+  ]
+ }
+}

@@ -43,14 +43,15 @@ export class Session {
     }
   }
   /** multipart upload to /api/v1/doc/documents */
-  async upload(fields, fileName, bytes, mime = 'application/pdf') {
+  async upload(fields, fileName, bytes, mime = 'application/pdf', retried = false) {
     const fd = new FormData();
     for (const [k, v] of Object.entries(fields)) if (v != null) fd.append(k, String(v));
     fd.append('file', new Blob([bytes], { type: mime }), fileName);
     const h = this.headers({ 'Idempotency-Key': randomUUID() }); delete h['Content-Type'];
     const res = await fetch(API + '/api/v1/doc/documents', { method: 'POST', headers: h, body: fd });
     const json = await res.json().catch(() => null);
-    if (res.status === 403 && json?.error?.code === 'STEP_UP_REQUIRED') { await this.stepUp(); return this.upload(fields, fileName, bytes, mime); }
+    if (res.status === 403 && json?.error?.code === 'STEP_UP_REQUIRED') { await this.stepUp(); return this.upload(fields, fileName, bytes, mime, retried); }
+    if (res.status === 401 && !retried && this.password) { await this.login(); return this.upload(fields, fileName, bytes, mime, true); }
     if (!res.ok) throw new ApiError(res.status, json, 'POST', '/api/v1/doc/documents');
     return json.data;
   }

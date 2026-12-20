@@ -1,0 +1,332 @@
+{
+ "key": "guide-month-end-collection-close",
+ "published": "2026-10-30",
+ "topic": "guides",
+ "cover": "receivables",
+ "modules": [
+  "finance",
+  "accounting",
+  "contracts"
+ ],
+ "related": [
+  "receivables-aging-real-estate",
+  "receipt-confirmation-four-eyes",
+  "payment-reminders-sms-zalo"
+ ],
+ "vi": {
+  "slug": "huong-dan-chot-thu-tien-cuoi-thang",
+  "title": "Hướng dẫn chốt thu tiền cuối tháng cho chủ đầu tư bất động sản",
+  "description": "Quy trình 7 bước chốt thu tiền cuối tháng: đối chiếu ngân hàng, xác nhận phiếu thu, phân bổ đợt, tuổi nợ, phạt chậm trả, nhắc nợ và báo cáo ban điều hành.",
+  "category": "Hướng dẫn thực hành",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Cuối mỗi tháng, phòng tài chính của chủ đầu tư bất động sản phải trả lời một câu hỏi tưởng đơn giản: tháng này thu được bao nhiêu, của ai, cho đợt nào, và còn bao nhiêu chưa thu. Trong thực tế, câu trả lời thường mất nhiều ngày vì tiền về nhiều tài khoản, khách chuyển khoản ghi nội dung không rõ, phiếu thu chưa được xác nhận, và số liệu giữa kinh doanh với kế toán lệch nhau."
+   },
+   {
+    "type": "p",
+    "text": "Hướng dẫn này đưa ra quy trình bảy bước chốt thu tiền cuối tháng, áp dụng được cho chủ đầu tư có nhiều dự án và nhiều tài khoản ngân hàng. Mục tiêu là chốt số trong vòng ba ngày làm việc đầu tháng sau, với số liệu mà kinh doanh, kế toán và ban điều hành cùng thống nhất."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "close-steps",
+     "kind": "flow",
+     "title": "Bảy bước chốt thu tiền cuối tháng",
+     "caption": "Các bước đi từ tiền thực nhận trên sao kê tới báo cáo cho ban điều hành; mỗi bước có người chịu trách nhiệm.",
+     "alt": "Sơ đồ các bước chốt thu tiền cuối tháng: đối chiếu sao kê, xác nhận phiếu thu, phân bổ vào đợt, xem tuổi nợ, tính phạt chậm trả, lập danh sách nhắc nợ, báo cáo ban điều hành.",
+     "steps": [
+      {
+       "label": "Đối chiếu sao kê",
+       "detail": "Tiền thực về từng tài khoản"
+      },
+      {
+       "label": "Xác nhận phiếu thu",
+       "detail": "Người thứ hai xác nhận"
+      },
+      {
+       "label": "Phân bổ vào đợt",
+       "detail": "Theo lịch thanh toán"
+      },
+      {
+       "label": "Tuổi nợ, phạt, nhắc",
+       "detail": "Theo quy tắc đã duyệt"
+      },
+      {
+       "label": "Báo cáo điều hành",
+       "detail": "Thu so với kế hoạch"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Bước 1: Đối chiếu sao kê ngân hàng và quỹ tiền mặt"
+   },
+   {
+    "type": "p",
+    "text": "Bắt đầu từ tiền thật: tải sao kê của mọi tài khoản thu của từng pháp nhân, đối chiếu với các phiếu thu đã ghi nhận trong tháng. Ba loại chênh lệch cần xử lý:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tiền đã về nhưng chưa có phiếu thu: thường do khách chuyển khoản ghi sai nội dung. Cần tìm khách, lập phiếu thu.",
+     "Phiếu thu đã lập nhưng tiền chưa về: có thể do khách gửi ủy nhiệm chi nhưng chưa thực chuyển, hoặc nhập nhầm. Không xác nhận phiếu thu cho tới khi tiền về.",
+     "Chênh lệch số tiền: phí ngân hàng, khách chuyển thiếu hoặc thừa."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Bước 2: Xác nhận phiếu thu theo nguyên tắc bốn mắt"
+   },
+   {
+    "type": "p",
+    "text": "Người lập phiếu thu và người xác nhận phải là hai người khác nhau. Chỉ phiếu thu đã xác nhận mới được tính vào số đã thu của hợp đồng và mới được in xác nhận gửi khách. Cuối tháng, danh sách phiếu thu chờ xác nhận phải về không – hoặc có lý do cụ thể cho từng phiếu còn treo."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 3: Phân bổ tiền vào các đợt thanh toán"
+   },
+   {
+    "type": "p",
+    "text": "Tiền khách trả cần được phân bổ vào đúng đợt theo lịch thanh toán của hợp đồng: đợt cũ nhất trước, hoặc theo thứ tự đã thỏa thuận. Phân bổ sai làm tuổi nợ sai và có thể dẫn tới tính phạt sai. Kiểm tra cũng trần thu tiền theo giai đoạn: Luật Kinh doanh bất động sản 2023 giới hạn tổng số tiền thu trước khi bàn giao, nên số đã thu không được vượt trần tương ứng."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 4: Xem tuổi nợ"
+   },
+   {
+    "type": "p",
+    "text": "Lập báo cáo tuổi nợ theo các nhóm: chưa đến hạn, quá hạn 1–30 ngày, 31–60 ngày, 61–90 ngày và trên 90 ngày; chia theo dự án, đại lý và nhân viên phụ trách. So sánh với tháng trước để thấy nhóm nào đang tăng. Những khoản quá hạn lâu cần được rà soát riêng: khách gặp khó khăn tạm thời, khách muốn thanh lý hay có tranh chấp."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 5: Tính phạt chậm thanh toán"
+   },
+   {
+    "type": "p",
+    "text": "Áp dụng mức phạt theo đúng điều khoản hợp đồng và quy tắc đã duyệt, không tính tay từng trường hợp. Các khoản miễn hoặc giảm phạt phải có quyết định của người có thẩm quyền và lưu căn cứ. Phạt được ghi nhận riêng, không trộn vào số tiền gốc của đợt."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 6: Lập kế hoạch nhắc nợ tháng sau"
+   },
+   {
+    "type": "p",
+    "text": "Từ báo cáo tuổi nợ, lập danh sách nhắc: khách sắp đến hạn trong 15 ngày tới, khách quá hạn ngắn, khách quá hạn dài. Mỗi nhóm một kênh và giọng văn phù hợp – tin nhắn thương hiệu hoặc Zalo cho nhắc lịch, gọi điện của chăm sóc khách hàng cho quá hạn, văn bản chính thức cho quá hạn dài."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 7: Báo cáo cho ban điều hành"
+   },
+   {
+    "type": "p",
+    "text": "Báo cáo cuối tháng nên ngắn và nhất quán qua các tháng:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tổng thu trong tháng, so với kế hoạch thu, theo dự án.",
+     "Công nợ đến hạn, quá hạn, tỷ lệ thu đúng hạn.",
+     "Năm khách hàng hoặc hợp đồng quá hạn lớn nhất và hướng xử lý.",
+     "Dự kiến thu ba tháng tới theo lịch thanh toán."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Lịch làm việc gợi ý: ngày cuối tháng khóa nhận phiếu thu của tháng và tải sao kê; ngày làm việc thứ nhất đối chiếu, xác nhận phiếu thu và phân bổ; ngày thứ hai lập tuổi nợ, tính phạt và danh sách nhắc; ngày thứ ba gửi báo cáo cho ban điều hành và họp thu tiền."
+   },
+   {
+    "type": "p",
+    "text": "Điều kiện để giữ được lịch ba ngày là dữ liệu được ghi nhận hằng ngày, không dồn đến cuối tháng. Nếu phiếu thu được lập và xác nhận ngay trong ngày tiền về, phần lớn việc đối chiếu cuối tháng chỉ còn là kiểm tra lại những khoản bất thường. Ngược lại, nếu cả tháng chỉ ghi chép trên giấy hoặc file riêng, ba ngày sẽ không đủ, và số liệu báo cáo sẽ luôn chậm hơn thực tế. Một thói quen nhỏ khác cũng hữu ích: sau mỗi kỳ chốt, ghi lại các nguyên nhân chênh lệch đã gặp để cải thiện quy trình tháng sau."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ chốt thu tiền ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Phiếu thu có xác nhận bốn mắt; chỉ phiếu đã xác nhận mới vào số đã thu của hợp đồng.",
+     "Công nợ theo đợt, tuổi nợ, phạt chậm trả theo quy tắc đã duyệt; nhắc nợ qua SMS thương hiệu và Zalo ZNS.",
+     "Quản lý quỹ và tài khoản ngân hàng theo pháp nhân; kế hoạch thu có phiên bản để so thực tế với kế hoạch.",
+     "Báo cáo xuất Excel có ghi nhật ký; tác tử AI thu tiền có thể soạn nháp nhắc nợ để người phụ trách xem và gửi."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Vì sao chỉ tính phiếu thu đã xác nhận?",
+    "a": "Vì phiếu thu chưa xác nhận có thể sai số tiền hoặc tiền chưa thực về. Xác nhận bởi người thứ hai giúp số đã thu khớp với sao kê."
+   },
+   {
+    "q": "Nên phân bổ tiền khách trả vào đợt nào trước?",
+    "a": "Thường phân bổ vào đợt đến hạn sớm nhất trước, trừ khi hợp đồng có thỏa thuận khác. Quy tắc phân bổ nên được cấu hình thống nhất."
+   },
+   {
+    "q": "Chốt thu tiền cuối tháng nên mất bao lâu?",
+    "a": "Mục tiêu hợp lý là ba ngày làm việc đầu tháng sau khi dữ liệu được ghi nhận hằng ngày trên hệ thống."
+   }
+  ]
+ },
+ "en": {
+  "slug": "guide-month-end-collection-close",
+  "title": "Guide: month-end collection close for real estate developers",
+  "description": "A seven-step month-end collection close: bank reconciliation, receipt confirmation, allocation, aging, late penalties, reminders and the management report.",
+  "category": "Guides",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "At the end of each month a developer’s finance team must answer a seemingly simple question: how much did we collect, from whom, for which instalment, and how much is outstanding? In practice it takes days, because money arrives in many accounts, transfer references are unclear, receipts await confirmation and sales and accounting numbers disagree."
+   },
+   {
+    "type": "p",
+    "text": "This guide sets out a seven-step close that works for developers with several projects and bank accounts. The goal: close within the first three working days of the next month, with numbers sales, accounting and management all agree on."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "close-steps",
+     "kind": "flow",
+     "title": "Seven steps of the month-end collection close",
+     "caption": "The steps run from cash on the bank statement to the management report; each has an owner.",
+     "alt": "Month-end collection close flow: reconcile statements, confirm receipts, allocate to instalments, review aging, penalties and reminders, report to management.",
+     "steps": [
+      {
+       "label": "Reconcile statements",
+       "detail": "Actual cash per account"
+      },
+      {
+       "label": "Confirm receipts",
+       "detail": "Second-person confirmation"
+      },
+      {
+       "label": "Allocate to instalments",
+       "detail": "Per payment schedule"
+      },
+      {
+       "label": "Aging, penalties, reminders",
+       "detail": "Per approved rules"
+      },
+      {
+       "label": "Management report",
+       "detail": "Collections vs plan"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Step 1: Reconcile bank statements and cash"
+   },
+   {
+    "type": "p",
+    "text": "Start from real money: download statements for every collection account of each entity and match them to receipts recorded in the month. Three kinds of difference:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Money received but no receipt: usually an unclear transfer reference. Find the customer and record the receipt.",
+     "Receipt recorded but no money: perhaps a payment order not yet executed, or an input error. Do not confirm until funds arrive.",
+     "Amount differences: bank fees, under- or over-payments."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Step 2: Confirm receipts with four eyes"
+   },
+   {
+    "type": "p",
+    "text": "The person recording a receipt and the person confirming it must differ. Only confirmed receipts count as collected on the contract and can be sent to the customer. At month end the pending list should be empty – or each open item should have a reason."
+   },
+   {
+    "type": "h2",
+    "text": "Step 3: Allocate to instalments"
+   },
+   {
+    "type": "p",
+    "text": "Allocate payments to the right instalment per the contract schedule: oldest first, or as agreed. Wrong allocation distorts aging and can lead to wrong penalties. Also check stage caps: the 2023 Law on Real Estate Business limits total collections before handover, so collected amounts must not exceed the relevant cap."
+   },
+   {
+    "type": "h2",
+    "text": "Step 4: Review aging"
+   },
+   {
+    "type": "p",
+    "text": "Build aging buckets – not yet due, 1–30, 31–60, 61–90 and over 90 days overdue – by project, agency and account owner. Compare with last month to see which bucket is growing. Review long-overdue items individually: temporary hardship, intent to terminate, or a dispute."
+   },
+   {
+    "type": "h2",
+    "text": "Step 5: Calculate late penalties"
+   },
+   {
+    "type": "p",
+    "text": "Apply penalties per contract terms and approved rules, not by hand. Waivers need a decision by an authorised person with the basis recorded. Penalties are tracked separately from instalment principal."
+   },
+   {
+    "type": "h2",
+    "text": "Step 6: Plan next month’s reminders"
+   },
+   {
+    "type": "p",
+    "text": "From the aging report, list customers due within 15 days, slightly overdue and long overdue. Use a channel and tone per group – brandname SMS or Zalo for schedule reminders, customer-service calls for overdue, formal letters for long overdue."
+   },
+   {
+    "type": "h2",
+    "text": "Step 7: Report to management"
+   },
+   {
+    "type": "p",
+    "text": "Keep the report short and consistent month to month:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Collections in the month versus plan, by project.",
+     "Amounts due, overdue and the on-time collection rate.",
+     "The five largest overdue customers or contracts and the action plan.",
+     "Expected collections for the next three months per schedule."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Suggested calendar: on the last day, close receipt entry for the month and download statements; on working day 1, reconcile, confirm receipts and allocate; on day 2, run aging, penalties and the reminder list; on day 3, send the management report and hold the collections meeting."
+   },
+   {
+    "type": "p",
+    "text": "The three-day calendar only holds if data is recorded daily, not in a month-end batch. If receipts are recorded and confirmed the day money arrives, month-end reconciliation is mostly a check of unusual items. If the month lives on paper or in personal files, three days will not be enough and reports will always lag reality. One more useful habit: after each close, note the causes of differences found so next month’s process improves."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports the close"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Receipts use four-eyes confirmation; only confirmed receipts count as collected on the contract.",
+     "Receivables by instalment, aging, late penalties per approved rules; reminders by brandname SMS and Zalo ZNS.",
+     "Cash and bank accounts by legal entity; versioned collection plans to compare actual with plan.",
+     "Excel exports are logged; the collections AI agent can draft reminders for the owner to review and send."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Why count only confirmed receipts?",
+    "a": "Unconfirmed receipts may have wrong amounts or funds not yet received. Second-person confirmation keeps collected amounts in line with the bank."
+   },
+   {
+    "q": "Which instalment should a payment go to first?",
+    "a": "Usually the earliest due, unless the contract says otherwise. Allocation rules should be configured consistently."
+   },
+   {
+    "q": "How long should the close take?",
+    "a": "A realistic target is the first three working days of the month, provided data is recorded daily in the system."
+   }
+  ]
+ }
+}

@@ -1,0 +1,414 @@
+{
+  "key": "marketing-campaign-cpl",
+  "published": "2026-11-14",
+  "topic": "real-estate-management",
+  "cover": "campaignDetail",
+  "modules": [
+    "marketing",
+    "crm",
+    "analytics"
+  ],
+  "related": [
+    "lead-management-sla",
+    "real-estate-crm-guide",
+    "sales-dashboard-metrics"
+  ],
+  "vi": {
+    "slug": "chien-dich-marketing-bat-dong-san-cpl",
+    "title": "Đo hiệu quả chiến dịch marketing bất động sản bằng CPL và CPA",
+    "description": "Cách đo hiệu quả chiến dịch marketing bất động sản: gắn lead với chiến dịch, ghi chi phí đúng, tính CPL, chi phí trên mỗi chuyển đổi và tránh các bẫy số liệu.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Ngân sách marketing cho một dự án bất động sản thường không nhỏ: quảng cáo trực tuyến, sự kiện mở bán, nhà mẫu, báo chí, chương trình cho đại lý. Nhưng khi được hỏi “kênh nào mang lại khách mua thật”, nhiều phòng marketing chỉ có số lượt hiển thị, số lượt nhấp và số lead do nền tảng quảng cáo báo cáo. Khoảng cách giữa lead và giao dịch nằm ở phòng kinh doanh, trong một hệ thống khác, hoặc không ở đâu cả."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách đo hiệu quả chiến dịch marketing bất động sản theo chi phí trên mỗi lead (CPL) và chi phí trên mỗi chuyển đổi (CPA), cùng những bẫy số liệu thường gặp."
+      },
+      {
+        "type": "h2",
+        "text": "Các chỉ số cơ bản"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cpl-metrics",
+          "kind": "matrix",
+          "title": "Các chỉ số hiệu quả chiến dịch",
+          "caption": "Công thức tham khảo; doanh nghiệp cần định nghĩa thống nhất “lead”, “đủ điều kiện” và “chuyển đổi” trước khi so sánh giữa các chiến dịch.",
+          "alt": "Bảng chỉ số chiến dịch: CPL bằng chi phí chia số lead không trùng; tỷ lệ đủ điều kiện; CPA bằng chi phí chia số chuyển đổi; phần trăm ngân sách đã dùng.",
+          "corner": "Chỉ số",
+          "columns": [
+            "Cách tính",
+            "Ý nghĩa"
+          ],
+          "rows": [
+            {
+              "label": "CPL",
+              "cells": [
+                "Chi phí chia số lead",
+                "Giá của mỗi liên hệ"
+              ]
+            },
+            {
+              "label": "Tỷ lệ đủ điều kiện",
+              "cells": [
+                "Lead đủ điều kiện chia lead",
+                "Chất lượng lead"
+              ]
+            },
+            {
+              "label": "CPA",
+              "cells": [
+                "Chi phí chia số chuyển đổi",
+                "Giá của mỗi kết quả"
+              ]
+            },
+            {
+              "label": "Tỷ lệ dùng ngân sách",
+              "cells": [
+                "Chi phí chia ngân sách",
+                "Tiến độ chi tiêu"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "CPL cho biết mỗi liên hệ tốn bao nhiêu tiền. Tuy nhiên CPL thấp chưa chắc là tốt: một chiến dịch có thể mang về rất nhiều lead rẻ nhưng hầu hết không liên lạc được hoặc không có khả năng tài chính. Vì vậy cần đặt CPL cạnh tỷ lệ đủ điều kiện và chi phí trên mỗi chuyển đổi. Chuyển đổi có thể được định nghĩa là lead chuyển thành khách hàng và cơ hội, hoặc xa hơn là giữ chỗ, đặt cọc, ký hợp đồng."
+      },
+      {
+        "type": "h2",
+        "text": "Ba điều kiện để đo đúng"
+      },
+      {
+        "type": "h3",
+        "text": "1. Mỗi lead gắn với một chiến dịch ngay khi tạo"
+      },
+      {
+        "type": "p",
+        "text": "Nếu lead không mang mã chiến dịch, không thể tính được CPL. Mã chiến dịch nên được gắn lúc tạo lead, dù lead đến từ biểu mẫu, tổng đài hay nhập tay, và không nên đổi sau đó. Quy tắc này còn gọi là ghi nhận theo điểm chạm đầu tiên: chiến dịch đưa khách đến lần đầu được ghi công. Nếu cho phép đổi tùy ý, nhân viên có thể chuyển lead sang chiến dịch khác để làm đẹp số liệu."
+      },
+      {
+        "type": "h3",
+        "text": "2. Chi phí được ghi theo chứng từ thực tế"
+      },
+      {
+        "type": "p",
+        "text": "Chi phí chiến dịch nên được ghi theo hóa đơn hoặc xác nhận của nhà cung cấp, không theo ước tính. Một dòng chi phí đã ghi không nên bị sửa hay xóa; nếu sai, hủy dòng đó với lý do và ghi dòng mới. Như vậy lịch sử chi phí minh bạch, kiểm tra được."
+      },
+      {
+        "type": "h3",
+        "text": "3. Lead được trừ trùng"
+      },
+      {
+        "type": "p",
+        "text": "Nếu một khách để lại thông tin ba lần, đó là một lead chứ không phải ba. Không trừ trùng thì CPL bị kéo xuống giả tạo, còn tỷ lệ chuyển đổi bị kéo xuống thấp."
+      },
+      {
+        "type": "h2",
+        "text": "Vòng đời một chiến dịch"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "campaign-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời chiến dịch marketing",
+          "caption": "Chiến dịch có trạng thái rõ ràng; kênh và ngày bắt đầu nên được khóa khi chiến dịch đã chạy để số liệu so sánh được.",
+          "alt": "Lưu đồ năm bước: nháp, đang chạy, tạm dừng hoặc chạy tiếp, kết thúc, đánh giá CPL và CPA.",
+          "steps": [
+            {
+              "label": "Nháp",
+              "detail": "Kênh, dự án, ngân sách"
+            },
+            {
+              "label": "Đang chạy",
+              "detail": "Gắn lead, ghi chi phí"
+            },
+            {
+              "label": "Tạm dừng",
+              "detail": "Có thể chạy lại"
+            },
+            {
+              "label": "Kết thúc",
+              "detail": "Lead muộn vẫn gắn được"
+            },
+            {
+              "label": "Đánh giá",
+              "detail": "CPL, CPA, lý do mất"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Khi chiến dịch còn ở trạng thái nháp, marketing có thể sửa kênh, ngày bắt đầu, ngân sách kế hoạch. Khi đã chạy, các thông tin định danh nên được khóa. Lead đến muộn sau khi chiến dịch kết thúc, ví dụ khách gọi lại theo tờ rơi cũ, vẫn nên được gắn vào chiến dịch đó."
+      },
+      {
+        "type": "p",
+        "text": "Ngân sách kế hoạch là công cụ theo dõi: tỷ lệ chi tiêu so với kế hoạch giúp phát hiện chiến dịch chi vượt. Doanh nghiệp có thể chọn chỉ theo dõi hoặc gắn với quy trình phê duyệt chi phí, tùy cách quản trị."
+      },
+      {
+        "type": "h2",
+        "text": "Phối hợp giữa marketing và kinh doanh"
+      },
+      {
+        "type": "p",
+        "text": "CPA chỉ tính được khi phòng kinh doanh cập nhật trạng thái lead đúng và kịp thời. Nếu nhân viên không chuyển đổi lead trong hệ thống mà chốt khách qua tin nhắn rồi nhập giao dịch trực tiếp, chiến dịch sẽ không được ghi công. Vì vậy, quy trình cần thống nhất: mọi khách mới đi qua lead, lead chuyển đổi thành khách hàng và cơ hội, giao dịch tạo từ cơ hội. Marketing cũng cần nhìn thấy lý do mất theo chiến dịch để điều chỉnh thông điệp và nhắm chọn đối tượng."
+      },
+      {
+        "type": "p",
+        "text": "Một buổi họp đánh giá chiến dịch hằng tuần giữa marketing và kinh doanh, dùng chung một báo cáo phễu, thường hiệu quả hơn việc mỗi bên giữ một bộ số liệu riêng rồi tranh luận về con số nào đúng."
+      },
+      {
+        "type": "h2",
+        "text": "Các bẫy số liệu thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "So sánh CPL giữa các kênh có định nghĩa lead khác nhau, ví dụ một kênh tính cả lượt nhắn tin, kênh kia chỉ tính số điện thoại hợp lệ.",
+          "Chỉ nhìn số lead do nền tảng quảng cáo báo cáo mà không đối chiếu với lead thực sự vào hệ thống.",
+          "Đánh giá chiến dịch quá sớm, khi các lead chưa có đủ thời gian chuyển đổi trong chu kỳ mua dài.",
+          "Bỏ qua lý do mất: một kênh có CPA cao vì lead sai phân khúc khác với một kênh có CPA cao vì nhân viên phản hồi chậm.",
+          "Gộp chi phí sự kiện mở bán vào một chiến dịch duy nhất trong khi lead đến từ nhiều nguồn."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ minh họa"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: chiến dịch A trên mạng xã hội có chi phí đã ghi nhận 200 triệu đồng và 800 lead không trùng, CPL 250 nghìn đồng; 120 lead đủ điều kiện và 10 khách chuyển đổi, CPA 20 triệu đồng. Chiến dịch B qua sự kiện có chi phí 150 triệu đồng và 150 lead, CPL 1 triệu đồng, nhưng 60 lead đủ điều kiện và 12 khách chuyển đổi, CPA 12,5 triệu đồng. Nhìn CPL thì A tốt hơn, nhìn CPA thì B hiệu quả hơn. Quyết định phân bổ ngân sách nên dựa vào cả hai, cùng với lý do mất của từng chiến dịch."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ đo hiệu quả chiến dịch ra sao"
+      },
+      {
+        "type": "p",
+        "text": "LandCore quản lý chiến dịch theo pháp nhân, tùy chọn gắn một dự án, với trạng thái nháp, đang chạy, tạm dừng, kết thúc, hủy; kênh và ngày bắt đầu khóa sau khi rời trạng thái nháp, mã chiến dịch và mã UTM là duy nhất. Lead chọn chiến dịch khi tạo và không đổi sau đó. Chi phí ghi theo hóa đơn hoặc xác nhận nhà cung cấp, không sửa xóa mà chỉ hủy có lý do. Màn hình chiến dịch tính chi phí trên lead, trên chuyển đổi, tỷ lệ chuyển đổi và phần trăm ngân sách; Report Studio có tập dữ liệu phễu marketing theo chiến dịch và kênh. Ngân sách kế hoạch hiện dùng để theo dõi, không chặn chi."
+      }
+    ],
+    "faq": [
+      {
+        "q": "CPL bao nhiêu là tốt cho dự án bất động sản?",
+        "a": "Không có con số chung; CPL phụ thuộc phân khúc, kênh và thời điểm. Nên so sánh trong cùng dự án và luôn đặt cạnh tỷ lệ đủ điều kiện và CPA."
+      },
+      {
+        "q": "Vì sao không nên đổi chiến dịch của lead sau khi tạo?",
+        "a": "Đổi tùy ý làm số liệu mất tin cậy; ghi nhận theo điểm chạm đầu tiên giúp so sánh nhất quán giữa các chiến dịch."
+      },
+      {
+        "q": "Có nên tính CPA theo hợp đồng ký thay vì theo chuyển đổi lead?",
+        "a": "Có thể dùng cả hai mức; CPA theo hợp đồng sát với doanh thu hơn nhưng cần chờ lâu hơn do chu kỳ mua dài."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-marketing-campaign-cpl-cpa",
+    "title": "Measuring Real Estate Marketing Campaigns with CPL and CPA",
+    "description": "How to measure real estate marketing campaigns: link leads to campaigns, record real costs, calculate cost per lead and per conversion, and avoid data traps.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Marketing budgets for a real estate project are rarely small: online ads, launch events, show units, press and agency programmes. Yet asked \"which channel brings real buyers?\", many marketing teams have only impressions, clicks and lead counts from ad platforms. The gap between lead and deal sits with sales, in another system, or nowhere."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to measure real estate campaigns by cost per lead (CPL) and cost per acquisition or conversion (CPA), and the common data traps."
+      },
+      {
+        "type": "h2",
+        "text": "Core metrics"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cpl-metrics",
+          "kind": "matrix",
+          "title": "Campaign performance metrics",
+          "caption": "Reference formulas; define lead, qualified and conversion consistently before comparing campaigns.",
+          "alt": "Table of campaign metrics: CPL equals cost divided by unique leads; qualification rate; CPA equals cost divided by conversions; budget used percentage.",
+          "corner": "Metric",
+          "columns": [
+            "Formula",
+            "Meaning"
+          ],
+          "rows": [
+            {
+              "label": "CPL",
+              "cells": [
+                "Cost divided by leads",
+                "Price of each contact"
+              ]
+            },
+            {
+              "label": "Qualification rate",
+              "cells": [
+                "Qualified divided by leads",
+                "Lead quality"
+              ]
+            },
+            {
+              "label": "CPA",
+              "cells": [
+                "Cost divided by conversions",
+                "Price of each result"
+              ]
+            },
+            {
+              "label": "Budget used",
+              "cells": [
+                "Cost divided by budget",
+                "Spending progress"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "CPL shows what each contact costs. But a low CPL is not necessarily good: a campaign may bring many cheap leads that are unreachable or cannot afford the product. Set CPL beside the qualification rate and cost per conversion. A conversion might be a lead becoming a customer and opportunity, or further down, a hold, deposit or signed contract."
+      },
+      {
+        "type": "h2",
+        "text": "Three conditions for accurate measurement"
+      },
+      {
+        "type": "h3",
+        "text": "1. Every lead is linked to a campaign at creation"
+      },
+      {
+        "type": "p",
+        "text": "Without a campaign code, CPL cannot be calculated. Link the campaign when the lead is created, whether it comes from a form, the hotline or manual entry, and do not change it afterwards. This is first-touch attribution: the campaign that first brought the buyer gets the credit. If changes are allowed freely, staff can move leads between campaigns to flatter the numbers."
+      },
+      {
+        "type": "h3",
+        "text": "2. Costs are recorded from real documents"
+      },
+      {
+        "type": "p",
+        "text": "Campaign costs should be recorded from invoices or supplier confirmations, not estimates. A recorded cost line should not be edited or deleted; if wrong, cancel it with a reason and record a new one. The cost history stays transparent and auditable."
+      },
+      {
+        "type": "h3",
+        "text": "3. Leads are de-duplicated"
+      },
+      {
+        "type": "p",
+        "text": "If a buyer leaves details three times, that is one lead, not three. Without de-duplication, CPL is artificially low and conversion rates drop."
+      },
+      {
+        "type": "h2",
+        "text": "The campaign lifecycle"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "campaign-lifecycle",
+          "kind": "flow",
+          "title": "The marketing campaign lifecycle",
+          "caption": "Campaigns have clear statuses; channel and start date should lock once running so the numbers stay comparable.",
+          "alt": "Five-step flow: draft, active, paused or resumed, ended, evaluate CPL and CPA.",
+          "steps": [
+            {
+              "label": "Draft",
+              "detail": "Channel, project, budget"
+            },
+            {
+              "label": "Active",
+              "detail": "Link leads, record costs"
+            },
+            {
+              "label": "Paused",
+              "detail": "Can resume"
+            },
+            {
+              "label": "Ended",
+              "detail": "Late leads still link"
+            },
+            {
+              "label": "Evaluate",
+              "detail": "CPL, CPA, lost reasons"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "While a campaign is a draft, marketing can change its channel, start date and planned budget. Once running, identifying details should lock. Late leads after the campaign ends, for example a buyer calling from an old flyer, should still link to it."
+      },
+      {
+        "type": "p",
+        "text": "The planned budget is a tracking tool: spend against plan flags overspending campaigns. Businesses can choose to track only or tie it to a cost approval process, depending on their governance."
+      },
+      {
+        "type": "h2",
+        "text": "Marketing and sales working together"
+      },
+      {
+        "type": "p",
+        "text": "CPA can only be calculated if sales updates lead statuses correctly and on time. If salespeople close buyers over chat and enter transactions directly without converting the lead, the campaign gets no credit. The process must be consistent: every new buyer enters as a lead, the lead converts to a customer and opportunity, and transactions are created from the opportunity. Marketing also needs lost reasons by campaign to adjust messaging and targeting."
+      },
+      {
+        "type": "p",
+        "text": "A weekly campaign review between marketing and sales, using one shared funnel report, is usually more productive than each side keeping its own numbers and arguing over which is right."
+      },
+      {
+        "type": "h2",
+        "text": "Common data traps"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Comparing CPL across channels with different lead definitions, for example one counting chat messages and another only valid phone numbers.",
+          "Relying on ad platform lead counts without reconciling them with leads actually in the system.",
+          "Judging a campaign too early, before leads have had time to convert in a long buying cycle.",
+          "Ignoring lost reasons: a high CPA from the wrong segment is different from a high CPA caused by slow follow-up.",
+          "Lumping all launch event costs into one campaign when leads come from many sources."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Worked example"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: campaign A on social media has 200 million dong of recorded cost and 800 unique leads, a CPL of 250 thousand dong; 120 leads qualify and 10 convert, a CPA of 20 million dong. Campaign B, an event, costs 150 million dong with 150 leads, a CPL of 1 million dong, but 60 qualify and 12 convert, a CPA of 12.5 million dong. On CPL, A looks better; on CPA, B is more efficient. Budget decisions should consider both, plus each campaign's lost reasons."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports campaign measurement"
+      },
+      {
+        "type": "p",
+        "text": "LandCore manages campaigns per legal entity, optionally tied to one project, with draft, active, paused, ended and cancelled statuses; channel and start date lock after draft, and campaign and UTM codes are unique. Leads pick a campaign at creation and it cannot change afterwards. Costs are recorded from invoices or supplier confirmations and are never edited or deleted, only cancelled with a reason. The campaign screen calculates cost per lead, cost per conversion, conversion rate and budget percentage; Report Studio includes a marketing funnel dataset by campaign and channel. The planned budget is currently for tracking and does not block spending."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a good CPL for a real estate project?",
+        "a": "There is no universal figure; it depends on segment, channel and timing. Compare within the same project and always alongside qualification rate and CPA."
+      },
+      {
+        "q": "Why not change a lead's campaign after creation?",
+        "a": "Free changes make the data unreliable; first-touch attribution keeps comparisons between campaigns consistent."
+      },
+      {
+        "q": "Should CPA be measured on signed contracts instead of lead conversions?",
+        "a": "You can use both levels; contract-based CPA is closer to revenue but takes longer because of the long buying cycle."
+      }
+    ]
+  }
+}

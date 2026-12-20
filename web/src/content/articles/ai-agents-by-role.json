@@ -1,0 +1,348 @@
+{
+ "key": "ai-agents-by-role",
+ "published": "2026-11-25",
+ "topic": "ai-in-real-estate",
+ "cover": "aiAdmin",
+ "modules": [
+  "administration",
+  "analytics",
+  "crm"
+ ],
+ "related": [
+  "ai-business-assistant-real-estate",
+  "role-based-access-real-estate",
+  "ai-reporting-grounded-numbers"
+ ],
+ "vi": {
+  "slug": "tac-tu-ai-theo-vai-tro-bat-dong-san",
+  "title": "Tác tử AI theo vai trò: mỗi phòng ban một trợ lý chuyên trách",
+  "description": "Thay vì một chatbot biết mọi thứ, doanh nghiệp bất động sản nên dùng tác tử AI theo vai trò: kinh doanh, thu tiền, pháp lý, CFO, mỗi tác tử một bộ công cụ riêng.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Khi nghĩ về AI trong doanh nghiệp, nhiều người hình dung một trợ lý duy nhất có thể trả lời mọi câu hỏi. Nghe tiện lợi, nhưng với doanh nghiệp bất động sản, mô hình này có ba vấn đề: một trợ lý truy cập mọi dữ liệu là rủi ro phân quyền; hướng dẫn hệ thống quá dài khiến chất lượng trả lời giảm; và khó kiểm thử vì phạm vi quá rộng."
+   },
+   {
+    "type": "p",
+    "text": "Cách thiết kế thực tế hơn là chia AI thành nhiều tác tử theo vai trò – mỗi tác tử phục vụ một nhóm công việc, chỉ có công cụ dữ liệu của nhóm đó và được kiểm thử riêng. Bài viết này giải thích mô hình tác tử theo vai trò, cách định tuyến câu hỏi và những giới hạn cần giữ."
+   },
+   {
+    "type": "h2",
+    "text": "Tác tử theo vai trò là gì"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi tác tử là một cấu hình AI gồm: hướng dẫn hệ thống mô tả vai trò và phong cách trả lời, danh sách công cụ đọc dữ liệu được phép dùng, và bộ ca kiểm thử riêng. Ví dụ trong một doanh nghiệp phát triển bất động sản:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Điều hành: KPI tổng hợp, so với kế hoạch, điểm bất thường.",
+     "Kinh doanh: giao dịch, quỹ hàng, đại lý, hoa hồng.",
+     "Khách hàng và chăm sóc khách hàng: hồ sơ khách, yêu cầu hỗ trợ, soạn nháp phản hồi.",
+     "Thu tiền và kế toán: công nợ theo đợt, tuổi nợ, phiếu thu, soạn nháp nhắc nợ.",
+     "Pháp lý và dự án: hồ sơ pháp lý, thửa đất, sàn pháp lý, tiến độ.",
+     "Đầu tư và CFO: phân tích hiệu quả đầu tư, dòng tiền, ngân sách."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "agent-routing",
+     "kind": "tree",
+     "title": "Định tuyến câu hỏi tới tác tử theo vai trò",
+     "caption": "Bộ định tuyến dựa trên quy tắc chọn tác tử phù hợp; mỗi tác tử chỉ gọi công cụ của mình, theo quyền của người hỏi.",
+     "alt": "Sơ đồ định tuyến câu hỏi: câu hỏi đi qua bộ định tuyến theo quy tắc tới tác tử điều hành, kinh doanh, thu tiền hoặc pháp lý; mỗi tác tử dùng công cụ đọc dữ liệu riêng.",
+     "root": "Bộ định tuyến",
+     "children": [
+      {
+       "label": "Điều hành",
+       "children": [
+        "KPI, so với kế hoạch"
+       ]
+      },
+      {
+       "label": "Kinh doanh",
+       "children": [
+        "Giao dịch, quỹ hàng, đại lý"
+       ]
+      },
+      {
+       "label": "Thu tiền",
+       "children": [
+        "Công nợ, phiếu thu, nhắc nợ"
+       ]
+      },
+      {
+       "label": "Pháp lý",
+       "children": [
+        "Hồ sơ, thửa đất, sàn pháp lý"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Định tuyến: câu hỏi nào đi tới tác tử nào"
+   },
+   {
+    "type": "p",
+    "text": "Có hai cách định tuyến. Cách thứ nhất dùng chính mô hình ngôn ngữ để phân loại câu hỏi – linh hoạt nhưng tốn chi phí và khó dự đoán. Cách thứ hai dùng quy tắc trước: từ khóa, màn hình người dùng đang mở, vai trò người hỏi. Với phần lớn câu hỏi trong doanh nghiệp, quy tắc là đủ, nhanh và không tốn chi phí gọi mô hình. Khi người dùng bấm nút hỏi nhanh trên màn hình hợp đồng, câu hỏi đi thẳng tới tác tử hợp đồng hoặc thu tiền."
+   },
+   {
+    "type": "h2",
+    "text": "Vì sao tách tác tử giúp an toàn hơn"
+   },
+   {
+    "type": "h3",
+    "text": "Giới hạn công cụ trong mã"
+   },
+   {
+    "type": "p",
+    "text": "Tác tử kinh doanh không có công cụ đọc phân tích đầu tư; tác tử chăm sóc khách hàng không có công cụ đọc bảng lương. Giới hạn này được thực thi trong mã nguồn, không chỉ trong hướng dẫn hệ thống – vì hướng dẫn có thể bị vượt qua bằng câu hỏi khéo léo."
+   },
+   {
+    "type": "h3",
+    "text": "Quyền của người hỏi vẫn áp dụng"
+   },
+   {
+    "type": "p",
+    "text": "Ngay cả khi tác tử có công cụ, công cụ chỉ trả về dữ liệu người hỏi được xem. Trưởng nhóm kinh doanh hỏi tác tử kinh doanh chỉ thấy giao dịch của nhóm mình."
+   },
+   {
+    "type": "h3",
+    "text": "Kiểm thử theo từng tác tử"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi tác tử có bộ ca kiểm thử riêng: định tuyến đúng, từ chối dữ liệu ngoài phạm vi, số liệu khớp, từ chối yêu cầu ghi dữ liệu. Khi sửa hướng dẫn của một tác tử, chỉ cần chạy lại bộ kiểm thử liên quan và so sánh kết quả."
+   },
+   {
+    "type": "h3",
+    "text": "Chi phí minh bạch"
+   },
+   {
+    "type": "p",
+    "text": "Theo dõi chi phí theo tác tử, người dùng và pháp nhân giúp ban điều hành biết AI đang được dùng ở đâu và có đáng tiền không."
+   },
+   {
+    "type": "h2",
+    "text": "Những giới hạn nên giữ"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tác tử chỉ đọc và gợi ý; không có công cụ ghi dữ liệu.",
+     "Tác tử không tự phối hợp với nhau để thực hiện chuỗi hành động; câu hỏi liên phòng ban được trả lời bởi tác tử điều hành ở mức tổng hợp.",
+     "Tác tử không đọc nội dung tài liệu tùy ý; chỉ đọc dữ liệu có cấu trúc qua công cụ.",
+     "Lịch sử hội thoại chỉ người hỏi xem được."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Triển khai theo từng tác tử"
+   },
+   {
+    "type": "p",
+    "text": "Không cần bật mọi tác tử cùng lúc. Bắt đầu với tác tử điều hành cho ban lãnh đạo và một tác tử nghiệp vụ có nhiều câu hỏi lặp lại – thường là thu tiền hoặc kinh doanh. Sau vài tuần, xem nhật ký: câu hỏi nào được hỏi nhiều, câu nào bị định tuyến sai, câu nào AI từ chối. Từ đó điều chỉnh quy tắc định tuyến và hướng dẫn, rồi mới mở thêm tác tử cho bộ phận khác. Mỗi tác tử nên có một người phụ trách nghiệp vụ – trưởng bộ phận tương ứng – chịu trách nhiệm xem lại chất lượng câu trả lời định kỳ và đề xuất bổ sung ca kiểm thử khi phát hiện câu trả lời chưa tốt."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore triển khai tác tử AI theo vai trò ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "12 tác tử theo vai trò: Điều hành, Đầu tư, Pháp lý, Dự án, Sản phẩm, Khách hàng, Kinh doanh, Hợp đồng, Thu tiền, CFO, Kế toán, Chăm sóc khách hàng.",
+     "Bộ định tuyến dựa trên quy tắc, không tốn chi phí mô hình; mỗi tác tử chỉ dùng công cụ đọc của mình, chạy theo quyền người hỏi.",
+     "Kiểm tra nguồn gốc con số, bộ đánh giá có phiên bản; màn hình quản trị AI với phiên bản prompt và chi phí theo tác tử, người dùng, pháp nhân.",
+     "AI tắt mặc định, bật khi chính sách dữ liệu được duyệt và có ngân sách tháng; chưa có phối hợp đa tác tử hay đọc nội dung tài liệu."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Vì sao không dùng một chatbot duy nhất cho cả doanh nghiệp?",
+    "a": "Một trợ lý truy cập mọi dữ liệu khó kiểm soát quyền, khó kiểm thử và chất lượng giảm khi hướng dẫn quá dài. Tác tử theo vai trò giới hạn phạm vi và dễ kiểm thử hơn."
+   },
+   {
+    "q": "Định tuyến theo quy tắc có đủ không?",
+    "a": "Với phần lớn câu hỏi trong doanh nghiệp, quy tắc dựa trên từ khóa, màn hình và vai trò là đủ, nhanh và không tốn chi phí gọi mô hình."
+   },
+   {
+    "q": "Tác tử AI có thể tự thực hiện thao tác không?",
+    "a": "Không nên. Tác tử chỉ đọc dữ liệu và gợi ý; thao tác nghiệp vụ do con người thực hiện trên hệ thống."
+   }
+  ]
+ },
+ "en": {
+  "slug": "ai-agents-by-role-real-estate",
+  "title": "Role-based AI agents: a dedicated assistant for each department",
+  "description": "Instead of one chatbot that knows everything, real estate firms should use role-based AI agents – sales, collections, legal, CFO – each with only its own tools.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "When people picture AI in a company, they often imagine a single assistant that answers everything. Convenient, but for a real estate company it has three problems: one assistant reaching all data is a permissions risk; very long system instructions degrade answers; and the scope is too wide to test."
+   },
+   {
+    "type": "p",
+    "text": "A more practical design splits AI into role-based agents – each serves one group of work, has only that group’s data tools and is tested separately. This article explains the model, how questions are routed and which limits to keep."
+   },
+   {
+    "type": "h2",
+    "text": "What a role-based agent is"
+   },
+   {
+    "type": "p",
+    "text": "Each agent is an AI configuration: system instructions describing the role and answer style, a list of permitted read tools and its own test cases. In a developer, for example:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Executive: consolidated KPIs, versus plan, anomalies.",
+     "Sales: transactions, inventory, agencies, commissions.",
+     "Customer and customer service: profiles, support requests, reply drafts.",
+     "Collections and accounting: receivables by instalment, aging, receipts, reminder drafts.",
+     "Legal and projects: legal files, parcels, the sales gate, progress.",
+     "Investment and CFO: investment analysis, cash flow, budgets."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "agent-routing",
+     "kind": "tree",
+     "title": "Routing questions to role-based agents",
+     "caption": "A rule-based router picks the right agent; each agent calls only its own tools, under the asker’s permissions.",
+     "alt": "Question routing diagram: questions pass a rule-based router to the executive, sales, collections or legal agent; each agent uses its own read tools.",
+     "root": "Router",
+     "children": [
+      {
+       "label": "Executive",
+       "children": [
+        "KPIs, versus plan"
+       ]
+      },
+      {
+       "label": "Sales",
+       "children": [
+        "Deals, inventory, agencies"
+       ]
+      },
+      {
+       "label": "Collections",
+       "children": [
+        "Receivables, receipts"
+       ]
+      },
+      {
+       "label": "Legal",
+       "children": [
+        "Files, parcels, sales gate"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Routing: which question goes where"
+   },
+   {
+    "type": "p",
+    "text": "There are two approaches. One uses the language model itself to classify questions – flexible but costly and less predictable. The other uses rules first: keywords, the screen the user is on, the asker’s role. For most business questions rules are enough, fast and free of model cost. When a user clicks a quick-ask button on a contract screen, the question goes straight to the contracts or collections agent."
+   },
+   {
+    "type": "h2",
+    "text": "Why separate agents are safer"
+   },
+   {
+    "type": "h3",
+    "text": "Tool limits enforced in code"
+   },
+   {
+    "type": "p",
+    "text": "The sales agent has no tool for investment analysis; the customer service agent has no tool for payroll. These limits are enforced in code, not just in instructions – because instructions can be talked around."
+   },
+   {
+    "type": "h3",
+    "text": "The asker’s permissions still apply"
+   },
+   {
+    "type": "p",
+    "text": "Even with a tool, the agent sees only what the asker may see. A sales team lead asking the sales agent sees only their team’s deals."
+   },
+   {
+    "type": "h3",
+    "text": "Testing per agent"
+   },
+   {
+    "type": "p",
+    "text": "Each agent has its own test cases: correct routing, refusing out-of-scope data, matching numbers, refusing write requests. When one agent’s instructions change, rerun the relevant tests and compare."
+   },
+   {
+    "type": "h3",
+    "text": "Transparent cost"
+   },
+   {
+    "type": "p",
+    "text": "Tracking cost by agent, user and legal entity shows management where AI is used and whether it is worth it."
+   },
+   {
+    "type": "h2",
+    "text": "Limits to keep"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Agents read and suggest; they have no write tools.",
+     "Agents do not orchestrate each other into chains of actions; cross-department questions are answered by the executive agent at summary level.",
+     "Agents do not read arbitrary document content; they read structured data through tools.",
+     "Chat history is visible only to the asker."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Rolling out agent by agent"
+   },
+   {
+    "type": "p",
+    "text": "There is no need to enable every agent at once. Start with the executive agent for leadership and one operational agent with many repetitive questions – often collections or sales. After a few weeks review the logs: what is asked most, what was misrouted, what AI refused. Adjust routing rules and instructions, then add agents for other departments. Each agent should have a business owner – the head of the matching department – who reviews answer quality regularly and proposes new test cases whenever a poor answer is found."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore implements role-based agents"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "12 role-based agents: Executive, Investment, Legal, Projects, Product, Customer, Sales, Contracts, Collections, CFO, Accounting and Customer Service.",
+     "A rule-first router with no model cost; each agent uses only its own read tools, under the asker’s permissions.",
+     "Number-origin checks and a versioned evaluation suite; an AI admin screen with prompt versions and cost by agent, user and legal entity.",
+     "AI is off by default until a data policy is approved and a monthly budget set; there is no multi-agent orchestration or document-content reading yet."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Why not one chatbot for the whole company?",
+    "a": "One assistant with access to all data is hard to control and test, and quality drops with very long instructions. Role-based agents limit scope and are easier to test."
+   },
+   {
+    "q": "Is rule-based routing enough?",
+    "a": "For most business questions, rules based on keywords, screen and role are sufficient, fast and free of model cost."
+   },
+   {
+    "q": "Can AI agents perform actions themselves?",
+    "a": "They should not. Agents read data and suggest; people perform business actions in the system."
+   }
+  ]
+ }
+}

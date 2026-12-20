@@ -1,0 +1,416 @@
+{
+  "key": "land-parcel-management",
+  "published": "2026-11-29",
+  "topic": "real-estate-management",
+  "cover": "parcels",
+  "modules": [
+    "investment",
+    "legal",
+    "projects"
+  ],
+  "related": [
+    "land-bank-legal-tracking",
+    "land-law-2024-developers",
+    "investment-feasibility-npv-irr"
+  ],
+  "vi": {
+    "slug": "quan-ly-so-thua-dat-chu-dau-tu",
+    "title": "Quản lý sổ thửa đất cho chủ đầu tư: dữ liệu, xác minh, tranh chấp",
+    "description": "Cách chủ đầu tư xây dựng sổ thửa đất tập trung: vị trí theo đơn vị hành chính mới, diện tích, mục đích, thời hạn, giấy chứng nhận, xác minh và tranh chấp.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Quỹ đất là tài sản lớn nhất và cũng là nguồn rủi ro lớn nhất của doanh nghiệp phát triển bất động sản. Một doanh nghiệp có thể đang nắm hàng chục, hàng trăm thửa đất ở nhiều tỉnh, ở nhiều giai đoạn khác nhau: đang đàm phán nhận chuyển nhượng, đã có giấy chứng nhận, đang làm thủ tục chuyển mục đích, đã gắn vào dự án. Thông tin về các thửa này thường nằm rải rác trong hồ sơ giấy của phòng pháp chế, các bảng tính của phòng đầu tư và trí nhớ của một vài người phụ trách lâu năm."
+      },
+      {
+        "type": "p",
+        "text": "Khi lãnh đạo hỏi “chúng ta đang có bao nhiêu héc-ta đất ở tỉnh X, thửa nào đã có giấy chứng nhận, thửa nào đang tranh chấp”, câu trả lời thường mất vài ngày. Bài viết này trình bày cách xây dựng sổ thửa đất tập trung, đáng tin cậy, làm nền cho quyết định đầu tư."
+      },
+      {
+        "type": "h2",
+        "text": "Sổ thửa đất cần những thông tin gì?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "parcel-data",
+          "kind": "matrix",
+          "title": "Thông tin cốt lõi của một thửa đất trong sổ",
+          "caption": "Ví dụ nhóm thông tin; doanh nghiệp có thể mở rộng theo nhu cầu, nhưng dữ liệu pháp lý cần có tài liệu gốc đi kèm.",
+          "alt": "Bảng nhóm thông tin thửa đất: vị trí, đặc điểm, pháp lý và liên kết, với ví dụ trường dữ liệu và nguồn tài liệu.",
+          "corner": "Nhóm",
+          "columns": [
+            "Ví dụ trường",
+            "Nguồn đối chiếu"
+          ],
+          "rows": [
+            {
+              "label": "Vị trí",
+              "cells": [
+                "Tỉnh, xã, tờ, thửa",
+                "Giấy chứng nhận"
+              ]
+            },
+            {
+              "label": "Đặc điểm",
+              "cells": [
+                "Diện tích, mục đích",
+                "Giấy chứng nhận"
+              ]
+            },
+            {
+              "label": "Pháp lý",
+              "cells": [
+                "Thời hạn, số giấy chứng nhận",
+                "Bản scan giấy tờ"
+              ]
+            },
+            {
+              "label": "Liên kết",
+              "cells": [
+                "Pháp nhân, dự án",
+                "Quyết định nội bộ"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Vị trí theo đơn vị hành chính hiện hành"
+      },
+      {
+        "type": "p",
+        "text": "Từ ngày 01/7/2025, Việt Nam tổ chức chính quyền địa phương hai cấp với 34 tỉnh, thành phố; cấp huyện không còn. Sổ thửa đất nên ghi vị trí theo tỉnh và xã, phường mới, đồng thời giữ lại tên cũ trên giấy tờ đã cấp để đối chiếu. Dùng danh mục đơn vị hành chính chuẩn thay vì gõ tên tự do giúp lọc, tổng hợp theo địa bàn chính xác và tránh mỗi người viết một kiểu."
+      },
+      {
+        "type": "h3",
+        "text": "Diện tích, mục đích và thời hạn"
+      },
+      {
+        "type": "p",
+        "text": "Diện tích, mục đích sử dụng và thời hạn sử dụng là ba thông tin quyết định giá trị và khả năng phát triển của thửa đất. Mã mục đích sử dụng nên do doanh nghiệp nhập theo giấy tờ, không suy đoán. Thời hạn sử dụng cần được theo dõi để biết thửa nào sắp hết hạn."
+      },
+      {
+        "type": "h3",
+        "text": "Giấy chứng nhận và tài liệu gốc"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi thửa đã có giấy chứng nhận cần lưu số giấy chứng nhận và bản scan. Dữ liệu trong sổ phải truy ngược được về tài liệu gốc; nếu không, sổ chỉ là một bảng tính khác."
+      },
+      {
+        "type": "h2",
+        "text": "Xác minh hai người"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "parcel-verify",
+          "kind": "flow",
+          "title": "Quy trình nhập và xác minh thửa đất",
+          "caption": "Sửa dữ liệu pháp lý của thửa đã xác minh sẽ đưa thửa về trạng thái chưa xác minh để kiểm tra lại.",
+          "alt": "Lưu đồ năm bước: nhập thửa và tải giấy chứng nhận, người khác đối chiếu, xác minh, theo dõi và gắn dự án, sửa dữ liệu pháp lý thì về chưa xác minh.",
+          "steps": [
+            {
+              "label": "Nhập thửa",
+              "detail": "Vị trí, diện tích, mục đích"
+            },
+            {
+              "label": "Tải giấy chứng nhận",
+              "detail": "Bản scan bắt buộc"
+            },
+            {
+              "label": "Đối chiếu",
+              "detail": "Người khác người nhập"
+            },
+            {
+              "label": "Xác minh",
+              "detail": "Thửa đáng tin cậy"
+            },
+            {
+              "label": "Sửa pháp lý",
+              "detail": "Về chưa xác minh"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "Dữ liệu đất đai sai có thể dẫn đến quyết định đầu tư sai với giá trị rất lớn. Vì vậy, thửa đất nên được nhập bởi một người và xác minh bởi một người khác, sau khi đối chiếu với giấy chứng nhận gốc. Chỉ thửa đã xác minh mới được coi là dữ liệu tin cậy trong báo cáo."
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc quan trọng: nếu ai đó sửa dữ liệu pháp lý của một thửa đã xác minh, như diện tích, mục đích hay số giấy chứng nhận, thửa phải quay về trạng thái chưa xác minh. Nếu không, một thay đổi nhỏ có thể làm sai lệch dữ liệu mà không ai kiểm tra lại."
+      },
+      {
+        "type": "h2",
+        "text": "Tranh chấp và rủi ro"
+      },
+      {
+        "type": "p",
+        "text": "Thửa đất có thể vướng tranh chấp ranh giới, tranh chấp với người sử dụng đất cũ, hoặc vướng quy hoạch. Sổ thửa đất cần cho phép đánh dấu tranh chấp kèm lý do, để thửa đó được hiển thị nổi bật trong mọi báo cáo và phương án đầu tư liên quan. Đánh dấu tranh chấp không phải là kết luận pháp lý; đó là cảnh báo để người ra quyết định biết và yêu cầu pháp chế đánh giá."
+      },
+      {
+        "type": "p",
+        "text": "Hệ thống, kể cả các công cụ AI, không nên tự kết luận thửa đất “sạch” hay “đủ điều kiện”. Kết luận pháp lý thuộc về pháp chế và cơ quan có thẩm quyền."
+      },
+      {
+        "type": "h2",
+        "text": "Liên kết với dự án và phương án đầu tư"
+      },
+      {
+        "type": "p",
+        "text": "Thửa đất là đầu vào của phương án đầu tư. Khi lập phương án, phòng đầu tư chọn các thửa liên quan; hội đồng đầu tư cần thấy ngay thửa nào đã xác minh, thửa nào chưa, thửa nào đang tranh chấp. Khi phương án được duyệt và dự án hình thành, các thửa được gắn vào dự án cùng pháp nhân. Nhờ đó, từ một dự án có thể truy ngược về quỹ đất, và từ một thửa đất biết nó đang phục vụ dự án nào."
+      },
+      {
+        "type": "p",
+        "text": "Luật Đất đai 2024, có hiệu lực từ ngày 01/8/2024, thay đổi nhiều quy định về giao đất, cho thuê đất, chuyển mục đích và bảng giá đất. Doanh nghiệp nên cùng pháp chế rà soát danh sách thửa theo các quy định mới, và sổ thửa đất là công cụ để thực hiện việc rà soát đó có hệ thống."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ và checklist"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ: một tập đoàn có ba pháp nhân phát triển dự án ở bốn tỉnh. Phòng pháp chế nhập 60 thửa từ hồ sơ giấy, mỗi thửa kèm bản scan giấy chứng nhận. Một chuyên viên khác đối chiếu và xác minh 52 thửa; 8 thửa còn thiếu giấy tờ gốc được để ở trạng thái chưa xác minh. Hai thửa được đánh dấu tranh chấp ranh giới. Khi phòng đầu tư lập phương án cho dự án mới, hội đồng thấy ngay một trong các thửa dự kiến đang tranh chấp và yêu cầu pháp chế đánh giá trước khi duyệt."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dùng danh mục tỉnh, xã chuẩn theo đơn vị hành chính hiện hành.",
+          "Mỗi thửa có giấy chứng nhận đều có bản scan.",
+          "Người xác minh khác người nhập.",
+          "Sửa dữ liệu pháp lý thì xác minh lại.",
+          "Tranh chấp được đánh dấu kèm lý do, không xóa."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ quản lý thửa đất ra sao"
+      },
+      {
+        "type": "p",
+        "text": "LandCore có sổ thửa đất theo pháp nhân: vị trí chọn từ danh mục tỉnh và xã, phường theo đơn vị hành chính hai cấp, tờ và thửa, diện tích, mã mục đích sử dụng do doanh nghiệp nhập, thời hạn, số và tài liệu giấy chứng nhận, gắn dự án cùng pháp nhân. Xác minh do người khác người nhập, bắt buộc có tài liệu giấy chứng nhận; sửa dữ liệu pháp lý của thửa đã xác minh đưa thửa về chưa xác minh. Thửa có thể được đánh dấu tranh chấp kèm lý do. Phương án đầu tư gắn với thửa, hiển thị thửa chưa xác minh hoặc tranh chấp. Hệ thống và trợ lý AI không đưa ra kết luận pháp lý."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Sổ thửa đất khác gì bảng tính quỹ đất?",
+        "a": "Sổ thửa đất có tài liệu gốc đi kèm, xác minh bởi người thứ hai và tự về chưa xác minh khi dữ liệu pháp lý thay đổi."
+      },
+      {
+        "q": "Có cần cập nhật địa chỉ thửa đất theo đơn vị hành chính mới?",
+        "a": "Nên ghi theo tỉnh, xã mới để tổng hợp đúng, đồng thời giữ thông tin trên giấy tờ đã cấp để đối chiếu."
+      },
+      {
+        "q": "Hệ thống có kết luận thửa đất đủ điều kiện phát triển không?",
+        "a": "Không. Hệ thống lưu và cảnh báo; kết luận pháp lý thuộc về pháp chế và cơ quan có thẩm quyền."
+      }
+    ]
+  },
+  "en": {
+    "slug": "land-parcel-register-developers",
+    "title": "Land Parcel Registers for Developers: Data, Checks and Disputes",
+    "description": "How developers build a central parcel register: location by new administrative units, area, use, term, land certificates, two-person verification and disputes.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Land is a developer's largest asset and largest source of risk. A business may hold dozens or hundreds of parcels across provinces, at different stages: negotiating a transfer, certificate issued, change of land use in progress, assigned to a project. Information about these parcels is often scattered across legal's paper files, the investment team's spreadsheets and the memory of a few long-serving staff."
+      },
+      {
+        "type": "p",
+        "text": "When management asks \"how many hectares do we hold in province X, which parcels have certificates, which are disputed?\", the answer takes days. This article explains how to build a central, reliable parcel register as the basis for investment decisions."
+      },
+      {
+        "type": "h2",
+        "text": "What should a parcel register hold?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "parcel-data",
+          "kind": "matrix",
+          "title": "Core information for a parcel in the register",
+          "caption": "Example information groups; businesses can extend them, but legal data must be backed by source documents.",
+          "alt": "Table of parcel information groups: location, characteristics, legal and links, with example fields and source documents.",
+          "corner": "Group",
+          "columns": [
+            "Example fields",
+            "Source to check"
+          ],
+          "rows": [
+            {
+              "label": "Location",
+              "cells": [
+                "Province, commune, sheet, plot",
+                "Land certificate"
+              ]
+            },
+            {
+              "label": "Characteristics",
+              "cells": [
+                "Area, land use",
+                "Land certificate"
+              ]
+            },
+            {
+              "label": "Legal",
+              "cells": [
+                "Term, certificate number",
+                "Scanned documents"
+              ]
+            },
+            {
+              "label": "Links",
+              "cells": [
+                "Legal entity, project",
+                "Internal decisions"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Location under current administrative units"
+      },
+      {
+        "type": "p",
+        "text": "Since 1 July 2025, Vietnam has a two-level local government with 34 provinces and cities; the district level no longer exists. The register should record location by the new province and commune or ward, while keeping the old names on issued documents for reference. A standard administrative unit catalogue instead of free text enables accurate filtering and aggregation by area."
+      },
+      {
+        "type": "h3",
+        "text": "Area, land use and term"
+      },
+      {
+        "type": "p",
+        "text": "Area, land use purpose and term largely determine a parcel's value and development potential. Land use codes should be entered by the business from the documents, never guessed. The term should be tracked to see which parcels are approaching expiry."
+      },
+      {
+        "type": "h3",
+        "text": "Certificates and source documents"
+      },
+      {
+        "type": "p",
+        "text": "Every parcel with a land use right certificate should store the certificate number and a scan. Register data must trace back to the source document; otherwise it is just another spreadsheet."
+      },
+      {
+        "type": "h2",
+        "text": "Two-person verification"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "parcel-verify",
+          "kind": "flow",
+          "title": "Entering and verifying a parcel",
+          "caption": "Editing legal data on a verified parcel returns it to unverified so it is checked again.",
+          "alt": "Five-step flow: enter the parcel and upload the certificate, another person cross-checks, verify, track and link to projects, editing legal data returns it to unverified.",
+          "steps": [
+            {
+              "label": "Enter parcel",
+              "detail": "Location, area, use"
+            },
+            {
+              "label": "Upload certificate",
+              "detail": "Scan required"
+            },
+            {
+              "label": "Cross-check",
+              "detail": "Not the person who entered it"
+            },
+            {
+              "label": "Verify",
+              "detail": "Trusted parcel"
+            },
+            {
+              "label": "Edit legal data",
+              "detail": "Back to unverified"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "Wrong land data can lead to very costly investment decisions. A parcel should be entered by one person and verified by another after checking the original certificate. Only verified parcels should count as trusted data in reports."
+      },
+      {
+        "type": "p",
+        "text": "A key principle: if someone edits legal data on a verified parcel, such as area, land use or certificate number, the parcel must return to unverified. Otherwise a small change can corrupt data without anyone rechecking it."
+      },
+      {
+        "type": "h2",
+        "text": "Disputes and risk"
+      },
+      {
+        "type": "p",
+        "text": "Parcels can be caught in boundary disputes, disputes with former land users or planning restrictions. The register should allow flagging a dispute with a reason, so the parcel stands out in every related report and investment case. A dispute flag is not a legal conclusion; it is a warning so decision makers know and ask legal for an assessment."
+      },
+      {
+        "type": "p",
+        "text": "The system, including AI tools, should never conclude that a parcel is \"clean\" or \"eligible\". Legal conclusions belong to the legal team and the competent authorities."
+      },
+      {
+        "type": "h2",
+        "text": "Linking to projects and investment cases"
+      },
+      {
+        "type": "p",
+        "text": "Parcels feed investment cases. When preparing a case, the investment team selects the relevant parcels, and the investment committee immediately sees which are verified, unverified or disputed. Once the case is approved and the project formed, parcels are linked to the project within the same legal entity. You can then trace a project back to its land, and see which project a parcel serves."
+      },
+      {
+        "type": "p",
+        "text": "The 2024 Land Law, in force from 1 August 2024, changed many rules on land allocation, leasing, change of use and land price tables. Businesses should review their parcels against the new rules with their legal team, and the register is the tool for doing so systematically."
+      },
+      {
+        "type": "h2",
+        "text": "Example and checklist"
+      },
+      {
+        "type": "p",
+        "text": "Example: a group with three legal entities develops projects in four provinces. Legal enters 60 parcels from paper files, each with a certificate scan. Another specialist cross-checks and verifies 52; eight lacking original documents stay unverified. Two are flagged for boundary disputes. When the investment team prepares a case for a new project, the committee immediately sees that one proposed parcel is disputed and asks legal for an assessment before approval."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Use a standard province and commune catalogue under current administrative units.",
+          "Every certificated parcel has a scan.",
+          "The verifier differs from the person who entered it.",
+          "Editing legal data triggers re-verification.",
+          "Disputes are flagged with a reason, never deleted."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports parcel management"
+      },
+      {
+        "type": "p",
+        "text": "LandCore keeps a parcel register per legal entity: location from the province and commune or ward catalogue under the two-level system, map sheet and plot, area, a business-entered land use code, term, certificate number and document, and a link to a project in the same entity. Verification is by someone other than the person who entered the parcel and requires the certificate document; editing legal data on a verified parcel returns it to unverified. Parcels can be flagged as disputed with a reason. Investment cases link to parcels and show unverified or disputed ones. Neither the system nor the AI assistant gives legal conclusions."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How is a parcel register different from a land bank spreadsheet?",
+        "a": "It carries source documents, is verified by a second person and automatically reverts to unverified when legal data changes."
+      },
+      {
+        "q": "Should parcel addresses follow the new administrative units?",
+        "a": "Record the new province and commune for accurate aggregation, and keep the details on issued documents for reference."
+      },
+      {
+        "q": "Does the system decide whether a parcel can be developed?",
+        "a": "No. It stores data and raises warnings; legal conclusions belong to the legal team and competent authorities."
+      }
+    ]
+  }
+}

@@ -1,0 +1,460 @@
+{
+  "key": "agency-sales-performance",
+  "published": "2026-10-31",
+  "topic": "real-estate-management",
+  "cover": "agencyPortal",
+  "modules": [
+    "brokers",
+    "analytics",
+    "sales"
+  ],
+  "related": [
+    "broker-agency-management",
+    "sales-dashboard-metrics",
+    "commission-calculation"
+  ],
+  "vi": {
+    "slug": "danh-gia-hieu-qua-ban-hang-dai-ly-bat-dong-san",
+    "title": "Đánh giá hiệu quả bán hàng của đại lý bất động sản bằng dữ liệu",
+    "description": "Bộ chỉ số đánh giá đại lý bất động sản: giữ chỗ, chuyển đổi, hủy, chất lượng thanh toán, thời gian chốt, doanh số theo sự kiện và cách dùng để phân giỏ hàng.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Nhiều chủ đầu tư đánh giá đại lý chỉ bằng một con số: số hợp đồng ký được trong tháng. Con số này dễ đo nhưng dễ đánh lừa. Một đại lý ký nhiều hợp đồng nhưng tỷ lệ hủy cao, khách thường xuyên chậm thanh toán, có thể mang lại ít giá trị thực hơn một đại lý ký ít hơn nhưng khách thanh toán đều và nhận nhà đúng hạn. Ngược lại, một đại lý mới có thể có số hợp đồng thấp chỉ vì được phân giỏ hàng khó bán."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đề xuất một bộ chỉ số đánh giá đại lý toàn diện hơn, cách tính để công bằng và cách dùng kết quả trong quyết định phân giỏ hàng, chính sách hoa hồng."
+      },
+      {
+        "type": "h2",
+        "text": "Từ phễu bán hàng đến chất lượng giao dịch"
+      },
+      {
+        "type": "p",
+        "text": "Hiệu quả của đại lý nên được nhìn trên toàn bộ vòng đời giao dịch, không chỉ ở điểm ký hợp đồng. Có thể chia thành ba nhóm chỉ số: hoạt động, chuyển đổi và chất lượng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "agency-kpis",
+          "kind": "tree",
+          "title": "Bộ chỉ số đánh giá đại lý",
+          "caption": "Kết hợp chỉ số hoạt động, chuyển đổi và chất lượng giúp đánh giá công bằng hơn so với chỉ đếm số hợp đồng.",
+          "alt": "Sơ đồ cây bộ chỉ số đại lý gồm ba nhánh: hoạt động như số giữ chỗ và báo giá; chuyển đổi như tỷ lệ giữ chỗ sang cọc và cọc sang hợp đồng; chất lượng như tỷ lệ hủy, thanh toán đúng hạn và thời gian chốt.",
+          "root": "Hiệu quả đại lý",
+          "children": [
+            {
+              "label": "Hoạt động",
+              "children": [
+                "Số giữ chỗ",
+                "Số báo giá",
+                "Sử dụng hạn mức"
+              ]
+            },
+            {
+              "label": "Chuyển đổi",
+              "children": [
+                "Giữ chỗ → đặt cọc",
+                "Đặt cọc → hợp đồng",
+                "Hấp thụ giỏ hàng"
+              ]
+            },
+            {
+              "label": "Chất lượng",
+              "children": [
+                "Tỷ lệ hủy",
+                "Thanh toán đúng hạn",
+                "Thời gian đến ký"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Chỉ số hoạt động"
+      },
+      {
+        "type": "p",
+        "text": "Số giữ chỗ, số báo giá, mức sử dụng hạn mức giữ chỗ. Nhóm này cho biết đại lý có tích cực với giỏ hàng không. Một đại lý dùng hết hạn mức giữ chỗ liên tục nhưng ít chuyển đổi là dấu hiệu giữ chỗ “ảo”."
+      },
+      {
+        "type": "h3",
+        "text": "Chỉ số chuyển đổi"
+      },
+      {
+        "type": "p",
+        "text": "Tỷ lệ giữ chỗ chuyển thành đặt cọc, tỷ lệ đặt cọc chuyển thành hợp đồng, tỷ lệ hấp thụ giỏ hàng (số căn đã bán trên số căn được phân). Đây là nhóm phản ánh năng lực bán hàng thực."
+      },
+      {
+        "type": "h3",
+        "text": "Chỉ số chất lượng"
+      },
+      {
+        "type": "p",
+        "text": "Tỷ lệ hủy sau cọc và sau ký, tỷ lệ khách thanh toán đúng hạn, thời gian trung bình từ giữ chỗ đến ký hợp đồng. Nhóm này phản ánh chất lượng tư vấn: khách được tư vấn đúng về giá, lịch thanh toán, khả năng tài chính thì ít hủy và ít chậm."
+      },
+      {
+        "type": "h2",
+        "text": "Ghi nhận doanh số theo sự kiện"
+      },
+      {
+        "type": "p",
+        "text": "Một vấn đề kỹ thuật quan trọng: doanh số của kỳ nào? Nếu một giao dịch ký tháng 3 nhưng hủy tháng 5, báo cáo tháng 3 có bị sửa không? Cách làm nhất quán là ghi nhận theo sự kiện: tháng 3 ghi nhận một hợp đồng ký, tháng 5 ghi nhận một sự kiện hủy với giá trị âm. Báo cáo các kỳ đã qua không thay đổi, còn hiệu quả ròng được tính bằng cách cộng các sự kiện. Cách này cũng khớp với cách hoa hồng được thu hồi ở kỳ hủy."
+      },
+      {
+        "type": "p",
+        "text": "Tương tự, khi khách đổi căn từ giỏ hàng của đại lý này sang căn thuộc giỏ hàng của đại lý khác, doanh nghiệp cần quy định trước doanh số và hoa hồng được ghi cho ai. Quy định nên đơn giản và được ghi trong hợp đồng phân phối, ví dụ doanh số thuộc đại lý mang khách tới nếu khách không đổi, trừ khi có thỏa thuận khác. Điều quan trọng là quy định được áp dụng nhất quán bởi hệ thống, không phải quyết định riêng cho từng trường hợp."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "agency-scorecard",
+          "kind": "matrix",
+          "title": "Ví dụ bảng điểm đại lý theo quý",
+          "caption": "Ví dụ giả định. Đại lý có nhiều hợp đồng nhất chưa chắc hiệu quả nhất khi xét thêm tỷ lệ hủy và thanh toán đúng hạn.",
+          "alt": "Bảng ví dụ giả định ba đại lý với các cột hợp đồng ký, tỷ lệ giữ chỗ sang cọc, tỷ lệ hủy, thanh toán đúng hạn.",
+          "corner": "Đại lý",
+          "columns": [
+            "HĐ ký",
+            "Giữ chỗ → cọc",
+            "Tỷ lệ hủy",
+            "Trả đúng hạn"
+          ],
+          "rows": [
+            {
+              "label": "Đại lý A",
+              "cells": [
+                "42",
+                "35%",
+                "12%",
+                "78%"
+              ]
+            },
+            {
+              "label": "Đại lý B",
+              "cells": [
+                "28",
+                "48%",
+                "4%",
+                "93%"
+              ]
+            },
+            {
+              "label": "Đại lý C (mới)",
+              "cells": [
+                "9",
+                "40%",
+                "0%",
+                "95%"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "So sánh công bằng giữa các đại lý"
+      },
+      {
+        "type": "p",
+        "text": "Đại lý được phân giỏ hàng khác nhau, nên so sánh tuyệt đối dễ thiên lệch. Một số cách giúp công bằng hơn:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "So sánh tỷ lệ hấp thụ trên giỏ hàng được phân thay vì số căn tuyệt đối.",
+          "Tách theo phân khu, loại sản phẩm: bán shophouse khác bán căn hộ.",
+          "So sánh với kỳ trước cùng độ dài để thấy xu hướng.",
+          "Xét thời gian đại lý đã tham gia dự án."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Dùng kết quả đánh giá thế nào?"
+      },
+      {
+        "type": "p",
+        "text": "Đánh giá đại lý chỉ có ý nghĩa khi dẫn tới quyết định. Các quyết định phổ biến gồm:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Phân giỏ hàng đợt sau: tăng giỏ cho đại lý có tỷ lệ chuyển đổi và chất lượng tốt.",
+          "Điều chỉnh hạn mức giữ chỗ: giảm cho đại lý có nhiều giữ chỗ hết hạn không chuyển đổi.",
+          "Thiết kế chính sách hoa hồng: thưởng theo chất lượng như tỷ lệ khách thanh toán đúng hạn, không chỉ theo số lượng.",
+          "Đào tạo: đại lý có tỷ lệ hủy cao cần được đào tạo lại về sản phẩm và chính sách."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Một quy trình đơn giản là họp đánh giá đại lý theo quý: phòng kinh doanh chuẩn bị bảng điểm từ hệ thống, mỗi đại lý được trao đổi riêng về số liệu của mình, kết luận về giỏ hàng, hạn mức và hỗ trợ cho quý sau được ghi lại. Sau vài quý, doanh nghiệp có lịch sử đủ dài để thấy đại lý nào tiến bộ, đại lý nào cần thay thế."
+      },
+      {
+        "type": "p",
+        "text": "Kết quả nên được chia sẻ với đại lý một cách minh bạch. Khi đại lý thấy được số liệu của chính mình trên cổng đại lý, các cuộc trao đổi về phân giỏ hàng hay chính sách sẽ dựa trên dữ liệu thay vì cảm nhận."
+      },
+      {
+        "type": "h2",
+        "text": "Những điều cần tránh"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Đánh giá chỉ bằng số hợp đồng, khuyến khích đại lý chốt bằng mọi giá.",
+          "Sửa lại báo cáo kỳ cũ khi có giao dịch hủy, khiến số liệu không còn đối chiếu được.",
+          "So sánh đại lý được phân giỏ hàng rất khác nhau mà không chuẩn hóa.",
+          "Giữ kết quả đánh giá nội bộ, không phản hồi cho đại lý."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ đánh giá đại lý như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore ghi nhận mọi giao dịch qua kênh đại lý với mã đại lý từ lúc giữ chỗ. Report Studio có tập dữ liệu bán hàng kênh đại lý, trong đó doanh số đại lý được tính theo sự kiện: hủy được ghi âm ở kỳ hủy, kỳ cũ không đổi. Người dùng tự thiết kế báo cáo, pivot, so sánh với kỳ trước cùng độ dài và đưa lên dashboard động. Hoa hồng có bảng kê theo đại lý và kỳ, với tập dữ liệu dòng hoa hồng để phân tích. Đại lý xem giỏ hàng, giao dịch và bảng kê của mình trên cổng đại lý riêng."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chỉ số nào quan trọng nhất khi đánh giá đại lý?",
+        "a": "Không có một chỉ số duy nhất. Nên kết hợp tỷ lệ chuyển đổi trên giỏ hàng được phân với chỉ số chất lượng như tỷ lệ hủy và thanh toán đúng hạn."
+      },
+      {
+        "q": "Giao dịch hủy có làm thay đổi doanh số kỳ trước không?",
+        "a": "Không nên. Ghi nhận theo sự kiện: hủy là một sự kiện âm ở kỳ hủy, báo cáo kỳ trước giữ nguyên để đối chiếu được."
+      },
+      {
+        "q": "Có nên chia sẻ bảng điểm với đại lý?",
+        "a": "Nên chia sẻ số liệu của chính đại lý đó một cách minh bạch, để trao đổi về giỏ hàng và chính sách dựa trên dữ liệu chung."
+      }
+    ]
+  },
+  "en": {
+    "slug": "agency-sales-performance-evaluation",
+    "title": "Evaluating Real Estate Agency Sales Performance with Data",
+    "description": "A KPI set for real estate agencies: holds, conversion, cancellations, payment quality, time to signing, event-based sales credit and use in allocation.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Many developers judge agencies by one number: contracts signed this month. It is easy to measure and easy to be misled by. An agency with many contracts but high cancellations and buyers who often pay late may deliver less real value than one with fewer contracts whose buyers pay steadily and take handover on time. Conversely, a new agency may have few contracts simply because it was given hard-to-sell units."
+      },
+      {
+        "type": "p",
+        "text": "This article proposes a fuller KPI set for agencies, how to calculate it fairly and how to use the results in allocation and commission decisions."
+      },
+      {
+        "type": "h2",
+        "text": "From funnel to deal quality"
+      },
+      {
+        "type": "p",
+        "text": "Agency performance should be viewed over the whole deal lifecycle, not just at signing. The KPIs fall into three groups: activity, conversion and quality."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "agency-kpis",
+          "kind": "tree",
+          "title": "A KPI set for agencies",
+          "caption": "Combining activity, conversion and quality KPIs gives a fairer view than counting contracts alone.",
+          "alt": "Tree diagram of agency KPIs with three branches: activity such as holds and quotations; conversion such as hold-to-deposit and deposit-to-contract; quality such as cancellations, on-time payment and time to signing.",
+          "root": "Agency performance",
+          "children": [
+            {
+              "label": "Activity",
+              "children": [
+                "Holds placed",
+                "Quotations",
+                "Quota usage"
+              ]
+            },
+            {
+              "label": "Conversion",
+              "children": [
+                "Hold → deposit",
+                "Deposit → contract",
+                "Allocation absorption"
+              ]
+            },
+            {
+              "label": "Quality",
+              "children": [
+                "Cancellation rate",
+                "On-time payment",
+                "Time to signing"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Activity"
+      },
+      {
+        "type": "p",
+        "text": "Holds, quotations and use of the hold quota show whether the agency is working its allocation. An agency that constantly maxes out its quota but rarely converts is a sign of phantom holds."
+      },
+      {
+        "type": "h3",
+        "text": "Conversion"
+      },
+      {
+        "type": "p",
+        "text": "Hold-to-deposit rate, deposit-to-contract rate and absorption of the allocation (units sold over units allocated). This group reflects real selling ability. Measure each rate over a period long enough to smooth out launch-day spikes, and use the same definitions for every agency so the numbers are comparable."
+      },
+      {
+        "type": "h3",
+        "text": "Quality"
+      },
+      {
+        "type": "p",
+        "text": "Cancellation rate after deposit and after signing, share of buyers paying on time, and average time from hold to signing. This group reflects advice quality: buyers properly advised on price, schedule and financing cancel less and pay late less."
+      },
+      {
+        "type": "h2",
+        "text": "Event-based sales credit"
+      },
+      {
+        "type": "p",
+        "text": "A key technical question: which period does a sale belong to? If a deal signed in March is cancelled in May, is the March report changed? The consistent approach is event-based: March records a signed contract, May records a cancellation with negative value. Past reports never change, and net performance is the sum of events. This also matches commission clawbacks in the period of cancellation."
+      },
+      {
+        "type": "p",
+        "text": "Similarly, when a buyer swaps from a unit in one agency's allocation to a unit in another's, decide in advance who gets the sales credit and commission. The rule should be simple and written into the distribution contract, for example credit stays with the agency that brought the buyer unless agreed otherwise. What matters is that the system applies it consistently, not case-by-case decisions."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "agency-scorecard",
+          "kind": "matrix",
+          "title": "Example quarterly agency scorecard",
+          "caption": "Hypothetical example. The agency with the most contracts is not necessarily the most effective once cancellations and on-time payment are considered.",
+          "alt": "Hypothetical table of three agencies with columns for contracts signed, hold-to-deposit rate, cancellation rate and on-time payment.",
+          "corner": "Agency",
+          "columns": [
+            "Signed",
+            "Hold → deposit",
+            "Cancelled",
+            "Paid on time"
+          ],
+          "rows": [
+            {
+              "label": "Agency A",
+              "cells": [
+                "42",
+                "35%",
+                "12%",
+                "78%"
+              ]
+            },
+            {
+              "label": "Agency B",
+              "cells": [
+                "28",
+                "48%",
+                "4%",
+                "93%"
+              ]
+            },
+            {
+              "label": "Agency C (new)",
+              "cells": [
+                "9",
+                "40%",
+                "0%",
+                "95%"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Comparing agencies fairly"
+      },
+      {
+        "type": "p",
+        "text": "Agencies receive different allocations, so absolute comparisons are biased. Ways to be fairer:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Compare absorption of the allocation rather than absolute unit counts.",
+          "Split by subdivision and product type: selling shophouses is not selling apartments.",
+          "Compare with the previous period of equal length to see trends.",
+          "Consider how long the agency has been on the project."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Using the results"
+      },
+      {
+        "type": "p",
+        "text": "Evaluation only matters when it leads to decisions. Common ones include:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Next allocation: give more to agencies with strong conversion and quality.",
+          "Hold quotas: reduce them for agencies with many expired, unconverted holds.",
+          "Commission policy: reward quality such as on-time payment, not just volume.",
+          "Training: agencies with high cancellations need refresher training on product and policy."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A simple routine is a quarterly agency review: sales prepares scorecards from the system, each agency discusses its own numbers privately, and conclusions on allocation, quotas and support for next quarter are recorded. After a few quarters, the developer has enough history to see which agencies are improving and which need replacing."
+      },
+      {
+        "type": "p",
+        "text": "Share results transparently. When agencies see their own numbers on the portal, discussions about allocation and policy are based on data rather than impressions."
+      },
+      {
+        "type": "h2",
+        "text": "What to avoid"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Judging only by contract count, which encourages closing at any cost.",
+          "Rewriting past reports when deals are cancelled, so figures no longer reconcile.",
+          "Comparing agencies with very different allocations without normalising.",
+          "Keeping evaluations internal and never giving agencies feedback."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports agency evaluation"
+      },
+      {
+        "type": "p",
+        "text": "LandCore records every agency-channel deal with the agency code from the hold onwards. Report Studio includes an agency channel sales dataset in which agency sales are event-based: cancellations are recorded as negatives in the period of cancellation and earlier periods stay unchanged. Users design their own reports and pivots, compare with the previous equal-length period and place results on dynamic dashboards. Commission statements by agency and period are complemented by a commission lines dataset for analysis. Agencies see their allocation, deals and statements on their own portal."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the most important agency KPI?",
+        "a": "There is no single one. Combine conversion on the allocated stock with quality KPIs such as cancellation rate and on-time payment."
+      },
+      {
+        "q": "Does a cancellation change last period's sales?",
+        "a": "It should not. Record by event: the cancellation is a negative event in its own period, and the earlier report stays reconcilable."
+      },
+      {
+        "q": "Should scorecards be shared with agencies?",
+        "a": "Share each agency's own figures transparently so that discussions about allocation and policy rest on shared data."
+      }
+    ]
+  }
+}

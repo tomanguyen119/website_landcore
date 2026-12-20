@@ -1,0 +1,340 @@
+{
+ "key": "self-service-report-studio",
+ "published": "2026-11-16",
+ "topic": "business-intelligence",
+ "cover": "reportStudio",
+ "modules": [
+  "analytics",
+  "sales",
+  "finance"
+ ],
+ "related": [
+  "metric-dictionary",
+  "executive-dashboard-real-estate",
+  "portfolio-reporting-multi-project"
+ ],
+ "vi": {
+  "slug": "bao-cao-tu-phuc-vu-report-studio",
+  "title": "Báo cáo tự phục vụ cho doanh nghiệp bất động sản: ai cũng tự làm",
+  "description": "Báo cáo tự phục vụ giúp kinh doanh, kế toán, điều hành tự dựng báo cáo từ dữ liệu chuẩn mà không chờ IT, vẫn đúng quyền, đúng định nghĩa, có nhật ký xuất.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Trong nhiều doanh nghiệp bất động sản, mỗi yêu cầu báo cáo mới là một vòng chờ: trưởng phòng gửi yêu cầu cho IT hoặc phòng phân tích, đợi vài ngày, nhận file Excel, phát hiện thiếu một cột, gửi lại yêu cầu. Kết quả là nhiều người tự xuất dữ liệu thô rồi làm báo cáo riêng trong Excel – nhanh hơn, nhưng mỗi người một con số và dữ liệu nhạy cảm nằm rải rác trên máy cá nhân."
+   },
+   {
+    "type": "p",
+    "text": "Báo cáo tự phục vụ là cách giải quyết ở giữa: người dùng nghiệp vụ tự dựng báo cáo, nhưng trên tập dữ liệu chuẩn, theo quyền của họ và với nhật ký khi xuất dữ liệu. Bài viết trình bày cách tổ chức báo cáo tự phục vụ an toàn và hiệu quả."
+   },
+   {
+    "type": "h2",
+    "text": "Ba thành phần của báo cáo tự phục vụ"
+   },
+   {
+    "type": "h3",
+    "text": "Tập dữ liệu chuẩn"
+   },
+   {
+    "type": "p",
+    "text": "Thay vì cho người dùng truy cập bảng dữ liệu gốc, hệ thống cung cấp các tập dữ liệu đã được chuẩn bị: giao dịch, hợp đồng, công nợ theo đợt, lead, hoa hồng, sản phẩm. Mỗi tập có cột được đặt tên dễ hiểu, kiểu dữ liệu rõ ràng và chỉ số tính theo định nghĩa trong từ điển chỉ số."
+   },
+   {
+    "type": "h3",
+    "text": "Công cụ dựng báo cáo"
+   },
+   {
+    "type": "p",
+    "text": "Người dùng chọn tập dữ liệu, chọn cột, lọc, nhóm, tạo bảng tổng hợp chéo và biểu đồ – không cần viết truy vấn. Báo cáo có thể lưu lại, chia sẻ cho đồng nghiệp và lên lịch gửi email định kỳ."
+   },
+   {
+    "type": "h3",
+    "text": "Lớp quyền và kiểm soát"
+   },
+   {
+    "type": "p",
+    "text": "Mọi báo cáo chạy theo quyền của người xem, không phải người tạo. Một báo cáo do giám đốc kinh doanh dựng, khi chia sẻ cho trưởng nhóm, chỉ hiển thị dữ liệu trong phạm vi của trưởng nhóm. Xuất dữ liệu ra Excel được ghi nhật ký."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "self-service",
+     "kind": "compare",
+     "title": "Báo cáo theo yêu cầu và báo cáo tự phục vụ",
+     "caption": "Báo cáo tự phục vụ rút ngắn thời gian mà vẫn giữ định nghĩa và quyền dữ liệu thống nhất, khác với việc mỗi người tự xuất dữ liệu thô.",
+     "alt": "So sánh báo cáo theo yêu cầu với báo cáo tự phục vụ: theo yêu cầu phải chờ IT, khó sửa, dễ dẫn tới xuất dữ liệu thô; tự phục vụ dùng tập dữ liệu chuẩn, chạy theo quyền người xem, có nhật ký xuất và lịch gửi.",
+     "left": {
+      "title": "Báo cáo theo yêu cầu",
+      "items": [
+       "Chờ IT dựng :: Vài ngày mỗi thay đổi",
+       "Khó điều chỉnh :: Thiếu cột lại gửi yêu cầu",
+       "Xuất dữ liệu thô :: Mỗi người một file",
+       "Định nghĩa khác nhau :: Tranh luận số liệu"
+      ]
+     },
+     "right": {
+      "title": "Báo cáo tự phục vụ",
+      "items": [
+       "Người dùng tự dựng :: Vài phút",
+       "Tập dữ liệu chuẩn :: Cột dễ hiểu, định nghĩa chung",
+       "Theo quyền người xem :: Chia sẻ an toàn",
+       "Nhật ký và lịch gửi :: Xuất Excel có ghi nhận"
+      ]
+     }
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Những báo cáo nên để người dùng tự làm"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Danh sách và tổng hợp theo nhu cầu hằng tuần: giao dịch theo đại lý, công nợ theo nhân viên phụ trách, lead theo chiến dịch.",
+     "Phân tích ad-hoc: doanh số theo loại căn và hướng, tỷ lệ hủy theo chính sách bán hàng.",
+     "Báo cáo gửi định kỳ cho đối tác nội bộ: bảng kê hoa hồng, danh sách khách sắp đến hạn."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Những báo cáo nên chuẩn hóa"
+   },
+   {
+    "type": "p",
+    "text": "Một số báo cáo không nên để mỗi người tự dựng: báo cáo điều hành, báo cáo cho hội đồng quản trị và nhà đầu tư, báo cáo tài chính. Những báo cáo này nên được dựng một lần bởi người có trách nhiệm, được duyệt định nghĩa và khóa cấu trúc. Người dùng có thể xem và lọc, nhưng không sửa."
+   },
+   {
+    "type": "h2",
+    "text": "Quản trị báo cáo tự phục vụ"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Danh mục báo cáo: đặt tên theo quy ước, ghi chủ sở hữu, xóa báo cáo lâu không dùng.",
+     "Báo cáo được chia sẻ rộng cần được rà soát định nghĩa trước khi phổ biến.",
+     "Theo dõi nhật ký xuất dữ liệu: ai xuất, tập dữ liệu nào, bao nhiêu dòng; xuất lớn bất thường cần được xem xét.",
+     "Trường dữ liệu nhạy cảm như số giấy tờ khách hàng không đưa vào tập dữ liệu báo cáo, hoặc chỉ cho vai trò có nhu cầu."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Một tuần làm việc với báo cáo tự phục vụ"
+   },
+   {
+    "type": "p",
+    "text": "Hình dung một trưởng phòng kinh doanh. Sáng thứ Hai, chị mở báo cáo đã lưu “Giao dịch tuần trước theo đại lý”, lọc thêm phân khu mới mở bán để chuẩn bị họp. Thứ Tư, giám đốc hỏi tỷ lệ hủy theo chính sách thanh toán; chị chọn tập dữ liệu giao dịch, nhóm theo chính sách, đếm giao dịch hủy và trả lời trong mười phút thay vì gửi yêu cầu cho phòng phân tích. Thứ Sáu, hệ thống tự gửi email danh sách khách sắp đến hạn thanh toán cho các trưởng nhóm theo lịch đã đặt."
+   },
+   {
+    "type": "p",
+    "text": "Trong cả tuần, không có file dữ liệu thô nào phải gửi qua email, và mọi con số chị đưa ra đều khớp với dashboard của ban điều hành vì dùng chung tập dữ liệu. Đây là giá trị thực sự của báo cáo tự phục vụ: không phải công cụ đẹp hơn, mà là bớt chờ đợi và bớt tranh luận về số liệu."
+   },
+   {
+    "type": "h2",
+    "text": "Từ báo cáo tới dashboard"
+   },
+   {
+    "type": "p",
+    "text": "Báo cáo tự phục vụ và dashboard nên dùng chung tập dữ liệu. Khi một báo cáo được dùng thường xuyên, có thể chuyển thành thẻ trên dashboard động để theo dõi hằng ngày, so sánh với kỳ trước cùng độ dài hoặc với kế hoạch đã duyệt. Nhờ dùng chung nguồn, con số trên dashboard và trong báo cáo luôn khớp nhau."
+   },
+   {
+    "type": "h2",
+    "text": "Đào tạo người dùng tự làm báo cáo"
+   },
+   {
+    "type": "p",
+    "text": "Công cụ dễ dùng không có nghĩa người dùng tự biết dùng đúng. Một buổi đào tạo ngắn theo vai trò nên bao gồm: tập dữ liệu nào trả lời câu hỏi nào, ý nghĩa các cột chính, cách lọc theo kỳ và dự án, cách lưu và chia sẻ báo cáo. Nên chuẩn bị sẵn một số báo cáo mẫu cho từng bộ phận để người dùng sao chép và điều chỉnh thay vì bắt đầu từ trang trắng. Sau một tháng, xem lại những báo cáo được tạo nhiều nhất – đó là gợi ý tốt cho các báo cáo nên chuẩn hóa hoặc đưa lên dashboard."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ báo cáo tự phục vụ ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Report Studio với các tập dữ liệu chuẩn (giao dịch, hợp đồng, lead, dòng hoa hồng…), bảng tổng hợp chéo và biểu đồ bảng, cột, đường, tròn, KPI.",
+     "Báo cáo chạy theo quyền và phạm vi người xem; xuất Excel có ghi nhật ký; lên lịch gửi email.",
+     "Trường tùy chỉnh không nhạy cảm dùng làm cột lọc, nhóm; nhãn danh mục của doanh nghiệp hiển thị trong kết quả.",
+     "Dashboard động dựng trên tập dữ liệu Report Studio; KPI so với kỳ trước và so với kế hoạch có phiên bản."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Báo cáo tự phục vụ có làm lộ dữ liệu không?",
+    "a": "Không, nếu báo cáo chạy theo quyền của người xem, tập dữ liệu không chứa trường nhạy cảm không cần thiết và việc xuất dữ liệu được ghi nhật ký."
+   },
+   {
+    "q": "Có nên để mọi người tự dựng báo cáo điều hành?",
+    "a": "Không. Báo cáo điều hành, báo cáo nhà đầu tư nên được chuẩn hóa, duyệt định nghĩa và khóa cấu trúc."
+   },
+   {
+    "q": "Làm sao để số liệu trong các báo cáo tự dựng khớp nhau?",
+    "a": "Dùng chung tập dữ liệu chuẩn với chỉ số theo định nghĩa thống nhất, thay vì mỗi người xuất dữ liệu thô và tự tính."
+   }
+  ]
+ },
+ "en": {
+  "slug": "self-service-reporting-real-estate",
+  "title": "Self-service reporting for real estate companies",
+  "description": "Self-service reporting lets sales, finance and management build reports from standard data without waiting for IT, with correct permissions and export logs.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "In many real estate companies every new report request is a waiting game: a manager asks IT or analysts, waits days, gets an Excel file, finds a missing column and asks again. So people export raw data and build their own Excel reports – faster, but everyone has a different number and sensitive data spreads across personal laptops."
+   },
+   {
+    "type": "p",
+    "text": "Self-service reporting is the middle path: business users build reports themselves, but on standard datasets, under their own permissions and with exports logged. This article shows how to organise it safely and effectively."
+   },
+   {
+    "type": "h2",
+    "text": "Three components"
+   },
+   {
+    "type": "h3",
+    "text": "Standard datasets"
+   },
+   {
+    "type": "p",
+    "text": "Instead of raw tables, the system provides prepared datasets: transactions, contracts, receivables by instalment, leads, commissions, units. Each has readable column names, clear data types and metrics computed per the metric dictionary."
+   },
+   {
+    "type": "h3",
+    "text": "A report builder"
+   },
+   {
+    "type": "p",
+    "text": "Users pick a dataset, choose columns, filter, group, build pivots and charts – no queries to write. Reports can be saved, shared and scheduled by email."
+   },
+   {
+    "type": "h3",
+    "text": "Permissions and control"
+   },
+   {
+    "type": "p",
+    "text": "Every report runs under the viewer’s permissions, not the author’s. A report built by the sales director and shared with a team lead shows only the team lead’s scope. Excel exports are logged."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "self-service",
+     "kind": "compare",
+     "title": "Request-based versus self-service reporting",
+     "caption": "Self-service shortens turnaround while keeping definitions and data permissions consistent – unlike everyone exporting raw data.",
+     "alt": "Comparison of request-based and self-service reporting: request-based means waiting for IT, slow changes and raw exports; self-service uses standard datasets, runs under the viewer’s permissions, with logged exports and schedules.",
+     "left": {
+      "title": "Request-based reports",
+      "items": [
+       "Wait for IT :: Days per change",
+       "Hard to adjust :: Missing column, new request",
+       "Raw exports :: Everyone has a file",
+       "Different definitions :: Arguments over numbers"
+      ]
+     },
+     "right": {
+      "title": "Self-service reports",
+      "items": [
+       "Users build :: Minutes",
+       "Standard datasets :: Clear columns, shared definitions",
+       "Viewer’s permissions :: Safe sharing",
+       "Logs and schedules :: Logged Excel exports"
+      ]
+     }
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Reports users should build themselves"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Weekly lists and summaries: transactions by agency, receivables by account owner, leads by campaign.",
+     "Ad-hoc analysis: sales by unit type and orientation, cancellations by sales policy.",
+     "Regular reports for internal partners: commission statements, customers about to fall due."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Reports that should be standardised"
+   },
+   {
+    "type": "p",
+    "text": "Some reports should not be rebuilt by each user: the executive report, board and investor reports, financial statements. Build them once, approve definitions and lock the structure. Users may view and filter but not edit."
+   },
+   {
+    "type": "h2",
+    "text": "Governing self-service"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "A report catalogue: naming conventions, an owner per report, remove unused reports.",
+     "Widely shared reports have their definitions reviewed before rollout.",
+     "Watch export logs: who exported which dataset and how many rows; unusually large exports deserve a look.",
+     "Sensitive fields such as customer ID numbers stay out of reporting datasets or are limited to roles that need them."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "A week with self-service reporting"
+   },
+   {
+    "type": "p",
+    "text": "Picture a sales manager. On Monday she opens her saved report “Last week’s transactions by agency” and filters the newly released subdivision for the meeting. On Wednesday the director asks for cancellation rates by payment policy; she picks the transactions dataset, groups by policy, counts cancellations and answers in ten minutes instead of filing a request with analysts. On Friday the system emails team leads the list of customers falling due, on the schedule she set."
+   },
+   {
+    "type": "p",
+    "text": "All week no raw data file went round by email, and every figure she gave matched the executive dashboard because they share datasets. That is the real value: not a prettier tool, but less waiting and fewer arguments about numbers."
+   },
+   {
+    "type": "h2",
+    "text": "From reports to dashboards"
+   },
+   {
+    "type": "p",
+    "text": "Self-service reports and dashboards should share datasets. When a report is used often, turn it into a dashboard widget for daily tracking, compared with the previous equal-length period or with the approved plan. Sharing the source keeps dashboard and report numbers identical."
+   },
+   {
+    "type": "h2",
+    "text": "Training users to self-serve"
+   },
+   {
+    "type": "p",
+    "text": "An easy tool does not mean users use it well. A short role-based session should cover which dataset answers which question, what the main columns mean, how to filter by period and project, and how to save and share. Prepare sample reports per department to copy and adjust rather than starting from a blank page. After a month, review the most-created reports – good candidates to standardise or put on a dashboard."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports self-service reporting"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Report Studio with standard datasets (transactions, contracts, leads, commission lines…), pivots and table, bar, line, pie and KPI charts.",
+     "Reports run under the viewer’s permissions and scope; Excel exports are logged; reports can be emailed on a schedule.",
+     "Non-sensitive custom fields can be used to filter and group; the company’s own list labels appear in results.",
+     "Dynamic dashboards built on Report Studio datasets; KPIs compared with the previous period and with versioned plans."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Does self-service reporting leak data?",
+    "a": "Not if reports run under the viewer’s permissions, datasets exclude unnecessary sensitive fields and exports are logged."
+   },
+   {
+    "q": "Should everyone build their own executive report?",
+    "a": "No. Executive and investor reports should be standardised, with approved definitions and a locked structure."
+   },
+   {
+    "q": "How do self-built reports stay consistent?",
+    "a": "By sharing standard datasets with metrics to agreed definitions, instead of everyone exporting raw data and calculating separately."
+   }
+  ]
+ }
+}

@@ -1,0 +1,458 @@
+{
+  "key": "customer-journey-real-estate",
+  "published": "2026-11-11",
+  "topic": "real-estate-management",
+  "cover": "customerDetail",
+  "modules": [
+    "crm",
+    "sales",
+    "contracts",
+    "handover",
+    "portals"
+  ],
+  "related": [
+    "real-estate-crm-guide",
+    "booking-to-contract-workflow",
+    "customer-portal-transparency"
+  ],
+  "vi": {
+    "slug": "hanh-trinh-khach-hang-bat-dong-san",
+    "title": "Hành trình khách hàng bất động sản: từ lead đến sau bàn giao",
+    "description": "Bản đồ hành trình khách hàng bất động sản qua tám giai đoạn, điểm đứt gãy thường gặp giữa các bộ phận và cách nối dữ liệu để khách không phải kể lại từ đầu.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Mua nhà là một hành trình kéo dài nhiều tháng, có khi nhiều năm với dự án hình thành trong tương lai. Trong suốt hành trình đó, khách hàng làm việc với nhiều bộ phận: marketing, kinh doanh hoặc đại lý, kế toán, pháp chế, bộ phận hợp đồng, ban bàn giao, chăm sóc khách hàng, ban quản lý tòa nhà. Mỗi bộ phận thường dùng công cụ riêng và chỉ nhìn thấy phần việc của mình."
+      },
+      {
+        "type": "p",
+        "text": "Từ phía khách hàng, đó là một mối quan hệ duy nhất với một thương hiệu. Khi khách phải kể lại thông tin nhiều lần, hỏi một câu đơn giản như “tôi còn phải đóng bao nhiêu” mà phải chờ vài ngày mới có câu trả lời, trải nghiệm trở nên rời rạc. Bài viết này vẽ bản đồ hành trình khách hàng bất động sản, chỉ ra các điểm đứt gãy và cách khắc phục bằng dữ liệu liền mạch."
+      },
+      {
+        "type": "h2",
+        "text": "Tám giai đoạn của hành trình"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "journey-stages",
+          "kind": "flow",
+          "title": "Hành trình khách hàng bất động sản",
+          "caption": "Mỗi giai đoạn do một bộ phận dẫn dắt, nhưng dữ liệu khách hàng cần đi xuyên suốt để bộ phận sau biết bộ phận trước đã làm gì.",
+          "alt": "Lưu đồ sáu nhóm giai đoạn: quan tâm và lead, tư vấn và cơ hội, giữ chỗ và đặt cọc, hợp đồng, thanh toán theo tiến độ, bàn giao và sau bán.",
+          "steps": [
+            {
+              "label": "Quan tâm, lead",
+              "detail": "Marketing, tổng đài"
+            },
+            {
+              "label": "Tư vấn, cơ hội",
+              "detail": "Kinh doanh, đại lý"
+            },
+            {
+              "label": "Giữ chỗ, đặt cọc",
+              "detail": "Kinh doanh, kế toán"
+            },
+            {
+              "label": "Hợp đồng",
+              "detail": "Hợp đồng, pháp chế"
+            },
+            {
+              "label": "Thanh toán",
+              "detail": "Thu tiền, kế toán"
+            },
+            {
+              "label": "Bàn giao, sau bán",
+              "detail": "Bàn giao, CSKH"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "1. Quan tâm"
+      },
+      {
+        "type": "p",
+        "text": "Khách thấy quảng cáo, nghe giới thiệu hoặc ghé sự kiện. Thông tin đầu tiên được ghi nhận dưới dạng lead, gắn nguồn và chiến dịch."
+      },
+      {
+        "type": "h3",
+        "text": "2. Tư vấn"
+      },
+      {
+        "type": "p",
+        "text": "Nhân viên kinh doanh hoặc đại lý liên hệ, tìm hiểu nhu cầu, mời tham quan nhà mẫu, gửi bảng giá và phương thức thanh toán. Lead đủ điều kiện được chuyển thành khách hàng và cơ hội bán hàng."
+      },
+      {
+        "type": "h3",
+        "text": "3. Báo giá và giữ chỗ"
+      },
+      {
+        "type": "p",
+        "text": "Khách chọn căn, nhận báo giá có chính sách bán hàng và khuyến mãi áp dụng, rồi giữ chỗ trong thời hạn quy định."
+      },
+      {
+        "type": "h3",
+        "text": "4. Đặt cọc"
+      },
+      {
+        "type": "p",
+        "text": "Khi dự án đủ điều kiện, khách ký thỏa thuận đặt cọc và nộp tiền. Theo Luật Kinh doanh bất động sản 2023, với nhà ở hình thành trong tương lai, tiền đặt cọc không vượt quá 5% giá bán và chỉ được thu khi dự án đã đủ điều kiện đưa vào kinh doanh."
+      },
+      {
+        "type": "h3",
+        "text": "5. Hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Hợp đồng mua bán được soạn từ mẫu, kiểm tra, phê duyệt và ký. Đây là giai đoạn khách thường phải chờ lâu nhất và hỏi nhiều nhất."
+      },
+      {
+        "type": "h3",
+        "text": "6. Thanh toán theo tiến độ"
+      },
+      {
+        "type": "p",
+        "text": "Khách thanh toán theo các đợt gắn với mốc thời gian hoặc mốc tiến độ xây dựng, nhận thông báo và nhắc hạn, nhận phiếu thu."
+      },
+      {
+        "type": "h3",
+        "text": "7. Bàn giao"
+      },
+      {
+        "type": "p",
+        "text": "Khách được mời bàn giao khi đủ điều kiện, kiểm tra căn theo checklist, ghi nhận lỗi và ký biên bản."
+      },
+      {
+        "type": "h3",
+        "text": "8. Sau bán"
+      },
+      {
+        "type": "p",
+        "text": "Khách gửi yêu cầu bảo hành, phản ánh, theo dõi thủ tục cấp giấy chứng nhận, và có thể trở thành khách mua tiếp hoặc giới thiệu khách mới."
+      },
+      {
+        "type": "h2",
+        "text": "Những điểm đứt gãy thường gặp"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "journey-gaps",
+          "kind": "compare",
+          "title": "Hành trình rời rạc và hành trình liền mạch",
+          "caption": "Điểm đứt gãy thường nằm ở chỗ chuyển giao giữa các bộ phận; dữ liệu liền mạch giúp mỗi người tiếp nhận biết đầy đủ bối cảnh.",
+          "alt": "So sánh hành trình rời rạc, nơi khách kể lại nhiều lần và không biết tình trạng hồ sơ, với hành trình liền mạch có một hồ sơ khách, trạng thái rõ và cổng tự tra cứu.",
+          "left": {
+            "title": "Hành trình rời rạc",
+            "items": [
+              "Khách kể lại nhu cầu nhiều lần",
+              "Không biết hợp đồng đến đâu",
+              "Hỏi công nợ phải chờ kế toán",
+              "Bàn giao không biết lỗi cũ"
+            ]
+          },
+          "right": {
+            "title": "Hành trình liền mạch",
+            "items": [
+              "Một hồ sơ khách cho mọi bộ phận",
+              "Trạng thái hợp đồng minh bạch",
+              "Công nợ tra cứu ngay",
+              "Lịch sử phản ánh đi theo căn"
+            ]
+          }
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Từ marketing sang kinh doanh: lead được giao chậm hoặc mất thông tin nguồn, nhân viên gọi khách mà không biết khách quan tâm sản phẩm gì.",
+          "Từ kinh doanh sang hợp đồng: thông tin khách, đồng sở hữu, chính sách áp dụng được gửi qua email hoặc tin nhắn, dễ sai lệch khi soạn hợp đồng.",
+          "Từ hợp đồng sang thu tiền: lịch thanh toán được nhập lại vào bảng tính kế toán, phát sinh chênh lệch.",
+          "Từ thu tiền sang bàn giao: ban bàn giao không biết khách đã đủ điều kiện tài chính hay chưa.",
+          "Từ bàn giao sang chăm sóc khách hàng: lỗi ghi nhận khi bàn giao không được chuyển thành yêu cầu theo dõi."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Nối dữ liệu xuyên suốt"
+      },
+      {
+        "type": "p",
+        "text": "Cách khắc phục không phải là thêm cuộc họp, mà là để mọi bộ phận làm việc trên cùng một hồ sơ khách hàng và cùng một chuỗi giao dịch. Khi lead chuyển thành khách hàng, nguồn và lịch sử tư vấn đi theo. Khi giao dịch tiến tới hợp đồng, dữ liệu khách và chính sách được lấy từ giao dịch, không nhập lại. Lịch thanh toán sinh ra từ hợp đồng và phương thức thanh toán. Điều kiện bàn giao được kiểm tra dựa trên công nợ thực tế. Mọi yêu cầu sau bán gắn với khách và căn."
+      },
+      {
+        "type": "p",
+        "text": "Ngoài ra, khách nên được tự tra cứu những thông tin cơ bản: hợp đồng, lịch thanh toán, số đã nộp, lịch hẹn bàn giao, yêu cầu hỗ trợ. Một cổng khách hàng tốt giảm đáng kể số cuộc gọi hỏi thông tin và tăng cảm giác minh bạch."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ: một câu hỏi, hai cách trả lời"
+      },
+      {
+        "type": "p",
+        "text": "Khách gọi tổng đài hỏi: “Đợt thanh toán tiếp theo của tôi là bao nhiêu và khi nào bàn giao?”. Trong hành trình rời rạc, tổng đài viên ghi lại, chuyển kế toán và ban bàn giao, khách nhận câu trả lời sau vài ngày. Trong hành trình liền mạch, tổng đài viên mở hồ sơ khách, thấy lịch thanh toán, số đã nộp, kế hoạch bàn giao, và trả lời ngay, hoặc khách tự xem trên cổng khách hàng."
+      },
+      {
+        "type": "h3",
+        "text": "Checklist đánh giá hành trình"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mỗi giai đoạn có bộ phận chịu trách nhiệm và thời hạn rõ ràng chưa?",
+          "Dữ liệu khách có phải nhập lại ở giai đoạn nào không?",
+          "Tổng đài có trả lời được câu hỏi công nợ ngay không?",
+          "Khách có tự tra cứu được hợp đồng và lịch thanh toán không?",
+          "Lỗi bàn giao có được theo dõi đến khi khách xác nhận đã xử lý không?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ hành trình khách hàng thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trong LandCore, lead có nguồn và chiến dịch, chuyển thành khách hàng và cơ hội; báo giá, giữ chỗ, đặt cọc và hợp đồng nối thành một chuỗi giao dịch trên cùng hồ sơ khách. Lịch thanh toán sinh từ phương thức thanh toán, đợt theo mốc tiến độ đến hạn khi mốc được xác nhận. Nhắc hạn qua SMS hoặc Zalo ZNS chỉ gửi cho khách đã đồng ý. Kế hoạch bàn giao kiểm tra điều kiện, có checklist và ghi lỗi. Ticket chăm sóc khách hàng có SLA và chỉ đóng khi khách xác nhận. Cổng khách hàng cho khách xem hợp đồng, lịch thanh toán và gửi yêu cầu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Bộ phận nào nên sở hữu hành trình khách hàng?",
+        "a": "Mỗi giai đoạn có bộ phận dẫn dắt, nhưng nên có một người hoặc nhóm chịu trách nhiệm trải nghiệm tổng thể và các điểm chuyển giao."
+      },
+      {
+        "q": "Có cần cổng khách hàng không?",
+        "a": "Cổng khách hàng giúp khách tự tra cứu hợp đồng, công nợ, lịch bàn giao và gửi yêu cầu, giảm cuộc gọi hỏi thông tin và tăng minh bạch."
+      },
+      {
+        "q": "Tiền đặt cọc nhà hình thành trong tương lai tối đa bao nhiêu?",
+        "a": "Theo Luật Kinh doanh bất động sản 2023, không quá 5% giá bán và chỉ thu khi dự án đủ điều kiện kinh doanh; nên xác nhận với pháp chế cho từng trường hợp."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-customer-journey",
+    "title": "The Real Estate Customer Journey: From Lead to After-Sales",
+    "description": "A map of the real estate customer journey across eight stages, the common gaps between departments, and how connected data stops buyers repeating themselves.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Buying a home is a journey of many months, sometimes years for off-plan projects. Along the way, the buyer deals with many teams: marketing, sales or agencies, accounting, legal, contracts, handover, customer service and building management. Each team often uses its own tools and sees only its own work."
+      },
+      {
+        "type": "p",
+        "text": "From the buyer's side, it is one relationship with one brand. When they must repeat information, or wait days to learn \"how much do I still owe\", the experience feels fragmented. This article maps the real estate customer journey, shows where it breaks and how connected data fixes it."
+      },
+      {
+        "type": "h2",
+        "text": "Eight stages of the journey"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "journey-stages",
+          "kind": "flow",
+          "title": "The real estate customer journey",
+          "caption": "Each stage is led by one team, but customer data must flow through so each team knows what the previous one did.",
+          "alt": "Six-step flow of stage groups: interest and lead, advice and opportunity, hold and deposit, contract, installment payments, handover and after-sales.",
+          "steps": [
+            {
+              "label": "Interest, lead",
+              "detail": "Marketing, hotline"
+            },
+            {
+              "label": "Advice, opportunity",
+              "detail": "Sales, agencies"
+            },
+            {
+              "label": "Hold, deposit",
+              "detail": "Sales, accounting"
+            },
+            {
+              "label": "Contract",
+              "detail": "Contracts, legal"
+            },
+            {
+              "label": "Payments",
+              "detail": "Collections, accounting"
+            },
+            {
+              "label": "Handover, after-sales",
+              "detail": "Handover, service"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "1. Interest"
+      },
+      {
+        "type": "p",
+        "text": "The buyer sees an ad, hears a referral or visits an event. The first contact is recorded as a lead with its source and campaign."
+      },
+      {
+        "type": "h3",
+        "text": "2. Advice"
+      },
+      {
+        "type": "p",
+        "text": "A salesperson or agency gets in touch, explores needs, invites a show-unit visit, and sends the price list and payment options. A qualified lead becomes a customer and an opportunity."
+      },
+      {
+        "type": "h3",
+        "text": "3. Quotation and hold"
+      },
+      {
+        "type": "p",
+        "text": "The buyer picks a unit, receives a quote with applicable sales policies and promotions, and holds it within the allowed time."
+      },
+      {
+        "type": "h3",
+        "text": "4. Deposit"
+      },
+      {
+        "type": "p",
+        "text": "Once the project is eligible, the buyer signs a deposit agreement and pays. Under the 2023 Law on Real Estate Business, for off-plan housing the deposit may not exceed 5% of the price and may only be collected once the project is eligible for sale."
+      },
+      {
+        "type": "h3",
+        "text": "5. Contract"
+      },
+      {
+        "type": "p",
+        "text": "The sale and purchase contract is drafted from a template, checked, approved and signed. Buyers often wait longest and ask most here."
+      },
+      {
+        "type": "h3",
+        "text": "6. Installment payments"
+      },
+      {
+        "type": "p",
+        "text": "The buyer pays installments tied to dates or construction milestones, receives notices and reminders, and gets receipts."
+      },
+      {
+        "type": "h3",
+        "text": "7. Handover"
+      },
+      {
+        "type": "p",
+        "text": "Eligible buyers are invited to handover, inspect the unit against a checklist, record defects and sign the minutes."
+      },
+      {
+        "type": "h3",
+        "text": "8. After-sales"
+      },
+      {
+        "type": "p",
+        "text": "The buyer raises warranty requests and complaints, follows certificate paperwork, and may buy again or refer others."
+      },
+      {
+        "type": "h2",
+        "text": "Where the journey breaks"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "journey-gaps",
+          "kind": "compare",
+          "title": "A fragmented journey vs a connected one",
+          "caption": "Gaps usually sit at handoffs between teams; connected data lets each team pick up with full context.",
+          "alt": "Comparison of a fragmented journey, where buyers repeat themselves and cannot see their file status, with a connected one: one profile, clear status and self-service portal.",
+          "left": {
+            "title": "Fragmented journey",
+            "items": [
+              "Buyer repeats needs many times",
+              "Contract status unknown",
+              "Balance queries wait on finance",
+              "Handover unaware of past issues"
+            ]
+          },
+          "right": {
+            "title": "Connected journey",
+            "items": [
+              "One profile for every team",
+              "Transparent contract status",
+              "Balance visible at once",
+              "Issue history follows the unit"
+            ]
+          }
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Marketing to sales: leads are assigned late or lose their source, and salespeople call without knowing what the buyer wanted.",
+          "Sales to contracts: buyer data, co-owners and applied policies travel by email or chat and are easily mistyped in the contract.",
+          "Contracts to collections: payment schedules are re-entered into accounting spreadsheets, creating differences.",
+          "Collections to handover: the handover team does not know whether the buyer is financially eligible.",
+          "Handover to service: defects recorded at handover are not turned into tracked requests."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Connecting the data"
+      },
+      {
+        "type": "p",
+        "text": "The fix is not more meetings but having every team work on one customer profile and one transaction chain. When a lead becomes a customer, its source and history follow. When a deal moves to contract, buyer data and policies come from the transaction, not re-entry. The payment schedule is generated from the contract and payment method. Handover eligibility is checked against actual balances. Every after-sales request is linked to the buyer and unit."
+      },
+      {
+        "type": "p",
+        "text": "Buyers should also be able to look up the basics themselves: contract, payment schedule, amounts paid, handover appointment and support requests. A good customer portal cuts information calls and increases transparency."
+      },
+      {
+        "type": "h2",
+        "text": "Example: one question, two answers"
+      },
+      {
+        "type": "p",
+        "text": "A buyer calls the hotline: \"What is my next installment and when is handover?\" In a fragmented journey, the agent notes it, forwards it to accounting and handover, and the buyer hears back days later. In a connected journey, the agent opens the profile, sees the schedule, amounts paid and handover plan, and answers immediately, or the buyer checks the portal."
+      },
+      {
+        "type": "h3",
+        "text": "Journey assessment checklist"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Does each stage have an accountable team and clear deadlines?",
+          "Is buyer data re-entered at any stage?",
+          "Can the hotline answer balance questions immediately?",
+          "Can buyers look up their contract and payment schedule?",
+          "Are handover defects tracked until the buyer confirms the fix?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports the customer journey"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, leads carry source and campaign and convert to customers and opportunities; quotations, holds, deposits and contracts form one transaction chain on the same profile. Payment schedules are generated from payment methods, and milestone installments fall due when the milestone is confirmed. SMS or Zalo ZNS reminders go only to consenting customers. Handover plans check eligibility, with checklists and defect records. Service tickets have SLAs and close only when the customer confirms. The customer portal lets buyers view contracts and schedules and submit requests."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Which team should own the customer journey?",
+        "a": "Each stage has a lead team, but one person or group should own the overall experience and the handoffs."
+      },
+      {
+        "q": "Do we need a customer portal?",
+        "a": "A portal lets buyers check contracts, balances and handover dates and submit requests, reducing information calls and improving transparency."
+      },
+      {
+        "q": "What is the maximum deposit for off-plan housing?",
+        "a": "Under the 2023 Law on Real Estate Business, no more than 5% of the price, and only once the project is eligible for sale; confirm specific cases with legal."
+      }
+    ]
+  }
+}

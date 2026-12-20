@@ -1,0 +1,392 @@
+{
+  "key": "construction-milestones-collection",
+  "published": "2026-12-04",
+  "topic": "real-estate-management",
+  "cover": "milestones",
+  "modules": [
+    "operations",
+    "finance",
+    "projects"
+  ],
+  "related": [
+    "collection-by-installment",
+    "payment-schedule-design",
+    "handover-planning"
+  ],
+  "vi": {
+    "slug": "thu-tien-theo-moc-tien-do-xay-dung",
+    "title": "Thu tiền theo mốc tiến độ xây dựng: xác nhận mốc và đến hạn đợt",
+    "description": "Cách gắn đợt thanh toán với mốc tiến độ xây dựng: lập mốc, báo cáo đạt kèm biên bản, xác nhận hai người và tự động đến hạn các đợt liên quan đúng phạm vi.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Với nhà ở hình thành trong tương lai, nhiều đợt thanh toán không gắn với một ngày cố định mà gắn với tiến độ xây dựng: hoàn thành móng, cất nóc, hoàn thiện mặt ngoài, bàn giao. Cách thiết kế này phù hợp với nguyên tắc thanh toán theo tiến độ thực hiện dự án của pháp luật kinh doanh bất động sản. Nhưng nó cũng tạo ra một khâu vận hành dễ bị đứt gãy: ai xác nhận rằng mốc đã đạt, khi nào các đợt thanh toán liên quan thực sự đến hạn, và khách hàng được thông báo thế nào."
+      },
+      {
+        "type": "p",
+        "text": "Trong thực tế, nhiều doanh nghiệp xử lý bằng email: ban quản lý dự án báo đã cất nóc, kế toán tự cập nhật hạn thanh toán trong bảng tính cho hàng trăm căn, phòng kinh doanh gửi thông báo. Sai một bước, khách bị nhắc nợ cho một đợt chưa đến hạn, hoặc ngược lại đợt đã đến hạn nhưng không ai nhắc. Bài viết này trình bày quy trình thu tiền theo mốc tiến độ có kiểm soát."
+      },
+      {
+        "type": "h2",
+        "text": "Cơ sở pháp lý và nguyên tắc"
+      },
+      {
+        "type": "p",
+        "text": "Luật Kinh doanh bất động sản 2023 quy định việc thanh toán trong mua bán nhà ở hình thành trong tương lai được thực hiện nhiều lần, đợt đầu không quá 30% giá trị hợp đồng kể cả tiền đặt cọc, những lần tiếp theo phải phù hợp với tiến độ xây dựng, và tổng số tiền thu trước khi bàn giao không quá 70% giá trị hợp đồng (50% nếu bên bán là doanh nghiệp có vốn đầu tư nước ngoài). Doanh nghiệp nên để pháp chế xác nhận cách thiết kế lịch thanh toán cho từng dự án."
+      },
+      {
+        "type": "p",
+        "text": "Từ góc độ vận hành, nguyên tắc cốt lõi là: đợt thanh toán theo mốc chỉ đến hạn khi mốc được xác nhận chính thức, không phải khi có tin đồn hay báo cáo miệng từ công trường."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình từ mốc đến đợt thanh toán"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "milestone-flow",
+          "kind": "flow",
+          "title": "Từ mốc tiến độ đến đợt thanh toán đến hạn",
+          "caption": "Mốc được báo cáo bởi một người và xác nhận bởi người khác; chỉ khi xác nhận, các đợt cùng mã mốc mới nhận ngày đến hạn.",
+          "alt": "Lưu đồ năm bước: lập kế hoạch mốc khớp mã trong mẫu lịch thanh toán, báo cáo đạt kèm biên bản, người khác xác nhận hoặc trả lại, các đợt cùng mã nhận hạn, nhắc và thu tiền.",
+          "steps": [
+            {
+              "label": "Lập mốc",
+              "detail": "Mã khớp mẫu lịch thanh toán"
+            },
+            {
+              "label": "Báo cáo đạt",
+              "detail": "Ngày đạt, biên bản"
+            },
+            {
+              "label": "Xác nhận",
+              "detail": "Người khác, hoặc trả lại"
+            },
+            {
+              "label": "Đợt đến hạn",
+              "detail": "Cùng mã, đúng phân khu"
+            },
+            {
+              "label": "Nhắc và thu",
+              "detail": "Thông báo, phiếu thu"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Lập kế hoạch mốc"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi dự án, hoặc từng phân khu, có danh sách mốc tiến độ. Mã mốc phải khớp với mã mốc trong mẫu lịch thanh toán. Ví dụ mẫu lịch có đợt 3 “thanh toán khi cất nóc” với mã CAT_NOC, thì dự án cũng phải có mốc CAT_NOC. Khi ký hợp đồng, mã mốc của từng đợt được chép vào lịch thanh toán của hợp đồng."
+      },
+      {
+        "type": "h3",
+        "text": "Báo cáo đạt kèm bằng chứng"
+      },
+      {
+        "type": "p",
+        "text": "Khi mốc đạt, ban quản lý dự án báo cáo với ngày đạt và tài liệu chứng minh như biên bản nghiệm thu. Ngày đạt không được ở tương lai."
+      },
+      {
+        "type": "h3",
+        "text": "Xác nhận bởi người thứ hai"
+      },
+      {
+        "type": "p",
+        "text": "Một người khác, thường là lãnh đạo ban quản lý dự án hoặc giám đốc dự án, xem xét và xác nhận, hoặc trả lại kèm lý do. Đây là quyết định có hệ quả tài chính lớn: một lần xác nhận có thể làm hàng trăm đợt thanh toán đến hạn. Vì vậy người báo cáo không được tự xác nhận, và mốc đã xác nhận thì cố định."
+      },
+      {
+        "type": "h3",
+        "text": "Đợt thanh toán đến hạn"
+      },
+      {
+        "type": "p",
+        "text": "Khi mốc được xác nhận, các đợt thanh toán gắn với mã mốc đó, còn mở và chưa có hạn, trong các hợp đồng thuộc dự án hoặc đúng phân khu, nhận ngày đến hạn. Hạn nên tính từ ngày xác nhận, không lùi về ngày đạt, để khách không bị coi là chậm thanh toán cho khoảng thời gian trước khi được biết."
+      },
+      {
+        "type": "h2",
+        "text": "Những lỗi thường gặp"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "milestone-pitfalls",
+          "kind": "compare",
+          "title": "Cách làm thủ công và cách làm có kiểm soát",
+          "caption": "Rủi ro lớn nhất của thu tiền theo mốc là sai phạm vi và sai ngày đến hạn khi cập nhật thủ công cho nhiều căn.",
+          "alt": "So sánh cách làm thủ công qua email và bảng tính với cách làm có kiểm soát có mã mốc, xác nhận hai người và cập nhật hạn tự động đúng phạm vi.",
+          "left": {
+            "title": "Thủ công",
+            "items": [
+              "Báo mốc qua email, điện thoại",
+              "Kế toán sửa hạn từng căn",
+              "Dễ áp nhầm sang phân khu khác",
+              "Hạn lùi về ngày đạt"
+            ]
+          },
+          "right": {
+            "title": "Có kiểm soát",
+            "items": [
+              "Mốc có mã và biên bản",
+              "Xác nhận bởi người thứ hai",
+              "Đúng dự án, đúng phân khu",
+              "Hạn tính từ ngày xác nhận"
+            ]
+          }
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mã mốc không thống nhất giữa mẫu lịch thanh toán và kế hoạch tiến độ, khiến đợt không bao giờ đến hạn.",
+          "Áp mốc của phân khu này sang hợp đồng của phân khu khác.",
+          "Lùi hạn về ngày đạt, khiến khách bị tính chậm thanh toán ngay khi nhận thông báo.",
+          "Sửa mốc đã xác nhận, làm thay đổi hạn đã thông báo cho khách."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Thông báo và nhắc khách"
+      },
+      {
+        "type": "p",
+        "text": "Sau khi đợt đến hạn, khách cần nhận thông báo thanh toán ghi rõ số tiền, hạn và thông tin tài khoản nhận tiền của doanh nghiệp. Nhắc hạn qua tin nhắn chỉ nên gửi cho khách đã đồng ý nhận. Khi khách chuyển tiền, phiếu thu được ghi nhận và xác nhận, công nợ được cập nhật. Nếu khách chậm, chính sách phạt chậm thanh toán theo hợp đồng được áp dụng, trong giới hạn pháp luật."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ và checklist"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ: tòa A của dự án D có 300 căn đã ký hợp đồng, mỗi lịch thanh toán có đợt “khi cất nóc” mã CAT_NOC. Ngày 10, ban quản lý dự án báo cáo mốc cất nóc tòa A đạt ngày 8, kèm biên bản nghiệm thu. Ngày 12, giám đốc dự án xác nhận. Ngay khi xác nhận, các đợt CAT_NOC còn mở của 300 hợp đồng tòa A nhận hạn tính từ ngày 12; các hợp đồng tòa B không bị ảnh hưởng. Kế toán in thông báo thanh toán từ mẫu, tin nhắc được gửi cho khách đã đồng ý."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mã mốc trong mẫu lịch thanh toán và kế hoạch tiến độ khớp nhau.",
+          "Mốc gắn với phân khu khi các phân khu có tiến độ khác nhau.",
+          "Báo cáo đạt có biên bản; người xác nhận khác người báo cáo.",
+          "Hạn tính từ ngày xác nhận; mốc đã xác nhận không sửa.",
+          "Thông báo và nhắc khách tuân thủ đồng ý nhận tin."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ thu tiền theo mốc thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore có màn hình mốc tiến độ thi công theo dự án, tùy chọn phân khu, với mã khớp mã mốc của mẫu lịch thanh toán. Mốc được báo cáo đạt với ngày đạt không ở tương lai và biên bản là tài liệu của pháp nhân, rồi được xác nhận bởi người khác người báo cáo hoặc trả lại có lý do; mốc đã xác nhận thì cố định. Khi xác nhận, các đợt cùng mã, còn mở, chưa có hạn trong lịch hợp đồng hiện hành của dự án, đúng phân khu, nhận hạn bằng ngày xác nhận. Thông báo thanh toán có thể sinh từ mẫu Word; nhắc hạn qua SMS hoặc Zalo ZNS gửi cho khách đã đồng ý; phiếu thu cần người thứ hai xác nhận."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Đợt thanh toán theo mốc đến hạn từ ngày nào?",
+        "a": "Nên tính từ ngày mốc được xác nhận chính thức, không lùi về ngày đạt thực tế, để khách không bị coi là chậm oan."
+      },
+      {
+        "q": "Ai nên xác nhận mốc tiến độ?",
+        "a": "Người khác người báo cáo, có thẩm quyền và hiểu hệ quả tài chính của việc xác nhận."
+      },
+      {
+        "q": "Có giới hạn số tiền thu trước bàn giao không?",
+        "a": "Theo Luật Kinh doanh bất động sản 2023, không quá 70% giá trị hợp đồng (50% với bên bán có vốn đầu tư nước ngoài); nên xác nhận với pháp chế."
+      }
+    ]
+  },
+  "en": {
+    "slug": "construction-milestone-payment-collection",
+    "title": "Collecting by Construction Milestones: Confirmation and Due Dates",
+    "description": "How to tie installments to construction milestones: plan milestones, report completion with minutes, two-person confirmation and due dates in the right scope.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "For off-plan housing, many installments are tied not to fixed dates but to construction progress: foundation complete, topping out, facade complete, handover. This matches the principle in real estate business law that payments follow project progress. It also creates an operational step that easily breaks: who confirms the milestone, when do the related installments actually fall due, and how are buyers notified?"
+      },
+      {
+        "type": "p",
+        "text": "Many businesses handle this by email: the project team reports topping out, accounting updates due dates for hundreds of units in a spreadsheet, and sales sends notices. Miss one step and buyers get reminders for installments not yet due, or due installments go unreminded. This article explains a controlled milestone collection process."
+      },
+      {
+        "type": "h2",
+        "text": "Legal basis and principles"
+      },
+      {
+        "type": "p",
+        "text": "Under the 2023 Law on Real Estate Business, payments for off-plan housing are made in several installments, the first no more than 30% of the contract value including the deposit, later ones in line with construction progress, and the total collected before handover no more than 70% of the contract value (50% for a foreign-invested seller). Legal should confirm the schedule design for each project."
+      },
+      {
+        "type": "p",
+        "text": "Operationally, the core principle is that a milestone installment falls due only when the milestone is formally confirmed, not on rumour or a verbal site report."
+      },
+      {
+        "type": "h2",
+        "text": "From milestone to installment"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "milestone-flow",
+          "kind": "flow",
+          "title": "From construction milestone to due installment",
+          "caption": "A milestone is reported by one person and confirmed by another; only on confirmation do installments with the same milestone code receive due dates.",
+          "alt": "Five-step flow: plan milestones matching codes in the payment schedule template, report completion with minutes, another person confirms or returns, installments with the same code fall due, remind and collect.",
+          "steps": [
+            {
+              "label": "Plan milestone",
+              "detail": "Code matches template"
+            },
+            {
+              "label": "Report reached",
+              "detail": "Date, acceptance minutes"
+            },
+            {
+              "label": "Confirm",
+              "detail": "Another person, or return"
+            },
+            {
+              "label": "Installments due",
+              "detail": "Same code, right subdivision"
+            },
+            {
+              "label": "Remind, collect",
+              "detail": "Notices, receipts"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Planning milestones"
+      },
+      {
+        "type": "p",
+        "text": "Each project, or subdivision, has a list of milestones. Milestone codes must match those in the payment schedule template. If the template's third installment is \"on topping out\" with code TOPPING_OUT, the project needs a TOPPING_OUT milestone. On signing, each installment's milestone code is copied into the contract schedule."
+      },
+      {
+        "type": "h3",
+        "text": "Reporting with evidence"
+      },
+      {
+        "type": "p",
+        "text": "When a milestone is reached, the project team reports it with the date reached and supporting evidence such as acceptance minutes. The date cannot be in the future."
+      },
+      {
+        "type": "h3",
+        "text": "Confirmation by a second person"
+      },
+      {
+        "type": "p",
+        "text": "Another person, usually the head of the project team or the project director, reviews and confirms, or returns it with a reason. This decision has big financial consequences: one confirmation can make hundreds of installments due. The reporter cannot confirm their own report, and a confirmed milestone is fixed."
+      },
+      {
+        "type": "h3",
+        "text": "Installments fall due"
+      },
+      {
+        "type": "p",
+        "text": "On confirmation, open installments with that milestone code and no due date, in contracts for the project or the right subdivision, receive a due date. The due date should count from the confirmation date, not back-dated to the date reached, so buyers are not treated as late for time before they could know."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "milestone-pitfalls",
+          "kind": "compare",
+          "title": "Manual vs controlled milestone handling",
+          "caption": "The biggest risks in milestone collection are wrong scope and wrong due dates when updating many units by hand.",
+          "alt": "Comparison of manual handling by email and spreadsheet with a controlled approach using milestone codes, two-person confirmation and automatic due dates in the right scope.",
+          "left": {
+            "title": "Manual",
+            "items": [
+              "Milestones reported by email",
+              "Accounting edits each unit",
+              "Easily applied to wrong subdivision",
+              "Due date back-dated"
+            ]
+          },
+          "right": {
+            "title": "Controlled",
+            "items": [
+              "Coded milestones with minutes",
+              "Confirmed by a second person",
+              "Right project, right subdivision",
+              "Due from confirmation date"
+            ]
+          }
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Milestone codes differ between the payment template and the progress plan, so installments never fall due.",
+          "One subdivision's milestone is applied to another subdivision's contracts.",
+          "Due dates are back-dated, making buyers late the moment they are notified.",
+          "Confirmed milestones are edited, changing due dates already notified."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Notifying and reminding buyers"
+      },
+      {
+        "type": "p",
+        "text": "Once installments fall due, buyers need a payment notice stating the amount, due date and the company's receiving account. Message reminders should go only to buyers who consented. When the buyer pays, the receipt is recorded and confirmed and the balance updated. If the buyer is late, the contract's late payment policy applies within legal limits."
+      },
+      {
+        "type": "h2",
+        "text": "Example and checklist"
+      },
+      {
+        "type": "p",
+        "text": "Example: tower A of project D has 300 signed contracts, each schedule with an \"on topping out\" installment coded TOPPING_OUT. On the 10th, the project team reports topping out for tower A reached on the 8th, with acceptance minutes. On the 12th, the project director confirms. Immediately, open TOPPING_OUT installments in tower A's 300 contracts fall due counting from the 12th; tower B contracts are unaffected. Accounting generates payment notices from a template and reminders go to consenting buyers."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Milestone codes match between the payment template and progress plan.",
+          "Milestones are tied to subdivisions when progress differs between them.",
+          "Completion reports carry minutes; the confirmer differs from the reporter.",
+          "Due dates count from confirmation; confirmed milestones are not edited.",
+          "Notices and reminders respect messaging consent."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports milestone collection"
+      },
+      {
+        "type": "p",
+        "text": "LandCore has a construction milestones screen by project, optionally by subdivision, with codes matching the payment schedule template. A milestone is reported with a date reached that is not in the future and minutes stored as an entity document, then confirmed by someone other than the reporter or returned with a reason; confirmed milestones are fixed. On confirmation, open installments with the same code and no due date in the project's current contract schedules, in the right subdivision, receive the confirmation date as their due date. Payment notices can be generated from Word templates; SMS or Zalo ZNS reminders go to consenting buyers; receipts need second-person confirmation."
+      }
+    ],
+    "faq": [
+      {
+        "q": "From what date is a milestone installment due?",
+        "a": "From the date the milestone is formally confirmed, not back-dated to when it was reached, so buyers are not unfairly late."
+      },
+      {
+        "q": "Who should confirm a construction milestone?",
+        "a": "Someone other than the reporter, with authority and an understanding of the financial consequences."
+      },
+      {
+        "q": "Is there a limit on collections before handover?",
+        "a": "Under the 2023 Law on Real Estate Business, no more than 70% of the contract value (50% for a foreign-invested seller); confirm with legal."
+      }
+    ]
+  }
+}

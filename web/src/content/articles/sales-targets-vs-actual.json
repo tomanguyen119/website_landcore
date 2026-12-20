@@ -1,0 +1,404 @@
+{
+  "key": "sales-targets-vs-actual",
+  "published": "2026-11-18",
+  "topic": "real-estate-management",
+  "cover": "targets",
+  "modules": [
+    "analytics",
+    "sales",
+    "finance"
+  ],
+  "related": [
+    "sales-team-management",
+    "real-estate-kpi-framework",
+    "executive-dashboard-real-estate"
+  ],
+  "vi": {
+    "slug": "chi-tieu-kinh-doanh-ke-hoach-thuc-hien-bat-dong-san",
+    "title": "Chỉ tiêu kinh doanh bất động sản: lập, duyệt và so sánh thực hiện",
+    "description": "Cách đặt chỉ tiêu kinh doanh bất động sản theo dự án, nhóm, đại lý; quản lý phiên bản, phê duyệt bốn mắt và so sánh thực hiện với kế hoạch cho đúng.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "“Tháng này đạt bao nhiêu phần trăm kế hoạch?” là câu hỏi quen thuộc trong mọi cuộc họp kinh doanh. Nhưng câu trả lời thường khác nhau tùy người trả lời. Phòng kinh doanh tính theo số căn đã đặt cọc, kế toán tính theo tiền đã thu, ban điều hành nhìn giá trị hợp đồng đã ký. Kế hoạch thì có nhiều phiên bản trong các tệp Excel gửi qua email, không ai chắc phiên bản nào là chính thức."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách xây dựng hệ thống chỉ tiêu kinh doanh bất động sản rõ ràng: chọn chỉ số, đặt phạm vi, quản lý phiên bản, phê duyệt, và so sánh với thực hiện mà không tạo ra con số gây hiểu nhầm."
+      },
+      {
+        "type": "h2",
+        "text": "Chọn chỉ số để đặt chỉ tiêu"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "target-metrics",
+          "kind": "matrix",
+          "title": "Các chỉ số thường dùng để đặt chỉ tiêu",
+          "caption": "Mỗi chỉ số cần một định nghĩa duy nhất trong từ điển chỉ số, để thực hiện và kế hoạch được đo cùng một cách.",
+          "alt": "Bảng chỉ số đặt chỉ tiêu: số lead mới, số giữ chỗ, số đặt cọc, số căn bán và giá trị hợp đồng, tiền thu, số căn bàn giao, kèm bộ phận chịu trách nhiệm.",
+          "corner": "Chỉ số",
+          "columns": [
+            "Đơn vị",
+            "Bộ phận chính"
+          ],
+          "rows": [
+            {
+              "label": "Lead mới",
+              "cells": [
+                "Số lượng",
+                "Marketing"
+              ]
+            },
+            {
+              "label": "Giữ chỗ, đặt cọc",
+              "cells": [
+                "Số lượng",
+                "Kinh doanh, đại lý"
+              ]
+            },
+            {
+              "label": "Căn bán, giá trị hợp đồng",
+              "cells": [
+                "Số căn, đồng",
+                "Kinh doanh"
+              ]
+            },
+            {
+              "label": "Tiền thu",
+              "cells": [
+                "Đồng",
+                "Thu tiền, kế toán"
+              ]
+            },
+            {
+              "label": "Căn bàn giao",
+              "cells": [
+                "Số căn",
+                "Bàn giao"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Mỗi chỉ số phản ánh một giai đoạn trong chuỗi giá trị. Đặt chỉ tiêu cho nhiều giai đoạn giúp phát hiện điểm nghẽn: nếu số đặt cọc đạt nhưng giá trị hợp đồng không đạt, có thể vấn đề nằm ở khâu chuyển từ cọc sang hợp đồng. Điều quan trọng là mỗi chỉ số có một định nghĩa duy nhất. Ví dụ, “căn bán” được tính khi ký hợp đồng hay khi đặt cọc? Có trừ các giao dịch đã hủy không? Định nghĩa phải được ghi trong từ điển chỉ số và dùng chung cho cả kế hoạch lẫn thực hiện."
+      },
+      {
+        "type": "p",
+        "text": "Chỉ số dạng đếm như số căn, số lead phải là số nguyên. Chỉ số tiền tệ nên thống nhất đơn vị và quy tắc tính thuế: giá trị hợp đồng gồm hay không gồm thuế giá trị gia tăng và kinh phí bảo trì."
+      },
+      {
+        "type": "h2",
+        "text": "Phạm vi và kỳ của chỉ tiêu"
+      },
+      {
+        "type": "p",
+        "text": "Chỉ tiêu có thể đặt cho cả pháp nhân, cho từng dự án, cho từng nhóm bán hoặc từng đại lý. Kỳ có thể là tháng, quý hoặc năm. Một dòng chỉ tiêu nên chỉ có một phạm vi rõ ràng: không vừa giao cho nhóm bán vừa giao cho đại lý trong cùng một dòng, vì như vậy không biết ai chịu trách nhiệm."
+      },
+      {
+        "type": "p",
+        "text": "Cũng cần tránh chồng chéo: hai kế hoạch khác nhau cùng đặt chỉ tiêu đã duyệt cho cùng chỉ số, cùng phạm vi, cùng kỳ sẽ khiến báo cáo không biết lấy số nào. Hệ thống nên kiểm tra và chặn tình huống này khi trình duyệt."
+      },
+      {
+        "type": "h2",
+        "text": "Phiên bản và phê duyệt"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "target-approval",
+          "kind": "flow",
+          "title": "Vòng đời một kế hoạch chỉ tiêu",
+          "caption": "Chỉ có một phiên bản được duyệt có hiệu lực cho mỗi kế hoạch; điều chỉnh kế hoạch là tạo phiên bản mới, không sửa phiên bản đã duyệt.",
+          "alt": "Lưu đồ năm bước: soạn nháp hoặc nhập Excel, trình duyệt, người khác người lập phê duyệt, phiên bản có hiệu lực, điều chỉnh bằng phiên bản mới thay thế phiên bản cũ.",
+          "steps": [
+            {
+              "label": "Soạn nháp",
+              "detail": "Nhập tay hoặc từ Excel"
+            },
+            {
+              "label": "Trình duyệt",
+              "detail": "Kiểm tra chồng chéo"
+            },
+            {
+              "label": "Phê duyệt",
+              "detail": "Người duyệt khác người lập"
+            },
+            {
+              "label": "Có hiệu lực",
+              "detail": "Dùng để so sánh"
+            },
+            {
+              "label": "Phiên bản mới",
+              "detail": "Thay thế bản cũ"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "p",
+        "text": "Kế hoạch chỉ tiêu thường được điều chỉnh giữa năm khi thị trường thay đổi hoặc dự án chậm mở bán. Nếu sửa trực tiếp vào kế hoạch đã duyệt, lịch sử mất và báo cáo các kỳ trước bị thay đổi. Cách đúng là tạo phiên bản mới, trình duyệt lại; khi phiên bản mới được duyệt, phiên bản cũ chuyển sang trạng thái bị thay thế nhưng vẫn được lưu."
+      },
+      {
+        "type": "p",
+        "text": "Người lập kế hoạch không nên tự duyệt kế hoạch của mình. Nguyên tắc bốn mắt này đặc biệt quan trọng khi chỉ tiêu gắn với thưởng: người được giao chỉ tiêu không thể tự hạ chỉ tiêu."
+      },
+      {
+        "type": "h2",
+        "text": "So sánh thực hiện với kế hoạch cho đúng"
+      },
+      {
+        "type": "p",
+        "text": "Đây là chỗ nhiều báo cáo tạo ra con số gây hiểu nhầm. Một số nguyên tắc:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chỉ so sánh với chỉ tiêu đã được duyệt, không dùng bản nháp.",
+          "Không tự chia đều chỉ tiêu cho kỳ lẻ. Nếu chỉ tiêu quý là 30 căn, xem báo cáo từ ngày 1 đến ngày 20 của tháng đầu quý không có nghĩa là chỉ tiêu 6,7 căn; bán hàng bất động sản không đều theo ngày. Khoảng thời gian xem nên bao trọn các kỳ chỉ tiêu, hoặc hệ thống phải báo rõ là kỳ không khớp.",
+          "Chú ý phạm vi người xem. Nếu một người chỉ được xem hai trong năm dự án của pháp nhân, so thực hiện của hai dự án với chỉ tiêu của cả pháp nhân sẽ cho tỷ lệ đạt thấp giả tạo. Báo cáo cần nhận ra và báo phạm vi không đầy đủ.",
+          "Thực hiện phải tính đúng theo định nghĩa trong từ điển chỉ số."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Chỉ tiêu, thưởng và hành vi"
+      },
+      {
+        "type": "p",
+        "text": "Chỉ tiêu ảnh hưởng mạnh tới hành vi. Nếu thưởng chỉ theo số đặt cọc, nhân viên có thể đẩy khách đặt cọc vội rồi hủy, làm tăng tỷ lệ hủy và tốn công hoàn tiền. Nếu chỉ tiêu cuối quý quá áp lực, có thể xuất hiện chiết khấu ngoài chính sách để chốt cho kịp. Doanh nghiệp nên cân bằng giữa chỉ số số lượng và chỉ số chất lượng, chẳng hạn kết hợp số căn bán với tỷ lệ hủy và tiền thu đúng hạn, đồng thời giữ kiểm soát phê duyệt chiết khấu độc lập với chỉ tiêu."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ minh họa"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ giả định: kế hoạch năm của một pháp nhân có chỉ tiêu quý I là 120 căn bán cho dự án A, chia cho hai nhóm bán 70 và 50 căn, và 2 đại lý mỗi đại lý 20 căn trong phần chỉ tiêu riêng. Cuối tháng hai, giám đốc kinh doanh mở báo cáo quý I và thấy hệ thống báo kỳ chưa trọn thay vì một tỷ lệ phần trăm dễ gây hiểu nhầm. Đến hết quý, báo cáo hiển thị thực hiện, chỉ tiêu, phần trăm đạt và chênh lệch cho từng nhóm và từng đại lý. Tháng tư, do dự án B mở bán chậm, kế hoạch được điều chỉnh bằng một phiên bản mới, được phó tổng giám đốc phê duyệt; báo cáo quý I vẫn giữ nguyên số liệu so sánh với phiên bản đã duyệt."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ chỉ tiêu kinh doanh ra sao"
+      },
+      {
+        "type": "p",
+        "text": "LandCore có trang Kế hoạch và chỉ tiêu: kế hoạch theo tháng, quý hoặc năm, dòng chỉ tiêu theo pháp nhân, dự án, phòng ban hoặc đại lý, nhập từ Excel hoặc CSV. Chỉ số đặt chỉ tiêu lấy từ từ điển chỉ số như giá trị hợp đồng, số căn bán, đặt cọc, giữ chỗ, lead mới, tiền thu, số căn bàn giao. Kế hoạch được duyệt qua quy trình TARGET_PLAN, người lập không tự duyệt; sửa kế hoạch đã duyệt là tạo phiên bản mới. Hệ thống chặn chỉ tiêu chồng chéo, không chia tỷ lệ cho kỳ lẻ và báo trạng thái như kỳ không khớp hoặc phạm vi chưa đủ. Phần trăm đạt hiện trên bảng điều hành, KPI của dashboard động và Report Studio."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên đặt chỉ tiêu theo tiền thu thay vì giá trị hợp đồng?",
+        "a": "Nên đặt cả hai: giá trị hợp đồng đo kết quả bán, tiền thu đo dòng tiền. Hai chỉ số có bộ phận chịu trách nhiệm khác nhau."
+      },
+      {
+        "q": "Điều chỉnh chỉ tiêu giữa năm thế nào cho minh bạch?",
+        "a": "Tạo phiên bản kế hoạch mới và trình duyệt lại; phiên bản cũ được lưu với trạng thái bị thay thế để vẫn truy vết được."
+      },
+      {
+        "q": "Vì sao báo cáo không hiển thị phần trăm đạt giữa kỳ?",
+        "a": "Vì chia đều chỉ tiêu theo ngày dễ gây hiểu nhầm với bán hàng bất động sản; nên xem theo trọn kỳ hoặc đặt chỉ tiêu theo tháng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-sales-targets-vs-actual",
+    "title": "Real Estate Sales Targets: Set, Approve and Track Actuals",
+    "description": "How to set real estate sales targets by project, team and agency, manage versions, apply four-eyes approval and compare actuals with plan correctly.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "\"What percentage of plan did we hit this month?\" is a question in every sales meeting. Yet the answer depends on who answers. Sales counts deposited units, accounting counts cash collected, management looks at signed contract value. The plan exists in several spreadsheet versions sent by email, and nobody is sure which is official."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to build a clear target system for real estate sales: choosing metrics, setting scope, managing versions, approving, and comparing with actuals without producing misleading numbers."
+      },
+      {
+        "type": "h2",
+        "text": "Choosing metrics for targets"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "target-metrics",
+          "kind": "matrix",
+          "title": "Metrics commonly used for targets",
+          "caption": "Each metric needs one definition in the metric dictionary, so actuals and targets are measured the same way.",
+          "alt": "Table of target metrics: new leads, holds, deposits, units sold and contract value, cash collected and units handed over, with unit and owning team.",
+          "corner": "Metric",
+          "columns": [
+            "Unit",
+            "Main owner"
+          ],
+          "rows": [
+            {
+              "label": "New leads",
+              "cells": [
+                "Count",
+                "Marketing"
+              ]
+            },
+            {
+              "label": "Holds, deposits",
+              "cells": [
+                "Count",
+                "Sales, agencies"
+              ]
+            },
+            {
+              "label": "Units sold, contract value",
+              "cells": [
+                "Units, dong",
+                "Sales"
+              ]
+            },
+            {
+              "label": "Cash collected",
+              "cells": [
+                "Dong",
+                "Collections, accounting"
+              ]
+            },
+            {
+              "label": "Units handed over",
+              "cells": [
+                "Units",
+                "Handover"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Each metric reflects one stage of the value chain. Targets at several stages reveal bottlenecks: if deposits hit target but contract value does not, the problem may lie between deposit and contract. What matters is one definition per metric. Is a \"unit sold\" counted at contract signing or at deposit? Are cancelled deals excluded? The definition belongs in the metric dictionary and is shared by plan and actual."
+      },
+      {
+        "type": "p",
+        "text": "Count metrics such as units and leads must be whole numbers. Money metrics need a consistent unit and tax convention: does contract value include VAT and the maintenance fund?"
+      },
+      {
+        "type": "h2",
+        "text": "Target scope and periods"
+      },
+      {
+        "type": "p",
+        "text": "Targets can be set for a whole legal entity, a project, a sales team or an agency, by month, quarter or year. Each target line should have one clear scope: not a sales team and an agency on the same line, or nobody knows who is accountable."
+      },
+      {
+        "type": "p",
+        "text": "Avoid overlaps too: two different plans with approved targets for the same metric, scope and period leave reports unsure which number to use. The system should detect and block this on submission."
+      },
+      {
+        "type": "h2",
+        "text": "Versions and approval"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "target-approval",
+          "kind": "flow",
+          "title": "The lifecycle of a target plan",
+          "caption": "Only one approved version is in force per plan; adjusting a plan creates a new version rather than editing the approved one.",
+          "alt": "Five-step flow: draft or import from Excel, submit, approval by someone other than the author, version in force, adjustment by a new version superseding the old.",
+          "steps": [
+            {
+              "label": "Draft",
+              "detail": "Manual or Excel import"
+            },
+            {
+              "label": "Submit",
+              "detail": "Overlap check"
+            },
+            {
+              "label": "Approve",
+              "detail": "Approver is not the author"
+            },
+            {
+              "label": "In force",
+              "detail": "Used for comparison"
+            },
+            {
+              "label": "New version",
+              "detail": "Supersedes the old"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "p",
+        "text": "Target plans are often adjusted mid-year when markets shift or a launch slips. Editing an approved plan directly loses history and changes past reports. Instead, create a new version and submit it; once approved, the old version becomes superseded but is kept."
+      },
+      {
+        "type": "p",
+        "text": "Authors should not approve their own plans. This four-eyes principle matters especially when targets drive bonuses: those given a target cannot lower it themselves."
+      },
+      {
+        "type": "h2",
+        "text": "Comparing actuals with plan correctly"
+      },
+      {
+        "type": "p",
+        "text": "This is where many reports mislead. Some principles:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Compare only against approved targets, never drafts.",
+          "Do not prorate targets for partial periods. A quarterly target of 30 units does not mean 6.7 units for the first 20 days; real estate sales are not evenly spread. The date range should cover whole target periods, or the system must say the periods do not match.",
+          "Mind the viewer's scope. If someone can see only two of an entity's five projects, comparing those two projects with the entity target produces an artificially low achievement rate. Reports must detect and flag partial scope.",
+          "Actuals must follow the metric dictionary definition."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Targets, bonuses and behaviour"
+      },
+      {
+        "type": "p",
+        "text": "Targets shape behaviour strongly. Pay bonuses only on deposits and salespeople may push hasty deposits that are later cancelled, raising cancellation rates and refund work. Excessive quarter-end pressure can lead to off-policy discounts to close in time. Balance quantity with quality metrics, for example units sold together with cancellation rate and on-time cash collection, and keep discount approval independent of targets."
+      },
+      {
+        "type": "h2",
+        "text": "Worked example"
+      },
+      {
+        "type": "p",
+        "text": "Hypothetical example: an entity's annual plan sets a Q1 target of 120 units sold for project A, split between two sales teams at 70 and 50 units, plus separate targets of 20 units each for two agencies. At the end of February, the sales director opens the Q1 report and sees a partial period notice instead of a misleading percentage. At quarter end, the report shows actual, target, achievement and variance for each team and agency. In April, as project B's launch slips, the plan is adjusted through a new version approved by the deputy general director; Q1 comparisons still refer to the version that was approved at the time."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports sales targets"
+      },
+      {
+        "type": "p",
+        "text": "LandCore has a Plans and targets page: plans by month, quarter or year, target lines by legal entity, project, department or agency, with Excel or CSV import. Target metrics come from the metric dictionary, such as contract value, units sold, deposits, holds, new leads, cash collected and units handed over. Plans are approved through the TARGET_PLAN workflow and authors cannot approve their own; changing an approved plan creates a new version. The system blocks overlapping targets, does not prorate partial periods and reports statuses such as period mismatch or partial scope. Achievement appears on the executive dashboard, dynamic dashboard KPIs and Report Studio."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should targets be on cash collected or contract value?",
+        "a": "Set both: contract value measures sales results, cash measures cash flow, and different teams own each."
+      },
+      {
+        "q": "How do we adjust targets mid-year transparently?",
+        "a": "Create a new plan version and resubmit it; the old version is kept as superseded so it remains traceable."
+      },
+      {
+        "q": "Why doesn't the report show achievement mid-period?",
+        "a": "Because spreading targets evenly by day misleads in real estate sales; view whole periods or set monthly targets."
+      }
+    ]
+  }
+}

@@ -1,0 +1,367 @@
+{
+  "key": "land-bank-legal-tracking",
+  "published": "2026-12-02",
+  "topic": "real-estate-management",
+  "cover": "parcelDetail",
+  "modules": [
+    "legal",
+    "investment",
+    "projects",
+    "documents"
+  ],
+  "related": [
+    "land-parcel-management",
+    "sales-gate-legal-readiness",
+    "legal-document-checklist-developers"
+  ],
+  "vi": {
+    "slug": "theo-doi-phap-ly-quy-dat-du-an",
+    "title": "Theo dõi pháp lý quỹ đất và dự án: từ thửa đất đến mở bán",
+    "description": "Cách theo dõi pháp lý quỹ đất và dự án có hệ thống: văn bản có xác minh, hiệu lực và hết hạn, mức mật, tranh chấp và liên kết tới điều kiện mở bán.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Một dự án bất động sản đi qua chuỗi thủ tục pháp lý dài: từ nhận chuyển nhượng hoặc được giao, cho thuê đất, chấp thuận chủ trương đầu tư, quy hoạch chi tiết, giấy phép xây dựng, nghiệm thu móng, bảo lãnh của ngân hàng, đến văn bản đủ điều kiện đưa nhà ở hình thành trong tương lai vào kinh doanh. Mỗi bước tạo ra những văn bản có giá trị pháp lý, có số hiệu, ngày ban hành, cơ quan ban hành, và nhiều văn bản có thời hạn."
+      },
+      {
+        "type": "p",
+        "text": "Khi những văn bản này nằm trong tủ hồ sơ và các thư mục chia sẻ, doanh nghiệp gặp những rủi ro rất thực tế: không biết văn bản nào là bản mới nhất; văn bản hết hạn mà không ai để ý; phòng kinh doanh mở bán khi hồ sơ chưa đủ; hoặc thông tin mật của dự án bị chia sẻ rộng rãi. Bài viết này trình bày cách theo dõi pháp lý quỹ đất và dự án như một hệ thống, không phải một tủ hồ sơ."
+      },
+      {
+        "type": "h2",
+        "text": "Hai lớp pháp lý: thửa đất và dự án"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "legal-layers",
+          "kind": "stack",
+          "title": "Các lớp pháp lý từ đất đến mở bán",
+          "caption": "Mỗi lớp dựa trên lớp bên dưới; thiếu sót ở lớp đất sẽ ảnh hưởng tới mọi bước phía trên.",
+          "alt": "Sơ đồ chồng bốn lớp từ dưới lên: thửa đất và giấy chứng nhận, văn bản đầu tư và quy hoạch, văn bản xây dựng, điều kiện kinh doanh và mở bán.",
+          "layers": [
+            {
+              "label": "Điều kiện mở bán",
+              "detail": "Danh mục hồ sơ theo quy tắc đã duyệt"
+            },
+            {
+              "label": "Văn bản xây dựng",
+              "detail": "Giấy phép, nghiệm thu"
+            },
+            {
+              "label": "Văn bản đầu tư, quy hoạch",
+              "detail": "Chủ trương, quy hoạch chi tiết"
+            },
+            {
+              "label": "Thửa đất",
+              "detail": "Giấy chứng nhận, mục đích, thời hạn"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Lớp đầu tiên là thửa đất: vị trí, diện tích, mục đích, thời hạn, giấy chứng nhận. Lớp tiếp theo là các văn bản của dự án: chủ trương đầu tư, quy hoạch, giấy phép xây dựng và các văn bản liên quan. Lớp trên cùng là điều kiện để bán: danh mục hồ sơ cần có trước khi giữ chỗ, đặt cọc, ký hợp đồng. Theo dõi pháp lý tốt nghĩa là nhìn được cả ba lớp và mối liên hệ giữa chúng."
+      },
+      {
+        "type": "h2",
+        "text": "Văn bản pháp lý như một bản ghi có vòng đời"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "legal-doc-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời một văn bản pháp lý",
+          "caption": "Nội dung văn bản không đổi sau khi xác minh; văn bản mới thay thế văn bản cũ thay vì sửa đè.",
+          "alt": "Lưu đồ năm bước: nhập văn bản và tệp scan, người khác xác minh, đang hiệu lực, hết hạn hoặc bị thay thế hoặc bị thu hồi, cảnh báo cho các hồ sơ đang dùng văn bản.",
+          "steps": [
+            {
+              "label": "Nhập văn bản",
+              "detail": "Loại, số hiệu, tệp scan"
+            },
+            {
+              "label": "Xác minh",
+              "detail": "Người khác người nhập"
+            },
+            {
+              "label": "Hiệu lực",
+              "detail": "Dùng cho hồ sơ mở bán"
+            },
+            {
+              "label": "Hết hạn, thay thế",
+              "detail": "Hoặc thu hồi"
+            },
+            {
+              "label": "Cảnh báo",
+              "detail": "Hồ sơ đang dùng văn bản"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "p",
+        "text": "Mỗi văn bản nên được quản lý như một bản ghi có loại, số hiệu, ngày ban hành, cơ quan ban hành, ngày hết hạn nếu có, và bắt buộc có tệp scan. Văn bản được một người nhập và một người khác xác minh. Sau khi xác minh, nội dung không sửa được; nếu có văn bản điều chỉnh, văn bản mới được nhập và văn bản cũ chuyển sang bị thay thế. Cách này giữ được lịch sử pháp lý đầy đủ của dự án."
+      },
+      {
+        "type": "h3",
+        "text": "Hiệu lực và hết hạn"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều văn bản có thời hạn. Khi văn bản hết hạn hoặc bị thu hồi, các hồ sơ đang dựa vào nó, đặc biệt là hồ sơ điều kiện mở bán, cần được cảnh báo. Có doanh nghiệp chọn tự động đóng mở bán khi văn bản hết hạn; có doanh nghiệp chỉ cảnh báo để pháp chế đánh giá. Quan trọng là lựa chọn này được quyết định rõ ràng và có người theo dõi."
+      },
+      {
+        "type": "h3",
+        "text": "Mức mật"
+      },
+      {
+        "type": "p",
+        "text": "Một số văn bản pháp lý là thông tin nhạy cảm, như văn bản đàm phán, hồ sơ tranh chấp. Văn bản mật nên được che tóm tắt và tệp với người không có quyền xem tương ứng."
+      },
+      {
+        "type": "h2",
+        "text": "Liên kết pháp lý với điều kiện mở bán"
+      },
+      {
+        "type": "p",
+        "text": "Luật Kinh doanh bất động sản 2023 quy định các điều kiện để đưa nhà ở, công trình xây dựng hình thành trong tương lai vào kinh doanh, và chỉ khi đủ điều kiện thì chủ đầu tư mới được thu tiền đặt cọc. Danh mục hồ sơ cụ thể cho từng dự án nên được pháp chế ban hành thành quy tắc, và mỗi mục trong danh mục được gắn với một văn bản đã xác minh, còn hiệu lực. Một người chuẩn bị, một người khác xác nhận từng mục. Quyết định mở bán đi qua quy trình phê duyệt, và hệ thống kiểm tra lại danh mục tại thời điểm duyệt."
+      },
+      {
+        "type": "p",
+        "text": "Cách làm này biến câu hỏi “dự án đã đủ hồ sơ để bán chưa” từ một cuộc họp thành một trạng thái có thể kiểm tra."
+      },
+      {
+        "type": "h2",
+        "text": "Ai chịu trách nhiệm?"
+      },
+      {
+        "type": "p",
+        "text": "Theo dõi pháp lý không chỉ là việc của phòng pháp chế. Phòng đầu tư cần biết tình trạng pháp lý của thửa đất khi lập phương án; ban quản lý dự án cần biết giấy phép xây dựng còn hiệu lực; phòng kinh doanh cần biết mức mở bán hiện tại; ban điều hành cần một bức tranh tổng thể. Một hệ thống chung giúp mỗi bộ phận thấy phần mình cần, theo quyền, mà không phải xin bản sao hồ sơ."
+      },
+      {
+        "type": "p",
+        "text": "Phân vai rõ ràng cũng quan trọng: ai nhập văn bản, ai xác minh, ai theo dõi ngày hết hạn, ai quyết định khi văn bản bị thu hồi. Khi các vai này được gắn với quyền trong hệ thống, nguyên tắc bốn mắt được thực thi tự động thay vì phụ thuộc vào sự cẩn thận của từng người."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ và checklist"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ: dự án C gồm hai phân khu. Pháp chế nhập các văn bản của dự án, mỗi văn bản kèm bản scan; một chuyên viên khác xác minh. Khi chuẩn bị mở bán phân khu 1, danh mục hồ sơ theo quy tắc gồm các văn bản cần cho mức giữ chỗ, đặt cọc và hợp đồng. Mỗi mục được gắn văn bản đã xác minh và xác nhận bởi người thứ hai. Khi một văn bản có thời hạn sắp hết, hệ thống cảnh báo để pháp chế làm thủ tục gia hạn, tránh việc phát hiện khi đã có khách đặt cọc."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mỗi văn bản có loại, số hiệu, ngày, cơ quan ban hành và bản scan.",
+          "Người xác minh khác người nhập; nội dung không sửa sau khi xác minh.",
+          "Văn bản điều chỉnh thay thế văn bản cũ, không ghi đè.",
+          "Theo dõi ngày hết hạn và cảnh báo trước.",
+          "Danh mục hồ sơ mở bán do pháp chế ban hành thành quy tắc."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ theo dõi pháp lý thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore có sổ thửa đất với xác minh hai người và đánh dấu tranh chấp, cùng module pháp lý quản lý loại văn bản và văn bản với vòng đời nháp, đã xác minh, hết hạn, bị thay thế, bị thu hồi; bắt buộc tệp scan cùng pháp nhân, người xác minh khác người nhập, nội dung bất biến sau nháp. Văn bản mật bị che với người không có quyền. Danh mục hồ sơ mở bán chỉ đến từ quy tắc SAL_GATE_REQUIREMENTS đã duyệt theo ba mức giữ chỗ, đặt cọc, hợp đồng; mỗi mục có người chuẩn bị và người xác nhận khác nhau. Quyết định mở hoặc đóng đi qua quy trình phê duyệt, hệ thống tính lại khi duyệt. Văn bản hết hạn hoặc bị thu hồi tạo cảnh báo, không tự đóng mở bán."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Văn bản hết hạn có tự động dừng mở bán không?",
+        "a": "Tùy chính sách doanh nghiệp; nhiều doanh nghiệp chọn cảnh báo để pháp chế đánh giá rồi quyết định đóng qua quy trình phê duyệt."
+      },
+      {
+        "q": "Vì sao không cho sửa văn bản sau khi xác minh?",
+        "a": "Để giữ lịch sử pháp lý chính xác; văn bản điều chỉnh được nhập mới và thay thế văn bản cũ."
+      },
+      {
+        "q": "Hệ thống có xác nhận dự án đủ điều kiện bán không?",
+        "a": "Không tự xác nhận; danh mục do pháp chế ban hành, từng mục được hai người kiểm tra và quyết định mở bán qua phê duyệt."
+      }
+    ]
+  },
+  "en": {
+    "slug": "land-bank-project-legal-tracking",
+    "title": "Tracking Land and Project Legal Status, From Parcel to Launch",
+    "description": "How to track land and project legal status systematically: verified documents, validity and expiry, confidentiality, disputes and links to sales readiness.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "A real estate project passes through a long chain of legal steps: acquiring a transfer or being allocated or leased land, investment policy approval, detailed planning, construction permit, foundation acceptance, bank guarantee and finally the document confirming off-plan housing is eligible for sale. Each step produces legal documents with numbers, issue dates and issuing authorities, and many have expiry dates."
+      },
+      {
+        "type": "p",
+        "text": "When these documents live in filing cabinets and shared folders, the risks are concrete: nobody knows which version is current; documents expire unnoticed; sales launches before the file is complete; or confidential project information is shared widely. This article explains how to track land and project legal status as a system, not a filing cabinet."
+      },
+      {
+        "type": "h2",
+        "text": "Two legal layers: parcels and projects"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "legal-layers",
+          "kind": "stack",
+          "title": "Legal layers from land to sales launch",
+          "caption": "Each layer rests on the one below; gaps at the land layer affect every step above.",
+          "alt": "Four-layer stack from bottom to top: parcels and certificates, investment and planning documents, construction documents, sale eligibility and launch.",
+          "layers": [
+            {
+              "label": "Sales readiness",
+              "detail": "Document checklist from an approved rule"
+            },
+            {
+              "label": "Construction documents",
+              "detail": "Permits, acceptance"
+            },
+            {
+              "label": "Investment, planning",
+              "detail": "Policy approval, detailed plan"
+            },
+            {
+              "label": "Land parcels",
+              "detail": "Certificate, use, term"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The first layer is the parcel: location, area, use, term and certificate. Next come project documents: investment approval, planning, construction permit and related papers. At the top are the conditions for selling: the documents required before holds, deposits and contracts. Good legal tracking means seeing all three layers and how they connect."
+      },
+      {
+        "type": "h2",
+        "text": "Legal documents as records with a lifecycle"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "legal-doc-lifecycle",
+          "kind": "flow",
+          "title": "The lifecycle of a legal document",
+          "caption": "Content does not change after verification; a new document supersedes the old one instead of overwriting it.",
+          "alt": "Five-step flow: enter document and scan, verified by another person, in force, expired or superseded or revoked, warnings for files that rely on it.",
+          "steps": [
+            {
+              "label": "Enter document",
+              "detail": "Type, number, scan"
+            },
+            {
+              "label": "Verify",
+              "detail": "Not the person who entered it"
+            },
+            {
+              "label": "In force",
+              "detail": "Used for sales readiness"
+            },
+            {
+              "label": "Expired, superseded",
+              "detail": "Or revoked"
+            },
+            {
+              "label": "Warn",
+              "detail": "Files relying on it"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "p",
+        "text": "Each document should be a record with type, number, issue date, issuing authority, expiry date if any, and a mandatory scan. One person enters it and another verifies it. After verification the content cannot change; if an amending document is issued, it is entered as new and the old one becomes superseded. This keeps the project's full legal history."
+      },
+      {
+        "type": "h3",
+        "text": "Validity and expiry"
+      },
+      {
+        "type": "p",
+        "text": "Many documents expire. When one expires or is revoked, files that rely on it, especially sales readiness, should be flagged. Some businesses close sales automatically on expiry; others only warn so legal can assess. What matters is that the choice is explicit and someone owns it."
+      },
+      {
+        "type": "h3",
+        "text": "Confidentiality"
+      },
+      {
+        "type": "p",
+        "text": "Some legal documents are sensitive, such as negotiation papers or dispute files. Confidential documents should have their summary and file hidden from users without the matching permission."
+      },
+      {
+        "type": "h2",
+        "text": "Linking legal status to sales readiness"
+      },
+      {
+        "type": "p",
+        "text": "The 2023 Law on Real Estate Business sets conditions for putting off-plan housing and construction into business, and developers may only collect deposits once those conditions are met. The specific checklist for each project should be issued by legal as a rule, with each item linked to a verified, valid document. One person prepares and another confirms each item. The decision to open sales goes through approval, and the system rechecks the checklist at approval time."
+      },
+      {
+        "type": "p",
+        "text": "This turns \"is the project ready to sell?\" from a meeting into a checkable status."
+      },
+      {
+        "type": "h2",
+        "text": "Who is responsible?"
+      },
+      {
+        "type": "p",
+        "text": "Legal tracking is not only legal's job. The investment team needs parcel status when preparing a case; the project team needs to know the construction permit is valid; sales needs the current launch level; management needs the overall picture. A shared system lets each team see what it needs, by permission, without requesting copies of files."
+      },
+      {
+        "type": "p",
+        "text": "Clear roles matter too: who enters documents, who verifies, who watches expiry dates and who decides when a document is revoked. When these roles are tied to system permissions, the four-eyes principle is enforced automatically rather than depending on individual care."
+      },
+      {
+        "type": "h2",
+        "text": "Example and checklist"
+      },
+      {
+        "type": "p",
+        "text": "Example: project C has two subdivisions. Legal enters the project documents with scans, and another specialist verifies them. Preparing to launch subdivision 1, the rule-based checklist lists documents needed for the hold, deposit and contract levels. Each item is linked to a verified document and confirmed by a second person. When a time-limited document nears expiry, the system warns legal to renew it, rather than discovering it after buyers have deposited."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Every document has type, number, date, authority and a scan.",
+          "The verifier differs from the person who entered it; content is locked after verification.",
+          "Amendments supersede old documents instead of overwriting.",
+          "Expiry dates are tracked with advance warning.",
+          "The sales readiness checklist is issued by legal as a rule."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports legal tracking"
+      },
+      {
+        "type": "p",
+        "text": "LandCore has a parcel register with two-person verification and dispute flags, and a legal module for document types and documents with a lifecycle of draft, verified, expired, superseded and revoked; a scan from the same legal entity is mandatory, the verifier differs from the person who entered it, and content is immutable after draft. Confidential documents are masked for users without permission. The sales readiness checklist comes only from the approved SAL_GATE_REQUIREMENTS rule across hold, deposit and contract levels, with different preparer and confirmer per item. Opening or closing sales goes through approval, with recalculation at approval time. Expired or revoked documents raise warnings and do not close sales automatically."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does an expired document automatically stop sales?",
+        "a": "It depends on company policy; many choose to warn so legal can assess, then close sales through the approval workflow."
+      },
+      {
+        "q": "Why can't documents be edited after verification?",
+        "a": "To keep an accurate legal history; amending documents are entered as new and supersede the old ones."
+      },
+      {
+        "q": "Does the system confirm that a project is eligible for sale?",
+        "a": "Not on its own; legal issues the checklist, each item is checked by two people and the launch decision goes through approval."
+      }
+    ]
+  }
+}

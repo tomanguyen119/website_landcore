@@ -1,0 +1,316 @@
+{
+ "key": "ai-cfo-cash-forecast",
+ "published": "2026-12-15",
+ "topic": "ai-in-real-estate",
+ "cover": "cashFlow",
+ "modules": [
+  "finance",
+  "investment",
+  "analytics"
+ ],
+ "related": [
+  "cash-flow-planning-developers",
+  "ai-reporting-grounded-numbers",
+  "receivables-aging-real-estate"
+ ],
+ "vi": {
+  "slug": "ai-cho-cfo-du-bao-dong-tien",
+  "title": "AI cho giám đốc tài chính bất động sản: hỏi nhanh về dòng tiền",
+  "description": "CFO có thể dùng AI để hỏi nhanh về dòng tiền, công nợ, ngân sách, hiệu quả đầu tư. AI đọc số đã tính, không tự dự báo và không thay quyết định tài chính.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Giám đốc tài chính (CFO) của một chủ đầu tư bất động sản phải trả lời liên tục những câu hỏi về tiền: tuần sau có đủ tiền thanh toán nhà thầu không, dự án nào đang thu chậm, ngân sách hạng mục nào sắp vượt, phương án đầu tư của dự án mới còn đạt IRR mục tiêu không nếu bán chậm. Dữ liệu để trả lời nằm ở nhiều phân hệ: hợp đồng và lịch thanh toán, phiếu thu, đề nghị thanh toán, ngân sách, phân tích đầu tư."
+   },
+   {
+    "type": "p",
+    "text": "AI có thể giúp CFO và đội tài chính rút ngắn thời gian tìm và tổng hợp những dữ liệu này. Nhưng với tài chính, giới hạn của AI cần được hiểu đặc biệt rõ: AI không phải mô hình dự báo, không phải kế toán viên và không phải người ra quyết định. Bài viết này mô tả cách dùng AI hữu ích trong vai trò CFO."
+   },
+   {
+    "type": "h2",
+    "text": "Những câu hỏi AI giúp trả lời nhanh"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "“Tổng tiền dự kiến thu trong 13 tuần tới theo lịch thanh toán, chia theo dự án?”",
+     "“Mười hợp đồng có công nợ quá hạn lớn nhất, kèm số ngày quá hạn?”",
+     "“Hạng mục ngân sách nào của dự án A đã cam kết trên 90%?”",
+     "“So sánh NPV, IRR và vốn đỉnh giữa kịch bản cơ sở và kịch bản bi quan của phương án đã duyệt.”",
+     "“Thu tiền tháng này so với kế hoạch thu đã duyệt, chênh lệch bao nhiêu?”"
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Mỗi câu trả lời được tạo từ kết quả mà hệ thống đã tính – lịch dòng tiền, tuổi nợ, ngân sách cam kết, kết quả phân tích đầu tư – không phải từ phép tính của mô hình ngôn ngữ."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "ai-cfo-flow",
+     "kind": "flow",
+     "title": "AI hỗ trợ CFO: từ câu hỏi tới quyết định",
+     "caption": "AI đọc số đã được hệ thống tính theo định nghĩa; con số được kiểm tra nguồn gốc; quyết định tài chính vẫn là của CFO và ban điều hành.",
+     "alt": "Sơ đồ AI hỗ trợ giám đốc tài chính: đặt câu hỏi, tác tử tài chính đọc kết quả đã tính qua công cụ chỉ đọc, kiểm tra nguồn gốc con số, CFO đối chiếu báo cáo gốc và quyết định.",
+     "steps": [
+      {
+       "label": "Câu hỏi của CFO",
+       "detail": "Dòng tiền, công nợ, ngân sách"
+      },
+      {
+       "label": "Tác tử tài chính",
+       "detail": "Công cụ chỉ đọc, theo quyền"
+      },
+      {
+       "label": "Kiểm tra con số",
+       "detail": "Khớp kết quả đã tính"
+      },
+      {
+       "label": "Đối chiếu báo cáo",
+       "detail": "Mở màn hình gốc"
+      },
+      {
+       "label": "CFO quyết định",
+       "detail": "Vay, chi, điều chỉnh"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Vì sao AI không nên tự dự báo dòng tiền"
+   },
+   {
+    "type": "p",
+    "text": "Dự báo dòng tiền cần mô hình rõ ràng: giả định tỷ lệ thu đúng hạn, tỷ lệ hủy, tiến độ chi, lãi suất – những giả định mà CFO phải hiểu, kiểm soát và chịu trách nhiệm. Nếu để mô hình ngôn ngữ “dự đoán” dòng tiền, không ai giải thích được con số đến từ đâu. Cách đúng là: hệ thống tính dự báo từ dữ liệu và giả định đã duyệt; AI giúp đọc, so sánh và diễn giải kết quả đó."
+   },
+   {
+    "type": "p",
+    "text": "Tương tự, AI không tự tính NPV hay IRR. Các chỉ số này được bộ máy phân tích đầu tư tính bằng số thập phân chính xác, xử lý cả trường hợp IRR không có nghiệm hoặc nhiều nghiệm; AI chỉ đọc kết quả và trình bày."
+   },
+   {
+    "type": "h2",
+    "text": "Những việc AI không nên làm trong tài chính"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tạo hoặc sửa bút toán, phiếu thu, phiếu chi, đề nghị thanh toán.",
+     "Duyệt chi hoặc đề xuất duyệt thay người có thẩm quyền.",
+     "Thay đổi giả định của phương án đầu tư đã duyệt.",
+     "Đưa ra ý kiến về thuế hay hạch toán thay kế toán trưởng.",
+     "Gửi số liệu ra ngoài doanh nghiệp."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Bảo mật dữ liệu tài chính"
+   },
+   {
+    "type": "p",
+    "text": "Dữ liệu tài chính là một trong những dữ liệu nhạy cảm nhất của doanh nghiệp. Khi dùng AI, cần: chính sách dữ liệu được duyệt xác định dữ liệu nào được gửi tới mô hình; AI chỉ đọc dữ liệu trong phạm vi quyền và pháp nhân của người hỏi – kế toán của công ty dự án A không hỏi được dòng tiền của công ty B; lịch sử hỏi đáp chỉ người hỏi xem; ngân sách chi phí AI theo tháng và theo dõi chi phí theo người dùng, pháp nhân."
+   },
+   {
+    "type": "h2",
+    "text": "Cách đưa AI vào nhịp làm việc của phòng tài chính"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Họp dòng tiền hằng tuần: dùng AI để chuẩn bị nhanh danh sách thu chi lớn của tuần tới và các khoản quá hạn.",
+     "Chốt tháng: hỏi AI để tổng hợp chênh lệch thu thực tế so với kế hoạch theo dự án, rồi đối chiếu trên báo cáo gốc.",
+     "Họp đầu tư: dùng AI đọc nhanh kết quả so sánh kịch bản của phương án, trước khi đi sâu vào bảng tính chi tiết.",
+     "Trả lời ban điều hành: soạn nháp phần giải thích số liệu, CFO chỉnh sửa và chịu trách nhiệm."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Đo lường giá trị"
+   },
+   {
+    "type": "p",
+    "text": "Ba chỉ số đơn giản: thời gian chuẩn bị họp dòng tiền tuần, số câu hỏi ad-hoc của ban điều hành được trả lời trong ngày, và tỷ lệ câu trả lời AI có cảnh báo số không khớp. Chỉ số cuối là thước đo sức khỏe của cả dữ liệu và cấu hình AI; nếu tăng, cần xem lại nguồn dữ liệu hoặc hướng dẫn của tác tử. Nên xem các chỉ số này cùng đội tài chính mỗi tháng, ghi lại những câu hỏi AI trả lời chưa tốt để bổ sung vào bộ ca kiểm thử."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ CFO bằng AI ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tác tử CFO và Kế toán, Thu tiền, Đầu tư đọc dự báo dòng tiền, công nợ theo đợt và tuổi nợ, ngân sách và cam kết, kết quả phân tích đầu tư qua công cụ chỉ đọc.",
+     "Phân tích đầu tư tính NPV, IRR (báo không nghiệm hoặc nhiều nghiệm), MIRR, vốn đỉnh bằng số thập phân; kết quả đóng băng khi phương án được duyệt.",
+     "Kiểm tra nguồn gốc con số, cảnh báo khi không khớp; câu trả lời theo quyền và pháp nhân người hỏi.",
+     "AI tắt mặc định, bật khi chính sách dữ liệu được duyệt và có ngân sách tháng; không có công cụ ghi dữ liệu tài chính."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "AI có thể dự báo dòng tiền cho dự án không?",
+    "a": "Không nên để mô hình ngôn ngữ tự dự báo. Hệ thống tính dự báo từ dữ liệu và giả định đã duyệt; AI giúp đọc, so sánh và diễn giải kết quả."
+   },
+   {
+    "q": "AI có được tạo bút toán hay duyệt chi không?",
+    "a": "Không. AI chỉ đọc dữ liệu qua công cụ chỉ đọc; mọi bút toán và phê duyệt do người có thẩm quyền thực hiện."
+   },
+   {
+    "q": "Làm sao bảo đảm AI không lộ dữ liệu tài chính giữa các pháp nhân?",
+    "a": "AI chỉ đọc dữ liệu trong phạm vi quyền và pháp nhân của người hỏi, theo chính sách dữ liệu đã duyệt, và lịch sử hỏi đáp chỉ người hỏi xem được."
+   }
+  ]
+ },
+ "en": {
+  "slug": "ai-for-cfo-cash-flow-questions",
+  "title": "AI for real estate CFOs: fast answers on cash flow",
+  "description": "CFOs can use AI to ask about cash flow, receivables, budgets and returns. AI reads computed numbers – it does not forecast or replace financial decisions.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "A developer’s CFO answers money questions constantly: is there enough cash to pay contractors next week, which project is collecting slowly, which budget line is about to overrun, does the new project’s case still meet its target IRR if sales slow? The data sits in many modules: contracts and payment schedules, receipts, payment requests, budgets, investment analysis."
+   },
+   {
+    "type": "p",
+    "text": "AI can help the CFO and finance team find and summarise this data faster. But in finance, AI’s limits must be especially clear: AI is not a forecasting model, not an accountant and not a decision-maker. This article describes how AI is useful in the CFO role."
+   },
+   {
+    "type": "h2",
+    "text": "Questions AI answers quickly"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "“Expected collections over the next 13 weeks from payment schedules, by project?”",
+     "“The ten contracts with the largest overdue amounts and days overdue?”",
+     "“Which budget lines in project A are over 90% committed?”",
+     "“Compare NPV, IRR and peak capital between the base and downside scenarios of the approved case.”",
+     "“Collections this month versus the approved collection plan – what is the variance?”"
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Each answer is built from results the system already computed – cash-flow schedules, aging, committed budgets, investment analysis – not from the language model’s own arithmetic."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "ai-cfo-flow",
+     "kind": "flow",
+     "title": "AI supporting the CFO: from question to decision",
+     "caption": "AI reads numbers the system computed to definitions; numbers are origin-checked; financial decisions stay with the CFO and management.",
+     "alt": "AI support for the CFO: ask a question, the finance agent reads computed results through read-only tools, numbers are origin-checked, the CFO checks the source report and decides.",
+     "steps": [
+      {
+       "label": "CFO question",
+       "detail": "Cash, receivables, budgets"
+      },
+      {
+       "label": "Finance agent",
+       "detail": "Read-only tools, by permission"
+      },
+      {
+       "label": "Number check",
+       "detail": "Matches computed results"
+      },
+      {
+       "label": "Check the report",
+       "detail": "Open the source screen"
+      },
+      {
+       "label": "CFO decides",
+       "detail": "Borrow, spend, adjust"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Why AI should not forecast cash by itself"
+   },
+   {
+    "type": "p",
+    "text": "A cash forecast needs an explicit model: assumptions on on-time collection, cancellations, spending timing and interest – assumptions the CFO must understand, control and own. If a language model “predicts” cash, nobody can explain where the number came from. The right way: the system computes the forecast from data and approved assumptions; AI helps read, compare and explain it."
+   },
+   {
+    "type": "p",
+    "text": "Likewise AI does not compute NPV or IRR. The investment engine computes them with exact decimals, handling cases where IRR has no root or several; AI only reads and presents the results."
+   },
+   {
+    "type": "h2",
+    "text": "What AI should not do in finance"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Create or edit journal entries, receipts, payments or payment requests.",
+     "Approve spending or recommend approval in place of an authorised person.",
+     "Change assumptions of an approved investment case.",
+     "Give tax or accounting opinions in place of the chief accountant.",
+     "Send figures outside the company."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Protecting financial data"
+   },
+   {
+    "type": "p",
+    "text": "Financial data is among a company’s most sensitive. When using AI: an approved data policy defines what may be sent to the model; AI reads only within the asker’s permissions and legal entity – project company A’s accountant cannot query company B’s cash; chat history is visible only to the asker; a monthly AI budget with cost tracked by user and entity."
+   },
+   {
+    "type": "h2",
+    "text": "Fitting AI into the finance rhythm"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Weekly cash meeting: use AI to prepare next week’s large inflows and outflows and overdue items.",
+     "Month-end close: ask AI to summarise actual versus planned collections by project, then verify in the source report.",
+     "Investment meetings: use AI to read scenario comparisons quickly before diving into detailed tables.",
+     "Answering management: draft explanations of figures, which the CFO edits and owns."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Measuring value"
+   },
+   {
+    "type": "p",
+    "text": "Three simple measures: preparation time for the weekly cash meeting, ad-hoc management questions answered the same day, and the share of AI answers with a number-mismatch warning. The last one gauges the health of both data and AI configuration; if it rises, review data sources or the agent’s instructions."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports CFOs with AI"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The CFO, Accounting, Collections and Investment agents read cash-flow forecasts, instalment receivables and aging, budgets and commitments, and investment results through read-only tools.",
+     "Investment analysis computes NPV, IRR (flagging no or multiple roots), MIRR and peak capital with decimals; results freeze when the case is approved.",
+     "Number-origin checks with mismatch warnings; answers follow the asker’s permissions and legal entity.",
+     "AI is off by default until a data policy is approved and a monthly budget set; there are no tools that write financial data."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can AI forecast a project’s cash flow?",
+    "a": "A language model should not forecast by itself. The system computes forecasts from data and approved assumptions; AI helps read, compare and explain them."
+   },
+   {
+    "q": "Can AI create entries or approve payments?",
+    "a": "No. AI only reads data through read-only tools; all entries and approvals are made by authorised people."
+   },
+   {
+    "q": "How do we stop AI leaking financial data between entities?",
+    "a": "AI reads only within the asker’s permissions and legal entity, under an approved data policy, and chat history is visible only to the asker."
+   }
+  ]
+ }
+}

@@ -1,0 +1,340 @@
+{
+ "key": "api-integration-real-estate",
+ "published": "2026-11-30",
+ "topic": "real-estate-technology",
+ "cover": "apiKeys",
+ "modules": [
+  "administration",
+  "crm",
+  "marketing"
+ ],
+ "related": [
+  "choosing-real-estate-software",
+  "automation-rules-notifications",
+  "role-based-access-real-estate"
+ ],
+ "vi": {
+  "slug": "tich-hop-api-phan-mem-bat-dong-san",
+  "title": "Tích hợp API cho doanh nghiệp bất động sản: an toàn từ khóa API",
+  "description": "Website, quảng cáo, kế toán, tổng đài cần kết nối với phần mềm bất động sản. Cách thiết kế tích hợp API an toàn: khóa theo pháp nhân, quyền tối thiểu, thu hồi.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Không có phần mềm nào làm được mọi việc. Một doanh nghiệp bất động sản thường dùng song song website và trang đích thu lead, công cụ quảng cáo, tổng đài, phần mềm kế toán, ngân hàng điện tử, và các hệ thống của đối tác phân phối. Khi các hệ thống này không kết nối với nhau, dữ liệu phải được nhập lại bằng tay – chậm, dễ sai và dễ bỏ sót."
+   },
+   {
+    "type": "p",
+    "text": "Tích hợp qua API (giao diện lập trình ứng dụng) cho phép các hệ thống trao đổi dữ liệu tự động. Nhưng mỗi kết nối cũng là một cánh cửa vào dữ liệu của doanh nghiệp. Bài viết này trình bày những tích hợp phổ biến trong bất động sản và các nguyên tắc để tích hợp an toàn."
+   },
+   {
+    "type": "h2",
+    "text": "Những tích hợp phổ biến"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Thu lead: form trên website, trang đích chiến dịch, mạng xã hội gửi lead trực tiếp vào hệ thống quản lý khách hàng, kèm nguồn và chiến dịch.",
+     "Tin nhắn: gửi tin nhắn thương hiệu (SMS brandname) và Zalo ZNS cho nhắc hạn, xác nhận thanh toán, nhắc lịch bàn giao.",
+     "Kế toán: chuyển bút toán hoặc số liệu tổng hợp sang phần mềm kế toán đang dùng.",
+     "Đối tác phân phối: hệ thống của sàn đọc trạng thái giỏ hàng được phân, hoặc gửi thông tin khách giới thiệu.",
+     "Báo cáo: công cụ phân tích của tập đoàn đọc số liệu tổng hợp."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "api-flow",
+     "kind": "flow",
+     "title": "Một kết nối API an toàn",
+     "caption": "Mỗi hệ thống đối tác có khóa riêng, gắn với một tài khoản dịch vụ có quyền tối thiểu trong đúng pháp nhân; mọi lời gọi được giới hạn tần suất và ghi nhật ký.",
+     "alt": "Sơ đồ kết nối API an toàn: hệ thống đối tác gửi yêu cầu kèm khóa API riêng, hệ thống xác định tài khoản dịch vụ theo pháp nhân, kiểm tra quyền tối thiểu, giới hạn tần suất và ghi nhật ký.",
+     "steps": [
+      {
+       "label": "Hệ thống đối tác",
+       "detail": "Website, tổng đài, sàn"
+      },
+      {
+       "label": "Khóa API riêng",
+       "detail": "Gửi trong header"
+      },
+      {
+       "label": "Tài khoản dịch vụ",
+       "detail": "Theo pháp nhân, theo vai trò"
+      },
+      {
+       "label": "Giới hạn, nhật ký",
+       "detail": "Tần suất, hạn dùng, thu hồi"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Năm nguyên tắc tích hợp an toàn"
+   },
+   {
+    "type": "h3",
+    "text": "Mỗi hệ thống một khóa riêng"
+   },
+   {
+    "type": "p",
+    "text": "Không dùng chung một khóa API cho nhiều hệ thống. Khi website và tổng đài dùng hai khóa khác nhau, doanh nghiệp biết dữ liệu đến từ đâu, và nếu một hệ thống bị lộ khóa thì chỉ cần thu hồi khóa đó mà không ảnh hưởng các kết nối khác."
+   },
+   {
+    "type": "h3",
+    "text": "Quyền tối thiểu, theo pháp nhân"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi khóa gắn với một tài khoản dịch vụ, được gán vai trò với đúng những quyền cần thiết. Khóa cho website thu lead chỉ được tạo lead, không đọc được danh sách khách hàng hay công nợ. Trong tập đoàn nhiều pháp nhân, khóa của công ty dự án A chỉ thao tác trên dữ liệu của pháp nhân A."
+   },
+   {
+    "type": "h3",
+    "text": "Tài khoản dịch vụ không thay con người ở bước duyệt"
+   },
+   {
+    "type": "p",
+    "text": "Tài khoản dịch vụ không bao giờ được duyệt chứng từ hay thực hiện thao tác cần xác thực lại. Một hệ thống tự động có thể tạo lead hoặc đọc trạng thái, nhưng việc duyệt chiết khấu, xác nhận phiếu thu hay gán quyền luôn phải do người có thẩm quyền thực hiện."
+   },
+   {
+    "type": "h3",
+    "text": "Bảo vệ khóa trong suốt vòng đời"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Khóa chỉ hiển thị một lần khi tạo; hệ thống chỉ lưu dạng băm, không lưu khóa gốc.",
+     "Khóa có hạn dùng; gia hạn hoặc thay khóa định kỳ.",
+     "Thu hồi ngay khi đối tác ngừng hợp tác hoặc nghi ngờ lộ khóa.",
+     "Giới hạn tần suất gọi theo khóa để một lỗi ở hệ thống đối tác không làm quá tải hệ thống chính.",
+     "Khóa được truyền qua kết nối mã hóa và lưu trong kho bí mật phía đối tác, không viết trong mã nguồn hay gửi qua tin nhắn."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Dữ liệu cá nhân qua tích hợp"
+   },
+   {
+    "type": "p",
+    "text": "Lead và khách hàng là dữ liệu cá nhân. Khi nhận lead từ website, cần lưu kèm thông tin về sự đồng ý của khách (ví dụ đồng ý nhận tư vấn). Khi gửi dữ liệu cho đối tác, chỉ gửi những trường cần thiết, và hợp đồng với đối tác nên quy định trách nhiệm bảo vệ dữ liệu theo Nghị định 13/2023/NĐ-CP và Luật Bảo vệ dữ liệu cá nhân năm 2025."
+   },
+   {
+    "type": "h2",
+    "text": "Quản trị tích hợp"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Danh mục tích hợp: hệ thống nào, ai phụ trách phía doanh nghiệp và phía đối tác, dữ liệu trao đổi, khóa nào, hạn dùng.",
+     "Theo dõi lỗi: lời gọi thất bại, dữ liệu bị từ chối, để xử lý trước khi mất lead.",
+     "Rà soát mỗi quý: khóa không còn dùng, quyền rộng hơn nhu cầu, đối tác đã ngừng hợp tác.",
+     "Kiểm thử trên môi trường thử nghiệm trước khi bật kết nối thật, đặc biệt với tích hợp ghi dữ liệu."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Một lưu ý thực tế: tích hợp thường hỏng một cách lặng lẽ. Form website đổi trường dữ liệu, đối tác đổi định dạng, khóa hết hạn – và lead ngừng chảy về mà không ai nhận ra trong nhiều ngày. Hãy đặt một chỉ số đơn giản như số lead nhận qua API mỗi ngày theo nguồn, và cảnh báo khi con số này giảm đột ngột về không."
+   },
+   {
+    "type": "h2",
+    "text": "Bắt đầu từ tích hợp nào"
+   },
+   {
+    "type": "p",
+    "text": "Với phần lớn doanh nghiệp, tích hợp đem lại giá trị nhanh nhất là thu lead tự động từ website và trang đích: mỗi lead vào thẳng hệ thống với nguồn, chiến dịch, thời điểm, và được phân công ngay. Tiếp theo là tin nhắn nhắc hạn và xác nhận thanh toán. Tích hợp kế toán và đối tác phân phối thường phức tạp hơn, nên làm sau khi dữ liệu cốt lõi đã ổn định. Với mỗi tích hợp, hãy viết một tài liệu ngắn mô tả dữ liệu đi theo chiều nào, trường nào bắt buộc, xử lý lỗi ra sao và ai được gọi khi kết nối có sự cố."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ tích hợp ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Khóa API cho hệ thống đối tác qua header X-Api-Key; mỗi khóa là một tài khoản dịch vụ theo pháp nhân, quyền qua vai trò.",
+     "Tài khoản dịch vụ không bao giờ duyệt hay xác thực lại; khóa chỉ lưu dạng băm, hiển thị một lần, có hạn dùng, thu hồi và giới hạn tần suất.",
+     "Tích hợp tin nhắn SMS thương hiệu và Zalo ZNS; lưu trữ tài liệu trên kho tương thích S3.",
+     "Phân quyền theo vai trò và pháp nhân, nhật ký kiểm toán cho thao tác quan trọng."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Có nên dùng chung một khóa API cho mọi hệ thống?",
+    "a": "Không. Mỗi hệ thống một khóa riêng giúp biết dữ liệu đến từ đâu và thu hồi được khóa bị lộ mà không ảnh hưởng kết nối khác."
+   },
+   {
+    "q": "Hệ thống đối tác có được duyệt chứng từ qua API không?",
+    "a": "Không nên. Tài khoản dịch vụ chỉ tạo hoặc đọc dữ liệu trong quyền được cấp; các bước duyệt và xác nhận luôn do người có thẩm quyền thực hiện."
+   },
+   {
+    "q": "Nên bắt đầu tích hợp từ đâu?",
+    "a": "Thường là thu lead tự động từ website và trang đích, sau đó là tin nhắn nhắc hạn và xác nhận thanh toán."
+   }
+  ]
+ },
+ "en": {
+  "slug": "api-integration-real-estate",
+  "title": "API integration for real estate companies: safe from the key up",
+  "description": "Websites, ad tools, accounting and call centres must connect to real estate software. Designing safe API integration: keys per entity, least privilege, revocation.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "No software does everything. A real estate company typically runs websites and landing pages, ad platforms, a call centre, accounting software, e-banking and partner agencies’ systems side by side. When these are not connected, data is re-keyed by hand – slow, error-prone and easy to miss."
+   },
+   {
+    "type": "p",
+    "text": "Integration through APIs lets systems exchange data automatically. But every connection is also a door into the company’s data. This article covers common real estate integrations and the principles for doing them safely."
+   },
+   {
+    "type": "h2",
+    "text": "Common integrations"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Lead capture: website forms, campaign landing pages and social channels send leads straight into the CRM with source and campaign.",
+     "Messaging: brandname SMS and Zalo ZNS for due-date reminders, payment confirmations and handover reminders.",
+     "Accounting: journal entries or summaries passed to the accounting software in use.",
+     "Distribution partners: agencies’ systems read the status of allocated units or submit referred customers.",
+     "Reporting: group analytics tools read summary figures."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "api-flow",
+     "kind": "flow",
+     "title": "A safe API connection",
+     "caption": "Each partner system has its own key, tied to a least-privilege service account in the right legal entity; calls are rate-limited and logged.",
+     "alt": "Safe API connection flow: a partner system sends a request with its own API key, the system resolves a service account by legal entity, checks least-privilege permissions, applies rate limits and logs the call.",
+     "steps": [
+      {
+       "label": "Partner system",
+       "detail": "Website, call centre, agency"
+      },
+      {
+       "label": "Own API key",
+       "detail": "Sent in a header"
+      },
+      {
+       "label": "Service account",
+       "detail": "By legal entity and role"
+      },
+      {
+       "label": "Limits, logs",
+       "detail": "Rate, expiry, revocation"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Five principles of safe integration"
+   },
+   {
+    "type": "h3",
+    "text": "One key per system"
+   },
+   {
+    "type": "p",
+    "text": "Never share one API key across systems. With separate keys for the website and the call centre, you know where data came from, and if one leaks you revoke only that key."
+   },
+   {
+    "type": "h3",
+    "text": "Least privilege, by legal entity"
+   },
+   {
+    "type": "p",
+    "text": "Each key maps to a service account with a role holding only the permissions needed. The website’s lead-capture key can create leads but cannot read customers or receivables. In a multi-entity group, project company A’s key acts only on entity A’s data."
+   },
+   {
+    "type": "h3",
+    "text": "Service accounts never replace people at approval"
+   },
+   {
+    "type": "p",
+    "text": "Service accounts never approve documents or perform actions that require re-authentication. An automated system may create leads or read status, but approving discounts, confirming receipts or granting permissions is always done by an authorised person."
+   },
+   {
+    "type": "h3",
+    "text": "Protect keys through their lifecycle"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "A key is shown once at creation; the system stores only a hash.",
+     "Keys expire; renew or rotate them periodically.",
+     "Revoke immediately when a partnership ends or a leak is suspected.",
+     "Rate-limit calls per key so a partner bug cannot overload the main system.",
+     "Keys travel over encrypted connections and are stored in the partner’s secret vault, never in source code or chat messages."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Personal data through integrations"
+   },
+   {
+    "type": "p",
+    "text": "Leads and customers are personal data. When receiving web leads, record the customer’s consent (for example to be contacted). When sending data to partners, send only the fields needed, and partner contracts should set out data-protection duties under Decree 13/2023/ND-CP and the 2025 Law on Personal Data Protection."
+   },
+   {
+    "type": "h2",
+    "text": "Governing integrations"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "An integration register: which system, owners on both sides, data exchanged, which key, expiry.",
+     "Error monitoring: failed calls and rejected data, fixed before leads are lost.",
+     "Quarterly review: unused keys, permissions wider than needed, ended partnerships.",
+     "Test in a sandbox before going live, especially for integrations that write data."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "A practical note: integrations often fail silently. A website form changes a field, a partner changes a format, a key expires – and leads stop arriving without anyone noticing for days. Track a simple metric such as leads received via API per day by source, and alert when it suddenly drops to zero."
+   },
+   {
+    "type": "h2",
+    "text": "Where to start"
+   },
+   {
+    "type": "p",
+    "text": "For most companies the quickest win is automatic lead capture from websites and landing pages: every lead lands in the system with source, campaign and time, and is assigned at once. Next come due-date reminders and payment confirmations. Accounting and partner integrations are usually more complex and best done once core data is stable. For each integration, write a short note on which way data flows, which fields are mandatory, how errors are handled and who is called when it breaks."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports integration"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "API keys for partner systems via the X-Api-Key header; each key is a service account per legal entity with permissions through roles.",
+     "Service accounts never approve or step up; keys are stored hashed, shown once, expire, can be revoked and are rate-limited.",
+     "Brandname SMS and Zalo ZNS messaging; document storage on S3-compatible storage.",
+     "Role- and entity-based access control and an audit log for important actions."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Should all systems share one API key?",
+    "a": "No. One key per system shows where data comes from and lets you revoke a leaked key without affecting other connections."
+   },
+   {
+    "q": "Can partner systems approve documents through the API?",
+    "a": "They should not. Service accounts only create or read data within their permissions; approvals are always done by authorised people."
+   },
+   {
+    "q": "Where should integration start?",
+    "a": "Usually automatic lead capture from websites and landing pages, then due-date reminders and payment confirmations."
+   }
+  ]
+ }
+}

@@ -1,0 +1,418 @@
+{
+  "key": "agency-contract-allocation",
+  "published": "2026-10-29",
+  "topic": "real-estate-management",
+  "cover": "agencyContract",
+  "modules": [
+    "brokers",
+    "inventory",
+    "contracts"
+  ],
+  "related": [
+    "broker-agency-management",
+    "unit-hold-reservation",
+    "guide-onboarding-agencies"
+  ],
+  "vi": {
+    "slug": "hop-dong-phan-phoi-phan-gio-hang-dai-ly",
+    "title": "Hợp đồng phân phối và phân giỏ hàng cho đại lý bất động sản",
+    "description": "Cách thiết kế hợp đồng phân phối và phân giỏ hàng cho đại lý: phạm vi căn, độc quyền, hạn mức giữ chỗ, thời hạn, điều chỉnh giỏ hàng và thu hồi khi chấm dứt.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Trước mỗi đợt mở bán, chủ đầu tư phải trả lời câu hỏi: đại lý nào bán căn nào? Câu trả lời ảnh hưởng tới tốc độ bán hàng, tới quan hệ với từng đại lý và tới nguy cơ tranh chấp. Phân giỏ hàng quá rộng thì các đại lý giẫm chân nhau, tranh giành khách; phân quá hẹp thì đại lý giỏi thiếu hàng còn đại lý yếu ôm hàng không bán được. Và khi giỏ hàng chỉ tồn tại trong một tệp Excel gửi qua email, không ai kiểm soát được đại lý có đang bán đúng giỏ hàng của mình hay không."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách gắn giỏ hàng với hợp đồng phân phối và quản lý giỏ hàng như dữ liệu có kiểm soát."
+      },
+      {
+        "type": "h2",
+        "text": "Hợp đồng phân phối là nền tảng"
+      },
+      {
+        "type": "p",
+        "text": "Giỏ hàng không nên tồn tại độc lập mà phải gắn với một hợp đồng phân phối đã được duyệt. Hợp đồng xác định khuôn khổ: dự án, thời hạn, loại sản phẩm, điều khoản hoa hồng, nghĩa vụ báo cáo, điều kiện độc quyền, điều kiện chấm dứt. Giỏ hàng là phần cụ thể hóa của hợp đồng: những căn hoặc phân khu nào được giao cho đại lý trong khuôn khổ đó."
+      },
+      {
+        "type": "p",
+        "text": "Khi hợp đồng hết hạn hoặc bị chấm dứt, giỏ hàng theo hợp đồng cũng hết hiệu lực. Việc này phải xảy ra tự động; nếu dựa vào việc ai đó nhớ thu hồi, đại lý có thể tiếp tục giữ chỗ trên căn không còn thuộc quyền của mình."
+      },
+      {
+        "type": "h2",
+        "text": "Ba cách phân giỏ hàng"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "allocation-models",
+          "kind": "matrix",
+          "title": "So sánh ba mô hình phân giỏ hàng",
+          "caption": "Mỗi mô hình có ưu, nhược điểm; nhiều dự án kết hợp, ví dụ độc quyền theo phân khu cho đại lý chủ lực và giỏ chung cho phần còn lại.",
+          "alt": "Bảng so sánh ba mô hình phân giỏ: độc quyền theo căn hoặc phân khu, giỏ chung nhiều đại lý, tổng đại lý; theo các tiêu chí kiểm soát, tốc độ bán và rủi ro tranh chấp.",
+          "corner": "Mô hình",
+          "columns": [
+            "Kiểm soát",
+            "Tốc độ bán",
+            "Rủi ro tranh chấp"
+          ],
+          "rows": [
+            {
+              "label": "Độc quyền theo phân khu",
+              "cells": [
+                "Cao",
+                "Phụ thuộc một đại lý",
+                "Thấp"
+              ]
+            },
+            {
+              "label": "Giỏ chung nhiều đại lý",
+              "cells": [
+                "Trung bình",
+                "Nhanh nếu hàng hút",
+                "Cao, cần tuần tự hóa"
+              ]
+            },
+            {
+              "label": "Tổng đại lý",
+              "cells": [
+                "Qua một đầu mối",
+                "Phụ thuộc tổng đại lý",
+                "Chuyển sang tổng đại lý"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Độc quyền theo căn hoặc phân khu"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi căn hoặc phân khu chỉ thuộc một đại lý. Kiểm soát rõ ràng, ít tranh chấp, đại lý có động lực đầu tư marketing cho phần hàng của mình. Nhược điểm là tốc độ bán phụ thuộc năng lực một đại lý. Hệ thống cần bảo đảm một căn độc quyền không thể được phân cho hai đại lý."
+      },
+      {
+        "type": "h3",
+        "text": "Giỏ chung"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều đại lý cùng bán một nhóm căn, ai chốt khách trước thì thắng. Mô hình này tạo cạnh tranh và có thể đẩy tốc độ bán, nhưng đòi hỏi cơ chế giữ chỗ chặt chẽ: tuần tự hóa tranh chấp, hạn mức theo đại lý, thời hạn giữ chỗ ngắn."
+      },
+      {
+        "type": "h3",
+        "text": "Kết hợp"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều chủ đầu tư phân độc quyền một số phân khu cho đại lý chủ lực, đồng thời mở giỏ chung cho phần còn lại. Sau một thời gian, căn độc quyền chưa bán có thể được thu về và mở cho giỏ chung. Điều kiện thu về, chẳng hạn sau bao nhiêu tuần không có giữ chỗ, nên được ghi rõ trong hợp đồng phân phối để đại lý chủ lực không cảm thấy bị tước quyền bất ngờ."
+      },
+      {
+        "type": "h3",
+        "text": "Mô hình tổng đại lý"
+      },
+      {
+        "type": "p",
+        "text": "Một số dự án giao toàn bộ hoặc phần lớn sản phẩm cho một tổng đại lý, rồi tổng đại lý tự phân phối cho các đại lý cấp dưới. Chủ đầu tư giảm khối lượng quản lý trực tiếp nhưng cũng giảm khả năng quan sát thị trường. Trong mô hình này, chủ đầu tư vẫn nên yêu cầu mọi giao dịch được ghi nhận trên hệ thống với mã kênh, để có dữ liệu về khách hàng cuối, tốc độ bán và chất lượng thanh toán, thay vì chỉ nhận báo cáo tổng hợp từ tổng đại lý."
+      },
+      {
+        "type": "h2",
+        "text": "Hạn mức và thời hạn giữ chỗ theo đại lý"
+      },
+      {
+        "type": "p",
+        "text": "Phân giỏ hàng đi kèm hạn mức giữ chỗ đồng thời và thời hạn giữ cho từng đại lý. Đại lý chủ lực có hạn mức lớn hơn, đại lý mới có hạn mức nhỏ hơn trong giai đoạn thử. Hạn mức được kiểm tra mỗi lần đại lý giữ chỗ; vượt hạn mức thì phải giải phóng giữ chỗ cũ hoặc chuyển thành đặt cọc trước khi giữ thêm."
+      },
+      {
+        "type": "h2",
+        "text": "Điều chỉnh giỏ hàng trong quá trình bán"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "reallocation-flow",
+          "kind": "flow",
+          "title": "Điều chỉnh giỏ hàng giữa các đại lý",
+          "caption": "Chỉ căn đang mở bán, không có giữ chỗ hay giao dịch, mới được chuyển giỏ; mọi điều chỉnh được ghi lịch sử để đối chiếu hoa hồng về sau.",
+          "alt": "Lưu đồ năm bước: rà soát tốc độ bán theo đại lý, chọn căn chưa có giao dịch, đề xuất chuyển giỏ, duyệt điều chỉnh, cập nhật giỏ hàng và thông báo cho đại lý qua cổng.",
+          "steps": [
+            {
+              "label": "Rà soát tốc độ bán",
+              "detail": "Theo đại lý, phân khu"
+            },
+            {
+              "label": "Chọn căn chuyển",
+              "detail": "Không có giữ chỗ, giao dịch"
+            },
+            {
+              "label": "Đề xuất điều chỉnh",
+              "detail": "Lý do, đại lý nhận"
+            },
+            {
+              "label": "Duyệt",
+              "detail": "Theo hợp đồng phân phối"
+            },
+            {
+              "label": "Cập nhật, thông báo",
+              "detail": "Hiển thị trên cổng đại lý"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "p",
+        "text": "Giỏ hàng không cố định suốt dự án. Sau mỗi giai đoạn, chủ đầu tư rà soát tốc độ bán theo đại lý và điều chỉnh: thu hồi căn tồn lâu, giao thêm cho đại lý bán tốt. Nguyên tắc là chỉ chuyển những căn đang mở bán, không có giữ chỗ hay giao dịch đang diễn ra. Điều chỉnh phải phù hợp với điều khoản hợp đồng phân phối, nhất là phần độc quyền, và được ghi lịch sử để sau này đối chiếu hoa hồng khi có tranh chấp “căn này lúc đó thuộc ai”."
+      },
+      {
+        "type": "h2",
+        "text": "Minh bạch giỏ hàng cho đại lý"
+      },
+      {
+        "type": "p",
+        "text": "Đại lý cần biết chính xác mình được bán căn nào, căn nào đang trống, căn nào đã có giao dịch. Một cổng đại lý hiển thị giỏ hàng cùng trạng thái bán thời gian thực giúp đại lý tư vấn đúng, không hứa với khách căn đã bán. Đồng thời, chủ đầu tư bảo đảm đại lý không thấy giỏ hàng, giá hay khách của đại lý khác."
+      },
+      {
+        "type": "h2",
+        "text": "Checklist trước khi giao giỏ hàng"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Hợp đồng phân phối đã duyệt và còn hiệu lực, đối tác đã được kích hoạt.",
+          "Danh sách căn hoặc phân khu được giao, phần nào độc quyền.",
+          "Hạn mức giữ chỗ đồng thời và thời hạn giữ cho đại lý.",
+          "Quy tắc thu hồi căn tồn và điều kiện chuyển giỏ.",
+          "Tài khoản cổng đại lý đã cấp và kiểm tra phạm vi truy cập."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ phân giỏ hàng như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, hợp đồng phân phối được duyệt qua quy trình phê duyệt, điều khoản hoa hồng chép từ hợp đồng đã ký. Chủ đầu tư phân giỏ theo căn hoặc phân khu, có độc quyền; kênh đại lý được mở cho giữ chỗ với hạn mức theo đại lý, và giữ chỗ được tuần tự hóa ở cơ sở dữ liệu. Đối tác phải được kích hoạt bốn mắt mới giao dịch được. Cổng đại lý riêng hiển thị hợp đồng phân phối đã duyệt, giỏ hàng được phân kèm trạng thái bán và các giao dịch qua đại lý. Report Studio có tập dữ liệu bán hàng kênh đại lý để rà soát tốc độ bán."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nên phân độc quyền hay giỏ chung?",
+        "a": "Tùy chiến lược và năng lực đại lý. Độc quyền giảm tranh chấp và khuyến khích đầu tư marketing; giỏ chung tạo cạnh tranh nhưng cần cơ chế giữ chỗ chặt. Nhiều dự án kết hợp cả hai."
+      },
+      {
+        "q": "Có được thu hồi căn đã phân cho đại lý không?",
+        "a": "Có, nếu hợp đồng phân phối cho phép và căn chưa có giữ chỗ hay giao dịch. Việc thu hồi nên có lý do, được duyệt và ghi lịch sử."
+      },
+      {
+        "q": "Hợp đồng phân phối hết hạn thì giỏ hàng xử lý thế nào?",
+        "a": "Giỏ hàng theo hợp đồng hết hiệu lực, đại lý không giữ chỗ thêm được; các giao dịch đang có xử lý theo điều khoản hợp đồng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "distribution-contract-unit-allocation",
+    "title": "Distribution Contracts and Unit Allocation for Agencies",
+    "description": "Design distribution contracts and unit allocations for agencies: unit scope, exclusivity, hold quotas, terms, reallocating units and revoking on termination.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Before each launch, the developer has to decide which agency sells which units. The answer affects sales speed, each agency relationship and the risk of disputes. Allocate too widely and agencies trip over each other chasing the same buyers; too narrowly and strong agencies run out of stock while weak ones sit on units they cannot sell. And when allocations live only in a spreadsheet sent by email, nobody can check whether an agency is selling only what it was given."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to tie allocations to distribution contracts and manage them as controlled data."
+      },
+      {
+        "type": "h2",
+        "text": "The distribution contract is the foundation"
+      },
+      {
+        "type": "p",
+        "text": "An allocation should never stand alone; it belongs to an approved distribution contract. The contract sets the frame: project, term, product types, commission terms, reporting duties, exclusivity and termination. The allocation is the concrete part: which units or subdivisions are given to the agency within that frame."
+      },
+      {
+        "type": "p",
+        "text": "When the contract expires or is terminated, its allocation must lapse too, automatically. If it depends on someone remembering, the agency may keep holding units it no longer has rights to."
+      },
+      {
+        "type": "h2",
+        "text": "Three ways to allocate"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "allocation-models",
+          "kind": "matrix",
+          "title": "Comparing three allocation models",
+          "caption": "Each model has trade-offs; many projects combine them, for example exclusive zones for lead agencies and a shared pool for the rest.",
+          "alt": "Table comparing three allocation models: exclusive by unit or zone, shared pool across agencies, master agency; against control, sales speed and dispute risk.",
+          "corner": "Model",
+          "columns": [
+            "Control",
+            "Sales speed",
+            "Dispute risk"
+          ],
+          "rows": [
+            {
+              "label": "Exclusive by zone",
+              "cells": [
+                "High",
+                "Depends on one agency",
+                "Low"
+              ]
+            },
+            {
+              "label": "Shared pool",
+              "cells": [
+                "Medium",
+                "Fast if demand is strong",
+                "High, needs serialising"
+              ]
+            },
+            {
+              "label": "Master agency",
+              "cells": [
+                "Through one party",
+                "Depends on master",
+                "Passed to master"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Exclusive by unit or subdivision"
+      },
+      {
+        "type": "p",
+        "text": "Each unit or subdivision belongs to one agency. Control is clear, disputes are rare and the agency has an incentive to market its stock. The downside is that speed depends on one agency. The system must ensure an exclusive unit cannot be allocated to two agencies."
+      },
+      {
+        "type": "h3",
+        "text": "Shared pool"
+      },
+      {
+        "type": "p",
+        "text": "Several agencies sell the same group of units; whoever closes first wins. This creates competition and may speed sales, but requires strict hold mechanics: serialised contention, per-agency quotas and short hold durations."
+      },
+      {
+        "type": "h3",
+        "text": "Combined"
+      },
+      {
+        "type": "p",
+        "text": "Many developers give exclusive zones to lead agencies and open a shared pool for the rest. After a while, unsold exclusive units can be taken back and opened to the pool. The conditions for taking them back, such as a number of weeks without a hold, should be written into the distribution contract so lead agencies are not surprised."
+      },
+      {
+        "type": "h3",
+        "text": "The master agency model"
+      },
+      {
+        "type": "p",
+        "text": "Some projects give all or most units to a master agency, which then distributes to sub-agencies. The developer manages less directly but also sees less of the market. Even here, the developer should require every deal to be recorded in its system with a channel code, so it keeps data on end buyers, sales speed and payment quality instead of receiving only summary reports from the master agency."
+      },
+      {
+        "type": "h2",
+        "text": "Hold quotas and durations per agency"
+      },
+      {
+        "type": "p",
+        "text": "Allocations come with a concurrent hold quota and hold duration per agency. Lead agencies get larger quotas; new agencies get smaller ones during a trial period. The quota is checked on every hold; above it, the agency must release a hold or convert it to a deposit before holding more."
+      },
+      {
+        "type": "h2",
+        "text": "Adjusting allocations during the sale"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "reallocation-flow",
+          "kind": "flow",
+          "title": "Reallocating units between agencies",
+          "caption": "Only available units without holds or deals can move; every adjustment is recorded so commission can be checked later.",
+          "alt": "Five-step flow: review sales speed by agency, choose units without transactions, propose reallocation, approve, update allocation and notify agencies through the portal.",
+          "steps": [
+            {
+              "label": "Review sales speed",
+              "detail": "By agency and zone"
+            },
+            {
+              "label": "Choose units",
+              "detail": "No holds or deals"
+            },
+            {
+              "label": "Propose change",
+              "detail": "Reason, receiving agency"
+            },
+            {
+              "label": "Approve",
+              "detail": "Per the distribution contract"
+            },
+            {
+              "label": "Update, notify",
+              "detail": "Shown on the agency portal"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "p",
+        "text": "Allocations are not fixed for the life of a project. After each phase, review sales speed by agency and adjust: take back slow units, give more to strong performers. Only move units that are available with no holds or deals in progress. Adjustments must respect the distribution contract, especially exclusivity, and be recorded so that later commission disputes about \"whose unit was it then\" can be settled."
+      },
+      {
+        "type": "h2",
+        "text": "Transparent allocations for agencies"
+      },
+      {
+        "type": "p",
+        "text": "Agencies need to know exactly which units they may sell, which are free and which already have deals. An agency portal showing the allocation with live sales status helps them advise correctly and never promise a sold unit. At the same time, the developer ensures agencies cannot see other agencies' allocations, prices or buyers."
+      },
+      {
+        "type": "h2",
+        "text": "Checklist before handing over an allocation"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Distribution contract approved and in force, partner activated.",
+          "List of units or subdivisions, and which are exclusive.",
+          "Concurrent hold quota and hold duration for the agency.",
+          "Rules for taking back slow units and conditions for reallocation.",
+          "Agency portal accounts issued and access scope checked."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports allocations"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, distribution contracts are approved through the workflow, with commission terms copied from the signed contract. The developer allocates units or subdivisions, with exclusivity; the agency channel is opened for holds with per-agency quotas, and holds are serialised in the database. Partners must be activated under four eyes before trading. A dedicated agency portal shows the approved distribution contract, the allocation with sales status and deals made through the agency. Report Studio includes an agency channel sales dataset for reviewing sales speed."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Exclusive allocation or shared pool?",
+        "a": "It depends on strategy and agency strength. Exclusivity reduces disputes and encourages marketing investment; shared pools create competition but need strict hold controls. Many projects combine both."
+      },
+      {
+        "q": "Can units allocated to an agency be taken back?",
+        "a": "Yes, if the distribution contract allows it and the unit has no hold or deal. The change should have a reason, an approval and a recorded history."
+      },
+      {
+        "q": "What happens to the allocation when the contract expires?",
+        "a": "It lapses, the agency can no longer hold units, and existing deals are handled under the contract terms."
+      }
+    ]
+  }
+}

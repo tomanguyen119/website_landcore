@@ -14,6 +14,11 @@ const PLANS = [
     [3, 'Đợt 3', 'DAYS_AFTER_SIGNING', 120, 'PCT_OF_PRICE_INC_VAT', 10], [4, 'Đợt 4', 'DAYS_AFTER_SIGNING', 180, 'PCT_OF_PRICE_INC_VAT', 10],
     [5, 'Đợt 5', 'DAYS_AFTER_SIGNING', 240, 'PCT_OF_PRICE_INC_VAT', 10], [6, 'Đợt 6 – Bàn giao', 'ON_HANDOVER', null, 'PCT_OF_PRICE_INC_VAT', 25],
     [7, 'Đợt cuối – Nhận GCN', 'ON_CERTIFICATE', null, 'REMAINDER', null], [8, 'Kinh phí bảo trì', 'ON_HANDOVER', null, 'MAINTENANCE_FEE', null, 'MAINTENANCE_FEE']]],
+  ['TD', 'Thanh toán theo tiến độ xây dựng', 'STANDARD', [
+    [1, 'Đợt 1 – Ký HĐMB', 'ON_SIGNING', null, 'PCT_OF_PRICE_INC_VAT', 30], [2, 'Đợt 2', 'DAYS_AFTER_SIGNING', 60, 'PCT_OF_PRICE_INC_VAT', 10],
+    [3, 'Đợt 3', 'DAYS_AFTER_SIGNING', 120, 'PCT_OF_PRICE_INC_VAT', 10], [4, 'Đợt 4', 'DAYS_AFTER_SIGNING', 180, 'PCT_OF_PRICE_INC_VAT', 10],
+    [5, 'Đợt 5', 'DAYS_AFTER_SIGNING', 240, 'PCT_OF_PRICE_INC_VAT', 10], [6, 'Đợt 6 – Bàn giao', 'ON_HANDOVER', null, 'PCT_OF_PRICE_INC_VAT', 24],
+    [7, 'Đợt cuối – Nhận GCN', 'ON_CERTIFICATE', null, 'REMAINDER', null], [8, 'Kinh phí bảo trì', 'ON_HANDOVER', null, 'MAINTENANCE_FEE', null, 'MAINTENANCE_FEE']]],
   ['TTN', 'Thanh toán nhanh 70% trong 30 ngày', 'FAST', [
     [1, 'Đợt 1 – Ký HĐMB', 'ON_SIGNING', null, 'PCT_OF_PRICE_INC_VAT', 30], [2, 'Đợt 2', 'DAYS_AFTER_SIGNING', 30, 'PCT_OF_PRICE_INC_VAT', 40],
     [3, 'Đợt 3 – Bàn giao', 'ON_HANDOVER', null, 'PCT_OF_PRICE_INC_VAT', 25], [4, 'Đợt cuối – Nhận GCN', 'ON_CERTIFICATE', null, 'REMAINDER', null],

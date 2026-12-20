@@ -1,0 +1,440 @@
+{
+  "key": "duplicate-customer-detection",
+  "published": "2026-11-09",
+  "topic": "real-estate-management",
+  "cover": "crmDuplicates",
+  "modules": [
+    "crm",
+    "sales",
+    "brokers"
+  ],
+  "related": [
+    "real-estate-crm-guide",
+    "personal-data-protection-real-estate",
+    "commission-calculation"
+  ],
+  "vi": {
+    "slug": "chong-trung-khach-hang-bat-dong-san",
+    "title": "Chống trùng khách hàng trong bất động sản: nguyên tắc và cách làm",
+    "description": "Vì sao khách hàng trùng gây sai báo cáo và tranh chấp hoa hồng, cách nhận diện trùng bằng giấy tờ, điện thoại, email và cách gộp hồ sơ an toàn, có kiểm soát.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Trong một đợt mở bán, cùng một khách hàng có thể xuất hiện nhiều lần trong hệ thống: một lần từ quảng cáo trên mạng xã hội, một lần do tổng đài viên nhập khi khách gọi hỏi giá, một lần do nhân viên đại lý đăng ký giữ chỗ. Mỗi lần nhập, tên có thể viết khác nhau, số điện thoại có thể có hoặc không có mã quốc gia, email có thể viết hoa hoặc viết thường. Kết quả là ba hồ sơ cho cùng một người."
+      },
+      {
+        "type": "p",
+        "text": "Khách hàng trùng trông có vẻ là vấn đề nhỏ về chất lượng dữ liệu, nhưng trong bất động sản, hậu quả của nó lớn hơn nhiều so với các ngành khác. Bài viết này giải thích vì sao, và cách thiết kế quy trình chống trùng vừa hiệu quả vừa an toàn với dữ liệu cá nhân."
+      },
+      {
+        "type": "h2",
+        "text": "Hậu quả của khách hàng trùng"
+      },
+      {
+        "type": "h3",
+        "text": "Tranh chấp hoa hồng và quyền chăm sóc"
+      },
+      {
+        "type": "p",
+        "text": "Khi một khách được hai nhân viên hoặc hai đại lý cùng đăng ký, câu hỏi “khách của ai” trở thành tranh chấp, đặc biệt khi giao dịch thành công và có hoa hồng. Nếu hệ thống không nhận diện trùng ngay từ đầu, việc phân xử về sau rất tốn thời gian và dễ gây mất đoàn kết giữa các kênh bán hàng."
+      },
+      {
+        "type": "h3",
+        "text": "Báo cáo sai lệch"
+      },
+      {
+        "type": "p",
+        "text": "Số lead và số khách hàng bị thổi phồng, tỷ lệ chuyển đổi bị kéo xuống, chi phí trên mỗi lead trông thấp hơn thực tế. Ban lãnh đạo ra quyết định phân bổ ngân sách dựa trên con số không đúng."
+      },
+      {
+        "type": "h3",
+        "text": "Trải nghiệm khách hàng kém"
+      },
+      {
+        "type": "p",
+        "text": "Khách nhận cùng một tin nhắn nhiều lần, bị nhiều nhân viên gọi điện tư vấn cùng một dự án, hoặc phải cung cấp lại giấy tờ đã nộp. Với một khoản đầu tư lớn như mua nhà, những trải nghiệm này làm giảm niềm tin."
+      },
+      {
+        "type": "h3",
+        "text": "Rủi ro pháp lý và tài chính"
+      },
+      {
+        "type": "p",
+        "text": "Nếu cùng một người có hai hồ sơ với hai số giấy tờ khác nhau do nhập sai, hợp đồng, phiếu thu và công nợ có thể bị ghi cho hồ sơ không đúng. Khi cần đối chiếu công nợ hoặc làm thủ tục cấp giấy chứng nhận, sai sót này rất khó sửa."
+      },
+      {
+        "type": "h2",
+        "text": "Nhận diện trùng dựa trên gì?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "duplicate-signals",
+          "kind": "matrix",
+          "title": "Các tín hiệu nhận diện trùng khách hàng",
+          "caption": "Mỗi tín hiệu có độ tin cậy khác nhau; cách xử lý nên phân biệt chặn hẳn, cảnh báo để người dùng xác nhận và đưa vào danh sách nghi trùng.",
+          "alt": "Bảng tín hiệu trùng: số giấy tờ tùy thân độ tin cậy cao, xử lý chặn; số điện thoại và email độ tin cậy trung bình, xử lý cảnh báo và xác nhận; họ tên độ tin cậy thấp, chỉ tham khảo.",
+          "corner": "Tín hiệu",
+          "columns": [
+            "Độ tin cậy",
+            "Cách xử lý gợi ý"
+          ],
+          "rows": [
+            {
+              "label": "Số giấy tờ tùy thân",
+              "cells": [
+                "Cao",
+                "Chặn tạo hồ sơ thứ hai"
+              ]
+            },
+            {
+              "label": "Số điện thoại",
+              "cells": [
+                "Trung bình",
+                "Cảnh báo, người dùng xác nhận"
+              ]
+            },
+            {
+              "label": "Email",
+              "cells": [
+                "Trung bình",
+                "Cảnh báo, người dùng xác nhận"
+              ]
+            },
+            {
+              "label": "Họ tên, ngày sinh",
+              "cells": [
+                "Thấp",
+                "Chỉ để tham khảo"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Số giấy tờ tùy thân là định danh mạnh nhất: hai hồ sơ khác nhau không nên có cùng số giấy tờ. Số điện thoại và email mạnh vừa phải: vợ chồng có thể dùng chung một số điện thoại, một email công ty có thể được nhiều người dùng. Họ tên gần như không đủ để kết luận vì trùng tên rất phổ biến ở Việt Nam."
+      },
+      {
+        "type": "p",
+        "text": "Trước khi so sánh, dữ liệu cần được chuẩn hóa: bỏ khoảng trắng và dấu chấm trong số điện thoại, quy đổi mã quốc gia về một dạng thống nhất, chuyển email về chữ thường. Không chuẩn hóa thì cùng một số viết có khoảng trắng và viết kèm mã quốc gia +84 sẽ bị coi là hai số khác nhau."
+      },
+      {
+        "type": "h2",
+        "text": "Chống trùng khi dữ liệu được mã hóa"
+      },
+      {
+        "type": "p",
+        "text": "Một hệ thống bảo vệ dữ liệu cá nhân tốt sẽ mã hóa số điện thoại, email và số giấy tờ. Khi đó không thể tìm trùng bằng cách so sánh văn bản rõ. Giải pháp phổ biến là lưu thêm một giá trị băm có khóa bí mật của dữ liệu đã chuẩn hóa. Khi nhập khách mới, hệ thống tính giá trị băm và so sánh, nhờ đó tìm trùng chính xác mà không cần giải mã toàn bộ dữ liệu."
+      },
+      {
+        "type": "h2",
+        "text": "Chống trùng nhưng không làm lộ dữ liệu"
+      },
+      {
+        "type": "p",
+        "text": "Trong tập đoàn có nhiều pháp nhân, hoặc khi nhân viên chỉ được xem khách thuộc phạm vi của mình, việc báo “khách này đã tồn tại, tên là X, đang được nhân viên Y chăm sóc” có thể vô tình làm lộ thông tin. Cách thiết kế an toàn hơn là: nếu trùng với khách mà người dùng được phép xem, hiển thị khách đó để người dùng xác nhận; nếu trùng với khách ngoài phạm vi, chỉ báo nghi trùng mà không tiết lộ chi tiết, đồng thời tạo một cặp nghi trùng để người có thẩm quyền xem xét."
+      },
+      {
+        "type": "h2",
+        "text": "Xử lý nghi trùng và gộp hồ sơ"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "duplicate-flow",
+          "kind": "flow",
+          "title": "Quy trình xử lý khách hàng nghi trùng",
+          "caption": "Hệ thống phát hiện và ghi nhận nghi trùng; quyết định gộp hay bỏ qua do người có thẩm quyền đưa ra, có lý do và nhật ký.",
+          "alt": "Lưu đồ năm bước: nhập khách hoặc lead, kiểm tra tín hiệu trùng, ghi cặp nghi trùng, người có quyền xem xét, gộp có lý do hoặc đánh dấu không trùng.",
+          "steps": [
+            {
+              "label": "Nhập khách, lead",
+              "detail": "Dữ liệu đã chuẩn hóa"
+            },
+            {
+              "label": "Kiểm tra trùng",
+              "detail": "Giấy tờ, điện thoại, email"
+            },
+            {
+              "label": "Ghi cặp nghi trùng",
+              "detail": "Không lộ khách ngoài phạm vi"
+            },
+            {
+              "label": "Xem xét",
+              "detail": "Người có quyền xử lý trùng"
+            },
+            {
+              "label": "Gộp hoặc bỏ qua",
+              "detail": "Có lý do, có nhật ký"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "Không nên gộp tự động. Gộp hai hồ sơ là thao tác có ảnh hưởng lớn: nếu hồ sơ bị gộp đã có giao dịch, hợp đồng, phiếu thu hay tài khoản cổng khách hàng, việc gộp có thể làm sai lệch chứng từ. Cách thận trọng là chỉ cho phép gộp khi hồ sơ bị gộp chưa phát sinh chứng từ quan trọng; người gộp chọn hồ sơ giữ lại, nhập lý do; hồ sơ bị gộp được đánh dấu, không bị xóa, để vẫn truy vết được."
+      },
+      {
+        "type": "p",
+        "text": "Với lead, khi một lead mới trùng lead đang mở của cùng dự án, hệ thống có thể chặn hoặc tạo kèm cặp nghi trùng. Khi lead được xác định là trùng, các hoạt động nên được chuyển về lead gốc để lịch sử tư vấn không bị phân tán."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ và checklist"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ: anh Minh đăng ký qua trang đích với số điện thoại có mã quốc gia. Hôm sau, đại lý nhập anh với số điện thoại không có mã quốc gia. Nhờ chuẩn hóa, hệ thống nhận ra trùng. Nhân viên đại lý không được xem khách của chủ đầu tư nên chỉ nhận thông báo nghi trùng, còn quản lý kênh thấy cặp nghi trùng và quyết định dựa trên thời điểm đăng ký và quy định phân chia khách của doanh nghiệp."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Chuẩn hóa điện thoại, email, giấy tờ trước khi so sánh.",
+          "Số giấy tờ là duy nhất; điện thoại và email cảnh báo, cần xác nhận.",
+          "Không tiết lộ khách ngoài phạm vi của người nhập.",
+          "Có màn hình nghi trùng và người chịu trách nhiệm xử lý.",
+          "Gộp có điều kiện, có lý do, không xóa hồ sơ cũ."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ chống trùng ra sao"
+      },
+      {
+        "type": "p",
+        "text": "LandCore lưu dữ liệu cá nhân mã hóa AES-GCM kèm giá trị băm có khóa trên dữ liệu đã chuẩn hóa để tra trùng chính xác. Số giấy tờ là duy nhất; trùng điện thoại hoặc email với khách thấy được sẽ cảnh báo để người dùng xác nhận, còn trùng với khách không thấy được chỉ báo nghi trùng mà không lộ thông tin. Cặp nghi trùng hiển thị trên trang Nghi trùng cho người có quyền xử lý. Gộp khách là bản thận trọng: chỉ gộp khi hồ sơ bị gộp chưa có giao dịch, hợp đồng, phiếu thu, ticket hay tài khoản cổng; cần lý do; hồ sơ bị gộp được đánh dấu, không xóa. Lead trùng lead đang mở cùng dự án cũng được phát hiện."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên tự động gộp khách hàng trùng?",
+        "a": "Không nên. Gộp ảnh hưởng tới giao dịch và chứng từ; nên để người có thẩm quyền xem xét, chỉ gộp khi đủ điều kiện và ghi lý do."
+      },
+      {
+        "q": "Vợ chồng dùng chung số điện thoại thì sao?",
+        "a": "Trùng số điện thoại nên chỉ là cảnh báo; người dùng xác nhận đây là người khác, và hệ thống ghi nhận cặp để xem xét khi cần."
+      },
+      {
+        "q": "Chống trùng có làm lộ khách của đơn vị khác không?",
+        "a": "Nếu thiết kế đúng thì không: khi trùng với khách ngoài phạm vi, người nhập chỉ nhận thông báo nghi trùng, không thấy chi tiết."
+      }
+    ]
+  },
+  "en": {
+    "slug": "duplicate-customer-detection-real-estate",
+    "title": "Duplicate Customer Detection in Real Estate: How to Do It",
+    "description": "Why duplicate customers distort reports and cause commission disputes, how to detect duplicates by ID, phone and email, and how to merge profiles safely.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "During a launch, the same buyer can appear in the system several times: once from a social media ad, once entered by a hotline agent when the buyer calls about prices, once registered by an agency salesperson for a hold. Each time, the name may be spelled differently, the phone number may or may not carry the country code, and the email may differ in case. The result is three profiles for one person."
+      },
+      {
+        "type": "p",
+        "text": "Duplicates look like a small data quality issue, but in real estate the consequences are bigger than in most industries. This article explains why, and how to design duplicate control that is both effective and safe for personal data."
+      },
+      {
+        "type": "h2",
+        "text": "The cost of duplicate customers"
+      },
+      {
+        "type": "h3",
+        "text": "Commission and ownership disputes"
+      },
+      {
+        "type": "p",
+        "text": "When two salespeople or two agencies register the same buyer, \"whose customer is this?\" becomes a dispute, especially when the deal closes and commission is due. If the system does not flag the duplicate at the start, resolving it later is slow and damages trust between sales channels."
+      },
+      {
+        "type": "h3",
+        "text": "Distorted reports"
+      },
+      {
+        "type": "p",
+        "text": "Lead and customer counts are inflated, conversion rates drop and cost per lead looks lower than it is. Management allocates budget on wrong numbers."
+      },
+      {
+        "type": "h3",
+        "text": "Poor buyer experience"
+      },
+      {
+        "type": "p",
+        "text": "The buyer receives the same message several times, is called by several salespeople about the same project, or is asked again for documents already provided. For a purchase as large as a home, this erodes trust."
+      },
+      {
+        "type": "h3",
+        "text": "Legal and financial risk"
+      },
+      {
+        "type": "p",
+        "text": "If one person has two profiles with different ID numbers because of a typo, contracts, receipts and receivables may be recorded against the wrong profile. When reconciling balances or preparing certificate paperwork, such errors are hard to fix."
+      },
+      {
+        "type": "h2",
+        "text": "What signals identify a duplicate?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "duplicate-signals",
+          "kind": "matrix",
+          "title": "Signals for detecting duplicate customers",
+          "caption": "Each signal has a different reliability; handling should distinguish hard blocks, warnings the user confirms, and a duplicate review list.",
+          "alt": "Table of duplicate signals: ID number high reliability, block; phone and email medium reliability, warn and confirm; name and birth date low reliability, reference only.",
+          "corner": "Signal",
+          "columns": [
+            "Reliability",
+            "Suggested handling"
+          ],
+          "rows": [
+            {
+              "label": "ID document number",
+              "cells": [
+                "High",
+                "Block a second profile"
+              ]
+            },
+            {
+              "label": "Phone number",
+              "cells": [
+                "Medium",
+                "Warn, user confirms"
+              ]
+            },
+            {
+              "label": "Email",
+              "cells": [
+                "Medium",
+                "Warn, user confirms"
+              ]
+            },
+            {
+              "label": "Name, birth date",
+              "cells": [
+                "Low",
+                "Reference only"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The ID number is the strongest identifier: two profiles should never share one. Phone and email are moderately strong: spouses may share a phone and a company email may be used by several people. Names are almost never enough, since identical names are very common in Vietnam."
+      },
+      {
+        "type": "p",
+        "text": "Before comparing, normalise the data: remove spaces and dots from phone numbers, convert country codes to one format and lowercase emails. Without normalisation, the same number written with spaces and written with the +84 country code look like different numbers."
+      },
+      {
+        "type": "h2",
+        "text": "Detecting duplicates in encrypted data"
+      },
+      {
+        "type": "p",
+        "text": "A system that protects personal data well encrypts phone, email and ID numbers, so plain-text comparison is impossible. The common solution is to store a keyed hash of the normalised value. When a new customer is entered, the system computes the hash and compares, finding exact duplicates without decrypting the whole dataset."
+      },
+      {
+        "type": "h2",
+        "text": "Detecting duplicates without exposing data"
+      },
+      {
+        "type": "p",
+        "text": "In a group with several legal entities, or when staff only see customers in their scope, saying \"this customer already exists, named X, served by Y\" can leak information. A safer design: if the match is a customer the user may see, show it for confirmation; if the match is outside their scope, report only a suspected duplicate without details, and create a duplicate pair for an authorised person to review."
+      },
+      {
+        "type": "h2",
+        "text": "Reviewing suspected duplicates and merging"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "duplicate-flow",
+          "kind": "flow",
+          "title": "Handling suspected duplicate customers",
+          "caption": "The system detects and records suspected duplicates; the decision to merge or dismiss is taken by an authorised person, with a reason and a log.",
+          "alt": "Five-step flow: enter customer or lead, check duplicate signals, record a suspected pair, authorised review, merge with a reason or mark as not a duplicate.",
+          "steps": [
+            {
+              "label": "Enter customer, lead",
+              "detail": "Normalised data"
+            },
+            {
+              "label": "Check duplicates",
+              "detail": "ID, phone, email"
+            },
+            {
+              "label": "Record suspected pair",
+              "detail": "No out-of-scope exposure"
+            },
+            {
+              "label": "Review",
+              "detail": "Duplicate resolver role"
+            },
+            {
+              "label": "Merge or dismiss",
+              "detail": "Reason and log"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "Do not merge automatically. Merging two profiles has big effects: if the merged profile already has transactions, contracts, receipts or a customer portal account, merging can corrupt records. The cautious approach allows merging only when the merged profile has no important documents; the user picks the profile to keep and enters a reason; the merged profile is marked rather than deleted so it stays traceable."
+      },
+      {
+        "type": "p",
+        "text": "For leads, when a new lead matches an open lead for the same project, the system can block it or create it with a suspected pair. When a lead is marked as a duplicate, its activities should move to the original lead so the advice history stays in one place."
+      },
+      {
+        "type": "h2",
+        "text": "Example and checklist"
+      },
+      {
+        "type": "p",
+        "text": "Example: Mr Minh registers on a landing page with a phone number including the country code. The next day an agency enters him without the code. Thanks to normalisation, the system detects the match. The agency salesperson cannot see the developer's customers, so they only get a suspected duplicate notice, while the channel manager sees the pair and decides based on registration time and the company's customer allocation rules."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Normalise phone, email and ID before comparing.",
+          "ID numbers are unique; phone and email warn and need confirmation.",
+          "Never reveal customers outside the user's scope.",
+          "Provide a duplicate review screen with a named owner.",
+          "Merge conditionally, with a reason, without deleting the old profile."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports duplicate detection"
+      },
+      {
+        "type": "p",
+        "text": "LandCore stores personal data encrypted with AES-GCM plus keyed hashes of normalised values for exact duplicate lookup. ID numbers are unique; a phone or email match with a visible customer warns the user to confirm, while a match with a customer they cannot see only reports a suspected duplicate without revealing anything. Suspected pairs appear on the duplicates page for users with the resolve permission. Customer merging is deliberately cautious: only when the merged profile has no transactions, contracts, receipts, tickets or portal account; a reason is required; the merged profile is marked, not deleted. Leads matching an open lead for the same project are detected as well."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should duplicates be merged automatically?",
+        "a": "No. Merging affects transactions and records; an authorised person should review, merge only when conditions are met and record a reason."
+      },
+      {
+        "q": "What if spouses share a phone number?",
+        "a": "A phone match should only warn; the user confirms it is a different person, and the system records the pair for later review."
+      },
+      {
+        "q": "Can duplicate checks reveal another unit's customers?",
+        "a": "Not if designed correctly: when the match is outside the user's scope, they only see a suspected duplicate notice, no details."
+      }
+    ]
+  }
+}

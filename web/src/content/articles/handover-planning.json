@@ -1,0 +1,432 @@
+{
+  "key": "handover-planning",
+  "published": "2026-11-20",
+  "topic": "real-estate-management",
+  "cover": "handoverPlans",
+  "modules": [
+    "handover",
+    "finance",
+    "contracts"
+  ],
+  "related": [
+    "handover-checklist-inspection",
+    "construction-milestones-collection",
+    "guide-preparing-handover-wave"
+  ],
+  "vi": {
+    "slug": "lap-ke-hoach-ban-giao-can-ho-chu-dau-tu",
+    "title": "Lập kế hoạch bàn giao căn hộ: điều kiện, lịch hẹn và biên bản",
+    "description": "Hướng dẫn chủ đầu tư lập kế hoạch bàn giao: chọn căn đủ điều kiện, kiểm tra tài chính và kỹ thuật bốn mắt, hẹn lịch, thông báo, ký biên bản và hoàn tất.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Bàn giao là thời điểm khách hàng chạm tay vào sản phẩm sau nhiều năm chờ đợi và thanh toán. Đây cũng là thời điểm dễ phát sinh căng thẳng nhất: khách đến theo lịch nhưng căn chưa hoàn thiện, khách được mời bàn giao dù còn nợ đợt đến hạn, biên bản ký rồi mới phát hiện lỗi, hoặc ngược lại khách đủ điều kiện nhưng không nhận được thông báo. Với dự án hàng trăm, hàng nghìn căn, bàn giao thường diễn ra theo nhiều đợt, mỗi đợt kéo dài vài tuần."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách lập và vận hành kế hoạch bàn giao có kiểm soát, từ lúc chọn căn đến khi căn thực sự được ghi nhận là đã bàn giao."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao bàn giao cần một kế hoạch chính thức?"
+      },
+      {
+        "type": "p",
+        "text": "Không có kế hoạch, bàn giao trở thành chuỗi việc rời rạc: ban quản lý dự án báo căn đã xong, phòng kinh doanh gọi khách, kế toán kiểm tra công nợ khi khách đã đến nơi. Một kế hoạch chính thức trả lời được: đợt này gồm những căn nào, dự kiến bàn giao khi nào, ai chịu trách nhiệm, căn nào đã đủ điều kiện, căn nào còn vướng."
+      },
+      {
+        "type": "p",
+        "text": "Kế hoạch nên được phê duyệt trước khi triển khai, bởi người khác người lập. Chỉ những căn đã ký hợp đồng mua bán còn hiệu lực mới được đưa vào kế hoạch, và mỗi căn chỉ có một lần bàn giao đang hoạt động tại một thời điểm."
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm tra điều kiện bàn giao"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "handover-eligibility",
+          "kind": "tree",
+          "title": "Bốn nhóm điều kiện bàn giao",
+          "caption": "Ví dụ nhóm điều kiện; điều kiện tài chính cụ thể do doanh nghiệp quy định trong quy tắc đã duyệt, không mặc định phải thanh toán đủ 100%.",
+          "alt": "Sơ đồ cây điều kiện bàn giao gồm bốn nhóm: hợp đồng, tài chính, kỹ thuật và hồ sơ, mỗi nhóm có các điều kiện ví dụ.",
+          "root": "Điều kiện bàn giao",
+          "children": [
+            {
+              "label": "Hợp đồng",
+              "children": [
+                "Hợp đồng đã ký, còn hiệu lực",
+                "Không có tranh chấp đang mở"
+              ]
+            },
+            {
+              "label": "Tài chính",
+              "children": [
+                "Các đợt đến hạn đã thanh toán",
+                "Mức sai lệch cho phép"
+              ]
+            },
+            {
+              "label": "Kỹ thuật",
+              "children": [
+                "Căn đã nghiệm thu",
+                "Không còn lỗi chặn bàn giao"
+              ]
+            },
+            {
+              "label": "Hồ sơ",
+              "children": [
+                "Thông báo bàn giao",
+                "Giấy tờ khách đầy đủ"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Điều kiện tài chính: rõ ràng và được phê duyệt"
+      },
+      {
+        "type": "p",
+        "text": "Đây là điều kiện hay gây tranh cãi nhất. Có doanh nghiệp yêu cầu khách thanh toán đủ các đợt đến hạn tính đến ngày bàn giao dự kiến; có doanh nghiệp yêu cầu thêm đợt thanh toán khi bàn giao; có doanh nghiệp cho phép một khoản chênh lệch nhỏ. Điều quan trọng là quy tắc phải được ban hành chính thức, áp dụng nhất quán cho mọi khách, và hệ thống tính toán theo quy tắc đó chứ không theo cảm nhận của từng người."
+      },
+      {
+        "type": "p",
+        "text": "Cũng cần lưu ý giới hạn pháp lý. Theo Luật Kinh doanh bất động sản 2023, với nhà ở hình thành trong tương lai, chủ đầu tư không được thu quá 70% giá trị hợp đồng trước khi bàn giao (50% nếu bên bán là doanh nghiệp có vốn đầu tư nước ngoài), và không quá 95% khi bên mua chưa được cấp giấy chứng nhận. Lịch thanh toán và điều kiện bàn giao cần thiết kế phù hợp với các giới hạn này."
+      },
+      {
+        "type": "h3",
+        "text": "Kiểm tra bốn mắt"
+      },
+      {
+        "type": "p",
+        "text": "Kết quả kiểm tra điều kiện nên do một người lập và một người khác xác nhận. Nếu số liệu thay đổi sau khi lập, ví dụ khách vừa nộp thêm tiền hoặc phát sinh lỗi mới, kết quả cũ phải được lập lại. Khi chưa có quy tắc tài chính được duyệt, kết quả nên là “chưa đầy đủ” chứ không phải “đạt”."
+      },
+      {
+        "type": "h2",
+        "text": "Từ lịch hẹn đến biên bản"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "handover-steps",
+          "kind": "flow",
+          "title": "Các bước của một lần bàn giao",
+          "caption": "Gửi thông báo hay ký biên bản chưa làm căn trở thành đã bàn giao; chỉ lệnh hoàn tất riêng, sau khi kiểm tra lại điều kiện, mới chuyển trạng thái.",
+          "alt": "Lưu đồ sáu bước: đưa căn vào kế hoạch đã duyệt, kiểm tra điều kiện bốn mắt, đặt lịch và gửi thông báo, kiểm tra hiện trạng cùng khách, ký biên bản, lệnh hoàn tất do người khác thực hiện.",
+          "steps": [
+            {
+              "label": "Đưa vào kế hoạch",
+              "detail": "Kế hoạch đã duyệt"
+            },
+            {
+              "label": "Kiểm tra điều kiện",
+              "detail": "Người lập, người xác nhận"
+            },
+            {
+              "label": "Hẹn và thông báo",
+              "detail": "Có văn bản thông báo"
+            },
+            {
+              "label": "Kiểm tra hiện trạng",
+              "detail": "Cùng khách, ghi lỗi"
+            },
+            {
+              "label": "Ký biên bản",
+              "detail": "Người có thẩm quyền ký"
+            },
+            {
+              "label": "Hoàn tất",
+              "detail": "Người khác, kiểm tra lại"
+            }
+          ],
+          "highlight": 5
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Hẹn lịch và thông báo"
+      },
+      {
+        "type": "p",
+        "text": "Khách đủ điều kiện được mời đăng ký lịch, rồi nhận thông báo bàn giao chính thức bằng văn bản. Lịch hẹn có thể được nhắc qua tin nhắn trước ngày hẹn, nếu khách đã đồng ý nhận tin. Mọi thay đổi như khách hoãn, từ chối, hủy hẹn, cần kiểm tra lại, đều nên được ghi lại thành lịch sử trạng thái."
+      },
+      {
+        "type": "h3",
+        "text": "Kiểm tra hiện trạng và biên bản"
+      },
+      {
+        "type": "p",
+        "text": "Khách cùng đại diện chủ đầu tư kiểm tra căn theo checklist và ghi nhận lỗi nếu có. Biên bản bàn giao được ký bởi đại diện có thẩm quyền ký loại văn bản này. Biên bản nên lưu kèm ảnh chụp dữ liệu tại thời điểm ký: thông tin hợp đồng, khách, căn và công nợ."
+      },
+      {
+        "type": "h3",
+        "text": "Lệnh hoàn tất riêng"
+      },
+      {
+        "type": "p",
+        "text": "Một nguyên tắc quan trọng: gửi thông báo hay ký biên bản không tự động làm căn trở thành “đã bàn giao”. Cần một bước hoàn tất riêng, do người khác người ghi biên bản thực hiện, và hệ thống kiểm tra lại các điều kiện tự động tại ngày bàn giao. Nếu khách còn thiếu tiền theo quy tắc, việc hoàn tất bị chặn. Khi hoàn tất, các đợt thanh toán gắn với sự kiện bàn giao mà chưa có ngày hạn sẽ nhận ngày hạn là ngày bàn giao."
+      },
+      {
+        "type": "h2",
+        "text": "Theo dõi tiến độ đợt bàn giao"
+      },
+      {
+        "type": "p",
+        "text": "Trong một đợt bàn giao, ban điều hành cần thấy: bao nhiêu căn trong kế hoạch, bao nhiêu căn đã kiểm tra điều kiện, bao nhiêu đạt, bao nhiêu vướng tài chính hay kỹ thuật, bao nhiêu đã hẹn, đã ký biên bản, đã hoàn tất. Những căn vướng tài chính cần được chuyển cho bộ phận thu tiền với số tiền thiếu cụ thể; căn vướng kỹ thuật được chuyển cho ban quản lý dự án và nhà thầu."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ và checklist chuẩn bị"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ: đợt bàn giao tháng mười của tòa B gồm 120 căn. Kế hoạch được lập và phó tổng giám đốc duyệt. Kiểm tra điều kiện cho thấy 96 căn đạt, 18 căn thiếu tiền đợt đến hạn, 6 căn còn lỗi chặn bàn giao. Bộ phận thu tiền nhận danh sách 18 căn kèm số tiền thiếu để nhắc khách; ban quản lý dự án xử lý 6 căn còn lỗi. Khách của 96 căn được mời đặt lịch, nhận thông báo và tin nhắc trước ngày hẹn."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Kế hoạch bàn giao đã được duyệt bởi người khác người lập.",
+          "Quy tắc điều kiện tài chính đã được ban hành và phù hợp giới hạn pháp luật.",
+          "Mẫu thông báo, mẫu biên bản và người có thẩm quyền ký đã sẵn sàng.",
+          "Checklist kiểm tra và danh mục lỗi đã thống nhất với ban quản lý dự án.",
+          "Quy trình xử lý khách vắng mặt, từ chối nhận đã được thống nhất."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ lập kế hoạch bàn giao thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore có kế hoạch bàn giao duyệt qua quy trình HANDOVER_PLAN, người duyệt khác người lập; chỉ căn có hợp đồng đã ký mới được đưa vào. Kiểm tra điều kiện gồm tám điều kiện thuộc bốn nhóm, điều kiện tài chính theo quy tắc doanh nghiệp đã duyệt, không có mặc định; người xác nhận khác người lập. Các bước hẹn, thông báo, kiểm tra, hoãn, từ chối có lịch sử trạng thái. Biên bản do đại diện có thẩm quyền ký, lưu ảnh chụp dữ liệu. Lệnh hoàn tất riêng do người khác thực hiện, kiểm tra lại điều kiện và gán hạn cho đợt thanh toán khi bàn giao. Thông báo và biên bản có thể sinh từ mẫu Word; tin nhắc lịch hẹn qua SMS hoặc Zalo ZNS gửi cho khách đã đồng ý."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có bắt buộc khách thanh toán 100% mới được bàn giao?",
+        "a": "Không nhất thiết; điều kiện tài chính do doanh nghiệp quy định, nhưng phải phù hợp với hợp đồng và giới hạn thu tiền theo Luật Kinh doanh bất động sản 2023."
+      },
+      {
+        "q": "Ký biên bản xong căn đã được coi là bàn giao chưa?",
+        "a": "Nên tách bước hoàn tất riêng, do người khác thực hiện sau khi kiểm tra lại điều kiện, để tránh ghi nhận sai trạng thái."
+      },
+      {
+        "q": "Khách không đến theo lịch hẹn thì sao?",
+        "a": "Ghi nhận hoãn hoặc từ chối, hẹn lại và lưu lịch sử; cách xử lý theo hợp đồng nên được pháp chế hướng dẫn."
+      }
+    ]
+  },
+  "en": {
+    "slug": "apartment-handover-planning-developers",
+    "title": "Apartment Handover Planning: Eligibility, Appointments, Minutes",
+    "description": "A developer guide to handover planning: eligible units, four-eyes financial and technical checks, appointments, notices, signed minutes and completion.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Handover is when buyers finally touch the product after years of waiting and paying. It is also when tension peaks: buyers arrive on schedule but the unit is unfinished, buyers are invited despite unpaid due installments, minutes are signed before defects are found, or eligible buyers never receive a notice. On projects with hundreds or thousands of units, handover runs in waves lasting weeks."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to plan and run a controlled handover, from selecting units to the moment a unit is truly recorded as handed over."
+      },
+      {
+        "type": "h2",
+        "text": "Why handover needs a formal plan"
+      },
+      {
+        "type": "p",
+        "text": "Without a plan, handover becomes a string of disconnected tasks: the project team says units are ready, sales calls buyers, and accounting checks balances when buyers are already on site. A formal plan answers: which units are in this wave, when they are expected, who is responsible, which are eligible and which are blocked."
+      },
+      {
+        "type": "p",
+        "text": "The plan should be approved before execution, by someone other than its author. Only units with a valid signed sale and purchase contract should enter the plan, and each unit should have only one active handover at a time."
+      },
+      {
+        "type": "h2",
+        "text": "Checking handover eligibility"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "handover-eligibility",
+          "kind": "tree",
+          "title": "Four groups of handover conditions",
+          "caption": "Example condition groups; the specific financial conditions are set by the business in an approved rule and do not default to 100% payment.",
+          "alt": "Tree of handover conditions in four groups: contract, financial, technical and documents, each with example conditions.",
+          "root": "Handover conditions",
+          "children": [
+            {
+              "label": "Contract",
+              "children": [
+                "Signed, valid contract",
+                "No open dispute"
+              ]
+            },
+            {
+              "label": "Financial",
+              "children": [
+                "Due installments paid",
+                "Allowed tolerance"
+              ]
+            },
+            {
+              "label": "Technical",
+              "children": [
+                "Unit accepted",
+                "No blocking defects"
+              ]
+            },
+            {
+              "label": "Documents",
+              "children": [
+                "Handover notice",
+                "Buyer documents complete"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Financial conditions: clear and approved"
+      },
+      {
+        "type": "p",
+        "text": "This is the most contentious condition. Some businesses require all installments due by the expected handover date; some also require the on-handover installment; some allow a small tolerance. What matters is that the rule is formally issued, applied consistently to every buyer, and calculated by the system rather than by individual judgement."
+      },
+      {
+        "type": "p",
+        "text": "Mind the legal limits too. Under the 2023 Law on Real Estate Business, for off-plan housing a developer may not collect more than 70% of the contract value before handover (50% for a foreign-invested seller), nor more than 95% before the buyer receives the certificate. Payment schedules and handover conditions must respect these limits."
+      },
+      {
+        "type": "h3",
+        "text": "Four-eyes checks"
+      },
+      {
+        "type": "p",
+        "text": "The eligibility result should be prepared by one person and confirmed by another. If data changes after preparation, for example the buyer pays more or a new defect appears, the old result must be redone. Without an approved financial rule, the result should be \"incomplete\", not \"pass\"."
+      },
+      {
+        "type": "h2",
+        "text": "From appointment to minutes"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "handover-steps",
+          "kind": "flow",
+          "title": "The steps of one handover",
+          "caption": "Sending a notice or signing minutes does not make a unit handed over; only a separate completion step, after rechecking conditions, changes the status.",
+          "alt": "Six-step flow: add the unit to an approved plan, four-eyes eligibility check, schedule and send notice, inspect with the buyer, sign minutes, completion by a different person.",
+          "steps": [
+            {
+              "label": "Add to plan",
+              "detail": "Approved plan"
+            },
+            {
+              "label": "Check eligibility",
+              "detail": "Preparer and confirmer"
+            },
+            {
+              "label": "Schedule and notify",
+              "detail": "Written notice"
+            },
+            {
+              "label": "Inspect",
+              "detail": "With buyer, log defects"
+            },
+            {
+              "label": "Sign minutes",
+              "detail": "Authorised signatory"
+            },
+            {
+              "label": "Complete",
+              "detail": "Another person, recheck"
+            }
+          ],
+          "highlight": 5
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Appointments and notices"
+      },
+      {
+        "type": "p",
+        "text": "Eligible buyers are invited to book a slot and then receive a formal written handover notice. Appointments can be reminded by message before the day if the buyer has consented. Every change, such as postponement, refusal, cancellation or re-inspection, should be recorded as status history."
+      },
+      {
+        "type": "h3",
+        "text": "Inspection and minutes"
+      },
+      {
+        "type": "p",
+        "text": "The buyer and the developer's representative inspect the unit against a checklist and record any defects. The minutes are signed by a representative authorised to sign that document type and should store a snapshot of contract, buyer, unit and balance data at signing."
+      },
+      {
+        "type": "h3",
+        "text": "A separate completion step"
+      },
+      {
+        "type": "p",
+        "text": "A key principle: sending a notice or signing minutes does not automatically make a unit \"handed over\". A separate completion step, by someone other than the person who recorded the minutes, should recheck the automatic conditions as at the handover date. If the buyer is short under the rule, completion is blocked. On completion, installments tied to handover that have no due date receive the handover date as their due date."
+      },
+      {
+        "type": "h2",
+        "text": "Tracking wave progress"
+      },
+      {
+        "type": "p",
+        "text": "During a wave, management needs to see how many units are in the plan, checked, passing, blocked on finance or technical issues, scheduled, signed and completed. Units blocked on finance go to collections with the exact shortfall; technical blocks go to the project team and contractors."
+      },
+      {
+        "type": "h2",
+        "text": "Example and preparation checklist"
+      },
+      {
+        "type": "p",
+        "text": "Example: the October wave for tower B covers 120 units. The plan is prepared and approved by the deputy general director. Eligibility checks show 96 units passing, 18 short on due installments and 6 with blocking defects. Collections receives the 18 units with shortfalls to remind buyers; the project team fixes the 6. Buyers of the 96 units are invited to book, receive notices and get reminders before their appointment."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The handover plan is approved by someone other than its author.",
+          "The financial condition rule is issued and within legal limits.",
+          "Notice and minutes templates and authorised signatories are ready.",
+          "The inspection checklist and defect categories are agreed with the project team.",
+          "The process for absent or refusing buyers is agreed."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports handover planning"
+      },
+      {
+        "type": "p",
+        "text": "LandCore's handover plans are approved through the HANDOVER_PLAN workflow, with an approver other than the author; only units with signed contracts can be added. Eligibility covers eight conditions in four groups, with financial conditions from a business-approved rule and no default; the confirmer differs from the preparer. Appointment, notice, inspection, postponement and refusal steps keep status history. Minutes are signed by an authorised representative and store a data snapshot. A separate completion step by another person rechecks conditions and sets due dates for on-handover installments. Notices and minutes can be generated from Word templates, and appointment reminders go by SMS or Zalo ZNS to consenting buyers."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Must buyers pay 100% before handover?",
+        "a": "Not necessarily; the business sets the financial conditions, but they must match the contract and the collection limits of the 2023 Law on Real Estate Business."
+      },
+      {
+        "q": "Is a unit handed over once the minutes are signed?",
+        "a": "Keep a separate completion step by another person after rechecking conditions, to avoid recording the wrong status."
+      },
+      {
+        "q": "What if the buyer misses the appointment?",
+        "a": "Record the postponement or refusal, reschedule and keep the history; legal should advise on contractual handling."
+      }
+    ]
+  }
+}

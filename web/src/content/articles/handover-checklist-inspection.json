@@ -1,0 +1,430 @@
+{
+  "key": "handover-checklist-inspection",
+  "published": "2026-11-23",
+  "topic": "real-estate-management",
+  "cover": "checklistTemplates",
+  "modules": [
+    "handover",
+    "operations",
+    "projects"
+  ],
+  "related": [
+    "handover-planning",
+    "after-sales-customer-service",
+    "guide-preparing-handover-wave"
+  ],
+  "vi": {
+    "slug": "checklist-kiem-tra-ban-giao-va-xu-ly-loi",
+    "title": "Checklist kiểm tra bàn giao và quy trình xử lý lỗi tồn tại",
+    "description": "Cách xây dựng checklist kiểm tra căn trước bàn giao, ghi nhận lỗi có ảnh, phân loại lỗi chặn bàn giao, nghiệm thu bốn mắt và bàn giao khi còn lỗi nhẹ.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Không có dự án nào hoàn hảo tuyệt đối khi bàn giao. Một vết nứt sơn, một ổ cắm lỏng, một cánh cửa đóng không khít là chuyện thường gặp. Vấn đề không phải là có lỗi hay không, mà là lỗi được phát hiện ở đâu, ai ghi nhận, ai sửa, ai xác nhận đã sửa, và khách hàng có được thông tin minh bạch hay không."
+      },
+      {
+        "type": "p",
+        "text": "Nhiều dự án vẫn kiểm tra bằng giấy: một mẫu biên bản in sẵn, kỹ thuật viên đánh dấu, khách ký, rồi các tờ giấy đó được chuyển cho nhà thầu. Sau vài tuần, không ai chắc lỗi nào đã sửa, lỗi nào chưa, khách phải gọi đi gọi lại. Bài viết này trình bày cách xây dựng checklist kiểm tra và quy trình xử lý lỗi tồn tại có kiểm soát."
+      },
+      {
+        "type": "h2",
+        "text": "Checklist kiểm tra theo phiên bản"
+      },
+      {
+        "type": "p",
+        "text": "Checklist là danh sách các hạng mục cần kiểm tra, nhóm theo khu vực như phòng khách, phòng ngủ, bếp, phòng tắm, ban công, hệ thống điện nước. Mỗi hạng mục có tiêu chí rõ ràng và kiểu kết quả: đạt hoặc không đạt, giá trị đo trong ngưỡng, có yêu cầu chụp ảnh hay không, lỗi mặc định thuộc loại nào nếu không đạt."
+      },
+      {
+        "type": "p",
+        "text": "Checklist cần được quản lý theo phiên bản. Khi doanh nghiệp bổ sung hạng mục cho dự án mới hoặc sau khi rút kinh nghiệm từ đợt bàn giao trước, cần tạo phiên bản mới thay vì sửa trực tiếp. Mỗi mã checklist chỉ có một phiên bản đang dùng; các lần kiểm tra cũ vẫn gắn với phiên bản đã dùng lúc đó, nhờ vậy kết quả không bị thay đổi về sau."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "checklist-areas",
+          "kind": "matrix",
+          "title": "Ví dụ cấu trúc checklist kiểm tra căn hộ",
+          "caption": "Ví dụ tham khảo; tiêu chí và ngưỡng cụ thể do ban quản lý dự án quy định theo thiết kế và tiêu chuẩn áp dụng.",
+          "alt": "Bảng ví dụ checklist theo khu vực: phòng khách, bếp, phòng tắm, hệ thống điện, với ví dụ hạng mục và kiểu kết quả.",
+          "corner": "Khu vực",
+          "columns": [
+            "Ví dụ hạng mục",
+            "Kiểu kết quả"
+          ],
+          "rows": [
+            {
+              "label": "Phòng khách",
+              "cells": [
+                "Sàn, tường, trần, cửa",
+                "Đạt hoặc không, có ảnh"
+              ]
+            },
+            {
+              "label": "Bếp",
+              "cells": [
+                "Tủ, chậu rửa, ổ cắm",
+                "Đạt hoặc không"
+              ]
+            },
+            {
+              "label": "Phòng tắm",
+              "cells": [
+                "Thoát nước, chống thấm",
+                "Đạt hoặc không, có ảnh"
+              ]
+            },
+            {
+              "label": "Hệ thống điện",
+              "cells": [
+                "Aptomat, đèn, ổ cắm",
+                "Đạt hoặc không"
+              ]
+            },
+            {
+              "label": "Kích thước",
+              "cells": [
+                "Chiều cao trần",
+                "Giá trị đo trong ngưỡng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Hai vòng kiểm tra"
+      },
+      {
+        "type": "h3",
+        "text": "Kiểm tra nội bộ trước bàn giao"
+      },
+      {
+        "type": "p",
+        "text": "Trước khi mời khách, ban quản lý dự án và nhà thầu nên tự kiểm tra từng căn theo checklist. Vòng này giúp phát hiện và sửa phần lớn lỗi trước khi khách nhìn thấy, giảm số lần khách phải quay lại."
+      },
+      {
+        "type": "h3",
+        "text": "Kiểm tra cùng khách hàng"
+      },
+      {
+        "type": "p",
+        "text": "Trong buổi bàn giao, khách cùng đại diện chủ đầu tư đi qua checklist. Kết quả được ghi trực tiếp, lỗi phát hiện được chụp ảnh và ghi nhận ngay. Mỗi lần bàn giao chỉ nên có một phiên kiểm tra đang thực hiện tại một thời điểm, để tránh hai người ghi kết quả mâu thuẫn."
+      },
+      {
+        "type": "h2",
+        "text": "Vòng đời một lỗi tồn tại"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "defect-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời lỗi tồn tại",
+          "caption": "Báo đã sửa phải kèm ảnh sau khi sửa; nghiệm thu do người khác người sửa thực hiện, nếu không đạt lỗi quay lại xử lý.",
+          "alt": "Lưu đồ sáu bước: ghi nhận lỗi có ảnh, phân công, đang sửa, báo đã sửa kèm ảnh, nghiệm thu bởi người khác, đóng lỗi.",
+          "steps": [
+            {
+              "label": "Ghi nhận",
+              "detail": "Loại, mức độ, ảnh trước"
+            },
+            {
+              "label": "Phân công",
+              "detail": "Nhà thầu, tổ đội"
+            },
+            {
+              "label": "Đang sửa",
+              "detail": "Theo dõi thời hạn"
+            },
+            {
+              "label": "Báo đã sửa",
+              "detail": "Bắt buộc ảnh sau"
+            },
+            {
+              "label": "Nghiệm thu",
+              "detail": "Người khác người sửa"
+            },
+            {
+              "label": "Đóng",
+              "detail": "Ghi chú, ảnh xác nhận"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "p",
+        "text": "Khi ghi nhận, lỗi cần có hạng mục, loại lỗi, mức độ, và đặc biệt là có chặn bàn giao hay không. Những thông tin này nên cố định ngay khi ghi nhận, để không ai có thể hạ mức độ lỗi về sau nhằm “cho qua”. Mọi hành động trên lỗi như phân công, cập nhật, báo sửa, nghiệm thu, đều được ghi nhật ký chỉ thêm, không xóa."
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc bốn mắt áp dụng ở bước nghiệm thu: người xác nhận lỗi đã được sửa phải khác người sửa cuối cùng. Nếu nghiệm thu không đạt, lỗi quay lại trạng thái xử lý. Việc hủy một lỗi ghi nhận nhầm cũng nên do người khác người ghi nhận thực hiện."
+      },
+      {
+        "type": "h2",
+        "text": "Lỗi chặn bàn giao và bàn giao có tồn tại"
+      },
+      {
+        "type": "p",
+        "text": "Không phải lỗi nào cũng giống nhau. Thấm nước nghiêm trọng, hỏng hệ thống điện, cửa chính không khóa được là những lỗi khiến căn không thể đưa vào sử dụng; khi còn lỗi loại này, việc bàn giao phải bị chặn. Ngược lại, một vết xước nhỏ trên tủ bếp không nên khiến khách phải chờ thêm một tháng."
+      },
+      {
+        "type": "p",
+        "text": "Với lỗi không chặn, doanh nghiệp có thể cho phép bàn giao có tồn tại: biên bản bàn giao ghi lại danh sách lỗi đang mở và cam kết khắc phục của chủ đầu tư. Căn được coi là đã bàn giao, nhưng trạng thái phản ánh còn tồn tại. Khi lỗi cuối cùng được đóng, trạng thái chuyển thành bàn giao hoàn tất. Nếu sau khi lập biên bản lại phát sinh lỗi mới, biên bản cần được xem xét lại vì không còn phản ánh đúng hiện trạng."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ minh họa"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ: trong buổi kiểm tra căn 12.05, khách phát hiện năm lỗi. Bốn lỗi là trầy sơn, ron gạch chưa đều, ổ cắm lỏng, tay nắm tủ lệch, được ghi là không chặn bàn giao. Một lỗi là thoát nước sàn phòng tắm bị đọng, được ghi là chặn bàn giao. Lỗi thoát nước được giao cho nhà thầu, sửa trong ba ngày, báo đã sửa kèm ảnh sau, kỹ sư giám sát khác nghiệm thu đạt. Khách quay lại kiểm tra, ký biên bản bàn giao có tồn tại với bốn lỗi nhẹ và cam kết khắc phục trong hai tuần. Khi lỗi cuối cùng đóng, căn chuyển sang đã bàn giao hoàn tất, khách có thể theo dõi số lỗi đang xử lý trên cổng khách hàng."
+      },
+      {
+        "type": "h3",
+        "text": "Checklist triển khai"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Checklist có phiên bản, thống nhất với ban quản lý dự án và nhà thầu.",
+          "Danh mục loại lỗi và tiêu chí lỗi chặn bàn giao đã được ban hành.",
+          "Ảnh trước và sau khi sửa là bắt buộc cho từng lỗi.",
+          "Người nghiệm thu khác người sửa.",
+          "Biên bản bàn giao có tồn tại luôn kèm danh sách lỗi và cam kết."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ kiểm tra bàn giao ra sao"
+      },
+      {
+        "type": "p",
+        "text": "LandCore có mẫu checklist kiểm tra theo mã và phiên bản, một bản đang dùng mỗi mã, chỉ sửa khi nháp; hạng mục có khu vực, tiêu chí, kiểu kết quả, ngưỡng số, yêu cầu ảnh và loại lỗi mặc định. Phiên kiểm tra gồm kiểm tra nội bộ trước bàn giao và kiểm tra cùng khách. Lỗi có vòng đời từ ghi nhận đến đóng, ảnh trước, sau và minh chứng chỉ thêm; báo đã sửa bắt buộc ảnh sau; nghiệm thu bởi người khác người sửa. Lỗi chặn bàn giao làm điều kiện kỹ thuật không đạt; bàn giao có tồn tại yêu cầu danh sách lỗi và cam kết khắc phục, và tự chuyển sang hoàn tất khi lỗi cuối đóng. Cổng khách hàng hiển thị số lỗi đang xử lý."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên cho bàn giao khi còn lỗi?",
+        "a": "Với lỗi nhẹ không ảnh hưởng sử dụng thì có thể, kèm danh sách lỗi và cam kết khắc phục trong biên bản; lỗi chặn bàn giao thì không."
+      },
+      {
+        "q": "Ai nên nghiệm thu lỗi đã sửa?",
+        "a": "Người khác người sửa, thường là kỹ sư giám sát hoặc đại diện chủ đầu tư, kèm ảnh sau khi sửa."
+      },
+      {
+        "q": "Vì sao checklist cần phiên bản?",
+        "a": "Để thay đổi checklist cho đợt sau không làm thay đổi kết quả các lần kiểm tra đã thực hiện."
+      }
+    ]
+  },
+  "en": {
+    "slug": "handover-inspection-checklist-defects",
+    "title": "Handover Inspection Checklists and Managing Outstanding Defects",
+    "description": "How to build pre-handover checklists, log defects with photos, classify blocking defects, verify fixes with four eyes and hand over with minor defects.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "No project is perfect at handover. A paint crack, a loose socket or a door that does not close cleanly are common. The question is not whether defects exist, but where they are found, who records them, who fixes them, who confirms the fix and whether buyers get transparent information."
+      },
+      {
+        "type": "p",
+        "text": "Many projects still inspect on paper: a printed form, a technician ticks boxes, the buyer signs, and the sheets go to the contractor. After a few weeks, nobody is sure which defects are fixed and buyers keep calling. This article explains how to build inspection checklists and a controlled defect process."
+      },
+      {
+        "type": "h2",
+        "text": "Versioned inspection checklists"
+      },
+      {
+        "type": "p",
+        "text": "A checklist lists items to inspect, grouped by area: living room, bedrooms, kitchen, bathrooms, balcony, electrical and plumbing. Each item has clear criteria and a result type: pass or fail, a measured value within thresholds, whether a photo is required and which defect category applies on failure."
+      },
+      {
+        "type": "p",
+        "text": "Checklists need versions. When you add items for a new project or after lessons from the previous wave, create a new version rather than editing in place. Each checklist code has one active version; past inspections stay linked to the version used at the time, so their results never change afterwards."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "checklist-areas",
+          "kind": "matrix",
+          "title": "Example apartment inspection checklist structure",
+          "caption": "Reference example; criteria and thresholds are set by the project team according to the design and applicable standards.",
+          "alt": "Example checklist table by area: living room, kitchen, bathroom, electrical and dimensions, with example items and result types.",
+          "corner": "Area",
+          "columns": [
+            "Example items",
+            "Result type"
+          ],
+          "rows": [
+            {
+              "label": "Living room",
+              "cells": [
+                "Floor, walls, ceiling, doors",
+                "Pass or fail, photo"
+              ]
+            },
+            {
+              "label": "Kitchen",
+              "cells": [
+                "Cabinets, sink, sockets",
+                "Pass or fail"
+              ]
+            },
+            {
+              "label": "Bathroom",
+              "cells": [
+                "Drainage, waterproofing",
+                "Pass or fail, photo"
+              ]
+            },
+            {
+              "label": "Electrical",
+              "cells": [
+                "Breakers, lights, sockets",
+                "Pass or fail"
+              ]
+            },
+            {
+              "label": "Dimensions",
+              "cells": [
+                "Ceiling height",
+                "Measured within threshold"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Two inspection rounds"
+      },
+      {
+        "type": "h3",
+        "text": "Internal pre-handover inspection"
+      },
+      {
+        "type": "p",
+        "text": "Before inviting buyers, the project team and contractor should inspect each unit against the checklist. This round finds and fixes most defects before buyers see them, reducing return visits."
+      },
+      {
+        "type": "h3",
+        "text": "Inspection with the buyer"
+      },
+      {
+        "type": "p",
+        "text": "At handover, the buyer and the developer's representative walk through the checklist. Results are recorded directly, and defects are photographed and logged on the spot. Each handover should have only one inspection in progress at a time, so two people cannot record conflicting results."
+      },
+      {
+        "type": "h2",
+        "text": "The defect lifecycle"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "defect-lifecycle",
+          "kind": "flow",
+          "title": "The lifecycle of a defect",
+          "caption": "Reporting a fix requires an after photo; verification is done by someone other than the fixer, and failed verification sends the defect back.",
+          "alt": "Six-step flow: log the defect with photo, assign, in progress, report fixed with photo, verify by another person, close.",
+          "steps": [
+            {
+              "label": "Log",
+              "detail": "Category, severity, before photo"
+            },
+            {
+              "label": "Assign",
+              "detail": "Contractor, crew"
+            },
+            {
+              "label": "In progress",
+              "detail": "Track deadline"
+            },
+            {
+              "label": "Report fixed",
+              "detail": "After photo required"
+            },
+            {
+              "label": "Verify",
+              "detail": "Not the fixer"
+            },
+            {
+              "label": "Close",
+              "detail": "Note, confirming photo"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "p",
+        "text": "On logging, a defect needs an item, category, severity and, crucially, whether it blocks handover. These should be fixed at logging so nobody can downgrade severity later to let a unit pass. Every action, such as assignment, updates, fix reports and verification, is logged append-only."
+      },
+      {
+        "type": "p",
+        "text": "Four eyes apply at verification: whoever confirms a fix must differ from the last person who fixed it. If verification fails, the defect returns to work. Cancelling a mistakenly logged defect should also be done by someone other than the logger."
+      },
+      {
+        "type": "h2",
+        "text": "Blocking defects and handover with defects"
+      },
+      {
+        "type": "p",
+        "text": "Not all defects are equal. Serious leaks, failed electrics or a main door that will not lock make a unit unusable; while such defects remain, handover must be blocked. A small scratch on a kitchen cabinet, however, should not keep a buyer waiting another month."
+      },
+      {
+        "type": "p",
+        "text": "For non-blocking defects, a business may allow handover with defects: the minutes list open defects and the developer's commitment to fix them. The unit counts as handed over, but its status reflects outstanding defects. When the last defect closes, the status becomes fully handed over. If a new defect appears after the minutes, they should be reviewed because they no longer reflect reality."
+      },
+      {
+        "type": "h2",
+        "text": "Worked example"
+      },
+      {
+        "type": "p",
+        "text": "Example: during inspection of unit 12.05, the buyer finds five defects. Four, scratched paint, uneven grout, a loose socket and a misaligned cabinet handle, are logged as non-blocking. One, standing water at the bathroom floor drain, is logged as blocking. The contractor fixes the drain in three days and reports the fix with an after photo; a different site engineer verifies it. The buyer returns, signs handover minutes with four minor defects and a two-week fix commitment. When the last defect closes, the unit becomes fully handed over, and the buyer can follow open defects on the customer portal."
+      },
+      {
+        "type": "h3",
+        "text": "Implementation checklist"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Versioned checklists agreed with the project team and contractors.",
+          "Defect categories and blocking criteria issued.",
+          "Before and after photos mandatory for each defect.",
+          "Verifier differs from fixer.",
+          "Minutes for handover with defects always include the list and commitment."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports handover inspection"
+      },
+      {
+        "type": "p",
+        "text": "LandCore has inspection checklist templates by code and version, one active version per code, editable only as drafts; items carry area, criteria, result type, numeric thresholds, photo requirement and a default defect category. Inspections cover internal pre-handover checks and checks with the buyer. Defects follow a lifecycle from logging to closure, with append-only before, after and evidence photos; reporting a fix requires an after photo, and verification is by someone other than the fixer. Blocking defects fail the technical condition; handover with defects requires the defect list and a fix commitment, and moves to complete automatically when the last defect closes. The customer portal shows the number of open defects."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should we hand over with defects?",
+        "a": "For minor defects that do not affect use, yes, with the list and a fix commitment in the minutes; never with blocking defects."
+      },
+      {
+        "q": "Who should verify fixed defects?",
+        "a": "Someone other than the fixer, usually a site engineer or developer representative, with an after photo."
+      },
+      {
+        "q": "Why do checklists need versions?",
+        "a": "So changing the checklist for the next wave does not alter the results of past inspections."
+      }
+    ]
+  }
+}

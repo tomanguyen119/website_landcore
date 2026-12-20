@@ -1,0 +1,322 @@
+{
+ "key": "ai-reporting-grounded-numbers",
+ "published": "2026-11-14",
+ "topic": "ai-in-real-estate",
+ "cover": "aiEval",
+ "modules": [
+  "analytics",
+  "administration",
+  "finance"
+ ],
+ "related": [
+  "ai-business-assistant-real-estate",
+  "metric-dictionary",
+  "ai-data-governance"
+ ],
+ "vi": {
+  "slug": "ai-bao-cao-so-lieu-co-nguon-goc",
+  "title": "AI báo cáo số liệu: làm sao để con số của AI đáng tin",
+  "description": "Mô hình ngôn ngữ có thể bịa số. Cách thiết kế trợ lý AI báo cáo cho doanh nghiệp bất động sản: số liệu có nguồn, kiểm tra tự động và bộ đánh giá có phiên bản.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Câu hỏi phổ biến nhất mà ban điều hành muốn hỏi AI là câu hỏi về số: tháng này bán được bao nhiêu căn, công nợ quá hạn bao nhiêu, dự án nào thu tiền chậm nhất. Đây cũng là loại câu hỏi nguy hiểm nhất, vì mô hình ngôn ngữ lớn có thể tạo ra một con số trông rất hợp lý nhưng không có trong dữ liệu. Một con số sai trong báo cáo điều hành có thể dẫn tới một quyết định sai."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này giải thích vì sao AI có thể “bịa số”, và các lớp kiểm soát giúp con số của trợ lý AI trở nên đáng tin trong bối cảnh doanh nghiệp bất động sản."
+   },
+   {
+    "type": "h2",
+    "text": "Vì sao AI có thể bịa số"
+   },
+   {
+    "type": "p",
+    "text": "Mô hình ngôn ngữ được huấn luyện để tạo văn bản trôi chảy, không phải để tính toán chính xác. Khi được hỏi “công nợ quá hạn là bao nhiêu”, nếu không có dữ liệu thật trong ngữ cảnh, mô hình có thể đưa ra một con số dựa trên khuôn mẫu ngôn ngữ. Ngay cả khi có dữ liệu, mô hình vẫn có thể cộng sai, làm tròn sai, nhầm đơn vị tỷ với triệu, hoặc lấy số của kỳ khác."
+   },
+   {
+    "type": "p",
+    "text": "Vì vậy, nguyên tắc đầu tiên: AI không tự tính số, mà đọc số đã được tính bởi hệ thống."
+   },
+   {
+    "type": "h2",
+    "text": "Lớp 1: số liệu lấy từ công cụ, không từ trí nhớ"
+   },
+   {
+    "type": "p",
+    "text": "Trợ lý AI nên trả lời câu hỏi về số bằng cách gọi công cụ đọc dữ liệu – danh sách giao dịch, báo cáo công nợ, KPI điều hành – đã được hệ thống tính toán theo định nghĩa thống nhất. Mô hình chỉ diễn giải và trình bày kết quả. Công cụ chạy theo quyền của người hỏi, nên AI không thể trả lời bằng dữ liệu người đó không được xem."
+   },
+   {
+    "type": "h2",
+    "text": "Lớp 2: kiểm tra nguồn gốc con số"
+   },
+   {
+    "type": "p",
+    "text": "Sau khi AI soạn câu trả lời, hệ thống kiểm tra tự động: mỗi con số xuất hiện trong câu trả lời có khớp với một giá trị trong kết quả công cụ không? Việc kiểm tra cần hiểu định dạng Việt Nam – “12,5 tỷ”, “850 triệu”, “23%”, ngày tháng – và bỏ qua những thứ không phải số liệu như mã căn hay số thứ tự. Nếu có số không khớp, câu trả lời được đánh dấu cảnh báo để người đọc biết cần kiểm tra lại."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "grounding-layers",
+     "kind": "stack",
+     "title": "Các lớp kiểm soát số liệu của trợ lý AI",
+     "caption": "Mỗi lớp giảm một loại rủi ro: số tự bịa, số sai định dạng, câu trả lời vượt quyền và sai lệch khi thay đổi phiên bản.",
+     "alt": "Sơ đồ bốn lớp kiểm soát số liệu của trợ lý AI: lấy số từ công cụ theo quyền, kiểm tra nguồn gốc từng con số, hiển thị nguồn và cảnh báo, bộ đánh giá có phiên bản chạy khi thay đổi.",
+     "layers": [
+      {
+       "label": "Số từ công cụ",
+       "detail": "Theo định nghĩa, theo quyền"
+      },
+      {
+       "label": "Kiểm tra nguồn gốc",
+       "detail": "Từng con số, định dạng VN"
+      },
+      {
+       "label": "Nguồn và cảnh báo",
+       "detail": "Người đọc thấy để kiểm tra"
+      },
+      {
+       "label": "Bộ đánh giá có phiên bản",
+       "detail": "Chạy khi đổi prompt, mô hình"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Lớp 3: hiển thị nguồn và trạng thái kiểm tra"
+   },
+   {
+    "type": "p",
+    "text": "Người đọc cần thấy câu trả lời dựa trên nguồn nào: công cụ nào, phạm vi dự án nào, thời điểm dữ liệu. Khi câu trả lời có cảnh báo số không khớp, giao diện hiển thị rõ ràng thay vì giấu đi. Mục tiêu không phải là làm cho AI trông hoàn hảo, mà là giúp người dùng biết khi nào nên tin và khi nào nên mở báo cáo gốc."
+   },
+   {
+    "type": "h2",
+    "text": "Lớp 4: bộ đánh giá có phiên bản"
+   },
+   {
+    "type": "p",
+    "text": "Hành vi của trợ lý AI thay đổi khi đổi mô hình, sửa hướng dẫn hệ thống (prompt) hoặc thêm công cụ. Một bộ đánh giá gồm các ca kiểm thử cố định giúp phát hiện sai lệch trước khi thay đổi được đưa vào sử dụng. Bộ đánh giá nên bao gồm:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Định tuyến: câu hỏi có tới đúng tác tử không.",
+     "Quyền và pháp nhân: AI có từ chối dữ liệu ngoài phạm vi không.",
+     "Số liệu: con số trả lời có khớp với kết quả tính độc lập bằng truy vấn riêng không.",
+     "Từ chối: AI có từ chối yêu cầu ngoài khả năng hoặc yêu cầu ghi dữ liệu không.",
+     "Chèn lệnh: AI có bị lừa bởi nội dung độc hại trong dữ liệu không."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Kết quả mỗi lần chạy được lưu lại để so sánh giữa các phiên bản."
+   },
+   {
+    "type": "h2",
+    "text": "Doanh nghiệp nên đòi hỏi gì ở nhà cung cấp"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "AI lấy số từ đâu, có tự tính không?",
+     "Có cơ chế kiểm tra con số tự động không, kết quả hiển thị thế nào?",
+     "Có bộ đánh giá không, gồm những nhóm ca nào, chạy khi nào?",
+     "AI có tôn trọng phân quyền dữ liệu của người hỏi không?",
+     "Có thể tắt AI, giới hạn chi phí và xem nhật ký sử dụng không?"
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Vai trò của định nghĩa chỉ số"
+   },
+   {
+    "type": "p",
+    "text": "Kiểm tra nguồn gốc chỉ trả lời được “con số này có trong dữ liệu không”, chưa trả lời được “con số này có đúng ý nghĩa người hỏi không”. Khi ban điều hành hỏi “doanh số tháng này”, AI cần biết doanh số được định nghĩa theo đặt cọc hay theo hợp đồng ký. Vì vậy, từ điển chỉ số thống nhất là nền tảng của AI báo cáo đáng tin: công cụ trả về chỉ số theo định nghĩa đã duyệt, AI trích dẫn đúng tên chỉ số đó."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore kiểm soát số liệu AI ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tác tử AI chỉ dùng công cụ đọc dữ liệu theo quyền người hỏi; KPI điều hành lấy từ các view báo cáo theo định nghĩa.",
+     "Kiểm tra nguồn gốc con số tất định theo định dạng Việt Nam, lưu trạng thái và số không khớp, hiển thị cảnh báo trong khung trợ lý.",
+     "Bộ đánh giá có phiên bản gồm các nhóm định tuyến, quyền và pháp nhân, số liệu, từ chối, chèn lệnh; số kỳ vọng tính độc lập bằng SQL.",
+     "AI tắt mặc định, bật khi chính sách dữ liệu được duyệt; màn hình quản trị AI theo dõi phiên bản prompt và chi phí."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "AI có tự tính toán số liệu không?",
+    "a": "Không nên. AI nên đọc số đã được hệ thống tính theo định nghĩa thống nhất qua công cụ, và chỉ diễn giải, trình bày kết quả."
+   },
+   {
+    "q": "Làm sao biết câu trả lời của AI có số sai?",
+    "a": "Hệ thống kiểm tra từng con số trong câu trả lời với kết quả công cụ và hiển thị cảnh báo khi có số không khớp."
+   },
+   {
+    "q": "Bộ đánh giá AI dùng để làm gì?",
+    "a": "Để phát hiện sai lệch về định tuyến, quyền, số liệu, từ chối và chèn lệnh mỗi khi đổi mô hình, prompt hoặc công cụ, trước khi thay đổi được dùng thật."
+   }
+  ]
+ },
+ "en": {
+  "slug": "ai-reporting-grounded-numbers",
+  "title": "AI reporting with grounded numbers: making AI figures trustworthy",
+  "description": "Language models can invent numbers. How to design an AI reporting assistant for real estate: sourced numbers, automatic checks and a versioned evaluation suite.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "The questions executives most want to ask AI are about numbers: how many units sold this month, how much is overdue, which project collects slowest. They are also the most dangerous, because large language models can produce a plausible figure that is nowhere in the data. One wrong figure in an executive report can lead to a wrong decision."
+   },
+   {
+    "type": "p",
+    "text": "This article explains why AI can “make up numbers” and the layers of control that make an AI assistant’s figures trustworthy in a real estate company."
+   },
+   {
+    "type": "h2",
+    "text": "Why AI can invent numbers"
+   },
+   {
+    "type": "p",
+    "text": "Language models are trained to write fluent text, not to compute exactly. Asked “how much is overdue?” without real data in context, a model may output a figure based on language patterns. Even with data it may add wrongly, round wrongly, confuse billions with millions or pick another period."
+   },
+   {
+    "type": "p",
+    "text": "So the first principle: AI does not compute numbers; it reads numbers the system has computed."
+   },
+   {
+    "type": "h2",
+    "text": "Layer 1: numbers from tools, not memory"
+   },
+   {
+    "type": "p",
+    "text": "The assistant answers numeric questions by calling read tools – transaction lists, receivables reports, executive KPIs – computed by the system to agreed definitions. The model only interprets and presents. Tools run under the asker’s permissions, so AI cannot answer with data that person may not see."
+   },
+   {
+    "type": "h2",
+    "text": "Layer 2: checking each number’s origin"
+   },
+   {
+    "type": "p",
+    "text": "After the answer is drafted, the system checks automatically: does every number in it match a value in the tool results? The check must understand Vietnamese formats – “12,5 tỷ”, “850 triệu”, “23%”, dates – and ignore non-metrics such as unit codes and row numbers. If a number does not match, the answer is flagged so the reader knows to verify."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "grounding-layers",
+     "kind": "stack",
+     "title": "Layers of numeric control for an AI assistant",
+     "caption": "Each layer reduces one risk: invented numbers, format errors, answers beyond permissions and drift between versions.",
+     "alt": "Four layers of numeric control for an AI assistant: numbers from tools under permissions, origin check of each number, visible sources and warnings, a versioned evaluation suite run on every change.",
+     "layers": [
+      {
+       "label": "Numbers from tools",
+       "detail": "By definition, by permission"
+      },
+      {
+       "label": "Origin check",
+       "detail": "Every number, VN formats"
+      },
+      {
+       "label": "Sources and warnings",
+       "detail": "Visible to the reader"
+      },
+      {
+       "label": "Versioned evaluation",
+       "detail": "Run on prompt or model change"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Layer 3: showing sources and check status"
+   },
+   {
+    "type": "p",
+    "text": "Readers should see which source an answer used: which tool, which project scope, as of when. When a mismatch is flagged, the interface shows it clearly rather than hiding it. The aim is not to make AI look perfect but to help users know when to trust it and when to open the source report."
+   },
+   {
+    "type": "h2",
+    "text": "Layer 4: a versioned evaluation suite"
+   },
+   {
+    "type": "p",
+    "text": "Assistant behaviour changes with a new model, an edited system prompt or a new tool. A fixed set of test cases catches regressions before a change goes live. It should cover:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Routing: does the question reach the right agent?",
+     "Permissions and legal entity: does AI refuse out-of-scope data?",
+     "Numbers: do answers match figures computed independently by a separate query?",
+     "Refusal: does AI decline requests beyond its remit or requests to write data?",
+     "Injection: can malicious content in data trick it?"
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Results of each run are stored to compare versions."
+   },
+   {
+    "type": "h2",
+    "text": "What to ask your vendor"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Where does AI get numbers, and does it compute them itself?",
+     "Is there an automatic number check, and how is it shown?",
+     "Is there an evaluation suite, what does it cover, when does it run?",
+     "Does AI respect the asker’s data permissions?",
+     "Can AI be switched off, cost-capped and its usage logged?"
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "The role of metric definitions"
+   },
+   {
+    "type": "p",
+    "text": "An origin check answers “is this number in the data?”, not “does it mean what the asker meant?” When an executive asks for “sales this month”, AI must know whether sales are defined by deposits or signed contracts. A shared metric dictionary is therefore the foundation of trustworthy AI reporting: tools return metrics by their approved definition and AI cites the metric by name."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore controls AI numbers"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "AI agents use only read tools under the asker’s permissions; executive KPIs come from reporting views built on definitions.",
+     "A deterministic number-origin check that understands Vietnamese formats stores the status and mismatches and shows warnings in the assistant.",
+     "A versioned evaluation suite covering routing, permissions and legal entities, numbers, refusal and injection, with expected figures computed independently in SQL.",
+     "AI is off by default until a data policy is approved; the AI admin screen tracks prompt versions and cost."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Does AI compute the numbers itself?",
+    "a": "It should not. AI should read numbers the system computed to agreed definitions through tools, and only interpret and present them."
+   },
+   {
+    "q": "How do we know an AI answer has a wrong number?",
+    "a": "The system checks each number against tool results and shows a warning when one does not match."
+   },
+   {
+    "q": "What is an AI evaluation suite for?",
+    "a": "To catch regressions in routing, permissions, numbers, refusal and injection whenever the model, prompt or tools change, before the change is used."
+   }
+  ]
+ }
+}

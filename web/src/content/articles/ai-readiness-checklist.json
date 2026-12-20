@@ -1,0 +1,340 @@
+{
+ "key": "ai-readiness-checklist",
+ "published": "2026-12-20",
+ "topic": "ai-in-real-estate",
+ "cover": "aiAssistant",
+ "modules": [
+  "administration",
+  "analytics",
+  "crm"
+ ],
+ "related": [
+  "ai-in-real-estate-business",
+  "ai-data-governance",
+  "data-quality-real-estate"
+ ],
+ "vi": {
+  "slug": "danh-sach-kiem-tra-san-sang-ai",
+  "title": "Doanh nghiệp bất động sản đã sẵn sàng cho AI? Danh sách kiểm tra",
+  "description": "Trước khi bật AI, doanh nghiệp bất động sản cần kiểm tra dữ liệu, phân quyền, chính sách dữ liệu, ngân sách và con người. Danh sách 20 câu hỏi chia theo 5 nhóm.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Sau hai năm AI tạo sinh trở nên phổ biến, câu hỏi của nhiều lãnh đạo doanh nghiệp bất động sản đã chuyển từ “AI là gì” sang “chúng ta có nên dùng AI không, và bắt đầu từ đâu”. Câu trả lời trung thực là: giá trị của AI trong doanh nghiệp phụ thuộc nhiều vào nền tảng sẵn có hơn là vào bản thân mô hình AI. Một doanh nghiệp có dữ liệu sạch, phân quyền rõ ràng và quy trình được ghi nhận trên hệ thống sẽ nhận được giá trị nhanh; một doanh nghiệp còn vận hành trên hàng chục file Excel rời rạc sẽ thấy AI trả lời sai nhiều hơn đúng."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này đưa ra danh sách kiểm tra 20 câu hỏi, chia theo năm nhóm, giúp doanh nghiệp tự đánh giá mức sẵn sàng trước khi bật AI cho người dùng."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "readiness-stack",
+     "kind": "stack",
+     "title": "Năm nhóm điều kiện để sẵn sàng cho AI",
+     "caption": "Nhóm dưới là nền móng cho nhóm trên; thiếu dữ liệu và phân quyền thì các nhóm còn lại không bù được.",
+     "alt": "Sơ đồ năm nhóm điều kiện sẵn sàng cho AI xếp từ nền móng: dữ liệu trên hệ thống, phân quyền và bảo mật, chính sách dữ liệu, ngân sách và đo lường, con người và quy trình.",
+     "layers": [
+      {
+       "label": "Dữ liệu trên hệ thống",
+       "detail": "Đầy đủ, nhất quán, kịp thời"
+      },
+      {
+       "label": "Phân quyền, bảo mật",
+       "detail": "Vai trò, pháp nhân, 2FA"
+      },
+      {
+       "label": "Chính sách dữ liệu",
+       "detail": "Được duyệt trước khi bật"
+      },
+      {
+       "label": "Ngân sách, đo lường",
+       "detail": "Chi phí, chất lượng câu trả lời"
+      },
+      {
+       "label": "Con người, quy trình",
+       "detail": "Ai hỏi, ai kiểm tra, ai quyết"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Nhóm 1: Dữ liệu"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Các nghiệp vụ chính – bảng hàng, giao dịch, hợp đồng, phiếu thu, công nợ – đã được ghi nhận trên hệ thống thay vì Excel rời rạc chưa?",
+     "Dữ liệu có được cập nhật trong ngày, không dồn cuối tuần hay cuối tháng?",
+     "Các chỉ số chính đã có định nghĩa thống nhất trong từ điển chỉ số chưa?",
+     "Các chỉ số chất lượng dữ liệu – khách trùng, lý do hủy bỏ trống, công nợ lệch sổ – có ở mức chấp nhận được không?"
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Nếu câu trả lời cho nhóm này phần lớn là “chưa”, việc nên làm trước là đưa nghiệp vụ lên hệ thống và cải thiện dữ liệu. AI đến sau sẽ hiệu quả hơn nhiều."
+   },
+   {
+    "type": "h2",
+    "text": "Nhóm 2: Phân quyền và bảo mật"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Mỗi người dùng có tài khoản riêng, không dùng chung tài khoản?",
+     "Quyền xem dữ liệu đã được thiết lập theo vai trò, dự án và pháp nhân chưa?",
+     "Các vai trò có quyền với tiền, hợp đồng, phân quyền đã bắt buộc xác thực hai lớp chưa?",
+     "Có nhật ký kiểm toán cho các thao tác quan trọng không?"
+    ]
+   },
+   {
+    "type": "p",
+    "text": "AI tốt sẽ chạy theo quyền của người hỏi. Nếu phân quyền hiện tại quá rộng – ví dụ mọi nhân viên kinh doanh xem được mọi khách hàng – AI sẽ làm lộ rõ điều đó nhanh hơn."
+   },
+   {
+    "type": "h2",
+    "text": "Nhóm 3: Chính sách dữ liệu"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Doanh nghiệp đã có chính sách xác định dữ liệu nào được gửi tới mô hình AI, dữ liệu nào không, được người có thẩm quyền duyệt chưa?",
+     "Chính sách đã xem xét yêu cầu của Nghị định 13/2023/NĐ-CP và Luật Bảo vệ dữ liệu cá nhân năm 2025 chưa?",
+     "Nhà cung cấp mô hình AI xử lý và lưu dữ liệu ra sao, có dùng dữ liệu của doanh nghiệp để huấn luyện không?",
+     "Ai được bật, tắt AI và thay đổi cấu hình?"
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Nhóm 4: Ngân sách và đo lường"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Đã có ngân sách chi phí AI theo tháng, và cơ chế dừng khi vượt chưa?",
+     "Có theo dõi chi phí theo người dùng, phòng ban, pháp nhân không?",
+     "Có cơ chế kiểm tra con số trong câu trả lời của AI không?",
+     "Có bộ ca kiểm thử để đánh giá chất lượng khi thay đổi mô hình hoặc hướng dẫn không?"
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Nhóm 5: Con người và quy trình"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Đã chọn nhóm thí điểm và câu hỏi nghiệp vụ cụ thể để bắt đầu chưa?",
+     "Người dùng có được hướng dẫn rằng AI chỉ đọc và gợi ý, mọi quyết định vẫn là của họ?",
+     "Có quy trình kiểm tra lại câu trả lời trên báo cáo gốc trước khi dùng trong họp hay gửi ra ngoài?",
+     "Có người phụ trách thu thập phản hồi và cải thiện cấu hình AI định kỳ?"
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Cách chấm điểm và lộ trình"
+   },
+   {
+    "type": "p",
+    "text": "Đếm số câu trả lời “có” trong từng nhóm. Nếu nhóm 1 và 2 đạt từ ba trên bốn trở lên, doanh nghiệp có thể bắt đầu thí điểm AI cho một nhóm nhỏ, trong một phạm vi hẹp như hỏi đáp KPI điều hành. Nếu nhóm 1 hoặc 2 dưới hai trên bốn, hãy ưu tiên nền tảng trước. Nhóm 3 phải đạt đủ trước khi bật AI cho bất kỳ ai – đây là điều kiện bắt buộc, không phải điểm cộng."
+   },
+   {
+    "type": "p",
+    "text": "Lộ trình hợp lý thường gồm ba giai đoạn: thí điểm với ban điều hành và một bộ phận trong một đến hai tháng; mở rộng theo từng tác tử vai trò khi chất lượng đã ổn định; rồi đưa AI vào nhịp họp định kỳ của doanh nghiệp. Ở mỗi giai đoạn, giữ nguyên tắc: AI đọc và gợi ý, con người kiểm tra và quyết định. Sau mỗi giai đoạn, chấm lại danh sách 20 câu hỏi để thấy nền tảng đã tiến bộ ra sao và quyết định bước tiếp theo dựa trên dữ liệu thay vì cảm nhận."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore giúp doanh nghiệp sẵn sàng cho AI ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Nghiệp vụ cốt lõi trên một hệ thống: bảng hàng, giao dịch, hợp đồng, thu tiền, công nợ, bàn giao, báo cáo theo định nghĩa.",
+     "Phân quyền theo vai trò, loại người dùng, pháp nhân, giới hạn dữ liệu theo dòng; 2FA bắt buộc theo vai trò; nhật ký kiểm toán.",
+     "AI tắt mặc định, chỉ bật khi chính sách dữ liệu được duyệt và có ngân sách tháng; chi phí theo tác tử, người dùng, pháp nhân.",
+     "12 tác tử theo vai trò chỉ đọc, kiểm tra nguồn gốc con số, bộ đánh giá có phiên bản; AI soạn nháp, con người quyết định."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Doanh nghiệp nhỏ có cần làm đủ 20 câu hỏi không?",
+    "a": "Nên đi qua cả 20 câu, nhưng mức độ chi tiết tùy quy mô. Nhóm chính sách dữ liệu là điều kiện bắt buộc với mọi quy mô."
+   },
+   {
+    "q": "Nếu dữ liệu chưa tốt, có nên dùng AI để dọn dữ liệu?",
+    "a": "AI có thể giúp phát hiện điểm bất thường, nhưng quyết định giá trị đúng và sửa quy trình nhập liệu vẫn là việc của nghiệp vụ. Nên cải thiện nền tảng dữ liệu trước khi mở AI rộng rãi."
+   },
+   {
+    "q": "Nên thí điểm AI với ai trước?",
+    "a": "Thường là ban điều hành với câu hỏi về KPI và một bộ phận có nhiều câu hỏi lặp lại như thu tiền hoặc kinh doanh, trong một đến hai tháng."
+   }
+  ]
+ },
+ "en": {
+  "slug": "ai-readiness-checklist-real-estate",
+  "title": "Is your real estate company ready for AI? A checklist",
+  "description": "Before enabling AI, real estate firms should check data, permissions, data policy, budget and people. A 20-question checklist in five groups to assess it.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "After two years of generative AI going mainstream, many real estate leaders have moved from “what is AI?” to “should we use it, and where do we start?” The honest answer: AI’s value in a company depends more on the foundations in place than on the model itself. A company with clean data, clear permissions and processes recorded in a system gets value fast; one still running on dozens of scattered Excel files will find AI wrong more often than right."
+   },
+   {
+    "type": "p",
+    "text": "This article offers a 20-question checklist in five groups to help companies assess their readiness before enabling AI for users."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "readiness-stack",
+     "kind": "stack",
+     "title": "Five groups of conditions for AI readiness",
+     "caption": "Lower groups are the foundation for those above; missing data and permissions cannot be compensated by the rest.",
+     "alt": "Five groups of AI readiness conditions stacked from the foundation: data in the system, permissions and security, data policy, budget and measurement, people and process.",
+     "layers": [
+      {
+       "label": "Data in the system",
+       "detail": "Complete, consistent, timely"
+      },
+      {
+       "label": "Permissions, security",
+       "detail": "Roles, entities, 2FA"
+      },
+      {
+       "label": "Data policy",
+       "detail": "Approved before enabling"
+      },
+      {
+       "label": "Budget, measurement",
+       "detail": "Cost, answer quality"
+      },
+      {
+       "label": "People, process",
+       "detail": "Who asks, checks, decides"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Group 1: Data"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Are core operations – inventory, transactions, contracts, receipts, receivables – recorded in a system rather than scattered Excel?",
+     "Is data updated the same day, not in weekly or monthly batches?",
+     "Do the main metrics have agreed definitions in a metric dictionary?",
+     "Are data quality metrics – duplicates, blank cancellation reasons, receivables out of line with the ledger – at acceptable levels?"
+    ]
+   },
+   {
+    "type": "p",
+    "text": "If most answers here are “no”, first move operations into a system and improve data. AI added later will be far more effective."
+   },
+   {
+    "type": "h2",
+    "text": "Group 2: Permissions and security"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Does every user have their own account, with no shared logins?",
+     "Are data permissions set by role, project and legal entity?",
+     "Do roles with power over money, contracts and permissions require two-factor authentication?",
+     "Is there an audit log for important actions?"
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Good AI runs under the asker’s permissions. If current permissions are too wide – every salesperson seeing every customer, say – AI will expose that faster."
+   },
+   {
+    "type": "h2",
+    "text": "Group 3: Data policy"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Is there a policy, approved by an authorised person, defining what data may and may not be sent to AI models?",
+     "Does it consider Decree 13/2023/ND-CP and the 2025 Law on Personal Data Protection?",
+     "How does the AI model provider process and store data, and does it train on your data?",
+     "Who may enable or disable AI and change its configuration?"
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Group 4: Budget and measurement"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Is there a monthly AI budget and a stop when it is exceeded?",
+     "Is cost tracked by user, department and legal entity?",
+     "Is there a mechanism to check numbers in AI answers?",
+     "Is there a test suite to evaluate quality when the model or instructions change?"
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Group 5: People and process"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Have you chosen a pilot group and concrete business questions to start with?",
+     "Do users understand that AI only reads and suggests, and decisions remain theirs?",
+     "Is there a habit of verifying answers in the source report before using them in meetings or externally?",
+     "Is someone responsible for gathering feedback and improving the AI configuration regularly?"
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Scoring and roadmap"
+   },
+   {
+    "type": "p",
+    "text": "Count the “yes” answers per group. If groups 1 and 2 score at least three of four, you can pilot AI with a small group in a narrow scope such as executive KPI questions. If group 1 or 2 is below two of four, prioritise the foundations. Group 3 must be complete before enabling AI for anyone – it is a precondition, not a bonus."
+   },
+   {
+    "type": "p",
+    "text": "A sensible roadmap has three stages: pilot with management and one department for one to two months; extend agent by agent once quality is stable; then build AI into the company’s regular meeting rhythm. Throughout, keep the principle: AI reads and suggests; people check and decide."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore helps companies get AI-ready"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Core operations in one system: inventory, transactions, contracts, collections, receivables, handover and reporting to definitions.",
+     "Access by role, user type and legal entity with row-level limits; 2FA required by role; an audit log.",
+     "AI is off by default and enabled only after a data policy is approved and a monthly budget set; cost by agent, user and legal entity.",
+     "12 read-only role-based agents, number-origin checks and a versioned evaluation suite; AI drafts, people decide."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Does a small company need all 20 questions?",
+    "a": "Go through all 20, but with detail suited to your size. The data policy group is mandatory at any size."
+   },
+   {
+    "q": "If data is poor, should AI be used to clean it?",
+    "a": "AI can help spot anomalies, but deciding correct values and fixing data-entry processes is business work. Improve data foundations before opening AI widely."
+   },
+   {
+    "q": "Who should pilot AI first?",
+    "a": "Usually management with KPI questions and one department with many repetitive questions, such as collections or sales, for one to two months."
+   }
+  ]
+ }
+}

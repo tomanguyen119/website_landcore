@@ -1,0 +1,414 @@
+{
+ "key": "portfolio-reporting-multi-project",
+ "published": "2026-11-28",
+ "topic": "business-intelligence",
+ "cover": "dashboardList",
+ "modules": [
+  "analytics",
+  "projects",
+  "finance"
+ ],
+ "related": [
+  "executive-dashboard-real-estate",
+  "multi-entity-real-estate-group",
+  "guide-investor-reporting-pack"
+ ],
+ "vi": {
+  "slug": "bao-cao-danh-muc-nhieu-du-an",
+  "title": "Báo cáo danh mục nhiều dự án: toàn cảnh tập đoàn bất động sản",
+  "description": "Khi có nhiều dự án, nhiều pháp nhân, báo cáo danh mục giúp so sánh dự án trên cùng thước đo: bán hàng, thu tiền, tiến độ, hiệu quả so với phương án đầu tư.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Một doanh nghiệp phát triển bất động sản có năm đến mười dự án ở các giai đoạn khác nhau – dự án đang chuẩn bị pháp lý, dự án đang mở bán, dự án đang xây dựng, dự án đang bàn giao – thường thuộc nhiều pháp nhân khác nhau. Mỗi dự án có báo cáo riêng, nhưng ban điều hành và hội đồng quản trị cần một câu trả lời khác: toàn bộ danh mục đang ở đâu, dự án nào cần sự chú ý, và nguồn lực nên được phân bổ thế nào."
+   },
+   {
+    "type": "p",
+    "text": "Báo cáo danh mục nhiều dự án trả lời câu hỏi đó, với điều kiện mọi dự án được đo bằng cùng một bộ thước đo. Bài viết này trình bày cách thiết kế báo cáo danh mục cho doanh nghiệp bất động sản."
+   },
+   {
+    "type": "h2",
+    "text": "Thước đo chung cho mọi dự án"
+   },
+   {
+    "type": "p",
+    "text": "Không thể so sánh dự án nếu mỗi dự án tính doanh số, tỷ lệ thu hay tiến độ theo cách khác nhau. Bộ thước đo tối thiểu:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Bán hàng: số sản phẩm, tỷ lệ đã bán trên tổng quỹ hàng mở bán, giá trị hợp đồng đã ký.",
+     "Thu tiền: tiền đã thu trên giá trị hợp đồng, công nợ quá hạn, tỷ lệ thu đúng hạn.",
+     "Tiến độ: mốc pháp lý, mốc xây dựng, mốc bàn giao so với kế hoạch.",
+     "Tài chính: chi phí thực tế so với ngân sách, vốn đã giải ngân, dòng tiền dự kiến.",
+     "Hiệu quả: chỉ số hiệu quả cập nhật so với phương án đầu tư đã duyệt."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Mỗi chỉ số cần định nghĩa trong từ điển chỉ số dùng chung cho toàn tập đoàn."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "portfolio-matrix",
+     "kind": "matrix",
+     "title": "Ví dụ bảng tổng quan danh mục dự án",
+     "caption": "Ví dụ minh họa với dữ liệu giả định. Mỗi dòng một dự án, mỗi cột một thước đo chung; màu trạng thái dựa trên ngưỡng đã thống nhất.",
+     "alt": "Bảng ví dụ tổng quan danh mục gồm bốn dự án giả định với các cột giai đoạn, tỷ lệ đã bán, tỷ lệ thu đúng hạn và tiến độ so với kế hoạch, minh họa cách so sánh dự án trên cùng thước đo.",
+     "note": "Dữ liệu giả định, chỉ để minh họa.",
+     "corner": "Dự án",
+     "columns": [
+      "Giai đoạn",
+      "Đã bán",
+      "Thu đúng hạn",
+      "Tiến độ"
+     ],
+     "rows": [
+      {
+       "label": "Dự án A",
+       "cells": [
+        "Bàn giao",
+        "96%",
+        "91%",
+        "Đúng kế hoạch"
+       ]
+      },
+      {
+       "label": "Dự án B",
+       "cells": [
+        "Xây dựng",
+        "72%",
+        "84%",
+        "Chậm 1 tháng"
+       ]
+      },
+      {
+       "label": "Dự án C",
+       "cells": [
+        "Mở bán",
+        "35%",
+        "88%",
+        "Đúng kế hoạch"
+       ]
+      },
+      {
+       "label": "Dự án D",
+       "cells": [
+        "Pháp lý",
+        "0%",
+        "—",
+        "Chậm 2 tháng"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Ba tầng của báo cáo danh mục"
+   },
+   {
+    "type": "h3",
+    "text": "Tầng tổng quan"
+   },
+   {
+    "type": "p",
+    "text": "Một trang duy nhất: mỗi dự án một dòng, các thước đo chính, màu trạng thái theo ngưỡng. Mục tiêu là trong hai phút, ban điều hành biết dự án nào ổn và dự án nào cần thảo luận."
+   },
+   {
+    "type": "h3",
+    "text": "Tầng so sánh"
+   },
+   {
+    "type": "p",
+    "text": "Biểu đồ so sánh dự án theo từng thước đo: tốc độ bán theo tháng kể từ ngày mở bán, tỷ lệ thu theo tuổi nợ, chi phí so với ngân sách. So sánh theo “tháng kể từ mở bán” thay vì theo lịch giúp so sánh công bằng giữa dự án mở bán ở thời điểm khác nhau."
+   },
+   {
+    "type": "h3",
+    "text": "Tầng chi tiết"
+   },
+   {
+    "type": "p",
+    "text": "Từ một dòng trên tổng quan, người xem đi vào dashboard của dự án đó, rồi xuống danh sách giao dịch, hợp đồng hoặc công nợ. Khả năng đi từ tổng quan tới chi tiết là điều kiện để báo cáo danh mục được tin dùng."
+   },
+   {
+    "type": "h2",
+    "text": "Nhiều pháp nhân: tổng hợp và phân quyền"
+   },
+   {
+    "type": "p",
+    "text": "Trong tập đoàn, mỗi dự án thường thuộc một pháp nhân riêng. Báo cáo danh mục cần lọc được theo pháp nhân và hợp nhất được ở cấp tập đoàn. Đồng thời phân quyền phải đúng: giám đốc một công ty dự án chỉ thấy dự án của công ty mình; ban điều hành tập đoàn thấy toàn bộ. Báo cáo dùng chung bố cục nhưng số liệu luôn theo quyền và phạm vi của người xem."
+   },
+   {
+    "type": "h2",
+    "text": "So với kế hoạch và so với phương án"
+   },
+   {
+    "type": "p",
+    "text": "Báo cáo danh mục có giá trị nhất khi có mốc so sánh. Kế hoạch năm (doanh số, thu tiền, giải ngân) cho biết dự án đang đi đúng cam kết năm không. Phương án đầu tư đã duyệt cho biết dự án còn đạt hiệu quả dự kiến không. Cả hai mốc nên có phiên bản: khi điều chỉnh kế hoạch giữa năm, báo cáo vẫn hiển thị được so với kế hoạch gốc và kế hoạch điều chỉnh."
+   },
+   {
+    "type": "h2",
+    "text": "Ngưỡng trạng thái và cảnh báo"
+   },
+   {
+    "type": "p",
+    "text": "Màu xanh, vàng, đỏ trên bảng tổng quan chỉ có ý nghĩa khi ngưỡng được thống nhất trước và áp dụng như nhau cho mọi dự án. Ví dụ: tiến độ chậm dưới hai tuần là xanh, hai tuần tới một tháng là vàng, trên một tháng là đỏ; tỷ lệ thu đúng hạn trên 90% là xanh, 80–90% là vàng, dưới 80% là đỏ. Ngưỡng nên được ban điều hành duyệt và ghi trong từ điển chỉ số, tránh tình trạng mỗi giám đốc dự án tự chọn ngưỡng có lợi cho dự án mình."
+   },
+   {
+    "type": "p",
+    "text": "Ngoài màu trạng thái, báo cáo nên chỉ rõ xu hướng: một dự án vàng đang tốt dần khác với một dự án vàng đang xấu đi. Một mũi tên so với tháng trước, hoặc một đường nhỏ thể hiện sáu tháng gần nhất, giúp ban điều hành tập trung vào đúng chỗ."
+   },
+   {
+    "type": "h2",
+    "text": "Chuẩn bị dữ liệu cho báo cáo danh mục"
+   },
+   {
+    "type": "p",
+    "text": "Báo cáo danh mục chỉ tốt bằng dữ liệu của dự án kém nhất. Nếu một dự án vẫn ghi nhận giao dịch trên Excel và chỉ cập nhật cuối tháng, cả bảng tổng quan sẽ chậm theo. Trước khi dựng báo cáo danh mục, hãy bảo đảm mọi dự án ghi nhận giao dịch, phiếu thu và tiến độ trên cùng hệ thống, với cùng danh mục trạng thái và cùng cách gán pháp nhân."
+   },
+   {
+    "type": "h2",
+    "text": "Nhịp họp danh mục"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Hằng tháng: ban điều hành xem tầng tổng quan, thảo luận dự án có trạng thái đỏ.",
+     "Hằng quý: xem tầng so sánh, cập nhật dự báo, quyết định phân bổ nguồn lực.",
+     "Hằng năm: đánh giá lại phương án đầu tư của từng dự án, quyết định danh mục năm sau."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ báo cáo danh mục ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Dashboard điều hành với KPI theo định nghĩa, phạm vi dự án; KPI ẩn khi thiếu quyền nguồn.",
+     "Dashboard động có bộ lọc thời gian, dự án, pháp nhân; chia sẻ bố cục nhưng số liệu theo quyền người xem.",
+     "Kế hoạch, chỉ tiêu có phiên bản với “so với kế hoạch”; phân tích đầu tư so sánh phương án, đóng băng khi duyệt.",
+     "Phân quyền theo pháp nhân và giới hạn dữ liệu theo dòng; Report Studio cho phân tích sâu, xuất Excel có nhật ký."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Làm sao so sánh công bằng các dự án mở bán ở thời điểm khác nhau?",
+    "a": "So sánh theo tháng kể từ ngày mở bán thay vì theo lịch, và dùng cùng định nghĩa chỉ số cho mọi dự án."
+   },
+   {
+    "q": "Báo cáo danh mục có nên hiển thị mọi dự án cho mọi người?",
+    "a": "Không. Số liệu phải theo quyền và phạm vi của người xem, ví dụ theo pháp nhân hoặc dự án được phân công."
+   },
+   {
+    "q": "Báo cáo danh mục nên được xem bao lâu một lần?",
+    "a": "Tầng tổng quan hằng tháng, tầng so sánh hằng quý và đánh giá phương án đầu tư hằng năm là nhịp phổ biến."
+   }
+  ]
+ },
+ "en": {
+  "slug": "portfolio-reporting-multi-project",
+  "title": "Multi-project portfolio reporting for real estate groups",
+  "description": "With many projects and entities, portfolio reporting compares projects on one set of measures: sales, collections, progress and returns versus the approved case.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "A developer with five to ten projects at different stages – preparing legal files, selling, under construction, handing over – usually spread over several legal entities, has a report for each project. But management and the board need a different answer: where does the whole portfolio stand, which project needs attention and how should resources be allocated?"
+   },
+   {
+    "type": "p",
+    "text": "Portfolio reporting answers that, provided every project is measured the same way. This article shows how to design it for a real estate company."
+   },
+   {
+    "type": "h2",
+    "text": "Common measures for every project"
+   },
+   {
+    "type": "p",
+    "text": "Projects cannot be compared if each defines sales, collection rate or progress differently. A minimum set:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Sales: units, share sold of released inventory, value of signed contracts.",
+     "Collections: collected over contract value, overdue receivables, on-time rate.",
+     "Progress: legal, construction and handover milestones versus plan.",
+     "Finance: actual cost versus budget, capital deployed, projected cash flow.",
+     "Returns: updated return metrics versus the approved investment case."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Each metric needs a definition in a group-wide metric dictionary."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "portfolio-matrix",
+     "kind": "matrix",
+     "title": "Example portfolio overview table",
+     "caption": "Illustrative example with hypothetical data. One row per project, one column per common measure; status colours follow agreed thresholds.",
+     "alt": "Example portfolio overview with four hypothetical projects and columns for stage, share sold, on-time collection and progress versus plan, illustrating comparison on common measures.",
+     "note": "Hypothetical data, for illustration only.",
+     "corner": "Project",
+     "columns": [
+      "Stage",
+      "Sold",
+      "On-time collection",
+      "Progress"
+     ],
+     "rows": [
+      {
+       "label": "Project A",
+       "cells": [
+        "Handover",
+        "96%",
+        "91%",
+        "On plan"
+       ]
+      },
+      {
+       "label": "Project B",
+       "cells": [
+        "Construction",
+        "72%",
+        "84%",
+        "1 month late"
+       ]
+      },
+      {
+       "label": "Project C",
+       "cells": [
+        "Selling",
+        "35%",
+        "88%",
+        "On plan"
+       ]
+      },
+      {
+       "label": "Project D",
+       "cells": [
+        "Legal",
+        "0%",
+        "—",
+        "2 months late"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Three layers of portfolio reporting"
+   },
+   {
+    "type": "h3",
+    "text": "Overview"
+   },
+   {
+    "type": "p",
+    "text": "One page: a row per project, the main measures and status colours by threshold. Within two minutes management should know which projects are fine and which need discussion."
+   },
+   {
+    "type": "h3",
+    "text": "Comparison"
+   },
+   {
+    "type": "p",
+    "text": "Charts comparing projects on each measure: monthly sales since launch, collections by aging, cost versus budget. Comparing by “months since launch” rather than calendar month makes comparison fair across projects launched at different times."
+   },
+   {
+    "type": "h3",
+    "text": "Detail"
+   },
+   {
+    "type": "p",
+    "text": "From an overview row, viewers drill into that project’s dashboard, then into transactions, contracts or receivables. Drill-down is what makes a portfolio report trusted."
+   },
+   {
+    "type": "h2",
+    "text": "Multiple entities: consolidation and permissions"
+   },
+   {
+    "type": "p",
+    "text": "In a group each project often sits in its own legal entity. Portfolio reports must filter by entity and consolidate at group level. Permissions must be right: a project company’s director sees only that company’s projects; group management sees everything. Reports share a layout, but numbers always follow the viewer’s permissions and scope."
+   },
+   {
+    "type": "h2",
+    "text": "Versus plan and versus the investment case"
+   },
+   {
+    "type": "p",
+    "text": "Portfolio reports are most useful with baselines. The annual plan (sales, collections, spending) shows whether a project is on its commitments for the year. The approved investment case shows whether it still delivers the expected returns. Both baselines should be versioned: after a mid-year re-plan, the report can still show performance versus the original and revised plans."
+   },
+   {
+    "type": "h2",
+    "text": "Status thresholds and alerts"
+   },
+   {
+    "type": "p",
+    "text": "Green, amber and red only mean something when thresholds are agreed in advance and applied equally to every project. For example: less than two weeks late is green, two weeks to a month amber, over a month red; on-time collection above 90% green, 80–90% amber, below 80% red. Management should approve thresholds and record them in the metric dictionary, so no project director picks thresholds that flatter their project."
+   },
+   {
+    "type": "p",
+    "text": "Beyond colour, show direction: an amber project improving differs from an amber project worsening. An arrow versus last month, or a small six-month trend line, points management to the right place."
+   },
+   {
+    "type": "h2",
+    "text": "Preparing data for portfolio reporting"
+   },
+   {
+    "type": "p",
+    "text": "A portfolio report is only as good as the weakest project’s data. If one project still records deals in Excel and updates at month end, the whole overview lags. Before building it, make sure every project records transactions, receipts and progress in the same system, with the same status lists and the same legal-entity tagging."
+   },
+   {
+    "type": "h2",
+    "text": "The portfolio meeting rhythm"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Monthly: management reviews the overview and discusses red projects.",
+     "Quarterly: review comparisons, update forecasts and decide resource allocation.",
+     "Annually: re-evaluate each project’s investment case and decide next year’s portfolio."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports portfolio reporting"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "An executive dashboard with defined KPIs and project scope; KPIs are hidden when the viewer lacks source permissions.",
+     "Dynamic dashboards with time, project and legal-entity filters; layouts are shared but numbers follow the viewer’s permissions.",
+     "Versioned plans and targets with “vs plan”; investment analysis compares cases and freezes on approval.",
+     "Access by legal entity with row-level data limits; Report Studio for deeper analysis, with logged Excel exports."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How can projects launched at different times be compared fairly?",
+    "a": "Compare by months since launch rather than by calendar, with the same metric definitions for all projects."
+   },
+   {
+    "q": "Should the portfolio report show every project to everyone?",
+    "a": "No. Numbers must follow the viewer’s permissions and scope, such as their legal entity or assigned projects."
+   },
+   {
+    "q": "How often should the portfolio be reviewed?",
+    "a": "A common rhythm is the overview monthly, comparisons quarterly and investment cases annually."
+   }
+  ]
+ }
+}

@@ -1,0 +1,411 @@
+{
+  "key": "sales-team-management",
+  "published": "2026-11-16",
+  "topic": "real-estate-management",
+  "cover": "dashSales",
+  "modules": [
+    "sales",
+    "crm",
+    "analytics",
+    "administration"
+  ],
+  "related": [
+    "sales-targets-vs-actual",
+    "lead-management-sla",
+    "agency-sales-performance"
+  ],
+  "vi": {
+    "slug": "quan-ly-doi-ngu-kinh-doanh-bat-dong-san",
+    "title": "Quản lý đội ngũ kinh doanh bất động sản bằng dữ liệu",
+    "description": "Cách quản lý đội ngũ kinh doanh bất động sản: cơ cấu nhóm, phạm vi dự án, phân công lead, nhịp họp, chỉ số hoạt động và kết quả, chuyển giao khi nghỉ việc.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Đội ngũ kinh doanh là bộ mặt của doanh nghiệp bất động sản trước khách hàng. Nhưng quản lý đội ngũ này không dễ: nhân viên làm việc nhiều ở ngoài văn phòng, tại nhà mẫu, sự kiện, quán cà phê; biến động nhân sự cao; mỗi dự án lại có chính sách, bảng giá riêng; và kết quả cuối cùng phụ thuộc vào nhiều yếu tố ngoài tầm kiểm soát của từng người như thời điểm mở bán hay tình hình tín dụng."
+      },
+      {
+        "type": "p",
+        "text": "Nhiều trưởng phòng quản lý bằng nhóm chat và một bảng tính tổng hợp cuối ngày. Cách này có thể chạy được với một nhóm nhỏ, một dự án. Khi doanh nghiệp có nhiều dự án, nhiều nhóm và cả đại lý, quản lý bằng cảm giác bắt đầu bộc lộ giới hạn. Bài viết này trình bày cách quản lý đội ngũ kinh doanh bất động sản dựa trên dữ liệu."
+      },
+      {
+        "type": "h2",
+        "text": "Cơ cấu, phạm vi và phân công"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sales-org",
+          "kind": "tree",
+          "title": "Cơ cấu đội ngũ kinh doanh điển hình",
+          "caption": "Ví dụ tham khảo; cơ cấu thực tế tùy quy mô và mô hình bán hàng trực tiếp hay qua đại lý.",
+          "alt": "Sơ đồ cây khối kinh doanh gồm ba nhánh: các nhóm bán trực tiếp theo dự án, bộ phận quản lý kênh đại lý, và bộ phận hỗ trợ kinh doanh gồm hợp đồng và chăm sóc.",
+          "root": "Khối kinh doanh",
+          "children": [
+            {
+              "label": "Bán trực tiếp",
+              "children": [
+                "Nhóm dự án A",
+                "Nhóm dự án B",
+                "Tổng đài, trực ca"
+              ]
+            },
+            {
+              "label": "Kênh đại lý",
+              "children": [
+                "Quản lý kênh",
+                "Phân giỏ hàng",
+                "Đối soát hoa hồng"
+              ]
+            },
+            {
+              "label": "Hỗ trợ kinh doanh",
+              "children": [
+                "Bảng giá, chính sách",
+                "Hồ sơ giao dịch",
+                "Báo cáo"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Cơ cấu cần trả lời rõ: ai thuộc nhóm nào, nhóm phụ trách dự án nào, ai là trưởng nhóm duyệt các yêu cầu của nhân viên. Phạm vi này nên được phản ánh trong hệ thống: nhân viên nhóm dự án A chỉ thấy bảng hàng, khách và giao dịch của dự án A; trưởng nhóm thấy toàn bộ nhóm mình; giám đốc kinh doanh thấy tất cả. Phân quyền theo dự án vừa giúp mỗi người tập trung, vừa giảm rủi ro dữ liệu khách bị mang đi."
+      },
+      {
+        "type": "h3",
+        "text": "Phân công và chuyển giao"
+      },
+      {
+        "type": "p",
+        "text": "Phân công lead công bằng và minh bạch là nền tảng của tinh thần đội ngũ. Khi lead được chia theo quan hệ cá nhân, những người giỏi nhưng ít quan hệ sẽ nản lòng. Quy tắc phân công nên được công bố: luân phiên, theo ca trực, theo dự án hoặc theo khách cũ."
+      },
+      {
+        "type": "p",
+        "text": "Biến động nhân sự là chuyện thường ngày. Khi một nhân viên nghỉ, toàn bộ lead, khách hàng và cơ hội của người đó phải được chuyển cho người khác cùng lịch sử tương tác. Tài khoản của người nghỉ cần được khóa ngay. Nếu khách hàng chỉ nằm trong điện thoại cá nhân, doanh nghiệp mất cả khách lẫn lịch sử."
+      },
+      {
+        "type": "h2",
+        "text": "Chỉ số hoạt động và chỉ số kết quả"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sales-metrics",
+          "kind": "compare",
+          "title": "Chỉ số hoạt động và chỉ số kết quả",
+          "caption": "Chỉ số kết quả cho biết điều gì đã xảy ra; chỉ số hoạt động cho biết điều gì sắp xảy ra và trưởng nhóm có thể can thiệp ở đâu.",
+          "alt": "So sánh chỉ số hoạt động như thời gian phản hồi lead, số cuộc hẹn, số khách tham quan với chỉ số kết quả như số giữ chỗ, đặt cọc, giá trị hợp đồng và tiền thu.",
+          "left": {
+            "title": "Chỉ số hoạt động",
+            "items": [
+              "Thời gian phản hồi lead",
+              "Số hoạt động, cuộc hẹn",
+              "Số khách tham quan nhà mẫu",
+              "Lead đang mở trên mỗi người"
+            ]
+          },
+          "right": {
+            "title": "Chỉ số kết quả",
+            "items": [
+              "Số giữ chỗ, đặt cọc",
+              "Số căn bán, giá trị hợp đồng",
+              "Tiền thu theo hợp đồng",
+              "Tỷ lệ hủy giao dịch"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "Chỉ nhìn kết quả thì khi phát hiện vấn đề đã muộn: tháng đã trôi qua và chỉ tiêu không đạt. Chỉ số hoạt động giúp trưởng nhóm can thiệp sớm. Một nhân viên có thời gian phản hồi lead tăng dần, số cuộc hẹn giảm dần thường sẽ có kết quả giảm trong vài tuần tới."
+      },
+      {
+        "type": "p",
+        "text": "Tuy vậy, không nên biến chỉ số hoạt động thành mục tiêu cứng. Nếu thưởng theo số cuộc gọi, nhân viên sẽ gọi nhiều mà không chất lượng. Chỉ số hoạt động là công cụ chẩn đoán, không phải thước đo thành tích chính."
+      },
+      {
+        "type": "p",
+        "text": "Một chỉ số kết quả hay bị bỏ qua là tỷ lệ hủy. Nhân viên có nhiều giữ chỗ nhưng tỷ lệ hủy cao có thể đang giữ căn cho khách chưa chắc chắn, làm khóa hàng của người khác. Theo dõi tỷ lệ hủy giúp phát hiện sớm hành vi này."
+      },
+      {
+        "type": "h2",
+        "text": "Đào tạo và hỗ trợ nhân viên mới"
+      },
+      {
+        "type": "p",
+        "text": "Nhân viên mới thường mất nhiều tuần để nắm bảng hàng, chính sách và quy trình của từng dự án. Trong thời gian đó, sai sót dễ xảy ra: báo giá sai chính sách, giữ chỗ căn đã bị khóa, hứa tiến độ thanh toán không đúng. Khi bảng giá, chính sách bán hàng và phương thức thanh toán nằm trong hệ thống, nhân viên mới tra cứu được ngay thay vì hỏi đồng nghiệp hoặc dùng tài liệu cũ. Báo giá do hệ thống tính từ bảng giá và chính sách đang hiệu lực cũng giảm phụ thuộc vào trí nhớ của từng người."
+      },
+      {
+        "type": "p",
+        "text": "Trưởng nhóm nên ghép nhân viên mới với người có kinh nghiệm trong vài tuần đầu, giao lượng lead vừa phải, và xem lại các hoạt động của họ hằng ngày. Chỉ số hoạt động lúc này là công cụ kèm cặp, không phải công cụ đánh giá."
+      },
+      {
+        "type": "h2",
+        "text": "Nhịp quản lý"
+      },
+      {
+        "type": "h3",
+        "text": "Hằng ngày"
+      },
+      {
+        "type": "p",
+        "text": "Trưởng nhóm xem lead mới, lead sắp quá hạn phản hồi, giữ chỗ sắp hết hạn, giao dịch đang chờ hồ sơ. Đây là danh sách việc cần xử lý, không phải báo cáo."
+      },
+      {
+        "type": "h3",
+        "text": "Hằng tuần"
+      },
+      {
+        "type": "p",
+        "text": "Họp nhóm xem phễu theo nhân viên: lead, cơ hội, giữ chỗ, đặt cọc, hợp đồng; lý do mất phổ biến; các giao dịch cần hỗ trợ từ quản lý như xin thêm chiết khấu hay đổi phương thức thanh toán."
+      },
+      {
+        "type": "h3",
+        "text": "Hằng tháng"
+      },
+      {
+        "type": "p",
+        "text": "So sánh thực hiện với chỉ tiêu theo nhóm và dự án, phân tích nguyên nhân chênh lệch, điều chỉnh phân bổ nguồn lực."
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm soát rủi ro trong đội ngũ"
+      },
+      {
+        "type": "p",
+        "text": "Một số rủi ro đặc thù của đội ngũ kinh doanh bất động sản: giữ chỗ “ảo” để khóa căn đẹp cho khách quen; hứa chiết khấu ngoài chính sách; thu tiền mặt của khách mà không nộp về; tự xác nhận phiếu thu cho giao dịch của mình. Hệ thống nên chặn những rủi ro này bằng thiết kế: giới hạn số giữ chỗ mỗi người, chiết khấu ngoài chính sách phải qua phê duyệt, phiếu thu do người khác người bán xác nhận."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ: một buổi họp tuần dựa trên dữ liệu"
+      },
+      {
+        "type": "p",
+        "text": "Trưởng nhóm mở bảng điều khiển kinh doanh của dự án, lọc theo nhóm mình. Nhóm có 60 lead mới, tỷ lệ phản hồi đúng hạn thấp hơn tuần trước. Hai nhân viên đang giữ nhiều lead mở hơn mức trung bình, trong khi một nhân viên mới chưa được giao lead nào. Trưởng nhóm chuyển bớt lead, nhắc nhở về thời gian phản hồi, rồi cùng nhóm xem ba giao dịch đang chờ hợp đồng. Toàn bộ buổi họp dựa trên cùng một nguồn số liệu, không ai phải tổng hợp bảng tính trước đó."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ quản lý đội ngũ kinh doanh ra sao"
+      },
+      {
+        "type": "p",
+        "text": "LandCore có sơ đồ tổ chức với phòng ban, chức danh, quản lý trực tiếp, dùng làm người duyệt theo trưởng phòng hoặc quản lý trực tiếp trong quy trình phê duyệt. Quyền được gán theo vai trò, pháp nhân và phạm vi dự án. Lead có SLA, phân công, chuyển giao giữa người dùng nội bộ đang hoạt động. Giữ chỗ có hạn mức theo người, chiết khấu ngoài chính sách đi qua quy trình phê duyệt, phiếu thu cần người thứ hai khác người bán xác nhận. Bảng điều khiển kinh doanh, Report Studio và chỉ tiêu theo phòng ban giúp so sánh thực hiện với kế hoạch."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên công khai bảng xếp hạng nhân viên?",
+        "a": "Tùy văn hóa doanh nghiệp. Nếu công khai, nên dùng chỉ số kết quả đã được xác nhận và kèm bối cảnh dự án, tránh so sánh giữa các dự án khác nhau."
+      },
+      {
+        "q": "Làm gì khi nhân viên kinh doanh nghỉ việc?",
+        "a": "Khóa tài khoản ngay, chuyển lead, khách hàng và cơ hội cho người khác cùng lịch sử, kiểm tra các giữ chỗ và giao dịch đang dở."
+      },
+      {
+        "q": "Chỉ số hoạt động nào hữu ích nhất?",
+        "a": "Thời gian phản hồi lead và số lead đang mở trên mỗi người thường là tín hiệu sớm tốt nhất cho kết quả sắp tới."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-sales-team-management",
+    "title": "Managing a Real Estate Sales Team with Data",
+    "description": "How to manage a real estate sales team: team structure, project scope, lead assignment, management rhythm, activity and outcome metrics, and staff handovers.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "The sales team is the face of a real estate business. Managing it is not easy: salespeople work largely outside the office, at show units, events and cafés; turnover is high; every project has its own policies and price list; and results depend on factors outside any individual's control, such as launch timing or credit conditions."
+      },
+      {
+        "type": "p",
+        "text": "Many sales heads manage through chat groups and an end-of-day spreadsheet. That can work for one small team and one project. With several projects, teams and agencies, managing by feel reaches its limits. This article explains how to manage a real estate sales team with data."
+      },
+      {
+        "type": "h2",
+        "text": "Structure, scope and assignment"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sales-org",
+          "kind": "tree",
+          "title": "A typical sales organisation",
+          "caption": "Reference example; the real structure depends on size and on direct versus agency-led sales.",
+          "alt": "Tree of a sales division with three branches: direct sales teams by project, agency channel management, and sales support covering pricing, deal files and reporting.",
+          "root": "Sales division",
+          "children": [
+            {
+              "label": "Direct sales",
+              "children": [
+                "Project A team",
+                "Project B team",
+                "Hotline, shifts"
+              ]
+            },
+            {
+              "label": "Agency channel",
+              "children": [
+                "Channel management",
+                "Inventory allocation",
+                "Commission reconciliation"
+              ]
+            },
+            {
+              "label": "Sales support",
+              "children": [
+                "Prices, policies",
+                "Deal files",
+                "Reporting"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The structure must answer clearly: who belongs to which team, which projects each team covers, and which team lead approves staff requests. That scope should be reflected in the system: project A staff see only project A inventory, customers and deals; team leads see their whole team; the sales director sees everything. Project-scoped access helps people focus and reduces the risk of customer data walking out the door."
+      },
+      {
+        "type": "h3",
+        "text": "Assignment and handover"
+      },
+      {
+        "type": "p",
+        "text": "Fair, transparent lead assignment underpins team morale. When leads follow personal relationships, capable people with fewer connections lose heart. Publish the assignment rules: round-robin, by shift, by project or by existing customer."
+      },
+      {
+        "type": "p",
+        "text": "Turnover is routine. When someone leaves, all their leads, customers and opportunities must move to a colleague with history intact, and the account should be locked immediately. If customers live only in a personal phone, the business loses both the customers and the history."
+      },
+      {
+        "type": "h2",
+        "text": "Activity metrics and outcome metrics"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sales-metrics",
+          "kind": "compare",
+          "title": "Activity metrics vs outcome metrics",
+          "caption": "Outcome metrics show what happened; activity metrics show what is about to happen and where a team lead can step in.",
+          "alt": "Comparison of activity metrics such as lead response time, meetings and show-unit visits with outcome metrics such as holds, deposits, contract value and cash collected.",
+          "left": {
+            "title": "Activity metrics",
+            "items": [
+              "Lead response time",
+              "Activities and meetings",
+              "Show-unit visits",
+              "Open leads per person"
+            ]
+          },
+          "right": {
+            "title": "Outcome metrics",
+            "items": [
+              "Holds and deposits",
+              "Units sold, contract value",
+              "Cash collected",
+              "Cancellation rate"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "Looking only at outcomes means spotting problems too late: the month is over and the target missed. Activity metrics let team leads intervene early. A salesperson whose response time creeps up and meetings drift down will usually see results fall in the coming weeks."
+      },
+      {
+        "type": "p",
+        "text": "Do not turn activity metrics into hard targets, though. Reward call counts and people will make many low-quality calls. Activity metrics are diagnostic tools, not the main performance measure."
+      },
+      {
+        "type": "p",
+        "text": "An often-ignored outcome metric is the cancellation rate. A salesperson with many holds but a high cancellation rate may be locking units for uncommitted buyers and blocking colleagues."
+      },
+      {
+        "type": "h2",
+        "text": "Training and supporting new hires"
+      },
+      {
+        "type": "p",
+        "text": "New salespeople often need weeks to learn each project's inventory, policies and processes. Mistakes are common meanwhile: quotes with the wrong policy, holds on locked units, promises of incorrect payment schedules. When price lists, sales policies and payment methods live in the system, new hires can look them up instead of asking colleagues or using old documents. Quotes calculated from the active price list and policies also reduce reliance on memory."
+      },
+      {
+        "type": "p",
+        "text": "Team leads should pair new hires with experienced colleagues for the first weeks, assign a moderate number of leads and review their activities daily. At this stage, activity metrics are a coaching tool, not an evaluation tool."
+      },
+      {
+        "type": "h2",
+        "text": "Management rhythm"
+      },
+      {
+        "type": "h3",
+        "text": "Daily"
+      },
+      {
+        "type": "p",
+        "text": "Team leads review new leads, leads close to their response deadline, holds about to expire and deals waiting on documents. This is a to-do list, not a report."
+      },
+      {
+        "type": "h3",
+        "text": "Weekly"
+      },
+      {
+        "type": "p",
+        "text": "The team reviews the funnel by salesperson: leads, opportunities, holds, deposits, contracts; common lost reasons; and deals needing management help, such as extra discount or a payment method change."
+      },
+      {
+        "type": "h3",
+        "text": "Monthly"
+      },
+      {
+        "type": "p",
+        "text": "Compare actuals with targets by team and project, analyse the gaps and adjust resource allocation."
+      },
+      {
+        "type": "h2",
+        "text": "Controlling risk in the team"
+      },
+      {
+        "type": "p",
+        "text": "Some risks are specific to real estate sales teams: fake holds to lock prime units for favoured buyers; promising discounts outside policy; taking cash from buyers without depositing it; confirming one's own receipts. The system should block these by design: hold quotas per person, off-policy discounts through approval, and receipts confirmed by someone other than the seller."
+      },
+      {
+        "type": "h2",
+        "text": "Example: a data-driven weekly meeting"
+      },
+      {
+        "type": "p",
+        "text": "The team lead opens the project's sales dashboard filtered to the team. There are 60 new leads and on-time response is lower than last week. Two salespeople hold more open leads than average while a new hire has none. The team lead redistributes leads, reminds everyone about response times and reviews three deals awaiting contracts. The whole meeting runs on one source of numbers, and nobody compiled a spreadsheet beforehand."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports sales team management"
+      },
+      {
+        "type": "p",
+        "text": "LandCore has an org chart with departments, positions and direct managers, used to route approvals to a department head or direct manager. Access is granted by role, legal entity and project scope. Leads have SLAs, assignment and transfer between active internal users. Holds have per-person quotas, off-policy discounts go through an approval workflow, and receipts must be confirmed by a second person other than the seller. The sales dashboard, Report Studio and department-level targets compare actuals against plan."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should we publish a salesperson leaderboard?",
+        "a": "It depends on your culture. If you do, use confirmed outcome metrics with project context, and avoid comparing across very different projects."
+      },
+      {
+        "q": "What should happen when a salesperson leaves?",
+        "a": "Lock the account immediately, transfer leads, customers and opportunities with history, and review open holds and deals."
+      },
+      {
+        "q": "Which activity metric is most useful?",
+        "a": "Lead response time and open leads per person are usually the best early signals of results to come."
+      }
+    ]
+  }
+}

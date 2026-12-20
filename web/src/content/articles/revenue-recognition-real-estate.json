@@ -1,0 +1,420 @@
+{
+  "key": "revenue-recognition-real-estate",
+  "published": "2026-10-14",
+  "topic": "real-estate-management",
+  "cover": "trialBalance",
+  "modules": [
+    "accounting",
+    "contracts",
+    "handover"
+  ],
+  "related": [
+    "real-estate-business-law-2023",
+    "payment-schedule-design",
+    "handover-planning"
+  ],
+  "vi": {
+    "slug": "ghi-nhan-doanh-thu-bat-dong-san",
+    "title": "Ghi nhận doanh thu bất động sản: khi nào và dựa trên dữ liệu gì",
+    "description": "Phân biệt doanh số ký, tiền đã thu và doanh thu kế toán; điều kiện ghi nhận theo VAS 14, góc nhìn IFRS 15 và dữ liệu cần chuẩn bị tại thời điểm bàn giao.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Trong một buổi họp giao ban, trưởng phòng kinh doanh báo doanh số quý đạt kế hoạch, giám đốc tài chính báo tiền về chỉ bằng một phần ba, còn kế toán trưởng nói doanh thu trên báo cáo tài chính gần như bằng không. Cả ba đều đúng. Họ đang nói về ba con số khác nhau, và nhầm lẫn giữa chúng là nguồn gốc của nhiều quyết định sai trong doanh nghiệp bất động sản."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết giải thích sự khác biệt giữa doanh số ký, tiền đã thu và doanh thu kế toán; các điều kiện ghi nhận doanh thu theo chuẩn mực kế toán Việt Nam; góc nhìn của IFRS 15; và những dữ liệu cần chuẩn bị để kế toán ghi nhận đúng khi bàn giao. Nội dung mang tính tham khảo nghiệp vụ, không thay thế ý kiến của kế toán trưởng, kiểm toán viên hay tư vấn thuế."
+      },
+      {
+        "type": "h2",
+        "text": "Ba con số thường bị gọi chung là doanh thu"
+      },
+      {
+        "type": "p",
+        "text": "Doanh số ký là tổng giá trị hợp đồng mua bán đã ký trong kỳ, thường tính trước thuế giá trị gia tăng. Đây là thước đo hiệu quả bán hàng. Tiền đã thu là số tiền khách hàng thực nộp và đã được xác nhận, phản ánh sức khỏe dòng tiền. Doanh thu kế toán là con số được ghi nhận trên báo cáo kết quả kinh doanh khi các điều kiện của chuẩn mực được thỏa mãn."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "three-numbers",
+          "kind": "matrix",
+          "title": "Doanh số ký, tiền đã thu và doanh thu ghi nhận",
+          "caption": "Ba con số thường bị gọi chung là doanh thu nhưng phát sinh ở ba thời điểm khác nhau, từ ba nguồn dữ liệu khác nhau và phục vụ ba mục đích khác nhau.",
+          "alt": "Bảng so sánh doanh số ký, tiền đã thu và doanh thu kế toán theo thời điểm phát sinh, nguồn dữ liệu và người sử dụng chính.",
+          "corner": "Tiêu chí",
+          "columns": [
+            "Doanh số ký",
+            "Tiền đã thu",
+            "Doanh thu kế toán"
+          ],
+          "rows": [
+            {
+              "label": "Thời điểm",
+              "cells": [
+                "Khi ký hợp đồng",
+                "Khi tiền về, được xác nhận",
+                "Thường khi bàn giao"
+              ]
+            },
+            {
+              "label": "Nguồn dữ liệu",
+              "cells": [
+                "Hợp đồng mua bán",
+                "Phiếu thu, sao kê",
+                "Biên bản bàn giao, sổ cái"
+              ]
+            },
+            {
+              "label": "Người dùng chính",
+              "cells": [
+                "Kinh doanh, ban điều hành",
+                "Tài chính, ngân quỹ",
+                "Kế toán, kiểm toán"
+              ]
+            },
+            {
+              "label": "Câu hỏi trả lời",
+              "cells": [
+                "Bán được bao nhiêu?",
+                "Tiền về bao nhiêu?",
+                "Lãi lỗ kỳ này?"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Với nhà ở hình thành trong tương lai, khoảng cách giữa ba con số có thể kéo dài hai đến ba năm. Một dự án bán tốt có thể ghi nhận doanh thu rất thấp trong giai đoạn xây dựng, rồi tăng đột biến trong năm bàn giao. Báo cáo quản trị cần trình bày cả ba con số cạnh nhau, có tên gọi rõ ràng, để tránh hiểu nhầm."
+      },
+      {
+        "type": "h2",
+        "text": "Điều kiện ghi nhận theo chuẩn mực kế toán Việt Nam"
+      },
+      {
+        "type": "p",
+        "text": "Chuẩn mực kế toán Việt Nam số 14 về doanh thu và thu nhập khác nêu các điều kiện ghi nhận doanh thu bán hàng, có thể tóm tắt như sau:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Doanh nghiệp đã chuyển giao phần lớn rủi ro và lợi ích gắn với quyền sở hữu sản phẩm cho người mua.",
+          "Doanh nghiệp không còn nắm giữ quyền quản lý hay quyền kiểm soát sản phẩm.",
+          "Doanh thu được xác định tương đối chắc chắn.",
+          "Doanh nghiệp đã thu được hoặc sẽ thu được lợi ích kinh tế từ giao dịch.",
+          "Xác định được chi phí liên quan đến giao dịch."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Với căn hộ và nhà ở bán cho khách hàng, các điều kiện này thường được đánh giá là thỏa mãn khi sản phẩm được bàn giao cho người mua. Trước thời điểm đó, tiền thu theo tiến độ được theo dõi là khoản người mua trả trước. Cách áp dụng cụ thể cho từng loại sản phẩm, như đất nền đã hoàn thiện hạ tầng hay bàn giao có tồn tại, cần được kế toán trưởng và kiểm toán viên thống nhất dựa trên hướng dẫn hiện hành."
+      },
+      {
+        "type": "h2",
+        "text": "Góc nhìn IFRS 15"
+      },
+      {
+        "type": "p",
+        "text": "IFRS 15 tiếp cận theo nghĩa vụ thực hiện: doanh thu được ghi nhận khi quyền kiểm soát hàng hóa chuyển cho khách hàng, tại một thời điểm hoặc theo thời gian. Với căn hộ bán trước, việc ghi nhận theo thời gian chỉ áp dụng khi thỏa mãn các tiêu chí nhất định, trong đó có việc sản phẩm không có mục đích sử dụng thay thế đối với doanh nghiệp và doanh nghiệp có quyền được thanh toán cho phần đã thực hiện có hiệu lực thi hành. Kết luận phụ thuộc vào điều khoản hợp đồng và khung pháp lý, nên mỗi doanh nghiệp cần đánh giá riêng."
+      },
+      {
+        "type": "p",
+        "text": "Bộ Tài chính đã phê duyệt đề án áp dụng chuẩn mực báo cáo tài chính quốc tế theo lộ trình tại Quyết định 345/QĐ-BTC năm 2020. Doanh nghiệp có nhà đầu tư nước ngoài, vay vốn quốc tế hoặc chuẩn bị niêm yết nên tìm hiểu sớm, vì khác biệt về thời điểm ghi nhận có thể làm thay đổi đáng kể bức tranh lợi nhuận theo năm."
+      },
+      {
+        "type": "h2",
+        "text": "Dữ liệu cần chuẩn bị tại thời điểm bàn giao"
+      },
+      {
+        "type": "p",
+        "text": "Dù áp dụng chuẩn mực nào, bút toán ghi nhận doanh thu chỉ đúng khi dữ liệu nghiệp vụ đúng. Với mỗi sản phẩm bàn giao trong kỳ, kế toán cần:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Bằng chứng bàn giao: biên bản đã ký và thời điểm hoàn tất bàn giao, kể cả trường hợp bàn giao có tồn tại kèm cam kết khắc phục.",
+          "Giá trị hợp đồng trước thuế, sau mọi phụ lục điều chỉnh giá hoặc đổi phương thức thanh toán.",
+          "Số tiền đã thu theo từng đợt và số dư khách hàng trả trước tương ứng.",
+          "Giá vốn của sản phẩm, được phân bổ từ chi phí phát triển dự án đã tập hợp.",
+          "Các khoản không phải doanh thu của chủ đầu tư được tách riêng, ví dụ kinh phí bảo trì phần sở hữu chung của nhà chung cư."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Chiết khấu, khuyến mãi và quà tặng"
+      },
+      {
+        "type": "p",
+        "text": "Chiết khấu trên giá bán, hỗ trợ lãi suất, miễn phí quản lý hay quà tặng có cách hạch toán khác nhau. Hệ thống bán hàng cần lưu rõ từng loại ưu đãi đã áp dụng cho mỗi hợp đồng, theo phiên bản chính sách nào, để kế toán xử lý đúng thay vì chỉ thấy một con số giá cuối cùng."
+      },
+      {
+        "type": "h3",
+        "text": "Hủy hợp đồng và đổi căn"
+      },
+      {
+        "type": "p",
+        "text": "Giao dịch hủy hoặc đổi căn trước bàn giao làm thay đổi số dư trả trước, có thể phát sinh hoàn tiền hoặc khoản phạt theo hợp đồng. Mỗi thay đổi cần có lý do, người duyệt và dấu vết để kế toán đối chiếu khi khóa sổ."
+      },
+      {
+        "type": "h2",
+        "text": "Sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Dùng doanh số ký trong báo cáo gửi ngân hàng hoặc nhà đầu tư mà không ghi chú rõ đó không phải doanh thu kế toán.",
+          "Ghi nhận doanh thu theo lịch bàn giao dự kiến thay vì theo biên bản bàn giao thực tế.",
+          "Không tách kinh phí bảo trì và các khoản thu hộ khỏi giá trị hợp đồng.",
+          "Phân bổ giá vốn theo tỷ lệ đơn giản mà không có căn cứ chi phí tập hợp theo dự án.",
+          "Để danh sách sản phẩm đã bàn giao nằm trong tệp riêng của phòng bàn giao, không đối chiếu với kế toán."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ đến đâu"
+      },
+      {
+        "type": "p",
+        "text": "LandCore quản lý toàn bộ dữ liệu nghiệp vụ mà bút toán ghi nhận doanh thu cần đến:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hợp đồng mua bán với giá trị chép từ báo giá, phụ lục điều chỉnh giá và đổi phương thức thanh toán; chỉ số doanh số ký trước thuế trên bảng điều hành.",
+          "Bảng giá tách thuế và phí bảo trì; khuyến mãi và chính sách được lưu theo phiên bản trên từng giao dịch.",
+          "Phiếu thu được người thứ hai xác nhận và phân bổ theo đợt; công nợ theo tuổi nợ.",
+          "Kế hoạch bàn giao, kiểm tra đủ điều kiện, biên bản và lệnh hoàn tất bàn giao riêng; Report Studio lọc danh sách sản phẩm đã bàn giao trong kỳ.",
+          "Sổ cái với bút toán lập, trình và người thứ hai ghi sổ."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cần nói rõ: LandCore hiện chưa tự động sinh bút toán ghi nhận doanh thu và giá vốn khi bàn giao, và không có báo cáo tài chính dựng sẵn. Kế toán dùng dữ liệu bàn giao, hợp đồng và thu tiền từ hệ thống để lập bút toán theo chính sách kế toán của doanh nghiệp."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Doanh số ký và doanh thu khác nhau thế nào?",
+        "a": "Doanh số ký là giá trị hợp đồng đã ký trong kỳ, đo hiệu quả bán hàng. Doanh thu kế toán được ghi nhận khi thỏa mãn điều kiện của chuẩn mực, với nhà ở thường là khi bàn giao."
+      },
+      {
+        "q": "Tiền thu theo tiến độ trước bàn giao được ghi nhận thế nào?",
+        "a": "Thông thường được theo dõi là khoản người mua trả trước, chưa phải doanh thu. Cách hạch toán cụ thể cần được kế toán trưởng xác định theo chế độ kế toán áp dụng."
+      },
+      {
+        "q": "IFRS 15 có cho phép ghi nhận doanh thu căn hộ theo tiến độ không?",
+        "a": "Chỉ khi thỏa mãn các tiêu chí ghi nhận theo thời gian, như sản phẩm không có mục đích sử dụng thay thế và có quyền thanh toán có hiệu lực cho phần đã thực hiện. Kết luận phụ thuộc hợp đồng và khung pháp lý."
+      },
+      {
+        "q": "LandCore có tự động ghi nhận doanh thu khi bàn giao không?",
+        "a": "Chưa. LandCore cung cấp dữ liệu hợp đồng, thu tiền và bàn giao đã kiểm soát; bút toán ghi nhận doanh thu và giá vốn do kế toán lập và người thứ hai ghi sổ."
+      }
+    ]
+  },
+  "en": {
+    "slug": "revenue-recognition-real-estate",
+    "title": "Real estate revenue recognition: timing and the data behind it",
+    "description": "Contracted sales, cash collected and accounting revenue differ. Recognition criteria under VAS 14, the IFRS 15 view and the data needed at handover.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "In a weekly meeting, the head of sales reports that quarterly sales hit target, the CFO says cash collected is only a third of that, and the chief accountant notes that revenue in the financial statements is close to zero. All three are right. They are talking about three different numbers, and confusing them is behind many poor decisions in real estate businesses."
+      },
+      {
+        "type": "p",
+        "text": "This article explains the difference between contracted sales, cash collected and accounting revenue; the recognition criteria under Vietnamese Accounting Standards; the IFRS 15 perspective; and the data to prepare so accounting can recognise revenue correctly at handover. It is operational guidance, not a substitute for advice from your chief accountant, auditor or tax adviser."
+      },
+      {
+        "type": "h2",
+        "text": "Three numbers that all get called revenue"
+      },
+      {
+        "type": "p",
+        "text": "Contracted sales are the total value of sale and purchase contracts signed in the period, usually before VAT. They measure sales performance. Cash collected is what buyers actually paid and was confirmed, reflecting cash health. Accounting revenue is the figure recognised in the income statement once the criteria of the applicable standard are met."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "three-numbers",
+          "kind": "matrix",
+          "title": "Contracted sales, cash collected and recognised revenue",
+          "caption": "Three figures often all called revenue arise at different moments, come from different data sources and serve different purposes.",
+          "alt": "Table comparing contracted sales, cash collected and accounting revenue by timing, data source, main users and the question each answers.",
+          "corner": "Criterion",
+          "columns": [
+            "Contracted sales",
+            "Cash collected",
+            "Accounting revenue"
+          ],
+          "rows": [
+            {
+              "label": "Timing",
+              "cells": [
+                "At contract signing",
+                "When cash is confirmed",
+                "Usually at handover"
+              ]
+            },
+            {
+              "label": "Data source",
+              "cells": [
+                "Sale contract",
+                "Receipts, bank statements",
+                "Handover record, ledger"
+              ]
+            },
+            {
+              "label": "Main users",
+              "cells": [
+                "Sales, leadership",
+                "Finance, treasury",
+                "Accounting, audit"
+              ]
+            },
+            {
+              "label": "Question answered",
+              "cells": [
+                "How much did we sell?",
+                "How much cash came in?",
+                "Profit for the period?"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "For off-plan housing, the gap between the three can last two to three years. A project that sells well may recognise very little revenue during construction, then spike in the handover year. Management reports should show all three side by side, clearly labelled, to avoid misreading."
+      },
+      {
+        "type": "h2",
+        "text": "Recognition criteria under Vietnamese standards"
+      },
+      {
+        "type": "p",
+        "text": "Vietnamese Accounting Standard 14 on revenue and other income sets out the conditions for recognising revenue from the sale of goods, summarised as follows:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The entity has transferred the significant risks and rewards of ownership to the buyer.",
+          "The entity retains neither managerial involvement nor effective control over the goods.",
+          "The amount of revenue can be measured reliably.",
+          "It is probable that the economic benefits will flow to the entity.",
+          "The costs of the transaction can be measured reliably."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "For apartments and homes sold to buyers, these conditions are generally considered met at handover. Before that, progress payments are tracked as customer advances. How this applies to specific products, such as serviced land plots or handovers with outstanding defects, should be agreed between the chief accountant and the auditor based on current guidance."
+      },
+      {
+        "type": "h2",
+        "text": "The IFRS 15 perspective"
+      },
+      {
+        "type": "p",
+        "text": "IFRS 15 works through performance obligations: revenue is recognised when control transfers to the customer, either at a point in time or over time. For off-plan apartments, over-time recognition applies only when certain criteria are met, including that the asset has no alternative use to the entity and the entity has an enforceable right to payment for performance completed to date. The conclusion depends on contract terms and the legal framework, so each company must assess it."
+      },
+      {
+        "type": "p",
+        "text": "Vietnam’s Ministry of Finance approved a roadmap for adopting IFRS in Decision 345/QD-BTC in 2020. Companies with foreign investors, international lenders or listing plans should look into it early, because a different recognition pattern can change the annual profit picture significantly."
+      },
+      {
+        "type": "h2",
+        "text": "Data to prepare at handover"
+      },
+      {
+        "type": "p",
+        "text": "Whatever the standard, the recognition entry is only as good as the operational data. For each unit handed over in the period, accounting needs:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Evidence of handover: the signed record and completion date, including handovers with outstanding items and a remediation commitment.",
+          "The contract value before VAT, after any addenda that changed the price or payment method.",
+          "Cash collected by instalment and the corresponding customer advance balance.",
+          "The unit’s cost of sales, allocated from accumulated project development costs.",
+          "Amounts that are not the developer’s revenue kept separate, such as the maintenance fund for common areas in apartment buildings."
+        ]
+      },
+      {
+        "type": "h3",
+        "text": "Discounts, promotions and gifts"
+      },
+      {
+        "type": "p",
+        "text": "Price discounts, interest support, waived management fees and gifts are accounted for differently. The sales system must record each incentive applied to each contract, and under which policy version, so accounting can treat it correctly instead of seeing only a final price."
+      },
+      {
+        "type": "h3",
+        "text": "Cancellations and unit swaps"
+      },
+      {
+        "type": "p",
+        "text": "Cancellations or unit swaps before handover change the advance balance and may trigger refunds or contractual penalties. Each change needs a reason, an approver and a trail that accounting can reconcile at close."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Using contracted sales in bank or investor reports without stating that it is not accounting revenue.",
+          "Recognising revenue on the planned handover schedule rather than actual handover records.",
+          "Not separating the maintenance fund and pass-through collections from the contract value.",
+          "Allocating cost of sales by a simple ratio without accumulated project cost to support it.",
+          "Keeping the list of handed-over units in the handover team’s own file, never reconciled with accounting."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Where LandCore helps"
+      },
+      {
+        "type": "p",
+        "text": "LandCore manages the operational data that the recognition entry relies on:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Sale contracts with values copied from the quote, addenda for price or payment method changes, and contracted sales before VAT on the executive dashboard.",
+          "Price lists that separate tax and maintenance fees; promotions and policies stored by version on each transaction.",
+          "Receipts confirmed by a second person and allocated by instalment; receivables ageing.",
+          "Handover plans, eligibility checks, handover records and a separate completion step; Report Studio lists units handed over in a period.",
+          "A general ledger with journals prepared, submitted and posted by a second person."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "To be clear: LandCore does not yet generate revenue and cost-of-sales entries automatically at handover, and it has no ready-made statutory financial statements. Accountants use handover, contract and collection data from the system to prepare entries under the company’s accounting policy."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How do contracted sales differ from revenue?",
+        "a": "Contracted sales are the value of contracts signed in the period and measure sales performance. Accounting revenue is recognised when the standard’s criteria are met, which for housing is usually at handover."
+      },
+      {
+        "q": "How are progress payments before handover recorded?",
+        "a": "Usually as customer advances, not revenue. The exact treatment should be set by the chief accountant under the applicable accounting regime."
+      },
+      {
+        "q": "Does IFRS 15 allow over-time recognition for apartments?",
+        "a": "Only when the over-time criteria are met, such as no alternative use and an enforceable right to payment for work completed. The conclusion depends on the contract and the legal framework."
+      },
+      {
+        "q": "Does LandCore recognise revenue automatically at handover?",
+        "a": "Not yet. LandCore provides controlled contract, collection and handover data; revenue and cost-of-sales entries are prepared by accountants and posted by a second person."
+      }
+    ]
+  }
+}

@@ -1,0 +1,398 @@
+{
+ "key": "two-factor-authentication-enterprise",
+ "published": "2026-10-25",
+ "topic": "real-estate-technology",
+ "cover": "security",
+ "modules": [
+  "administration",
+  "finance",
+  "contracts"
+ ],
+ "related": [
+  "role-based-access-real-estate",
+  "audit-trail-real-estate",
+  "personal-data-protection-real-estate"
+ ],
+ "vi": {
+  "slug": "xac-thuc-hai-lop-doanh-nghiep-bat-dong-san",
+  "title": "Xác thực hai lớp (2FA) cho doanh nghiệp bất động sản",
+  "description": "Mật khẩu bị lộ là rủi ro phổ biến nhất với hệ thống quản lý tiền và hợp đồng. Cách triển khai xác thực hai lớp theo vai trò mà không làm phiền người dùng.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Trong một doanh nghiệp bất động sản, tài khoản phần mềm không chỉ để xem dữ liệu. Một tài khoản kế toán có thể xác nhận phiếu thu; một tài khoản trưởng phòng có thể duyệt chính sách chiết khấu; một tài khoản quản trị có thể gán quyền cho người khác. Nếu mật khẩu của những tài khoản này bị lộ – qua email giả mạo, qua thói quen dùng chung mật khẩu, hay qua một máy tính bị nhiễm mã độc – kẻ xấu có thể thao tác như chính người dùng đó."
+   },
+   {
+    "type": "p",
+    "text": "Xác thực hai lớp (2FA) là biện pháp đơn giản và hiệu quả nhất để giảm rủi ro này: ngoài mật khẩu, người dùng phải nhập thêm một mã chỉ thiết bị của họ tạo ra. Bài viết trình bày cách triển khai 2FA cho doanh nghiệp bất động sản sao cho an toàn mà vẫn không làm chậm công việc hằng ngày."
+   },
+   {
+    "type": "h2",
+    "text": "Vì sao mật khẩu không còn đủ"
+   },
+   {
+    "type": "p",
+    "text": "Mật khẩu có ba điểm yếu cố hữu. Người dùng thường dùng lại một mật khẩu cho nhiều dịch vụ, nên khi một dịch vụ bị lộ dữ liệu, mật khẩu đó có thể được thử ở nơi khác. Email giả mạo ngày càng tinh vi, có thể dựng trang đăng nhập giống hệt hệ thống của doanh nghiệp. Và trong môi trường văn phòng, mật khẩu đôi khi được dán trên màn hình hoặc chia sẻ cho đồng nghiệp “nhờ thao tác giúp”."
+   },
+   {
+    "type": "p",
+    "text": "Với 2FA, kẻ xấu biết mật khẩu vẫn không đăng nhập được nếu không có thiết bị thứ hai. Đây là lý do nhiều quy định và khuyến nghị về an toàn thông tin coi xác thực nhiều yếu tố là biện pháp cơ bản cho các hệ thống xử lý dữ liệu quan trọng và dữ liệu cá nhân."
+   },
+   {
+    "type": "h2",
+    "text": "Các hình thức 2FA phổ biến"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mã một lần theo thời gian (TOTP) từ ứng dụng xác thực trên điện thoại: miễn phí, hoạt động không cần mạng, không phụ thuộc nhà mạng. Đây là lựa chọn phù hợp cho phần lớn doanh nghiệp.",
+     "Mã gửi qua SMS: dễ dùng nhưng phụ thuộc nhà mạng, có rủi ro chiếm đoạt SIM và phát sinh chi phí tin nhắn.",
+     "Khóa bảo mật phần cứng: an toàn cao, phù hợp cho một số ít tài khoản đặc biệt nhạy cảm, nhưng cần mua và quản lý thiết bị."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "twofa-by-role",
+     "kind": "matrix",
+     "title": "Mức xác thực đề xuất theo nhóm vai trò",
+     "caption": "Bắt buộc 2FA theo vai trò giúp tập trung bảo vệ vào những tài khoản có quyền với tiền, hợp đồng và phân quyền, thay vì áp đồng loạt ngay từ đầu.",
+     "alt": "Bảng đề xuất mức xác thực theo nhóm vai trò: quản trị hệ thống, kế toán và tài chính, ban điều hành bắt buộc hai lớp và xác thực lại cho thao tác nhạy cảm; kinh doanh và chăm sóc khách hàng khuyến nghị hai lớp; người dùng chỉ xem có thể dùng mật khẩu.",
+     "corner": "Nhóm vai trò",
+     "columns": [
+      "2FA khi đăng nhập",
+      "Xác thực lại thao tác nhạy cảm"
+     ],
+     "rows": [
+      {
+       "label": "Quản trị hệ thống",
+       "cells": [
+        "Bắt buộc",
+        "Bắt buộc"
+       ]
+      },
+      {
+       "label": "Kế toán, tài chính",
+       "cells": [
+        "Bắt buộc",
+        "Bắt buộc"
+       ]
+      },
+      {
+       "label": "Ban điều hành",
+       "cells": [
+        "Bắt buộc",
+        "Khi duyệt lớn"
+       ]
+      },
+      {
+       "label": "Kinh doanh, CSKH",
+       "cells": [
+        "Khuyến nghị",
+        "Khi xuất dữ liệu"
+       ]
+      },
+      {
+       "label": "Chỉ xem báo cáo",
+       "cells": [
+        "Tùy chọn",
+        "Không cần"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Triển khai 2FA theo vai trò"
+   },
+   {
+    "type": "p",
+    "text": "Áp 2FA cho toàn bộ người dùng trong một ngày thường gây phản ứng và làm tắc công việc. Cách làm hiệu quả hơn là bắt buộc theo vai trò, bắt đầu từ những tài khoản có rủi ro cao nhất:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Tuần đầu: quản trị hệ thống và người có quyền gán vai trò.",
+     "Tuần thứ hai: kế toán, thủ quỹ, người xác nhận phiếu thu và duyệt chi.",
+     "Tuần thứ ba: ban điều hành và trưởng bộ phận có quyền duyệt.",
+     "Sau đó: mở rộng cho kinh doanh và chăm sóc khách hàng, những người tiếp cận nhiều dữ liệu cá nhân của khách."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Mỗi đợt nên có hướng dẫn ngắn bằng hình ảnh, một buổi hỗ trợ trực tiếp và thời hạn rõ ràng. Sau thời hạn, người dùng trong vai trò bắt buộc chưa bật 2FA sẽ được hệ thống yêu cầu thiết lập ngay khi đăng nhập."
+   },
+   {
+    "type": "h2",
+    "text": "Xác thực lại cho thao tác nhạy cảm"
+   },
+   {
+    "type": "p",
+    "text": "2FA khi đăng nhập bảo vệ cửa vào. Nhưng nếu một người rời máy tính mà không khóa màn hình, phiên đăng nhập vẫn có thể bị lợi dụng. Vì vậy, các thao tác nhạy cảm – gán quyền quản trị, thay đổi cấu hình bảo mật, xuất dữ liệu lớn – nên yêu cầu người dùng xác thực lại ngay tại thời điểm thực hiện. Cách làm này gọi là xác thực tăng cường (step-up): người dùng không phải nhập mã liên tục, chỉ khi làm việc thật sự quan trọng."
+   },
+   {
+    "type": "h2",
+    "text": "Mã khôi phục và mất điện thoại"
+   },
+   {
+    "type": "p",
+    "text": "Câu hỏi đầu tiên người dùng đặt ra là: “Mất điện thoại thì sao?” Hãy chuẩn bị trước:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Khi bật 2FA, hệ thống cấp một bộ mã khôi phục dùng một lần; người dùng in hoặc lưu ở nơi an toàn.",
+     "Quy trình đặt lại 2FA cho người mất thiết bị phải do quản trị viên thực hiện, có xác minh danh tính và được ghi nhật ký.",
+     "Không cho phép tắt 2FA tùy ý với vai trò bắt buộc."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Những lỗi thường gặp"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Chỉ bật 2FA cho người dùng mới, bỏ quên tài khoản quản trị cũ.",
+     "Dùng chung một tài khoản cho nhiều người, khiến 2FA vô nghĩa và nhật ký không truy được ai làm gì.",
+     "Không thu hồi tài khoản khi nhân viên nghỉ việc.",
+     "Không theo dõi tỷ lệ người dùng đã bật 2FA theo vai trò."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Đo lường và duy trì"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi tháng, bộ phận quản trị nên xem ba con số: tỷ lệ tài khoản trong vai trò bắt buộc đã bật 2FA (mục tiêu 100%), số lần đặt lại 2FA và lý do, số lần đăng nhập thất bại bất thường. Đây là dữ liệu đầu vào tốt cho báo cáo an toàn thông tin định kỳ, và giúp phát hiện sớm tài khoản bị dò mật khẩu."
+   },
+   {
+    "type": "p",
+    "text": "Bên cạnh đó, mỗi quý nên rà soát chính các tài khoản: tài khoản của nhân viên đã nghỉ, tài khoản lâu không dùng, tài khoản giữ nhiều vai trò hơn nhu cầu công việc. 2FA bảo vệ một tài khoản, nhưng không làm cho một tài khoản không cần thiết trở nên an toàn. Gỡ bỏ những gì không cần là biện pháp bảo mật rẻ nhất."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ bảo mật đăng nhập ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Xác thực hai lớp bằng ứng dụng tạo mã (TOTP) kèm mã khôi phục; có thể bắt buộc theo vai trò.",
+     "Xác thực lại cho thao tác nhạy cảm; gán vai trò trọng yếu đi qua quy trình phê duyệt.",
+     "Phân quyền theo vai trò, loại người dùng và pháp nhân, kèm giới hạn dữ liệu theo dòng và tách nhiệm vụ.",
+     "Nhật ký kiểm toán ghi lại thao tác quan trọng, xem được trên màn hình riêng cho người có quyền."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Có nên bắt buộc 2FA cho tất cả người dùng ngay từ đầu không?",
+    "a": "Nên bắt đầu từ các vai trò có quyền với tiền, hợp đồng và phân quyền, sau đó mở rộng dần. Cách này giảm rủi ro nhanh mà không làm tắc công việc."
+   },
+   {
+    "q": "2FA qua ứng dụng hay qua SMS tốt hơn?",
+    "a": "Ứng dụng tạo mã theo thời gian thường an toàn hơn và không phát sinh chi phí; SMS dễ dùng nhưng phụ thuộc nhà mạng và có rủi ro chiếm đoạt SIM."
+   },
+   {
+    "q": "Người dùng mất điện thoại thì xử lý thế nào?",
+    "a": "Dùng mã khôi phục đã lưu; nếu không có, quản trị viên đặt lại 2FA sau khi xác minh danh tính, và thao tác này được ghi nhật ký."
+   }
+  ]
+ },
+ "en": {
+  "slug": "two-factor-authentication-real-estate",
+  "title": "Two-factor authentication (2FA) for real estate companies",
+  "description": "Leaked passwords are the top risk for systems that handle money and contracts. How to roll out role-based two-factor authentication without slowing users.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "In a real estate company, a software account is not only for viewing data. An accountant’s account can confirm receipts; a manager’s can approve discount policies; an administrator’s can grant permissions to others. If those passwords leak – through phishing, reused passwords or an infected computer – an attacker can act as that user."
+   },
+   {
+    "type": "p",
+    "text": "Two-factor authentication (2FA) is the simplest and most effective way to cut this risk: besides the password, the user enters a code that only their device generates. This article shows how to roll out 2FA so it is secure without slowing daily work."
+   },
+   {
+    "type": "h2",
+    "text": "Why passwords are no longer enough"
+   },
+   {
+    "type": "p",
+    "text": "Passwords have three built-in weaknesses. People reuse them across services, so a leak elsewhere can be tried against your system. Phishing emails are increasingly convincing and can mimic your login page exactly. And in offices, passwords end up on sticky notes or shared with colleagues “to help out”."
+   },
+   {
+    "type": "p",
+    "text": "With 2FA, an attacker who knows the password still cannot log in without the second device. That is why many security guidelines treat multi-factor authentication as a baseline for systems holding important and personal data."
+   },
+   {
+    "type": "h2",
+    "text": "Common 2FA methods"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Time-based one-time codes (TOTP) from an authenticator app: free, works offline, independent of carriers. The right choice for most companies.",
+     "SMS codes: easy, but depend on carriers, carry SIM-swap risk and cost money.",
+     "Hardware security keys: very secure, suited to a few highly sensitive accounts, but devices must be bought and managed."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "twofa-by-role",
+     "kind": "matrix",
+     "title": "Suggested authentication level by role group",
+     "caption": "Requiring 2FA by role focuses protection on accounts with power over money, contracts and permissions instead of forcing everyone at once.",
+     "alt": "Suggested authentication by role group: administrators, finance and executives require 2FA and re-authentication for sensitive actions; sales and customer service are recommended to use 2FA; view-only users may use passwords.",
+     "corner": "Role group",
+     "columns": [
+      "2FA at login",
+      "Step-up for sensitive actions"
+     ],
+     "rows": [
+      {
+       "label": "System administrators",
+       "cells": [
+        "Required",
+        "Required"
+       ]
+      },
+      {
+       "label": "Accounting, finance",
+       "cells": [
+        "Required",
+        "Required"
+       ]
+      },
+      {
+       "label": "Executives",
+       "cells": [
+        "Required",
+        "For large approvals"
+       ]
+      },
+      {
+       "label": "Sales, customer service",
+       "cells": [
+        "Recommended",
+        "For data exports"
+       ]
+      },
+      {
+       "label": "Report viewers only",
+       "cells": [
+        "Optional",
+        "Not needed"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Rolling out 2FA by role"
+   },
+   {
+    "type": "p",
+    "text": "Forcing 2FA on everyone in one day causes push-back and blocks work. Require it by role, starting with the riskiest accounts:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Week one: system administrators and anyone who can assign roles.",
+     "Week two: accountants, cashiers, receipt confirmers and payment approvers.",
+     "Week three: executives and approving managers.",
+     "Then: sales and customer service, who handle much customer personal data."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Each wave needs a short illustrated guide, a hands-on help session and a clear deadline. After it, users in a required role are asked to set up 2FA at their next login."
+   },
+   {
+    "type": "h2",
+    "text": "Step-up for sensitive actions"
+   },
+   {
+    "type": "p",
+    "text": "2FA at login protects the front door. But if someone leaves a computer unlocked, the session can still be misused. Sensitive actions – granting admin rights, changing security settings, large exports – should therefore ask the user to re-authenticate at that moment. This step-up approach avoids constant prompts while protecting what really matters."
+   },
+   {
+    "type": "h2",
+    "text": "Recovery codes and lost phones"
+   },
+   {
+    "type": "p",
+    "text": "The first question users ask is “what if I lose my phone?” Prepare:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "On enabling 2FA, the system issues single-use recovery codes to print or store safely.",
+     "Resetting 2FA for a lost device is done by an administrator after identity checks, and logged.",
+     "Users in a required role cannot switch 2FA off at will."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Common mistakes"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Enabling 2FA only for new users and forgetting old admin accounts.",
+     "Shared accounts, which make 2FA meaningless and the audit trail useless.",
+     "Not revoking accounts when staff leave.",
+     "Not tracking 2FA adoption by role."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Measuring and maintaining"
+   },
+   {
+    "type": "p",
+    "text": "Each month, administrators should review three numbers: the share of accounts in required roles with 2FA (target 100%), the number of 2FA resets and their reasons, and unusual failed logins. These feed the periodic security report and help catch password-guessing early."
+   },
+   {
+    "type": "p",
+    "text": "Also review accounts themselves every quarter: accounts of staff who have left, accounts unused for a long time, and accounts holding more roles than their job requires. 2FA protects an account, but it cannot make an unnecessary account safe. Removing what is not needed is the cheapest security measure of all."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore protects sign-in"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Two-factor authentication with an authenticator app (TOTP) plus recovery codes, which can be required per role.",
+     "Step-up re-authentication for sensitive actions; critical role assignments go through an approval workflow.",
+     "Role-based access by role, user type and legal entity, with row-level data limits and segregation of duties.",
+     "An audit log records important actions and has its own screen for authorised users."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Should 2FA be mandatory for everyone from day one?",
+    "a": "Start with roles that control money, contracts and permissions, then extend. This cuts risk fast without blocking work."
+   },
+   {
+    "q": "Is app-based 2FA better than SMS?",
+    "a": "Time-based authenticator apps are usually more secure and free; SMS is easy but depends on carriers and carries SIM-swap risk."
+   },
+   {
+    "q": "What if a user loses their phone?",
+    "a": "They use a saved recovery code; otherwise an administrator resets 2FA after verifying identity, and the reset is logged."
+   }
+  ]
+ }
+}

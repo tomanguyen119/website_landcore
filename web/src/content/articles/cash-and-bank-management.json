@@ -1,0 +1,365 @@
+{
+  "key": "cash-and-bank-management",
+  "published": "2026-12-13",
+  "topic": "real-estate-management",
+  "cover": "cash",
+  "modules": [
+    "finance",
+    "accounting"
+  ],
+  "related": [
+    "payables-three-way-match",
+    "receipt-confirmation-four-eyes",
+    "cash-flow-planning-developers"
+  ],
+  "vi": {
+    "slug": "quan-ly-quy-va-tai-khoan-ngan-hang-chu-dau-tu",
+    "title": "Quản lý quỹ và tài khoản ngân hàng cho chủ đầu tư bất động sản",
+    "description": "Cách chủ đầu tư quản lý quỹ và tài khoản ngân hàng: sổ quỹ theo tài khoản, nhập sao kê, khớp chứng từ có người xác nhận, kiểm soát chi và dòng tiền thực tế.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Dòng tiền của một chủ đầu tư bất động sản có hai đặc điểm: lớn và dồn dập. Một đợt mở bán có thể mang về hàng nghìn khoản chuyển khoản đặt cọc trong vài ngày; một mốc tiến độ được xác nhận có thể làm hàng trăm đợt thanh toán đến hạn cùng lúc. Ở chiều chi, các khoản thanh toán cho nhà thầu, nhà cung cấp, đại lý, hoàn tiền khách diễn ra liên tục. Tiền đi qua nhiều tài khoản ngân hàng, thường tách theo dự án, theo pháp nhân, và theo yêu cầu của ngân hàng bảo lãnh."
+      },
+      {
+        "type": "p",
+        "text": "Khi kế toán đối chiếu thủ công giữa sao kê ngân hàng và phiếu thu, phiếu chi trên bảng tính, sai sót và chậm trễ là khó tránh: khoản tiền khách chuyển không biết của ai, phiếu thu ghi trùng, số dư sổ và số dư ngân hàng lệch mà không giải thích được. Bài viết này trình bày cách quản lý quỹ và tài khoản ngân hàng có kiểm soát."
+      },
+      {
+        "type": "h2",
+        "text": "Danh mục quỹ và tài khoản"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi pháp nhân có danh sách quỹ tiền mặt và tài khoản ngân hàng đang dùng, kèm số dư đầu kỳ tại ngày bắt đầu theo dõi và tài khoản sổ cái tương ứng. Với chủ đầu tư, việc tách tài khoản theo dự án thường quan trọng: Luật Kinh doanh bất động sản 2023 yêu cầu việc thanh toán trong giao dịch bất động sản được thực hiện qua tài khoản mở tại tổ chức tín dụng, và các thỏa thuận bảo lãnh, cho vay dự án thường có yêu cầu riêng về tài khoản thu."
+      },
+      {
+        "type": "p",
+        "text": "Từ danh mục này, hệ thống tính được số dư sổ của từng tài khoản: số dư đầu kỳ cộng phiếu thu đã xác nhận vào tài khoản, trừ phiếu chi, có tính các phiếu bị đảo tại ngày đảo. Cần lưu ý đây là số dư theo sổ, không phải số dư ngân hàng; chênh lệch giữa hai số là thứ cần đối chiếu."
+      },
+      {
+        "type": "h2",
+        "text": "Nhập sao kê và khớp chứng từ"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "bank-recon",
+          "kind": "flow",
+          "title": "Quy trình nhập sao kê và khớp chứng từ",
+          "caption": "Hệ thống chỉ gợi ý; người dùng xác nhận khớp, chọn chứng từ khác hoặc bỏ qua có lý do. Dòng sao kê đã nhập không bị nhập lại.",
+          "alt": "Lưu đồ năm bước: tải tệp sao kê, bỏ qua dòng đã nhập, hệ thống gợi ý chứng từ cùng chiều cùng số tiền, người dùng xác nhận hoặc chọn khác hoặc bỏ qua, theo dõi dòng chưa khớp.",
+          "steps": [
+            {
+              "label": "Tải sao kê",
+              "detail": "Tệp CSV hoặc Excel"
+            },
+            {
+              "label": "Loại dòng trùng",
+              "detail": "Dòng đã nhập bị bỏ qua"
+            },
+            {
+              "label": "Gợi ý khớp",
+              "detail": "Cùng chiều, cùng số tiền"
+            },
+            {
+              "label": "Người xác nhận",
+              "detail": "Khớp, chọn khác, bỏ qua"
+            },
+            {
+              "label": "Theo dõi",
+              "detail": "Dòng chưa khớp"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Nhập sao kê"
+      },
+      {
+        "type": "p",
+        "text": "Kế toán tải tệp sao kê từ ngân hàng, dạng CSV hoặc Excel, với các cột ngày, nội dung, số tham chiếu, ghi nợ, ghi có, số dư. Hệ thống nhận diện cột theo tiêu đề và đọc nhiều định dạng ngày. Mỗi dòng có một dấu vân tay để khi tải lại tệp chồng lấn khoảng thời gian, dòng đã nhập không bị nhập lại."
+      },
+      {
+        "type": "h3",
+        "text": "Gợi ý và xác nhận"
+      },
+      {
+        "type": "p",
+        "text": "Với mỗi dòng sao kê, hệ thống gợi ý một chứng từ cùng chiều, cùng số tiền, ngày lệch không nhiều và chưa khớp, ưu tiên chứng từ có số hoặc mã giao dịch xuất hiện trong nội dung chuyển khoản. Nhưng gợi ý chỉ là gợi ý: người dùng xác nhận khớp, chọn chứng từ khác, hoặc bỏ qua kèm lý do. Một chứng từ chỉ khớp với một dòng sao kê. Bỏ khớp cũng cần lý do."
+      },
+      {
+        "type": "h3",
+        "text": "Khoản thu chưa xác định"
+      },
+      {
+        "type": "p",
+        "text": "Khoản khách chuyển với nội dung không rõ ràng là chuyện thường gặp. Dòng sao kê chưa khớp được theo dõi trong danh sách riêng để bộ phận thu tiền liên hệ khách, rồi lập phiếu thu đúng giao dịch. Hướng dẫn khách ghi mã hợp đồng hoặc mã đợt thanh toán trong nội dung chuyển khoản giúp giảm đáng kể việc này."
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm soát thu và chi"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cash-controls",
+          "kind": "compare",
+          "title": "Kiểm soát phía thu và phía chi",
+          "caption": "Hai chiều tiền có kiểm soát khác nhau, nhưng cùng một nguyên tắc: người ghi nhận và người xác nhận là hai người khác nhau.",
+          "alt": "So sánh kiểm soát phía thu gồm phiếu thu do người thứ hai xác nhận, chặn trùng mã giao dịch ngân hàng, phân bổ theo quy tắc; với phía chi gồm phiếu chi từ đề nghị đã duyệt, người chi khác người lập, chỉ tới tài khoản đã duyệt.",
+          "left": {
+            "title": "Phía thu",
+            "items": [
+              "Phiếu thu do người thứ hai xác nhận",
+              "Chặn trùng mã giao dịch ngân hàng",
+              "Phân bổ theo quy tắc đã duyệt",
+              "Sai thì đảo bằng dòng âm"
+            ]
+          },
+          "right": {
+            "title": "Phía chi",
+            "items": [
+              "Chỉ từ đề nghị đã duyệt",
+              "Người chi khác người lập đề nghị",
+              "Chỉ tới tài khoản đã duyệt",
+              "Sai thì đảo có lý do"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "Phía thu, phiếu thu nên được xác nhận bởi người thứ hai, khác nhân viên bán hàng; một khoản chuyển khoản không được ghi nhận hai lần nhờ kiểm tra mã giao dịch ngân hàng; việc phân bổ tiền vào các đợt theo quy tắc đã ban hành. Phía chi, phiếu chi chỉ lập từ đề nghị đã duyệt, người chi khác người lập đề nghị, chuyển khoản chỉ từ tài khoản ngân hàng của cùng pháp nhân tới tài khoản người nhận đã duyệt. Cả hai phía đều không sửa xóa chứng từ; sai thì đảo."
+      },
+      {
+        "type": "h2",
+        "text": "Dòng tiền thực tế và kế hoạch"
+      },
+      {
+        "type": "p",
+        "text": "Khi thu chi đều được ghi nhận trên hệ thống, doanh nghiệp có được dòng tiền thực tế theo tháng: thu từ phiếu thu đã xác nhận theo ngày nhận, chi từ phiếu chi theo ngày chi. Đặt cạnh dòng tiền kế hoạch, gồm các đợt thanh toán của khách theo hạn và các đơn mua đã phát hành theo ngày giao dự kiến cộng số ngày thanh toán, ban tài chính thấy được chênh lệch giữa kế hoạch và thực tế theo dự án, mã chi phí."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ và checklist"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ: sau đợt mở bán cuối tuần, tài khoản thu của dự án F nhận 420 khoản chuyển khoản. Thứ hai, kế toán tải sao kê; hệ thống bỏ qua 35 dòng đã nhập từ tệp hôm trước và gợi ý khớp cho phần lớn dòng còn lại với các phiếu thu đã lập. Kế toán xác nhận từng nhóm, chọn lại chứng từ cho vài dòng gợi ý chưa đúng, và để lại 12 dòng nội dung không rõ. Bộ phận thu tiền liên hệ khách cho 12 khoản này. Cuối ngày, số dư sổ và số dư sao kê được đối chiếu, chênh lệch được giải thích bằng các dòng chưa khớp."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Danh mục quỹ và tài khoản theo pháp nhân, có số dư đầu kỳ.",
+          "Sao kê được nhập định kỳ, không nhập trùng.",
+          "Mọi khớp chứng từ do người xác nhận, bỏ qua có lý do.",
+          "Khoản thu chưa xác định có người phụ trách.",
+          "Phiếu thu, phiếu chi không sửa xóa; sai thì đảo."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ quản lý quỹ và ngân hàng ra sao"
+      },
+      {
+        "type": "p",
+        "text": "LandCore có danh mục quỹ và tài khoản ngân hàng theo pháp nhân với số dư đầu kỳ và liên kết tài khoản sổ cái tùy chọn; số dư sổ tính từ phiếu thu đã xác nhận, phiếu chi và phiếu đảo. Sao kê nhập từ tệp CSV hoặc Excel, nhận cột theo tiêu đề tiếng Việt hoặc tiếng Anh, bỏ qua dòng đã nhập bằng dấu vân tay SHA-256; hệ thống gợi ý chứng từ cùng chiều, cùng số tiền, lệch không quá ba ngày, người dùng xác nhận, chọn khác hoặc bỏ qua có lý do. LandCore không kết nối API ngân hàng. Phiếu thu cần người thứ hai xác nhận, trùng mã giao dịch ngân hàng bị chặn; phiếu chi chỉ từ đề nghị đã duyệt, tới tài khoản đã duyệt. Báo cáo dòng tiền kế hoạch và thực tế theo tháng, lọc theo pháp nhân, dự án, mã chi phí."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Số dư sổ quỹ có phải số dư ngân hàng không?",
+        "a": "Không. Số dư sổ tính từ chứng từ đã ghi nhận; chênh lệch với số dư ngân hàng là thứ cần đối chiếu qua sao kê."
+      },
+      {
+        "q": "Hệ thống có tự khớp sao kê không?",
+        "a": "Nên chỉ gợi ý; người dùng xác nhận từng khớp để tránh ghi nhận sai khoản thu cho khách."
+      },
+      {
+        "q": "Làm sao giảm khoản thu không xác định được?",
+        "a": "Hướng dẫn khách ghi mã hợp đồng hoặc mã đợt trong nội dung chuyển khoản, và theo dõi dòng chưa khớp có người phụ trách."
+      }
+    ]
+  },
+  "en": {
+    "slug": "cash-bank-management-developers",
+    "title": "Cash and Bank Management for Real Estate Developers",
+    "description": "How developers manage cash and bank accounts: book balances per account, statement import, human-confirmed matching, controlled payments and actual cash flow.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "A developer's cash flow is large and comes in bursts. A launch can bring thousands of deposit transfers in a few days; one confirmed construction milestone can make hundreds of installments due at once. On the outflow side, payments to contractors, suppliers and agencies and buyer refunds run continuously. Money moves through many bank accounts, often split by project, legal entity and guarantor bank requirements."
+      },
+      {
+        "type": "p",
+        "text": "When accountants reconcile bank statements against receipts and payments by hand in spreadsheets, errors and delays are hard to avoid: transfers that cannot be traced to a buyer, duplicate receipts, and book and bank balances that differ without explanation. This article explains controlled cash and bank management."
+      },
+      {
+        "type": "h2",
+        "text": "A register of cash and bank accounts"
+      },
+      {
+        "type": "p",
+        "text": "Each legal entity has a list of active cash boxes and bank accounts, with an opening balance at the tracking start date and a linked ledger account. For developers, separating accounts by project often matters: the 2023 Law on Real Estate Business requires payments in real estate transactions to go through accounts at credit institutions, and guarantee and project loan agreements often specify collection accounts."
+      },
+      {
+        "type": "p",
+        "text": "From this register, the system computes each account's book balance: opening balance plus confirmed receipts into the account, minus payments, with reversals counted on their reversal date. This is a book balance, not the bank balance; the difference between the two is what must be reconciled."
+      },
+      {
+        "type": "h2",
+        "text": "Importing statements and matching"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "bank-recon",
+          "kind": "flow",
+          "title": "Importing statements and matching documents",
+          "caption": "The system only suggests; users confirm a match, pick another document or skip with a reason. Imported lines are never imported twice.",
+          "alt": "Five-step flow: upload a statement file, skip already imported lines, system suggests a document with the same direction and amount, user confirms or picks another or skips, track unmatched lines.",
+          "steps": [
+            {
+              "label": "Upload statement",
+              "detail": "CSV or Excel file"
+            },
+            {
+              "label": "Skip duplicates",
+              "detail": "Imported lines ignored"
+            },
+            {
+              "label": "Suggest match",
+              "detail": "Same direction, same amount"
+            },
+            {
+              "label": "User confirms",
+              "detail": "Match, pick other, skip"
+            },
+            {
+              "label": "Track",
+              "detail": "Unmatched lines"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Importing statements"
+      },
+      {
+        "type": "p",
+        "text": "Accountants upload a bank statement as CSV or Excel with date, description, reference, debit, credit and balance columns. The system recognises columns by header and reads several date formats. Each line gets a fingerprint so that re-uploading a file covering overlapping dates does not import lines twice."
+      },
+      {
+        "type": "h3",
+        "text": "Suggestions and confirmation"
+      },
+      {
+        "type": "p",
+        "text": "For each statement line, the system suggests one unmatched document with the same direction and amount and a close date, preferring documents whose number or transaction code appears in the transfer description. But a suggestion is only a suggestion: the user confirms, picks another document or skips with a reason. A document matches only one line, and unmatching also needs a reason."
+      },
+      {
+        "type": "h3",
+        "text": "Unidentified receipts"
+      },
+      {
+        "type": "p",
+        "text": "Transfers with unclear descriptions are common. Unmatched statement lines are tracked in a separate list so collections can contact buyers and record receipts against the right deal. Asking buyers to include their contract or installment code in the transfer description greatly reduces these cases."
+      },
+      {
+        "type": "h2",
+        "text": "Controlling inflows and outflows"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cash-controls",
+          "kind": "compare",
+          "title": "Controls on inflows and outflows",
+          "caption": "Each direction has its own controls, but one principle applies: the person who records and the person who confirms are different people.",
+          "alt": "Comparison of inflow controls: receipts confirmed by a second person, duplicate bank transaction codes blocked, rule-based allocation; with outflow controls: payments only from approved requests, payer differs from preparer, approved accounts only.",
+          "left": {
+            "title": "Inflows",
+            "items": [
+              "Receipts confirmed by a second person",
+              "Duplicate bank codes blocked",
+              "Allocation by approved rule",
+              "Errors reversed by negative lines"
+            ]
+          },
+          "right": {
+            "title": "Outflows",
+            "items": [
+              "Only from approved requests",
+              "Payer differs from preparer",
+              "Approved accounts only",
+              "Errors reversed with a reason"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "On inflows, receipts should be confirmed by a second person other than the salesperson; a transfer cannot be recorded twice thanks to bank transaction code checks; and cash is allocated to installments by an issued rule. On outflows, payments come only from approved requests, the payer differs from the request preparer, and transfers go only from the entity's own bank account to an approved payee account. Neither side edits or deletes documents; mistakes are reversed."
+      },
+      {
+        "type": "h2",
+        "text": "Actual and planned cash flow"
+      },
+      {
+        "type": "p",
+        "text": "With all inflows and outflows recorded, the business gets actual monthly cash flow: inflows from confirmed receipts by receipt date, outflows from payments by payment date. Set beside planned cash flow, made up of buyer installments by due date and issued purchase orders by expected delivery plus payment days, finance sees plan-versus-actual gaps by project and cost code."
+      },
+      {
+        "type": "h2",
+        "text": "Example and checklist"
+      },
+      {
+        "type": "p",
+        "text": "Example: after a weekend launch, project F's collection account receives 420 transfers. On Monday, accounting uploads the statement; the system skips 35 lines already imported from the previous file and suggests matches for most remaining lines against recorded receipts. The accountant confirms them in groups, re-picks documents for a few wrong suggestions and leaves 12 lines with unclear descriptions. Collections contacts the buyers for those 12. At day's end, book and statement balances are reconciled, with the difference explained by the unmatched lines."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A register of cash and bank accounts per entity with opening balances.",
+          "Statements imported regularly without duplicates.",
+          "Every match confirmed by a person, with skips reasoned.",
+          "Unidentified receipts have an owner.",
+          "Receipts and payments are never edited or deleted; mistakes are reversed."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports cash and bank management"
+      },
+      {
+        "type": "p",
+        "text": "LandCore keeps cash and bank accounts per legal entity with opening balances and an optional ledger account link; book balances come from confirmed receipts, payments and reversals. Statements import from CSV or Excel, with columns recognised by Vietnamese or English headers and already imported lines skipped using a SHA-256 fingerprint; the system suggests a document with the same direction and amount within three days, and users confirm, pick another or skip with a reason. LandCore does not connect to bank APIs. Receipts need second-person confirmation and duplicate bank transaction codes are blocked; payments come only from approved requests to approved accounts. A monthly plan-versus-actual cash flow report filters by entity, project and cost code."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is the cash book balance the bank balance?",
+        "a": "No. The book balance comes from recorded documents; its difference from the bank balance is reconciled through statements."
+      },
+      {
+        "q": "Does the system match statements automatically?",
+        "a": "It should only suggest; users confirm each match to avoid crediting the wrong buyer."
+      },
+      {
+        "q": "How do we reduce unidentified receipts?",
+        "a": "Ask buyers to include their contract or installment code in transfer descriptions, and give unmatched lines an owner."
+      }
+    ]
+  }
+}

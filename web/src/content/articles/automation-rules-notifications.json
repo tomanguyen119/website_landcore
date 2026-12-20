@@ -1,0 +1,352 @@
+{
+ "key": "automation-rules-notifications",
+ "published": "2026-11-19",
+ "topic": "real-estate-technology",
+ "cover": "automations",
+ "modules": [
+  "administration",
+  "crm",
+  "finance"
+ ],
+ "related": [
+  "payment-reminders-sms-zalo",
+  "business-rules-configuration",
+  "lead-management-sla"
+ ],
+ "vi": {
+  "slug": "quy-tac-tu-dong-hoa-thong-bao-bat-dong-san",
+  "title": "Tự động hóa thông báo trong bất động sản: “Khi… và… thì…”",
+  "description": "Quy tắc tự động giúp nhắc hạn thanh toán, giao việc khi có lead mới, báo giữ chỗ sắp hết hạn. Cách thiết kế an toàn: hành động giới hạn, duyệt bốn mắt, chống lặp.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Mỗi ngày, một doanh nghiệp bất động sản có hàng trăm sự kiện cần ai đó phản ứng: lead mới từ chiến dịch, giữ chỗ sắp hết hạn, đợt thanh toán sắp đến, phiếu thu vừa được xác nhận, yêu cầu hỗ trợ quá hạn, lịch bàn giao sắp tới. Nếu mọi phản ứng đều phụ thuộc vào việc nhân viên nhớ và kiểm tra thủ công, sẽ luôn có sự kiện bị bỏ sót."
+   },
+   {
+    "type": "p",
+    "text": "Tự động hóa theo quy tắc giúp giải quyết vấn đề này: doanh nghiệp tự cấu hình “khi sự kiện X xảy ra và điều kiện Y đúng thì làm Z”. Nhưng tự động hóa thiết kế kém cũng có thể gây hại: gửi tin nhắn hàng loạt sai thời điểm, gửi lặp lại, hoặc tự động thay đổi dữ liệu mà không ai kiểm soát. Bài viết này trình bày cách thiết kế tự động hóa an toàn cho doanh nghiệp bất động sản."
+   },
+   {
+    "type": "h2",
+    "text": "Cấu trúc của một quy tắc tự động hóa"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi quy tắc gồm ba phần:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Sự kiện: điều gì kích hoạt quy tắc – lead mới, giữ chỗ được tạo, đặt cọc được ghi nhận, hợp đồng được ký, đợt thanh toán sắp đến hạn, phiếu thu được xác nhận, yêu cầu hỗ trợ được tạo, lịch bàn giao được đặt, căn đổi trạng thái.",
+     "Điều kiện: lọc thêm – dự án nào, giá trị bao nhiêu, nguồn lead nào; kết hợp bằng VÀ, HOẶC.",
+     "Hành động: làm gì – gửi tin cho khách, gửi thông báo nội bộ, tạo việc cần làm cho nhân viên."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "automation-rule",
+     "kind": "flow",
+     "title": "Một quy tắc tự động hóa an toàn",
+     "caption": "Quy tắc chỉ được bật sau khi người thứ hai duyệt; điều kiện được kiểm tra lại ngay trước khi thực hiện hành động.",
+     "alt": "Sơ đồ quy tắc tự động hóa: sự kiện xảy ra, kiểm tra điều kiện, chờ đến thời điểm phù hợp và kiểm tra lại, thực hiện hành động an toàn như gửi tin theo đồng ý, thông báo hoặc tạo việc, ghi nhật ký.",
+     "steps": [
+      {
+       "label": "Sự kiện",
+       "detail": "Lead, cọc, đợt thanh toán…"
+      },
+      {
+       "label": "Điều kiện",
+       "detail": "VÀ / HOẶC, có kiểu dữ liệu"
+      },
+      {
+       "label": "Chờ, kiểm tra lại",
+       "detail": "Điều kiện vẫn đúng?"
+      },
+      {
+       "label": "Hành động an toàn",
+       "detail": "Tin nhắn, thông báo, việc"
+      },
+      {
+       "label": "Nhật ký",
+       "detail": "Chạy một lần, chống lặp"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Ví dụ quy tắc hữu ích"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Khi lead mới từ chiến dịch quảng cáo và chưa có người phụ trách: tạo việc cho trưởng nhóm phân công trong 30 phút.",
+     "Khi đợt thanh toán còn 7 ngày đến hạn: gửi tin nhắn nhắc khách đã đồng ý nhận tin.",
+     "Khi giữ chỗ còn 2 giờ hết hạn: thông báo cho nhân viên phụ trách.",
+     "Khi phiếu thu được xác nhận: gửi tin xác nhận đã nhận tiền cho khách.",
+     "Khi yêu cầu hỗ trợ quá 24 giờ chưa phản hồi: thông báo cho trưởng bộ phận chăm sóc khách hàng.",
+     "Khi lịch bàn giao được đặt: nhắc khách trước 3 ngày và 1 ngày."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Năm nguyên tắc an toàn"
+   },
+   {
+    "type": "h3",
+    "text": "Chỉ cho phép hành động an toàn"
+   },
+   {
+    "type": "p",
+    "text": "Tự động hóa nên giới hạn ở những hành động không thay đổi dữ liệu nghiệp vụ: gửi tin, thông báo, tạo việc. Những thay đổi như hủy giữ chỗ, đổi trạng thái căn hay tính phạt phải đi qua quy trình nghiệp vụ có kiểm soát, không để quy tắc tự động thực hiện."
+   },
+   {
+    "type": "h3",
+    "text": "Tôn trọng sự đồng ý và giờ yên lặng"
+   },
+   {
+    "type": "p",
+    "text": "Tin nhắn cho khách chỉ gửi khi khách đã đồng ý nhận qua kênh đó, phù hợp quy định về bảo vệ dữ liệu cá nhân và chống tin nhắn rác. Không gửi trong giờ yên lặng – ví dụ sau 21 giờ và trước 8 giờ; tin rơi vào khung này được dời sang sáng hôm sau."
+   },
+   {
+    "type": "h3",
+    "text": "Kiểm tra lại điều kiện trước khi hành động"
+   },
+   {
+    "type": "p",
+    "text": "Với quy tắc có thời gian chờ, như nhắc trước hạn 7 ngày, cần kiểm tra lại điều kiện tại thời điểm gửi. Nếu khách đã thanh toán trong thời gian chờ, tin nhắc không còn phù hợp và không nên gửi."
+   },
+   {
+    "type": "h3",
+    "text": "Chống lặp và giới hạn tần suất"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi sự kiện chỉ kích hoạt một quy tắc một lần. Giới hạn số hành động mỗi giờ để một lỗi cấu hình không gửi hàng nghìn tin nhắn trong vài phút."
+   },
+   {
+    "type": "h3",
+    "text": "Duyệt bốn mắt khi kích hoạt"
+   },
+   {
+    "type": "p",
+    "text": "Quy tắc mới hoặc thay đổi quy tắc chỉ có hiệu lực khi người thứ hai duyệt, và người duyệt xác thực lại danh tính. Lý do: một quy tắc gửi tin cho hàng nghìn khách có tác động lớn như một chiến dịch marketing."
+   },
+   {
+    "type": "h2",
+    "text": "Theo dõi hiệu quả"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi quy tắc nên có thống kê: số lần kích hoạt, số hành động thực hiện, số lần bị bỏ qua do điều kiện không còn đúng hoặc khách chưa đồng ý. Những quy tắc không còn kích hoạt nên được tạm dừng; những quy tắc kích hoạt quá nhiều cần xem lại điều kiện. Sau vài tháng, so sánh các chỉ số liên quan – tỷ lệ lead được xử lý đúng hạn, tỷ lệ thanh toán đúng hạn – trước và sau khi áp dụng để biết tự động hóa có thực sự tạo khác biệt."
+   },
+   {
+    "type": "h2",
+    "text": "Bắt đầu với vài quy tắc"
+   },
+   {
+    "type": "p",
+    "text": "Không nên dựng hàng chục quy tắc ngay tuần đầu. Hãy bắt đầu với ba đến năm quy tắc giải quyết điểm đau rõ nhất – thường là phân công lead mới, nhắc hạn thanh toán và nhắc lịch bàn giao – chạy thử trên một dự án, theo dõi hai tuần rồi mới mở rộng. Mỗi quy tắc nên có chủ sở hữu chịu trách nhiệm về nội dung tin nhắn và điều kiện. Nội dung tin gửi khách nên được pháp chế hoặc chăm sóc khách hàng duyệt, ngắn gọn, có tên doanh nghiệp và cách liên hệ lại, tránh thông tin nhạy cảm như số tiền nợ chi tiết trong tin nhắn đầu tiên."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ tự động hóa ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Quy tắc “Khi [sự kiện] và [điều kiện] thì [hành động]” do doanh nghiệp tự cấu hình, với 16 sự kiện về lead, giữ chỗ, cọc, hợp đồng, đợt thanh toán, phiếu thu, yêu cầu hỗ trợ, lịch bàn giao, trạng thái căn.",
+     "Chỉ ba hành động an toàn: gửi tin theo sự đồng ý và giờ yên lặng, gửi thông báo, tạo việc cần làm.",
+     "Chờ có kiểm tra lại điều kiện, chạy một lần, giới hạn mỗi giờ, chống lặp; kích hoạt bốn mắt có xác thực lại.",
+     "Tin nhắn qua SMS thương hiệu và Zalo ZNS; tự động nhắn sinh nhật, nhắc hạn thanh toán, nhắc lịch bàn giao."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Tự động hóa có thể tự hủy giữ chỗ hết hạn không?",
+    "a": "Nên để thao tác thay đổi dữ liệu nghiệp vụ như hủy giữ chỗ đi qua quy trình có kiểm soát. Quy tắc tự động hóa chỉ nên gửi tin, thông báo hoặc tạo việc."
+   },
+   {
+    "q": "Làm sao tránh gửi tin nhắn nhầm hàng loạt?",
+    "a": "Duyệt bốn mắt khi kích hoạt, giới hạn số hành động mỗi giờ, chống lặp và kiểm tra lại điều kiện trước khi gửi."
+   },
+   {
+    "q": "Có được gửi tin cho khách chưa đồng ý không?",
+    "a": "Không nên. Tin nhắn chỉ gửi qua kênh khách đã đồng ý, ngoài giờ yên lặng, phù hợp quy định về dữ liệu cá nhân."
+   }
+  ]
+ },
+ "en": {
+  "slug": "automation-rules-notifications-real-estate",
+  "title": "Automating notifications in real estate: “When… and… then…”",
+  "description": "Automation rules remind buyers of due dates, assign new leads and flag expiring holds. Designing them safely: limited actions, four-eyes activation, no duplicates.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Every day a real estate company has hundreds of events someone should react to: new leads from campaigns, holds about to expire, instalments falling due, receipts just confirmed, overdue support requests, upcoming handovers. If every reaction depends on staff remembering and checking by hand, some will always be missed."
+   },
+   {
+    "type": "p",
+    "text": "Rule-based automation helps: the company configures “when event X happens and condition Y holds, do Z”. But poorly designed automation can harm: mass messages at the wrong time, duplicates, or data changed with no one in control. This article shows how to design safe automation for real estate."
+   },
+   {
+    "type": "h2",
+    "text": "Anatomy of an automation rule"
+   },
+   {
+    "type": "p",
+    "text": "Each rule has three parts:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Event: what triggers it – a new lead, a hold created, a deposit recorded, a contract signed, an instalment coming due, a receipt confirmed, a support request created, a handover booked, a unit changing status.",
+     "Conditions: further filters – which project, what value, which lead source; combined with AND / OR.",
+     "Action: what to do – message the customer, notify staff, create a to-do."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "automation-rule",
+     "kind": "flow",
+     "title": "A safe automation rule",
+     "caption": "A rule goes live only after a second person approves it; conditions are re-checked just before the action runs.",
+     "alt": "Automation rule flow: an event occurs, conditions are checked, the rule waits for the right time and re-checks, a safe action runs such as a consented message, notification or task, and the run is logged.",
+     "steps": [
+      {
+       "label": "Event",
+       "detail": "Lead, deposit, instalment…"
+      },
+      {
+       "label": "Conditions",
+       "detail": "AND / OR, typed"
+      },
+      {
+       "label": "Wait, re-check",
+       "detail": "Still true?"
+      },
+      {
+       "label": "Safe action",
+       "detail": "Message, notice, task"
+      },
+      {
+       "label": "Log",
+       "detail": "Run once, no duplicates"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Useful examples"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "When a new campaign lead has no owner: create a task for the team lead to assign within 30 minutes.",
+     "When an instalment is 7 days from due: message consenting customers.",
+     "When a hold has 2 hours left: notify the salesperson.",
+     "When a receipt is confirmed: send the customer a payment confirmation.",
+     "When a support request has had no reply for 24 hours: notify the head of customer service.",
+     "When a handover is booked: remind the buyer 3 days and 1 day before."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Five safety principles"
+   },
+   {
+    "type": "h3",
+    "text": "Only safe actions"
+   },
+   {
+    "type": "p",
+    "text": "Limit automation to actions that do not change business data: messages, notifications, tasks. Cancelling holds, changing unit status or charging penalties must go through controlled business processes, not automatic rules."
+   },
+   {
+    "type": "h3",
+    "text": "Respect consent and quiet hours"
+   },
+   {
+    "type": "p",
+    "text": "Messages go only to customers who consented to that channel, in line with personal data and anti-spam rules. Nothing is sent in quiet hours – say after 9 pm and before 8 am; messages due then move to the next morning."
+   },
+   {
+    "type": "h3",
+    "text": "Re-check conditions before acting"
+   },
+   {
+    "type": "p",
+    "text": "For rules with a wait, such as a 7-day reminder, re-check at send time. If the customer paid in the meantime, the reminder no longer fits and should not go."
+   },
+   {
+    "type": "h3",
+    "text": "No duplicates, rate limits"
+   },
+   {
+    "type": "p",
+    "text": "Each event triggers a rule only once. Cap actions per hour so a misconfiguration cannot send thousands of messages in minutes."
+   },
+   {
+    "type": "h3",
+    "text": "Four-eyes activation"
+   },
+   {
+    "type": "p",
+    "text": "New or changed rules take effect only after a second person approves and re-authenticates. A rule messaging thousands of customers has the impact of a marketing campaign."
+   },
+   {
+    "type": "h2",
+    "text": "Tracking results"
+   },
+   {
+    "type": "p",
+    "text": "Each rule needs statistics: times triggered, actions taken, times skipped because conditions changed or consent was missing. Pause rules that no longer fire; review conditions of rules that fire too often. After a few months, compare related metrics – leads handled on time, on-time payments – before and after, to see whether automation really made a difference."
+   },
+   {
+    "type": "h2",
+    "text": "Start with a few rules"
+   },
+   {
+    "type": "p",
+    "text": "Do not build dozens of rules in week one. Start with three to five that address the sharpest pain – usually new-lead assignment, payment reminders and handover reminders – pilot them on one project, watch for two weeks, then extend. Each rule needs an owner responsible for its message and conditions. Customer-facing text should be approved by legal or customer service, short, with the company name and a way to reply, and without sensitive details such as itemised debts in the first message."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports automation"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Company-configured “When [event] and [condition] then [action]” rules with 16 events covering leads, holds, deposits, contracts, instalments, receipts, support requests, handover appointments and unit status.",
+     "Only three safe actions: consent- and quiet-hours-aware messages, notifications and to-do tasks.",
+     "Waits with condition re-checks, run-once, hourly limits and duplicate protection; four-eyes activation with step-up authentication.",
+     "Messages via brandname SMS and Zalo ZNS; automated birthday, payment-due and handover reminders."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can automation cancel expired holds by itself?",
+    "a": "Data-changing actions such as cancelling holds should go through controlled processes. Automation rules should only message, notify or create tasks."
+   },
+   {
+    "q": "How do we avoid sending mass messages by mistake?",
+    "a": "Four-eyes activation, hourly limits, duplicate protection and re-checking conditions before sending."
+   },
+   {
+    "q": "May we message customers who have not consented?",
+    "a": "No. Messages go only through channels the customer consented to, outside quiet hours, in line with personal data rules."
+   }
+  ]
+ }
+}

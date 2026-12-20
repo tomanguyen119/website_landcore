@@ -1,0 +1,456 @@
+{
+  "key": "real-estate-crm-guide",
+  "published": "2026-11-02",
+  "topic": "real-estate-management",
+  "cover": "customers",
+  "modules": [
+    "crm",
+    "sales",
+    "marketing"
+  ],
+  "related": [
+    "lead-management-sla",
+    "duplicate-customer-detection",
+    "customer-journey-real-estate"
+  ],
+  "vi": {
+    "slug": "crm-bat-dong-san-huong-dan-chu-dau-tu",
+    "title": "CRM bất động sản: hướng dẫn cho chủ đầu tư và sàn giao dịch",
+    "description": "CRM bất động sản khác CRM thông thường ở đâu: lead đa kênh, khách hàng gắn với căn và giao dịch, chống trùng, bảo vệ dữ liệu cá nhân và đo hiệu quả.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Hầu như doanh nghiệp bất động sản nào cũng có danh sách khách hàng, nhưng không nhiều doanh nghiệp có một CRM thực sự. Danh sách khách thường nằm trong điện thoại của nhân viên kinh doanh, trong các tệp Excel tổng hợp từ sự kiện mở bán, trong hộp thư của bộ phận marketing. Khi nhân viên nghỉ việc, khách hàng đi theo. Khi một khách gọi lên tổng đài, không ai biết khách đã được tư vấn dự án nào, đã từng mua căn nào, có đang chậm thanh toán hay không."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này giải thích CRM bất động sản cần có những gì, khác gì CRM bán lẻ hay B2B thông thường, và những điểm cần lưu ý về dữ liệu cá nhân khi triển khai tại Việt Nam."
+      },
+      {
+        "type": "h2",
+        "text": "CRM bất động sản khác gì CRM thông thường?"
+      },
+      {
+        "type": "p",
+        "text": "CRM thông thường tập trung vào phễu bán hàng: lead, cơ hội, báo giá, chốt đơn. CRM bất động sản cũng cần phễu đó, nhưng có ba đặc thù quan trọng."
+      },
+      {
+        "type": "p",
+        "text": "Thứ nhất, chu kỳ mua dài và giá trị lớn. Một khách có thể tìm hiểu nhiều tháng, tham quan nhà mẫu nhiều lần, so sánh nhiều dự án trước khi đặt cọc. Lịch sử tương tác dài cần được lưu đầy đủ, không phụ thuộc vào một nhân viên."
+      },
+      {
+        "type": "p",
+        "text": "Thứ hai, khách hàng gắn chặt với sản phẩm và giao dịch. Sau khi mua, khách không rời khỏi CRM mà trở thành chủ sở hữu căn, người thanh toán theo đợt, người nhận bàn giao, người gửi yêu cầu bảo hành. CRM phải nối được với bảng hàng, hợp đồng, công nợ, bàn giao và chăm sóc khách hàng."
+      },
+      {
+        "type": "p",
+        "text": "Thứ ba, dữ liệu khách hàng nhạy cảm: số giấy tờ tùy thân, địa chỉ thường trú, thông tin tài chính. Việc bảo vệ dữ liệu cá nhân không chỉ là yêu cầu pháp lý mà còn là vấn đề uy tín."
+      },
+      {
+        "type": "h2",
+        "text": "Các thành phần cốt lõi"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "crm-components",
+          "kind": "tree",
+          "title": "Các thành phần của CRM bất động sản",
+          "caption": "CRM bất động sản không dừng ở lead và cơ hội; nó nối khách hàng với giao dịch, hợp đồng và dịch vụ sau bán.",
+          "alt": "Sơ đồ cây CRM bất động sản gồm bốn nhánh: lead và nguồn, khách hàng và hồ sơ, cơ hội và giao dịch, dữ liệu cá nhân và đồng ý.",
+          "root": "CRM bất động sản",
+          "children": [
+            {
+              "label": "Lead",
+              "children": [
+                "Nguồn, chiến dịch",
+                "Phân công, SLA",
+                "Lý do mất"
+              ]
+            },
+            {
+              "label": "Khách hàng",
+              "children": [
+                "Hồ sơ, giấy tờ",
+                "Thẻ, phân đoạn",
+                "Hoạt động, lịch sử"
+              ]
+            },
+            {
+              "label": "Cơ hội, giao dịch",
+              "children": [
+                "Cơ hội bán hàng",
+                "Giữ chỗ, cọc, hợp đồng",
+                "Ticket sau bán"
+              ]
+            },
+            {
+              "label": "Dữ liệu cá nhân",
+              "children": [
+                "Mã hóa, che",
+                "Đồng ý theo mục đích",
+                "Nhật ký truy cập"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Lead và nguồn"
+      },
+      {
+        "type": "p",
+        "text": "Lead đến từ nhiều kênh: quảng cáo trực tuyến, website, sự kiện, tổng đài, đại lý, khách giới thiệu. Mỗi lead cần gắn nguồn và chiến dịch ngay khi tạo, được phân công cho nhân viên, có thời hạn phản hồi. Khi lead không chuyển đổi, lý do mất cần được ghi nhận theo danh mục để phân tích."
+      },
+      {
+        "type": "h3",
+        "text": "Khách hàng và hồ sơ"
+      },
+      {
+        "type": "p",
+        "text": "Khi lead đủ điều kiện, lead được chuyển thành khách hàng và cơ hội bán hàng. Hồ sơ khách gồm thông tin liên hệ, giấy tờ tùy thân, thẻ phân đoạn, và toàn bộ hoạt động như cuộc gọi, cuộc hẹn, tham quan nhà mẫu."
+      },
+      {
+        "type": "h3",
+        "text": "Cơ hội và giao dịch"
+      },
+      {
+        "type": "p",
+        "text": "Cơ hội gắn với dự án, sản phẩm quan tâm và giai đoạn. Khi khách giữ chỗ, đặt cọc, ký hợp đồng, các giao dịch này hiển thị ngay trên hồ sơ khách, cùng với tình trạng thanh toán và các yêu cầu hỗ trợ sau bán."
+      },
+      {
+        "type": "h2",
+        "text": "Bảo vệ dữ liệu cá nhân ngay từ thiết kế"
+      },
+      {
+        "type": "p",
+        "text": "Nghị định 13/2023/NĐ-CP và Luật Bảo vệ dữ liệu cá nhân có hiệu lực từ năm 2026 đặt ra nhiều nghĩa vụ cho doanh nghiệp xử lý dữ liệu cá nhân. Với CRM, một số nguyên tắc thiết kế nên áp dụng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mã hóa các trường nhạy cảm như số điện thoại, email, số giấy tờ trong cơ sở dữ liệu.",
+          "Mặc định hiển thị dạng che, ví dụ chỉ hiện vài số cuối của điện thoại; xem đầy đủ cần quyền riêng, có lý do và được ghi nhật ký.",
+          "Ghi nhận sự đồng ý theo từng mục đích như tư vấn, nhắc hạn, khuyến mãi, và tôn trọng khi khách rút lại.",
+          "Giới hạn xuất dữ liệu hàng loạt và ghi nhật ký mỗi lần xuất."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Chống trùng khách hàng"
+      },
+      {
+        "type": "p",
+        "text": "Một khách có thể đến từ ba kênh, được ba nhân viên nhập ba lần với ba cách viết tên. Trùng khách làm sai báo cáo, gây tranh chấp hoa hồng và khiến khách nhận tin nhắn lặp lại. CRM cần kiểm tra trùng khi tạo lead hoặc khách hàng, dựa trên số điện thoại, email, giấy tờ đã chuẩn hóa. Với dữ liệu được mã hóa, việc tra trùng có thể dùng giá trị băm thay vì giải mã. Trong tập đoàn nhiều pháp nhân, kiểm tra trùng không được làm lộ thông tin khách của pháp nhân khác."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "crm-scattered-vs-central",
+          "kind": "compare",
+          "title": "Dữ liệu khách phân tán và CRM tập trung",
+          "caption": "CRM tập trung giữ khách hàng là tài sản của doanh nghiệp, không phải của từng nhân viên, đồng thời kiểm soát truy cập dữ liệu cá nhân.",
+          "alt": "So sánh dữ liệu khách phân tán trong điện thoại, Excel, email với CRM tập trung có lịch sử đầy đủ, chống trùng, kiểm soát truy cập và nối với giao dịch.",
+          "left": {
+            "title": "Dữ liệu phân tán",
+            "items": [
+              "Khách nằm trong điện thoại nhân viên",
+              "Mỗi kênh một tệp Excel",
+              "Không biết khách đã mua gì",
+              "Ai có tệp là xem được hết"
+            ]
+          },
+          "right": {
+            "title": "CRM tập trung",
+            "items": [
+              "Khách là tài sản doanh nghiệp",
+              "Chống trùng khi nhập",
+              "Nối với giao dịch, công nợ",
+              "Che dữ liệu, ghi nhật ký truy cập"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ: một khách hàng qua nhiều giai đoạn"
+      },
+      {
+        "type": "p",
+        "text": "Giả sử chị Lan để lại số điện thoại trên trang đích của dự án A trong một chiến dịch quảng cáo. Lead được gắn nguồn và chiến dịch, giao cho nhân viên trực ca và được gọi lại trong thời hạn quy định. Sau hai lần tham quan nhà mẫu, chị chưa quyết định và lead được đóng với lý do “chờ tài chính”. Ba tháng sau, chị gọi tổng đài hỏi về dự án B. Nhờ kiểm tra trùng, tổng đài viên thấy ngay lịch sử tư vấn trước đó và giao lại cho nhân viên cũ. Khi chị đặt cọc, ký hợp đồng và thanh toán theo đợt, toàn bộ giao dịch hiện trên cùng một hồ sơ. Đến lúc bàn giao, bộ phận chăm sóc khách hàng biết chị đã thanh toán đến đợt nào và từng phản ánh gì."
+      },
+      {
+        "type": "p",
+        "text": "Không có CRM tập trung, cùng câu chuyện đó sẽ là ba bản ghi rời rạc ở ba bộ phận, và chị Lan phải kể lại nhu cầu của mình từ đầu mỗi lần liên hệ."
+      },
+      {
+        "type": "h3",
+        "text": "Checklist khi chọn CRM bất động sản"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Có gắn được nguồn, chiến dịch và dự án cho từng lead không?",
+          "Có kiểm tra trùng trước khi tạo lead và khách hàng không?",
+          "Dữ liệu nhạy cảm có được mã hóa, che và ghi nhật ký khi xem không?",
+          "Hồ sơ khách có hiển thị giao dịch, hợp đồng, công nợ và yêu cầu hỗ trợ không?",
+          "Chuyển giao khách giữa nhân viên có giữ nguyên lịch sử không?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Đo hiệu quả bằng CRM"
+      },
+      {
+        "type": "p",
+        "text": "Khi dữ liệu nằm trong một hệ thống, doanh nghiệp đo được những chỉ số mà trước đây chỉ ước lượng: thời gian phản hồi lead, tỷ lệ chuyển đổi theo nguồn và chiến dịch, chi phí trên mỗi lead và mỗi giao dịch, lý do mất phổ biến, tỷ lệ khách cũ mua thêm. Những chỉ số này là đầu vào cho phân bổ ngân sách marketing và đào tạo đội ngũ kinh doanh."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ CRM bất động sản ra sao"
+      },
+      {
+        "type": "p",
+        "text": "CRM của LandCore lưu dữ liệu cá nhân mã hóa AES-GCM kèm giá trị băm để tra trùng; xem dữ liệu đầy đủ cần quyền, xác thực lại, lý do, có hạn mức và nhật ký. Sự đồng ý được ghi theo các mục đích doanh nghiệp khai báo. Chống trùng không làm lộ khách của pháp nhân khác, có màn hình nghi trùng và gộp khách thận trọng. Lead được nhập không trùng, có SLA, máy trạng thái, chuyển đổi thành khách hàng và cơ hội, chuyển giao giữa nhân viên, lý do mất theo danh mục. Hồ sơ khách có giấy tờ tùy thân mã hóa, thẻ khách hàng, hoạt động, danh sách cơ hội, và nối với giao dịch, hợp đồng, công nợ, ticket, cổng khách hàng."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên dùng CRM đa ngành thay cho CRM bất động sản?",
+        "a": "Có thể, nhưng cần tích hợp chặt với bảng hàng, giao dịch, hợp đồng và công nợ. Nếu không, đội ngũ vẫn phải tra cứu nhiều hệ thống để trả lời câu hỏi của một khách hàng."
+      },
+      {
+        "q": "Ai được xem đầy đủ số điện thoại của khách?",
+        "a": "Chỉ người có quyền và nhu cầu công việc, khi xem cần lý do và được ghi nhật ký. Mặc định nên hiển thị dạng che."
+      },
+      {
+        "q": "Làm sao giữ khách khi nhân viên nghỉ việc?",
+        "a": "Khách và toàn bộ lịch sử tương tác nằm trong CRM của doanh nghiệp; khi nhân viên nghỉ, lead và khách được chuyển giao cho người khác mà không mất dữ liệu."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-crm-guide-developers",
+    "title": "Real Estate CRM: A Guide for Developers and Brokerages",
+    "description": "How real estate CRM differs from generic CRM: multichannel leads, customers linked to units and deals, duplicate checks, personal data protection and consent.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Almost every real estate business has a customer list, but few have a real CRM. Customer lists live in salespeople's phones, in spreadsheets compiled after launch events, in the marketing team's inbox. When a salesperson leaves, the customers go too. When a buyer calls the hotline, nobody knows which projects they were advised on, which unit they bought or whether they are behind on payments."
+      },
+      {
+        "type": "p",
+        "text": "This article explains what a real estate CRM needs, how it differs from retail or B2B CRM, and what to watch regarding personal data when implementing one in Vietnam."
+      },
+      {
+        "type": "h2",
+        "text": "How is real estate CRM different?"
+      },
+      {
+        "type": "p",
+        "text": "Generic CRM focuses on the sales funnel: leads, opportunities, quotes, closing. Real estate CRM needs that funnel too, with three important differences."
+      },
+      {
+        "type": "p",
+        "text": "First, long buying cycles and high value. A buyer may research for months, visit the show unit several times and compare several projects before depositing. The long interaction history must be kept in full, independent of any one salesperson."
+      },
+      {
+        "type": "p",
+        "text": "Second, customers are tightly linked to units and transactions. After buying, a customer does not leave the CRM; they become a unit owner, an installment payer, a handover recipient and a warranty requester. The CRM must connect to inventory, contracts, receivables, handover and customer service."
+      },
+      {
+        "type": "p",
+        "text": "Third, customer data is sensitive: ID numbers, permanent addresses, financial information. Protecting personal data is a legal requirement and a matter of reputation."
+      },
+      {
+        "type": "h2",
+        "text": "Core components"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "crm-components",
+          "kind": "tree",
+          "title": "Components of a real estate CRM",
+          "caption": "Real estate CRM does not stop at leads and opportunities; it connects customers to transactions, contracts and after-sales service.",
+          "alt": "Tree diagram of real estate CRM with four branches: leads and sources, customers and records, opportunities and transactions, personal data and consent.",
+          "root": "Real estate CRM",
+          "children": [
+            {
+              "label": "Leads",
+              "children": [
+                "Source, campaign",
+                "Assignment, SLA",
+                "Lost reasons"
+              ]
+            },
+            {
+              "label": "Customers",
+              "children": [
+                "Profile, ID documents",
+                "Tags, segments",
+                "Activities, history"
+              ]
+            },
+            {
+              "label": "Opportunities, deals",
+              "children": [
+                "Sales opportunities",
+                "Holds, deposits, contracts",
+                "After-sales tickets"
+              ]
+            },
+            {
+              "label": "Personal data",
+              "children": [
+                "Encryption, masking",
+                "Consent by purpose",
+                "Access log"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Leads and sources"
+      },
+      {
+        "type": "p",
+        "text": "Leads arrive from many channels: online ads, the website, events, the hotline, agencies and referrals. Each lead should carry its source and campaign from creation, be assigned to a salesperson and have a response deadline. When a lead does not convert, the lost reason should be recorded from a standard list for analysis."
+      },
+      {
+        "type": "h3",
+        "text": "Customers and profiles"
+      },
+      {
+        "type": "p",
+        "text": "When a lead qualifies, it becomes a customer and a sales opportunity. The profile holds contact details, ID documents, segment tags and every activity: calls, meetings and show-unit visits."
+      },
+      {
+        "type": "h3",
+        "text": "Opportunities and transactions"
+      },
+      {
+        "type": "p",
+        "text": "Opportunities link to a project, units of interest and a stage. When the customer holds, deposits or signs, those transactions appear on the profile immediately, along with payment status and after-sales requests."
+      },
+      {
+        "type": "h2",
+        "text": "Personal data protection by design"
+      },
+      {
+        "type": "p",
+        "text": "Decree 13/2023/ND-CP and the Law on Personal Data Protection in force from 2026 place many obligations on businesses that process personal data. For a CRM, apply these design principles:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Encrypt sensitive fields such as phone, email and ID numbers in the database.",
+          "Show masked values by default, for example only the last digits of a phone number; full view requires a specific permission and a reason, and is logged.",
+          "Record consent per purpose, such as advice, payment reminders and promotions, and honour withdrawal.",
+          "Limit bulk exports and log every export."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Preventing duplicate customers"
+      },
+      {
+        "type": "p",
+        "text": "One buyer can arrive through three channels and be entered three times by three salespeople with three spellings. Duplicates distort reports, trigger commission disputes and send buyers repeated messages. The CRM should check for duplicates when a lead or customer is created, based on normalised phone, email and ID. With encrypted data, matching can use hashes instead of decryption. In a group with several legal entities, duplicate checks must not reveal another entity's customers."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "crm-scattered-vs-central",
+          "kind": "compare",
+          "title": "Scattered customer data vs a central CRM",
+          "caption": "A central CRM keeps customers as a company asset rather than an individual's, while controlling access to personal data.",
+          "alt": "Comparison of customer data scattered in phones, spreadsheets and email against a central CRM with full history, duplicate checks, access control and links to transactions.",
+          "left": {
+            "title": "Scattered data",
+            "items": [
+              "Customers live in staff phones",
+              "One spreadsheet per channel",
+              "Unknown what the buyer owns",
+              "Anyone with the file sees all"
+            ]
+          },
+          "right": {
+            "title": "Central CRM",
+            "items": [
+              "Customers are a company asset",
+              "Duplicate check on entry",
+              "Linked to deals, receivables",
+              "Masked data, logged access"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Example: one buyer across many stages"
+      },
+      {
+        "type": "p",
+        "text": "Suppose Ms Lan leaves her number on project A's landing page during an ad campaign. The lead carries its source and campaign, is assigned to the salesperson on shift and is called back within the deadline. After two show-unit visits she is undecided, and the lead is closed with the reason \"waiting on finance\". Three months later she calls the hotline about project B. Thanks to the duplicate check, the agent sees her earlier history and routes her back to the same salesperson. When she deposits, signs and pays in installments, every transaction appears on one profile. At handover, customer service knows which installment she has reached and what she has raised before."
+      },
+      {
+        "type": "p",
+        "text": "Without a central CRM, the same story is three disconnected records in three departments, and Ms Lan has to explain her needs from scratch every time."
+      },
+      {
+        "type": "h3",
+        "text": "Checklist for choosing a real estate CRM"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Can each lead carry a source, campaign and project?",
+          "Does it check duplicates before creating leads and customers?",
+          "Is sensitive data encrypted, masked and logged when viewed?",
+          "Does the profile show transactions, contracts, receivables and support requests?",
+          "Does transferring customers between staff keep the history?"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Measuring with CRM"
+      },
+      {
+        "type": "p",
+        "text": "With data in one system, you can measure what was once guessed: lead response time, conversion by source and campaign, cost per lead and per deal, common lost reasons and repeat-purchase rates. These feed marketing budget allocation and sales training."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports real estate CRM"
+      },
+      {
+        "type": "p",
+        "text": "LandCore's CRM stores personal data encrypted with AES-GCM plus hashes for duplicate lookup; full view requires permission, re-authentication and a reason, with quotas and an audit log. Consent is recorded against purposes the business defines. Duplicate checks never expose another legal entity's customers, with a duplicate review screen and cautious merging. Leads are imported without duplicates, with SLA, a status lifecycle, conversion to customer and opportunity, transfer between staff and lost reasons from a catalogue. Customer profiles hold encrypted ID documents, tags, activities and opportunities, linked to transactions, contracts, receivables, tickets and the customer portal."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can we use a generic CRM instead?",
+        "a": "You can, but it must integrate tightly with inventory, transactions, contracts and receivables. Otherwise staff still need several systems to answer one buyer's question."
+      },
+      {
+        "q": "Who should see a customer's full phone number?",
+        "a": "Only people with the permission and a business need, with a reason recorded and logged. Masked display should be the default."
+      },
+      {
+        "q": "How do we keep customers when a salesperson leaves?",
+        "a": "Customers and their full history live in the company CRM; when someone leaves, their leads and customers are transferred to a colleague without losing data."
+      }
+    ]
+  }
+}

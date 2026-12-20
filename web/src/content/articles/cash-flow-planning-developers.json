@@ -1,0 +1,298 @@
+{
+ "key": "cash-flow-planning-developers",
+ "published": "2026-11-05",
+ "topic": "business-intelligence",
+ "cover": "cashFlow",
+ "modules": [
+  "finance",
+  "investment",
+  "planning"
+ ],
+ "related": [
+  "investment-feasibility-npv-irr",
+  "collection-by-installment",
+  "project-budget-control"
+ ],
+ "vi": {
+  "slug": "lap-ke-hoach-dong-tien-chu-dau-tu",
+  "title": "Lập kế hoạch dòng tiền cho chủ đầu tư bất động sản",
+  "description": "Dòng tiền quyết định sức sống của dự án bất động sản. Cách lập kế hoạch dòng tiền theo tháng từ lịch thu, chi phí xây dựng và vốn vay, kèm cảnh báo thiếu hụt.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Nhiều dự án bất động sản có lãi trên giấy nhưng vẫn gặp khó khăn nghiêm trọng vì dòng tiền: tiền thu từ khách chưa về khi phải thanh toán nhà thầu, khoản vay đến hạn trước khi mở bán, hoặc chi phí pháp lý phát sinh đúng lúc doanh số chậm lại. Lợi nhuận là chỉ số của cả vòng đời dự án; dòng tiền là chỉ số của từng tháng – và doanh nghiệp phải sống qua từng tháng."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này trình bày cách chủ đầu tư lập kế hoạch dòng tiền theo tháng cho từng dự án và cho cả pháp nhân, những nguồn dữ liệu cần kết nối và cách dùng kế hoạch để ra quyết định."
+   },
+   {
+    "type": "h2",
+    "text": "Ba tầng của kế hoạch dòng tiền"
+   },
+   {
+    "type": "h3",
+    "text": "Tầng dự án: dòng tiền theo vòng đời"
+   },
+   {
+    "type": "p",
+    "text": "Ở giai đoạn đầu tư, dòng tiền dự án được dựng trong phương án đầu tư: chi phí đất, xây dựng, bán hàng, tài chính và doanh thu theo kịch bản. Đây là cơ sở tính NPV, IRR và vốn đỉnh. Khi dự án đi vào triển khai, kế hoạch này cần được cập nhật bằng số thực tế thay vì để nguyên giả định ban đầu."
+   },
+   {
+    "type": "h3",
+    "text": "Tầng vận hành: 13 tuần hoặc 6 tháng tới"
+   },
+   {
+    "type": "p",
+    "text": "Ban tài chính cần một kế hoạch ngắn hạn chi tiết: tiền thu dự kiến theo lịch thanh toán của từng hợp đồng đã ký, tiền chi theo hợp đồng nhà thầu và đề nghị thanh toán đã duyệt, trả nợ vay theo lịch. Đây là công cụ quyết định hằng tuần: có đủ tiền chi đợt này không, có cần giải ngân thêm không."
+   },
+   {
+    "type": "h3",
+    "text": "Tầng pháp nhân và tập đoàn"
+   },
+   {
+    "type": "p",
+    "text": "Tổng hợp dòng tiền của các dự án trong cùng pháp nhân, cộng chi phí chung, để thấy vị thế tiền của từng pháp nhân và cả tập đoàn. Lưu ý: tiền của pháp nhân này không tự động dùng được cho pháp nhân khác; điều chuyển nội bộ cần có cơ sở pháp lý và chứng từ."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "cash-stack",
+     "kind": "stack",
+     "title": "Các nguồn dữ liệu của kế hoạch dòng tiền ngắn hạn",
+     "caption": "Kế hoạch đáng tin khi mỗi dòng có nguồn dữ liệu thật: lịch thanh toán, hợp đồng nhà thầu, khoản vay và chi phí đã duyệt.",
+     "alt": "Sơ đồ các tầng dữ liệu của kế hoạch dòng tiền ngắn hạn: tiền thu theo lịch thanh toán hợp đồng, tiền chi theo hợp đồng nhà thầu và đề nghị thanh toán, trả nợ vay theo lịch, chi phí chung đã duyệt.",
+     "layers": [
+      {
+       "label": "Tiền thu",
+       "detail": "Lịch thanh toán của hợp đồng đã ký"
+      },
+      {
+       "label": "Tiền chi dự án",
+       "detail": "Hợp đồng nhà thầu, đề nghị thanh toán"
+      },
+      {
+       "label": "Tài chính",
+       "detail": "Giải ngân, trả gốc và lãi vay"
+      },
+      {
+       "label": "Chi phí chung",
+       "detail": "Lương, văn phòng, marketing đã duyệt"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Dự báo tiền thu: đừng dùng con số 100%"
+   },
+   {
+    "type": "p",
+    "text": "Lịch thanh toán của hợp đồng cho biết khách phải trả bao nhiêu, khi nào. Nhưng thực tế luôn có một phần khách trả chậm, một phần hủy. Kế hoạch dòng tiền thận trọng nên áp tỷ lệ thu đúng hạn dựa trên lịch sử – ví dụ 85% thu đúng hạn, 10% chậm một tháng, 5% chậm hơn – thay vì giả định mọi khách trả đúng hạn."
+   },
+   {
+    "type": "p",
+    "text": "Ngoài ra, cần tính tới trần thu tiền theo Luật Kinh doanh bất động sản 2023: với nhà ở hình thành trong tương lai, lần thu đầu tiên không quá 30% giá trị hợp đồng kể cả tiền đặt cọc; tổng số tiền thu trước khi bàn giao không quá 70% giá trị hợp đồng (50% nếu bên bán là doanh nghiệp có vốn đầu tư nước ngoài); và không quá 95% trước khi bên mua được cấp giấy chứng nhận. Các trần này làm phần lớn dòng thu dồn về giai đoạn bàn giao và cấp giấy, ảnh hưởng trực tiếp tới nhu cầu vốn giai đoạn xây dựng."
+   },
+   {
+    "type": "h2",
+    "text": "Dự báo tiền chi: bám theo cam kết"
+   },
+   {
+    "type": "p",
+    "text": "Tiền chi đáng tin nhất là những khoản đã cam kết: hợp đồng nhà thầu có tiến độ thanh toán, đơn mua hàng đã duyệt, lịch trả nợ vay. Những khoản chưa cam kết – hạng mục chưa ký thầu, chi phí marketing dự kiến – nên được ghi riêng để thấy mức độ chắc chắn của kế hoạch."
+   },
+   {
+    "type": "h2",
+    "text": "Cảnh báo thiếu hụt và kịch bản"
+   },
+   {
+    "type": "p",
+    "text": "Kế hoạch dòng tiền có giá trị khi chỉ ra sớm tháng nào số dư dự kiến xuống dưới mức an toàn. Mức an toàn thường là tổng chi bắt buộc của một đến hai tháng. Khi có cảnh báo, ban điều hành có thời gian chọn phương án: đẩy mạnh thu hồi công nợ, điều chỉnh tiến độ chi, giải ngân thêm hoặc đàm phán lại lịch thanh toán với nhà thầu."
+   },
+   {
+    "type": "p",
+    "text": "Nên chạy ít nhất hai kịch bản: cơ sở và chậm bán. Kịch bản chậm bán giảm tốc độ bán mới và tăng tỷ lệ thu chậm; nếu kịch bản này cho thấy thiếu hụt lớn trong sáu tháng tới, cần chuẩn bị nguồn vốn dự phòng ngay bây giờ chứ không đợi đến khi thiếu hụt xảy ra."
+   },
+   {
+    "type": "h2",
+    "text": "So sánh thực tế với kế hoạch"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi tháng, so sánh thu chi thực tế với kế hoạch đã duyệt, giải thích chênh lệch lớn và cập nhật dự báo cho các tháng sau. Kế hoạch đã duyệt nên được giữ nguyên làm mốc so sánh; dự báo cập nhật là một phiên bản mới, không ghi đè. Nhờ vậy ban điều hành thấy được cả độ lệch so với cam kết ban đầu lẫn xu hướng mới nhất."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ kế hoạch dòng tiền ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Dự báo dòng tiền từ lịch thanh toán của hợp đồng, đề nghị thanh toán và dữ liệu quỹ, ngân hàng theo pháp nhân.",
+     "Phân tích đầu tư dựng dòng tiền theo kịch bản, tính vốn đỉnh, NPV, IRR; lịch dòng tiền nhập được từ Excel.",
+     "Kế hoạch và chỉ tiêu có phiên bản, duyệt bốn mắt, hiển thị “so với kế hoạch” trên báo cáo.",
+     "Trần thu tiền cấu hình theo quy tắc có căn cứ; tác tử AI tài chính chỉ đọc dữ liệu dòng tiền để trả lời câu hỏi."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Nên lập kế hoạch dòng tiền theo tháng hay theo tuần?",
+    "a": "Kế hoạch vòng đời dự án theo tháng hoặc quý; kế hoạch vận hành ngắn hạn nên chi tiết theo tuần cho 13 tuần tới để quyết định chi trả."
+   },
+   {
+    "q": "Có nên giả định khách trả đúng hạn 100%?",
+    "a": "Không. Nên áp tỷ lệ thu đúng hạn và tỷ lệ hủy dựa trên lịch sử của dự án hoặc dự án tương tự."
+   },
+   {
+    "q": "Trần thu tiền ảnh hưởng gì tới dòng tiền?",
+    "a": "Trần thu theo Luật Kinh doanh bất động sản 2023 giới hạn số tiền thu trước bàn giao và trước khi cấp giấy, khiến dòng thu dồn về cuối dự án và làm tăng nhu cầu vốn giai đoạn xây dựng."
+   }
+  ]
+ },
+ "en": {
+  "slug": "cash-flow-planning-real-estate-developers",
+  "title": "Cash-flow planning for real estate developers",
+  "description": "Cash decides whether a real estate project survives. How to build a monthly cash plan from collection schedules, construction costs and loans, with alerts.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Many real estate projects are profitable on paper yet struggle badly with cash: customer money has not arrived when contractors must be paid, a loan falls due before launch, or legal costs land just as sales slow. Profit measures the whole project life; cash measures each month – and a company must survive each month."
+   },
+   {
+    "type": "p",
+    "text": "This article shows how developers plan cash monthly per project and per legal entity, which data sources to connect and how to use the plan for decisions."
+   },
+   {
+    "type": "h2",
+    "text": "Three layers of cash planning"
+   },
+   {
+    "type": "h3",
+    "text": "Project layer: lifetime cash flow"
+   },
+   {
+    "type": "p",
+    "text": "At investment stage, project cash flow is built in the investment case: land, construction, sales, finance costs and revenue by scenario. This underpins NPV, IRR and peak capital. Once the project is under way, the plan must be updated with actuals instead of keeping the original assumptions."
+   },
+   {
+    "type": "h3",
+    "text": "Operating layer: the next 13 weeks or 6 months"
+   },
+   {
+    "type": "p",
+    "text": "Finance needs a detailed short-term plan: expected inflows from each signed contract’s payment schedule, outflows from contractor contracts and approved payment requests, loan repayments. This is the weekly decision tool: can we pay this round, do we need another drawdown?"
+   },
+   {
+    "type": "h3",
+    "text": "Entity and group layer"
+   },
+   {
+    "type": "p",
+    "text": "Aggregate projects within each legal entity, plus overheads, to see each entity’s and the group’s cash position. Note that one entity’s cash is not automatically available to another; intra-group transfers need a legal basis and documents."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "cash-stack",
+     "kind": "stack",
+     "title": "Data sources for a short-term cash plan",
+     "caption": "The plan is credible when every line has real data behind it: payment schedules, contractor contracts, loans and approved overheads.",
+     "alt": "Layers of data in a short-term cash plan: inflows from contract payment schedules, project outflows from contractor contracts and payment requests, loan drawdowns and repayments, approved overheads.",
+     "layers": [
+      {
+       "label": "Inflows",
+       "detail": "Signed contracts’ payment schedules"
+      },
+      {
+       "label": "Project outflows",
+       "detail": "Contractor contracts, payment requests"
+      },
+      {
+       "label": "Financing",
+       "detail": "Drawdowns, principal and interest"
+      },
+      {
+       "label": "Overheads",
+       "detail": "Approved payroll, office, marketing"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Forecasting inflows: don’t assume 100%"
+   },
+   {
+    "type": "p",
+    "text": "Payment schedules say what customers owe and when. In reality some pay late and some cancel. A prudent plan applies on-time rates from history – say 85% on time, 10% one month late, 5% later – rather than assuming everyone pays on time."
+   },
+   {
+    "type": "p",
+    "text": "Also account for the collection caps in the 2023 Law on Real Estate Business: for off-plan housing, the first payment may not exceed 30% of the contract value including the deposit; total collections before handover may not exceed 70% (50% if the seller is foreign-invested); and no more than 95% before the buyer receives the certificate. These caps push much of the inflow toward handover and certification, directly raising funding needs during construction."
+   },
+   {
+    "type": "h2",
+    "text": "Forecasting outflows: follow commitments"
+   },
+   {
+    "type": "p",
+    "text": "The most reliable outflows are committed ones: contractor contracts with payment milestones, approved purchase orders, loan schedules. Uncommitted items – packages not yet tendered, planned marketing – should be shown separately to reveal how firm the plan is."
+   },
+   {
+    "type": "h2",
+    "text": "Shortfall alerts and scenarios"
+   },
+   {
+    "type": "p",
+    "text": "A cash plan earns its keep by flagging early which month the projected balance drops below the safety level – often one to two months of mandatory spending. With warning, management can choose: push collections, re-phase spending, draw more debt or renegotiate contractor payments."
+   },
+   {
+    "type": "p",
+    "text": "Run at least two scenarios: base and slow sales. The slow case cuts new sales and raises late payments; if it shows a large gap within six months, arrange contingency funding now, not when the gap arrives."
+   },
+   {
+    "type": "h2",
+    "text": "Actual versus plan"
+   },
+   {
+    "type": "p",
+    "text": "Each month compare actual inflows and outflows with the approved plan, explain big variances and update the forecast. Keep the approved plan as the baseline; the updated forecast is a new version, not an overwrite. Management then sees both the deviation from the original commitment and the latest trend."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports cash planning"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Cash-flow forecasts from contract payment schedules, payment requests and cash and bank data by legal entity.",
+     "Investment analysis builds scenario cash flows and computes peak capital, NPV and IRR; schedules import from Excel.",
+     "Plans and targets are versioned with four-eyes approval and shown as “vs plan” in reports.",
+     "Collection caps are configured as rules with a basis; the finance AI agent only reads cash-flow data to answer questions."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Should cash be planned monthly or weekly?",
+    "a": "Project lifetime plans monthly or quarterly; the short-term operating plan weekly for the next 13 weeks to decide payments."
+   },
+   {
+    "q": "Should we assume customers pay 100% on time?",
+    "a": "No. Apply on-time and cancellation rates from the project’s or similar projects’ history."
+   },
+   {
+    "q": "How do collection caps affect cash flow?",
+    "a": "The caps in the 2023 Law on Real Estate Business limit collections before handover and before certification, pushing inflows late and raising construction-stage funding needs."
+   }
+  ]
+ }
+}

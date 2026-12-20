@@ -1,0 +1,312 @@
+{
+ "key": "business-rules-configuration",
+ "published": "2026-10-28",
+ "topic": "real-estate-technology",
+ "cover": "rules",
+ "modules": [
+  "administration",
+  "sales",
+  "finance"
+ ],
+ "related": [
+  "approval-workflow-design",
+  "payment-schedule-design",
+  "sales-gate-legal-readiness"
+ ],
+ "vi": {
+  "slug": "cau-hinh-quy-tac-nghiep-vu-bat-dong-san",
+  "title": "Quy tắc nghiệp vụ bất động sản: cấu hình, đừng code cứng",
+  "description": "Tỷ lệ cọc, trần thu tiền, thời hạn giữ chỗ, mức phạt chậm trả nên là quy tắc cấu hình có người duyệt và ngày hiệu lực, không phải con số nằm trong mã nguồn.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Mỗi doanh nghiệp bất động sản vận hành theo một tập quy tắc: thời hạn giữ chỗ bao nhiêu giờ, tỷ lệ đặt cọc tối đa bao nhiêu phần trăm, ai được duyệt chiết khấu trên một ngưỡng, phạt chậm thanh toán theo công thức nào, khi nào được mở bán một phân khu. Những quy tắc này thay đổi theo luật, theo dự án và theo chiến lược kinh doanh."
+   },
+   {
+    "type": "p",
+    "text": "Khi các con số này nằm cứng trong mã nguồn hoặc trong công thức Excel của từng người, mỗi lần thay đổi đều phải nhờ lập trình viên hoặc đi sửa từng file – và không ai biết chắc quy tắc nào đang áp dụng cho giao dịch nào. Bài viết này giải thích vì sao quy tắc nghiệp vụ nên được cấu hình, có người duyệt và có ngày hiệu lực, cùng cách tổ chức chúng trong doanh nghiệp."
+   },
+   {
+    "type": "h2",
+    "text": "Quy tắc nghiệp vụ là gì"
+   },
+   {
+    "type": "p",
+    "text": "Quy tắc nghiệp vụ là những tham số và điều kiện quyết định hệ thống cho phép hay chặn một thao tác, và tính toán ra sao. Có thể chia thành vài nhóm:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Bán hàng: thời hạn giữ chỗ, số giữ chỗ tối đa cho một khách, điều kiện mở bán (sàn pháp lý).",
+     "Thu tiền: tỷ lệ đặt cọc, trần thu theo giai đoạn, cách phân bổ tiền vào các đợt.",
+     "Công nợ: mức phạt chậm trả, số ngày ân hạn, lịch nhắc nợ.",
+     "Phê duyệt: ngưỡng giá trị cần cấp duyệt cao hơn, số người duyệt.",
+     "Hoa hồng: công thức tính, thời điểm ghi nhận, điều kiện thu hồi."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Nguyên tắc 1: quy tắc có phiên bản và ngày hiệu lực"
+   },
+   {
+    "type": "p",
+    "text": "Một quy tắc không chỉ có giá trị, mà còn có ngày bắt đầu áp dụng và căn cứ ban hành. Khi luật thay đổi, doanh nghiệp tạo phiên bản mới có hiệu lực từ ngày luật có hiệu lực; giao dịch trước ngày đó vẫn được đánh giá theo phiên bản cũ. Nhờ vậy, khi kiểm toán hay giải quyết tranh chấp, doanh nghiệp trả lời được: “Tại thời điểm ký hợp đồng này, quy tắc áp dụng là gì, do ai duyệt, căn cứ văn bản nào.”"
+   },
+   {
+    "type": "p",
+    "text": "Ví dụ: Luật Kinh doanh bất động sản 2023 có hiệu lực từ 01/08/2024 quy định chủ đầu tư chỉ được thu tiền đặt cọc không quá 5% giá bán khi nhà ở hình thành trong tương lai đã đủ điều kiện đưa vào kinh doanh. Quy tắc trần cọc cấu hình trong hệ thống nên ghi rõ căn cứ này và ngày hiệu lực."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "rule-lifecycle",
+     "kind": "flow",
+     "title": "Vòng đời của một quy tắc nghiệp vụ",
+     "caption": "Quy tắc đi từ bản nháp qua duyệt tới hiệu lực; phiên bản cũ được giữ lại để đánh giá giao dịch đã phát sinh.",
+     "alt": "Sơ đồ năm bước vòng đời quy tắc nghiệp vụ: lập bản nháp kèm căn cứ, người thứ hai duyệt, có hiệu lực từ ngày định trước, áp dụng cho giao dịch mới, phiên bản cũ được lưu để tra cứu.",
+     "steps": [
+      {
+       "label": "Lập bản nháp",
+       "detail": "Giá trị, căn cứ, ngày hiệu lực"
+      },
+      {
+       "label": "Người thứ hai duyệt",
+       "detail": "Không tự duyệt"
+      },
+      {
+       "label": "Có hiệu lực",
+       "detail": "Từ ngày đã định"
+      },
+      {
+       "label": "Áp dụng giao dịch mới",
+       "detail": "Kiểm tra tự động"
+      },
+      {
+       "label": "Lưu phiên bản cũ",
+       "detail": "Tra cứu, kiểm toán"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Nguyên tắc 2: lập và duyệt bởi hai người khác nhau"
+   },
+   {
+    "type": "p",
+    "text": "Thay đổi quy tắc có tác động lớn: hạ thời hạn giữ chỗ có thể làm mất khách; nâng ngưỡng chiết khấu có thể làm giảm doanh thu. Vì vậy, người lập quy tắc và người duyệt nên là hai người khác nhau, và mọi thay đổi được ghi nhật ký. Đây là cùng nguyên tắc bốn mắt áp dụng cho phiếu thu hay bảng giá."
+   },
+   {
+    "type": "h2",
+    "text": "Nguyên tắc 3: thiếu quy tắc thì chặn, không đoán"
+   },
+   {
+    "type": "p",
+    "text": "Một lỗi phổ biến của phần mềm là khi chưa có quy tắc, hệ thống dùng một giá trị mặc định “hợp lý”. Với bất động sản, mặc định sai có thể dẫn tới thu tiền vượt trần hoặc mở bán khi chưa đủ điều kiện. Cách an toàn hơn: nếu quy tắc bắt buộc chưa được cấu hình cho dự án hoặc pháp nhân, hệ thống chặn thao tác và báo rõ quy tắc nào còn thiếu. Người dùng sẽ khó chịu một lần ở giai đoạn thiết lập, nhưng doanh nghiệp tránh được sai sót kéo dài."
+   },
+   {
+    "type": "h2",
+    "text": "Nguyên tắc 4: quy tắc theo phạm vi"
+   },
+   {
+    "type": "p",
+    "text": "Không phải dự án nào cũng chung quy tắc. Một tập đoàn có thể có quy tắc chung cho toàn hệ thống, quy tắc riêng cho từng pháp nhân và quy tắc riêng cho một dự án đặc thù. Hệ thống cần xác định thứ tự ưu tiên rõ ràng: quy tắc ở phạm vi hẹp hơn ghi đè phạm vi rộng hơn, và người dùng xem được quy tắc nào đang thực sự áp dụng cho giao dịch trước mặt."
+   },
+   {
+    "type": "h2",
+    "text": "Tổ chức quản lý quy tắc trong doanh nghiệp"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Chỉ định chủ sở hữu cho từng nhóm quy tắc: kinh doanh, tài chính, pháp chế.",
+     "Lập danh mục quy tắc kèm căn cứ, để khi luật thay đổi biết ngay những quy tắc nào cần xem lại.",
+     "Rà soát định kỳ mỗi năm và mỗi khi có văn bản pháp luật mới liên quan.",
+     "Thông báo thay đổi cho người dùng trước ngày hiệu lực, kèm giải thích ngắn."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Một thực tế cần lưu ý: quy tắc cấu hình được không có nghĩa là ai cũng nên được sửa. Quyền lập và duyệt quy tắc nên giới hạn ở một số ít người, và người dùng nghiệp vụ hằng ngày chỉ cần xem được quy tắc đang áp dụng. Khi có đề xuất thay đổi, hãy yêu cầu người đề xuất ghi rõ lý do và tác động dự kiến – ví dụ số giao dịch đang giữ chỗ sẽ bị ảnh hưởng – để người duyệt có đủ thông tin."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore quản lý quy tắc nghiệp vụ ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Quy tắc nghiệp vụ được lập dạng bản nháp, người thứ hai duyệt, có căn cứ và ngày hiệu lực; các phiên bản cũ được giữ lại.",
+     "Thiếu quy tắc bắt buộc thì hệ thống chặn thao tác và báo rõ quy tắc chưa cấu hình, không tự giả định giá trị.",
+     "Công thức tính có phiên bản, duyệt bốn mắt, lưu ảnh chụp kết quả và cho phép chạy thử trước khi áp dụng.",
+     "Quy trình phê duyệt có phiên bản, hỗ trợ ngưỡng giá trị, một người hoặc tất cả cùng duyệt."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Vì sao không nên để quy tắc trong mã nguồn?",
+    "a": "Vì mỗi lần thay đổi phải nhờ lập trình viên, khó biết quy tắc nào áp dụng cho giao dịch nào và không có dấu vết ai duyệt thay đổi."
+   },
+   {
+    "q": "Khi luật thay đổi, giao dịch cũ có bị ảnh hưởng không?",
+    "a": "Nếu quy tắc có ngày hiệu lực, giao dịch trước ngày đó vẫn được đánh giá theo phiên bản cũ; phiên bản mới chỉ áp dụng từ ngày hiệu lực."
+   },
+   {
+    "q": "Có nên dùng giá trị mặc định khi chưa cấu hình quy tắc?",
+    "a": "Không nên với quy tắc quan trọng như trần thu tiền hay điều kiện mở bán. Hệ thống nên chặn và báo rõ quy tắc còn thiếu."
+   }
+  ]
+ },
+ "en": {
+  "slug": "business-rules-configuration-real-estate",
+  "title": "Real estate business rules: configure, don’t hard-code",
+  "description": "Deposit rates, collection caps, hold periods and late penalties should be configured rules with an approver and effective date, not numbers buried in code.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Every real estate company runs on a set of rules: how many hours a hold lasts, the maximum deposit percentage, who may approve a discount above a threshold, how late-payment penalties are calculated, when a subdivision may be released for sale. These rules change with the law, the project and the sales strategy."
+   },
+   {
+    "type": "p",
+    "text": "When those numbers live in source code or in each person’s Excel formulas, every change needs a developer or a hunt through files – and nobody is sure which rule applied to which transaction. This article explains why business rules should be configured, approved and dated, and how to organise them."
+   },
+   {
+    "type": "h2",
+    "text": "What business rules are"
+   },
+   {
+    "type": "p",
+    "text": "Business rules are the parameters and conditions that decide whether the system allows or blocks an action, and how it calculates. Typical groups:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Sales: hold duration, maximum holds per customer, release conditions (the legal gate).",
+     "Collections: deposit rate, caps per stage, how money is allocated to instalments.",
+     "Receivables: late penalties, grace days, reminder schedule.",
+     "Approvals: value thresholds for higher approval levels, number of approvers.",
+     "Commissions: formula, recognition point, clawback conditions."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Principle 1: rules are versioned with effective dates"
+   },
+   {
+    "type": "p",
+    "text": "A rule has a value, a start date and a legal or internal basis. When the law changes, create a new version effective from that date; earlier transactions are still evaluated under the old version. In an audit or dispute you can answer: “When this contract was signed, which rule applied, who approved it, on what basis?”"
+   },
+   {
+    "type": "p",
+    "text": "Example: the 2023 Law on Real Estate Business, effective 1 August 2024, lets developers take a deposit of no more than 5% of the price only once off-plan housing is eligible for sale. The configured deposit cap should cite that basis and date."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "rule-lifecycle",
+     "kind": "flow",
+     "title": "The lifecycle of a business rule",
+     "caption": "A rule moves from draft through approval to effect; old versions are kept to evaluate existing transactions.",
+     "alt": "Five-step business rule lifecycle: draft with a basis, approval by a second person, effective from a set date, applied to new transactions, old versions stored for lookup.",
+     "steps": [
+      {
+       "label": "Draft",
+       "detail": "Value, basis, effective date"
+      },
+      {
+       "label": "Second-person approval",
+       "detail": "No self-approval"
+      },
+      {
+       "label": "Takes effect",
+       "detail": "From the set date"
+      },
+      {
+       "label": "Applies to new deals",
+       "detail": "Checked automatically"
+      },
+      {
+       "label": "Old version kept",
+       "detail": "Lookup, audit"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Principle 2: drafted and approved by different people"
+   },
+   {
+    "type": "p",
+    "text": "Rule changes have big effects: a shorter hold may lose customers; a higher discount threshold may cut revenue. The drafter and approver should differ and every change should be logged – the same four-eyes principle used for receipts and price lists."
+   },
+   {
+    "type": "h2",
+    "text": "Principle 3: missing rule means block, not guess"
+   },
+   {
+    "type": "p",
+    "text": "A common software flaw is using a “reasonable” default when no rule exists. In real estate a wrong default can mean collecting above the cap or selling before eligibility. Safer: if a mandatory rule is not configured for the project or entity, block the action and say which rule is missing. Users are annoyed once during setup; the company avoids lasting errors."
+   },
+   {
+    "type": "h2",
+    "text": "Principle 4: rules by scope"
+   },
+   {
+    "type": "p",
+    "text": "Not every project shares rules. A group may have system-wide rules, rules per legal entity and rules for a special project. Precedence must be clear – narrower scope overrides broader – and users must see which rule actually applies to the transaction in front of them."
+   },
+   {
+    "type": "h2",
+    "text": "Managing rules in the company"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Assign an owner to each rule group: sales, finance, legal.",
+     "Keep a rule catalogue with its basis, so a legal change immediately shows which rules to review.",
+     "Review yearly and whenever relevant legislation is issued.",
+     "Announce changes to users before the effective date with a short explanation."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Configurable does not mean everyone should edit. Rights to draft and approve rules should sit with a few people; everyday users only need to see which rule applies. When a change is proposed, ask the proposer to state the reason and expected impact – for example how many active holds are affected – so the approver has enough to decide."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore manages business rules"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Business rules are drafted, approved by a second person, and carry a basis and effective date; old versions are kept.",
+     "When a mandatory rule is missing, the system blocks the action and names the unconfigured rule instead of assuming a value.",
+     "Formulas are versioned, four-eyes approved, snapshotted and can be simulated before use.",
+     "Approval workflows are versioned, with value thresholds and any-one or all approvers."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Why not keep rules in source code?",
+    "a": "Every change needs a developer, nobody can tell which rule applied to which transaction, and there is no record of who approved the change."
+   },
+   {
+    "q": "When the law changes, are old transactions affected?",
+    "a": "With effective-dated rules, earlier transactions are still evaluated under the old version; the new one applies from its effective date."
+   },
+   {
+    "q": "Should defaults be used when a rule is not configured?",
+    "a": "Not for important rules such as collection caps or release conditions. The system should block and name the missing rule."
+   }
+  ]
+ }
+}

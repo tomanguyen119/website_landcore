@@ -1,0 +1,376 @@
+{
+ "key": "ai-sales-insights",
+ "published": "2026-10-19",
+ "topic": "ai-in-real-estate",
+ "cover": "dashSales",
+ "modules": [
+  "sales",
+  "crm",
+  "analytics"
+ ],
+ "related": [
+  "ai-business-assistant-real-estate",
+  "sales-dashboard-metrics",
+  "lead-management-sla"
+ ],
+ "vi": {
+  "slug": "ai-phan-tich-kinh-doanh-bat-dong-san",
+  "title": "AI phân tích kinh doanh BĐS: từ dữ liệu giao dịch đến gợi ý",
+  "description": "AI giúp đội kinh doanh bất động sản đọc nhanh phễu bán hàng, đại lý, lead và quỹ hàng để tìm điểm nghẽn. Những câu hỏi nên hỏi AI và giới hạn cần giữ.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Mỗi tuần, giám đốc kinh doanh của một dự án bất động sản phải trả lời cùng một chuỗi câu hỏi: vì sao tuần này đặt cọc giảm, đại lý nào đang chậm lại, nhóm căn nào đứng yên, lead từ chiến dịch nào không chuyển đổi. Dữ liệu để trả lời đã có – trong bảng hàng, giao dịch, lead, báo cáo đại lý – nhưng ghép chúng lại thành một câu chuyện thường mất nửa ngày làm việc của một chuyên viên phân tích."
+   },
+   {
+    "type": "p",
+    "text": "AI có thể rút ngắn đáng kể khâu này: đọc dữ liệu giao dịch, so sánh các kỳ, chỉ ra điểm bất thường và đề xuất nơi cần nhìn kỹ hơn. Nhưng AI không biết bối cảnh thị trường mà đội kinh doanh biết, và không nên quyết định giá hay chính sách. Bài viết này trình bày cách dùng AI cho phân tích kinh doanh bất động sản một cách hữu ích và an toàn."
+   },
+   {
+    "type": "h2",
+    "text": "AI phân tích kinh doanh khác dashboard ở đâu"
+   },
+   {
+    "type": "p",
+    "text": "Dashboard trả lời những câu hỏi đã biết trước: doanh số theo tuần, phễu theo giai đoạn. AI hữu ích với những câu hỏi phát sinh, kết hợp nhiều chiều dữ liệu mà không ai dựng sẵn biểu đồ:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "“Những giao dịch đặt cọc quá 30 ngày chưa ký hợp đồng tập trung ở đại lý nào, loại căn nào?”",
+     "“So với tháng trước, tỷ lệ chuyển đổi giữ chỗ sang đặt cọc thay đổi ra sao ở từng phân khu?”",
+     "“Lead từ chiến dịch nào có tỷ lệ chuyển thành cơ hội thấp nhất, và lý do mất lead phổ biến là gì?”",
+     "“Tóm tắt năm điểm đáng chú ý trong tình hình bán hàng tuần này để tôi chuẩn bị họp.”"
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Quy trình làm việc với AI"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "insight-loop",
+     "kind": "flow",
+     "title": "Vòng phân tích kinh doanh có AI hỗ trợ",
+     "caption": "AI đọc dữ liệu và gợi ý điểm cần xem; con người kiểm tra trên báo cáo gốc, hiểu bối cảnh và quyết định hành động.",
+     "alt": "Sơ đồ năm bước phân tích kinh doanh có AI hỗ trợ: đặt câu hỏi, AI đọc dữ liệu trong phạm vi quyền, AI gợi ý điểm bất thường kèm nguồn, con người kiểm tra trên báo cáo gốc và quyết định hành động.",
+     "highlight": 4,
+     "steps": [
+      {
+       "label": "Đặt câu hỏi",
+       "detail": "Phạm vi dự án, kỳ, kênh"
+      },
+      {
+       "label": "AI đọc dữ liệu",
+       "detail": "Công cụ chỉ đọc, theo quyền"
+      },
+      {
+       "label": "AI gợi ý",
+       "detail": "Điểm bất thường, kèm nguồn"
+      },
+      {
+       "label": "Kiểm tra",
+       "detail": "Mở báo cáo gốc, đối chiếu"
+      },
+      {
+       "label": "Con người quyết định",
+       "detail": "Giá, chính sách, phân bổ"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Bước kiểm tra là bắt buộc. Một gợi ý như “đại lý X có tỷ lệ hủy cao bất thường” cần được xác nhận trên danh sách giao dịch thật trước khi đem ra cuộc họp với đại lý. Có thể tỷ lệ cao vì số giao dịch quá ít, hoặc vì một vài giao dịch hủy do lý do khách quan."
+   },
+   {
+    "type": "h2",
+    "text": "Năm nhóm câu hỏi đem lại giá trị nhất"
+   },
+   {
+    "type": "h3",
+    "text": "Phễu và điểm nghẽn"
+   },
+   {
+    "type": "p",
+    "text": "AI so sánh tỷ lệ chuyển đổi giữa các bước, các kỳ và các kênh, chỉ ra bước có mức giảm lớn nhất. Giá trị ở đây là tốc độ: thay vì dựng pivot trong Excel, người dùng hỏi và nhận danh sách giao dịch liên quan."
+   },
+   {
+    "type": "h3",
+    "text": "Quỹ hàng đứng yên"
+   },
+   {
+    "type": "p",
+    "text": "AI liệt kê nhóm căn lâu chưa có giữ chỗ theo tầng, hướng, diện tích, loại sản phẩm. Quyết định có điều chỉnh giá hay không vẫn thuộc về ban kinh doanh, dựa trên phân tích độ nhạy và chiến lược của dự án."
+   },
+   {
+    "type": "h3",
+    "text": "Hiệu quả đại lý"
+   },
+   {
+    "type": "p",
+    "text": "AI tổng hợp doanh số, chuyển đổi, hủy và hoa hồng theo đại lý, giúp chuẩn bị buổi làm việc với từng đại lý nhanh hơn."
+   },
+   {
+    "type": "h3",
+    "text": "Lead và chiến dịch"
+   },
+   {
+    "type": "p",
+    "text": "AI đọc nguồn lead, chi phí trên mỗi lead theo chiến dịch và lý do mất lead, gợi ý chiến dịch nên xem lại."
+   },
+   {
+    "type": "h3",
+    "text": "Việc cần làm hôm nay"
+   },
+   {
+    "type": "p",
+    "text": "Danh sách giữ chỗ sắp hết hạn, lead quá thời hạn xử lý, khách đặt cọc lâu chưa ký – sắp xếp theo mức ưu tiên để nhân viên bắt đầu ngày làm việc."
+   },
+   {
+    "type": "h2",
+    "text": "Những giới hạn cần giữ"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "AI không thay đổi giá, chính sách, giỏ hàng của đại lý hay trạng thái căn.",
+     "AI không đánh giá cá nhân nhân viên; số liệu hiệu suất cần được trưởng bộ phận diễn giải trong bối cảnh.",
+     "AI chỉ thấy dữ liệu trong phạm vi quyền của người hỏi: trưởng nhóm không hỏi được dữ liệu của nhóm khác nếu không có quyền.",
+     "Bảng hàng mà AI đọc cho tác tử kinh doanh không cần kèm giá nếu vai trò người hỏi không cần – nguyên tắc tối thiểu hóa dữ liệu."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Chuẩn bị dữ liệu trước khi hỏi AI"
+   },
+   {
+    "type": "p",
+    "text": "AI chỉ phân tích tốt khi dữ liệu nền đủ và nhất quán. Trước khi bật AI cho đội kinh doanh, nên rà soát ba điểm. Thứ nhất, mọi giao dịch hủy và lead bị mất phải có lý do chọn từ danh mục, không phải ô ghi chú tự do – nếu không, câu hỏi “vì sao mất khách” sẽ không có câu trả lời đáng tin. Thứ hai, trạng thái căn và giao dịch phải được cập nhật ngay trên hệ thống, không dồn cuối tuần; AI đọc dữ liệu chậm một tuần sẽ đưa ra gợi ý chậm một tuần. Thứ ba, đại lý, chiến dịch và nguồn lead cần được gắn đúng cho từng giao dịch, để so sánh giữa các kênh có ý nghĩa."
+   },
+   {
+    "type": "p",
+    "text": "Ngoài ra, các chỉ số như tỷ lệ chuyển đổi hay tỷ lệ hủy cần có định nghĩa thống nhất trong từ điển chỉ số. Khi AI và dashboard dùng cùng định nghĩa, người dùng không phải tranh luận vì sao hai con số khác nhau, và việc kiểm tra gợi ý của AI trên báo cáo gốc trở nên nhanh hơn nhiều."
+   },
+   {
+    "type": "h2",
+    "text": "Đo lường hiệu quả"
+   },
+   {
+    "type": "p",
+    "text": "Sau một quý, nên đo: thời gian chuẩn bị họp tuần giảm bao nhiêu, số điểm bất thường được phát hiện sớm hơn, tỷ lệ gợi ý của AI được xác nhận là đúng khi kiểm tra. Nếu tỷ lệ xác nhận thấp, vấn đề thường nằm ở chất lượng dữ liệu – ví dụ lý do hủy không được nhập – hơn là ở AI."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ phân tích kinh doanh bằng AI ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tác tử kinh doanh, khách hàng và điều hành dùng công cụ chỉ đọc: danh sách giao dịch, tồn kho (không kèm giá), lead, chiến dịch và chi phí trên mỗi lead, đại lý và hoa hồng, KPI điều hành – chạy theo quyền và phạm vi của người hỏi.",
+     "Câu trả lời kèm nguồn, kiểm tra nguồn gốc con số và cảnh báo khi không khớp; nút hỏi nhanh trên màn hình chi tiết gửi đúng tác tử.",
+     "AI không có công cụ ghi; tắt mặc định cho đến khi chính sách dữ liệu được duyệt.",
+     "Dữ liệu nền tốt hơn cho phân tích: lý do mất lead và lý do hủy từ danh mục bắt buộc, doanh số đại lý theo sự kiện."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "AI có thể tự đề xuất giảm giá cho căn tồn không?",
+    "a": "AI có thể chỉ ra nhóm căn lâu chưa có giữ chỗ và dữ liệu liên quan. Quyết định giá thuộc về ban kinh doanh, dựa trên phân tích độ nhạy và chiến lược dự án, và đi qua quy trình duyệt bảng giá."
+   },
+   {
+    "q": "Có nên dùng AI để chấm điểm nhân viên kinh doanh không?",
+    "a": "Không nên để AI đánh giá cá nhân. Số liệu hiệu suất cần trưởng bộ phận diễn giải trong bối cảnh như nguồn lead, giỏ hàng và thời điểm."
+   },
+   {
+    "q": "AI trả lời dựa trên dữ liệu nào?",
+    "a": "Trên dữ liệu giao dịch, lead, quỹ hàng mà người hỏi có quyền xem, thông qua công cụ chỉ đọc; câu trả lời kèm nguồn để kiểm tra."
+   }
+  ]
+ },
+ "en": {
+  "slug": "ai-sales-insights-real-estate",
+  "title": "AI sales insights in real estate: from deals to suggestions",
+  "description": "AI helps real estate sales teams read the funnel, agencies, leads and inventory to find bottlenecks. Which questions to ask AI, and which limits to keep.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Every week a project’s sales director answers the same chain of questions: why did deposits drop, which agency is slowing, which units are not moving, which campaign’s leads are not converting. The data exists – in inventory, transactions, leads and agency reports – but stitching it into a story often takes an analyst half a day."
+   },
+   {
+    "type": "p",
+    "text": "AI can shorten this considerably: read transactions, compare periods, point out anomalies and suggest where to look closer. But AI does not know the market context the sales team knows, and it should not decide prices or policies. This article shows how to use AI for sales analysis usefully and safely."
+   },
+   {
+    "type": "h2",
+    "text": "How AI analysis differs from a dashboard"
+   },
+   {
+    "type": "p",
+    "text": "Dashboards answer known questions: weekly sales, the funnel by stage. AI helps with questions that come up on the spot and combine dimensions nobody pre-built a chart for:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "“Deposits older than 30 days without a contract – which agencies and unit types are they concentrated in?”",
+     "“How did hold-to-deposit conversion change by subdivision versus last month?”",
+     "“Which campaign’s leads convert to opportunities least, and what are the common lost reasons?”",
+     "“Give me five notable points about this week’s sales for my meeting.”"
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Working with AI"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "insight-loop",
+     "kind": "flow",
+     "title": "A sales analysis loop with AI support",
+     "caption": "AI reads data and suggests where to look; people verify in the source report, apply context and decide.",
+     "alt": "Five-step AI-assisted sales analysis loop: ask a question, AI reads data within permissions, AI suggests anomalies with sources, a person verifies in the source report and decides on action.",
+     "highlight": 4,
+     "steps": [
+      {
+       "label": "Ask",
+       "detail": "Project, period, channel scope"
+      },
+      {
+       "label": "AI reads data",
+       "detail": "Read-only tools, by permission"
+      },
+      {
+       "label": "AI suggests",
+       "detail": "Anomalies, with sources"
+      },
+      {
+       "label": "Verify",
+       "detail": "Open the source report"
+      },
+      {
+       "label": "People decide",
+       "detail": "Price, policy, allocation"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Verification is mandatory. A suggestion such as “agency X has unusually high cancellations” must be confirmed on the actual transactions before it is raised with the agency. The rate may be high because volume is tiny, or because a few deals were cancelled for objective reasons."
+   },
+   {
+    "type": "h2",
+    "text": "Five high-value question groups"
+   },
+   {
+    "type": "h3",
+    "text": "Funnel and bottlenecks"
+   },
+   {
+    "type": "p",
+    "text": "AI compares conversion between steps, periods and channels and points to the steepest drop. The value is speed: instead of building a pivot in Excel, users ask and get the related transactions."
+   },
+   {
+    "type": "h3",
+    "text": "Stalled inventory"
+   },
+   {
+    "type": "p",
+    "text": "AI lists unit groups without holds for a long time by floor, orientation, size and type. Whether to adjust prices remains the sales leadership’s call, based on sensitivity analysis and project strategy."
+   },
+   {
+    "type": "h3",
+    "text": "Agency performance"
+   },
+   {
+    "type": "p",
+    "text": "AI summarises sales, conversion, cancellations and commission by agency, speeding up preparation for each agency meeting."
+   },
+   {
+    "type": "h3",
+    "text": "Leads and campaigns"
+   },
+   {
+    "type": "p",
+    "text": "AI reads lead sources, cost per lead by campaign and lost reasons, and suggests campaigns to review."
+   },
+   {
+    "type": "h3",
+    "text": "Today’s to-do list"
+   },
+   {
+    "type": "p",
+    "text": "Holds about to expire, leads past their deadline, deposits not yet signed – prioritised so staff can start the day."
+   },
+   {
+    "type": "h2",
+    "text": "Limits to keep"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "AI does not change prices, policies, agency allocations or unit status.",
+     "AI does not evaluate individual staff; performance data needs a manager’s interpretation in context.",
+     "AI sees only data within the asker’s permissions: a team lead cannot query another team without access.",
+     "The inventory AI reads for the sales agent need not include prices if the asker’s role does not need them – data minimisation."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Preparing data before asking AI"
+   },
+   {
+    "type": "p",
+    "text": "AI analyses well only when base data is complete and consistent. Before enabling AI for the sales team, check three things. First, every cancelled deal and lost lead must carry a reason chosen from a list, not a free-text note – otherwise “why are we losing customers?” has no reliable answer. Second, unit and transaction status must be updated in the system as things happen, not in a weekly batch; AI reading week-old data gives week-old suggestions. Third, agency, campaign and lead source must be tagged correctly on each transaction so channel comparisons mean something."
+   },
+   {
+    "type": "p",
+    "text": "Metrics such as conversion or cancellation rate also need a single definition in the metric dictionary. When AI and dashboards share definitions, nobody argues about why two numbers differ, and checking an AI suggestion against the source report becomes much faster."
+   },
+   {
+    "type": "h2",
+    "text": "Measuring value"
+   },
+   {
+    "type": "p",
+    "text": "After a quarter, measure how much meeting preparation time fell, how many anomalies were spotted earlier and what share of AI suggestions were confirmed on checking. If confirmation is low, the issue is usually data quality – cancellation reasons not entered, for example – rather than AI."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports AI sales analysis"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The sales, customer and executive agents use read-only tools: transactions, inventory (without prices), leads, campaigns and cost per lead, agencies and commissions, executive KPIs – under the asker’s permissions and scope.",
+     "Answers cite sources, numbers are checked against their origin with warnings on mismatches, and quick-ask buttons on detail screens reach the right agent.",
+     "AI has no write tools and is off by default until a data policy is approved.",
+     "Better base data for analysis: lost-lead and cancellation reasons from mandatory lists, event-based agency sales."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can AI propose price cuts for unsold units by itself?",
+    "a": "AI can point out unit groups without holds and the related data. Pricing decisions belong to sales leadership, based on sensitivity analysis and strategy, and go through price-list approval."
+   },
+   {
+    "q": "Should AI score individual salespeople?",
+    "a": "No. Performance data needs a manager’s interpretation in context such as lead source, allocation and timing."
+   },
+   {
+    "q": "Which data does AI use?",
+    "a": "Transactions, leads and inventory the asker may view, through read-only tools; answers cite sources for checking."
+   }
+  ]
+ }
+}

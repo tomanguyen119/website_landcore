@@ -1,0 +1,400 @@
+{
+  "key": "real-estate-accounting-basics",
+  "published": "2026-10-06",
+  "topic": "real-estate-management",
+  "cover": "journals",
+  "modules": [
+    "accounting",
+    "finance",
+    "operations"
+  ],
+  "related": [
+    "collection-by-installment",
+    "receivables-aging-real-estate",
+    "cash-flow-planning-developers"
+  ],
+  "vi": {
+    "slug": "ke-toan-doanh-nghiep-bat-dong-san-nen-tang",
+    "title": "Kế toán doanh nghiệp bất động sản: những nền tảng cần nắm",
+    "description": "Nền tảng kế toán cho chủ đầu tư bất động sản: tập hợp chi phí dự án, tiền khách trả trước, công nợ, quy tắc định khoản, kiểm soát ghi sổ và khóa sổ tháng.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Kế toán ở một chủ đầu tư bất động sản không giống kế toán ở doanh nghiệp thương mại. Một dự án có thể kéo dài năm đến bảy năm từ lúc có đất đến khi bàn giao căn cuối cùng. Trong suốt thời gian đó, tiền của khách hàng về theo từng đợt, chi phí xây dựng và chi phí lãi vay tích lũy liên tục, nhưng doanh thu thường chưa được ghi nhận cho đến khi sản phẩm được bàn giao. Nếu không hiểu đúng khoảng lệch này, ban điều hành rất dễ đọc sai báo cáo: dự án có dòng tiền dương nhưng lỗ trên sổ sách, hoặc ngược lại."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tóm tắt những nền tảng mà giám đốc tài chính, kế toán trưởng và cả trưởng phòng kinh doanh nên nắm: các dòng dữ liệu kế toán cốt lõi, cách tổ chức hệ thống tài khoản và quy tắc định khoản, những điểm kiểm soát khi ghi sổ, và quy trình khóa sổ tháng. Đây là nội dung tham khảo nghiệp vụ, không thay thế ý kiến của kế toán trưởng hay tư vấn thuế đối với từng trường hợp cụ thể."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao kế toán bất động sản có đặc thù riêng"
+      },
+      {
+        "type": "p",
+        "text": "Có ba đặc điểm khiến kế toán bất động sản khác biệt. Thứ nhất, chu kỳ sản xuất dài và chi phí lớn: tiền sử dụng đất, chi phí giải phóng mặt bằng, hạ tầng, xây dựng, chi phí lãi vay được tập hợp qua nhiều kỳ trước khi có sản phẩm hoàn thành. Thứ hai, tiền về trước doanh thu: khách hàng đặt cọc và thanh toán theo tiến độ hợp đồng, trong khi điều kiện ghi nhận doanh thu thường chỉ thỏa mãn khi bàn giao. Thứ ba, cấu trúc nhiều pháp nhân: mỗi dự án thường do một công ty dự án riêng nắm giữ, kéo theo giao dịch nội bộ và nhu cầu tổng hợp ở cấp tập đoàn."
+      },
+      {
+        "type": "p",
+        "text": "Hệ quả là kế toán không thể làm việc tách rời các bộ phận nghiệp vụ. Số liệu đúng phụ thuộc vào việc hợp đồng được gắn đúng sản phẩm, phiếu thu được phân bổ đúng đợt, chi phí được gắn đúng dự án và mã chi phí ngay từ chứng từ gốc."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "accounting-lifecycle",
+          "kind": "flow",
+          "title": "Dòng ghi nhận kế toán theo vòng đời dự án",
+          "caption": "Tiền khách hàng thường về trước khi doanh thu được ghi nhận; chi phí phát triển tích lũy nhiều năm rồi mới kết chuyển thành giá vốn khi bàn giao.",
+          "alt": "Lưu đồ năm bước: tập hợp chi phí phát triển, ký hợp đồng mua bán, thu tiền theo đợt ghi nhận là khoản khách hàng trả trước, bàn giao, ghi nhận doanh thu và giá vốn.",
+          "steps": [
+            {
+              "label": "Chi phí phát triển",
+              "detail": "Tập hợp theo dự án và mã chi phí"
+            },
+            {
+              "label": "Ký hợp đồng mua bán",
+              "detail": "Phát sinh nghĩa vụ, chưa phải doanh thu"
+            },
+            {
+              "label": "Thu tiền theo đợt",
+              "detail": "Khách hàng trả trước, theo dõi công nợ"
+            },
+            {
+              "label": "Bàn giao sản phẩm",
+              "detail": "Điều kiện ghi nhận theo chuẩn mực áp dụng"
+            },
+            {
+              "label": "Doanh thu và giá vốn",
+              "detail": "Kết chuyển chi phí đã tập hợp cho sản phẩm"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Bốn dòng dữ liệu kế toán cốt lõi"
+      },
+      {
+        "type": "h3",
+        "text": "Chi phí phát triển dự án"
+      },
+      {
+        "type": "p",
+        "text": "Mọi khoản chi gắn với dự án cần được gắn mã dự án và mã chi phí ngay khi phát sinh: đề nghị mua, đơn mua, nhận hàng, hóa đơn nhà cung cấp. Nếu mã chi phí chỉ được bổ sung lúc cuối kỳ, việc phân bổ giá vốn cho từng sản phẩm sau này sẽ thiếu căn cứ."
+      },
+      {
+        "type": "h3",
+        "text": "Tiền khách hàng trả trước"
+      },
+      {
+        "type": "p",
+        "text": "Tiền đặt cọc và các đợt thanh toán trước bàn giao là nghĩa vụ đối với khách hàng, không phải doanh thu. Kế toán cần theo dõi chi tiết theo hợp đồng, theo đợt và theo sản phẩm, vì khi bàn giao, chính số dư này được đối chiếu để ghi nhận doanh thu. Một phiếu thu phân bổ sai đợt sẽ làm sai cả tuổi nợ, phạt chậm trả lẫn số liệu ghi nhận về sau."
+      },
+      {
+        "type": "h3",
+        "text": "Công nợ phải trả nhà cung cấp và nhà thầu"
+      },
+      {
+        "type": "p",
+        "text": "Phải trả cần đối chiếu giữa đơn mua, phiếu nhận hàng và hóa đơn trước khi đề nghị thanh toán. Tạm ứng và giữ lại bảo hành của nhà thầu cần theo dõi riêng để tránh trả trùng."
+      },
+      {
+        "type": "h3",
+        "text": "Hoa hồng và chi phí bán hàng"
+      },
+      {
+        "type": "p",
+        "text": "Hoa hồng đại lý phát sinh theo các giai đoạn như đặt cọc, ký hợp đồng hoặc đạt tỷ lệ thanh toán, và có thể bị thu hồi khi giao dịch hủy. Kế toán cần bảng kê hoa hồng theo kỳ, hồ sơ thuế của người nhận, hóa đơn của đại lý là doanh nghiệp và khoản khấu trừ thuế thu nhập cá nhân khi chi cho cá nhân."
+      },
+      {
+        "type": "h2",
+        "text": "Hệ thống tài khoản và quy tắc định khoản"
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp áp dụng chế độ kế toán hiện hành (phổ biến là Thông tư 200/2014/TT-BTC) và tự xây dựng hệ thống tài khoản chi tiết phù hợp: tài khoản chi phí sản xuất kinh doanh dở dang theo dự án, hàng tồn kho bất động sản, khách hàng trả trước theo dự án, phải trả nhà thầu. Mức chi tiết nên đủ để lập báo cáo quản trị theo dự án mà không phải tách số liệu bằng tay."
+      },
+      {
+        "type": "p",
+        "text": "Quy tắc định khoản là cầu nối giữa nghiệp vụ và sổ cái: một phiếu thu tiền đợt hai của hợp đồng thuộc dự án A sẽ ghi Nợ tài khoản nào, Có tài khoản nào, chi tiết theo đối tượng nào. Khi quy tắc được khai báo rõ ràng và có người duyệt, bút toán tự động sinh ra nhất quán, kế toán chỉ cần rà soát thay vì nhập lại từng chứng từ."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Quy tắc nên do kế toán trưởng khai báo và được duyệt, có ngày hiệu lực, không dùng bộ mặc định chung chung.",
+          "Bút toán sinh tự động nên ở dạng nháp để kế toán kiểm tra và điều chỉnh trước khi ghi sổ.",
+          "Thời điểm lập hóa đơn và các nghĩa vụ thuế khi thu tiền theo tiến độ có quy định riêng; cần đối chiếu văn bản hiện hành với tư vấn thuế."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm soát nội bộ khi ghi sổ"
+      },
+      {
+        "type": "p",
+        "text": "Rủi ro lớn nhất thường nằm ở những thao tác đơn giản thiếu kiểm soát: phiếu thu ghi trùng, bút toán bị sửa sau khi đã báo cáo. Các nguyên tắc nên áp dụng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tách nhiệm vụ: người lập phiếu thu hoặc bút toán không đồng thời là người xác nhận hay ghi sổ.",
+          "Không xóa chứng từ đã ghi sổ; sai sót được xử lý bằng bút toán đảo có lý do và dấu vết.",
+          "Khóa kỳ sau khi chốt số liệu; mở lại kỳ chỉ dành cho người có thẩm quyền và phải xác thực lại.",
+          "Đối chiếu sao kê ngân hàng với phiếu thu định kỳ, không chờ đến cuối năm.",
+          "Lưu nhật ký thao tác chỉ ghi thêm để trả lời câu hỏi ai đã làm gì, khi nào."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình khóa sổ tháng gợi ý"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Hoàn tất xác nhận phiếu thu và phân bổ vào đúng đợt thanh toán của từng hợp đồng.",
+          "Đối chiếu sổ quỹ và tài khoản ngân hàng với sao kê; xử lý các khoản chưa khớp.",
+          "Rà soát phải trả: đơn mua đã nhận hàng nhưng chưa có hóa đơn, đề nghị thanh toán đang chờ.",
+          "Chạy khấu hao tài sản, rà soát bút toán nháp từ hạch toán tự động và ghi sổ.",
+          "Kiểm tra bảng cân đối thử theo pháp nhân, giải trình biến động lớn so với kỳ trước.",
+          "Khóa kỳ và lưu bộ báo cáo quản trị theo dự án cho ban điều hành."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ kế toán như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore đưa dữ liệu kế toán về cùng nguồn với nghiệp vụ bán hàng, thu tiền và mua sắm. Những gì hệ thống đang có:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hệ thống tài khoản do doanh nghiệp khai báo, kỳ kế toán theo tháng và khóa kỳ có xác thực lại.",
+          "Bút toán thủ công theo luồng lập, trình và người thứ hai ghi sổ; trả lại, đảo bút toán có lý do.",
+          "Hạch toán tự động từ phiếu thu, nhận hàng, khấu hao và hoa hồng theo quy tắc định khoản do kế toán khai báo, sinh bút toán nháp để rà soát.",
+          "Phiếu thu do một người ghi và người thứ hai xác nhận; sổ quỹ, tài khoản ngân hàng, nhập sao kê CSV hoặc XLSX có gợi ý khớp.",
+          "Bảng cân đối thử, công nợ phải thu theo tuổi nợ, phải trả nhà cung cấp, ngân sách dự án so với cam kết."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "LandCore không thay thế phần mềm lập báo cáo tài chính theo chế độ kế toán, không phát hành hóa đơn điện tử và không lập tờ khai thuế. Doanh nghiệp thường dùng LandCore làm nguồn dữ liệu nghiệp vụ đã kiểm soát, rồi lập báo cáo tài chính và quyết toán thuế theo quy trình hiện hành của mình."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Tiền khách hàng đặt cọc có được ghi nhận là doanh thu không?",
+        "a": "Thông thường là không. Tiền đặt cọc và các đợt thanh toán trước bàn giao được theo dõi là khoản khách hàng trả trước. Thời điểm ghi nhận doanh thu phụ thuộc chuẩn mực và chế độ kế toán áp dụng, cần được kế toán trưởng xác định."
+      },
+      {
+        "q": "Vì sao cần gắn mã chi phí ngay từ đề nghị mua?",
+        "a": "Vì giá vốn của từng sản phẩm được tính từ chi phí đã tập hợp theo dự án. Gắn mã muộn làm mất căn cứ phân bổ và khiến việc so sánh ngân sách với cam kết thực tế không còn ý nghĩa."
+      },
+      {
+        "q": "LandCore có lập báo cáo tài chính theo Thông tư 200 không?",
+        "a": "Không. LandCore có sổ cái, bút toán, hạch toán tự động và bảng cân đối thử, nhưng không có bộ báo cáo tài chính dựng sẵn theo chế độ kế toán, không có hóa đơn điện tử và tờ khai thuế."
+      },
+      {
+        "q": "Có nên để hệ thống tự ghi sổ bút toán tự động không?",
+        "a": "Nên để bút toán tự động ở dạng nháp. Kế toán rà soát, điều chỉnh nếu cần rồi mới ghi sổ, nhờ đó giữ được cả tốc độ lẫn trách nhiệm của người ghi sổ."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-accounting-basics",
+    "title": "Real estate accounting basics for property developers",
+    "description": "Accounting fundamentals for real estate developers: project cost accumulation, customer advances, payables, posting rules, controls and the month-end close.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Accounting at a real estate developer is not the same as accounting at a trading company. A project can run five to seven years from land acquisition to the last handover. Throughout that time customer cash arrives in instalments, construction and financing costs keep accumulating, yet revenue usually cannot be recognised until units are handed over. Without a clear grasp of that gap, leadership can easily misread the numbers: a project with positive cash flow may show a loss on the books, or the other way round."
+      },
+      {
+        "type": "p",
+        "text": "This article summarises the fundamentals that CFOs, chief accountants and even heads of sales should understand: the core accounting data streams, how to organise the chart of accounts and posting rules, the controls that matter when posting, and a practical month-end close. It is operational guidance, not a substitute for advice from your chief accountant or tax adviser on specific cases."
+      },
+      {
+        "type": "h2",
+        "text": "Why real estate accounting is different"
+      },
+      {
+        "type": "p",
+        "text": "Three characteristics set it apart. First, a long and capital-heavy production cycle: land use fees, site clearance, infrastructure, construction and borrowing costs accumulate over many periods before any finished product exists. Second, cash comes before revenue: buyers pay deposits and progress payments under the contract, while revenue recognition criteria are typically met only at handover. Third, a multi-entity structure: each project is often held by its own project company, which brings intercompany transactions and the need to aggregate at group level."
+      },
+      {
+        "type": "p",
+        "text": "The consequence is that accounting cannot work in isolation from operations. Correct figures depend on contracts being linked to the right unit, receipts allocated to the right instalment, and costs tagged with the right project and cost code at the source document."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "accounting-lifecycle",
+          "kind": "flow",
+          "title": "Accounting entries across the project lifecycle",
+          "caption": "Customer cash usually arrives before revenue can be recognised; development costs accumulate for years before they are released to cost of sales at handover.",
+          "alt": "Five-step flow: accumulate development costs, sign the sale and purchase contract, collect instalments recorded as customer advances, hand over the unit, recognise revenue and cost of sales.",
+          "steps": [
+            {
+              "label": "Development costs",
+              "detail": "Accumulated by project and cost code"
+            },
+            {
+              "label": "Sale contract signed",
+              "detail": "Creates obligations, not yet revenue"
+            },
+            {
+              "label": "Instalments collected",
+              "detail": "Customer advances, tracked as receivables"
+            },
+            {
+              "label": "Unit handed over",
+              "detail": "Recognition test under the applicable standard"
+            },
+            {
+              "label": "Revenue and cost of sales",
+              "detail": "Accumulated cost released for the unit"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Four core accounting data streams"
+      },
+      {
+        "type": "h3",
+        "text": "Project development costs"
+      },
+      {
+        "type": "p",
+        "text": "Every project-related spend should carry a project and cost code from the moment it arises: purchase request, purchase order, goods receipt, supplier invoice. If cost codes are added only at period end, allocating cost of sales to individual units later has no solid basis. Budgets by cost code also let you compare commitments against plan before they turn into payables."
+      },
+      {
+        "type": "h3",
+        "text": "Customer advances"
+      },
+      {
+        "type": "p",
+        "text": "Deposits and pre-handover instalments are obligations to the buyer, not revenue. They must be tracked by contract, by instalment and by unit, because at handover that balance is what gets matched to recognise revenue. A receipt allocated to the wrong instalment distorts ageing, late-payment penalties and later recognition."
+      },
+      {
+        "type": "h3",
+        "text": "Supplier and contractor payables"
+      },
+      {
+        "type": "p",
+        "text": "Payables should be matched across purchase order, goods receipt and invoice before a payment request is raised. For construction contractors, advances, retention and progress billing need separate tracking to avoid paying twice."
+      },
+      {
+        "type": "h3",
+        "text": "Commissions and selling costs"
+      },
+      {
+        "type": "p",
+        "text": "Agency commissions arise at stages such as deposit, contract signing or a payment threshold, and may be clawed back if a deal is cancelled. Accounting needs periodic commission statements, the recipient tax profile, invoices from corporate agencies and personal income tax withholding when paying individuals."
+      },
+      {
+        "type": "h2",
+        "text": "Chart of accounts and posting rules"
+      },
+      {
+        "type": "p",
+        "text": "Companies follow the applicable accounting regime (in Vietnam, commonly Circular 200/2014/TT-BTC) and build a detailed chart of accounts that fits: work in progress by project, real estate inventory, customer advances by project, contractor payables. The level of detail should be enough to produce management reports by project without splitting numbers by hand."
+      },
+      {
+        "type": "p",
+        "text": "Posting rules bridge operations and the general ledger: a second-instalment receipt on a project A contract debits which account, credits which, with which sub-ledger. When the rules are explicit and approved, automatically generated entries are consistent and accountants review rather than re-key every document."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Rules should be defined by the chief accountant, approved and dated, rather than taken from a generic default set.",
+          "Auto-generated entries should land as drafts so accountants can check and adjust them before posting.",
+          "Invoicing dates and tax obligations on progress collections follow specific rules; confirm the current regulations with your tax adviser."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Internal control when posting"
+      },
+      {
+        "type": "p",
+        "text": "The biggest risk is rarely a complex transaction. It is a simple step without control: a receipt recorded twice, an entry edited after reporting, extra postings in a closed period. Principles worth enforcing:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Segregation of duties: whoever prepares a receipt or journal does not confirm or post it.",
+          "Never delete posted documents; fix errors with a reversing entry that carries a reason and a trail.",
+          "Lock periods after close; reopening is limited to authorised users with re-authentication.",
+          "Reconcile bank statements with receipts regularly, not at year end.",
+          "Keep an append-only activity log that answers who did what, and when."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "A practical month-end close"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Finish confirming receipts and allocating them to the right contract instalments.",
+          "Reconcile cash books and bank accounts with statements; resolve unmatched items.",
+          "Review payables: goods received but not invoiced, payment requests still pending.",
+          "Run depreciation, review draft entries from auto-posting and post them.",
+          "Check the trial balance by legal entity and explain large movements against the prior period.",
+          "Lock the period and file the management pack by project for leadership."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports accounting"
+      },
+      {
+        "type": "p",
+        "text": "LandCore keeps accounting data on the same source as sales, collections and procurement. What the system provides today:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A company-defined chart of accounts, monthly periods and period locking with re-authentication.",
+          "Manual journals that are prepared, submitted and posted by a second person; return and reversal with a reason.",
+          "Auto-posting from receipts, goods receipts, depreciation and commissions using posting rules defined by accountants, generated as drafts for review.",
+          "Receipts recorded by one person and confirmed by another; cash books, bank accounts and CSV or XLSX statement import with suggested matches.",
+          "Trial balance, receivables ageing, supplier payables and project budget versus commitments."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "LandCore does not replace statutory financial reporting software, does not issue e-invoices and does not prepare tax returns. Companies typically use it as the controlled operational source, then produce financial statements and tax filings through their existing process."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is a customer deposit recognised as revenue?",
+        "a": "Usually not. Deposits and pre-handover instalments are tracked as customer advances. The timing of revenue recognition depends on the applicable standards and accounting regime and should be determined by the chief accountant."
+      },
+      {
+        "q": "Why tag cost codes as early as the purchase request?",
+        "a": "Because each unit’s cost of sales is derived from costs accumulated by project. Tagging late removes the basis for allocation and makes budget-versus-commitment comparisons meaningless."
+      },
+      {
+        "q": "Does LandCore produce statutory financial statements?",
+        "a": "No. LandCore has a general ledger, journals, auto-posting and a trial balance, but no ready-made statutory statements, no e-invoicing and no tax returns."
+      },
+      {
+        "q": "Should auto-generated entries be posted automatically?",
+        "a": "Keep them as drafts. Accountants review, adjust where needed and then post, which keeps both speed and accountability."
+      }
+    ]
+  }
+}

@@ -1,0 +1,428 @@
+{
+  "key": "procurement-for-developers",
+  "published": "2026-12-06",
+  "topic": "real-estate-management",
+  "cover": "purchaseRequests",
+  "modules": [
+    "operations",
+    "finance",
+    "projects"
+  ],
+  "related": [
+    "project-budget-control",
+    "payables-three-way-match",
+    "approval-workflow-design"
+  ],
+  "vi": {
+    "slug": "quy-trinh-mua-sam-cho-chu-dau-tu-bat-dong-san",
+    "title": "Quy trình mua sắm cho chủ đầu tư: đề nghị, đơn mua, nhận hàng",
+    "description": "Thiết kế quy trình mua sắm cho chủ đầu tư bất động sản: nhà cung cấp, đề nghị mua có duyệt, đơn mua do người thứ hai phát hành, nhận hàng và gắn mã chi phí.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Chi phí của một dự án bất động sản không chỉ là hợp đồng thi công lớn. Có hàng trăm khoản mua sắm nhỏ hơn nhưng cộng lại rất đáng kể: thiết bị nhà mẫu, vật tư hoàn thiện do chủ đầu tư cấp, thiết bị văn phòng ban quản lý dự án, dịch vụ tư vấn, quảng cáo, vật phẩm sự kiện mở bán. Khi những khoản này được đặt qua điện thoại, xác nhận qua tin nhắn và thanh toán dựa trên hóa đơn gửi đến, doanh nghiệp mất khả năng kiểm soát: không biết đã cam kết bao nhiêu với nhà cung cấp, khoản nào vượt dự toán, hàng đã nhận đủ chưa."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày một quy trình mua sắm có kiểm soát cho chủ đầu tư, từ nhu cầu đến cam kết với nhà cung cấp, làm nền cho kiểm soát ngân sách và thanh toán."
+      },
+      {
+        "type": "h2",
+        "text": "Chuỗi mua sắm cơ bản"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "procure-flow",
+          "kind": "flow",
+          "title": "Chuỗi mua sắm từ nhu cầu đến nhận hàng",
+          "caption": "Mỗi bước có người thực hiện khác nhau ở các điểm quan trọng: người duyệt khác người lập đề nghị, người phát hành đơn khác người lập đơn.",
+          "alt": "Lưu đồ năm bước: lập đề nghị mua theo dự án, duyệt theo ngưỡng, lập đơn mua từ đề nghị đã duyệt, người thứ hai phát hành đơn, nhận hàng từng phần hoặc đủ.",
+          "steps": [
+            {
+              "label": "Đề nghị mua",
+              "detail": "Dự án, dòng hàng, dự toán"
+            },
+            {
+              "label": "Duyệt",
+              "detail": "Theo ngưỡng, không tự duyệt"
+            },
+            {
+              "label": "Lập đơn mua",
+              "detail": "Không vượt dự toán"
+            },
+            {
+              "label": "Phát hành đơn",
+              "detail": "Người khác người lập"
+            },
+            {
+              "label": "Nhận hàng",
+              "detail": "Từng phần hoặc đủ"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Nhà cung cấp"
+      },
+      {
+        "type": "p",
+        "text": "Danh mục nhà cung cấp là điểm khởi đầu. Mỗi nhà cung cấp có mã, mã số thuế duy nhất, thông tin liên hệ, và tài khoản ngân hàng đã được duyệt. Nhà cung cấp có vấn đề về chất lượng hoặc tuân thủ có thể bị chặn kèm lý do; khi bị chặn, không được phát hành đơn mới cho họ."
+      },
+      {
+        "type": "h3",
+        "text": "Đề nghị mua"
+      },
+      {
+        "type": "p",
+        "text": "Nhu cầu bắt đầu bằng một đề nghị mua gắn với dự án: các dòng hàng hoặc dịch vụ, số lượng, đơn giá dự toán, mã chi phí. Đề nghị được trình duyệt theo quy trình có ngưỡng: khoản nhỏ do trưởng bộ phận duyệt, khoản lớn cần giám đốc dự án hoặc tổng giám đốc. Người lập không tự duyệt. Khi đã trình, nội dung đề nghị cố định."
+      },
+      {
+        "type": "h3",
+        "text": "Đơn mua"
+      },
+      {
+        "type": "p",
+        "text": "Chỉ đề nghị đã duyệt mới được chuyển thành đơn mua, cùng dự án và pháp nhân. Tổng giá trị các đơn mua từ một đề nghị không được vượt dự toán đã duyệt; nếu cần vượt, phải lập đề nghị bổ sung. Thuế giá trị gia tăng nên nhập theo báo giá thực tế của nhà cung cấp, không giả định."
+      },
+      {
+        "type": "h3",
+        "text": "Phát hành đơn bởi người thứ hai"
+      },
+      {
+        "type": "p",
+        "text": "Đơn mua là cam kết pháp lý với nhà cung cấp. Vì vậy việc phát hành đơn nên do người khác người lập đơn thực hiện, sau khi kiểm tra nhà cung cấp đang hoạt động, giá và điều kiện. Đơn đã phát hành không sửa; nếu cần thay đổi, hủy khi chưa nhận hàng hoặc đóng phần còn lại không giao."
+      },
+      {
+        "type": "h3",
+        "text": "Nhận hàng"
+      },
+      {
+        "type": "p",
+        "text": "Hàng được nhận theo từng lần, cộng dồn không vượt số lượng đặt. Đơn nhận đủ chuyển sang đã nhận; nhận một phần thì ở trạng thái nhận một phần. Dữ liệu nhận hàng là căn cứ cho đối chiếu ba chiều khi thanh toán."
+      },
+      {
+        "type": "h2",
+        "text": "Phân tách nhiệm vụ: vì sao quan trọng"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "procure-sod",
+          "kind": "matrix",
+          "title": "Phân tách nhiệm vụ trong mua sắm",
+          "caption": "Ví dụ phân vai; mục tiêu là không một người nào có thể vừa tạo nhu cầu, vừa cam kết với nhà cung cấp, vừa xác nhận nhận hàng và chi tiền.",
+          "alt": "Bảng phân vai mua sắm: đề nghị mua do bộ phận có nhu cầu lập, quản lý duyệt; đơn mua do mua hàng lập, người khác phát hành; nhận hàng do kho hoặc công trường; thanh toán do kế toán lập, người khác duyệt.",
+          "corner": "Bước",
+          "columns": [
+            "Người thực hiện",
+            "Người kiểm soát"
+          ],
+          "rows": [
+            {
+              "label": "Đề nghị mua",
+              "cells": [
+                "Bộ phận có nhu cầu",
+                "Quản lý theo ngưỡng"
+              ]
+            },
+            {
+              "label": "Đơn mua",
+              "cells": [
+                "Bộ phận mua hàng",
+                "Người phát hành khác"
+              ]
+            },
+            {
+              "label": "Nhận hàng",
+              "cells": [
+                "Kho, công trường",
+                "Đối chiếu với đơn"
+              ]
+            },
+            {
+              "label": "Thanh toán",
+              "cells": [
+                "Kế toán lập đề nghị",
+                "Người duyệt, người chi"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Gian lận mua sắm thường xảy ra khi một người kiểm soát nhiều bước: tự tạo nhu cầu, chọn nhà cung cấp quen, xác nhận đã nhận hàng và đề nghị thanh toán. Phân tách nhiệm vụ không phải vì nghi ngờ nhân viên, mà để bảo vệ cả doanh nghiệp lẫn nhân viên trung thực khỏi nghi vấn."
+      },
+      {
+        "type": "h2",
+        "text": "Gắn mua sắm với ngân sách"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi dòng đề nghị và đơn mua nên mang mã chi phí, cùng hệ mã với ngân sách dự án. Khi đơn được phát hành, giá trị đơn trở thành cam kết và được so với ngân sách đã duyệt của mã chi phí đó. Doanh nghiệp có thể chọn chỉ cảnh báo khi vượt hoặc chặn hẳn; điều quan trọng là người duyệt nhìn thấy tình trạng ngân sách trước khi quyết định."
+      },
+      {
+        "type": "h2",
+        "text": "Cổng nhà cung cấp"
+      },
+      {
+        "type": "p",
+        "text": "Khi số lượng nhà cung cấp lớn, cổng nhà cung cấp giúp giảm trao đổi qua email: nhà cung cấp xem đơn mua đã phát hành cho mình, xác nhận hoặc từ chối đơn, và gửi hóa đơn. Hóa đơn gửi qua cổng vẫn phải được nhân viên xem xét và chấp nhận trước khi đi vào quy trình thanh toán."
+      },
+      {
+        "type": "p",
+        "text": "Một lưu ý thực tế: quy trình mua sắm càng nặng nề thì càng dễ bị lách, chẳng hạn chia nhỏ đề nghị để dưới ngưỡng duyệt. Doanh nghiệp nên theo dõi các đề nghị liên tiếp cho cùng nhà cung cấp, cùng mã chi phí trong thời gian ngắn, và thiết kế ngưỡng hợp lý để quy trình vừa kiểm soát được vừa không làm chậm công trường."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ và checklist"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ: ban quản lý dự án cần mua thiết bị cho nhà mẫu với dự toán 800 triệu đồng. Trưởng ban lập đề nghị mua gắn mã chi phí nhà mẫu; vì vượt ngưỡng 500 triệu, quy trình yêu cầu giám đốc dự án duyệt. Bộ phận mua hàng lập hai đơn mua cho hai nhà cung cấp, tổng 760 triệu, trong dự toán. Một chuyên viên khác kiểm tra và phát hành đơn. Nhà cung cấp xác nhận trên cổng. Hàng được nhận làm hai lần; khi đủ, đơn chuyển sang đã nhận và sẵn sàng đối chiếu hóa đơn."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Danh mục nhà cung cấp có mã số thuế duy nhất và tài khoản ngân hàng đã duyệt.",
+          "Ngưỡng duyệt đề nghị mua được ban hành.",
+          "Người phát hành đơn khác người lập đơn.",
+          "Mỗi dòng mua có mã chi phí khớp ngân sách.",
+          "Nhận hàng được ghi nhận từng lần, không vượt số đặt."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ mua sắm ra sao"
+      },
+      {
+        "type": "p",
+        "text": "LandCore có danh mục nhà cung cấp theo pháp nhân với mã số thuế duy nhất và chặn có lý do. Đề nghị mua theo dự án, duyệt qua quy trình PURCHASE_REQUEST theo ngưỡng, người lập không tự duyệt, nội dung cố định khi trình. Đơn mua chỉ từ đề nghị đã duyệt, tổng không vượt dự toán, thuế nhập theo báo giá; phát hành bởi người khác người lập, đã phát hành thì không sửa. Nhận hàng cộng dồn không vượt số đặt. Dòng mua có mã chi phí để so với ngân sách dự án. Cổng nhà cung cấp cho xác nhận hoặc từ chối đơn và gửi hóa đơn. Phiếu nhận hàng có thể lập bút toán nháp theo quy tắc định khoản kế toán khai báo."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có cần đề nghị mua cho mọi khoản chi?",
+        "a": "Nên áp dụng cho các khoản mua hàng hóa, dịch vụ; ngưỡng duyệt có thể đơn giản cho khoản nhỏ nhưng vẫn cần dấu vết."
+      },
+      {
+        "q": "Vì sao người phát hành đơn phải khác người lập đơn?",
+        "a": "Đơn mua là cam kết với nhà cung cấp; người thứ hai kiểm tra giảm rủi ro sai sót và gian lận."
+      },
+      {
+        "q": "Vượt ngân sách có nên chặn đơn mua?",
+        "a": "Tùy chính sách; tối thiểu người duyệt phải thấy cảnh báo vượt ngân sách theo mã chi phí trước khi quyết định."
+      }
+    ]
+  },
+  "en": {
+    "slug": "procurement-process-real-estate-developers",
+    "title": "Procurement for Developers: Requests, Purchase Orders, Receipts",
+    "description": "Designing procurement for real estate developers: suppliers, approved purchase requests, orders issued by a second person, goods receipts and cost codes.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "A real estate project's costs are not only the big construction contracts. There are hundreds of smaller purchases that add up: show-unit fit-out, owner-supplied finishing materials, project office equipment, consultancy, advertising and launch event items. When these are ordered by phone, confirmed by chat and paid against whatever invoice arrives, control is lost: nobody knows how much is committed to suppliers, which purchases exceed estimates or whether goods arrived in full."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out a controlled procurement process for developers, from need to supplier commitment, as the foundation for budget and payment control."
+      },
+      {
+        "type": "h2",
+        "text": "The basic procurement chain"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "procure-flow",
+          "kind": "flow",
+          "title": "The procurement chain from need to receipt",
+          "caption": "Key steps are done by different people: the approver differs from the requester, and the order issuer differs from the order author.",
+          "alt": "Five-step flow: create a project purchase request, approve by threshold, create a purchase order from the approved request, a second person issues the order, receive goods partially or fully.",
+          "steps": [
+            {
+              "label": "Purchase request",
+              "detail": "Project, lines, estimate"
+            },
+            {
+              "label": "Approve",
+              "detail": "By threshold, no self-approval"
+            },
+            {
+              "label": "Create order",
+              "detail": "Within the estimate"
+            },
+            {
+              "label": "Issue order",
+              "detail": "Not the order author"
+            },
+            {
+              "label": "Receive goods",
+              "detail": "Partial or full"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Suppliers"
+      },
+      {
+        "type": "p",
+        "text": "The supplier list is the starting point. Each supplier has a code, a unique tax code, contact details and an approved bank account. Suppliers with quality or compliance issues can be blocked with a reason, and no new orders can be issued to them."
+      },
+      {
+        "type": "h3",
+        "text": "Purchase requests"
+      },
+      {
+        "type": "p",
+        "text": "A need starts as a purchase request linked to a project: lines of goods or services, quantities, estimated prices and cost codes. It is submitted for approval by threshold: small amounts by a department head, large ones by the project director or general director. The requester cannot approve their own request, and content is locked once submitted."
+      },
+      {
+        "type": "h3",
+        "text": "Purchase orders"
+      },
+      {
+        "type": "p",
+        "text": "Only approved requests can become purchase orders, in the same project and legal entity. The total of orders from a request may not exceed the approved estimate; going over requires a supplementary request. VAT should be entered from the supplier's actual quote, not assumed."
+      },
+      {
+        "type": "h3",
+        "text": "Issued by a second person"
+      },
+      {
+        "type": "p",
+        "text": "A purchase order is a legal commitment to the supplier, so it should be issued by someone other than its author, after checking that the supplier is active and the price and terms are right. Issued orders are not edited; if changes are needed, cancel before any receipt or close the undelivered remainder."
+      },
+      {
+        "type": "h3",
+        "text": "Receiving goods"
+      },
+      {
+        "type": "p",
+        "text": "Goods are received in one or more receipts whose cumulative quantity cannot exceed the ordered quantity. A fully received order becomes received; otherwise it is partially received. Receipt data underpins the three-way match at payment."
+      },
+      {
+        "type": "h2",
+        "text": "Segregation of duties: why it matters"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "procure-sod",
+          "kind": "matrix",
+          "title": "Segregation of duties in procurement",
+          "caption": "Example roles; the aim is that no single person can create a need, commit to a supplier, confirm receipt and pay.",
+          "alt": "Role table for procurement: requests prepared by the requesting team and approved by managers; orders prepared by purchasing and issued by someone else; receipts by store or site; payments prepared by accounting and approved by others.",
+          "corner": "Step",
+          "columns": [
+            "Performed by",
+            "Controlled by"
+          ],
+          "rows": [
+            {
+              "label": "Purchase request",
+              "cells": [
+                "Requesting team",
+                "Manager by threshold"
+              ]
+            },
+            {
+              "label": "Purchase order",
+              "cells": [
+                "Purchasing",
+                "A different issuer"
+              ]
+            },
+            {
+              "label": "Goods receipt",
+              "cells": [
+                "Store, site",
+                "Matched to the order"
+              ]
+            },
+            {
+              "label": "Payment",
+              "cells": [
+                "Accounting prepares",
+                "Approver and payer"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Procurement fraud usually happens when one person controls several steps: creating the need, choosing a friendly supplier, confirming receipt and requesting payment. Segregation of duties is not about distrusting staff; it protects the business and honest employees from suspicion."
+      },
+      {
+        "type": "h2",
+        "text": "Linking procurement to budget"
+      },
+      {
+        "type": "p",
+        "text": "Each request and order line should carry a cost code from the same scheme as the project budget. When an order is issued, its value becomes a commitment compared with the approved budget for that code. Businesses can choose to warn or block on overruns; what matters is that approvers see the budget position before deciding."
+      },
+      {
+        "type": "h2",
+        "text": "Supplier portal"
+      },
+      {
+        "type": "p",
+        "text": "With many suppliers, a supplier portal cuts email traffic: suppliers see orders issued to them, confirm or reject them and submit invoices. Portal invoices must still be reviewed and accepted by staff before entering the payment process."
+      },
+      {
+        "type": "h2",
+        "text": "Example and checklist"
+      },
+      {
+        "type": "p",
+        "text": "Example: the project team needs show-unit equipment estimated at 800 million dong. The team head raises a purchase request with the show-unit cost code; because it exceeds the 500 million threshold, the workflow requires the project director's approval. Purchasing creates two orders with two suppliers totalling 760 million, within the estimate. Another specialist checks and issues them. The suppliers confirm in the portal. Goods arrive in two receipts; once complete, the order becomes received and ready for invoice matching."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Supplier list with unique tax codes and approved bank accounts.",
+          "Purchase request approval thresholds issued.",
+          "Order issuer differs from order author.",
+          "Every purchase line has a cost code matching the budget.",
+          "Receipts recorded per delivery, never exceeding the ordered quantity."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports procurement"
+      },
+      {
+        "type": "p",
+        "text": "LandCore keeps a supplier list per legal entity with unique tax codes and blocking with a reason. Purchase requests are per project, approved through the PURCHASE_REQUEST workflow by threshold, with no self-approval and content locked on submission. Orders come only from approved requests, cannot exceed the estimate and take VAT from the quote; they are issued by someone other than the author and cannot be edited once issued. Receipts accumulate without exceeding ordered quantities. Purchase lines carry cost codes for comparison with the project budget. The supplier portal lets suppliers confirm or reject orders and submit invoices. Goods receipts can generate draft journal entries from posting rules defined by accounting."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does every expense need a purchase request?",
+        "a": "Apply it to purchases of goods and services; thresholds can be light for small amounts, but there should always be a trail."
+      },
+      {
+        "q": "Why must the order issuer differ from the author?",
+        "a": "A purchase order commits the business to a supplier; a second check reduces error and fraud."
+      },
+      {
+        "q": "Should budget overruns block orders?",
+        "a": "It depends on policy; at minimum, approvers must see an overrun warning by cost code before deciding."
+      }
+    ]
+  }
+}

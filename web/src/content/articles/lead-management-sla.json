@@ -1,0 +1,424 @@
+{
+  "key": "lead-management-sla",
+  "published": "2026-11-05",
+  "topic": "real-estate-management",
+  "cover": "leads",
+  "modules": [
+    "crm",
+    "marketing",
+    "sales"
+  ],
+  "related": [
+    "real-estate-crm-guide",
+    "marketing-campaign-cpl",
+    "sales-team-management"
+  ],
+  "vi": {
+    "slug": "quan-ly-lead-bat-dong-san-sla-phan-hoi",
+    "title": "Quản lý lead bất động sản: SLA phản hồi, phân công, lý do mất",
+    "description": "Cách quản lý lead bất động sản hiệu quả: nhập lead đa kênh không trùng, phân công, SLA phản hồi, vòng đời trạng thái, lý do mất và mở lại có kiểm soát.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Trong kinh doanh bất động sản, lead là tài sản đắt đỏ. Mỗi số điện thoại để lại trên trang đích có thể tốn hàng trăm nghìn đồng chi phí quảng cáo. Thế nhưng một phần không nhỏ lead bị lãng phí: không ai gọi lại trong ngày, được gọi bởi ba nhân viên khác nhau, hoặc bị đánh dấu “không có nhu cầu” sau một cuộc gọi duy nhất mà không ai kiểm tra. Khi lead nằm trong các tệp Excel chia cho từng nhóm, ban lãnh đạo không biết bao nhiêu lead đã được xử lý, xử lý nhanh hay chậm, và vì sao không chuyển đổi."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách quản lý lead bất động sản từ lúc nhận đến lúc chuyển đổi hoặc đóng, với trọng tâm là cam kết thời gian phản hồi (SLA)."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao tốc độ phản hồi quan trọng?"
+      },
+      {
+        "type": "p",
+        "text": "Khách để lại thông tin trên trang đích thường đang trong trạng thái quan tâm cao, và rất có thể họ cũng đang để lại thông tin cho vài dự án khác. Đơn vị gọi lại đầu tiên, tư vấn đúng nhu cầu, thường có lợi thế lớn. Ngược lại, gọi lại sau vài ngày thì khách có thể đã quên mình đăng ký dự án nào. Vì vậy, SLA phản hồi lead là một trong những chỉ số vận hành quan trọng nhất của phòng kinh doanh."
+      },
+      {
+        "type": "h2",
+        "text": "Vòng đời của một lead"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "lead-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời một lead bất động sản",
+          "caption": "Mỗi lead đi qua các trạng thái rõ ràng, có người phụ trách và thời hạn ở từng bước; lead mất phải có lý do theo danh mục.",
+          "alt": "Lưu đồ sáu bước: nhận lead từ kênh, kiểm tra trùng, phân công nhân viên, liên hệ trong SLA, đánh giá nhu cầu, chuyển thành khách hàng và cơ hội hoặc đóng với lý do mất.",
+          "steps": [
+            {
+              "label": "Nhận lead",
+              "detail": "Nguồn, chiến dịch, dự án"
+            },
+            {
+              "label": "Kiểm tra trùng",
+              "detail": "Điện thoại, email"
+            },
+            {
+              "label": "Phân công",
+              "detail": "Theo dự án, khu vực, ca"
+            },
+            {
+              "label": "Liên hệ trong SLA",
+              "detail": "Phản hồi đầu tiên"
+            },
+            {
+              "label": "Đánh giá nhu cầu",
+              "detail": "Ngân sách, sản phẩm, thời điểm"
+            },
+            {
+              "label": "Chuyển đổi hoặc đóng",
+              "detail": "Khách hàng, cơ hội, lý do mất"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Nhận lead không trùng"
+      },
+      {
+        "type": "p",
+        "text": "Lead đến từ trang đích, quảng cáo, tổng đài, sự kiện, đại lý. Việc nhập lead, dù thủ công hay tự động qua tích hợp, cần bảo đảm gửi lại cùng một lead không tạo bản ghi thứ hai, và lead trùng với khách đã có được nhận diện ngay. Mỗi lead mang nguồn và chiến dịch để đo hiệu quả về sau."
+      },
+      {
+        "type": "h3",
+        "text": "Phân công"
+      },
+      {
+        "type": "p",
+        "text": "Quy tắc phân công nên rõ ràng: theo dự án, theo khu vực, theo ca trực, hoặc luân phiên trong nhóm. Lead của khách cũ nên ưu tiên về nhân viên đã từng chăm sóc. Khi nhân viên nghỉ phép hoặc nghỉ việc, lead được chuyển giao cho người khác mà vẫn giữ lịch sử."
+      },
+      {
+        "type": "h3",
+        "text": "Liên hệ trong SLA"
+      },
+      {
+        "type": "p",
+        "text": "SLA quy định thời gian tối đa từ khi lead được giao đến khi có phản hồi đầu tiên, và có thể thêm thời hạn cho bước đánh giá nhu cầu. SLA nên được cấu hình theo nguồn hoặc mức ưu tiên: lead từ sự kiện mở bán cần phản hồi nhanh hơn lead từ danh sách cũ."
+      },
+      {
+        "type": "h2",
+        "text": "Thiết kế SLA thực tế"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "lead-sla",
+          "kind": "matrix",
+          "title": "Ví dụ SLA phản hồi lead theo nguồn",
+          "caption": "Ví dụ giả định; doanh nghiệp tự đặt mức phù hợp với năng lực đội ngũ. SLA quá chặt mà không đủ người sẽ chỉ tạo ra báo cáo vi phạm.",
+          "alt": "Bảng ví dụ giả định SLA theo nguồn lead: trang đích và quảng cáo phản hồi trong 15 phút giờ làm việc; tổng đài trong 30 phút; sự kiện trong 4 giờ; đại lý giới thiệu trong 1 ngày.",
+          "corner": "Nguồn lead",
+          "columns": [
+            "Phản hồi đầu tiên",
+            "Đánh giá nhu cầu"
+          ],
+          "rows": [
+            {
+              "label": "Trang đích, quảng cáo",
+              "cells": [
+                "15 phút giờ làm việc",
+                "2 ngày"
+              ]
+            },
+            {
+              "label": "Tổng đài",
+              "cells": [
+                "30 phút",
+                "2 ngày"
+              ]
+            },
+            {
+              "label": "Sự kiện mở bán",
+              "cells": [
+                "4 giờ",
+                "3 ngày"
+              ]
+            },
+            {
+              "label": "Khách giới thiệu",
+              "cells": [
+                "1 ngày",
+                "5 ngày"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Khi đặt SLA, cần tính đến giờ làm việc, ngày nghỉ và năng lực thực tế của đội ngũ. Một SLA không thể đạt được chỉ khiến báo cáo luôn đỏ và mọi người dần phớt lờ. Nên bắt đầu với mức hợp lý, đo thực tế trong vài tuần rồi điều chỉnh. Lead sắp quá hạn nên được nhắc cho nhân viên phụ trách, và lead quá hạn được báo lên trưởng nhóm."
+      },
+      {
+        "type": "h2",
+        "text": "Lý do mất: dữ liệu quý nhất của phễu"
+      },
+      {
+        "type": "p",
+        "text": "Phần lớn lead sẽ không chuyển đổi. Điều quan trọng là biết vì sao. Nếu nhân viên được phép ghi lý do mất bằng văn bản tự do, dữ liệu sẽ không phân tích được. Doanh nghiệp nên có danh mục lý do mất hai cấp, ví dụ “Giá” với các lý do con “vượt ngân sách”, “đối thủ rẻ hơn”; “Sản phẩm” với “không có loại phù hợp”, “vị trí”; “Liên hệ” với “không liên lạc được”, “sai số”. Lý do mất là bắt buộc khi đóng lead."
+      },
+      {
+        "type": "p",
+        "text": "Lead đã đóng có thể được mở lại khi khách quay lại, nhưng việc mở lại nên cần quyền riêng và được ghi lịch sử. Nếu không, nhân viên có thể đóng lead hàng loạt để “sạch” danh sách rồi mở lại khi cần, làm sai lệch chỉ số."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ: một tuần vận hành lead"
+      },
+      {
+        "type": "p",
+        "text": "Một sàn giao dịch chạy chiến dịch cho dự án căn hộ. Mỗi sáng, trưởng nhóm xem danh sách lead mới theo nguồn, lead sắp quá hạn phản hồi và lead đã quá hạn. Khi thấy một nhân viên giữ quá nhiều lead đang mở trong khi người khác còn trống, trưởng nhóm chuyển bớt lead, và lịch sử cuộc gọi đi theo lead. Cuối tuần, nhóm xem phân bổ lý do mất: nếu “không liên lạc được” chiếm phần lớn ở một nguồn, có thể biểu mẫu trên trang đích đang thu số điện thoại sai định dạng; nếu “vượt ngân sách” tăng mạnh, có thể quảng cáo đang nhắm sai phân khúc. Những quyết định này chỉ có thể đưa ra khi lead được quản lý trong một hệ thống, có trạng thái và lý do chuẩn hóa."
+      },
+      {
+        "type": "p",
+        "text": "Một điểm hay bị bỏ qua là lead từ đại lý. Khi đại lý giới thiệu khách, quyền sở hữu khách và hoa hồng phụ thuộc vào thời điểm lead được ghi nhận. Ghi nhận rõ thời điểm và nguồn ngay khi nhận giúp giảm tranh chấp giữa các kênh."
+      },
+      {
+        "type": "h2",
+        "text": "Các chỉ số quản lý lead"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thời gian phản hồi đầu tiên trung bình và tỷ lệ đạt SLA, theo nhân viên và nguồn.",
+          "Tỷ lệ lead chuyển thành cơ hội, cơ hội thành giao dịch, theo nguồn và chiến dịch.",
+          "Phân bổ lý do mất theo nguồn và dự án.",
+          "Số lead đang mở trên mỗi nhân viên, để cân bằng tải.",
+          "Chi phí trên mỗi lead và trên mỗi giao dịch, khi kết hợp với chi phí chiến dịch."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ quản lý lead ra sao"
+      },
+      {
+        "type": "p",
+        "text": "LandCore nhập lead không trùng khi gửi lại, kiểm tra nghi trùng, gắn lead với chiến dịch trong pháp nhân và dự án khi tạo. Lead có SLA, máy trạng thái, chuyển đổi thành khách hàng và cơ hội, và có thể chuyển cho người dùng nội bộ đang hoạt động. Lý do mất lead và thua cơ hội dùng danh mục hai cấp, bắt buộc khi đóng; mở lại lead hoặc cơ hội cần quyền riêng và có nhật ký. Nguồn lead và kênh chiến dịch là danh mục do doanh nghiệp quản lý. Report Studio có tập dữ liệu lead với cột lý do mất, và trợ lý AI có công cụ chỉ đọc danh sách lead theo quyền người hỏi."
+      }
+    ],
+    "faq": [
+      {
+        "q": "SLA phản hồi lead bao nhiêu là hợp lý?",
+        "a": "Tùy nguồn lead và năng lực đội ngũ. Lead từ quảng cáo nên được phản hồi nhanh nhất có thể trong giờ làm việc; hãy đo thực tế rồi điều chỉnh."
+      },
+      {
+        "q": "Có nên bắt buộc lý do mất khi đóng lead?",
+        "a": "Có, và nên dùng danh mục cố định thay vì văn bản tự do, để phân tích được nguyên nhân theo nguồn, dự án và nhân viên."
+      },
+      {
+        "q": "Ai được mở lại lead đã đóng?",
+        "a": "Người có quyền mở lại riêng, với lịch sử được ghi nhận, để tránh việc đóng mở tùy tiện làm sai lệch chỉ số."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-lead-management-sla",
+    "title": "Real Estate Lead Management: Response SLAs and Lost Reasons",
+    "description": "How to manage real estate leads: duplicate-free multichannel intake, assignment, response SLAs, status lifecycle, lost reasons and controlled reopening.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "In real estate, leads are expensive. Every phone number left on a landing page may cost hundreds of thousands of dong in advertising. Yet many leads are wasted: nobody calls back the same day, three salespeople call the same person, or a lead is marked \"not interested\" after one call without anyone checking. When leads sit in spreadsheets split between teams, management cannot tell how many were handled, how quickly and why they did not convert."
+      },
+      {
+        "type": "p",
+        "text": "This article covers managing real estate leads from receipt to conversion or closure, focusing on the response service level agreement (SLA)."
+      },
+      {
+        "type": "h2",
+        "text": "Why response speed matters"
+      },
+      {
+        "type": "p",
+        "text": "A buyer who leaves details on a landing page is usually at peak interest and is probably leaving details with other projects too. The first company to call back and advise well often wins. Calling back days later, the buyer may not remember which project they enquired about. The lead response SLA is therefore one of the sales team's most important operating metrics."
+      },
+      {
+        "type": "h2",
+        "text": "The lead lifecycle"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "lead-lifecycle",
+          "kind": "flow",
+          "title": "The lifecycle of a real estate lead",
+          "caption": "Each lead passes through clear statuses with an owner and a deadline at each step; lost leads must carry a reason from a list.",
+          "alt": "Six-step flow: receive the lead from a channel, check duplicates, assign a salesperson, contact within SLA, qualify needs, convert to customer and opportunity or close with a lost reason.",
+          "steps": [
+            {
+              "label": "Receive lead",
+              "detail": "Source, campaign, project"
+            },
+            {
+              "label": "Check duplicates",
+              "detail": "Phone, email"
+            },
+            {
+              "label": "Assign",
+              "detail": "By project, area, shift"
+            },
+            {
+              "label": "Contact within SLA",
+              "detail": "First response"
+            },
+            {
+              "label": "Qualify",
+              "detail": "Budget, product, timing"
+            },
+            {
+              "label": "Convert or close",
+              "detail": "Customer, opportunity, lost reason"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Duplicate-free intake"
+      },
+      {
+        "type": "p",
+        "text": "Leads arrive from landing pages, ads, the hotline, events and agencies. Whether entered by hand or through an integration, resending the same lead must not create a second record, and leads matching existing customers should be flagged immediately. Each lead carries its source and campaign for later measurement."
+      },
+      {
+        "type": "h3",
+        "text": "Assignment"
+      },
+      {
+        "type": "p",
+        "text": "Assignment rules should be clear: by project, area, shift or round-robin within a team. Leads from existing customers should go back to the salesperson who served them. When someone is on leave or leaves, their leads are transferred with history intact."
+      },
+      {
+        "type": "h3",
+        "text": "Contact within SLA"
+      },
+      {
+        "type": "p",
+        "text": "The SLA sets the maximum time from assignment to first response, and possibly a deadline for qualification. Configure it by source or priority: launch-event leads need faster response than leads from an old list."
+      },
+      {
+        "type": "h2",
+        "text": "Designing realistic SLAs"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "lead-sla",
+          "kind": "matrix",
+          "title": "Example lead response SLAs by source",
+          "caption": "Hypothetical example; set levels that match your team's capacity. An SLA that is too tight without enough people only produces breach reports.",
+          "alt": "Hypothetical table of SLAs by lead source: landing pages and ads within 15 business minutes; hotline 30 minutes; launch events 4 hours; referrals 1 day.",
+          "corner": "Lead source",
+          "columns": [
+            "First response",
+            "Qualification"
+          ],
+          "rows": [
+            {
+              "label": "Landing page, ads",
+              "cells": [
+                "15 business minutes",
+                "2 days"
+              ]
+            },
+            {
+              "label": "Hotline",
+              "cells": [
+                "30 minutes",
+                "2 days"
+              ]
+            },
+            {
+              "label": "Launch event",
+              "cells": [
+                "4 hours",
+                "3 days"
+              ]
+            },
+            {
+              "label": "Referral",
+              "cells": [
+                "1 day",
+                "5 days"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "When setting SLAs, account for business hours, holidays and real capacity. An unachievable SLA keeps reports permanently red until everyone ignores them. Start at a sensible level, measure for a few weeks and adjust. Leads close to breaching should trigger a reminder to the owner, and breached leads should be escalated to the team lead."
+      },
+      {
+        "type": "h2",
+        "text": "Lost reasons: the most valuable funnel data"
+      },
+      {
+        "type": "p",
+        "text": "Most leads will not convert. What matters is knowing why. Free-text lost reasons cannot be analysed. Use a two-level catalogue, for example \"Price\" with \"over budget\" and \"competitor cheaper\"; \"Product\" with \"no suitable type\" and \"location\"; \"Contact\" with \"unreachable\" and \"wrong number\". A lost reason should be mandatory when closing a lead."
+      },
+      {
+        "type": "p",
+        "text": "Closed leads can be reopened when the buyer returns, but reopening should require a specific permission and be logged. Otherwise staff may close leads in bulk to tidy their list and reopen them later, distorting the metrics."
+      },
+      {
+        "type": "h2",
+        "text": "Example: a week of lead operations"
+      },
+      {
+        "type": "p",
+        "text": "A brokerage runs a campaign for an apartment project. Each morning the team lead reviews new leads by source, leads close to their response deadline and leads already in breach. Seeing one salesperson holding too many open leads while another has capacity, the team lead transfers some, and the call history travels with each lead. At week's end the team reviews lost reasons: if \"unreachable\" dominates one source, the landing page form may be capturing badly formatted numbers; if \"over budget\" rises sharply, the ads may target the wrong segment. These decisions are only possible when leads live in one system with standard statuses and reasons."
+      },
+      {
+        "type": "p",
+        "text": "Agency leads are often overlooked. When an agency refers a buyer, customer ownership and commission depend on when the lead was recorded. Recording the time and source on receipt reduces disputes between channels."
+      },
+      {
+        "type": "h2",
+        "text": "Lead management metrics"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Average first response time and SLA compliance, by salesperson and source.",
+          "Lead-to-opportunity and opportunity-to-deal conversion by source and campaign.",
+          "Distribution of lost reasons by source and project.",
+          "Open leads per salesperson, to balance workload.",
+          "Cost per lead and per deal, combined with campaign costs."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports lead management"
+      },
+      {
+        "type": "p",
+        "text": "LandCore imports leads idempotently, flags possible duplicates and links leads to a campaign within the legal entity and project at creation. Leads have an SLA, a status lifecycle, conversion to customer and opportunity, and can be transferred to active internal users. Lost lead and lost opportunity reasons use a two-level catalogue that is mandatory on closure; reopening a lead or opportunity requires a dedicated permission and is logged. Lead sources and campaign channels are business-managed catalogues. Report Studio includes a leads dataset with lost reasons, and the AI assistant has a read-only lead list tool scoped to the asking user's permissions."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is a reasonable lead response SLA?",
+        "a": "It depends on the source and your team's capacity. Ad leads deserve the fastest possible response in business hours; measure and adjust."
+      },
+      {
+        "q": "Should a lost reason be mandatory?",
+        "a": "Yes, from a fixed catalogue rather than free text, so causes can be analysed by source, project and salesperson."
+      },
+      {
+        "q": "Who may reopen a closed lead?",
+        "a": "Someone with a dedicated reopen permission, with the change logged, to prevent casual closing and reopening that distorts metrics."
+      }
+    ]
+  }
+}

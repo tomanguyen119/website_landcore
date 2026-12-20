@@ -1,0 +1,368 @@
+{
+ "key": "sensitivity-analysis-price-velocity",
+ "published": "2026-10-23",
+ "topic": "business-intelligence",
+ "cover": "investmentCases",
+ "modules": [
+  "investment",
+  "pricing",
+  "analytics"
+ ],
+ "related": [
+  "investment-feasibility-npv-irr",
+  "cash-flow-planning-developers",
+  "price-list-versioning"
+ ],
+ "vi": {
+  "slug": "phan-tich-do-nhay-gia-ban-toc-do-ban",
+  "title": "Phân tích độ nhạy giá bán × tốc độ bán cho dự án bất động sản",
+  "description": "Phân tích độ nhạy hai chiều giá bán và tốc độ bán giúp chủ đầu tư biết dự án chịu được kịch bản xấu đến đâu, nên giữ giá hay đẩy hàng và khi nào cần hành động.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Hai biến số quyết định nhiều nhất tới hiệu quả của một dự án bất động sản để bán là giá bán và tốc độ bán. Giá cao hơn tăng doanh thu nhưng có thể làm chậm tốc độ; bán nhanh hơn giúp thu tiền sớm, giảm chi phí vốn nhưng có thể phải đánh đổi bằng chiết khấu. Trong các cuộc họp chiến lược, câu hỏi “nên giữ giá hay đẩy hàng” thường được trả lời bằng cảm nhận."
+   },
+   {
+    "type": "p",
+    "text": "Phân tích độ nhạy hai chiều – giá bán × tốc độ bán – biến câu hỏi đó thành một bảng số cụ thể: với mỗi tổ hợp giá và tốc độ, dự án đạt NPV, IRR, vốn đỉnh bao nhiêu. Bài viết giải thích cách dựng và đọc bảng độ nhạy này, cùng những lưu ý để không hiểu sai kết quả."
+   },
+   {
+    "type": "h2",
+    "text": "Vì sao cần phân tích hai chiều"
+   },
+   {
+    "type": "p",
+    "text": "Phân tích một chiều (chỉ thay đổi giá, giữ nguyên các biến khác) dễ làm nhưng thiếu thực tế: trong thị trường thật, giá và tốc độ không độc lập. Bảng hai chiều cho phép ban điều hành nhìn thấy đồng thời:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Vùng an toàn: các tổ hợp giá – tốc độ mà dự án vẫn đạt lợi suất yêu cầu.",
+     "Vùng cảnh báo: dự án vẫn có lãi nhưng dưới mục tiêu.",
+     "Vùng rủi ro: NPV âm hoặc vốn đỉnh vượt khả năng thu xếp."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "sensitivity",
+     "kind": "matrix",
+     "title": "Ví dụ bảng độ nhạy NPV theo giá bán và tốc độ bán",
+     "caption": "Ví dụ giả định, NPV tính bằng tỷ đồng. Cùng mức giảm 5% giá, dự án vẫn an toàn nếu giữ được tốc độ cơ sở nhưng rơi vào vùng rủi ro nếu tốc độ chậm 40%.",
+     "alt": "Bảng ví dụ độ nhạy NPV dự án theo ba mức giá bán giảm 5%, cơ sở, tăng 5% và ba mức tốc độ bán chậm 40%, chậm 20%, cơ sở; các giá trị NPV giả định cho thấy vùng an toàn và vùng rủi ro.",
+     "note": "Ví dụ giả định, không phải số liệu của dự án thật.",
+     "corner": "Tốc độ \\ Giá",
+     "columns": [
+      "Giá −5%",
+      "Giá cơ sở",
+      "Giá +5%"
+     ],
+     "rows": [
+      {
+       "label": "Tốc độ cơ sở",
+       "cells": [
+        "95",
+        "140",
+        "182"
+       ]
+      },
+      {
+       "label": "Chậm 20%",
+       "cells": [
+        "41",
+        "84",
+        "124"
+       ]
+      },
+      {
+       "label": "Chậm 40%",
+       "cells": [
+        "−18",
+        "22",
+        "60"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Cách dựng bảng độ nhạy"
+   },
+   {
+    "type": "h3",
+    "text": "Bước 1: chọn biến và khoảng biến thiên"
+   },
+   {
+    "type": "p",
+    "text": "Giá bán thường biến thiên theo bước 2,5% hoặc 5% quanh giá cơ sở; tốc độ bán theo bước 10% hoặc 20% (ví dụ chậm 20% nghĩa là số căn bán mỗi kỳ bằng 80% kịch bản cơ sở). Khoảng biến thiên nên đủ rộng để bao gồm kịch bản xấu mà ban điều hành cho là có thể xảy ra."
+   },
+   {
+    "type": "h3",
+    "text": "Bước 2: tính lại toàn bộ lịch dòng tiền cho mỗi ô"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi ô trong bảng không chỉ là doanh thu nhân hệ số. Khi tốc độ chậm lại, dòng thu dịch sang các kỳ sau, chi phí bán hàng và hoa hồng dịch theo, lãi vay tăng do vốn đỉnh sâu hơn và kéo dài hơn. Bảng độ nhạy chỉ đúng khi mỗi ô được tính từ một lịch dòng tiền đầy đủ."
+   },
+   {
+    "type": "h3",
+    "text": "Bước 3: chọn chỉ số hiển thị"
+   },
+   {
+    "type": "p",
+    "text": "NPV là chỉ số phổ biến nhất cho bảng độ nhạy. Nên có thêm bảng vốn đỉnh – vì một tổ hợp có NPV dương vẫn có thể đòi hỏi vốn vượt khả năng thu xếp – và nếu cần, bảng IRR."
+   },
+   {
+    "type": "p",
+    "text": "Khi trình bày, nên tô màu theo ba vùng an toàn, cảnh báo, rủi ro dựa trên ngưỡng mà ban điều hành đã thống nhất từ trước, chẳng hạn NPV tối thiểu hoặc lợi suất yêu cầu. Ngưỡng phải được chốt trước khi nhìn bảng, nếu không người trình bày dễ chọn ngưỡng sao cho kết quả trông đẹp. Đánh dấu rõ ô kịch bản cơ sở để người đọc luôn biết điểm xuất phát."
+   },
+   {
+    "type": "h2",
+    "text": "Đọc bảng độ nhạy để ra quyết định"
+   },
+   {
+    "type": "p",
+    "text": "Một số câu hỏi bảng độ nhạy giúp trả lời:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Dự án chịu được tốc độ chậm bao nhiêu trước khi NPV âm, ở mức giá hiện tại?",
+     "Giảm 5% giá cần tăng tốc độ bao nhiêu để bù lại?",
+     "Ở kịch bản tốc độ chậm, vốn đỉnh tăng bao nhiêu và kéo dài thêm bao lâu?"
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Kết hợp với số liệu bán hàng thực tế, bảng độ nhạy trở thành công cụ theo dõi: nếu tốc độ thực tế trong ba tháng liên tiếp nằm ở dòng “chậm 20%”, ban điều hành biết ngay dự án đang ở ô nào và khoảng cách tới vùng rủi ro."
+   },
+   {
+    "type": "h2",
+    "text": "Những lưu ý để không hiểu sai"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Bảng độ nhạy không phải dự báo: nó cho biết “nếu… thì…”, không nói kịch bản nào sẽ xảy ra.",
+     "Giá và tốc độ có quan hệ với nhau; tổ hợp “giá tăng 5%, tốc độ cơ sở” có thể không thực tế trong thị trường yếu.",
+     "Các biến khác (chi phí xây dựng, tiến độ, lãi suất) được giữ nguyên trong bảng hai chiều; cần phân tích riêng hoặc kết hợp với kịch bản.",
+     "Chiết khấu, khuyến mãi làm giảm giá thực thu; khi so sánh với thực tế, dùng giá thuần sau chiết khấu chứ không phải giá niêm yết.",
+     "Trần thu tiền theo luật làm dòng thu không tăng tuyến tính theo tốc độ bán; cần tính đúng lịch thu cho từng kịch bản."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Dùng bảng độ nhạy trong quy trình điều hành"
+   },
+   {
+    "type": "p",
+    "text": "Bảng độ nhạy có giá trị nhất khi được gắn với phương án đầu tư đã duyệt và được xem lại định kỳ – mỗi quý, hoặc khi thị trường có biến động. Khi đề xuất điều chỉnh bảng giá, phòng kinh doanh nên kèm vị trí của dự án trên bảng độ nhạy trước và sau điều chỉnh, để ban điều hành nhìn thấy đánh đổi bằng con số."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ phân tích độ nhạy ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Phân tích hiệu quả đầu tư từ lịch dòng tiền theo kịch bản cơ sở, lạc quan, bi quan, nhập được từ Excel.",
+     "Bảng độ nhạy giá × tốc độ bán; NPV, IRR, MIRR, hoàn vốn, hòa vốn theo % và số căn, vốn đỉnh – tính bằng số thập phân chính xác.",
+     "So sánh kịch bản và so sánh phương án; kết quả gắn phiên bản dữ liệu và đóng băng khi phương án được duyệt.",
+     "Dashboard bán hàng và kế hoạch có phiên bản giúp đối chiếu tốc độ thực tế với giả định; tác tử AI đầu tư chỉ đọc kết quả phân tích."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Bảng độ nhạy khác phân tích kịch bản thế nào?",
+    "a": "Phân tích kịch bản thay đổi nhiều biến cùng lúc theo một câu chuyện (cơ sở, lạc quan, bi quan); bảng độ nhạy thay đổi có hệ thống hai biến để thấy toàn bộ vùng kết quả."
+   },
+   {
+    "q": "Nên dùng bước biến thiên bao nhiêu?",
+    "a": "Thường 2,5–5% cho giá và 10–20% cho tốc độ bán; khoảng biến thiên cần bao gồm kịch bản xấu mà ban điều hành cho là có thể xảy ra."
+   },
+   {
+    "q": "Có cần tính lại toàn bộ dòng tiền cho mỗi ô không?",
+    "a": "Có. Tốc độ bán thay đổi làm dịch dòng thu, chi phí bán hàng và lãi vay theo thời gian; chỉ nhân hệ số vào doanh thu sẽ cho kết quả sai."
+   }
+  ]
+ },
+ "en": {
+  "slug": "sensitivity-analysis-price-velocity",
+  "title": "Price × sales-velocity sensitivity for real estate projects",
+  "description": "A two-way price × sales-velocity sensitivity table shows how much downside a project can absorb, whether to hold price or push volume, and when to act.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "The two variables that most determine the returns of a build-to-sell project are price and sales velocity. Higher prices raise revenue but may slow sales; faster sales bring cash earlier and cut funding costs but may require discounts. In strategy meetings, “hold the price or push volume?” is often answered by gut feeling."
+   },
+   {
+    "type": "p",
+    "text": "A two-way sensitivity analysis – price × velocity – turns that question into a concrete table: for each combination, what NPV, IRR and peak capital does the project reach? This article explains how to build and read such a table and how to avoid misreading it."
+   },
+   {
+    "type": "h2",
+    "text": "Why two-way analysis"
+   },
+   {
+    "type": "p",
+    "text": "One-way analysis (change price, hold everything else) is easy but unrealistic: in real markets, price and velocity are not independent. A two-way table shows at once:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The safe zone: combinations where the project still meets the required return.",
+     "The warning zone: profitable, but below target.",
+     "The risk zone: negative NPV or peak capital beyond what can be financed."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "sensitivity",
+     "kind": "matrix",
+     "title": "Example NPV sensitivity to price and sales velocity",
+     "caption": "Hypothetical example, NPV in billion dong. With prices 5% lower the project stays safe at base velocity but falls into the risk zone if sales are 40% slower.",
+     "alt": "Example sensitivity table of project NPV for three price levels – minus 5%, base, plus 5% – and three velocity levels – 40% slower, 20% slower, base – with hypothetical NPV values showing safe and risk zones.",
+     "note": "Hypothetical example, not data from a real project.",
+     "corner": "Velocity \\ Price",
+     "columns": [
+      "Price −5%",
+      "Base price",
+      "Price +5%"
+     ],
+     "rows": [
+      {
+       "label": "Base velocity",
+       "cells": [
+        "95",
+        "140",
+        "182"
+       ]
+      },
+      {
+       "label": "20% slower",
+       "cells": [
+        "41",
+        "84",
+        "124"
+       ]
+      },
+      {
+       "label": "40% slower",
+       "cells": [
+        "−18",
+        "22",
+        "60"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Building the table"
+   },
+   {
+    "type": "h3",
+    "text": "Step 1: choose variables and ranges"
+   },
+   {
+    "type": "p",
+    "text": "Price usually varies in 2.5% or 5% steps around the base; velocity in 10% or 20% steps (20% slower means 80% of base units sold per period). The range should cover the downside management considers plausible."
+   },
+   {
+    "type": "h3",
+    "text": "Step 2: recompute the full cash-flow schedule for each cell"
+   },
+   {
+    "type": "p",
+    "text": "Each cell is not revenue times a factor. Slower sales push inflows later, shift sales costs and commissions, and raise interest as peak capital deepens and lasts longer. The table is only right when each cell comes from a complete cash-flow schedule."
+   },
+   {
+    "type": "h3",
+    "text": "Step 3: choose the metrics"
+   },
+   {
+    "type": "p",
+    "text": "NPV is the most common. Add a peak-capital table – a combination with positive NPV may still need more funding than you can raise – and, if useful, an IRR table."
+   },
+   {
+    "type": "p",
+    "text": "When presenting, colour cells into safe, warning and risk zones using thresholds management agreed beforehand, such as a minimum NPV or required return. Fix thresholds before looking at the table, or presenters may pick thresholds that make results look good. Mark the base-case cell clearly so readers always know the starting point."
+   },
+   {
+    "type": "h2",
+    "text": "Reading the table to decide"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "How much slower can sales be at today’s price before NPV turns negative?",
+     "How much faster must sales be to offset a 5% price cut?",
+     "In the slow case, how much deeper is peak capital and for how much longer?"
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Combined with actual sales data, the table becomes a tracking tool: if actual velocity sits on the “20% slower” row for three months, management knows which cell the project is in and how far it is from the risk zone."
+   },
+   {
+    "type": "h2",
+    "text": "Cautions"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "A sensitivity table is not a forecast: it says “if… then…”, not which case will happen.",
+     "Price and velocity are related; “price +5%, base velocity” may be unrealistic in a weak market.",
+     "Other variables (construction cost, timing, interest rates) are held constant; analyse them separately or through scenarios.",
+     "Discounts and promotions reduce realised price; compare actuals using net price, not list price.",
+     "Statutory collection caps mean inflows do not scale linearly with velocity; compute the correct schedule per case."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Using the table in management"
+   },
+   {
+    "type": "p",
+    "text": "The table is most valuable when tied to the approved investment case and reviewed regularly – quarterly or when the market moves. When proposing a price-list change, sales should show the project’s position on the table before and after, so management sees the trade-off in numbers."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports sensitivity analysis"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Investment analysis from cash-flow schedules by base, upside and downside scenario, importable from Excel.",
+     "A price × velocity sensitivity table; NPV, IRR, MIRR, payback, break-even in % and units, and peak capital – with exact decimal arithmetic.",
+     "Scenario and case comparison; results tied to the data version and frozen when the case is approved.",
+     "Sales dashboards and versioned plans make it easy to compare actual velocity with assumptions; the investment AI agent only reads analysis results."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How does a sensitivity table differ from scenario analysis?",
+    "a": "Scenarios change several variables together around a story (base, upside, downside); a sensitivity table varies two variables systematically to show the whole range of outcomes."
+   },
+   {
+    "q": "What step sizes should we use?",
+    "a": "Typically 2.5–5% for price and 10–20% for velocity; the range should include the downside management considers plausible."
+   },
+   {
+    "q": "Must the full cash flow be recomputed for each cell?",
+    "a": "Yes. Velocity shifts inflows, sales costs and interest over time; scaling revenue alone gives wrong results."
+   }
+  ]
+ }
+}

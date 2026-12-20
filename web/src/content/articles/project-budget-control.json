@@ -1,0 +1,431 @@
+{
+  "key": "project-budget-control",
+  "published": "2026-12-08",
+  "topic": "real-estate-management",
+  "cover": "budgets",
+  "modules": [
+    "finance",
+    "operations",
+    "projects",
+    "analytics"
+  ],
+  "related": [
+    "procurement-for-developers",
+    "payables-three-way-match",
+    "cash-flow-planning-developers"
+  ],
+  "vi": {
+    "slug": "kiem-soat-ngan-sach-du-an-bat-dong-san",
+    "title": "Kiểm soát ngân sách dự án bất động sản theo mã chi phí",
+    "description": "Cách kiểm soát ngân sách dự án bất động sản: phiên bản ngân sách có duyệt, mã chi phí, so với cam kết đơn mua, đã nhận, đề nghị thanh toán và cảnh báo vượt.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Một dự án bất động sản có tổng mức đầu tư hàng trăm, hàng nghìn tỷ đồng, kéo dài nhiều năm. Ngân sách được lập trong phương án đầu tư, nhưng sau đó thường nằm trong một tệp Excel của phòng kế hoạch, cập nhật vài tháng một lần. Trong khi đó, các khoản chi được cam kết hằng ngày qua đơn mua, hợp đồng nhà thầu, đề nghị thanh toán. Khi phát hiện vượt ngân sách, tiền đã được cam kết hoặc đã chi."
+      },
+      {
+        "type": "p",
+        "text": "Kiểm soát ngân sách hiệu quả không phải là báo cáo vượt ngân sách sau khi sự việc đã xảy ra, mà là cho người ra quyết định thấy tình trạng ngân sách ngay tại thời điểm duyệt chi. Bài viết này trình bày cách làm điều đó."
+      },
+      {
+        "type": "h2",
+        "text": "Ngân sách theo mã chi phí"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "budget-codes",
+          "kind": "tree",
+          "title": "Ví dụ cấu trúc mã chi phí của dự án",
+          "caption": "Ví dụ tham khảo; hệ mã chi phí do doanh nghiệp tự xây dựng, cần thống nhất giữa ngân sách, mua sắm và thanh toán.",
+          "alt": "Sơ đồ cây mã chi phí dự án gồm bốn nhóm: đất và pháp lý, xây dựng, bán hàng và marketing, quản lý dự án, mỗi nhóm có các mã con ví dụ.",
+          "root": "Ngân sách dự án",
+          "children": [
+            {
+              "label": "Đất, pháp lý",
+              "children": [
+                "Tiền sử dụng đất",
+                "Tư vấn pháp lý"
+              ]
+            },
+            {
+              "label": "Xây dựng",
+              "children": [
+                "Phần móng",
+                "Phần thân",
+                "Hoàn thiện"
+              ]
+            },
+            {
+              "label": "Bán hàng, marketing",
+              "children": [
+                "Nhà mẫu",
+                "Quảng cáo",
+                "Hoa hồng"
+              ]
+            },
+            {
+              "label": "Quản lý dự án",
+              "children": [
+                "Ban quản lý",
+                "Tư vấn giám sát"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Mã chi phí là ngôn ngữ chung giữa ngân sách và chi tiêu. Nếu ngân sách lập theo một cách phân loại, còn đơn mua và đề nghị thanh toán theo cách khác, không thể so sánh. Hệ mã nên do doanh nghiệp xây dựng phù hợp với cách quản lý của mình, đủ chi tiết để kiểm soát nhưng không quá chi tiết đến mức không ai gắn đúng."
+      },
+      {
+        "type": "h2",
+        "text": "Phiên bản và phê duyệt"
+      },
+      {
+        "type": "p",
+        "text": "Ngân sách dự án thay đổi theo thời gian: điều chỉnh thiết kế, biến động giá vật liệu, thay đổi phạm vi. Mỗi lần điều chỉnh nên là một phiên bản mới, được trình duyệt; người lập không tự duyệt. Khi phiên bản mới được duyệt, phiên bản cũ chuyển sang bị thay thế. Mỗi dự án chỉ có một phiên bản đang hiệu lực, và tại một thời điểm chỉ một phiên bản đang soạn hoặc chờ duyệt. Phiên bản đã trình không sửa."
+      },
+      {
+        "type": "p",
+        "text": "Cách làm này cho phép trả lời những câu hỏi như: ngân sách ban đầu là bao nhiêu, đã điều chỉnh mấy lần, mỗi lần tăng giảm ở mã nào, ai duyệt."
+      },
+      {
+        "type": "h2",
+        "text": "So sánh ngân sách với cam kết và thực chi"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "budget-layers",
+          "kind": "bars",
+          "title": "Ví dụ so sánh ngân sách một mã chi phí",
+          "caption": "Số liệu giả định cho một mã chi phí, đơn vị tỷ đồng; cam kết là đơn mua đã phát hành, chưa gồm thuế.",
+          "alt": "Biểu đồ cột giả định cho một mã chi phí: ngân sách duyệt 50, cam kết 42, đã nhận 30, đã đề nghị thanh toán 25, đã chi 20 tỷ đồng.",
+          "unit": "tỷ đồng",
+          "note": "Số liệu minh họa giả định",
+          "items": [
+            {
+              "label": "Ngân sách đã duyệt",
+              "value": 50
+            },
+            {
+              "label": "Cam kết đơn mua",
+              "value": 42
+            },
+            {
+              "label": "Đã nhận",
+              "value": 30
+            },
+            {
+              "label": "Đề nghị thanh toán",
+              "value": 25
+            },
+            {
+              "label": "Đã chi",
+              "value": 20
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Có nhiều lớp số liệu cần đặt cạnh ngân sách:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cam kết: giá trị các đơn mua và hợp đồng đã phát hành. Đây là số quan trọng nhất cho kiểm soát, vì khi đơn đã phát hành, doanh nghiệp đã có nghĩa vụ.",
+          "Đã nhận: giá trị hàng hóa, dịch vụ đã nhận.",
+          "Đã đề nghị thanh toán và đã chi."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Ngân sách còn lại nên tính trên cam kết, không chỉ trên thực chi. Một mã có thực chi 20 tỷ trên ngân sách 50 tỷ trông vẫn còn nhiều, nhưng nếu cam kết đã 48 tỷ thì gần như không còn chỗ."
+      },
+      {
+        "type": "p",
+        "text": "Các khoản chi có mã không nằm trong ngân sách, hoặc không gắn mã, cần được hiển thị riêng để xử lý; nếu không, chúng sẽ âm thầm làm sai lệch bức tranh."
+      },
+      {
+        "type": "h2",
+        "text": "Cảnh báo hay chặn?"
+      },
+      {
+        "type": "p",
+        "text": "Khi một đơn mua hoặc đề nghị thanh toán làm vượt ngân sách của mã chi phí, hệ thống có thể cảnh báo hoặc chặn. Chặn cứng giúp kỷ luật nhưng có thể làm tắc công việc khi ngân sách chưa kịp điều chỉnh. Cảnh báo linh hoạt hơn nhưng phụ thuộc vào ý thức người duyệt. Nhiều doanh nghiệp bắt đầu với cảnh báo, hiển thị rõ cho người duyệt, và chuyển sang chặn với các mã quan trọng khi quy trình điều chỉnh ngân sách đã nhanh."
+      },
+      {
+        "type": "h2",
+        "text": "Ngân sách và dòng tiền"
+      },
+      {
+        "type": "p",
+        "text": "Ngân sách trả lời câu hỏi “được phép chi bao nhiêu”, còn dòng tiền trả lời “khi nào phải chi và có đủ tiền không”. Với chủ đầu tư, hai câu hỏi này gắn chặt: dòng tiền thu từ khách theo tiến độ thanh toán phải đủ bù dòng tiền chi theo tiến độ thi công và các cam kết mua sắm. Khi đặt ngân sách đã duyệt, cam kết đơn mua, lịch thanh toán của khách và thực thu thực chi trên cùng một nền dữ liệu, ban tài chính nhìn thấy sớm những tháng có nguy cơ thiếu hụt."
+      },
+      {
+        "type": "p",
+        "text": "Ngân sách cũng nên được rà soát định kỳ, ví dụ hằng quý, chứ không chỉ khi phát sinh vượt. Việc rà soát giúp phát hiện các mã còn dư nhiều để điều chuyển, các mã có xu hướng vượt để chuẩn bị điều chỉnh, và các giả định của phương án đầu tư không còn đúng."
+      },
+      {
+        "type": "h3",
+        "text": "Ai xem được ngân sách?"
+      },
+      {
+        "type": "p",
+        "text": "Ngân sách là thông tin nhạy cảm, đặc biệt với nhà thầu và nhà cung cấp. Quyền xem nên giới hạn theo dự án và vai trò: giám đốc dự án xem ngân sách dự án mình, phòng mua hàng thấy phần còn lại của mã khi lập đơn, ban điều hành thấy toàn bộ."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ và checklist"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ: ngân sách phiên bản 2 của dự án E có mã “Nhà mẫu” 6 tỷ đồng. Các đơn mua đã phát hành cho mã này là 5,4 tỷ. Một đề nghị thanh toán mới 0,9 tỷ gắn mã nhà mẫu được lập; hệ thống hiển thị trạng thái vượt cho người duyệt kèm số liệu. Giám đốc dự án quyết định lập phiên bản ngân sách 3 điều chỉnh mã nhà mẫu lên 6,8 tỷ, giảm mã quảng cáo tương ứng, và trình tổng giám đốc duyệt trước khi duyệt thanh toán."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hệ mã chi phí thống nhất giữa ngân sách, mua sắm, thanh toán.",
+          "Ngân sách có phiên bản, người duyệt khác người lập.",
+          "So sánh với cam kết, không chỉ thực chi.",
+          "Hiển thị riêng khoản không mã hoặc ngoài ngân sách.",
+          "Chính sách cảnh báo hay chặn được quyết định rõ."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ kiểm soát ngân sách ra sao"
+      },
+      {
+        "type": "p",
+        "text": "LandCore quản lý ngân sách dự án theo phiên bản với dòng theo mã chi phí do doanh nghiệp nhập; trình qua quy trình BUDGET, người lập không tự duyệt; duyệt bản mới thì bản cũ bị thay thế, mỗi dự án tối đa một bản đã duyệt. Màn hình so sánh ngân sách đã duyệt với cam kết từ đơn mua đã phát hành và giá trị đã nhận, theo từng mã, kèm nhóm chưa gắn mã và mã ngoài ngân sách. Đề nghị thanh toán có dự án và mã chi phí được so với ngân sách còn lại; doanh nghiệp chọn cảnh báo, mặc định, hoặc chặn. Trợ lý AI có công cụ chỉ đọc so sánh ngân sách theo mã."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nên so ngân sách với thực chi hay cam kết?",
+        "a": "Với cả hai, nhưng cam kết quan trọng hơn cho kiểm soát vì đơn mua đã phát hành là nghĩa vụ của doanh nghiệp."
+      },
+      {
+        "q": "Điều chỉnh ngân sách thế nào cho minh bạch?",
+        "a": "Lập phiên bản mới, trình duyệt; phiên bản cũ được giữ với trạng thái bị thay thế để so sánh."
+      },
+      {
+        "q": "Có nên chặn cứng khi vượt ngân sách?",
+        "a": "Tùy mức độ trưởng thành của quy trình; có thể bắt đầu bằng cảnh báo và chặn dần với các mã quan trọng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-project-budget-control",
+    "title": "Controlling Real Estate Project Budgets by Cost Code",
+    "description": "How to control real estate project budgets: approved budget versions, cost codes, and comparison with purchase commitments, receipts, payments and overruns.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "A real estate project may have a total investment of hundreds or thousands of billions of dong over several years. The budget is set in the investment case, then often lives in a planning team spreadsheet updated every few months. Meanwhile, spending is committed daily through purchase orders, contractor agreements and payment requests. By the time an overrun is noticed, the money is committed or spent."
+      },
+      {
+        "type": "p",
+        "text": "Effective budget control is not reporting overruns after the fact; it is showing decision makers the budget position at the moment they approve spending. This article explains how."
+      },
+      {
+        "type": "h2",
+        "text": "Budgets by cost code"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "budget-codes",
+          "kind": "tree",
+          "title": "Example project cost code structure",
+          "caption": "Reference example; the cost code scheme is defined by the business and must be shared by budget, procurement and payments.",
+          "alt": "Tree of project cost codes in four groups: land and legal, construction, sales and marketing, project management, each with example sub-codes.",
+          "root": "Project budget",
+          "children": [
+            {
+              "label": "Land, legal",
+              "children": [
+                "Land use fees",
+                "Legal advice"
+              ]
+            },
+            {
+              "label": "Construction",
+              "children": [
+                "Foundations",
+                "Structure",
+                "Finishing"
+              ]
+            },
+            {
+              "label": "Sales, marketing",
+              "children": [
+                "Show units",
+                "Advertising",
+                "Commission"
+              ]
+            },
+            {
+              "label": "Project management",
+              "children": [
+                "Project office",
+                "Supervision consultants"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Cost codes are the shared language between budget and spending. If the budget uses one classification and orders and payment requests another, comparison is impossible. The scheme should fit how the business manages, detailed enough to control but not so detailed that nobody tags correctly."
+      },
+      {
+        "type": "h2",
+        "text": "Versions and approval"
+      },
+      {
+        "type": "p",
+        "text": "Project budgets change: design adjustments, material price swings, scope changes. Each change should be a new version submitted for approval, with no self-approval. When a new version is approved, the previous one becomes superseded. Each project has one version in force, and only one version in draft or pending at a time. Submitted versions cannot be edited."
+      },
+      {
+        "type": "p",
+        "text": "This lets you answer: what was the original budget, how many times was it revised, which codes moved each time and who approved?"
+      },
+      {
+        "type": "h2",
+        "text": "Comparing budget with commitments and spending"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "budget-layers",
+          "kind": "bars",
+          "title": "Example budget comparison for one cost code",
+          "caption": "Hypothetical figures for one cost code, in billions of dong; commitments are issued purchase orders before tax.",
+          "alt": "Hypothetical bar chart for one cost code: approved budget 50, commitments 42, received 30, payment requested 25, paid 20 billion dong.",
+          "unit": "billion dong",
+          "note": "Hypothetical illustrative figures",
+          "items": [
+            {
+              "label": "Approved budget",
+              "value": 50
+            },
+            {
+              "label": "Order commitments",
+              "value": 42
+            },
+            {
+              "label": "Received",
+              "value": 30
+            },
+            {
+              "label": "Payment requested",
+              "value": 25
+            },
+            {
+              "label": "Paid",
+              "value": 20
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Several layers of data belong beside the budget:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Commitments: the value of issued orders and contracts. This is the most important number for control, because an issued order is an obligation.",
+          "Received: goods and services delivered.",
+          "Payment requested and paid."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Remaining budget should be calculated on commitments, not just payments. A code with 20 billion paid against a 50 billion budget looks healthy, but if commitments are already 48 billion there is almost no room left."
+      },
+      {
+        "type": "p",
+        "text": "Spending under codes outside the budget, or with no code, should be shown separately for action; otherwise it quietly distorts the picture."
+      },
+      {
+        "type": "h2",
+        "text": "Warn or block?"
+      },
+      {
+        "type": "p",
+        "text": "When an order or payment request pushes a cost code over budget, the system can warn or block. Hard blocks enforce discipline but can stall work when the budget has not yet been revised. Warnings are more flexible but rely on the approver. Many businesses start with clear warnings for approvers and move to blocking on key codes once budget revisions are fast."
+      },
+      {
+        "type": "h2",
+        "text": "Budget and cash flow"
+      },
+      {
+        "type": "p",
+        "text": "A budget answers \"how much may we spend\", cash flow answers \"when must we pay and will we have the money\". For developers they are tightly linked: buyer installments must cover construction payments and procurement commitments. With the approved budget, order commitments, buyer payment schedules and actual cash in and out on one data foundation, finance sees months at risk of shortfall early."
+      },
+      {
+        "type": "p",
+        "text": "Budgets should also be reviewed periodically, for example quarterly, not only when an overrun appears. Reviews reveal codes with large surpluses to reallocate, codes trending over budget to revise, and investment case assumptions that no longer hold."
+      },
+      {
+        "type": "h3",
+        "text": "Who can see the budget?"
+      },
+      {
+        "type": "p",
+        "text": "Budgets are sensitive, especially towards contractors and suppliers. Limit access by project and role: project directors see their project's budget, purchasing sees remaining budget per code when ordering, and management sees everything."
+      },
+      {
+        "type": "h2",
+        "text": "Example and checklist"
+      },
+      {
+        "type": "p",
+        "text": "Example: version 2 of project E's budget has a \"Show units\" code of 6 billion dong. Issued orders under it total 5.4 billion. A new 0.9 billion payment request tagged to show units is raised; the approver sees an overrun status with figures. The project director prepares budget version 3, raising show units to 6.8 billion and cutting advertising accordingly, and submits it to the general director before approving the payment."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "One cost code scheme for budget, procurement and payments.",
+          "Versioned budgets with an approver other than the author.",
+          "Compare with commitments, not just payments.",
+          "Show uncoded or out-of-budget spending separately.",
+          "A clear warn-or-block policy."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports budget control"
+      },
+      {
+        "type": "p",
+        "text": "LandCore manages project budgets as versions with lines by business-defined cost codes; versions go through the BUDGET workflow without self-approval, approving a new version supersedes the old, and each project has at most one approved version. The comparison screen sets the approved budget against commitments from issued orders and received value, by code, with groups for uncoded and out-of-budget spending. Payment requests with a project and cost code are checked against remaining budget; the business chooses warn, the default, or block. The AI assistant has a read-only budget comparison tool by code."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Compare budget with payments or commitments?",
+        "a": "Both, but commitments matter more for control because issued orders are obligations."
+      },
+      {
+        "q": "How do we revise budgets transparently?",
+        "a": "Create a new version and submit it; the old version is kept as superseded for comparison."
+      },
+      {
+        "q": "Should overruns be hard-blocked?",
+        "a": "It depends on process maturity; start with warnings and block key codes gradually."
+      }
+    ]
+  }
+}

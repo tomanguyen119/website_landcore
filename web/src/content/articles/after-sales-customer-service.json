@@ -1,0 +1,408 @@
+{
+  "key": "after-sales-customer-service",
+  "published": "2026-11-25",
+  "topic": "real-estate-management",
+  "cover": "tickets",
+  "modules": [
+    "crm",
+    "handover",
+    "portals"
+  ],
+  "related": [
+    "customer-portal-transparency",
+    "handover-checklist-inspection",
+    "customer-journey-real-estate"
+  ],
+  "vi": {
+    "slug": "cham-soc-khach-hang-sau-ban-bat-dong-san",
+    "title": "Chăm sóc khách hàng sau bán: ticket, SLA và xác nhận của khách",
+    "description": "Cách tổ chức chăm sóc khách hàng sau bán cho chủ đầu tư: tiếp nhận yêu cầu đa kênh, phân loại, SLA phản hồi, xử lý khiếu nại và chỉ đóng khi khách xác nhận.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Với nhiều chủ đầu tư, quan hệ với khách hàng dường như kết thúc khi hợp đồng được ký và tiền được thu. Thực tế ngược lại: sau ký hợp đồng là nhiều năm khách thanh toán theo tiến độ, chờ bàn giao, nhận nhà, sửa chữa, làm thủ tục cấp giấy chứng nhận. Trong suốt thời gian đó, khách có rất nhiều câu hỏi và yêu cầu: xác nhận số đã nộp, đổi thông tin liên hệ, hỏi tiến độ xây dựng, phản ánh lỗi sau bàn giao, khiếu nại về chậm cấp giấy."
+      },
+      {
+        "type": "p",
+        "text": "Cách doanh nghiệp xử lý những yêu cầu này quyết định uy tín thương hiệu cho các dự án tiếp theo. Một khách hài lòng có thể mua thêm hoặc giới thiệu người quen; một khách bức xúc có thể lan truyền trải nghiệm tiêu cực trên mạng xã hội rất nhanh. Bài viết này trình bày cách tổ chức chăm sóc khách hàng sau bán bằng hệ thống ticket có SLA."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao cần hệ thống ticket?"
+      },
+      {
+        "type": "p",
+        "text": "Khi yêu cầu đến qua điện thoại, email, tin nhắn Zalo, quầy giao dịch và nhân viên kinh doanh, mà không được ghi vào một nơi chung, những vấn đề sau xuất hiện: yêu cầu bị quên vì người nhận nghỉ phép; khách hỏi lại thì không ai biết lần trước đã trả lời gì; không biết bao nhiêu khiếu nại đang mở cho một tòa nhà; ban lãnh đạo chỉ biết đến vấn đề khi nó đã lên mạng xã hội."
+      },
+      {
+        "type": "p",
+        "text": "Một ticket là một bản ghi cho mỗi yêu cầu, có loại, mức ưu tiên, kênh tiếp nhận, khách hàng, dự án hoặc căn liên quan, người phụ trách, thời hạn và toàn bộ lịch sử trao đổi. Nhờ vậy, mỗi yêu cầu đều có chủ và có hạn."
+      },
+      {
+        "type": "h2",
+        "text": "Vòng đời của ticket"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "ticket-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời một yêu cầu chăm sóc khách hàng",
+          "caption": "Ticket chỉ được đóng khi khách xác nhận vấn đề đã được giải quyết; hệ thống không tự đóng ticket.",
+          "alt": "Lưu đồ sáu bước: tiếp nhận ticket, phân công, đang xử lý, chờ khách bổ sung, đã giải quyết, đóng khi khách xác nhận kèm đánh giá.",
+          "steps": [
+            {
+              "label": "Tiếp nhận",
+              "detail": "Loại, ưu tiên, kênh, SLA"
+            },
+            {
+              "label": "Phân công",
+              "detail": "Người hoặc nhóm xử lý"
+            },
+            {
+              "label": "Đang xử lý",
+              "detail": "Trao đổi nội bộ, với khách"
+            },
+            {
+              "label": "Chờ khách",
+              "detail": "Bổ sung thông tin"
+            },
+            {
+              "label": "Đã giải quyết",
+              "detail": "Có thể mở lại"
+            },
+            {
+              "label": "Đóng",
+              "detail": "Khách xác nhận, đánh giá"
+            }
+          ],
+          "highlight": 5
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Tiếp nhận và phân loại"
+      },
+      {
+        "type": "p",
+        "text": "Ticket có thể được tạo bởi tổng đài viên, nhân viên quầy, hoặc khách tự tạo qua cổng khách hàng. Phân loại ngay từ đầu giúp chuyển đúng bộ phận: yêu cầu thông tin, yêu cầu thay đổi, khiếu nại, phản ánh kỹ thuật. Ticket gắn với căn giúp tổng hợp số khiếu nại đang mở theo căn và theo tòa."
+      },
+      {
+        "type": "h3",
+        "text": "Trao đổi nội bộ và trao đổi với khách"
+      },
+      {
+        "type": "p",
+        "text": "Cần phân biệt ghi chú nội bộ giữa các bộ phận với nội dung gửi khách. Khách chỉ thấy phần trao đổi gửi cho mình; ghi chú nội bộ được giữ kín. Mọi trao đổi và mỗi lần chuyển trạng thái đều được ghi lại, không xóa."
+      },
+      {
+        "type": "h3",
+        "text": "Đóng khi khách xác nhận"
+      },
+      {
+        "type": "p",
+        "text": "Một sai lầm phổ biến là nhân viên tự đóng ticket khi cho rằng đã xử lý xong, trong khi khách chưa đồng ý. Kết quả là báo cáo đẹp nhưng khách bức xúc. Nguyên tắc tốt hơn: nhân viên đánh dấu đã giải quyết, rồi chỉ đóng khi khách xác nhận, ghi nhận kênh xác nhận và có thể kèm điểm đánh giá. Nếu khách chưa hài lòng, ticket được mở lại và số lần mở lại được đếm."
+      },
+      {
+        "type": "h2",
+        "text": "Thiết kế SLA cho chăm sóc khách hàng"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cs-sla",
+          "kind": "matrix",
+          "title": "Ví dụ SLA theo mức ưu tiên",
+          "caption": "Ví dụ giả định; doanh nghiệp tự đặt mức phù hợp năng lực. SLA nên được cố định khi tạo ticket để không bị điều chỉnh về sau.",
+          "alt": "Bảng ví dụ giả định SLA theo mức ưu tiên khẩn cấp, cao, bình thường, thấp với thời hạn phản hồi đầu tiên và thời hạn giải quyết.",
+          "corner": "Ưu tiên",
+          "columns": [
+            "Phản hồi đầu tiên",
+            "Giải quyết"
+          ],
+          "rows": [
+            {
+              "label": "Khẩn cấp",
+              "cells": [
+                "2 giờ",
+                "1 ngày"
+              ]
+            },
+            {
+              "label": "Cao",
+              "cells": [
+                "4 giờ",
+                "3 ngày"
+              ]
+            },
+            {
+              "label": "Bình thường",
+              "cells": [
+                "1 ngày",
+                "7 ngày"
+              ]
+            },
+            {
+              "label": "Thấp",
+              "cells": [
+                "2 ngày",
+                "14 ngày"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Có hai mốc cần đo. Phản hồi đầu tiên là lúc khách nhận được câu trả lời đầu tiên, không phải lúc nhân viên bắt đầu xử lý nội bộ. Giải quyết là lúc vấn đề được xử lý xong. Hạn SLA nên được tính từ quy tắc theo mức ưu tiên và cố định khi tạo ticket; nếu cho phép sửa hạn tùy ý, chỉ số đúng hạn sẽ mất ý nghĩa."
+      },
+      {
+        "type": "h2",
+        "text": "Xử lý khiếu nại"
+      },
+      {
+        "type": "p",
+        "text": "Khiếu nại cần được xử lý thận trọng hơn yêu cầu thông thường. Một số nguyên tắc: xác nhận đã tiếp nhận ngay; xác định rõ người chịu trách nhiệm; trả lời bằng văn bản với các vấn đề có thể dẫn tới tranh chấp; phối hợp với pháp chế khi khiếu nại liên quan nghĩa vụ hợp đồng; và theo dõi số khiếu nại đang mở theo căn để phát hiện các căn hoặc tòa có vấn đề lặp lại. Khiếu nại đã giải quyết nhưng khách chưa xác nhận vẫn nên được tính là đang mở."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ và chỉ số theo dõi"
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ: một tháng sau bàn giao, khách căn 08.11 phản ánh qua cổng khách hàng rằng nước thấm ở trần phòng tắm. Ticket được tạo với loại phản ánh kỹ thuật, ưu tiên cao, gắn với căn. Nhân viên chăm sóc khách hàng phản hồi đầu tiên trong vài giờ, phối hợp ban quản lý dự án qua ghi chú nội bộ, hẹn lịch kiểm tra. Sau khi sửa, nhân viên đánh dấu đã giải quyết; khách xác nhận qua điện thoại và chấm điểm. Ticket được đóng với kênh xác nhận là điện thoại."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tỷ lệ phản hồi đầu tiên và giải quyết đúng hạn theo loại và ưu tiên.",
+          "Số ticket đang mở và quá hạn theo dự án, tòa, căn.",
+          "Số lần mở lại trung bình, một chỉ báo về chất lượng giải quyết.",
+          "Điểm đánh giá trung bình khi đóng.",
+          "Các chủ đề lặp lại, đầu vào cho cải tiến thiết kế và quy trình."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ chăm sóc khách hàng ra sao"
+      },
+      {
+        "type": "p",
+        "text": "LandCore quản lý ticket theo pháp nhân, khách hàng, dự án và căn, có loại, ưu tiên, kênh; hạn SLA lấy từ quy tắc theo ưu tiên và cố định khi tạo. Luồng trạng thái gồm phân công, xử lý, chờ khách, đã giải quyết, đóng, mở lại có đếm số lần, hủy có lý do. Phản hồi đầu tiên tính từ lần đầu trả lời khách. Ticket chỉ đóng khi khách xác nhận, có kênh xác nhận và đánh giá 1–5 tùy chọn. Trao đổi nội bộ và gửi khách được tách bạch, ghi chỉ thêm. Khiếu nại về một căn được đếm trên căn. Khách tạo và theo dõi yêu cầu qua cổng khách hàng. Trợ lý AI có thể soạn nháp câu trả lời để nhân viên sửa và tự gửi."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên cho nhân viên tự đóng ticket?",
+        "a": "Nhân viên nên đánh dấu đã giải quyết; việc đóng chỉ thực hiện khi khách xác nhận, để chỉ số phản ánh đúng sự hài lòng của khách."
+      },
+      {
+        "q": "SLA nên tính từ lúc nào?",
+        "a": "Từ lúc tạo ticket; phản hồi đầu tiên là lần đầu khách nhận câu trả lời, không phải lúc nhân viên bắt đầu xử lý nội bộ."
+      },
+      {
+        "q": "AI có tự trả lời khách không?",
+        "a": "Không nên; AI chỉ soạn nháp, nhân viên kiểm tra, chỉnh sửa và tự gửi."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-after-sales-customer-service",
+    "title": "After-Sales Service: Tickets, SLAs and Buyer Confirmation",
+    "description": "How developers can run after-sales service: multichannel intake, classification, response SLAs, complaint handling, and closing only when the buyer confirms.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "For many developers, the customer relationship seems to end when the contract is signed and cash collected. In reality, signing starts years of installment payments, waiting for handover, moving in, repairs and certificate paperwork. Throughout, buyers have many questions and requests: confirming amounts paid, updating contact details, asking about construction progress, reporting post-handover defects, complaining about certificate delays."
+      },
+      {
+        "type": "p",
+        "text": "How a business handles these requests shapes its brand for future projects. A satisfied buyer may buy again or refer friends; an angry one can spread a bad experience on social media very fast. This article explains how to organise after-sales service with an SLA-driven ticket system."
+      },
+      {
+        "type": "h2",
+        "text": "Why a ticket system?"
+      },
+      {
+        "type": "p",
+        "text": "When requests arrive by phone, email, Zalo, the sales counter and salespeople, and are not recorded in one place, problems follow: requests are forgotten when the recipient is on leave; when buyers ask again nobody knows the previous answer; nobody knows how many complaints are open for a tower; management learns of issues only once they hit social media."
+      },
+      {
+        "type": "p",
+        "text": "A ticket is one record per request, with type, priority, intake channel, customer, related project or unit, owner, deadline and the full conversation history. Every request has an owner and a deadline."
+      },
+      {
+        "type": "h2",
+        "text": "The ticket lifecycle"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "ticket-lifecycle",
+          "kind": "flow",
+          "title": "The lifecycle of a customer service request",
+          "caption": "A ticket closes only when the buyer confirms the issue is resolved; the system never closes tickets on its own.",
+          "alt": "Six-step flow: receive the ticket, assign, in progress, waiting for the customer, resolved, closed on customer confirmation with rating.",
+          "steps": [
+            {
+              "label": "Receive",
+              "detail": "Type, priority, channel, SLA"
+            },
+            {
+              "label": "Assign",
+              "detail": "Person or team"
+            },
+            {
+              "label": "In progress",
+              "detail": "Internal and customer notes"
+            },
+            {
+              "label": "Waiting on buyer",
+              "detail": "More information"
+            },
+            {
+              "label": "Resolved",
+              "detail": "Can be reopened"
+            },
+            {
+              "label": "Closed",
+              "detail": "Buyer confirms, rates"
+            }
+          ],
+          "highlight": 5
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Intake and classification"
+      },
+      {
+        "type": "p",
+        "text": "Tickets can be created by the hotline, counter staff or the buyer via the customer portal. Classifying at the start routes requests correctly: information requests, change requests, complaints and technical reports. Linking tickets to units lets you count open complaints per unit and tower."
+      },
+      {
+        "type": "h3",
+        "text": "Internal notes and customer replies"
+      },
+      {
+        "type": "p",
+        "text": "Separate internal notes between teams from replies to the buyer. Buyers see only messages addressed to them; internal notes stay private. Every message and status change is recorded and never deleted."
+      },
+      {
+        "type": "h3",
+        "text": "Close on buyer confirmation"
+      },
+      {
+        "type": "p",
+        "text": "A common mistake is staff closing tickets they believe are done while the buyer disagrees. Reports look good and buyers are angry. A better rule: staff mark the ticket resolved, and it closes only when the buyer confirms, with the confirmation channel recorded and an optional rating. If the buyer is not satisfied, the ticket is reopened and reopens are counted."
+      },
+      {
+        "type": "h2",
+        "text": "Designing service SLAs"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cs-sla",
+          "kind": "matrix",
+          "title": "Example SLAs by priority",
+          "caption": "Hypothetical example; set levels that fit your capacity. The SLA should be fixed when the ticket is created so it cannot be adjusted later.",
+          "alt": "Hypothetical SLA table by priority: urgent, high, normal and low, with first response and resolution deadlines.",
+          "corner": "Priority",
+          "columns": [
+            "First response",
+            "Resolution"
+          ],
+          "rows": [
+            {
+              "label": "Urgent",
+              "cells": [
+                "2 hours",
+                "1 day"
+              ]
+            },
+            {
+              "label": "High",
+              "cells": [
+                "4 hours",
+                "3 days"
+              ]
+            },
+            {
+              "label": "Normal",
+              "cells": [
+                "1 day",
+                "7 days"
+              ]
+            },
+            {
+              "label": "Low",
+              "cells": [
+                "2 days",
+                "14 days"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Two moments matter. First response is when the buyer receives the first reply, not when staff start internal work. Resolution is when the issue is fixed. The SLA deadline should come from a rule by priority and be fixed at creation; if deadlines can be edited freely, on-time rates mean nothing."
+      },
+      {
+        "type": "h2",
+        "text": "Handling complaints"
+      },
+      {
+        "type": "p",
+        "text": "Complaints need more care than ordinary requests. Acknowledge receipt immediately; name a clear owner; answer in writing on issues that could lead to disputes; involve legal when a complaint concerns contractual obligations; and track open complaints per unit to spot recurring problems in a unit or tower. A complaint that is resolved but not yet confirmed by the buyer should still count as open."
+      },
+      {
+        "type": "h2",
+        "text": "Example and metrics to track"
+      },
+      {
+        "type": "p",
+        "text": "Example: a month after handover, the buyer of unit 08.11 reports through the portal that water is seeping through the bathroom ceiling. A ticket is created as a technical report, high priority, linked to the unit. Customer service replies within hours, coordinates with the project team through internal notes and schedules an inspection. After the repair, staff mark it resolved; the buyer confirms by phone and gives a rating. The ticket closes with phone as the confirmation channel."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "First response and resolution on time, by type and priority.",
+          "Open and overdue tickets by project, tower and unit.",
+          "Average reopen count, an indicator of resolution quality.",
+          "Average rating at closure.",
+          "Recurring topics, feeding design and process improvement."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports customer service"
+      },
+      {
+        "type": "p",
+        "text": "LandCore manages tickets by legal entity, customer, project and unit, with type, priority and channel; the SLA deadline comes from a priority rule and is fixed at creation. The lifecycle covers assignment, work, waiting on the customer, resolved, closed, reopening with a counter, and cancellation with a reason. First response is measured from the first reply to the customer. Tickets close only on customer confirmation, with the confirmation channel and an optional 1–5 rating. Internal and customer-facing messages are separate and append-only. Complaints about a unit are counted on the unit. Buyers create and follow requests in the customer portal. The AI assistant can draft replies for staff to edit and send themselves."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should staff be able to close tickets themselves?",
+        "a": "Staff should mark tickets resolved; closing happens only when the buyer confirms, so metrics reflect real satisfaction."
+      },
+      {
+        "q": "When does the SLA clock start?",
+        "a": "At ticket creation; first response is the first reply the buyer receives, not when internal work starts."
+      },
+      {
+        "q": "Does AI answer buyers automatically?",
+        "a": "It should not; AI drafts, and staff review, edit and send the reply themselves."
+      }
+    ]
+  }
+}

@@ -1,0 +1,298 @@
+{
+ "key": "administrative-units-update-2025",
+ "published": "2026-10-16",
+ "topic": "real-estate-technology",
+ "cover": "adminUnits",
+ "modules": [
+  "projects",
+  "inventory",
+  "crm"
+ ],
+ "related": [
+  "land-law-2024-developers",
+  "data-quality-real-estate",
+  "land-parcel-management"
+ ],
+ "vi": {
+  "slug": "cap-nhat-don-vi-hanh-chinh-2025-du-lieu-bat-dong-san",
+  "title": "Sáp nhập hành chính 2025: cập nhật dữ liệu dự án, khách hàng",
+  "description": "Từ 01/07/2025 cả nước còn 34 tỉnh, chính quyền hai cấp. Cách doanh nghiệp bất động sản cập nhật địa chỉ dự án, thửa đất, khách hàng mà vẫn giữ được địa chỉ cũ.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Ngày 01/07/2025 đánh dấu một thay đổi lớn trong tổ chức hành chính của Việt Nam: theo Nghị quyết của Quốc hội về sắp xếp đơn vị hành chính cấp tỉnh, cả nước còn 34 tỉnh, thành phố; cấp huyện không còn, chính quyền địa phương tổ chức theo hai cấp tỉnh và xã. Với người dân, thay đổi này chủ yếu là địa chỉ mới. Với doanh nghiệp bất động sản, nó chạm tới gần như mọi dữ liệu: địa chỉ dự án, vị trí thửa đất, địa chỉ khách hàng, nơi cấp giấy tờ, thông tin in trên hợp đồng và thông báo."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này không bàn về chính sách hành chính, mà tập trung vào câu hỏi vận hành: doanh nghiệp cần làm gì với dữ liệu của mình để vừa dùng đúng địa chỉ mới, vừa không mất khả năng đối chiếu với hàng nghìn giấy tờ đã cấp theo địa chỉ cũ."
+   },
+   {
+    "type": "h2",
+    "text": "Những dữ liệu bị ảnh hưởng"
+   },
+   {
+    "type": "p",
+    "text": "Hầu như mọi đối tượng có địa chỉ đều cần được rà soát:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Dự án: địa chỉ khu đất, tỉnh và xã nơi dự án tọa lạc; thông tin công khai trên website và tài liệu bán hàng.",
+     "Thửa đất: vị trí ghi trên giấy chứng nhận (theo địa chỉ cũ) và vị trí theo đơn vị hành chính hiện hành.",
+     "Khách hàng: địa chỉ thường trú, địa chỉ liên hệ, nơi cấp giấy tờ tùy thân.",
+     "Đối tác: địa chỉ trụ sở đại lý, nhà thầu, nhà cung cấp.",
+     "Mẫu văn bản: hợp đồng, thông báo thanh toán, biên bản bàn giao có in địa chỉ."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Nguyên tắc: dữ liệu hành chính có phiên bản theo ngày hiệu lực"
+   },
+   {
+    "type": "p",
+    "text": "Sai lầm phổ biến là “tìm và thay thế” toàn bộ địa chỉ cũ bằng địa chỉ mới. Cách làm này xóa mất thông tin cần thiết để đối chiếu với giấy tờ đã cấp, và làm sai các văn bản đã phát hành trước ngày 01/07/2025. Cách làm đúng là coi danh mục đơn vị hành chính là dữ liệu có phiên bản theo ngày hiệu lực."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "versioned-units",
+     "kind": "flow",
+     "title": "Cập nhật địa chỉ theo danh mục hành chính có phiên bản",
+     "caption": "Danh mục mới có ngày hiệu lực; bản ghi cũ vẫn đọc được mã cũ và chỉ phải sửa khi được chỉnh lần tiếp theo.",
+     "alt": "Sơ đồ bốn bước cập nhật đơn vị hành chính: nạp danh mục mới có ngày hiệu lực, kiểm tra và xem trước, xác nhận có nhật ký, cập nhật bản ghi khi chỉnh sửa và giữ mã cũ để đối chiếu.",
+     "steps": [
+      {
+       "label": "Nạp danh mục mới",
+       "detail": "Nguồn chính thức, ngày hiệu lực"
+      },
+      {
+       "label": "Kiểm tra, xem trước",
+       "detail": "Đếm số tỉnh, số xã, lỗi mã"
+      },
+      {
+       "label": "Xác nhận có nhật ký",
+       "detail": "Người có thẩm quyền duyệt"
+      },
+      {
+       "label": "Cập nhật dần bản ghi",
+       "detail": "Mã cũ vẫn đọc được để đối chiếu"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Với danh mục có phiên bản, mỗi bản ghi lưu mã đơn vị hành chính cùng ngày áp dụng. Văn bản phát hành trước ngày 01/07/2025 giữ địa chỉ cũ; văn bản mới dùng địa chỉ mới; và hệ thống vẫn trả lời được câu hỏi “xã X hiện nay trước đây thuộc huyện nào”."
+   },
+   {
+    "type": "h2",
+    "text": "Kế hoạch cập nhật năm bước"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Nạp danh mục đơn vị hành chính mới từ nguồn chính thức, kiểm tra tổng số tỉnh và số xã, lưu lại nguồn và ngày nạp.",
+     "Cập nhật địa chỉ của dự án và thửa đất trước – đây là dữ liệu dùng trong hợp đồng, thông tin công khai và hồ sơ pháp lý.",
+     "Cập nhật mẫu văn bản để in địa chỉ theo danh mục mới cho văn bản phát hành sau ngày hiệu lực.",
+     "Cập nhật địa chỉ khách hàng dần dần, khi khách giao dịch hoặc khi chăm sóc khách hàng liên hệ – không cần chiến dịch nhập lại toàn bộ trong một ngày.",
+     "Rà soát báo cáo theo khu vực: báo cáo cũ phân theo quận, huyện cần chuyển sang phân theo tỉnh và xã, hoặc giữ cột khu vực cũ cho phân tích lịch sử."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Tác động tới hợp đồng và giấy tờ"
+   },
+   {
+    "type": "p",
+    "text": "Giấy chứng nhận quyền sử dụng đất và các giấy tờ đã cấp trước ngày 01/07/2025 vẫn ghi địa chỉ theo đơn vị hành chính cũ. Khi soạn hợp đồng mới, doanh nghiệp cần thống nhất cách ghi địa chỉ: theo danh mục mới, có hay không kèm địa chỉ cũ để đối chiếu với giấy chứng nhận. Đây là quyết định nên có ý kiến của pháp chế và áp dụng thống nhất trong mẫu hợp đồng, thay vì để từng nhân viên tự ghi."
+   },
+   {
+    "type": "h2",
+    "text": "Những thay đổi tiếp theo"
+   },
+   {
+    "type": "p",
+    "text": "Danh mục hành chính không đứng yên: sau đợt sắp xếp lớn năm 2025, vẫn có thể có những điều chỉnh riêng lẻ. Vì vậy, quy trình nạp danh mục nên là một thao tác lặp lại được – nạp, kiểm tra, xem trước, xác nhận – chứ không phải một dự án chuyển đổi một lần. Mỗi đợt thay đổi nên được nạp thành một đợt riêng, có ngày hiệu lực riêng, để lịch sử luôn truy được."
+   },
+   {
+    "type": "h2",
+    "text": "Ai chịu trách nhiệm"
+   },
+   {
+    "type": "p",
+    "text": "Việc nạp danh mục hành chính ảnh hưởng tới toàn bộ hệ thống, nên chỉ một số ít người có thẩm quyền được thực hiện, với bước xác nhận riêng và nhật ký kiểm toán. Trong mô hình phần mềm dùng chung cho nhiều doanh nghiệp, danh mục quốc gia nên do đơn vị vận hành nền tảng quản lý, các doanh nghiệp chỉ đọc – để mọi khách hàng cùng dùng một nguồn dữ liệu đúng."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore xử lý đơn vị hành chính ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Danh mục đơn vị hành chính chuẩn mới (34 tỉnh, hai cấp, theo Quyết định 19/2025/QĐ-TTg, áp dụng từ 01/07/2025) là dữ liệu quốc gia chỉ đọc, có phiên bản theo ngày hiệu lực; dữ liệu gốc có nguồn ghi rõ và kiểm tra tổng số xã.",
+     "Nạp danh mục từ CSV hoặc XLSX theo trình tự kiểm tra – xem trước – xác nhận hoặc bỏ, có nhật ký kiểm toán, cần quyền trọng yếu và bước xác nhận riêng; các thay đổi năm 2026 được nạp thành đợt riêng.",
+     "Dự án kiểm tra tỉnh và xã (xã phải thuộc tỉnh) bằng ô chọn; mã cũ vẫn đọc được và phải sửa khi chỉnh bản ghi; thửa đất có mã tỉnh, xã tùy chọn; form thửa đất bỏ cấp quận, huyện, dữ liệu cũ chỉ đọc và được giữ lại.",
+     "Trường công thức theo tỉnh, xã của dự án được tính theo danh mục tại ngày tính."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Có cần sửa địa chỉ trên hợp đồng đã ký trước ngày 01/07/2025 không?",
+    "a": "Hợp đồng đã ký giữ nguyên nội dung tại thời điểm ký. Việc có cần phụ lục cập nhật địa chỉ hay không là câu hỏi pháp lý mà pháp chế của doanh nghiệp cần xác định."
+   },
+   {
+    "q": "Có nên thay toàn bộ địa chỉ cũ bằng địa chỉ mới trong hệ thống không?",
+    "a": "Không nên thay đè. Hãy lưu mã đơn vị hành chính mới đồng thời giữ được thông tin cũ để đối chiếu với giấy tờ đã cấp và văn bản đã phát hành."
+   },
+   {
+    "q": "Ai nên được phép nạp danh mục đơn vị hành chính?",
+    "a": "Chỉ một số ít người có thẩm quyền, với bước xem trước, xác nhận riêng và nhật ký kiểm toán, vì thay đổi này ảnh hưởng tới toàn bộ dữ liệu."
+   }
+  ]
+ },
+ "en": {
+  "slug": "vietnam-administrative-units-2025-data-update",
+  "title": "Vietnam’s 2025 admin merger: updating project and customer data",
+  "description": "Since 1 July 2025 Vietnam has 34 provinces and two-level government. How to update project, parcel and customer addresses while keeping the old ones.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "1 July 2025 marked a major change in Vietnam’s administrative structure: under the National Assembly’s resolution on reorganising provincial units, the country now has 34 provinces and cities; the district level no longer exists and local government has two levels, province and commune. For citizens this mostly means new addresses. For real estate companies it touches almost all data: project addresses, parcel locations, customer addresses, document issuing places and information printed on contracts and notices."
+   },
+   {
+    "type": "p",
+    "text": "This article focuses on the operational question: what should a company do with its data to use the new addresses correctly without losing the ability to match thousands of documents issued under the old ones?"
+   },
+   {
+    "type": "h2",
+    "text": "Data affected"
+   },
+   {
+    "type": "p",
+    "text": "Nearly every object with an address needs review:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Projects: site address, province and commune; information published on websites and sales materials.",
+     "Parcels: the location on the certificate (old address) and the location under current units.",
+     "Customers: permanent and contact addresses, ID issuing place.",
+     "Partners: head-office addresses of agencies, contractors and suppliers.",
+     "Templates: contracts, payment notices and handover minutes that print addresses."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Principle: administrative data is versioned by effective date"
+   },
+   {
+    "type": "p",
+    "text": "A common mistake is “find and replace” of every old address. This erases what you need to match documents already issued and corrupts documents issued before 1 July 2025. The right approach treats the administrative unit list as data versioned by effective date."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "versioned-units",
+     "kind": "flow",
+     "title": "Updating addresses with a versioned administrative list",
+     "caption": "The new list has an effective date; old records still read their old codes and are corrected the next time they are edited.",
+     "alt": "Four-step flow for updating administrative units: load the new list with an effective date, check and preview, confirm with an audit log, update records over time while keeping old codes for matching.",
+     "steps": [
+      {
+       "label": "Load the new list",
+       "detail": "Official source, effective date"
+      },
+      {
+       "label": "Check and preview",
+       "detail": "Province and commune counts, code errors"
+      },
+      {
+       "label": "Confirm with audit log",
+       "detail": "Approved by an authorised user"
+      },
+      {
+       "label": "Update records over time",
+       "detail": "Old codes remain readable"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Each record stores its administrative code with the date it applies. Documents issued before 1 July 2025 keep the old address, new documents use the new one, and the system can still answer “which former district did commune X belong to?”"
+   },
+   {
+    "type": "h2",
+    "text": "A five-step update plan"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Load the new list from an official source, check the number of provinces and communes, and record the source and load date.",
+     "Update project and parcel addresses first – they are used in contracts, public disclosures and legal files.",
+     "Update templates so documents issued after the effective date print new addresses.",
+     "Update customer addresses gradually, when customers transact or customer service is in touch – no need for a one-day re-entry campaign.",
+     "Review regional reports: reports by district move to province and commune, or keep the old region column for historical analysis."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Impact on contracts and documents"
+   },
+   {
+    "type": "p",
+    "text": "Land-use certificates and other documents issued before 1 July 2025 still show old addresses. For new contracts, agree how addresses are written: per the new list, with or without the old address for matching against the certificate. Legal should decide and apply it consistently in templates rather than leaving it to each salesperson."
+   },
+   {
+    "type": "h2",
+    "text": "Further changes"
+   },
+   {
+    "type": "p",
+    "text": "The list does not stand still: after the large 2025 reorganisation, individual adjustments can still occur. Loading the list should be a repeatable operation – load, check, preview, confirm – not a one-off conversion. Each change is loaded as its own batch with its own effective date, so history stays traceable."
+   },
+   {
+    "type": "h2",
+    "text": "Who is responsible"
+   },
+   {
+    "type": "p",
+    "text": "Loading the administrative list affects the whole system, so only a few authorised people should do it, with a separate confirmation step and an audit log. In a multi-tenant platform, the national list is best managed by the platform operator and read by every customer, so all use one correct source."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore handles administrative units"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The new standard administrative unit list (34 provinces, two levels, per Decision 19/2025/QD-TTg, effective 1 July 2025) is read-only national data versioned by effective date, with a recorded source and a check on the total number of communes.",
+     "Lists are loaded from CSV or XLSX through check – preview – confirm or discard, with an audit log, a critical permission and a separate confirmation step; 2026 changes are loaded as separate batches.",
+     "Projects validate province and commune (the commune must belong to the province) with pickers; old codes remain readable and must be corrected when the record is edited; parcels carry optional province and commune codes; the parcel form drops the district level while old data stays read-only.",
+     "Formula fields for a project’s province and commune use the list as of the calculation date."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Must addresses on contracts signed before 1 July 2025 be changed?",
+    "a": "Signed contracts keep their content as at signing. Whether an addendum is needed is a legal question for your legal team."
+   },
+   {
+    "q": "Should we overwrite all old addresses in the system?",
+    "a": "No. Store the new administrative codes while keeping the old information to match issued documents."
+   },
+   {
+    "q": "Who should be allowed to load the administrative list?",
+    "a": "Only a few authorised people, with preview, separate confirmation and an audit log, because the change affects all data."
+   }
+  ]
+ }
+}

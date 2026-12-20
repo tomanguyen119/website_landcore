@@ -1,0 +1,366 @@
+{
+ "key": "data-quality-real-estate",
+ "published": "2026-12-09",
+ "topic": "business-intelligence",
+ "cover": "crmDuplicates",
+ "modules": [
+  "crm",
+  "analytics",
+  "administration"
+ ],
+ "related": [
+  "metric-dictionary",
+  "data-migration-excel-to-erp",
+  "duplicate-customer-detection"
+ ],
+ "vi": {
+  "slug": "chat-luong-du-lieu-doanh-nghiep-bat-dong-san",
+  "title": "Chất lượng dữ liệu doanh nghiệp bất động sản: đo và cải thiện",
+  "description": "Khách trùng, căn sai trạng thái, lý do hủy bỏ trống làm báo cáo và AI sai lệch. Cách đo chất lượng dữ liệu theo 5 chiều và cải thiện từ khâu nhập liệu.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Mọi dashboard, mọi báo cáo điều hành và mọi câu trả lời của AI đều chỉ tốt bằng dữ liệu bên dưới. Trong doanh nghiệp bất động sản, dữ liệu kém chất lượng không phải là vấn đề kỹ thuật trừu tượng mà có hậu quả rất cụ thể: một khách hàng xuất hiện ba lần với ba nhân viên phụ trách khác nhau, một căn đã đặt cọc vẫn hiện “còn trống”, báo cáo tỷ lệ hủy không giải thích được vì một nửa giao dịch hủy không ghi lý do, công nợ trên hệ thống lệch với sổ kế toán."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này đề xuất cách đo chất lượng dữ liệu theo năm chiều, những điểm nóng thường gặp trong ngành và cách cải thiện bền vững – bắt đầu từ khâu nhập liệu chứ không phải từ những đợt “dọn dẹp” cuối năm."
+   },
+   {
+    "type": "h2",
+    "text": "Năm chiều của chất lượng dữ liệu"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Đầy đủ: các trường bắt buộc có được điền không? Ví dụ lý do hủy, nguồn lead, đại lý của giao dịch.",
+     "Chính xác: dữ liệu có đúng với thực tế không? Ví dụ trạng thái căn khớp với giao dịch, số tiền phiếu thu khớp với sao kê.",
+     "Nhất quán: cùng một thông tin có giống nhau ở mọi nơi không? Ví dụ công nợ trên hệ thống bán hàng và trên sổ kế toán.",
+     "Duy nhất: mỗi đối tượng có xuất hiện đúng một lần không? Ví dụ một khách hàng chỉ có một hồ sơ.",
+     "Kịp thời: dữ liệu có được cập nhật đúng lúc không? Ví dụ phiếu thu được ghi trong ngày tiền về, không dồn cuối tuần."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "dq-matrix",
+     "kind": "matrix",
+     "title": "Điểm nóng chất lượng dữ liệu theo chiều và theo phân hệ",
+     "caption": "Mỗi phân hệ có điểm nóng riêng; đo được từng điểm giúp ưu tiên việc cải thiện thay vì dọn dẹp tràn lan.",
+     "alt": "Bảng điểm nóng chất lượng dữ liệu: khách hàng trùng hồ sơ, giao dịch thiếu lý do hủy, quỹ hàng sai trạng thái, công nợ lệch sổ, mỗi điểm gắn với một chiều chất lượng và một cách đo.",
+     "corner": "Phân hệ",
+     "columns": [
+      "Điểm nóng",
+      "Chiều",
+      "Cách đo"
+     ],
+     "rows": [
+      {
+       "label": "Khách hàng",
+       "cells": [
+        "Hồ sơ trùng",
+        "Duy nhất",
+        "Số cặp nghi trùng"
+       ]
+      },
+      {
+       "label": "Giao dịch",
+       "cells": [
+        "Thiếu lý do hủy",
+        "Đầy đủ",
+        "% giao dịch hủy có lý do"
+       ]
+      },
+      {
+       "label": "Quỹ hàng",
+       "cells": [
+        "Sai trạng thái",
+        "Chính xác",
+        "Căn lệch với giao dịch"
+       ]
+      },
+      {
+       "label": "Công nợ",
+       "cells": [
+        "Lệch sổ kế toán",
+        "Nhất quán",
+        "Chênh lệch cuối tháng"
+       ]
+      },
+      {
+       "label": "Thu tiền",
+       "cells": [
+        "Ghi phiếu chậm",
+        "Kịp thời",
+        "Ngày từ tiền về tới phiếu"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Đo trước khi sửa"
+   },
+   {
+    "type": "p",
+    "text": "Một sai lầm phổ biến là tổ chức một đợt dọn dữ liệu lớn mà không đo trước và sau. Sau vài tháng, dữ liệu lại bẩn như cũ và không ai biết vì sao. Hãy chọn năm đến mười chỉ số chất lượng – như trong bảng trên – đo hằng tháng, công bố cho các trưởng bộ phận. Khi chỉ số được nhìn thấy, việc cải thiện có chủ sở hữu."
+   },
+   {
+    "type": "h2",
+    "text": "Cải thiện từ khâu nhập liệu"
+   },
+   {
+    "type": "p",
+    "text": "Dữ liệu sạch bền vững đến từ việc ngăn dữ liệu bẩn đi vào, không phải từ việc dọn dẹp sau đó:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Trường bắt buộc đúng chỗ: khi đóng lead mất hoặc hủy giao dịch, bắt buộc chọn lý do từ danh mục, không cho bỏ trống hay gõ tự do.",
+     "Danh mục thay vì văn bản tự do: nguồn lead, lý do hủy, loại yêu cầu hỗ trợ đều nên là danh mục có quản lý, mục ngừng dùng không được chọn mới.",
+     "Kiểm tra khi nhập: số điện thoại đúng định dạng, xã phải thuộc tỉnh đã chọn, diện tích và giá là số.",
+     "Phát hiện trùng ngay khi tạo: hệ thống cảnh báo khi số điện thoại, giấy tờ hoặc email đã tồn tại.",
+     "Trạng thái do quy trình quyết định: trạng thái căn chỉ thay đổi qua giữ chỗ, đặt cọc, hợp đồng, hủy – không cho sửa tay."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Xử lý khách hàng trùng"
+   },
+   {
+    "type": "p",
+    "text": "Khách trùng là điểm nóng lớn nhất trong CRM bất động sản, vì cùng một khách có thể liên hệ qua nhiều kênh, nhiều đại lý. Quy trình xử lý nên gồm: hệ thống đánh dấu các cặp nghi trùng theo quy tắc (cùng số điện thoại, cùng giấy tờ); người có thẩm quyền xem xét và đánh dấu “trùng” hoặc “không trùng”; khi gộp, giữ lịch sử của cả hai hồ sơ và ghi nhật ký. Không gộp tự động, vì hai người khác nhau có thể dùng chung số điện thoại gia đình."
+   },
+   {
+    "type": "h2",
+    "text": "Đối chiếu định kỳ giữa các phân hệ"
+   },
+   {
+    "type": "p",
+    "text": "Một số chiều chất lượng chỉ đo được bằng đối chiếu: công nợ bán hàng với sổ kế toán, phiếu thu với sao kê, trạng thái căn với giao dịch đang hiệu lực. Đặt lịch đối chiếu hằng tháng, có người chịu trách nhiệm và biên bản, gắn với kỳ chốt số cuối tháng. Chênh lệch được giải thích và sửa ở nguồn, không “điều chỉnh” trên báo cáo."
+   },
+   {
+    "type": "h2",
+    "text": "Chất lượng dữ liệu và AI"
+   },
+   {
+    "type": "p",
+    "text": "Khi doanh nghiệp bắt đầu dùng AI để hỏi đáp dữ liệu, chất lượng dữ liệu trở nên quan trọng hơn bao giờ hết. Một con người đọc báo cáo có thể nhận ra con số bất thường; AI sẽ trình bày con số đó một cách trôi chảy. Vì vậy, trước khi bật AI cho một phân hệ, hãy kiểm tra các chỉ số chất lượng của phân hệ đó. Nếu 40% giao dịch hủy không có lý do, câu hỏi “vì sao khách hủy” sẽ không có câu trả lời đáng tin, dù AI tốt đến đâu."
+   },
+   {
+    "type": "h2",
+    "text": "Ai chịu trách nhiệm"
+   },
+   {
+    "type": "p",
+    "text": "Chất lượng dữ liệu không phải việc riêng của IT. Mỗi nhóm dữ liệu cần một chủ sở hữu nghiệp vụ: kinh doanh cho lead, khách hàng, giao dịch; kế toán cho phiếu thu, công nợ; pháp chế cho hồ sơ pháp lý. IT hỗ trợ công cụ đo và kiểm tra, còn quyết định giá trị đúng và thay đổi quy trình thuộc về nghiệp vụ."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ chất lượng dữ liệu ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Phát hiện nghi trùng khách hàng và lead, màn hình đánh dấu trùng hoặc không trùng, gộp có kiểm soát và nhật ký.",
+     "Lý do mất lead và lý do hủy từ danh mục bắt buộc; mục ngừng dùng bị từ chối; thẻ khách hàng có quản lý.",
+     "Trạng thái căn thay đổi theo vòng đời giao dịch; kiểm tra tỉnh, xã theo danh mục hành chính; nhập hàng loạt có bước xem trước.",
+     "Report Studio và dashboard động để theo dõi chỉ số chất lượng; nhật ký kiểm toán cho thao tác chỉnh sửa quan trọng."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Nên bắt đầu cải thiện chất lượng dữ liệu từ đâu?",
+    "a": "Chọn năm đến mười chỉ số chất lượng cho các điểm nóng như khách trùng, lý do hủy, trạng thái căn, đo hằng tháng, rồi sửa từ khâu nhập liệu."
+   },
+   {
+    "q": "Có nên gộp khách hàng trùng tự động?",
+    "a": "Không nên. Hệ thống đánh dấu nghi trùng, người có thẩm quyền xác nhận; hai người khác nhau có thể dùng chung số điện thoại."
+   },
+   {
+    "q": "Vì sao chất lượng dữ liệu quan trọng với AI?",
+    "a": "AI trình bày con số trôi chảy kể cả khi dữ liệu sai hoặc thiếu; dữ liệu kém sẽ cho câu trả lời trông thuyết phục nhưng không đáng tin."
+   }
+  ]
+ },
+ "en": {
+  "slug": "data-quality-real-estate",
+  "title": "Data quality in real estate companies: measure and improve it",
+  "description": "Duplicate customers, wrong unit status and blank cancellation reasons skew reports and AI. How to measure data quality on five dimensions and fix it at entry.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Every dashboard, executive report and AI answer is only as good as the data underneath. In real estate, poor data is not an abstract technical issue but has concrete consequences: a customer appears three times with three different salespeople, a deposited unit still shows “available”, cancellation analysis is meaningless because half the cancellations have no reason, and system receivables disagree with the ledger."
+   },
+   {
+    "type": "p",
+    "text": "This article proposes measuring data quality on five dimensions, the industry’s usual hot spots and how to improve sustainably – starting at data entry rather than year-end “clean-ups”."
+   },
+   {
+    "type": "h2",
+    "text": "Five dimensions of data quality"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Completeness: are mandatory fields filled? Cancellation reason, lead source, a transaction’s agency.",
+     "Accuracy: does data match reality? Unit status matches transactions; receipt amounts match bank statements.",
+     "Consistency: is the same fact the same everywhere? Receivables in sales and in the ledger.",
+     "Uniqueness: does each object appear exactly once? One customer, one profile.",
+     "Timeliness: is data updated on time? Receipts recorded the day money arrives, not at the end of the week."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "dq-matrix",
+     "kind": "matrix",
+     "title": "Data quality hot spots by dimension and module",
+     "caption": "Each module has its own hot spots; measuring each one lets you prioritise instead of cleaning everything.",
+     "alt": "Table of data quality hot spots: duplicate customer profiles, missing cancellation reasons, wrong unit status, receivables differing from the ledger, each tied to a quality dimension and a measure.",
+     "corner": "Module",
+     "columns": [
+      "Hot spot",
+      "Dimension",
+      "Measure"
+     ],
+     "rows": [
+      {
+       "label": "Customers",
+       "cells": [
+        "Duplicate profiles",
+        "Uniqueness",
+        "Suspected duplicate pairs"
+       ]
+      },
+      {
+       "label": "Transactions",
+       "cells": [
+        "No cancel reason",
+        "Completeness",
+        "% cancellations with reason"
+       ]
+      },
+      {
+       "label": "Inventory",
+       "cells": [
+        "Wrong status",
+        "Accuracy",
+        "Units out of line with deals"
+       ]
+      },
+      {
+       "label": "Receivables",
+       "cells": [
+        "Ledger mismatch",
+        "Consistency",
+        "Month-end difference"
+       ]
+      },
+      {
+       "label": "Collections",
+       "cells": [
+        "Late receipts",
+        "Timeliness",
+        "Days from cash to receipt"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Measure before fixing"
+   },
+   {
+    "type": "p",
+    "text": "A common mistake is a big clean-up with no before-and-after measurement. Months later data is dirty again and nobody knows why. Pick five to ten quality metrics – like those above – measure them monthly and share them with department heads. Once metrics are visible, improvement has owners."
+   },
+   {
+    "type": "h2",
+    "text": "Improve at data entry"
+   },
+   {
+    "type": "p",
+    "text": "Lasting clean data comes from keeping dirty data out, not cleaning it afterwards:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mandatory fields in the right places: closing a lost lead or cancelling a deal requires a reason from a list, not a blank or free text.",
+     "Lists instead of free text: lead sources, cancellation reasons and request types should be managed lists; retired items cannot be chosen.",
+     "Validation at entry: phone formats, the commune must belong to the chosen province, area and price must be numbers.",
+     "Duplicate detection at creation: warn when a phone, ID or email already exists.",
+     "Status driven by process: unit status changes only through holds, deposits, contracts and cancellations – never by hand."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Handling duplicate customers"
+   },
+   {
+    "type": "p",
+    "text": "Duplicates are the biggest hot spot in real estate CRM, because one customer may contact you through many channels and agencies. The process: the system flags suspected pairs by rules (same phone, same ID); an authorised person marks “duplicate” or “not duplicate”; merging keeps both histories and is logged. Never merge automatically – two different people may share a family phone."
+   },
+   {
+    "type": "h2",
+    "text": "Regular cross-module reconciliation"
+   },
+   {
+    "type": "p",
+    "text": "Some dimensions can only be measured by reconciliation: sales receivables versus the ledger, receipts versus bank statements, unit status versus live transactions. Schedule monthly reconciliations with an owner and minutes, tied to the month-end close. Differences are explained and fixed at source, not “adjusted” in reports."
+   },
+   {
+    "type": "h2",
+    "text": "Data quality and AI"
+   },
+   {
+    "type": "p",
+    "text": "When a company starts asking AI about its data, quality matters more than ever. A person reading a report may spot an odd number; AI will present it fluently. Before enabling AI for a module, check that module’s quality metrics. If 40% of cancellations have no reason, “why do customers cancel?” has no reliable answer, however good the AI."
+   },
+   {
+    "type": "h2",
+    "text": "Who is responsible"
+   },
+   {
+    "type": "p",
+    "text": "Data quality is not IT’s job alone. Each data group needs a business owner: sales for leads, customers and transactions; accounting for receipts and receivables; legal for legal files. IT provides measurement and validation tools; deciding correct values and changing processes belongs to the business."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports data quality"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Suspected duplicate detection for customers and leads, a screen to mark duplicate or not, controlled merging with a log.",
+     "Lost-lead and cancellation reasons from mandatory lists; retired items are rejected; managed customer tags.",
+     "Unit status follows the transaction lifecycle; province and commune validated against the administrative list; bulk imports with a preview step.",
+     "Report Studio and dynamic dashboards to track quality metrics; an audit log for important edits."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Where should data quality improvement start?",
+    "a": "Pick five to ten metrics for hot spots such as duplicates, cancellation reasons and unit status, measure monthly, then fix at entry."
+   },
+   {
+    "q": "Should duplicate customers be merged automatically?",
+    "a": "No. The system flags suspected duplicates and an authorised person confirms; different people may share a phone."
+   },
+   {
+    "q": "Why does data quality matter for AI?",
+    "a": "AI presents numbers fluently even when data is wrong or missing; poor data yields convincing but unreliable answers."
+   }
+  ]
+ }
+}

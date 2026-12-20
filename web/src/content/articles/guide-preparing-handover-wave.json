@@ -1,0 +1,334 @@
+{
+ "key": "guide-preparing-handover-wave",
+ "published": "2026-11-12",
+ "topic": "guides",
+ "cover": "handoverPlans",
+ "modules": [
+  "handover",
+  "finance",
+  "operations"
+ ],
+ "related": [
+  "handover-planning",
+  "handover-checklist-inspection",
+  "after-sales-customer-service"
+ ],
+ "vi": {
+  "slug": "huong-dan-chuan-bi-dot-ban-giao-can-ho",
+  "title": "Hướng dẫn chuẩn bị một đợt bàn giao căn hộ từ A đến Z",
+  "description": "Các bước chuẩn bị đợt bàn giao: chốt danh sách căn đủ điều kiện, kiểm tra tài chính, hẹn lịch, kiểm tra hiện trạng, xử lý lỗi tồn tại, ký biên bản đúng thẩm quyền.",
+  "category": "Hướng dẫn thực hành",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Bàn giao là thời điểm khách hàng gặp sản phẩm thật sau nhiều năm chờ đợi, và cũng là thời điểm chủ đầu tư dễ để lại ấn tượng xấu nhất: hẹn rồi lùi lịch, căn còn lỗi nhưng vẫn mời khách nhận, khách đã đóng đủ tiền nhưng hệ thống vẫn báo còn nợ, biên bản ký bởi người không có thẩm quyền. Một đợt bàn giao vài trăm căn cần phối hợp giữa ban quản lý dự án, nhà thầu, kế toán, pháp chế, chăm sóc khách hàng và ban quản lý tòa nhà."
+   },
+   {
+    "type": "p",
+    "text": "Hướng dẫn này chia việc chuẩn bị một đợt bàn giao thành bảy bước, từ tám tuần trước ngày bàn giao đầu tiên tới khi đóng hết lỗi tồn tại. Mục tiêu: mỗi căn được bàn giao đúng lúc, đúng điều kiện, có biên bản hợp lệ và khách hàng hiểu rõ mình nhận được gì."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "handover-flow",
+     "kind": "flow",
+     "title": "Bảy bước của một đợt bàn giao",
+     "caption": "Điều kiện bàn giao được kiểm tra hai lần: khi lập danh sách và lại vào đúng ngày bàn giao, trước khi hoàn tất.",
+     "alt": "Sơ đồ các bước của một đợt bàn giao căn hộ: lập kế hoạch đợt, kiểm tra điều kiện từng căn, hẹn lịch và thông báo, kiểm tra hiện trạng cùng khách, xử lý lỗi tồn tại và hoàn tất bàn giao.",
+     "highlight": 2,
+     "steps": [
+      {
+       "label": "Lập kế hoạch đợt",
+       "detail": "Danh sách, lịch, nguồn lực"
+      },
+      {
+       "label": "Kiểm tra điều kiện",
+       "detail": "Pháp lý, tài chính, kỹ thuật"
+      },
+      {
+       "label": "Hẹn lịch, thông báo",
+       "detail": "Theo kênh khách đồng ý"
+      },
+      {
+       "label": "Kiểm tra hiện trạng",
+       "detail": "Danh mục có phiên bản"
+      },
+      {
+       "label": "Lỗi tồn tại, hoàn tất",
+       "detail": "Biên bản, người khác xác nhận"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Bước 1: Lập kế hoạch đợt (8 tuần trước)"
+   },
+   {
+    "type": "p",
+    "text": "Xác định phạm vi đợt: tòa, tầng, số căn; khung thời gian; số ca bàn giao mỗi ngày; nhân sự kỹ thuật, chăm sóc khách hàng và đại diện chủ đầu tư có thẩm quyền ký. Kế hoạch đợt nên được duyệt bởi giám đốc dự án và giám đốc khách hàng, vì nó cam kết với khách về thời gian."
+   },
+   {
+    "type": "p",
+    "text": "Đồng thời, kiểm tra điều kiện của cả công trình: nghiệm thu hoàn thành, phòng cháy chữa cháy, kết nối hạ tầng điện, nước. Nếu công trình chưa đủ điều kiện, không có căn nào nên được mời bàn giao, dù hồ sơ từng căn đã sẵn sàng."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 2: Kiểm tra điều kiện từng căn (6 tuần trước)"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi căn cần đạt một bộ điều kiện trước khi đưa vào danh sách mời:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Pháp lý: hợp đồng mua bán hiệu lực, không đang tranh chấp hoặc chờ thanh lý.",
+     "Tài chính: khách đã thanh toán tới mức hợp đồng yêu cầu để nhận bàn giao. Quy tắc này phải được duyệt và cấu hình rõ – không mặc định “đóng đủ 100%” – vì mỗi dự án, mỗi hợp đồng có thể khác.",
+     "Kỹ thuật: căn đã được kiểm tra nội bộ, không còn lỗi thuộc nhóm chặn bàn giao.",
+     "Hành chính: thông tin khách và người được ủy quyền nhận bàn giao đã cập nhật."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Việc kiểm tra điều kiện nên do một người thực hiện và người thứ hai xác nhận. Danh sách căn không đạt cần kèm lý do cụ thể để chăm sóc khách hàng giải thích với khách."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 3: Hẹn lịch và thông báo (4 tuần trước)"
+   },
+   {
+    "type": "p",
+    "text": "Gửi thông báo bàn giao bằng văn bản theo hợp đồng, kèm khung giờ đề xuất, danh mục giấy tờ cần mang, số tiền còn phải thanh toán khi nhận bàn giao (nếu có), và các khoản phí như kinh phí bảo trì. Nhắc lịch qua tin nhắn thương hiệu hoặc Zalo cho khách đã đồng ý nhận tin, trước ba ngày và trước một ngày. Theo dõi tỷ lệ khách xác nhận lịch; khách không phản hồi cần được chăm sóc khách hàng gọi trực tiếp."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 4: Kiểm tra hiện trạng cùng khách"
+   },
+   {
+    "type": "p",
+    "text": "Ngày bàn giao, đội kỹ thuật cùng khách đi kiểm tra theo danh mục kiểm tra cho loại căn đó. Danh mục nên có phiên bản: khi bổ sung hạng mục cho đợt sau, kết quả của đợt trước vẫn được giữ theo phiên bản cũ. Mỗi lỗi phát hiện được ghi lại có ảnh, phân loại mức độ: lỗi chặn bàn giao (ví dụ thấm nước, hỏng cửa chính) và lỗi có thể khắc phục sau."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 5: Xử lý lỗi tồn tại"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Lỗi chặn: không ký bàn giao; hẹn lại sau khi khắc phục.",
+     "Lỗi không chặn: có thể bàn giao kèm danh sách lỗi tồn tại và cam kết thời hạn khắc phục.",
+     "Mỗi lỗi có người phụ trách, hạn xử lý, ảnh trước và sau sửa; việc nghiệm thu lỗi do người khác với người sửa xác nhận."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Khi lỗi tồn tại cuối cùng được đóng, căn chuyển sang trạng thái đã bàn giao đầy đủ."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 6: Ký biên bản và hoàn tất"
+   },
+   {
+    "type": "p",
+    "text": "Biên bản bàn giao do người có thẩm quyền ký phía chủ đầu tư ký. Việc hoàn tất bàn giao trên hệ thống nên là một bước riêng, do người khác người ghi biên bản thực hiện, và chạy lại điều kiện tại đúng ngày bàn giao – vì giữa ngày lập danh sách và ngày bàn giao, tình trạng thanh toán hay pháp lý có thể đã thay đổi. Hoàn tất bàn giao cập nhật trạng thái căn, giao dịch và các đợt thanh toán đến hạn “khi bàn giao”."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 7: Sau bàn giao"
+   },
+   {
+    "type": "p",
+    "text": "Tổng kết đợt: số căn bàn giao đúng lịch, số căn phải hẹn lại và lý do, số lỗi theo loại, thời gian khắc phục trung bình. Chuyển yêu cầu hỗ trợ sau bàn giao sang chăm sóc khách hàng và ban quản lý tòa nhà. Những lỗi lặp lại nhiều nên được gửi về ban quản lý dự án và nhà thầu để xử lý tận gốc cho đợt sau."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ bàn giao ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Kế hoạch bàn giao có duyệt; kiểm tra đủ điều kiện bốn mắt, điều kiện tài chính chỉ theo quy tắc đã duyệt.",
+     "Hẹn lịch, thông báo, nhắc lịch bàn giao qua tin nhắn tự động; danh mục kiểm tra có phiên bản, phiên kiểm tra nội bộ hoặc cùng khách.",
+     "Lỗi tồn tại có ảnh trước, sau, nghiệm thu bốn mắt; lỗi chặn bàn giao; bàn giao kèm cam kết khắc phục.",
+     "Biên bản ký bởi người có thẩm quyền; lệnh hoàn tất riêng do người khác thực hiện, chạy lại điều kiện tại ngày bàn giao; khách xem lịch bàn giao trên cổng khách hàng."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Có nên yêu cầu khách đóng đủ 100% trước khi bàn giao?",
+    "a": "Điều kiện tài chính phụ thuộc hợp đồng và quy định pháp luật về trần thu tiền. Doanh nghiệp nên cấu hình và duyệt quy tắc này rõ ràng cho từng dự án thay vì mặc định."
+   },
+   {
+    "q": "Căn còn lỗi nhỏ có được bàn giao không?",
+    "a": "Có thể, nếu lỗi không thuộc nhóm chặn bàn giao và có danh sách lỗi tồn tại kèm cam kết thời hạn khắc phục được khách đồng ý."
+   },
+   {
+    "q": "Vì sao phải kiểm tra lại điều kiện vào ngày bàn giao?",
+    "a": "Vì giữa lúc lập danh sách và ngày bàn giao, tình trạng thanh toán, pháp lý hoặc kỹ thuật của căn có thể đã thay đổi."
+   }
+  ]
+ },
+ "en": {
+  "slug": "guide-preparing-a-handover-wave",
+  "title": "Guide: preparing an apartment handover wave end to end",
+  "description": "Steps to prepare a handover wave: list eligible units, check finances, schedule, inspect with buyers, resolve defects and sign minutes with the right authority.",
+  "category": "Guides",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Handover is when buyers finally meet the real product after years of waiting – and when developers most easily leave a bad impression: appointments postponed, units with defects offered anyway, buyers who paid in full still shown as owing, minutes signed by someone without authority. A wave of a few hundred units needs the project team, contractors, accounting, legal, customer service and building management to work together."
+   },
+   {
+    "type": "p",
+    "text": "This guide splits preparation into seven steps, from eight weeks before the first handover to closing the last defect. The goal: each unit handed over on time, under the right conditions, with valid minutes and a buyer who understands what they receive."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "handover-flow",
+     "kind": "flow",
+     "title": "Seven steps of a handover wave",
+     "caption": "Conditions are checked twice: when the list is drawn up and again on the handover day before completion.",
+     "alt": "Steps of an apartment handover wave: plan the wave, check each unit’s conditions, schedule and notify, inspect with the buyer, resolve defects and complete the handover.",
+     "highlight": 2,
+     "steps": [
+      {
+       "label": "Plan the wave",
+       "detail": "List, schedule, resources"
+      },
+      {
+       "label": "Check conditions",
+       "detail": "Legal, financial, technical"
+      },
+      {
+       "label": "Schedule, notify",
+       "detail": "Via consented channels"
+      },
+      {
+       "label": "Inspect",
+       "detail": "Versioned checklist"
+      },
+      {
+       "label": "Defects, completion",
+       "detail": "Minutes, second person"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Step 1: Plan the wave (8 weeks before)"
+   },
+   {
+    "type": "p",
+    "text": "Define scope: towers, floors, unit count; time window; sessions per day; technical and customer service staff and an authorised signatory. The wave plan should be approved by the project director and customer director, since it commits to buyers on timing."
+   },
+   {
+    "type": "p",
+    "text": "Also check building-level conditions: completion acceptance, fire safety, utility connections. If the building is not ready, no unit should be invited, however ready individual files are."
+   },
+   {
+    "type": "h2",
+    "text": "Step 2: Check each unit’s conditions (6 weeks before)"
+   },
+   {
+    "type": "p",
+    "text": "Each unit must meet a set of conditions before invitation:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Legal: a valid sale contract, not in dispute or pending termination.",
+     "Financial: the buyer has paid what the contract requires for handover. This rule must be approved and configured explicitly – not defaulted to “100% paid” – since projects and contracts differ.",
+     "Technical: internally inspected, with no blocking defects.",
+     "Administrative: buyer and any authorised recipient details are current."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "One person checks and a second confirms. Units that fail need a specific reason so customer service can explain."
+   },
+   {
+    "type": "h2",
+    "text": "Step 3: Schedule and notify (4 weeks before)"
+   },
+   {
+    "type": "p",
+    "text": "Send the written handover notice per contract, with proposed slots, documents to bring, any amount due at handover and fees such as the maintenance fund. Remind buyers who consented by brandname SMS or Zalo three days and one day before. Track confirmations; customer service calls those who do not reply."
+   },
+   {
+    "type": "h2",
+    "text": "Step 4: Inspect with the buyer"
+   },
+   {
+    "type": "p",
+    "text": "On the day, technicians and the buyer walk through the checklist for that unit type. Checklists should be versioned: when items are added for the next wave, earlier results stay under the old version. Each defect is recorded with photos and classified: blocking (leaks, a broken entrance door) or fixable later."
+   },
+   {
+    "type": "h2",
+    "text": "Step 5: Resolve defects"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Blocking defects: do not sign; rebook after the fix.",
+     "Non-blocking defects: hand over with a punch list and a committed fix date.",
+     "Each defect has an owner, a deadline and before/after photos; someone other than the fixer accepts the fix."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "When the last outstanding defect is closed, the unit becomes fully handed over."
+   },
+   {
+    "type": "h2",
+    "text": "Step 6: Sign minutes and complete"
+   },
+   {
+    "type": "p",
+    "text": "Minutes are signed by an authorised signatory for the developer. Completion in the system should be a separate step by someone other than the person who recorded the minutes, re-running conditions on the actual handover date – payment or legal status may have changed since the list was drawn up. Completion updates the unit, the transaction and instalments due “on handover”."
+   },
+   {
+    "type": "h2",
+    "text": "Step 7: After handover"
+   },
+   {
+    "type": "p",
+    "text": "Review the wave: units on schedule, units rebooked and why, defects by type, average fix time. Pass post-handover requests to customer service and building management. Send recurring defects to the project team and contractors for root-cause fixes before the next wave."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports handover"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Approved handover plans; four-eyes eligibility checks, with financial conditions only per approved rules.",
+     "Appointments, notices and automated handover reminders; versioned checklists, internal or joint inspections.",
+     "Defects with before/after photos and four-eyes acceptance; blocking defects; handover with committed fixes.",
+     "Minutes signed by an authorised signatory; a separate completion step by another person re-runs conditions on the day; buyers see their schedule in the customer portal."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Should buyers pay 100% before handover?",
+    "a": "Financial conditions depend on the contract and legal collection caps. Configure and approve the rule explicitly per project rather than defaulting."
+   },
+   {
+    "q": "Can a unit with minor defects be handed over?",
+    "a": "Yes, if no defect is blocking and a punch list with an agreed fix date is attached."
+   },
+   {
+    "q": "Why re-check conditions on the handover day?",
+    "a": "Payment, legal or technical status may have changed between drawing up the list and the handover date."
+   }
+  ]
+ }
+}
