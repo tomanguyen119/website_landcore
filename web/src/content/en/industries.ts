@@ -75,7 +75,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
   'investment-companies': ind({
     key: 'investment-companies', name: 'Real Estate Investment Companies',
     short: 'Land-bank and project investment companies: land register, parcel legal status, NPV / IRR investment cases, budgets and cash flow.',
-    shot: 'investmentCases', gallery: ['investmentAnalytics', 'parcelDetail', 'planActual'],
+    shot: 'investmentCases', gallery: ['investmentAnalytics', 'investmentCompare', 'planActual'],
     metaTitle: 'Software for Real Estate Investment Companies | LandCore',
     metaDescription: 'Software for real estate investment companies: land bank, parcel legal verification, NPV/IRR investment cases, budgets by cost code, cash flow.',
     heroTitle: 'Appraise on verified data, follow through after the decision.',
@@ -330,7 +330,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
   industrial: ind({
     key: 'industrial', name: 'Industrial Real Estate',
     short: 'Industrial land, factory and warehouse projects sold or transferred: land bank, legal, lot inventory, contracts and scheduled collections.',
-    shot: 'parcels', gallery: ['projectStructure', 'legalDocuments', 'paymentPlans'],
+    shot: 'parcels', gallery: ['inventoryProject', 'legalDocuments', 'paymentPlans'],
     metaTitle: 'Industrial Real Estate Project Management Software | LandCore',
     metaDescription: 'Software for industrial real estate sold or transferred: land bank, legal, zones, lot inventory, contracts and collections. Leasing not supported.',
     heroTitle: 'Land bank, lots and cash flow in one system.',
@@ -458,7 +458,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
   residential: ind({
     key: 'residential', name: 'Residential Real Estate',
     short: 'Apartments, townhouses, villas and land plots: inventory, release, reservations, contracts, progress-based collections, handover and care.',
-    shot: 'inventoryGrid', gallery: ['quote', 'reminders', 'customerPortal'],
+    shot: 'inventoryGrid', gallery: ['transactionDetail', 'reminders', 'customerPortal'],
     metaTitle: 'Residential Project & Apartment Sales Software | LandCore',
     metaDescription: 'Software for residential projects: live inventory, reservations, quotations, SPAs, progress-based collections, SMS/Zalo reminders, handover.',
     heroTitle: 'Sell thousands of units, collect over years, hand over on time.',

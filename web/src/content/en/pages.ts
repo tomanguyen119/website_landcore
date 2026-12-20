@@ -47,14 +47,14 @@ export const pages: PagesContent = {
     showcase: [
       { label: 'Project Management', title: 'Projects, phases and members', text: 'Each project has phases, a zone / block tree, members and its own data scope; status changes always require a reason.', shot: 'projectDetail', feature: 'projects' },
       { label: 'Land Inventory', title: 'Real-time inventory', text: 'A unit grid by block and floor, coloured by status; unit status changes through a single write path, so double-selling is impossible.', shot: 'inventoryGrid', feature: 'inventory' },
-      { label: 'Master Planning', title: 'Project structure from zone to unit', text: 'Phases, zones, blocks, floors and product types frame the inventory. Note: LandCore manages planning as structured data; an interactive master-plan map is not available yet.', shot: 'projectStructure', feature: 'planning' },
+      { label: 'Master Planning', title: 'Project structure from zone to unit', text: 'Phases, zones, blocks, floors and product types frame the inventory. Note: LandCore manages planning as structured data; an interactive master-plan map is not available yet.', shot: 'inventoryProject', feature: 'planning' },
       { label: 'CRM', title: 'Leads and follow-ups', text: 'Leads from multiple sources with duplicate detection, response SLAs, call / Zalo / site-visit activities and conversion into customers.', shot: 'leadDetail', feature: 'crm' },
       { label: 'Sales', title: 'Hold → quotation → deposit', text: 'Holds with quotas and automatic expiry, quotations from approved policies, deposits only when legal conditions are met.', shot: 'transactions', feature: 'sales' },
       { label: 'Customers', title: 'Customer 360 profile', text: 'Encrypted IDs, data-processing consent, opportunities and transactions on one profile; viewing full personal data requires permission and a reason.', shot: 'customerDetail', feature: 'crm' },
       { label: 'Contracts', title: 'Checked sale contracts', text: 'Drafted from deposited transactions with values copied from the quotation, consistency checks, legal review, approval and second-person signing confirmation.', shot: 'contractDetail', feature: 'contracts' },
       { label: 'Finance', title: 'Installment collections and receivables', text: 'Receipts recorded by one person and confirmed by another, allocated by approved rules, with due and overdue balances per installment.', shot: 'receivables', feature: 'finance' },
       { label: 'Business Analytics', title: 'Report Studio', text: 'Design reports and dashboards on governed datasets; share with people, roles or departments; export to Excel.', shot: 'reportStudio', feature: 'analytics' },
-      { label: 'AI Assistant', title: 'AI assistant with sources', text: 'Ask in Vietnamese or English on the screen you are viewing; the AI reads only what you are allowed to see and shows where each answer comes from.', shot: 'aiAssistant', feature: 'analytics' },
+      { label: 'AI Assistant', title: 'AI assistant with sources', text: 'Ask in Vietnamese or English on the screen you are viewing; the AI reads only what you are allowed to see and shows where each answer comes from.', shot: 'aiAdmin', feature: 'analytics' },
     ],
 
     dashEyebrow: 'Business Intelligence',
@@ -211,7 +211,7 @@ export const pages: PagesContent = {
     integrations: ['API keys for partner systems (per-entity service accounts)', 'SMS brandname (eSMS, SpeedSMS, HTTP gateway)', 'Zalo OA – ZNS', 'SMTP email', 'Bank statement import (CSV / XLSX)', 'Word (.docx) templates with merge fields'],
     tourEyebrow: 'Real screens',
     tourTitle: 'The platform in real screenshots',
-    tourIds: ['dashboardList', 'approvals', 'projectStructure', 'customerDetail', 'salesPolicies', 'dashCashflow'],
+    tourIds: ['dashboardList', 'approvals', 'inventoryGrid', 'customerDetail', 'salesPolicies', 'dashCashflow'],
   },
 
   about: {

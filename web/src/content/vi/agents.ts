@@ -73,7 +73,7 @@ export const agents: AgentsContent = {
       useCase: 'Giám đốc kinh doanh đang mở một giao dịch hỏi: “Giao dịch này đã đóng đủ cọc chưa, đợt tiếp theo đến hạn khi nào?” – câu hỏi được chuyển cho đúng tác tử, số liệu lấy từ lịch thanh toán mà người hỏi được xem.',
       steps: ['Người dùng hỏi trên màn hình đang xem; hệ thống gửi kèm loại và mã bản ghi.', 'Bộ định tuyến theo quy tắc chọn tác tử phù hợp – không tốn lượt gọi mô hình.', 'Tác tử gọi các công cụ đọc dưới quyền và phạm vi pháp nhân của người hỏi.', 'Cổng AI kiểm tra chính sách dữ liệu, ngân sách, che dữ liệu cá nhân rồi mới gọi mô hình.', 'Câu trả lời kèm nguồn; con số không khớp dữ liệu công cụ bị cảnh báo.'],
       value: ['Ra quyết định nhanh hơn mà không phải chờ báo cáo tổng hợp', 'Không lộ dữ liệu ngoài quyền của người hỏi', 'Mỗi câu trả lời truy vết được nguồn số liệu'],
-      shot: 'aiAssistant', related: ['analytics', 'administration'],
+      shot: 'aiAdmin', related: ['analytics', 'administration'],
     },
     {
       key: 'insights', icon: 'insights', title: 'AI Data Insights', status: 'partial',

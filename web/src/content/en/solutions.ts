@@ -238,7 +238,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
   brokerage: {
     key: 'brokerage', product: 'LandCore Sales', name: 'Brokerage & Sales Team Management',
     short: 'CRM, lead assignment, reservations, quotations, deposits and staff commission for sales teams and project sales floors.',
-    shot: 'dashSales', gallery: ['leads', 'holds', 'quote', 'customerDetail'],
+    shot: 'dashSales', gallery: ['leads', 'holds', 'transactions', 'customerDetail'],
     metaTitle: 'Real Estate Brokerage Management Software & CRM | LandCore',
     metaDescription: 'Real estate brokerage software: de-duplicated CRM, campaign leads, time-limited holds, policy-based quotes, deposits, commission and sales dashboards.',
     eyebrow: 'Solution for sales teams',

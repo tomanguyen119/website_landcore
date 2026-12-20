@@ -2,7 +2,7 @@
  "key": "ai-reporting-grounded-numbers",
  "published": "2026-11-14",
  "topic": "ai-in-real-estate",
- "cover": "aiEval",
+ "cover": "reportStudio",
  "modules": [
   "analytics",
   "administration",

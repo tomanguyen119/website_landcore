@@ -1,305 +1,317 @@
 #!/usr/bin/env node
 /**
- * Captures the REAL LandBase screens (demo tenant seeded by scripts/demo-data/seed-landbase-demo.mjs) for the LandCore website.
+ * Captures the REAL LandBase screens (demo tenant DEMO, LandBase branch claude/ui-polish-for-marketing) for the LandCore website.
+ * NO CSS / JS injection that changes how the app looks: only navigation, filters, tabs, scroll and clicks like a user.
  *
- *   LB_WEB=http://127.0.0.1:5173 LB_API=http://localhost:5132 LB_TENANT=DEMO LB_USER=giamdoc LB_USER_PASSWORD=... \
- *   LB_STATE=<seed state json> SHARP_DIR=<dir containing node_modules/sharp> \
- *   node scripts/capture-screenshots.cjs [id ...]          # no id = everything; --explore = raw PNG only (no WebP)
+ *   LB_WEB=http://127.0.0.1:5174 LB_USER_PASSWORD=... SHARP_DIR=<dir with node_modules/sharp> \
+ *   node scripts/capture-screenshots.cjs [--write] [ids...|desk|mob|wide|tablet]   (no --write = PNG review only in RAW_DIR)
  *
- * Outputs (WebP, quality 82; sharp is NOT a dependency of the website – install it in a scratch dir and point SHARP_DIR there):
- *   public/images/modules/<shotFiles[id]>.webp      1600×1000 (viewport 1600×1000 @1x) + <...>-800.webp 800×500
- *   public/images/mobile/<shotFiles[id]>.webp       780×1688  (viewport 390×844 @2x) for the mobile* ids
- *   public/images/screenshots/desktop-1920/<name>.webp  1920×1080   public/images/screenshots/tablet/<name>.webp  1024×1366
- * Before each shot: network idle, no spinner / skeleton / toast / open menu, the main table or chart rendered.
+ * Users: giamdoc (back office), dl.saoviet (agency portal), kh.demo (customer portal) – same password.
+ * Captures run sequentially in ONE browser, one context per user/viewport (concurrent logins invalidate each other).
+ * Refresh lead timestamps first: scripts/demo-data/phase-10-realism.sql (timestamps only, idempotent).
+ * Outputs (WebP q82): public/images/modules/<file>.webp 1600×1000 + -800.webp 800×500; public/images/mobile/<file>.webp
+ * 780×1688 (390×844 @2x); public/images/screenshots/desktop-1920 (1920×1080) and tablet (1024×1366).
  */
 const path = require('path');
 const fs = require('fs');
-const { chromium } = require('playwright');
+const { chromium } = require(process.env.PLAYWRIGHT_DIR ? path.join(process.env.PLAYWRIGHT_DIR, 'playwright') : 'playwright');
 const sharp = require(path.join(process.env.SHARP_DIR || process.cwd(), 'node_modules', 'sharp'));
-
-const WEB = process.env.LB_WEB || 'http://127.0.0.1:5173';
+const WEB = process.env.LB_WEB || 'http://127.0.0.1:5174';
 const ROOT = path.resolve(__dirname, '..');
 const OUT = { modules: path.join(ROOT, 'public/images/modules'), mobile: path.join(ROOT, 'public/images/mobile'), shots: path.join(ROOT, 'public/images/screenshots') };
 const RAW = process.env.RAW_DIR || path.join(require('os').tmpdir(), 'landbase-capture-raw');
-const state = JSON.parse(fs.readFileSync(process.env.LB_STATE, 'utf8'));
-const S = state.capture || {};
-S.dashExecutive ??= S.dashExec;   // ids resolved by the seed (contract, customer … with the richest data)
-
-// shotFiles is parsed from src/content/shots.ts (single source of truth for ids → file names)
+const PW = process.env.LB_USER_PASSWORD || (process.env.LB_PASSWORD_FILE ? fs.readFileSync(process.env.LB_PASSWORD_FILE, 'utf8').trim() : '');
+if (!PW) { console.error('set LB_USER_PASSWORD or LB_PASSWORD_FILE'); process.exit(1); }
 const shotsTs = fs.readFileSync(path.join(ROOT, 'src/content/shots.ts'), 'utf8');
 const shotFiles = Object.fromEntries([...shotsTs.matchAll(/^\s+(\w+): '([^']+)',/gm)].map((m) => [m[1], m[2]]));
 
-const P = state.projects;
-/** id → route (+ optional steps). `tab` clicks a tab / button by visible text; `scroll` scrolls the main area; `wait` = extra selector. */
-const SHOTS = {
-  home: { path: '/app' },
-  dashExecutive: { path: () => `/app/dashboards/${S.dashExecutive}`, fit: 1.15 },
-  dashSales: { path: () => `/app/dashboards/${S.dashSales}`, fit: 1.15 },
-  dashInventory: { path: () => `/app/dashboards/${S.dashInventory}`, fit: 1.15 },
-  dashCollection: { path: () => `/app/dashboards/${S.dashCollection}`, fit: 1.15 },
-  dashAgency: { path: () => `/app/dashboards/${S.dashAgency}`, fit: 1.15 },
-  dashMarketing: { path: () => `/app/dashboards/${S.dashMarketing}`, fit: 1.15 },
-  dashCashflow: { path: () => `/app/dashboards/${S.dashCashflow}`, fit: 1.15 },
-  dashboardList: { path: '/app/dashboards' },
-  approvals: { path: '/app/approvals', steps: [{ text: 'Hợp đồng HD' }] },
-  projects: { path: '/app/projects' },
-  projectDetail: { path: `/app/projects/${P.SRR}` },
-  projectStructure: { path: `/app/projects/${P.SDG}` },
-  projectForm: { path: `/app/projects/${P.HLV}` },
-  milestones: { path: '/app/ops/milestones', steps: [{ select: 'Saigon Riverside' }] },
-  inventoryGrid: { path: '/app/inventory', steps: [{ select: 'Saigon Riverside' }, { select: 'Tháp S1' }] },   // hero: one tower coloured by sales status (S1/S2 share unit numbers, so one tower at a time)
-  inventoryProject: { path: `/app/inventory/${P.SRR}`, steps: [{ select: 'Tháp S2' }] },   // one tower of the project
-  properties: { path: '/app/properties', steps: [{ select: 'Saigon Riverside' }] },
-  propertyDetail: { path: () => `/app/properties/${S.property}` },
-  propertyStatus: { path: () => `/app/properties/${S.propertyLowRise ?? 3}`, steps: [{ scroll: 250 }] },   // a sold SDG lot: status timeline
-  propertyTypes: { path: '/app/property-types' },
-  parcels: { path: '/app/land/parcels' },
-  parcelDetail: { path: '/app/land/parcels', steps: [{ scroll: 600 }] },
-  adminUnits: { path: '/app/admin/admin-units', steps: [{ text: 'Thành phố Hà Nội' }] },
-  legalDocuments: { path: '/app/legal-documents' },
-  legalDocTypes: { path: '/app/legal-document-types' },
-  salesGate: { path: '/app/sales-gate' },
-  priceLists: { path: '/app/price-lists', steps: [{ select: 'Saigon Riverside' }, { text: 'Bảng giá Riverside Residences' }] },
-  priceListVersion: { path: () => `/app/price-list-versions/${state.priceVersions?.SRR ?? 2}` },
-  salesPolicies: { path: '/app/sales-policies', steps: [{ select: 'Saigon Riverside' }, { text: 'Ưu đãi đợt mở bán 3%' }] },
-  promotions: { path: '/app/promotions', steps: [{ select: 'Saigon Riverside' }, { text: 'Suất & ngân sách đã dùng' }] },
-  paymentPlans: { path: '/app/payment-plans', steps: [{ select: 'Saigon Riverside' }, { text: 'Thanh toán tiêu chuẩn theo tiến độ' }] },
-  leads: { path: '/app/leads' },
-  leadDetail: { path: () => `/app/leads/${S.lead}` },
-  customers: { path: '/app/customers' },
-  customerDetail: { path: () => `/app/customers/${S.customerRich ?? 74}` },
-  crmDuplicates: { path: '/app/crm-duplicates' },
-  holds: { path: '/app/holds', steps: [{ uncheck: 'Của tôi' }] },
-  transactions: { path: '/app/transactions' },
-  transactionDetail: { path: () => `/app/transactions/${S.transaction}`, steps: [{ scroll: 420 }] },
-  quote: { path: () => `/app/transactions/${S.quoteTx ?? 80}` },   // quotation accepted → deposit → schedule
-  campaigns: { path: '/app/campaigns' },
-  campaignDetail: { path: () => `/app/campaigns/${S.campaign}` },
-  agencies: { path: '/app/agency' },
-  agencyContract: { path: () => `/app/agency-contracts/${S.agencyContract}` },
-  commission: { path: '/app/agency-commission' },
-  contracts: { path: '/app/contracts' },
-  contractDetail: { path: () => `/app/contracts/${S.contract}` },
-  contractTemplates: { path: '/app/contract-templates' },
-  signingAuthorities: { path: '/app/signing-authorities' },
-  receipts: { path: '/app/receipts' },
-  receivables: { path: '/app/receivables' },
-  reminders: { path: '/app/reminders' },
-  latePenalties: { path: '/app/late-penalties' },
-  payables: { path: '/app/fin/payables' },
-  paymentRequests: { path: '/app/fin/payment-requests' },
-  cash: { path: '/app/fin/cash' },
-  refunds: { path: '/app/fin/refunds' },
-  planActual: { path: '/app/fin/plan-actual' },
-  cashFlow: { path: '/app/cash-flow' },
-  journals: { path: '/app/gl/entries' },
-  trialBalance: { path: '/app/gl/trial-balance' },
-  autoPosting: { path: '/app/gl/auto-posting' },
-  accounts: { path: '/app/gl/accounts' },
-  investmentCases: { path: '/app/ivm/cases' },
-  investmentAnalytics: { path: () => `/app/ivm/cases/${S.ivmCase}/analytics` },
-  budgets: { path: '/app/bud/budgets' },
-  purchaseRequests: { path: '/app/pur/requests' },
-  suppliers: { path: '/app/pur/suppliers' },
-  assets: { path: '/app/ast/assets' },
-  handoverPlans: { path: '/app/handover-plans' },
-  handoverDetail: { path: () => `/app/handover-plans/${S.handoverPlan}` },
-  checklistTemplates: { path: '/app/checklist-templates' },
-  tickets: { path: '/app/tickets' },
-  documents: { path: '/app/documents' },
-  workflows: { path: '/app/admin/workflows' },
-  delegations: { path: '/app/delegations' },
-  reportStudio: { path: '/app/report-studio' },
-  targets: { path: '/app/targets' },
-  aiAdmin: { path: '/app/admin/ai' },
-  aiEval: { path: '/app/admin/ai/eval' },
-  users: { path: '/app/admin/users' },
-  roles: { path: '/app/admin/roles' },
-  auditLog: { path: '/app/admin/audit-log' },
-  rules: { path: '/app/admin/rules' },
-  formulas: { path: '/app/admin/formulas' },
-  orgChart: { path: '/app/hr/org' },
-  automations: { path: '/app/admin/automation-rules' },
-  apiKeys: { path: '/app/admin/api-keys' },
-  security: { path: '/app/security' },
-  // extras appended to shots.ts
-  depreciation: { path: '/app/ast/depreciation' },
-  legalEntities: { path: '/app/admin/legal-entities' },
-  catalogues: { path: '/app/admin/catalogues' },
-  customFields: { path: '/app/admin/custom-fields' },
-  // mobile (390×844 @2x)
-  mobileHome: { path: '/app', mobile: true },
-  mobileInventory: { path: `/app/inventory/${P.SDG}`, mobile: true },
-  mobileCustomer: { path: () => `/app/customers/${S.customer}`, mobile: true },
-  mobileApprovals: { path: '/app/approvals', mobile: true },
-};
-/** 1920×1080 and tablet (1024×1366 @1x) marketing shots: name → shot id whose route is reused. */
-const WIDE = { 'landcore-home': 'home', 'landcore-inventory-grid': 'inventoryProject', 'landcore-transactions': 'transactions', 'landcore-contract-detail': 'contractDetail',
-  'landcore-receivables': 'receivables', 'landcore-customers': 'customers', 'landcore-leads': 'leads', 'landcore-executive-dashboard': 'dashExecutive',
-  'landcore-agency-commission': 'commission', 'landcore-investment-analytics': 'investmentAnalytics', 'landcore-approval-inbox': 'approvals', 'landcore-projects': 'projects' };
-const TABLET = { 'landcore-home': 'home', 'landcore-inventory-grid': 'inventoryProject', 'landcore-customer-detail': 'customerDetail', 'landcore-transaction-detail': 'transactionDetail',
-  'landcore-receivables': 'receivables', 'landcore-approval-inbox': 'approvals' };
-
-/** --group <name>[,<name>] selects these ids ('desktop-1920' / 'tablet' are pseudo ids for the marketing extras). */
-const GROUPS = {
-  dashboard: ['home', 'dashExecutive', 'dashSales', 'dashInventory', 'dashCollection', 'dashAgency', 'dashMarketing', 'dashCashflow', 'dashboardList', 'approvals'],
-  projects: ['projects', 'projectDetail', 'projectStructure', 'projectForm', 'milestones'],
-  inventory: ['inventoryGrid', 'inventoryProject', 'properties', 'propertyDetail', 'propertyStatus', 'propertyTypes', 'parcels', 'parcelDetail', 'adminUnits'],
-  legal: ['legalDocuments', 'legalDocTypes', 'salesGate'],
-  pricing: ['priceLists', 'priceListVersion', 'salesPolicies', 'promotions', 'paymentPlans'],
-  crm: ['leads', 'leadDetail', 'customers', 'customerDetail', 'crmDuplicates'],
-  sales: ['holds', 'transactions', 'transactionDetail', 'quote'],
-  marketing: ['campaigns', 'campaignDetail'],
-  agency: ['agencies', 'agencyContract', 'commission', 'agencyPortal'],
-  contracts: ['contracts', 'contractDetail', 'contractTemplates', 'signingAuthorities'],
-  finance: ['receipts', 'receivables', 'reminders', 'latePenalties', 'payables', 'paymentRequests', 'cash', 'refunds', 'planActual', 'cashFlow'],
-  accounting: ['journals', 'trialBalance', 'autoPosting', 'accounts'],
-  investment: ['investmentCases', 'investmentAnalytics', 'budgets'],
-  procurement: ['purchaseRequests', 'suppliers', 'assets', 'depreciation'],
-  handover: ['handoverPlans', 'handoverDetail', 'checklistTemplates', 'tickets', 'customerPortal'],
-  documents: ['documents', 'workflows', 'delegations'],
-  reports: ['reportStudio', 'targets'],
-  ai: ['aiAssistant', 'aiAdmin', 'aiEval'],
-  admin: ['users', 'roles', 'auditLog', 'rules', 'formulas', 'orgChart', 'automations', 'apiKeys', 'security', 'legalEntities', 'catalogues', 'customFields'],
-  mobile: ['mobileHome', 'mobileInventory', 'mobileCustomer', 'mobileApprovals'],
-  extras: ['desktop-1920', 'tablet'],
-};
-
-const HIDE_CSS = `
-  [data-sonner-toaster], .toast, [role="status"][aria-live], [data-testid="dev-banner"], vite-error-overlay, #vite-error-overlay { display: none !important; }
-  *, *::before, *::after { transition: none !important; animation: none !important; caret-color: transparent !important; }`;
-
-async function login(page) {
-  await page.goto(`${WEB}/auth/login`, { waitUntil: 'networkidle' });
-  const inputs = page.locator('form input');
-  await inputs.nth(0).fill(process.env.LB_TENANT || 'DEMO');
-  await inputs.nth(1).fill(process.env.LB_USER || 'giamdoc');
-  await inputs.nth(2).fill(process.env.LB_USER_PASSWORD);
-  await page.locator('form button[type="submit"]').click();
-  await page.waitForURL((u) => !u.pathname.startsWith('/auth'), { timeout: 30000 });
-  await page.waitForLoadState('networkidle');
-}
-
-async function settle(page) {
-  await page.waitForLoadState('networkidle', { timeout: 4000 }).catch(() => {});   // the notification stream keeps one request open
-  await page.addStyleTag({ content: HIDE_CSS }).catch(() => {});
-  for (let i = 0; i < 40; i++) {
+// ---------------------------------------------------------------- user-like helpers
+async function settle(page, ms = 700) {
+  await page.waitForLoadState('networkidle', { timeout: 2500 }).catch(() => {});
+  for (let i = 0; i < 60; i++) {
     const busy = await page.evaluate(() => !!document.querySelector('[aria-busy="true"], .animate-spin, .animate-pulse, [data-loading="true"]')).catch(() => false);
     if (!busy) break;
     await page.waitForTimeout(250);
   }
-  await page.keyboard.press('Escape').catch(() => {});
-  await page.mouse.move(0, 0);
+  await page.waitForTimeout(ms);   // let entrance transitions finish (nothing is disabled)
+}
+const selectOpt = async (page, text, nth = 0) => {   // first <select> offering an option containing text
+  const sels = page.locator('select');
+  let hit = 0;
+  for (let i = 0, n = await sels.count(); i < n; i++) {
+    const v = await sels.nth(i).evaluate((el, t) => [...el.options].find((o) => o.text.includes(t))?.value ?? null, text);
+    if (v !== null) { if (hit++ < nth) continue; await sels.nth(i).selectOption(v); await settle(page); return true; }
+  }
+  console.log('  ! no select option', text); return false;
+};
+const selectAria = async (page, label, value) => { await page.locator(`select[aria-label="${label}"]`).first().selectOption(value); await settle(page); };
+const clickText = async (page, text, { role, exact = false, nth = 0 } = {}) => {
+  const roles = role ? [role] : ['tab', 'button', 'link', 'radio'];
+  for (const r of roles) { const el = page.getByRole(r, { name: text, exact }).nth(nth); if (await el.count()) { await el.click(); await settle(page); return true; } }
+  const t = page.getByText(text, { exact }).nth(nth); if (await t.count()) { await t.click(); await settle(page); return true; }
+  console.log('  ! no click target', text); return false;
+};
+const scrollTo = async (page, text, offset = 16) => {
+  const el = page.getByText(text, { exact: false }).first();
+  if (!(await el.count())) { console.log('  ! no scroll target', text); return; }
+  await el.evaluate((e, off) => { e.scrollIntoView({ block: 'start' }); const m = document.querySelector('main'); if (m && m.scrollTop) m.scrollTop -= off; else window.scrollBy(0, -off); }, offset);
   await page.waitForTimeout(600);
+};
+const scrollBy = async (page, px) => {
+  await page.evaluate((px) => {
+    const els = [...document.querySelectorAll('*')].filter((e) => e.scrollHeight > e.clientHeight + 20 && /(auto|scroll)/.test(getComputedStyle(e).overflowY));
+    const el = els.sort((a, b) => b.clientWidth * b.clientHeight - a.clientWidth * a.clientHeight)[0] || document.scrollingElement;
+    el.scrollBy(0, px); window.scrollBy(0, px);
+  }, px);
+  await page.waitForTimeout(600);
+};
+const uncheck = async (page, label) => { const c = page.getByLabel(label); if (await c.count() && await c.first().isChecked()) { await c.first().uncheck(); await settle(page); } };
+const check = async (page, label) => { const c = page.getByLabel(label); if (await c.count() && !(await c.first().isChecked())) { await c.first().check(); await settle(page); } };
+async function openSaved(page, name, chart) {
+  await page.locator('button').filter({ hasText: name }).first().click();
+  await settle(page);
+  await page.waitForSelector('[data-testid="studio-chart"], table', { timeout: 20000 }).catch(() => {});
+  if (chart) { await page.getByRole('radio', { name: chart }).first().click().catch(() => {}); await settle(page); }
+  await page.waitForTimeout(1200);
+}
+let lastAuth = null;
+async function stepUp(page) {
+  if (!lastAuth) return;
+  const r = await page.request.post(`${WEB}/api/v1/security/step-up`, { headers: { Authorization: lastAuth, 'Content-Type': 'application/json', 'X-LandBase-Client': 'web', 'Idempotency-Key': require('crypto').randomUUID() }, data: { password: PW } });
+  if (!r.ok()) console.log('  step-up', r.status());
 }
 
-async function open(page, spec) {
-  const p = typeof spec.path === 'function' ? spec.path() : spec.path;
-  if (p.includes('undefined')) throw new Error(`no id for ${p}`);
-  await page.goto(WEB + p, { waitUntil: 'domcontentloaded' });
-  await settle(page);
-  for (const t of [].concat(spec.tab ?? [])) {
-    const tab = page.getByRole('tab', { name: t, exact: false }).or(page.getByRole('button', { name: t, exact: true })).first();
-    if (await tab.count()) { await tab.click(); await settle(page); break; }
-  }
-  if (spec.click) { const el = page.locator(spec.click).first(); if (await el.count()) { await el.click(); await settle(page); } }
-  // steps: { select: 'option text' } picks the first <select> offering that option; { text } clicks visible text;
-  // { css } clicks a selector; { uncheck: 'label' }; { scroll: px } scrolls the main scroll container
-  for (const s of spec.steps ?? []) {
-    if (s.select) {
-      const sels = page.locator('select');
-      for (let i = 0, n = await sels.count(); i < n; i++) {
-        const v = await sels.nth(i).evaluate((el, t) => [...el.options].find((o) => o.text.includes(t))?.value ?? null, s.select);
-        if (v !== null) { await sels.nth(i).selectOption(v); break; }
-      }
-    }
-    if (s.text) await page.getByText(s.text, { exact: !!s.exact }).nth(s.nth ?? 0).click();
-    if (s.css) await page.locator(s.css).nth(s.nth ?? 0).click();
-    if (s.uncheck) await page.getByLabel(s.uncheck).uncheck();
-    if (s.scroll) await page.evaluate((px) => {
-      const els = [...document.querySelectorAll('*')].filter((e) => e.scrollHeight > e.clientHeight + 20 && /(auto|scroll)/.test(getComputedStyle(e).overflowY));
-      const el = els.sort((a, b) => b.clientWidth * b.clientHeight - a.clientWidth * a.clientHeight)[0] || document.scrollingElement;
-      el.scrollBy(0, px);
-    }, s.scroll);
-    await settle(page);
-  }
-  const problem = await page.evaluate(() => {
+// ---------------------------------------------------------------- shots
+const E = process.env;
+const studio = (name, chart) => async (p) => openSaved(p, name, chart);
+const D = {
+  home: { path: '/app' },
+  dashExecutive: { path: '/app/dashboards/17', fit: 1.15 },
+  dashSales: { path: '/app/dashboards/18', fit: 1.15 },
+  dashInventory: { path: '/app/dashboards/19', fit: 1.15 },
+  dashCollection: { path: '/app/dashboards/23', fit: 1.15 },
+  dashAgency: { path: '/app/dashboards/24', fit: 1.15 },
+  dashMarketing: { path: '/app/dashboards/25', fit: 1.15 },
+  dashCashflow: { path: '/app/dashboards/22', fit: 1.15 },
+  dashboardList: { path: '/app/dashboards' },
+  approvals: { path: '/app/approvals', act: async (p) => { if (E.APPR !== '0') await clickText(p, E.APPR || 'Hợp đồng HD'); } },
+  projects: { path: '/app/projects' },
+  projectDetail: { path: '/app/projects/2' },
+  projectStructure: { path: `/app/projects/${E.PS_ID || 1}`, act: async (p) => { if (E.PS_SCROLL) await scrollTo(p, E.PS_SCROLL); } },
+  projectForm: { path: '/app/projects/3', act: async (p) => { await clickText(p, E.PF_BTN || 'Sửa dự án', { role: 'button' }); } },
+  milestones: { path: '/app/ops/milestones', act: async (p) => { await selectOpt(p, 'Saigon Riverside'); } },
+  inventoryGrid: { path: '/app/inventory', act: async (p) => { await selectOpt(p, 'Saigon Riverside'); await selectOpt(p, 'Tháp S1'); if (E.COLOR) await clickText(p, E.COLOR); } },
+  inventoryProject: { path: '/app/inventory/2', act: async (p) => { await selectOpt(p, E.TOWER || 'Tháp S2'); } },
+  properties: { path: '/app/properties', act: async (p) => { await selectOpt(p, 'Saigon Riverside'); if (E.PROP_Q !== '') { await p.getByPlaceholder('Mã căn').fill(E.PROP_Q || 'S2'); await settle(p, 1200); } } },
+  propertyDetail: { path: '/app/properties/88' },
+  propertyStatus: { path: `/app/properties/${E.PST_ID || 3}`, act: async (p) => { await scrollTo(p, 'Lịch sử trạng thái', 24); } },
+  propertyTypes: { path: '/app/property-types' },
+  parcels: { path: '/app/land/parcels' },
+  adminUnits: { path: '/app/admin/admin-units', act: async (p) => { await clickText(p, 'Thành phố Hà Nội'); } },
+  legalDocuments: { path: '/app/legal-documents', act: async (p) => selectAria(p, 'Chọn dự án', '2') },
+  legalDocTypes: { path: '/app/legal-document-types' },
+  salesGate: { path: '/app/sales-gate', act: async (p) => { await selectAria(p, 'Chọn dự án', '2'); const s = p.locator('select[aria-label="Chọn phân khu / tòa"]').first(); const v = await s.evaluate((el) => el.options[1]?.value); if (v != null) { await s.selectOption(v); await settle(p); } } },
+  priceLists: { path: '/app/price-lists', act: async (p) => { await selectOpt(p, 'Saigon Riverside'); await clickText(p, 'Bảng giá Riverside Residences'); } },
+  priceListVersion: { path: '/app/price-list-versions/2', fit: Number(E.PLV_FIT || 1.25) },
+  salesPolicies: { path: '/app/sales-policies', act: async (p) => { await selectOpt(p, 'Saigon Riverside'); await clickText(p, 'Ưu đãi đợt mở bán 3%'); } },
+  promotions: { path: '/app/promotions', act: async (p) => { await selectOpt(p, 'Saigon Riverside'); await clickText(p, 'Suất & ngân sách đã dùng'); } },
+  paymentPlans: { path: '/app/payment-plans', act: async (p) => { await selectOpt(p, 'Saigon Riverside'); await clickText(p, 'Thanh toán tiêu chuẩn theo tiến độ'); } },
+  leads: { path: '/app/leads' },
+  leadDetail: { path: '/app/leads/126' },
+  customers: { path: '/app/customers' },
+  customerDetail: { path: '/app/customers/36' },
+  crmDuplicates: { path: '/app/crm-duplicates' },
+  holds: { path: '/app/holds', act: async (p) => uncheck(p, 'Của tôi') },
+  transactions: { path: '/app/transactions' },
+  transactionDetail: { path: `/app/transactions/${E.TX || 18}`, act: async (p) => { if (E.TX_SCROLL) await scrollBy(p, Number(E.TX_SCROLL)); } },
+  quote: { path: `/app/transactions/${E.QTX || 80}`, act: async (p) => { if (E.Q_SCROLL) await scrollTo(p, E.Q_SCROLL); } },
+  campaigns: { path: '/app/campaigns' },
+  campaignDetail: { path: '/app/campaigns/3' },
+  agencies: { path: '/app/agency' },
+  agencyContract: { path: '/app/agency-contracts/1' },
+  commission: { path: '/app/agency-commission', act: async (p) => { await clickText(p, 'Dòng hoa hồng', { role: 'tab' }); await selectAria(p, 'Loại', 'STAGE').catch(() => {}); } },
+  agencyPortal: { path: '/agency', user: 'dl.saoviet' },
+  agencyDeals: { path: '/agency/deals', user: 'dl.saoviet' },
+  contracts: { path: '/app/contracts' },
+  contractDetail: { path: '/app/contracts/88' },
+  contractReview: { path: '/app/contracts/91' },
+  contractTemplates: { path: '/app/contract-templates' },
+  signingAuthorities: { path: '/app/signing-authorities' },
+  receipts: { path: '/app/receipts', act: async (p) => selectAria(p, 'Trạng thái', 'CONFIRMED').catch(() => {}) },
+  receivables: { path: '/app/receivables', act: async (p) => { if (E.RCV !== '0') await p.locator('select').filter({ hasText: 'Chưa đến hạn' }).first().selectOption({ label: E.RCV || 'Chưa đến hạn' }); await settle(p); } },
+  reminders: { path: '/app/reminders' },
+  latePenalties: { path: '/app/late-penalties' },
+  payables: { path: '/app/fin/payables', fit: 1.2 },
+  cash: { path: '/app/fin/cash', act: async (p) => {
+    await p.getByText('NH-VCB', { exact: true }).first().click(); await settle(p);
+    const st = p.getByText(/^SK\d{4}-\d+$/).first(); if (await st.count()) { await st.click(); await settle(p); }
+  } },
+  refunds: { path: '/app/fin/refunds' },
+  planActual: { path: '/app/fin/plan-actual', act: async (p) => {
+    const m = p.locator('main input[type=month]'); await m.nth(0).fill('2026-04'); await settle(p); await m.nth(1).fill('2026-12'); await settle(p);
+  } },
+  cashFlow: { path: '/app/cash-flow' },
+  journals: { path: '/app/gl/entries' },
+  trialBalance: { path: '/app/gl/trial-balance', act: async (p) => { await p.locator('main input[type=date]').first().fill('2026-01-01'); await settle(p); } },
+  autoPosting: { path: '/app/gl/auto-posting' },
+  accounts: { path: '/app/gl/accounts' },
+  investmentCases: { path: '/app/ivm/cases', fit: 1.2 },
+  investmentAnalytics: { path: '/app/ivm/cases/1/analytics', act: async (p) => { if (E.IVM_SCROLL !== '0') await scrollTo(p, E.IVM_SCROLL || 'Kết quả tính'); } },
+  investmentCompare: { path: '/app/ivm/cases', fit: 1.2, act: async (p) => {
+    const boxes = p.locator('main tbody input[type=checkbox]'); const n = await boxes.count();
+    for (let i = 0; i < n; i++) await boxes.nth(i).check();
+    await settle(p); if (E.CMP_SCROLL) await scrollTo(p, 'So sánh phương án');
+  } },
+  budgets: { path: '/app/bud/budgets', act: async (p) => selectAria(p, 'Dự án', '1').catch(() => {}) },
+  purchaseRequests: { path: '/app/pur/requests' },
+  suppliers: { path: '/app/pur/suppliers' },
+  assets: { path: '/app/ast/assets' },
+  depreciation: { path: '/app/ast/depreciation' },
+  handoverPlans: { path: '/app/handover-plans' },
+  handoverDetail: { path: '/app/handover-plans/1' },
+  handoverItem: { path: '/app/handover-items/3' },
+  checklistTemplates: { path: '/app/checklist-templates', act: async (p) => { await p.getByRole('button', { name: 'Xem', exact: true }).first().click(); await settle(p); } },
+  tickets: { path: '/app/tickets' },
+  customerPortal: { path: '/portal', user: 'kh.demo' },
+  documents: { path: '/app/documents' },
+  workflows: { path: '/app/admin/workflows' },
+  delegations: { path: '/app/delegations', act: async (p) => { await check(p, 'Xem của mọi người'); if (E.DLG_SCROLL) await scrollTo(p, 'Danh sách ủy quyền'); else await p.evaluate(() => window.scrollTo(0, 0)); } },
+  reportStudio: { path: '/app/report-studio', act: studio('Giá trị hợp đồng theo dự án', 'Cột') },
+  reportStudioLine: { path: '/app/report-studio', act: studio('Tiền về theo tháng (T4–T11/2026)', 'Đường'), file: 'reports/landcore-report-studio-line' },
+  reportStudioPie: { path: '/app/report-studio', act: studio('Cơ cấu bảng hàng theo trạng thái bán', 'Tròn'), file: 'reports/landcore-report-studio-pie' },
+  reportStudioStack: { path: '/app/report-studio', act: studio('Sự kiện bán hàng theo tháng', 'Cột'), file: 'reports/landcore-report-studio-sales-events' },
+  targets: { path: '/app/targets', act: async (p) => {
+    const metric = 'Giao dịch đặt cọc';
+    await p.locator('select').filter({ has: p.locator('option', { hasText: metric }) }).last().selectOption({ label: metric }).catch(() => {});
+    const dates = p.locator('input[type="date"]'); const n = await dates.count();
+    if (n >= 2) { await dates.nth(n - 2).fill('2026-04-01'); await dates.nth(n - 1).fill('2026-11-30'); }
+    await p.evaluate(() => document.activeElement?.blur()); await settle(p, 1200);
+  } },
+  aiAdmin: { path: '/app/admin/ai', act: async (p) => { await clickText(p, 'Tác tử & prompt', { role: 'tab' }); if (E.AGENT !== '0') await p.getByText(E.AGENT || 'Trợ lý điều hành').first().click().catch(() => {}); await settle(p); } },
+  users: { path: '/app/admin/users' },
+  roles: { path: '/app/admin/roles' },
+  auditLog: { path: '/app/admin/audit-log', act: async (p) => { if (E.AUD_ACT !== '0') { await p.getByPlaceholder('UPDATE').fill(E.AUD_ACT || 'APPROVE'); await p.getByRole('button', { name: 'Lọc', exact: true }).click(); await settle(p, 1200); } } },
+  rules: { path: '/app/admin/rules', act: async (p) => { await clickText(p, 'Thiết lập tính lãi / phạt chậm thanh toán'); } },
+  formulas: { path: '/app/admin/formulas' },
+  orgChart: { path: '/app/hr/org' },
+  automations: { path: '/app/admin/automation-rules' },
+  apiKeys: { path: '/app/admin/api-keys', stepUp: true },
+  security: { path: '/app/security' },
+  legalEntities: { path: '/app/admin/legal-entities' },
+  catalogues: { path: '/app/admin/catalogues' },
+  customFields: { path: '/app/admin/custom-fields' },
+};
+const M = {
+  mobileHome: { path: '/app' },
+  mobileDashboard: { path: '/app/dashboards/17' },
+  mobileDashSales: { path: '/app/dashboards/18' },
+  mobileDashboardChart: { path: '/app/dashboards/17', act: async (p) => { if (E.CHART_PX) await scrollBy(p, Number(E.CHART_PX)); else await scrollTo(p, E.CHART_AT || 'Giá trị hợp đồng theo dự án', Number(E.CHART_OFF || 80)); } },
+  mobileInventory: { path: '/app/inventory/2', act: async (p) => { if (E.MINV) await selectOpt(p, E.MINV); } },
+  mobileProjects: { path: '/app/projects' },
+  mobileProperties: { path: '/app/properties', act: async (p) => { await selectOpt(p, 'Saigon Riverside'); } },
+  mobileProperty: { path: '/app/properties/88' },
+  mobileLeads: { path: '/app/leads' },
+  mobileLead: { path: '/app/leads/126' },
+  mobileCustomer: { path: '/app/customers/36' },
+  mobileHolds: { path: '/app/holds', act: async (p) => uncheck(p, 'Của tôi') },
+  mobileTransactions: { path: '/app/transactions' },
+  mobileTransaction: { path: '/app/transactions/74' },
+  mobileContracts: { path: '/app/contracts' },
+  mobileContract: { path: '/app/contracts/88' },
+  mobileReceivables: { path: '/app/receivables', act: async (p) => { await p.locator('select').filter({ hasText: 'Chưa đến hạn' }).first().selectOption({ label: 'Chưa đến hạn' }); await settle(p); } },
+  mobileReceipts: { path: '/app/receipts', act: async (p) => { await selectOpt(p, 'Đã xác nhận'); } },
+  mobileApprovals: { path: '/app/approvals', act: async (p) => { if (E.MAPPR) await clickText(p, E.MAPPR); } },
+  mobileHandoverPlans: { path: '/app/handover-plans' },
+  mobileHandover: { path: '/app/handover-plans/1' },
+  mobileTickets: { path: '/app/tickets' },
+  mobileReportStudio: { path: '/app/report-studio', act: async (p) => { await openSaved(p, 'Tiền về theo tháng (T4–T11/2026)', 'Đường'); await p.locator('[data-testid="studio-chart"]').first().evaluate((e) => { const r = e.getBoundingClientRect(); window.scrollBy(0, r.top - Number('300')); }).catch(() => {}); await p.waitForTimeout(600); } },
+  mobileCustomerPortal: { path: '/portal', user: 'kh.demo' },
+  mobileAgencyPortal: { path: '/agency', user: 'dl.saoviet' },
+  mobileAgencyDeals: { path: '/agency/deals', user: 'dl.saoviet' },
+};
+const WIDE = {
+  'landcore-home': 'home', 'landcore-executive-dashboard': 'dashExecutive', 'landcore-sales-dashboard': 'dashSales', 'landcore-collection-dashboard': 'dashCollection',
+  'landcore-cashflow-dashboard': 'dashCashflow', 'landcore-inventory-grid': 'inventoryGrid', 'landcore-transactions': 'transactions', 'landcore-transaction-detail': 'transactionDetail',
+  'landcore-contract-detail': 'contractDetail', 'landcore-receivables': 'receivables', 'landcore-customers': 'customers', 'landcore-customer-detail': 'customerDetail', 'landcore-leads': 'leads',
+  'landcore-agency-commission': 'commission', 'landcore-investment-analytics': 'investmentAnalytics', 'landcore-report-studio': 'reportStudioLine',
+  'landcore-handover-plan': 'handoverDetail', 'landcore-sales-gate': 'salesGate', 'landcore-approval-inbox': 'approvals', 'landcore-projects': 'projects',
+};
+const TABLET = {
+  'landcore-home': 'home', 'landcore-executive-dashboard': 'dashExecutive', 'landcore-inventory-grid': 'inventoryGrid', 'landcore-customer-detail': 'customerDetail',
+  'landcore-transaction-detail': 'transactionDetail', 'landcore-contract-detail': 'contractDetail', 'landcore-receivables': 'receivables', 'landcore-approval-inbox': 'approvals',
+  'landcore-report-studio': 'reportStudioPie', 'landcore-handover-plan': 'handoverDetail',
+};
+const MOBFILE = (id) => shotFiles[id] || 'landcore-' + id.replace(/^mobile/, 'mobile-').replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
+
+// ---------------------------------------------------------------- run
+async function login(page, user) {
+  await page.goto(`${WEB}/auth/login`, { waitUntil: 'networkidle' });
+  const inputs = page.locator('form input');
+  await inputs.nth(0).fill('DEMO'); await inputs.nth(1).fill(user); await inputs.nth(2).fill(PW);
+  await page.locator('form button[type="submit"]').click();
+  await page.waitForURL((u) => !u.pathname.startsWith('/auth'), { timeout: 30000 });
+  await page.waitForLoadState('networkidle').catch(() => {});
+}
+async function open(page, spec, user) {
+  await page.goto(WEB + spec.path, { waitUntil: 'domcontentloaded' }); await settle(page);
+  for (let r = 0; r < 3 && new URL(page.url()).pathname.startsWith('/auth'); r++) { await login(page, user); await page.goto(WEB + spec.path, { waitUntil: 'domcontentloaded' }); await settle(page); }
+  if (spec.stepUp) { await stepUp(page); await page.reload({ waitUntil: 'domcontentloaded' }); await settle(page); }
+  if (spec.act) { await spec.act(page); await settle(page); }
+  await page.evaluate(() => document.activeElement?.blur?.()).catch(() => {});
+  await page.mouse.move(0, 0); await page.waitForTimeout(500);
+  return page.evaluate(() => {
     const txt = document.body.innerText;
-    if (/Không có dữ liệu|Chưa có dữ liệu|No data/i.test(txt) && !document.querySelector('tbody tr, svg.recharts-surface, canvas')) return 'empty';
-    if (/Đã xảy ra lỗi|Lỗi máy chủ|INTERNAL_ERROR|Không tìm thấy trang/i.test(txt)) return 'error';
+    if (location.pathname.startsWith('/auth')) return 'LOGIN';
+    if (/Đã xảy ra lỗi|Lỗi máy chủ|INTERNAL_ERROR|Không tìm thấy trang|STEP_UP/i.test(txt)) return 'error?';
+    if (/Không có dữ liệu|Chưa có dữ liệu|No data/i.test(txt)) return 'empty-text?';
     return null;
   });
-  return problem;
 }
-
 async function save(buf, file, w, h) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   await sharp(buf).resize(w, h, { fit: 'cover', position: 'top' }).webp({ quality: 82 }).toFile(file);
 }
-
 (async () => {
   const argv = process.argv.slice(2);
-  const opt = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : argv.find((a) => a.startsWith(k + '='))?.slice(k.length + 1); };
-  const args = argv.filter((a, i) => !a.startsWith('--') && !['--only', '--group'].includes(argv[i - 1]));
-  const explore = argv.includes('--explore');
-  const picked = [...args, ...(opt('--only')?.split(',') ?? []), ...(opt('--group')?.split(',').flatMap((g) => GROUPS[g] ?? []) ?? [])];
-  const only = picked.length ? new Set(picked) : null;
+  const write = argv.includes('--write');
+  const ids = argv.filter((a) => !a.startsWith('--'));
+  const want = (id, kind) => ids.length === 0 || ids.includes(id) || ids.includes(kind);
   fs.mkdirSync(RAW, { recursive: true });
-  const browser = await chromium.launch();
-  const report = [];
-  const desk = await browser.newContext({ viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh' });
-  const page = await desk.newPage();
-  await login(page);
-  const storage = await desk.storageState();
-
-  for (const [id, spec] of Object.entries(SHOTS)) {
-    if (spec.mobile || (only && !only.has(id))) continue;
-    if (!shotFiles[id]) { report.push([id, 'not in shots.ts']); continue; }
+  const browser = await chromium.launch({ args: ['--lang=vi-VN'] });
+  const VP = { desk: { viewport: { width: 1600, height: 1000 }, deviceScaleFactor: 1 }, mob: { viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true },
+    wide: { viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 }, tablet: { viewport: { width: 1024, height: 1366 }, deviceScaleFactor: 1 } };
+  const jobs = [];
+  for (const [id, s] of Object.entries(D)) if (want(id, 'desk') && (ids.includes(id) || s.file || shotFiles[id])) jobs.push({ kind: 'desk', id, spec: s, file: s.file ?? shotFiles[id] ?? null, w: 1600, h: 1000 });
+  for (const [id, s] of Object.entries(M)) if (want(id, 'mob') && (ids.includes(id) || shotFiles[id])) jobs.push({ kind: 'mob', id, spec: s, file: MOBFILE(id), w: 780, h: 1688 });
+  for (const [n, id] of Object.entries(WIDE)) if (want('wide:' + n, 'wide')) jobs.push({ kind: 'wide', id: 'wide-' + n, spec: { ...D[id], fit: undefined }, file: n, w: 1920, h: 1080 });
+  for (const [n, id] of Object.entries(TABLET)) if (want('tablet:' + n, 'tablet')) jobs.push({ kind: 'tablet', id: 'tablet-' + n, spec: { ...D[id], fit: undefined }, file: n, w: 1024, h: 1366 });
+  // one context per (kind,user); jobs sorted so each user session is used in one block (sequential, one browser)
+  const order = (j) => `${j.spec.user ?? 'giamdoc'}|${j.kind}`;
+  jobs.sort((a, b) => order(a).localeCompare(order(b)));
+  let cur = null, curKey = null;
+  for (const j of jobs) {
+    const user = j.spec.user ?? 'giamdoc';
+    const key = order(j);
     try {
-      // fit: render on a larger viewport (whole widget grid visible) and downscale to the target size – text stays sharp
-      await page.setViewportSize({ width: Math.round(1600 * (spec.fit ?? 1)), height: Math.round(1000 * (spec.fit ?? 1)) });
-      const problem = await open(page, spec);
-      const buf = await page.screenshot({ type: 'png' });
-      fs.writeFileSync(path.join(RAW, `${id}.png`), buf);
-      if (!explore) {
-        await save(buf, path.join(OUT.modules, `${shotFiles[id]}.webp`), 1600, 1000);
-        await save(buf, path.join(OUT.modules, `${shotFiles[id]}-800.webp`), 800, 500);
+      if (key !== curKey) {
+        if (cur) await cur.context().close();
+        const ctx = await browser.newContext({ locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh', ...VP[j.kind] });
+        cur = await ctx.newPage(); curKey = key;
+        cur.on('request', (r) => { const a = r.headers().authorization; if (a && r.url().includes('/api/')) lastAuth = a; });
+        await login(cur, user);
       }
-      report.push([id, problem ?? 'ok']);
-    } catch (e) { report.push([id, `FAIL ${e.message.split('\n')[0]}`]); }
-    console.log(report.at(-1).join('\t'));
-  }
-
-  const mob = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh', storageState: storage });
-  const mpage = await mob.newPage();
-  for (const [id, spec] of Object.entries(SHOTS)) {
-    if (!spec.mobile || (only && !only.has(id))) continue;
-    try {
-      const problem = await open(mpage, spec);
-      const buf = await mpage.screenshot({ type: 'png' });
-      fs.writeFileSync(path.join(RAW, `${id}.png`), buf);
-      if (!explore) await save(buf, path.join(OUT.mobile, `${shotFiles[id]}.webp`), 780, 1688);
-      report.push([id, problem ?? 'ok']);
-    } catch (e) { report.push([id, `FAIL ${e.message.split('\n')[0]}`]); }
-    console.log(report.at(-1).join('\t'));
-  }
-
-  for (const [kind, map, vp, w, h] of [['desktop-1920', WIDE, { width: 1920, height: 1080 }, 1920, 1080], ['tablet', TABLET, { width: 1024, height: 1366 }, 1024, 1366]]) {
-    if (only && !only.has(kind)) continue;
-    const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh', storageState: storage });
-    const pg = await ctx.newPage();
-    for (const [name, id] of Object.entries(map)) {
-      try {
-        const problem = await open(pg, SHOTS[id]);
-        const buf = await pg.screenshot({ type: 'png' });
-        fs.writeFileSync(path.join(RAW, `${kind}-${name}.png`), buf);
-        if (!explore) await save(buf, path.join(OUT.shots, kind, `${name}.webp`), w, h);
-        report.push([`${kind}/${name}`, problem ?? 'ok']);
-      } catch (e) { report.push([`${kind}/${name}`, `FAIL ${e.message.split('\n')[0]}`]); }
-      console.log(report.at(-1).join('\t'));
-    }
-    await ctx.close();
+      if (j.kind === 'desk') await cur.setViewportSize({ width: Math.round(1600 * (j.spec.fit ?? 1)), height: Math.round(1000 * (j.spec.fit ?? 1)) });
+      const problem = await open(cur, j.spec, user);
+      const buf = await cur.screenshot({ type: 'png' });
+      fs.writeFileSync(path.join(RAW, `${j.id}.png`), buf);
+      if (write && problem !== 'LOGIN') {
+        if (!j.file) throw new Error('no file for ' + j.id);
+        if (j.kind === 'desk') { await save(buf, path.join(OUT.modules, `${j.file}.webp`), 1600, 1000); await save(buf, path.join(OUT.modules, `${j.file}-800.webp`), 800, 500); }
+        else if (j.kind === 'mob') await save(buf, path.join(OUT.mobile, `${j.file}.webp`), 780, 1688);
+        else await save(buf, path.join(OUT.shots, j.kind === 'wide' ? 'desktop-1920' : 'tablet', `${j.file}.webp`), j.w, j.h);
+      }
+      console.log(j.id, problem ?? 'ok', write ? '-> ' + j.file : '');
+    } catch (e) { console.log(j.id, 'FAIL', e.message.split('\n')[0]); }
   }
   await browser.close();
-  fs.writeFileSync(path.join(RAW, 'report.tsv'), report.map((r) => r.join('\t')).join('\n'));
 })();

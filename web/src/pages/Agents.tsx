@@ -229,7 +229,7 @@ export function AiPage({ page }: { page: PageDef }) {
   const a = c.agents;
   return (
     <>
-      <PageHero trail={trailFor(page, locale)} eyebrow={a.eyebrow} title={a.title} lead={a.lead} aside={<ShotFrame id="aiAssistant" priority caption dark />}>
+      <PageHero trail={trailFor(page, locale)} eyebrow={a.eyebrow} title={a.title} lead={a.lead} aside={<ShotFrame id="aiAdmin" priority caption dark />}>
         <ul className="mt-7 space-y-2.5">{a.heroPoints.map(p => <li key={p} className="flex gap-2.5 text-[15.5px] text-white/85"><ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-gold-300" aria-hidden="true" />{p}</li>)}</ul>
         <div className="mt-9 flex flex-col gap-3 sm:flex-row">
           <LinkButton to={`${path('demo')}?module=ai`} variant="primary" size="lg" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>
@@ -314,7 +314,7 @@ export function AiPage({ page }: { page: PageDef }) {
               ); })}
             </ol>
           </div>
-          <ShotFrame id="aiEval" dark sizes="(min-width: 1024px) 680px, 100vw" />
+          <ShotFrame id="auditLog" dark sizes="(min-width: 1024px) 680px, 100vw" />
         </div>
       </Section>
 

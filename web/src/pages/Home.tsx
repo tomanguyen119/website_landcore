@@ -73,7 +73,7 @@ function HeroVisual() {
           )}
         </div>
         {phone && (
-          <div className="lc-rise absolute -bottom-12 -left-2 hidden w-[150px] sm:block lg:-left-8 xl:-left-12 xl:w-[168px]" style={{ '--rise-delay': '300ms' } as CSSProperties}>
+          <div className="lc-rise absolute -bottom-14 -right-2 hidden w-[150px] sm:block lg:-right-6 xl:-right-10 xl:w-[168px]" style={{ '--rise-delay': '300ms' } as CSSProperties}>
             <PhoneFrame className="!max-w-none !rounded-[1.8rem] !p-[6px]"><ShotImage id="mobileHome" sizes="168px" /></PhoneFrame>
           </div>
         )}

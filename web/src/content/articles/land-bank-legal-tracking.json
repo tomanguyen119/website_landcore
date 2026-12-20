@@ -2,7 +2,7 @@
   "key": "land-bank-legal-tracking",
   "published": "2026-12-02",
   "topic": "real-estate-management",
-  "cover": "parcelDetail",
+  "cover": "parcels",
   "modules": [
     "legal",
     "investment",

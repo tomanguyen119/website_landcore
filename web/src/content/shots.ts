@@ -21,8 +21,6 @@ export const shotFiles = {
   // Projects
   projects: 'projects/landcore-projects',
   projectDetail: 'projects/landcore-project-detail',
-  projectStructure: 'projects/landcore-project-structure',
-  projectForm: 'projects/landcore-project-form',
   milestones: 'projects/landcore-construction-milestones',
   // Land & inventory
   inventoryGrid: 'land-inventory/landcore-inventory-grid',
@@ -32,7 +30,6 @@ export const shotFiles = {
   propertyStatus: 'land-inventory/landcore-property-status-history',
   propertyTypes: 'land-inventory/landcore-property-types',
   parcels: 'land-inventory/landcore-land-parcels',
-  parcelDetail: 'land-inventory/landcore-land-parcel-detail',
   adminUnits: 'land-inventory/landcore-administrative-units',
   // Legal & sales gate
   legalDocuments: 'documents/landcore-legal-documents',
@@ -54,7 +51,6 @@ export const shotFiles = {
   holds: 'sales/landcore-holds',
   transactions: 'sales/landcore-transactions',
   transactionDetail: 'sales/landcore-transaction-detail',
-  quote: 'sales/landcore-quotation',
   campaigns: 'marketing/landcore-campaigns',
   campaignDetail: 'marketing/landcore-campaign-detail',
   // Brokers / agencies
@@ -62,9 +58,11 @@ export const shotFiles = {
   agencyContract: 'brokers/landcore-agency-contract',
   commission: 'brokers/landcore-commission',
   agencyPortal: 'brokers/landcore-agency-portal',
+  agencyDeals: 'brokers/landcore-agency-deals',
   // Contracts
   contracts: 'contracts/landcore-contracts',
   contractDetail: 'contracts/landcore-contract-detail',
+  contractReview: 'contracts/landcore-contract-legal-review',
   contractTemplates: 'contracts/landcore-contract-templates',
   signingAuthorities: 'contracts/landcore-signing-authorities',
   // Finance & collection
@@ -73,7 +71,6 @@ export const shotFiles = {
   reminders: 'finance/landcore-payment-reminders',
   latePenalties: 'finance/landcore-late-penalties',
   payables: 'finance/landcore-payables',
-  paymentRequests: 'finance/landcore-payment-requests',
   cash: 'finance/landcore-cash-bank',
   refunds: 'finance/landcore-refunds',
   planActual: 'finance/landcore-cash-plan-actual',
@@ -86,6 +83,7 @@ export const shotFiles = {
   // Investment, budget, procurement, assets
   investmentCases: 'analytics/landcore-investment-cases',
   investmentAnalytics: 'analytics/landcore-investment-analytics',
+  investmentCompare: 'analytics/landcore-investment-compare',
   budgets: 'finance/landcore-budgets',
   purchaseRequests: 'administration/landcore-purchase-requests',
   suppliers: 'administration/landcore-suppliers',
@@ -93,6 +91,7 @@ export const shotFiles = {
   // Handover & customer service
   handoverPlans: 'projects/landcore-handover-plans',
   handoverDetail: 'projects/landcore-handover-plan-detail',
+  handoverItem: 'projects/landcore-handover-item',
   checklistTemplates: 'projects/landcore-handover-checklists',
   tickets: 'customers/landcore-service-tickets',
   customerPortal: 'customers/landcore-customer-portal',
@@ -102,11 +101,12 @@ export const shotFiles = {
   delegations: 'documents/landcore-delegations',
   // Analytics & reporting
   reportStudio: 'reports/landcore-report-studio',
+  reportStudioLine: 'reports/landcore-report-studio-line',
+  reportStudioPie: 'reports/landcore-report-studio-pie',
+  reportStudioStack: 'reports/landcore-report-studio-sales-events',
   targets: 'reports/landcore-targets',
   // AI
-  aiAssistant: 'ai/landcore-ai-assistant',
   aiAdmin: 'ai/landcore-ai-administration',
-  aiEval: 'ai/landcore-ai-quality',
   // Administration & security
   users: 'administration/landcore-users',
   roles: 'administration/landcore-roles',
@@ -117,11 +117,29 @@ export const shotFiles = {
   automations: 'administration/landcore-automation-rules',
   apiKeys: 'administration/landcore-api-keys',
   security: 'administration/landcore-account-security',
-  // Mobile (780×1688)
+  // Mobile (390×844 @2x → 780×1688)
   mobileHome: 'landcore-mobile-home',
+  mobileDashSales: 'landcore-mobile-dash-sales',
+  mobileDashboardChart: 'landcore-mobile-dashboard-chart',
   mobileInventory: 'landcore-mobile-inventory',
+  mobileProjects: 'landcore-mobile-projects',
+  mobileProperties: 'landcore-mobile-properties',
+  mobileProperty: 'landcore-mobile-property',
+  mobileLeads: 'landcore-mobile-leads',
+  mobileLead: 'landcore-mobile-lead',
   mobileCustomer: 'landcore-mobile-customer',
+  mobileTransactions: 'landcore-mobile-transactions',
+  mobileTransaction: 'landcore-mobile-transaction',
+  mobileContracts: 'landcore-mobile-contracts',
+  mobileContract: 'landcore-mobile-contract',
+  mobileReceivables: 'landcore-mobile-receivables',
+  mobileReceipts: 'landcore-mobile-receipts',
   mobileApprovals: 'landcore-mobile-approvals',
+  mobileHandover: 'landcore-mobile-handover',
+  mobileReportStudio: 'landcore-mobile-report-studio',
+  mobileCustomerPortal: 'landcore-mobile-customer-portal',
+  mobileAgencyPortal: 'landcore-mobile-agency-portal',
+  mobileAgencyDeals: 'landcore-mobile-agency-deals',
 } as const;
 export type ShotId = keyof typeof shotFiles;
 

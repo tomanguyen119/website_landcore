@@ -2,7 +2,7 @@
   "key": "land-use-fee-in-price",
   "published": "2026-08-14",
   "topic": "real-estate-management",
-  "cover": "parcelDetail",
+  "cover": "priceListVersion",
   "modules": [
     "pricing",
     "investment",

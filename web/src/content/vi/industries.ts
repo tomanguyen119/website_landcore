@@ -75,7 +75,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
   'investment-companies': ind({
     key: 'investment-companies', name: 'Doanh nghiệp đầu tư bất động sản',
     short: 'Công ty phát triển quỹ đất và đầu tư dự án: sổ quỹ đất, pháp lý thửa đất, phương án đầu tư NPV / IRR, ngân sách và dòng tiền.',
-    shot: 'investmentCases', gallery: ['investmentAnalytics', 'parcelDetail', 'planActual'],
+    shot: 'investmentCases', gallery: ['investmentAnalytics', 'investmentCompare', 'planActual'],
     metaTitle: 'Phần mềm cho công ty đầu tư bất động sản | LandCore',
     metaDescription: 'Phần mềm cho công ty đầu tư BĐS: quỹ đất, xác minh pháp lý thửa đất, phương án đầu tư NPV, IRR, hoàn vốn, ngân sách và dòng tiền.',
     heroTitle: 'Thẩm định trên dữ liệu có kiểm chứng, theo dõi sau quyết định.',
@@ -330,7 +330,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
   industrial: ind({
     key: 'industrial', name: 'Bất động sản công nghiệp',
     short: 'Dự án đất công nghiệp, nhà xưởng, kho bãi bán / chuyển nhượng: quỹ đất, pháp lý, bảng hàng lô, hợp đồng và thu tiền theo lịch.',
-    shot: 'parcels', gallery: ['projectStructure', 'legalDocuments', 'paymentPlans'],
+    shot: 'parcels', gallery: ['inventoryProject', 'legalDocuments', 'paymentPlans'],
     metaTitle: 'Phần mềm quản lý dự án bất động sản công nghiệp | LandCore',
     metaDescription: 'Phần mềm cho dự án BĐS công nghiệp bán / chuyển nhượng: quỹ đất, pháp lý, phân khu, bảng hàng lô, hợp đồng, thu tiền. Chưa hỗ trợ cho thuê.',
     heroTitle: 'Quản lý quỹ đất, lô và dòng tiền trên một hệ thống.',
@@ -458,7 +458,7 @@ export const industries: Record<IndustryKey, IndustryContent> = {
   residential: ind({
     key: 'residential', name: 'Bất động sản nhà ở',
     short: 'Căn hộ, nhà phố, biệt thự, đất nền: bảng hàng, mở bán, giữ chỗ, hợp đồng, thu tiền theo tiến độ, bàn giao và CSKH.',
-    shot: 'inventoryGrid', gallery: ['quote', 'reminders', 'customerPortal'],
+    shot: 'inventoryGrid', gallery: ['transactionDetail', 'reminders', 'customerPortal'],
     metaTitle: 'Phần mềm quản lý bán hàng dự án nhà ở, căn hộ | LandCore',
     metaDescription: 'Phần mềm bán hàng dự án nhà ở: bảng hàng thời gian thực, giữ chỗ, báo giá, HĐMB, thu tiền theo tiến độ, nhắc hạn SMS / Zalo, bàn giao.',
     heroTitle: 'Bán hàng nghìn căn, thu tiền nhiều năm, bàn giao đúng hẹn.',

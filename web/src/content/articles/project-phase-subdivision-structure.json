@@ -2,7 +2,7 @@
   "key": "project-phase-subdivision-structure",
   "published": "2026-09-07",
   "topic": "real-estate-management",
-  "cover": "projectStructure",
+  "cover": "inventoryProject",
   "modules": [
     "projects",
     "inventory"

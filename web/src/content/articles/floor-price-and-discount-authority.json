@@ -2,7 +2,7 @@
   "key": "floor-price-and-discount-authority",
   "published": "2026-07-05",
   "topic": "real-estate-management",
-  "cover": "quote",
+  "cover": "priceListVersion",
   "modules": [
     "pricing",
     "sales",

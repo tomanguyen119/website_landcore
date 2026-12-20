@@ -55,14 +55,14 @@ export const pages = {
     showcase: [
       { label: 'Quản lý dự án', title: 'Dự án, giai đoạn và thành viên', text: 'Mỗi dự án có giai đoạn, cây phân khu / tòa, thành viên và phạm vi dữ liệu riêng; đổi trạng thái dự án bắt buộc ghi lý do.', shot: 'projectDetail', feature: 'projects' },
       { label: 'Quỹ hàng', title: 'Bảng hàng thời gian thực', text: 'Lưới căn theo tòa / tầng, màu theo trạng thái; trạng thái căn chỉ đổi qua một đường ghi duy nhất nên không thể bán trùng.', shot: 'inventoryGrid', feature: 'inventory' },
-      { label: 'Cơ cấu & quy hoạch', title: 'Cơ cấu dự án từ phân khu đến căn', text: 'Giai đoạn, phân khu, tòa, tầng và loại sản phẩm làm khung cho bảng hàng. Lưu ý: LandCore quản lý quy hoạch ở mức cấu trúc dữ liệu, chưa có bản đồ master plan tương tác.', shot: 'projectStructure', feature: 'planning' },
+      { label: 'Cơ cấu & quy hoạch', title: 'Cơ cấu dự án từ phân khu đến căn', text: 'Giai đoạn, phân khu, tòa, tầng và loại sản phẩm làm khung cho bảng hàng. Lưu ý: LandCore quản lý quy hoạch ở mức cấu trúc dữ liệu, chưa có bản đồ master plan tương tác.', shot: 'inventoryProject', feature: 'planning' },
       { label: 'CRM', title: 'Lead và hoạt động chăm sóc', text: 'Lead nhập từ nhiều nguồn, chống trùng, SLA phản hồi, hoạt động gọi / Zalo / tham quan dự án và chuyển đổi thành khách hàng.', shot: 'leadDetail', feature: 'crm' },
       { label: 'Bán hàng', title: 'Giữ chỗ → báo giá → đặt cọc', text: 'Giữ chỗ có hạn mức và tự hết hạn, báo giá theo chính sách đã duyệt, đặt cọc chỉ khi đủ điều kiện pháp lý.', shot: 'transactions', feature: 'sales' },
       { label: 'Khách hàng', title: 'Hồ sơ khách hàng 360', text: 'Giấy tờ tùy thân mã hóa, đồng ý xử lý dữ liệu, cơ hội và giao dịch của khách trên một hồ sơ; xem dữ liệu đầy đủ phải có quyền và lý do.', shot: 'customerDetail', feature: 'crm' },
       { label: 'Hợp đồng', title: 'Hợp đồng mua bán có kiểm tra', text: 'Soạn từ giao dịch đã cọc với giá trị chép từ báo giá, kiểm tra nhất quán, rà soát pháp lý, phê duyệt và ký có người thứ hai xác nhận.', shot: 'contractDetail', feature: 'contracts' },
       { label: 'Tài chính', title: 'Thu tiền và công nợ theo đợt', text: 'Phiếu thu một người ghi – người khác xác nhận, phân bổ theo quy tắc đã duyệt, công nợ đến hạn / quá hạn theo từng đợt.', shot: 'receivables', feature: 'finance' },
       { label: 'Phân tích', title: 'Report Studio', text: 'Tự thiết kế báo cáo và dashboard trên các bộ dữ liệu đã kiểm duyệt; chia sẻ cho người, vai trò, phòng ban; xuất Excel.', shot: 'reportStudio', feature: 'analytics' },
-      { label: 'Trợ lý AI', title: 'Trợ lý AI có nguồn dữ liệu', text: 'Hỏi bằng tiếng Việt ngay trên màn hình đang xem; AI chỉ đọc dữ liệu người hỏi được phép xem và hiện rõ nguồn của câu trả lời.', shot: 'aiAssistant', feature: 'analytics' },
+      { label: 'Trợ lý AI', title: 'Trợ lý AI có nguồn dữ liệu', text: 'Hỏi bằng tiếng Việt ngay trên màn hình đang xem; AI chỉ đọc dữ liệu người hỏi được phép xem và hiện rõ nguồn của câu trả lời.', shot: 'aiAdmin', feature: 'analytics' },
     ] as { label: string; title: string; text: string; shot: ShotId; feature: FeatureKey }[],
 
     dashEyebrow: 'Business Intelligence',
@@ -219,7 +219,7 @@ export const pages = {
     integrations: ['Khóa API cho hệ thống đối tác (tài khoản dịch vụ theo pháp nhân)', 'SMS brandname (eSMS, SpeedSMS, cổng HTTP)', 'Zalo OA – ZNS', 'Email SMTP', 'Nhập sao kê ngân hàng CSV / XLSX', 'Mẫu tài liệu Word (.docx) có trường trộn'],
     tourEyebrow: 'Giao diện thực tế',
     tourTitle: 'Nền tảng qua ảnh chụp thật',
-    tourIds: ['dashboardList', 'approvals', 'projectStructure', 'customerDetail', 'salesPolicies', 'dashCashflow'] as ShotId[],
+    tourIds: ['dashboardList', 'approvals', 'inventoryGrid', 'customerDetail', 'salesPolicies', 'dashCashflow'] as ShotId[],
   },
 
   about: {

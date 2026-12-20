@@ -2,7 +2,7 @@
  "key": "ai-business-assistant-real-estate",
  "published": "2026-09-18",
  "topic": "ai-in-real-estate",
- "cover": "aiAssistant",
+ "cover": "aiAdmin",
  "modules": [
   "analytics",
   "sales",

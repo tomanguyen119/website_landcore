@@ -2,7 +2,7 @@
  "key": "ai-evaluation-testing",
  "published": "2026-12-14",
  "topic": "ai-in-real-estate",
- "cover": "aiEval",
+ "cover": "aiAdmin",
  "modules": [
   "administration",
   "analytics"

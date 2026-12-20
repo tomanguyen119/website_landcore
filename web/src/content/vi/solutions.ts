@@ -238,7 +238,7 @@ export const solutions: Record<SolutionKey, SolutionContent> = {
   brokerage: {
     key: 'brokerage', product: 'LandCore Sales', name: 'Quản lý môi giới & đội kinh doanh',
     short: 'CRM, phân công lead, giữ chỗ, báo giá, đặt cọc và hoa hồng nhân viên cho đội kinh doanh và sàn bán hàng dự án.',
-    shot: 'dashSales', gallery: ['leads', 'holds', 'quote', 'customerDetail'],
+    shot: 'dashSales', gallery: ['leads', 'holds', 'transactions', 'customerDetail'],
     metaTitle: 'Phần mềm quản lý môi giới & CRM bất động sản | LandCore',
     metaDescription: 'Phần mềm quản lý môi giới bất động sản: CRM chống trùng, lead theo chiến dịch, giữ chỗ có hạn, báo giá đúng chính sách, đặt cọc, hoa hồng.',
     eyebrow: 'Giải pháp cho đội kinh doanh',

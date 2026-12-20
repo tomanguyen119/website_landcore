@@ -87,7 +87,7 @@ export const features: Record<FeatureKey, FeatureContent> & typeof viFeatures = 
     ],
     flowTitle: 'From project record to operations',
     flow: ['Create the project, set entity and location', 'Define phases, zones and buildings', 'Assign members and data scope', 'Load units, open the sales gate', 'Report and confirm milestones'],
-    shots: ['projectDetail', 'projects', 'projectStructure', 'projectForm', 'milestones'],
+    shots: ['projectDetail', 'projects', 'inventoryProject', 'milestones'],
     notes: [
       'LandCore tracks construction at milestone level for billing and handover; it does not replace detailed construction management tools (BOQ, site diary, Gantt).',
       'Locations use the official two-tier administrative catalogue effective 1 July 2025; legacy codes remain readable and must be updated on edit.',
@@ -152,7 +152,7 @@ export const features: Record<FeatureKey, FeatureContent> & typeof viFeatures = 
     ],
     flowTitle: 'From land parcel to handed-over unit',
     flow: ['Register the parcel, verify legal data', 'Load units into the project structure', 'Attach a price list, open the sales gate', 'Hold – deposit – sign update status', 'Collections and handover update the rest'],
-    shots: ['inventoryGrid', 'inventoryProject', 'properties', 'propertyDetail', 'propertyStatus', 'parcels', 'parcelDetail', 'mobileInventory'],
+    shots: ['inventoryGrid', 'inventoryProject', 'properties', 'propertyDetail', 'propertyStatus', 'parcels', 'mobileInventory'],
     notes: [
       'LandCore has no GIS map or clickable floor plan; the inventory is a visual grid by zone / building.',
       'Warranty is currently a unit status dimension; a dedicated warranty request process is on the roadmap.',
@@ -214,7 +214,7 @@ export const features: Record<FeatureKey, FeatureContent> & typeof viFeatures = 
     ],
     flowTitle: 'Setting up the project structure',
     flow: ['Pick province / commune from the new catalogue', 'Define phases and zones', 'Define unit types and extra fields', 'Import units from file, preview', 'Confirm and move to the inventory grid'],
-    shots: ['projectStructure', 'propertyTypes', 'adminUnits', 'projectForm', 'inventoryProject'],
+    shots: ['inventoryProject', 'propertyTypes', 'adminUnits', 'inventoryGrid'],
     notes: [
       '"Planning" in LandCore means the management data structure of a project; LandCore is not a design or zoning-map tool.',
       'Planning drawings and approval decisions are stored as legal documents with validity dates and a verifier.',
@@ -473,7 +473,7 @@ export const features: Record<FeatureKey, FeatureContent> & typeof viFeatures = 
     ],
     flowTitle: 'The sales process',
     flow: ['Hold a unit', 'Issue a quotation', 'Record buyers / co-owners', 'Take the deposit, confirm the receipt', 'Hand over to contract drafting'],
-    shots: ['transactionDetail', 'holds', 'transactions', 'quote'],
+    shots: ['transactionDetail', 'holds', 'transactions', 'contracts'],
     notes: [
       'Self-service holds, deposits and online payment on the customer portal are not available yet and await your company’s policy decisions.',
       'A deal with collected money cannot be cancelled from sales alone – it requires the refund process in finance.',
@@ -729,7 +729,7 @@ export const features: Record<FeatureKey, FeatureContent> & typeof viFeatures = 
     ],
     flowTitle: 'The collection cycle',
     flow: ['Contract payment schedule', 'Reminder before due date', 'Record receipt – confirm', 'Allocate to instalments, update receivables', 'Overdue: penalty notice, ageing follow-up'],
-    shots: ['receivables', 'receipts', 'reminders', 'latePenalties', 'payables', 'paymentRequests', 'cash', 'refunds', 'planActual', 'cashFlow'],
+    shots: ['receivables', 'receipts', 'reminders', 'latePenalties', 'payables', 'cash', 'refunds', 'planActual', 'cashFlow'],
     notes: [
       'Allocation order, late-interest caps and financial handover conditions are company rules that must be defined and approved; there are no defaults.',
       'LandCore does not connect to bank APIs or payment gateways; reconciliation uses statement import.',

@@ -87,7 +87,7 @@ export const features: Record<FeatureKey, FeatureContent> = {
     ],
     flowTitle: 'Từ hồ sơ dự án đến vận hành',
     flow: ['Tạo dự án, gắn pháp nhân và địa giới', 'Khai báo giai đoạn, phân khu, tòa', 'Gán thành viên và phạm vi dữ liệu', 'Nhập sản phẩm, mở cổng bán hàng', 'Báo cáo – xác nhận mốc tiến độ'],
-    shots: ['projectDetail', 'projects', 'projectStructure', 'projectForm', 'milestones'],
+    shots: ['projectDetail', 'projects', 'inventoryProject', 'milestones'],
     notes: [
       'LandCore quản lý thi công ở mức mốc tiến độ phục vụ thu tiền và bàn giao; không thay thế phần mềm quản lý thi công chi tiết (BOQ, nhật ký, Gantt).',
       'Địa giới hành chính dùng danh mục chuẩn 2 cấp từ 01/07/2025; mã cũ vẫn đọc được và phải cập nhật khi chỉnh sửa.',
@@ -152,7 +152,7 @@ export const features: Record<FeatureKey, FeatureContent> = {
     ],
     flowTitle: 'Từ thửa đất đến căn đã bàn giao',
     flow: ['Ghi nhận thửa đất, xác minh pháp lý', 'Nhập sản phẩm theo cấu trúc dự án', 'Gắn bảng giá, mở cổng bán hàng', 'Giữ chỗ – cọc – ký tự cập nhật trạng thái', 'Thu tiền, bàn giao cập nhật các chiều còn lại'],
-    shots: ['inventoryGrid', 'inventoryProject', 'properties', 'propertyDetail', 'propertyStatus', 'parcels', 'parcelDetail', 'mobileInventory'],
+    shots: ['inventoryGrid', 'inventoryProject', 'properties', 'propertyDetail', 'propertyStatus', 'parcels', 'mobileInventory'],
     notes: [
       'LandCore không có bản đồ GIS hay sơ đồ mặt bằng click chọn căn; bảng hàng là lưới trực quan theo phân khu / tòa.',
       'Chiều Bảo hành hiện là trạng thái trên sản phẩm; quy trình tiếp nhận yêu cầu bảo hành riêng đang trong lộ trình.',
@@ -214,7 +214,7 @@ export const features: Record<FeatureKey, FeatureContent> = {
     ],
     flowTitle: 'Thiết lập cấu trúc dự án',
     flow: ['Chọn tỉnh / xã theo danh mục mới', 'Khai báo giai đoạn và phân khu', 'Khai báo loại sản phẩm, trường bổ sung', 'Nhập sản phẩm từ tệp, xem trước', 'Xác nhận và chuyển sang bảng hàng'],
-    shots: ['projectStructure', 'propertyTypes', 'adminUnits', 'projectForm', 'inventoryProject'],
+    shots: ['inventoryProject', 'propertyTypes', 'adminUnits', 'inventoryGrid'],
     notes: [
       '"Quy hoạch" trong LandCore là cấu trúc dữ liệu quản trị của dự án; LandCore không phải công cụ thiết kế hay bản đồ quy hoạch.',
       'Bản vẽ quy hoạch, quyết định phê duyệt quy hoạch được lưu như giấy tờ pháp lý có hiệu lực và người xác minh.',
@@ -473,7 +473,7 @@ export const features: Record<FeatureKey, FeatureContent> = {
     ],
     flowTitle: 'Quy trình bán hàng',
     flow: ['Giữ chỗ căn', 'Lập và phát hành báo giá', 'Khai báo bên mua / đồng sở hữu', 'Đặt cọc, xác nhận phiếu thu', 'Chuyển soạn hợp đồng'],
-    shots: ['transactionDetail', 'holds', 'transactions', 'quote'],
+    shots: ['transactionDetail', 'holds', 'transactions', 'contracts'],
     notes: [
       'Tự giữ chỗ, đặt cọc, thanh toán trực tuyến trên cổng khách hàng chưa có, chờ doanh nghiệp quyết định chính sách.',
       'Giao dịch đã thu tiền không thể hủy chỉ bằng thao tác bán hàng – cần quy trình hoàn tiền ở phân hệ tài chính.',
@@ -729,7 +729,7 @@ export const features: Record<FeatureKey, FeatureContent> = {
     ],
     flowTitle: 'Vòng thu tiền',
     flow: ['Lịch thanh toán theo hợp đồng', 'Nhắc hạn trước ngày đến hạn', 'Ghi phiếu thu – xác nhận', 'Phân bổ vào đợt, cập nhật công nợ', 'Quá hạn: thông báo phạt, theo dõi tuổi nợ'],
-    shots: ['receivables', 'receipts', 'reminders', 'latePenalties', 'payables', 'paymentRequests', 'cash', 'refunds', 'planActual', 'cashFlow'],
+    shots: ['receivables', 'receipts', 'reminders', 'latePenalties', 'payables', 'cash', 'refunds', 'planActual', 'cashFlow'],
     notes: [
       'Thứ tự phân bổ, trần lãi chậm trả, điều kiện tài chính bàn giao là quy tắc doanh nghiệp phải khai báo và duyệt; không có giá trị mặc định.',
       'LandCore không kết nối API ngân hàng hay cổng thanh toán; đối chiếu bằng nhập sao kê.',

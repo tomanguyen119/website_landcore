@@ -47,6 +47,19 @@ function boostBook() {
   return deals;
 }
 
+/** Realism pass (LB_SALES_REALISM=1, phase-10): the July–October ramp-up between the spring launch and the year-end wave, so the monthly series
+ *  grows steadily (Nov vs Oct ≈ +20–30 %) instead of jumping. Signed deals across the projects plus a few October holds that lapse. */
+function realismBook() {
+  const deals = [];
+  let n = 0;
+  const add = (project, start, target, extra = {}) => deals.push({ key: `X${String(++n).padStart(3, '0')}`, project, start, target, boost: true, ...extra });
+  const SIGN = [['HLV', -159], ['SDG', -149], ['SRR', -134], ['SDG', -123], ['BXC', -115], ['SRR', -107], ['SDG', -100], ['SRR', -95], ['HLV', -90], ['SRR', -86],
+    ['BXC', -82], ['SRR', -79], ['SRR', -75], ['SDG', -72], ['SRR', -68], ['HLV', -65], ['SRR', -61], ['SDG', -58], ['SRR', -54], ['BXC', -51]];
+  SIGN.forEach(([p, s], i) => add(p, s - 14, 'SIGNED', { sign: s, late: i % 7 === 3, agency: i % 3 === 1 }));
+  [['SRR', -75], ['SDG', -66], ['SRR', -60], ['HLV', -57], ['SRR', -53]].forEach(([p, s], i) => add(p, s, 'HOLD', { agency: i === 2 }));
+  return deals;
+}
+
 // ---------------------------------------------------------------- event queue on the simulated clock
 const Q = [];
 let seq = 0;
@@ -246,25 +259,27 @@ function plan(d) {
 }
 
 export async function run() {
-  await at(process.env.LB_SALES_BOOST ? day(-70) : day(-272), 9);
+  const realism = !!process.env.LB_SALES_REALISM;
+  await at(realism ? day(-175) : process.env.LB_SALES_BOOST ? day(-70) : day(-272), 9);
   await setup();
   state.deals ??= {};
-  if (state.salesDone && !process.env.LB_SALES_RETRY && !process.env.LB_SALES_BOOST) { log('sales already seeded – delete state.salesDone/state.deals to replay on a fresh database'); return; }
+  if (state.salesDone && !process.env.LB_SALES_RETRY && !process.env.LB_SALES_BOOST && !realism) { log('sales already seeded – delete state.salesDone/state.deals to replay on a fresh database'); return; }
   const only = process.env.LB_SALES_ONLY?.split(',');   // e.g. LB_SALES_ONLY=D001 for a trial run of one deal
   const retry = !!process.env.LB_SALES_RETRY;   // second pass: replay deals that died before a quotation, on fresh units
   const boost = !!process.env.LB_SALES_BOOST;
   if (boost && state.boostDone) { log('year-end boost already seeded'); return; }
-  const deals = boost ? boostBook() : book().filter((d) => (!only || only.includes(d.key)) && (!retry || ((!state.deals[d.key]?.unit || (state.deals[d.key].dead && !['QUOTED', 'ACCEPTED', 'DEPOSIT'].includes(state.deals[d.key].stage)))
+  if (realism && state.realismDone) { log('realism ramp already seeded'); return; }
+  const deals = realism ? realismBook() : boost ? boostBook() : book().filter((d) => (!only || only.includes(d.key)) && (!retry || ((!state.deals[d.key]?.unit || (state.deals[d.key].dead && !['QUOTED', 'ACCEPTED', 'DEPOSIT'].includes(state.deals[d.key].stage)))
     && !state.deals[d.key]?.retried)));
   if (retry) deals.forEach((d) => { (state.deals[d.key] ??= { target: d.target, dead: true }).retried = true; d.key += 'R'; });
   const FOREIGN = new Set(state.foreignCustomers ?? [12, 21, 41, 70]);   // foreign buyers need SAL_FOREIGN_OWNERSHIP (not in this LandBase slice)
   const customers = Object.values(state.customers).filter((c) => !FOREIGN.has(c.id));
-  deals.forEach((d, i) => { const c = customers[(i * 7 + (retry ? 3 : boost ? 5 : 0)) % customers.length]; d.customerId = c.id; d.seller = c.seller ?? SALES[i % SALES.length]; d.plan = ['TC', 'VAY', 'TC', 'TC', 'VAY'][i % 5]; });
+  deals.forEach((d, i) => { const c = customers[(i * 7 + (retry ? 3 : realism ? 11 : boost ? 5 : 0)) % customers.length]; d.customerId = c.id; d.seller = c.seller ?? SALES[i % SALES.length]; d.plan = ['TC', 'VAY', 'TC', 'TC', 'VAY'][i % 5]; });
   pickUnits(deals);
   deals.forEach(plan);
   // trial deals (LB_SALES_ONLY runs) that reached a verified contract: pay their installments too
   for (const [key, t] of Object.entries(state.trialDeals ?? {}))
-    if (t.stage === 'VERIFIED' && !t.paid && !only && !boost) {
+    if (t.stage === 'VERIFIED' && !t.paid && !only && !boost && !realism) {
       const d = { key, txId: t.txId, customerId: t.customerId, sign: Math.round((new Date(t.sign) - new Date(TODAY)) / 864e5), unit: t.unit, overdue: false, late: true };
       sched(d, addDays(t.sign, 1), 10, 'plan installments', () => planInstallments(d));
       t.paid = true;
@@ -272,6 +287,7 @@ export async function run() {
   log(`replaying ${Q.length} events for ${deals.length} deals…`);
   await drain();
   // penalty notices for overdue installments (calculated by the system, approved by a 2nd person, issued)
+  if (!realism) {
   await at(day(-1), 9);
   const acc = await as('ketoan');
   for (const p of ['SDG', 'SRR', 'HLV', 'BXC']) await tryDo(`penalty run ${p}`, () => acc.post('/api/v1/col/penalties/notices/run', { projectId: state.projects[p], periodTo: day(-1) }));
@@ -283,11 +299,13 @@ export async function run() {
     const ok = await tryDo('approve notice', () => cfo.post(`/api/v1/col/penalties/notices/${n.id}/approve`, { rowVersion: cur.rowVersion }));
     if (ok && rnd() < 0.7) { const c2 = await acc.get(`/api/v1/col/penalties/notices/${n.id}`); await tryDo('issue notice', () => acc.post(`/api/v1/col/penalties/notices/${n.id}/issue`, { rowVersion: c2.rowVersion })); }
   }
+  }
   for (const d of deals) if (d.unit || !retry) state.deals[d.key] = { unit: d.unit, txId: d.txId, customerId: d.customerId, sign: d.sign != null ? day(d.sign) : null, target: d.target, stage: d.stage, dead: !!d.dead, contractId: d.contractId };
   const byStage = {};
   for (const d of deals) byStage[`${d.target}:${d.stage}`] = (byStage[`${d.target}:${d.stage}`] ?? 0) + 1;
   log('deal outcomes', byStage);
-  if (!only && !boost) state.salesDone = true;
+  if (!only && !boost && !realism) state.salesDone = true;
   if (boost) state.boostDone = true;
+  if (realism) state.realismDone = true;
   save();
 }

@@ -29,7 +29,7 @@ export const agents: AgentsContent = {
       useCase: 'A sales director viewing a transaction asks: “Has this deal paid its full deposit, and when is the next instalment due?” – the question goes to the right agent and the figures come from the payment schedule the user is allowed to see.',
       steps: ['The user asks on the current screen; the record type and id are sent along.', 'A rule-based router picks the right agent – without spending a model call.', 'The agent calls read-only tools under the asker’s permissions and legal-entity scope.', 'The AI gateway checks the data policy and budget and masks personal data before calling the model.', 'The answer cites its sources; figures that do not match tool data are flagged.'],
       value: ['Faster decisions without waiting for consolidated reports', 'No data beyond the asker’s permissions', 'Every answer traceable to its data source'],
-      shot: 'aiAssistant', related: ['analytics', 'administration'],
+      shot: 'aiAdmin', related: ['analytics', 'administration'],
     },
     {
       key: 'insights', icon: 'insights', title: 'AI Data Insights', status: 'partial',
