@@ -133,7 +133,7 @@ export function Header() {
               <li>{trigger('solutions', n.solutions, path('solutions'))}</li>
               <li>{trigger('industries', n.industries, path('industries'))}</li>
               <li>{trigger('features', n.features, path('features'))}</li>
-              <li>{plain(path('ai'), n.ai, <Sparkles className="h-3.5 w-3.5 text-teal-600" aria-hidden="true" />)}</li>
+              <li>{plain(path('ai'), n.ai, <Sparkles className="h-4 w-4 text-teal-600" aria-hidden="true" />)}</li>
               <li>{trigger('resources', n.resources, path('resources'))}</li>
               <li><Link to={path('pricing')} onClick={() => track('click_pricing', { placement: 'header' })} aria-current={pathname === path('pricing') ? 'page' : undefined}
                 className={`relative inline-flex h-10 items-center whitespace-nowrap rounded-md px-2.5 text-[14.5px] font-medium transition-colors hover:text-navy ${isActive(path('pricing')) ? 'text-navy' : 'text-ink-muted'}`}>

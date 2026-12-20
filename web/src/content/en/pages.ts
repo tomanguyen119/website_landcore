@@ -4,7 +4,7 @@ export const pages: PagesContent = {
   home: {
     metaTitle: 'LandCore – The Real Estate Operating System | AI-first Real Estate ERP',
     metaDescription: 'LandCore is the enterprise platform for real estate businesses: land, projects, inventory, CRM, sales, contracts, collections, finance and AI on one unified data platform. Powered by xFlow AI.',
-    overline: 'Hệ điều hành doanh nghiệp bất động sản',
+    overline: 'Plan. Develop. Operate. With AI.',
     heroTitle: 'The Real Estate Operating System',
     heroTitleAccent: 'Operating System',
     heroLead: 'Manage land, projects, sales, contracts, finance and operations on one unified platform – with AI-powered decision support at every level of management.',

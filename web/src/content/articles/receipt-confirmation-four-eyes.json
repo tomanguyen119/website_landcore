@@ -99,7 +99,7 @@
       },
       {
         "type": "p",
-        "text": "Xác nhận phiếu thu là thao tác trọng yếu, nên yêu cầu người xác nhận xác thực lại danh tính tại thời điểm xác nhận, ví dụ nhập lại mật khẩu hoặc mã xác thực hai bước. Biện pháp này ngăn trường hợp người khác dùng máy tính đang mở phiên của người có quyền."
+        "text": "Xác nhận phiếu thu là thao tác trọng yếu, nên yêu cầu người xác nhận xác thực lại danh tính tại thời điểm xác nhận, ví dụ nhập lại mật khẩu hoặc mã xác thực hai bước. Biện pháp này ngăn trường hợp người khác dùng máy tính đang mở phiên của người có quyền. Cũng nên giới hạn số người có quyền xác nhận phiếu thu ở mức cần thiết và rà soát danh sách này định kỳ, vì quyền xác nhận càng phổ biến thì giá trị kiểm soát càng giảm."
       },
       {
         "type": "h2",
@@ -176,7 +176,7 @@
       },
       {
         "type": "p",
-        "text": "Trong ngày mở bán, phòng kế toán có thể nhận hàng trăm khoản chuyển khoản tiền cọc. Một cách tổ chức hiệu quả: kế toán thu ghi nhận phiếu thu ngay khi khách gửi ủy nhiệm chi, gắn với giao dịch; cứ mỗi vài giờ, kế toán thứ hai nhập sao kê từ ngân hàng, hệ thống gợi ý khớp các phiếu thu với dòng sao kê theo số tiền, ngày và nội dung; người thứ hai xem gợi ý, xác nhận từng phiếu đã khớp. Phiếu chưa khớp được để lại để kiểm tra, không xác nhận “cho kịp”. Nhờ vậy, đến cuối ngày, số căn ở trạng thái đã cọc trên bảng hàng phản ánh đúng số tiền thực sự đã về."
+        "text": "Trong ngày mở bán, phòng kế toán có thể nhận hàng trăm khoản chuyển khoản tiền cọc. Một cách tổ chức hiệu quả: kế toán thu ghi nhận phiếu thu ngay khi khách gửi ủy nhiệm chi, gắn với giao dịch; cứ mỗi vài giờ, kế toán thứ hai nhập sao kê từ ngân hàng, hệ thống gợi ý khớp các phiếu thu với dòng sao kê theo số tiền, ngày và nội dung; người thứ hai xem gợi ý, xác nhận từng phiếu đã khớp. Phiếu chưa khớp được để lại để kiểm tra, không xác nhận “cho kịp”. Với tiền mặt, thủ quỹ đếm và nộp quỹ trước, kế toán đối chiếu sổ quỹ rồi mới xác nhận; nhân viên kinh doanh không được giữ tiền mặt của khách qua đêm. Nhờ vậy, đến cuối ngày, số căn ở trạng thái đã cọc trên bảng hàng phản ánh đúng số tiền thực sự đã về."
       },
       {
         "type": "h2",
@@ -289,7 +289,7 @@
       },
       {
         "type": "p",
-        "text": "Confirming a receipt is a critical action, so the confirmer should re-authenticate at that moment, for example by re-entering a password or a two-factor code. This prevents someone else using a computer left logged in by an authorised user."
+        "text": "Confirming a receipt is a critical action, so the confirmer should re-authenticate at that moment, for example by re-entering a password or a two-factor code. This prevents someone else using a computer left logged in by an authorised user. Keep the number of people allowed to confirm receipts to what is necessary and review the list periodically; the more widespread the right, the weaker the control."
       },
       {
         "type": "h2",
@@ -366,7 +366,7 @@
       },
       {
         "type": "p",
-        "text": "On launch day, accounting may receive hundreds of deposit transfers. An effective set-up: the cashier records each receipt as soon as the buyer sends the transfer order, linked to the transaction; every few hours a second accountant imports the bank statement and the system suggests matches between receipts and statement lines by amount, date and reference; the second person reviews the suggestions and confirms each matched receipt. Unmatched receipts are left for investigation, never confirmed \"to keep up\". By the end of the day, the number of deposited units on the inventory reflects the money actually received."
+        "text": "On launch day, accounting may receive hundreds of deposit transfers. An effective set-up: the cashier records each receipt as soon as the buyer sends the transfer order, linked to the transaction; every few hours a second accountant imports the bank statement and the system suggests matches between receipts and statement lines by amount, date and reference; the second person reviews the suggestions and confirms each matched receipt. Unmatched receipts are left for investigation, never confirmed \"to keep up\". For cash, the treasurer counts and deposits it first, and accounting checks the cash book before confirming; salespeople should never keep buyers' cash overnight. By the end of the day, the number of deposited units on the inventory reflects the money actually received."
       },
       {
         "type": "h2",

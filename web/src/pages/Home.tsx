@@ -44,7 +44,7 @@ export function Home() {
         <Container className="relative pb-14 pt-14 sm:pt-20 lg:pb-20">
           <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-10">
             <div>
-              <p className="lc-overline text-gold-300" lang={locale === 'vi' ? 'en' : 'vi'}>{h.overline}</p>
+              <p className="lc-overline text-gold-300" lang="en">{h.overline}</p>
               <h1 id="hero-title" className="mt-6 font-display text-display-xl font-semibold">
                 {titleParts.length === 2 ? <>{titleParts[0]}<span className="lc-gold-text">{h.heroTitleAccent}</span>{titleParts[1]}</> : h.heroTitle}
               </h1>

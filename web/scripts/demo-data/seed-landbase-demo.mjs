@@ -18,15 +18,19 @@
  *   ops       handover plans, tickets, milestones, procurement, budgets, assets, accounting, investment cases, targets, dashboards
  * Afterwards scripts/demo-data/backdate-landbase-demo.sql spreads creation timestamps over the last 9 months (demo charts only).
  */
-import { log } from './lib.mjs';
+import { log, realTime } from './lib.mjs';
 
-const ALL = ['org', 'rules', 'projects', 'pricing', 'crm', 'sales', 'agency', 'ops'];
+const ALL = ['org', 'rules', 'projects', 'pricing', 'crm', 'agency', 'sales', 'ops'];
 const files = { org: './phase-00-org.mjs', rules: './phase-01-rules.mjs', projects: './phase-02-projects.mjs', pricing: './phase-03-pricing.mjs',
   crm: './phase-04-crm.mjs', sales: './phase-05-sales.mjs', agency: './phase-06-agency.mjs', ops: './phase-07-ops.mjs' };
 const phases = process.argv.slice(2).length ? process.argv.slice(2) : ALL;
-for (const p of phases) {
-  log(`\n=== phase ${p}`);
-  const m = await import(files[p]);
-  await m.run();
+try {
+  for (const p of phases) {
+    log(`\n=== phase ${p}`);
+    const m = await import(files[p]);
+    await m.run();
+  }
+} finally {
+  await realTime();   // always hand the API back its real clock
 }
 log('\nDone.');

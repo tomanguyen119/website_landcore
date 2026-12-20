@@ -13,7 +13,7 @@ export const AGENCIES = [
 ];
 
 export async function run() {
-  await at(day(-285), 9);
+  await at(day(-275), 9);
   const maker = await as('pho.tgd');
   const ceo = await as('giamdoc');
   state.agencies ??= {}; state.agencyContracts ??= {};
@@ -36,7 +36,7 @@ export async function run() {
       let c = ctrs.find((x) => x.partnerId === state.agencies[code] && x.projectId === state.projects[prj]);
       if (!c) {
         const doc = await tryDo('agency contract scan', () => maker.upload({ title: `HĐ phân phối ${code} – ${prj}`, category: 'CONTRACT', confidentiality: 'INTERNAL' }, `hdpp-${code}-${prj}.pdf`, demoPdf(`HD phan phoi ${code} ${prj}`)));
-        c = await tryDo(`agency contract ${key}`, () => maker.post('/api/v1/agy/contracts', { partnerId: state.agencies[code], projectId: state.projects[prj], validFrom: day(-280), validTo: day(450),
+        c = await tryDo(`agency contract ${key}`, () => maker.post('/api/v1/agy/contracts', { partnerId: state.agencies[code], projectId: state.projects[prj], validFrom: day(-274), validTo: day(450),
           signedDocumentId: doc?.id ?? null, commissionTerms: { basis: 'NET_EX_VAT', ratePct: pct, paymentCondition: 'Chi 50% khi khách nộp đủ cọc, 50% khi ký HĐMB', contractClause: 'Điều 5 – Phí dịch vụ môi giới' },
           maxActiveHolds: 20, note: 'Hợp đồng phân phối mẫu' }));
         if (!c) continue;
@@ -54,15 +54,15 @@ export async function run() {
     const id = state.agencyContracts[key]; if (!id) continue;
     const c = await maker.get(`/api/v1/agy/contracts/${id}`);
     if ((c.allocations ?? []).length) continue;
-    await tryDo(`allocate ${key}`, () => maker.post(`/api/v1/agy/contracts/${id}/allocations`, { subdivisionId: state.subs[`${key.split('/')[1]}/${sub}`], isExclusive: false, validFrom: day(-280), validTo: day(450) }));
+    await tryDo(`allocate ${key}`, () => maker.post(`/api/v1/agy/contracts/${id}/allocations`, { subdivisionId: state.subs[`${key.split('/')[1]}/${sub}`], isExclusive: false, validFrom: day(-274), validTo: day(450) }));
   }
   // commission policy (tenant LE dev): 1.5–2.5 % of net price ex VAT, tiers, two stages
   const pols = list(await maker.get('/api/v1/agy/commission/policies'));
   if (!pols.some((p) => p.policyCode === 'HH-2026')) {
     const p = await tryDo('commission policy', () => maker.post('/api/v1/agy/commission/policies', { legalEntityId: state.le.dev, policyCode: 'HH-2026', policyName: 'Chính sách hoa hồng đại lý 2026',
-      effectiveFrom: day(-280), effectiveTo: null, priority: 10, scope: { projectIds: ['SRR', 'SDG', 'HLV', 'BXC', 'NTS'].map((x) => state.projects[x]) },
+      effectiveFrom: day(-274), effectiveTo: null, priority: 10, scope: { projectIds: ['SRR', 'SDG', 'HLV', 'BXC', 'NTS'].map((x) => state.projects[x]) },
       rules: { base: 'NET_PRICE_EX_VAT', components: [{ type: 'TIERED', measure: 'UNITS', mode: 'WHOLE', tiers: [{ from: 0, pct: 1.5 }, { from: 3, pct: 2 }, { from: 6, pct: 2.5 }] },
-        { type: 'BONUS', threshold: 5, amount: 50000000 }], period: 'QUARTER', caps: { perTransaction: 300000000 }, rounding: { mode: 'DOWN', unit: 1000 } },
+        { type: 'BONUS', measure: 'UNITS', threshold: 5, amount: 50000000 }], period: { countOn: 'CONTRACT_SIGNED', kind: 'QUARTER' }, caps: { perTransaction: 300000000 }, rounding: { mode: 'DOWN', unit: 1000 } },
       stages: [{ trigger: 'DEPOSIT_PAID', pct: 50 }, { trigger: 'CONTRACT_SIGNED', pct: 50 }], clawbackMode: 'REVERSE_UNEARNED', description: 'Bậc theo số căn bán trong quý; thưởng khi đạt 5 căn.' }));
     if (p) { const cur = await maker.get(`/api/v1/agy/commission/policies/${p.id}`); await tryDo('submit commission policy', () => maker.post(`/api/v1/agy/commission/policies/${p.id}/submit`, { rowVersion: cur.rowVersion })); }
   }

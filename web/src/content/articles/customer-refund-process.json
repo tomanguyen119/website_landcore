@@ -118,7 +118,7 @@
       },
       {
         "type": "p",
-        "text": "Hợp đồng hoặc thỏa thuận thường quy định thời hạn hoàn tiền. Doanh nghiệp nên theo dõi từng hồ sơ từ ngày lập đến ngày chi, cảnh báo hồ sơ sắp quá thời hạn. Khách hàng nên được thông báo rõ số tiền được hoàn, cách tính và thời điểm dự kiến. Sự minh bạch ở bước này giúp giảm đáng kể khiếu nại."
+        "text": "Hợp đồng hoặc thỏa thuận thường quy định thời hạn hoàn tiền. Doanh nghiệp nên theo dõi từng hồ sơ từ ngày lập đến ngày chi, cảnh báo hồ sơ sắp quá thời hạn. Khách hàng nên được thông báo rõ số tiền được hoàn, cách tính và thời điểm dự kiến. Sự minh bạch ở bước này giúp giảm đáng kể khiếu nại. Nên giao một đầu mối duy nhất, thường là bộ phận chăm sóc khách hàng, chịu trách nhiệm cập nhật tiến độ cho khách, thay vì để khách gọi lần lượt cho kinh doanh, kế toán và pháp chế. Mỗi lần liên hệ được ghi nhận trên hồ sơ để bất kỳ ai tiếp nhận cuộc gọi sau cũng nắm được tình hình."
       },
       {
         "type": "figure",
@@ -171,7 +171,7 @@
       },
       {
         "type": "p",
-        "text": "Một khách đặt cọc 100 triệu đồng, sau đó xin hủy vì không được ngân hàng duyệt khoản vay. Thỏa thuận đặt cọc quy định trường hợp này được hoàn toàn bộ cọc trong 30 ngày nếu khách cung cấp văn bản từ chối của ngân hàng. Nhân viên chăm sóc khách hàng lập hồ sơ hoàn tiền từ giao dịch, đính kèm văn bản ngân hàng; hệ thống tổng hợp tiền đã thu từ phiếu thu đã xác nhận là 100 triệu đồng. Giám đốc kinh doanh duyệt hồ sơ. Kế toán lập đề nghị thanh toán gắn hồ sơ, giám đốc tài chính duyệt chi, kế toán thanh toán lập ủy nhiệm chi tới tài khoản đứng tên khách đã được xác minh. Toàn bộ quá trình có dấu vết, khách được thông báo tiến độ, và giao dịch được hủy qua quy trình duyệt riêng."
+        "text": "Một khách đặt cọc 100 triệu đồng, sau đó xin hủy vì không được ngân hàng duyệt khoản vay. Thỏa thuận đặt cọc quy định trường hợp này được hoàn toàn bộ cọc trong 30 ngày nếu khách cung cấp văn bản từ chối của ngân hàng. Nhân viên chăm sóc khách hàng lập hồ sơ hoàn tiền từ giao dịch, đính kèm văn bản ngân hàng; hệ thống tổng hợp tiền đã thu từ phiếu thu đã xác nhận là 100 triệu đồng. Giám đốc kinh doanh duyệt hồ sơ. Kế toán lập đề nghị thanh toán gắn hồ sơ, giám đốc tài chính duyệt chi, kế toán thanh toán lập ủy nhiệm chi tới tài khoản đứng tên khách đã được xác minh. Toàn bộ quá trình có dấu vết, khách được thông báo tiến độ, và giao dịch được hủy qua quy trình duyệt riêng. Sau khi chi, kế toán đối chiếu ủy nhiệm chi với sao kê để đóng hồ sơ, và căn được đưa về quỹ chờ quyết định mở bán lại."
       },
       {
         "type": "h2",
@@ -302,7 +302,7 @@
       },
       {
         "type": "p",
-        "text": "Contracts or agreements usually set a refund deadline. Track each case from creation to payment and warn when a deadline approaches. Buyers should be told clearly how much they will receive, how it was calculated and when to expect it. Transparency at this stage greatly reduces complaints."
+        "text": "Contracts or agreements usually set a refund deadline. Track each case from creation to payment and warn when a deadline approaches. Buyers should be told clearly how much they will receive, how it was calculated and when to expect it. Transparency at this stage greatly reduces complaints. Appoint a single point of contact, usually customer service, to keep the buyer updated, rather than letting the buyer call sales, accounting and legal in turn. Log each contact on the case so whoever takes the next call knows where things stand."
       },
       {
         "type": "figure",
@@ -355,7 +355,7 @@
       },
       {
         "type": "p",
-        "text": "A buyer pays a VND 100 million deposit, then cancels because the bank declines the loan. The deposit agreement says the full deposit is refunded within 30 days if the buyer provides the bank's refusal letter. Customer service creates a refund case from the transaction and attaches the letter; the system totals confirmed receipts at VND 100 million. The sales director approves the case. Accounting raises a payment request linked to it, the CFO approves payment and the payments accountant issues a transfer to the verified account in the buyer's name. Everything is traceable, the buyer is kept informed, and the transaction is cancelled through its own approval."
+        "text": "A buyer pays a VND 100 million deposit, then cancels because the bank declines the loan. The deposit agreement says the full deposit is refunded within 30 days if the buyer provides the bank's refusal letter. Customer service creates a refund case from the transaction and attaches the letter; the system totals confirmed receipts at VND 100 million. The sales director approves the case. Accounting raises a payment request linked to it, the CFO approves payment and the payments accountant issues a transfer to the verified account in the buyer's name. Everything is traceable, the buyer is kept informed, and the transaction is cancelled through its own approval. After payment, accounting matches the transfer to the bank statement to close the case, and the unit returns to stock pending a re-release decision."
       },
       {
         "type": "h2",

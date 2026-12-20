@@ -7,8 +7,10 @@ import { CallbackForm } from './CallbackForm';
 import { MasterPlanLines, ParcelModules } from './motifs';
 
 /** Closing call-to-action used at the end of content pages (Deep Navy, parcel modules + contour lines). */
-export function CtaBand({ title, text, eyebrow, callback = true }: { title?: string; text?: string; eyebrow?: string; callback?: boolean }) {
+/** `query` (e.g. "?module=crm" or "?segment=developer") is appended to the Demo / Contact links so the lead form can preselect. */
+export function CtaBand({ title, text, eyebrow, callback = true, query = '' }: { title?: string; text?: string; eyebrow?: string; callback?: boolean; query?: string }) {
   const { c, path } = useLocale();
+  const q = query && !query.startsWith('?') ? `?${query}` : query;
   const { phone, email, zalo } = site.contact;
   const chip = 'inline-flex items-center gap-2 text-[15px] font-medium text-white/80 hover:text-white';
   return (
@@ -22,8 +24,8 @@ export function CtaBand({ title, text, eyebrow, callback = true }: { title?: str
           <h2 id="cta-band-title" className="font-display text-display-md font-semibold">{title ?? c.ui.ctaBand.title}</h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/75">{text ?? c.ui.ctaBand.text}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <LinkButton to={path('demo')} variant="primary" size="lg" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>
-            <LinkButton to={path('contact')} variant="white" size="lg" event="click_consultation">{c.ui.cta.consult}</LinkButton>
+            <LinkButton to={path('demo') + q} variant="primary" size="lg" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>
+            <LinkButton to={path('contact') + q} variant="white" size="lg" event="click_consultation">{c.ui.cta.consult}</LinkButton>
           </div>
           {(phone || email || zalo) && (
             <div className="mt-8 flex flex-wrap gap-x-7 gap-y-3">

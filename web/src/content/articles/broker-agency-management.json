@@ -19,7 +19,7 @@
     "description": "Cách chủ đầu tư quản lý đại lý, sàn phân phối bất động sản: hồ sơ đối tác, kích hoạt bốn mắt, hợp đồng phân phối, giỏ hàng, giữ chỗ theo kênh và cổng đại lý.",
     "category": "Quản trị doanh nghiệp bất động sản",
     "author": "Đội ngũ LandCore",
-    "readingMinutes": 4,
+    "readingMinutes": 5,
     "body": [
       {
         "type": "p",
@@ -120,37 +120,43 @@
           "alt": "Bảng năm kiểm tra khi đại lý giữ chỗ: đối tác đang hoạt động, hợp đồng phân phối còn hiệu lực, căn trong giỏ hàng, cổng bán hàng mở, trong hạn mức; mỗi kiểm tra kèm hậu quả nếu không đạt.",
           "corner": "Kiểm tra",
           "columns": [
-            "Không đạt thì"
+            "Không đạt thì",
+            "Người xử lý"
           ],
           "rows": [
             {
               "label": "Đối tác đang hoạt động",
               "cells": [
-                "Chặn giữ chỗ"
+                "Chặn giữ chỗ",
+                "Quản lý kênh"
               ]
             },
             {
               "label": "Hợp đồng còn hiệu lực",
               "cells": [
-                "Chặn giữ chỗ"
+                "Chặn giữ chỗ",
+                "Pháp chế, kinh doanh"
               ]
             },
             {
               "label": "Căn trong giỏ hàng",
               "cells": [
-                "Chặn, căn không hiển thị"
+                "Chặn, căn không hiển thị",
+                "Quản lý kênh"
               ]
             },
             {
               "label": "Cổng bán hàng đã mở",
               "cells": [
-                "Chặn giữ chỗ"
+                "Chặn giữ chỗ",
+                "Pháp chế"
               ]
             },
             {
               "label": "Trong hạn mức giữ chỗ",
               "cells": [
-                "Chặn đến khi giải phóng"
+                "Chặn đến khi giải phóng",
+                "Đại lý tự giải phóng"
               ]
             }
           ]
@@ -162,7 +168,7 @@
       },
       {
         "type": "p",
-        "text": "Thay vì gửi bảng hàng qua email và cập nhật qua tin nhắn, chủ đầu tư có thể cấp cho đại lý tài khoản trên một cổng riêng. Trên cổng, đại lý thấy hợp đồng phân phối đã duyệt, giỏ hàng được phân cùng trạng thái bán theo thời gian thực, các giao dịch qua đại lý, và bảng kê hoa hồng để xác nhận hoặc khiếu nại. Minh bạch này giảm đáng kể thời gian đối soát cuối kỳ và tranh chấp về số liệu."
+        "text": "Thay vì gửi bảng hàng qua email và cập nhật qua tin nhắn, chủ đầu tư có thể cấp cho đại lý tài khoản trên một cổng riêng. Trên cổng, đại lý thấy hợp đồng phân phối đã duyệt, giỏ hàng được phân cùng trạng thái bán theo thời gian thực, các giao dịch qua đại lý, và bảng kê hoa hồng để xác nhận hoặc khiếu nại. Minh bạch này giảm đáng kể thời gian đối soát cuối kỳ và tranh chấp về số liệu. Cổng cũng giúp chủ đầu tư kiểm soát phạm vi thông tin: đại lý chỉ thấy dữ liệu thuộc hợp đồng và giỏ hàng của mình, không thấy giá hay khách của đại lý khác. Khi hợp đồng phân phối chấm dứt, quyền truy cập được thu hồi ngay, thay vì phải nhắc đại lý xóa tệp bảng hàng đã nhận qua email."
       },
       {
         "type": "h2",
@@ -171,6 +177,22 @@
       {
         "type": "p",
         "text": "Định kỳ, chủ đầu tư nên đánh giá đại lý bằng dữ liệu: số giữ chỗ, tỷ lệ chuyển thành đặt cọc và hợp đồng, tỷ lệ hủy, tình trạng thanh toán của khách do đại lý mang lại, thời gian trung bình đến ký hợp đồng. Dữ liệu này là cơ sở cho việc phân giỏ hàng đợt sau, điều chỉnh hạn mức và chính sách hoa hồng thưởng."
+      },
+      {
+        "type": "h2",
+        "text": "Checklist khi đưa một đại lý mới vào dự án"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Thu thập và lưu hồ sơ pháp lý, thuế của đối tác; pháp chế xác nhận đủ điều kiện.",
+          "Kích hoạt đối tác với người duyệt khác người lập hồ sơ.",
+          "Ký hợp đồng phân phối qua quy trình phê duyệt; ghi nhận điều khoản hoa hồng thành dữ liệu.",
+          "Phân giỏ hàng, xác định phần độc quyền và hạn mức giữ chỗ.",
+          "Cấp tài khoản cổng đại lý cho người phụ trách phía đối tác, kiểm tra phạm vi truy cập.",
+          "Đào tạo đại lý về bảng giá, chính sách và quy trình giữ chỗ, đặt cọc trên hệ thống.",
+          "Thống nhất lịch chốt và đối soát bảng kê hoa hồng."
+        ]
       },
       {
         "type": "h2",
@@ -218,7 +240,7 @@
       },
       {
         "type": "p",
-        "text": "The 2023 Law on Real Estate Business regulates real estate services, including trading floor and brokerage services. Brokerage and trading floor businesses must meet statutory conditions, and individual brokers need a practising certificate and must work within a brokerage or trading floor business. For developers, this means checking a distributor's legal standing before signing and keeping the records as evidence. Legal should confirm which documents to collect."
+        "text": "The 2023 Law on Real Estate Business regulates real estate services, including trading floor and brokerage services. Brokerage and trading floor businesses must meet statutory conditions, and individual brokers need a practising certificate and must work within a brokerage or trading floor business. For developers, this means checking a distributor's legal standing before signing and keeping the records as evidence. Legal should confirm which documents to collect. Keep these records current: licences and key personnel change, and an expired record should prompt a review before the next allocation."
       },
       {
         "type": "h2",
@@ -303,37 +325,43 @@
           "alt": "Table of five checks when an agency places a hold: partner active, distribution contract in force, unit in allocation, sales gate open, within hold quota, with the consequence of each failure.",
           "corner": "Check",
           "columns": [
-            "If it fails"
+            "If it fails",
+            "Resolved by"
           ],
           "rows": [
             {
               "label": "Partner is active",
               "cells": [
-                "Hold blocked"
+                "Hold blocked",
+                "Channel manager"
               ]
             },
             {
               "label": "Contract in force",
               "cells": [
-                "Hold blocked"
+                "Hold blocked",
+                "Legal, sales"
               ]
             },
             {
               "label": "Unit in allocation",
               "cells": [
-                "Blocked, unit hidden"
+                "Blocked, unit hidden",
+                "Channel manager"
               ]
             },
             {
               "label": "Sales gate open",
               "cells": [
-                "Hold blocked"
+                "Hold blocked",
+                "Legal"
               ]
             },
             {
               "label": "Within hold quota",
               "cells": [
-                "Blocked until released"
+                "Blocked until released",
+                "Agency releases holds"
               ]
             }
           ]
@@ -345,7 +373,7 @@
       },
       {
         "type": "p",
-        "text": "Instead of emailing inventory and updating by chat, the developer can give agencies accounts on a dedicated portal. There, agencies see their approved distribution contract, their allocation with live sales status, deals made through them and commission statements to confirm or dispute. This transparency cuts month-end reconciliation time and data disputes considerably."
+        "text": "Instead of emailing inventory and updating by chat, the developer can give agencies accounts on a dedicated portal. There, agencies see their approved distribution contract, their allocation with live sales status, deals made through them and commission statements to confirm or dispute. This transparency cuts month-end reconciliation time and data disputes considerably. The portal also lets the developer control information scope: agencies see only data under their own contract and allocation, never other agencies' prices or buyers. When a distribution contract ends, access is revoked at once, instead of asking the agency to delete inventory files received by email."
       },
       {
         "type": "h2",
@@ -354,6 +382,22 @@
       {
         "type": "p",
         "text": "Developers should evaluate agencies regularly with data: holds placed, conversion to deposits and contracts, cancellation rate, payment behaviour of the buyers they bring, and average time to signing. This data informs the next allocation, quota adjustments and bonus commission policies."
+      },
+      {
+        "type": "h2",
+        "text": "Checklist for onboarding a new agency"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Collect and store the partner's legal and tax records; legal confirms eligibility.",
+          "Activate the partner with an approver other than the preparer.",
+          "Sign the distribution contract through approval; capture commission terms as data.",
+          "Allocate units, define exclusivity and hold quotas.",
+          "Issue agency portal accounts to the partner's lead and check access scope.",
+          "Train the agency on price lists, policies and the hold and deposit process.",
+          "Agree the commission statement cut-off and reconciliation calendar."
+        ]
       },
       {
         "type": "h2",
