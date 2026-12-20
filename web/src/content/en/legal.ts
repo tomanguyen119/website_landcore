@@ -2,10 +2,10 @@ import type { LegalContent, LegalSection } from '../vi/legal';
 
 const privacy: LegalContent['privacy'] = {
   metaTitle: 'Privacy and personal data protection policy | LandCore',
-  metaDescription: 'How LandCore / xFlow AI collects, uses, stores and protects the personal data you provide through landcore.vn, in line with Vietnam's 2025 Personal Data Protection Law.',
+  metaDescription: 'How LandCore / xFlow AI collects, uses, stores and protects the personal data you provide through landcore.vn, in line with Vietnam’s 2025 Personal Data Protection Law.',
   title: 'Privacy and personal data protection policy',
   updatedLabel: 'Version',
-  intro: 'This policy explains how xFlow AI – the developer of LandCore – processes the personal data you provide when using this website, in line with Vietnam's Law on Personal Data Protection No. 91/2025/QH15, its implementing regulations and related Vietnamese law.',
+  intro: 'This policy explains how xFlow AI – the developer of LandCore – processes the personal data you provide when using this website, in line with Vietnam’s Law on Personal Data Protection No. 91/2025/QH15, its implementing regulations and related Vietnamese law.',
   sections: [
     { title: '1. Data controller and processor', paragraphs: ['xFlow Technology Company Limited (xFlow AI) – tax code 0319263941, head office: No. 19, Street 32, Rio Vista Urban Area, Phuoc Long Ward, Ho Chi Minh City – develops and provides LandCore and is the controller and processor of personal data collected through this website.'] },
     { title: '2. Data we collect', items: [

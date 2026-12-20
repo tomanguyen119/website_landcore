@@ -33,24 +33,24 @@ public static class LeadEndpoints
         var code = $"LD-{now:yyyy}-{seq:D6}";
         var p = new
         {
-            code, type = r.Type, fullName = LeadRules.Clean(r.FullName, 120), companyName = LeadRules.Clean(r.CompanyName, 200), jobTitle = LeadRules.Clean(r.JobTitle, 120),
+            code, type = r.Type, fullName = LeadRules.Clean(r.FullName, 120), companyName = LeadRules.Clean(r.CompanyName, 200), jobTitle = r.JobTitle,
             phone = LeadRules.Clean(r.Phone, 30), email = LeadRules.Clean(r.Email, 200)?.ToLowerInvariant(), industry = r.Industry, companySize = r.CompanySize,
-            activeProjects = LeadRules.Clean(r.ActiveProjects, 20), modules, requirements = LeadRules.Clean(r.Requirements, 2000), contactTime = LeadRules.Clean(r.ContactTime, 20),
+            projectCount = r.ProjectCount, modules, deploymentMode = r.DeploymentMode, requirements = LeadRules.Clean(r.Requirements, 2000),
             preferredDate = string.IsNullOrWhiteSpace(r.PreferredDate) ? (DateTime?)null : DateTime.ParseExact(r.PreferredDate, "yyyy-MM-dd", null),
             locale = r.Locale, sourcePage = LeadRules.Clean(r.SourcePage, 300), landingPage = LeadRules.Clean(r.LandingPage, 300), referrer = LeadRules.Clean(r.Referrer, 500),
             utmSource = LeadRules.Clean(r.UtmSource, 100), utmMedium = LeadRules.Clean(r.UtmMedium, 100), utmCampaign = LeadRules.Clean(r.UtmCampaign, 150),
             utmTerm = LeadRules.Clean(r.UtmTerm, 150), utmContent = LeadRules.Clean(r.UtmContent, 150), consentVersion = r.ConsentVersion!.Trim(), consentAt = now,
             ipHash = ipHasher.Hash(http.Connection.RemoteIpAddress?.ToString()), userAgent = LeadRules.Clean(http.Request.Headers.UserAgent.ToString(), 300), createdAt = now,
-            package = r.Package, legalEntities = r.LegalEntities, leadSource = r.LeadSource ?? "WEBSITE", resource = r.Resource,
+            package = r.Package, leadSource = r.LeadSource ?? "WEBSITE", resource = LeadRules.Clean(r.Resource, 60),
         };
         var id = await c.ExecuteScalarAsync<long>("""
-            INSERT INTO web.Lead (Code, Type, FullName, CompanyName, JobTitle, Phone, Email, Industry, CompanySize, ActiveProjects, Modules, Requirements, ContactTime,
+            INSERT INTO web.Lead (Code, Type, FullName, CompanyName, JobTitle, Phone, Email, Industry, CompanySize, ProjectCount, Modules, DeploymentMode, Requirements,
               PreferredDate, Locale, SourcePage, LandingPage, Referrer, UtmSource, UtmMedium, UtmCampaign, UtmTerm, UtmContent, ConsentVersion, ConsentAt, IpHash, UserAgent, CreatedAt, UpdatedAt,
-              Package, LegalEntities, LeadSource, Resource)
+              Package, LeadSource, Resource)
             OUTPUT INSERTED.Id
-            VALUES (@code, @type, @fullName, @companyName, @jobTitle, @phone, @email, @industry, @companySize, @activeProjects, @modules, @requirements, @contactTime,
+            VALUES (@code, @type, @fullName, @companyName, @jobTitle, @phone, @email, @industry, @companySize, @projectCount, @modules, @deploymentMode, @requirements,
               @preferredDate, @locale, @sourcePage, @landingPage, @referrer, @utmSource, @utmMedium, @utmCampaign, @utmTerm, @utmContent, @consentVersion, @consentAt, @ipHash, @userAgent, @createdAt, @createdAt,
-              @package, @legalEntities, @leadSource, @resource)
+              @package, @leadSource, @resource)
             """, p, tx);
         await c.ExecuteAsync("INSERT INTO web.LeadActivity (LeadId, Type, ToStatus, Note) VALUES (@id, 'CREATED', 'NEW', @note)",
             new { id, note = string.Join(" · ", new[] { r.Type, r.Package, r.Resource, r.Package is null ? null : p.leadSource, p.sourcePage }.Where(x => !string.IsNullOrEmpty(x))) }, tx);
@@ -58,9 +58,9 @@ public static class LeadEndpoints
         var o = emailOptions.Value;
         if (o.Enabled)
         {
-            var d = new LeadEmailData(code, r.Type!, p.fullName!, p.companyName, p.jobTitle, p.phone, p.email, p.industry, p.companySize, p.activeProjects, modules,
-                p.requirements, p.contactTime, r.PreferredDate, p.locale!, p.sourcePage, p.utmSource, p.utmCampaign, now,
-                p.package, p.legalEntities, p.leadSource, p.resource);
+            var d = new LeadEmailData(code, r.Type!, p.fullName!, p.companyName, p.jobTitle, p.phone, p.email, p.industry, p.companySize, p.projectCount, modules,
+                p.deploymentMode, p.requirements, r.PreferredDate, p.locale!, p.sourcePage, p.utmSource, p.utmCampaign, now,
+                p.package, p.leadSource, p.resource);
             var queue = new List<(string Kind, string To, string Subject, string Html)>();
             // Cap confirmation e-mails per recipient: anyone can type someone else's address into the form.
             if (p.email is not null && await c.ExecuteScalarAsync<int>(

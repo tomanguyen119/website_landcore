@@ -1,0 +1,384 @@
+{
+  "key": "customer-refund-process",
+  "published": "2026-10-22",
+  "topic": "real-estate-management",
+  "cover": "refunds",
+  "modules": [
+    "finance",
+    "sales",
+    "contracts"
+  ],
+  "related": [
+    "cancel-and-unit-swap",
+    "cash-and-bank-management",
+    "approval-workflow-design"
+  ],
+  "vi": {
+    "slug": "quy-trinh-hoan-tien-khach-hang-bat-dong-san",
+    "title": "Quy trình hoàn tiền khách hàng bất động sản: hồ sơ, duyệt, chi",
+    "description": "Quy trình hoàn tiền cho khách mua bất động sản khi hủy giao dịch hoặc thanh lý: xác định số tiền theo hồ sơ, phê duyệt, chi qua đề nghị thanh toán và đối soát.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Hoàn tiền là nghiệp vụ không ai muốn làm nhưng doanh nghiệp bất động sản nào cũng phải làm. Khách hủy giao dịch sau khi đặt cọc, hợp đồng được thanh lý theo thỏa thuận, khách nộp thừa tiền, hay chủ đầu tư không thể giao căn đúng cam kết. Mỗi trường hợp đều liên quan tới tiền đã thu của khách và thường đi kèm cảm xúc căng thẳng. Một quy trình hoàn tiền chậm, thiếu minh bạch hoặc sai số tiền dễ biến một trường hợp hủy bình thường thành khiếu nại kéo dài, thậm chí tranh chấp tại tòa án."
+      },
+      {
+        "type": "p",
+        "text": "Ở chiều ngược lại, hoàn tiền cũng là điểm rủi ro gian lận: tiền chuyển nhầm người nhận, hoàn hai lần cho một hồ sơ, hoặc hoàn nhiều hơn mức hợp đồng cho phép do “quen biết”. Bài viết này đề xuất quy trình hoàn tiền vừa nhanh với khách vừa chặt với doanh nghiệp."
+      },
+      {
+        "type": "h2",
+        "text": "Các trường hợp hoàn tiền thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hủy giao dịch sau đặt cọc, trước hợp đồng: số tiền hoàn hoặc giữ lại theo điều khoản thỏa thuận đặt cọc.",
+          "Thanh lý hợp đồng mua bán đã ký: số tiền hoàn theo biên bản thanh lý, sau khi trừ các khoản theo thỏa thuận.",
+          "Khách nộp thừa so với số phải thu: hoàn phần thừa hoặc cấn trừ vào đợt sau theo yêu cầu của khách.",
+          "Đổi căn sang căn có giá thấp hơn mà khách đã nộp vượt mức của căn mới.",
+          "Điều chỉnh diện tích sau đo đạc thực tế làm giảm giá trị hợp đồng, nếu hợp đồng quy định."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Số tiền hoàn phải đến từ hồ sơ, không từ ước tính"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc quan trọng nhất là số tiền hoàn phải được xác định từ hồ sơ có căn cứ: tổng tiền khách đã nộp được xác nhận, trừ các khoản theo điều khoản hợp đồng hoặc thỏa thuận, cộng các khoản phải trả thêm nếu có. Hồ sơ hoàn tiền nên tổng hợp tự động tiền đã thu theo từng phiếu thu đã xác nhận, để không ai phải cộng tay từ sao kê."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "refund-flow",
+          "kind": "flow",
+          "title": "Quy trình hoàn tiền cho khách hàng",
+          "caption": "Số tiền hoàn đến từ hồ sơ và phiếu thu đã xác nhận; duyệt hồ sơ và duyệt chi là hai bước riêng, và chỉ chuyển khoản tới tài khoản đã được xác minh.",
+          "alt": "Lưu đồ sáu bước: lập hồ sơ hoàn tiền từ giao dịch, tính số tiền theo phiếu thu và điều khoản, duyệt hồ sơ hoàn tiền, lập đề nghị thanh toán, duyệt chi và kiểm soát ngân sách, lập ủy nhiệm chi tới tài khoản đã duyệt.",
+          "steps": [
+            {
+              "label": "Lập hồ sơ hoàn tiền",
+              "detail": "Từ giao dịch, lý do, căn cứ"
+            },
+            {
+              "label": "Tính số tiền",
+              "detail": "Phiếu thu đã xác nhận, điều khoản"
+            },
+            {
+              "label": "Duyệt hồ sơ",
+              "detail": "Không phải người lập"
+            },
+            {
+              "label": "Đề nghị thanh toán",
+              "detail": "Gắn hồ sơ hoàn tiền"
+            },
+            {
+              "label": "Duyệt chi",
+              "detail": "Theo quy trình chi tiền"
+            },
+            {
+              "label": "Chi tiền",
+              "detail": "Tài khoản đã xác minh"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Hai lớp duyệt: hồ sơ và chi tiền"
+      },
+      {
+        "type": "p",
+        "text": "Nên tách duyệt hồ sơ hoàn tiền và duyệt chi tiền. Duyệt hồ sơ trả lời câu hỏi “có hoàn không, hoàn bao nhiêu, căn cứ gì”, thường do giám đốc kinh doanh, pháp chế hoặc ban giám đốc tùy giá trị. Duyệt chi trả lời câu hỏi “chi khi nào, từ tài khoản nào, tới ai”, do tài chính kiểm soát theo kế hoạch dòng tiền. Tách hai lớp giúp không một người nào tự quyết định cả số tiền lẫn việc chuyển tiền."
+      },
+      {
+        "type": "h3",
+        "text": "Tài khoản nhận tiền đã xác minh"
+      },
+      {
+        "type": "p",
+        "text": "Rủi ro lớn nhất khi hoàn tiền là chuyển tới tài khoản không phải của khách. Kẻ gian có thể giả danh khách gửi yêu cầu đổi tài khoản nhận tiền. Biện pháp kiểm soát là chỉ chuyển khoản tới tài khoản đã được xác minh và duyệt, ưu tiên tài khoản đứng tên chính khách hàng, và mọi thay đổi tài khoản nhận tiền phải được xác minh lại qua kênh độc lập."
+      },
+      {
+        "type": "h3",
+        "text": "Chi qua quy trình chi tiền chung"
+      },
+      {
+        "type": "p",
+        "text": "Hoàn tiền không nên là một quy trình chi tiền riêng lẻ. Nó nên đi qua cùng cơ chế đề nghị thanh toán, duyệt chi, lập ủy nhiệm chi và đối soát ngân hàng như mọi khoản chi khác, để báo cáo dòng tiền và sổ quỹ luôn đầy đủ."
+      },
+      {
+        "type": "h2",
+        "text": "Thời hạn và giao tiếp với khách"
+      },
+      {
+        "type": "p",
+        "text": "Hợp đồng hoặc thỏa thuận thường quy định thời hạn hoàn tiền. Doanh nghiệp nên theo dõi từng hồ sơ từ ngày lập đến ngày chi, cảnh báo hồ sơ sắp quá thời hạn. Khách hàng nên được thông báo rõ số tiền được hoàn, cách tính và thời điểm dự kiến. Sự minh bạch ở bước này giúp giảm đáng kể khiếu nại."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "refund-roles",
+          "kind": "matrix",
+          "title": "Ví dụ phân vai trong quy trình hoàn tiền",
+          "caption": "Ví dụ tham khảo; người duyệt cụ thể theo quy chế tài chính và giá trị hồ sơ. Không một người nào vừa lập, vừa duyệt, vừa chi.",
+          "alt": "Bảng ví dụ phân vai: lập hồ sơ do bộ phận chăm sóc khách hàng hoặc kinh doanh; duyệt hồ sơ do giám đốc kinh doanh hoặc pháp chế; duyệt chi do giám đốc tài chính; lập ủy nhiệm chi do kế toán thanh toán.",
+          "corner": "Bước",
+          "columns": [
+            "Thực hiện",
+            "Kiểm soát"
+          ],
+          "rows": [
+            {
+              "label": "Lập hồ sơ hoàn tiền",
+              "cells": [
+                "CSKH hoặc kinh doanh",
+                "—"
+              ]
+            },
+            {
+              "label": "Duyệt hồ sơ",
+              "cells": [
+                "GĐ kinh doanh, pháp chế",
+                "Khác người lập"
+              ]
+            },
+            {
+              "label": "Đề nghị thanh toán",
+              "cells": [
+                "Kế toán công nợ",
+                "Khác người duyệt hồ sơ"
+              ]
+            },
+            {
+              "label": "Duyệt chi, ủy nhiệm chi",
+              "cells": [
+                "Giám đốc tài chính, kế toán",
+                "Người thứ hai lập UNC"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ: khách hủy sau khi đặt cọc"
+      },
+      {
+        "type": "p",
+        "text": "Một khách đặt cọc 100 triệu đồng, sau đó xin hủy vì không được ngân hàng duyệt khoản vay. Thỏa thuận đặt cọc quy định trường hợp này được hoàn toàn bộ cọc trong 30 ngày nếu khách cung cấp văn bản từ chối của ngân hàng. Nhân viên chăm sóc khách hàng lập hồ sơ hoàn tiền từ giao dịch, đính kèm văn bản ngân hàng; hệ thống tổng hợp tiền đã thu từ phiếu thu đã xác nhận là 100 triệu đồng. Giám đốc kinh doanh duyệt hồ sơ. Kế toán lập đề nghị thanh toán gắn hồ sơ, giám đốc tài chính duyệt chi, kế toán thanh toán lập ủy nhiệm chi tới tài khoản đứng tên khách đã được xác minh. Toàn bộ quá trình có dấu vết, khách được thông báo tiến độ, và giao dịch được hủy qua quy trình duyệt riêng."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ hoàn tiền như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore có nghiệp vụ hoàn tiền khách hàng: số tiền theo hồ sơ, duyệt qua quy trình phê duyệt hoàn tiền khách hàng, chi qua đề nghị thanh toán. Đề nghị thanh toán duyệt qua quy trình riêng (không phải người lập), có kiểm soát ngân sách theo mã chi phí và chỉ chuyển khoản tới tài khoản đã duyệt; phiếu chi hoặc ủy nhiệm chi do người thứ hai lập từ quỹ, tài khoản của pháp nhân, đảo có lý do. Sổ quỹ chạy số dư và đối chiếu sao kê. Hủy giao dịch và đổi căn trước hợp đồng là đề nghị có duyệt; hệ thống không ghi tiền tay."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Số tiền hoàn cho khách được xác định thế nào?",
+        "a": "Từ tổng tiền khách đã nộp theo phiếu thu đã xác nhận, điều chỉnh theo điều khoản thỏa thuận đặt cọc, hợp đồng hoặc biên bản thanh lý. Không dùng số ước tính."
+      },
+      {
+        "q": "Vì sao cần tách duyệt hồ sơ và duyệt chi?",
+        "a": "Để không một người nào vừa quyết định số tiền vừa quyết định chuyển tiền, giảm rủi ro sai sót và gian lận."
+      },
+      {
+        "q": "Khách muốn nhận hoàn tiền vào tài khoản người thân có được không?",
+        "a": "Đây là trường hợp rủi ro cao; nếu doanh nghiệp chấp nhận, cần văn bản yêu cầu hợp lệ của khách, xác minh qua kênh độc lập và người có thẩm quyền duyệt tài khoản nhận."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-customer-refund-process",
+    "title": "Real Estate Customer Refunds: Case, Approval and Payment",
+    "description": "The refund process for property buyers after cancellation or liquidation: amount from the case file, approval, payment via payment requests and reconciliation.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Refunds are a task nobody wants but every developer has to handle. A buyer cancels after a deposit, a signed contract is liquidated by agreement, a buyer overpays, or the developer cannot deliver as promised. Each case involves money already collected and often strong emotions. A slow, opaque or inaccurate refund can turn an ordinary cancellation into a long complaint or even a court dispute."
+      },
+      {
+        "type": "p",
+        "text": "Refunds are also a fraud risk: money sent to the wrong recipient, two refunds for one case, or more than the contract allows because of personal connections. This article proposes a refund process that is quick for buyers and tight for the business."
+      },
+      {
+        "type": "h2",
+        "text": "Common refund situations"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Cancellation after deposit, before contract: the amount refunded or retained follows the deposit agreement.",
+          "Liquidation of a signed contract: the amount follows the liquidation minutes after agreed deductions.",
+          "Overpayment: refund the excess or offset it against the next installment at the buyer's request.",
+          "A swap to a cheaper unit where the buyer has already paid more than the new unit allows.",
+          "An area adjustment after final measurement that reduces the contract value, where the contract provides for it."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "The refund amount comes from the file, not an estimate"
+      },
+      {
+        "type": "p",
+        "text": "The most important rule is that the amount must be derived from a documented case: total confirmed payments, minus deductions under the contract or agreement, plus anything else owed. The refund case should total collected money automatically from confirmed receipts, so nobody adds figures by hand from bank statements."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "refund-flow",
+          "kind": "flow",
+          "title": "The customer refund process",
+          "caption": "The amount comes from the case and confirmed receipts; case approval and payment approval are separate, and money only goes to verified accounts.",
+          "alt": "Six-step flow: create a refund case from the transaction, calculate the amount from receipts and terms, approve the case, create a payment request, approve payment with budget control, issue a transfer to an approved account.",
+          "steps": [
+            {
+              "label": "Create refund case",
+              "detail": "From the deal, reason, basis"
+            },
+            {
+              "label": "Calculate amount",
+              "detail": "Confirmed receipts, terms"
+            },
+            {
+              "label": "Approve case",
+              "detail": "Not the preparer"
+            },
+            {
+              "label": "Payment request",
+              "detail": "Linked to the refund case"
+            },
+            {
+              "label": "Approve payment",
+              "detail": "Through the payment workflow"
+            },
+            {
+              "label": "Pay out",
+              "detail": "Verified account only"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Two approval layers: case and payment"
+      },
+      {
+        "type": "p",
+        "text": "Separate approval of the refund case from approval of the payment. Case approval answers \"do we refund, how much, on what basis\", typically by the sales director, legal or management depending on value. Payment approval answers \"when, from which account, to whom\", controlled by finance under the cash plan. Two layers mean no single person decides both the amount and the transfer."
+      },
+      {
+        "type": "h3",
+        "text": "Verified receiving accounts"
+      },
+      {
+        "type": "p",
+        "text": "The biggest refund risk is paying an account that does not belong to the buyer. Fraudsters may impersonate buyers to change the receiving account. The control is to pay only to verified, approved accounts, preferably in the buyer's own name, and to re-verify any change of receiving account through an independent channel."
+      },
+      {
+        "type": "h3",
+        "text": "Pay through the standard payment process"
+      },
+      {
+        "type": "p",
+        "text": "Refunds should not have a separate payment process. They should use the same payment request, approval, transfer order and bank reconciliation as any other payment, so cash reports and the cash book stay complete."
+      },
+      {
+        "type": "h2",
+        "text": "Deadlines and communication"
+      },
+      {
+        "type": "p",
+        "text": "Contracts or agreements usually set a refund deadline. Track each case from creation to payment and warn when a deadline approaches. Buyers should be told clearly how much they will receive, how it was calculated and when to expect it. Transparency at this stage greatly reduces complaints."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "refund-roles",
+          "kind": "matrix",
+          "title": "Example roles in the refund process",
+          "caption": "Reference example; specific approvers follow your finance policy and case value. No one person prepares, approves and pays.",
+          "alt": "Example table: customer service or sales prepares the case; sales director or legal approves; receivables accountant raises the payment request; CFO approves payment and a second accountant issues the transfer.",
+          "corner": "Step",
+          "columns": [
+            "Performed by",
+            "Control"
+          ],
+          "rows": [
+            {
+              "label": "Prepare refund case",
+              "cells": [
+                "Service or sales",
+                "—"
+              ]
+            },
+            {
+              "label": "Approve case",
+              "cells": [
+                "Sales director, legal",
+                "Not the preparer"
+              ]
+            },
+            {
+              "label": "Payment request",
+              "cells": [
+                "Receivables accountant",
+                "Not the case approver"
+              ]
+            },
+            {
+              "label": "Approve, transfer",
+              "cells": [
+                "CFO, payments accountant",
+                "Second person issues"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Example: cancellation after a deposit"
+      },
+      {
+        "type": "p",
+        "text": "A buyer pays a VND 100 million deposit, then cancels because the bank declines the loan. The deposit agreement says the full deposit is refunded within 30 days if the buyer provides the bank's refusal letter. Customer service creates a refund case from the transaction and attaches the letter; the system totals confirmed receipts at VND 100 million. The sales director approves the case. Accounting raises a payment request linked to it, the CFO approves payment and the payments accountant issues a transfer to the verified account in the buyer's name. Everything is traceable, the buyer is kept informed, and the transaction is cancelled through its own approval."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports refunds"
+      },
+      {
+        "type": "p",
+        "text": "LandCore handles customer refunds with the amount taken from the case, approval through the customer refund workflow and payment via a payment request. Payment requests are approved through their own workflow (not by the preparer), with budget control by cost code and transfers only to approved accounts; payment vouchers or transfer orders are issued by a second person from the legal entity's cash desks or bank accounts, with reasoned reversals. The cash book keeps a running balance and reconciles statements. Cancellations and pre-contract swaps are approved requests, and the system never edits money by hand."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How is the refund amount determined?",
+        "a": "From the buyer's total confirmed payments, adjusted by the terms of the deposit agreement, contract or liquidation minutes. Never from an estimate."
+      },
+      {
+        "q": "Why separate case approval and payment approval?",
+        "a": "So no one person decides both the amount and the transfer, reducing error and fraud risk."
+      },
+      {
+        "q": "Can a buyer ask for the refund to go to a relative's account?",
+        "a": "That is high-risk; if allowed, require a valid written request from the buyer, verify through an independent channel and have an authorised person approve the receiving account."
+      }
+    ]
+  }
+}

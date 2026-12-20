@@ -7,6 +7,7 @@ import type { PageKind } from '../i18n/routes';
  */
 const loaders = {
   Home: () => import('./Home'),
+  Features: () => import('./Features'),
   Solutions: () => import('./Solutions'),
   Industries: () => import('./Industries'),
   Insights: () => import('./Insights'),
@@ -23,10 +24,11 @@ export type PageModuleName = keyof typeof loaders;
 type Modules = { [K in PageModuleName]: Awaited<ReturnType<(typeof loaders)[K]>> };
 
 const byKind: Record<PageKind, PageModuleName> = {
-  home: 'Home', solutions: 'Solutions', solution: 'Solutions', industries: 'Industries', industry: 'Industries',
-  platform: 'Company', about: 'Company', privacy: 'Company', consultation: 'LeadForm', demo: 'LeadForm', quote: 'LeadForm',
-  thanks: 'Thanks', pricing: 'Pricing', compare: 'Compare', resources: 'Resources', security: 'Technology', architecture: 'Technology',
-  agents: 'Agents', agent: 'Agents', insights: 'Insights', article: 'Insights',
+  home: 'Home', platform: 'Company', about: 'Company', privacy: 'Company', terms: 'Company',
+  security: 'Technology', architecture: 'Technology', features: 'Features', feature: 'Features',
+  solutions: 'Solutions', solution: 'Solutions', industries: 'Industries', industry: 'Industries', ai: 'Agents', agent: 'Agents',
+  pricing: 'Pricing', compare: 'Compare', contact: 'LeadForm', demo: 'LeadForm', quote: 'LeadForm', thanks: 'Thanks',
+  resources: 'Resources', downloads: 'Resources', blog: 'Insights', topic: 'Insights', article: 'Insights',
 };
 /** No route matched: the 404 page lives in Company. */
 export const pageModuleFor = (kind?: PageKind): PageModuleName => (kind ? byKind[kind] : 'Company');

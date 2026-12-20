@@ -1,0 +1,370 @@
+{
+  "key": "sales-gate-legal-readiness",
+  "published": "2026-09-21",
+  "topic": "real-estate-management",
+  "cover": "salesGate",
+  "modules": [
+    "legal",
+    "inventory",
+    "sales"
+  ],
+  "related": [
+    "legal-document-checklist-developers",
+    "real-estate-business-law-2023",
+    "guide-launching-a-project-for-sale"
+  ],
+  "vi": {
+    "slug": "cong-ban-hang-dieu-kien-phap-ly-mo-ban",
+    "title": "Cổng bán hàng: kiểm soát điều kiện pháp lý trước khi mở bán",
+    "description": "Cổng bán hàng giúp chủ đầu tư chỉ mở bán khi đủ hồ sơ pháp lý theo Luật Kinh doanh BĐS 2023: danh mục điều kiện, xác minh bốn mắt và quyết định mở, đóng cổng.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Áp lực mở bán sớm là điều mọi chủ đầu tư đều trải qua. Dòng tiền cần về, đại lý đã sẵn sàng, khách hàng đang chờ. Nhưng đưa sản phẩm vào kinh doanh khi chưa đủ điều kiện pháp lý là một trong những rủi ro lớn nhất trong ngành: giao dịch có thể bị vô hiệu, doanh nghiệp bị xử phạt và uy tín bị ảnh hưởng lâu dài. Rủi ro này thường không đến từ ý đồ cố ý mà từ việc thiếu một cơ chế kiểm soát rõ ràng: phòng kinh doanh không biết chính xác hồ sơ nào còn thiếu, pháp chế không biết sản phẩm đã được mở bán."
+      },
+      {
+        "type": "p",
+        "text": "Khái niệm “cổng bán hàng” là cách biến điều kiện pháp lý thành một điểm kiểm soát bắt buộc trên hệ thống. Bài viết này giải thích cổng bán hàng hoạt động thế nào và cách thiết kế danh mục điều kiện."
+      },
+      {
+        "type": "h2",
+        "text": "Cổng bán hàng là gì?"
+      },
+      {
+        "type": "p",
+        "text": "Cổng bán hàng là một điểm kiểm soát gắn với dự án hoặc một phần dự án như phân khu, tòa nhà. Khi cổng đóng, sản phẩm không thể chuyển sang trạng thái đang mở bán, không thể giữ chỗ hay nhận đặt cọc. Cổng chỉ được mở khi toàn bộ hồ sơ trong danh mục điều kiện đã có và đã được xác minh, và quyết định mở cổng được duyệt bởi người có thẩm quyền."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sales-gate-flow",
+          "kind": "flow",
+          "title": "Quy trình mở cổng bán hàng",
+          "caption": "Cổng chỉ mở khi mọi hồ sơ bắt buộc đã được người thứ hai xác minh và quyết định mở cổng được duyệt; sau đó sản phẩm mới chuyển sang đang mở bán.",
+          "alt": "Lưu đồ sáu bước: xác định danh mục hồ sơ bắt buộc, tải lên văn bản pháp lý, người thứ hai xác minh, kiểm tra đủ danh mục, duyệt quyết định mở cổng, mở bán sản phẩm.",
+          "steps": [
+            {
+              "label": "Danh mục hồ sơ",
+              "detail": "Theo quy tắc đã duyệt"
+            },
+            {
+              "label": "Tải văn bản",
+              "detail": "Số, ngày, cơ quan cấp, tệp"
+            },
+            {
+              "label": "Xác minh bốn mắt",
+              "detail": "Người khác người tải lên"
+            },
+            {
+              "label": "Kiểm tra đủ hồ sơ",
+              "detail": "Hệ thống đối chiếu danh mục"
+            },
+            {
+              "label": "Duyệt mở cổng",
+              "detail": "Qua quy trình phê duyệt"
+            },
+            {
+              "label": "Mở bán",
+              "detail": "Sẵn sàng → đang mở bán"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Danh mục điều kiện nên dựa trên căn cứ nào?"
+      },
+      {
+        "type": "p",
+        "text": "Với nhà ở, công trình xây dựng hình thành trong tương lai, Luật Kinh doanh bất động sản 2023 yêu cầu chủ đầu tư có đủ một số loại hồ sơ trước khi đưa vào kinh doanh. Có thể kể đến: giấy tờ về quyền sử dụng đất; quyết định chấp thuận chủ trương đầu tư hoặc văn bản tương đương về dự án; quy hoạch chi tiết được phê duyệt; giấy phép xây dựng nếu thuộc diện phải cấp; giấy tờ nghiệm thu hoàn thành phần móng đối với nhà chung cư, tòa nhà hỗn hợp; và văn bản của cơ quan quản lý nhà ở cấp tỉnh thông báo nhà ở đủ điều kiện được bán, cho thuê mua. Ngoài ra là yêu cầu về bảo lãnh ngân hàng cho nghĩa vụ tài chính của chủ đầu tư đối với người mua nhà ở hình thành trong tương lai."
+      },
+      {
+        "type": "p",
+        "text": "Danh mục chi tiết phụ thuộc loại dự án, loại sản phẩm và từng địa phương. Vì vậy, danh mục điều kiện không nên được cài cứng trong phần mềm mà nên là quy tắc do doanh nghiệp khai báo, có căn cứ pháp lý, được pháp chế lập và người thứ hai duyệt, có ngày hiệu lực. Khi luật thay đổi, doanh nghiệp cập nhật quy tắc bằng một phiên bản mới."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "gate-checklist",
+          "kind": "matrix",
+          "title": "Ví dụ danh mục điều kiện cho một tòa căn hộ",
+          "caption": "Ví dụ tham khảo, không phải danh mục pháp lý đầy đủ; danh mục thực tế do pháp chế xác định theo dự án và quy định hiện hành.",
+          "alt": "Bảng ví dụ năm loại hồ sơ cho một tòa căn hộ hình thành trong tương lai với trạng thái đã có, đã xác minh và phạm vi áp dụng.",
+          "corner": "Hồ sơ",
+          "columns": [
+            "Phạm vi",
+            "Trạng thái ví dụ"
+          ],
+          "rows": [
+            {
+              "label": "Giấy tờ quyền sử dụng đất",
+              "cells": [
+                "Dự án",
+                "Đã xác minh"
+              ]
+            },
+            {
+              "label": "Quy hoạch chi tiết",
+              "cells": [
+                "Dự án",
+                "Đã xác minh"
+              ]
+            },
+            {
+              "label": "Giấy phép xây dựng",
+              "cells": [
+                "Tòa nhà",
+                "Đã xác minh"
+              ]
+            },
+            {
+              "label": "Nghiệm thu phần móng",
+              "cells": [
+                "Tòa nhà",
+                "Chờ xác minh"
+              ]
+            },
+            {
+              "label": "Thông báo đủ điều kiện bán",
+              "cells": [
+                "Tòa nhà",
+                "Chưa có"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Xác minh bốn mắt cho văn bản pháp lý"
+      },
+      {
+        "type": "p",
+        "text": "Có văn bản thôi chưa đủ. Văn bản phải đúng loại, đúng dự án, đúng phạm vi, còn hiệu lực và tệp đính kèm khớp với thông tin nhập. Nguyên tắc bốn mắt yêu cầu người tải văn bản lên và người xác minh là hai người khác nhau. Khi thông tin văn bản bị sửa sau khi xác minh, trạng thái xác minh nên bị hủy để kiểm tra lại. Văn bản có ngày hết hiệu lực cần được theo dõi để cảnh báo trước. Ngoài ra, nên chuẩn hóa danh mục loại giấy tờ pháp lý dùng chung cho toàn doanh nghiệp: mỗi loại có mã, tên, phạm vi áp dụng và trường bắt buộc như số văn bản, ngày cấp, cơ quan cấp. Danh mục thống nhất giúp quy tắc cổng bán hàng tham chiếu chính xác, thay vì so khớp theo tên tệp do từng người đặt."
+      },
+      {
+        "type": "h2",
+        "text": "Đóng cổng khi điều kiện không còn"
+      },
+      {
+        "type": "p",
+        "text": "Cổng bán hàng không chỉ mở một lần. Khi một văn bản bị thu hồi, hết hiệu lực hoặc phát hiện sai sót, doanh nghiệp cần đóng cổng để ngừng giữ chỗ và đặt cọc mới trong phạm vi bị ảnh hưởng. Quyết định đóng cổng cũng cần đi qua quy trình phê duyệt và được ghi lại. Các giao dịch đang có không tự động bị hủy, nhưng doanh nghiệp cần đánh giá từng trường hợp với pháp chế."
+      },
+      {
+        "type": "h2",
+        "text": "Cổng bán hàng trong ngày mở bán"
+      },
+      {
+        "type": "p",
+        "text": "Trong thực tế, cổng bán hàng giúp tránh tình huống phổ biến: đại lý đã nhận giỏ hàng và bắt đầu nhận giữ chỗ trước khi có văn bản thông báo đủ điều kiện. Khi cổng gắn chặt với trạng thái sản phẩm, đại lý không thể giữ chỗ căn chưa mở bán, dù đã có giỏ hàng. Điều này cũng bảo vệ đại lý khỏi rủi ro nhận tiền của khách cho sản phẩm chưa đủ điều kiện."
+      },
+      {
+        "type": "p",
+        "text": "Nên lưu ý rằng cổng bán hàng chỉ là một điều kiện cần. Sản phẩm còn phải có giá trong bảng giá đã duyệt, chính sách bán hàng và phương thức thanh toán đã được phê duyệt. Tất cả các điều kiện này cùng thỏa thì sản phẩm mới chuyển từ sẵn sàng mở bán sang đang mở bán."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore triển khai cổng bán hàng như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore có phân hệ pháp lý và cổng bán hàng: văn bản pháp lý được tải lên với số, ngày, cơ quan cấp và tệp, xác minh bởi người thứ hai; danh mục loại giấy tờ pháp lý do doanh nghiệp quản lý. Danh mục hồ sơ bắt buộc của cổng sinh ra từ quy tắc nghiệp vụ đã duyệt, không cài sẵn. Quyết định mở hoặc đóng cổng đi qua quy trình phê duyệt. Sản phẩm chỉ chuyển từ sẵn sàng mở bán sang đang mở bán khi có giá trong bảng giá đã duyệt và cổng đã mở; giữ chỗ và đặt cọc kiểm tra cổng ở mức tương ứng. Tác tử AI pháp lý chỉ đọc và thuật lại tình trạng do người ghi nhận, không đưa ra kết luận pháp lý."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Cổng bán hàng có thay thế ý kiến của pháp chế không?",
+        "a": "Không. Cổng bán hàng là cơ chế buộc tuân thủ danh mục do pháp chế xác định; việc đánh giá điều kiện pháp lý vẫn là trách nhiệm của bộ phận pháp chế và người có thẩm quyền."
+      },
+      {
+        "q": "Có thể mở cổng cho từng tòa thay vì cả dự án không?",
+        "a": "Có, và nên làm vậy với dự án nhiều tòa, vì điều kiện như nghiệm thu phần móng hay thông báo đủ điều kiện bán thường được cấp theo từng tòa hoặc từng phần dự án."
+      },
+      {
+        "q": "Đóng cổng có làm hủy các giao dịch đã có không?",
+        "a": "Không tự động. Đóng cổng ngừng giao dịch mới trong phạm vi; giao dịch đang có cần được đánh giá từng trường hợp với pháp chế."
+      }
+    ]
+  },
+  "en": {
+    "slug": "sales-gate-legal-readiness-before-launch",
+    "title": "Sales Gate: Controlling Legal Readiness Before Launch",
+    "description": "A sales gate opens sales only when legal documents meet the 2023 Real Estate Business Law: a condition checklist, four-eyes checks and approved gate decisions.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Every developer feels pressure to launch early. Cash is needed, agencies are ready, buyers are waiting. But putting units on sale before the legal conditions are met is one of the industry's biggest risks: transactions may be invalidated, the company may be fined and its reputation damaged for years. The risk rarely comes from intent; it comes from the lack of a clear control. Sales does not know exactly which documents are missing, and legal does not know the units have already been released."
+      },
+      {
+        "type": "p",
+        "text": "A \"sales gate\" turns legal conditions into a mandatory control point in the system. This article explains how a sales gate works and how to design its checklist."
+      },
+      {
+        "type": "h2",
+        "text": "What is a sales gate?"
+      },
+      {
+        "type": "p",
+        "text": "A sales gate is a control point attached to a project or part of a project such as a subdivision or tower. While the gate is closed, units cannot become available, cannot be held and cannot take deposits. The gate opens only when every document on the checklist exists and has been verified, and the decision to open it is approved by someone with authority."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sales-gate-flow",
+          "kind": "flow",
+          "title": "Opening the sales gate",
+          "caption": "The gate opens only once every required document has been verified by a second person and the opening decision is approved; only then do units become available.",
+          "alt": "Six-step flow: define the required document list, upload legal documents, second-person verification, check the list is complete, approve the gate decision, release units for sale.",
+          "steps": [
+            {
+              "label": "Required documents",
+              "detail": "From an approved rule"
+            },
+            {
+              "label": "Upload documents",
+              "detail": "Number, date, issuer, file"
+            },
+            {
+              "label": "Four-eyes check",
+              "detail": "Not the person who uploaded"
+            },
+            {
+              "label": "Check completeness",
+              "detail": "System compares with the list"
+            },
+            {
+              "label": "Approve opening",
+              "detail": "Through the approval workflow"
+            },
+            {
+              "label": "Release units",
+              "detail": "Ready → available"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "h2",
+        "text": "What should the checklist be based on?"
+      },
+      {
+        "type": "p",
+        "text": "For off-plan housing and buildings, the 2023 Law on Real Estate Business requires the developer to hold certain documents before selling. They include documents on land use rights; the investment policy approval or equivalent project decision; the approved detailed plan; a construction permit where required; acceptance of the completed foundation for apartment and mixed-use buildings; and a notice from the provincial housing authority that the housing is eligible for sale or lease-purchase. There is also the requirement for a bank guarantee of the developer's financial obligations to buyers of off-plan housing."
+      },
+      {
+        "type": "p",
+        "text": "The detailed list depends on the project type, product type and locality. The checklist should therefore not be hard-coded in software; it should be a rule the business declares with its legal basis, prepared by legal, approved by a second person and given an effective date. When the law changes, the business publishes a new version of the rule."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "gate-checklist",
+          "kind": "matrix",
+          "title": "Example checklist for an apartment tower",
+          "caption": "Reference example, not a complete legal list; the actual checklist is set by your legal team for each project under current regulations.",
+          "alt": "Example table of five document types for an off-plan apartment tower with scope and example status: verified, awaiting verification or missing.",
+          "corner": "Document",
+          "columns": [
+            "Scope",
+            "Example status"
+          ],
+          "rows": [
+            {
+              "label": "Land use rights documents",
+              "cells": [
+                "Project",
+                "Verified"
+              ]
+            },
+            {
+              "label": "Detailed plan",
+              "cells": [
+                "Project",
+                "Verified"
+              ]
+            },
+            {
+              "label": "Construction permit",
+              "cells": [
+                "Tower",
+                "Verified"
+              ]
+            },
+            {
+              "label": "Foundation acceptance",
+              "cells": [
+                "Tower",
+                "Awaiting check"
+              ]
+            },
+            {
+              "label": "Eligibility notice",
+              "cells": [
+                "Tower",
+                "Missing"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Four-eyes verification of legal documents"
+      },
+      {
+        "type": "p",
+        "text": "Having a document is not enough. It must be the right type, for the right project and scope, still valid, and the attached file must match the data entered. The four-eyes principle requires the uploader and the verifier to be different people. If document details are edited after verification, the verification should be reset for a fresh check. Documents with expiry dates should be tracked so warnings arrive in time."
+      },
+      {
+        "type": "h2",
+        "text": "Closing the gate when conditions lapse"
+      },
+      {
+        "type": "p",
+        "text": "A gate does not open once and forever. When a document is revoked, expires or turns out to be wrong, the business should close the gate to stop new holds and deposits in the affected scope. Closing also goes through approval and is recorded. Existing transactions are not cancelled automatically; each case should be assessed with legal counsel."
+      },
+      {
+        "type": "h2",
+        "text": "The sales gate on launch day"
+      },
+      {
+        "type": "p",
+        "text": "In practice, a gate prevents a common situation: agencies receive their allocation and start taking holds before the eligibility notice exists. When the gate is tied to unit status, an agency cannot hold a unit that has not been released, even if it is in its allocation. This also protects agencies from taking buyers' money for units that are not yet eligible."
+      },
+      {
+        "type": "p",
+        "text": "Remember that the gate is a necessary but not sufficient condition. Units also need a price in an approved price list, and approved sales policies and payment methods. Only when all of these are met does a unit move from ready for sale to available."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore implements the sales gate"
+      },
+      {
+        "type": "p",
+        "text": "LandCore has a legal and sales gate module: legal documents are uploaded with number, date, issuing authority and file, and verified by a second person; the list of legal document types is managed by the business. The gate's required document list is generated from an approved business rule, never preset. Decisions to open or close the gate go through the approval workflow. Units move from ready for sale to available only with a price in an approved price list and an open gate, and holds and deposits check the gate at the corresponding level. The legal AI agent only reads and reports the status recorded by people; it does not reach legal conclusions."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does a sales gate replace legal advice?",
+        "a": "No. The gate enforces the checklist your legal team defines; assessing legal conditions remains the responsibility of legal and authorised decision-makers."
+      },
+      {
+        "q": "Can we open the gate per tower rather than for the whole project?",
+        "a": "Yes, and multi-tower projects should, because conditions such as foundation acceptance or the eligibility notice are often issued per tower or project part."
+      },
+      {
+        "q": "Does closing the gate cancel existing deals?",
+        "a": "Not automatically. Closing stops new transactions in the scope; existing ones should be assessed case by case with legal counsel."
+      }
+    ]
+  }
+}

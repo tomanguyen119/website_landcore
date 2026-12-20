@@ -4,8 +4,8 @@ import type { ShotId } from '../content/shots';
 import { shotSrc } from '../content/shots';
 import { getArticleBody } from '../content/articles';
 import { figureImagePath } from '../components/diagrams/types';
-import { locales, matchPath, localeOfPath, pathOf, type Locale, type PageDef, type SolutionKey, type IndustryKey, type ArticleKey, type AgentCode } from '../i18n/routes';
-import { agentCard } from '../content/agentCard';
+import { locales, matchPath, pageById, localeOfPath, type Locale, type PageDef, type FeatureKey, type SolutionKey, type IndustryKey, type ArticleKey, type AgentCode, type TopicKey } from '../i18n/routes';
+import { agentCard, realCode } from '../content/agentCard';
 
 export interface Crumb { name: string; path: string }
 export interface HeadData {
@@ -18,83 +18,95 @@ const abs = (p: string) => site.url + (p === '/' ? '/' : p);
 /** Page names for breadcrumbs, in the page's language. */
 function nameOf(page: PageDef, locale: Locale): string {
   const c = content(locale);
+  const n = c.ui.nav;
   switch (page.kind) {
     case 'home': return c.ui.breadcrumbHome;
-    case 'solutions': return c.ui.nav.solutions;
-    case 'solution': return c.solutions[page.param as SolutionKey].name;
-    case 'industries': return c.ui.nav.industries;
-    case 'industry': return c.industries[page.param as IndustryKey].name;
-    case 'platform': return c.ui.nav.platform;
-    case 'about': return c.ui.nav.about;
-    case 'consultation': return c.ui.cta.consult;
-    case 'demo': return c.ui.cta.demo;
-    case 'thanks': return c.pages.thanks.metaTitle;
-    case 'insights': return c.ui.nav.insights;
-    case 'article': return c.articles[page.param as ArticleKey].title;
-    case 'privacy': return c.ui.footer.privacy;
-    case 'pricing': return c.ui.nav.pricing;
-    case 'quote': return c.pricing.quote.eyebrow;
-    case 'compare': return c.ui.compareNav;
-    case 'resources': return c.ui.resourcesNav;
+    case 'platform': return n.platform;
     case 'security': return c.security.eyebrow;
     case 'architecture': return c.architecture.eyebrow;
-    case 'agents': return c.agents.eyebrow;
+    case 'features': return n.features;
+    case 'feature': return c.features[page.param as FeatureKey].name;
+    case 'solutions': return n.solutions;
+    case 'solution': return c.solutions[page.param as SolutionKey].name;
+    case 'industries': return n.industries;
+    case 'industry': return c.industries[page.param as IndustryKey].name;
+    case 'ai': return n.ai;
     case 'agent': return agentCard(c, page.param as AgentCode).name;
+    case 'pricing': return n.pricing;
+    case 'quote': return c.pricing.leadPages.quote.eyebrow;
+    case 'compare': return n.compare;
+    case 'resources': return n.resources;
+    case 'blog': return c.resources.nav.blog;
+    case 'topic': return c.resources.topics[page.param as TopicKey].name;
+    case 'article': return c.articles[page.param as ArticleKey].title;
+    case 'downloads': return c.resources.nav.downloads;
+    case 'about': return n.about;
+    case 'contact': return c.pricing.leadPages.contact.eyebrow;
+    case 'demo': return c.pricing.leadPages.demo.eyebrow;
+    case 'thanks': return c.ui.thanks.metaTitle;
+    case 'privacy': return c.legal.privacy.title;
+    case 'terms': return c.legal.terms.title;
   }
 }
 
+const parentOf: Partial<Record<PageDef['kind'], string>> = {
+  security: 'platform', architecture: 'platform', feature: 'features', solution: 'solutions', industry: 'industries', agent: 'ai',
+  quote: 'pricing', blog: 'resources', topic: 'resources', downloads: 'resources', article: 'blog',
+};
+
 export function trailFor(page: PageDef, locale: Locale): Crumb[] {
-  const t: Crumb[] = [{ name: nameOf({ id: 'home', kind: 'home', paths: { vi: '/vi', en: '/en' } }, locale), path: pathOf('home', locale) }];
-  if (page.kind === 'home') return t;
-  const parent = page.kind === 'solution' ? 'solutions' : page.kind === 'industry' ? 'industries' : page.kind === 'article' ? 'insights' : page.kind === 'quote' ? 'pricing' : page.kind === 'security' || page.kind === 'architecture' ? 'platform' : undefined;
-  if (page.kind === 'agents' || page.kind === 'agent') {
-    t.push({ name: nameOf({ id: 'solutions', kind: 'solutions', paths: { vi: '', en: '' } }, locale), path: pathOf('solutions', locale) });
-    t.push({ name: nameOf({ id: 'solution:ai', kind: 'solution', param: 'ai', paths: { vi: '', en: '' } }, locale), path: pathOf('solution:ai', locale) });
-  }
-  if (page.kind === 'agent') t.push({ name: nameOf({ id: 'ai-agents', kind: 'agents', paths: { vi: '', en: '' } }, locale), path: pathOf('ai-agents', locale) });
-  if (parent) t.push({ name: nameOf({ id: parent, kind: parent, paths: { vi: '', en: '' } } as PageDef, locale), path: pathOf(parent, locale) });
-  t.push({ name: nameOf(page, locale), path: page.paths[locale] });
-  return t;
+  const chain: PageDef[] = [];
+  for (let p: PageDef | undefined = page; p && p.kind !== 'home'; p = parentOf[p.kind] ? pageById(parentOf[p.kind]!) : undefined) chain.unshift(p);
+  return [pageById('home')!, ...chain].map(p => ({ name: nameOf(p, locale), path: p.paths[locale] }));
 }
+
+const DEFAULT_SHOT: ShotId = 'dashExecutive';
 
 function meta(page: PageDef, locale: Locale): { title: string; description: string; shot: ShotId } {
   const c = content(locale);
   const p = c.pages;
+  const d = (o: { metaTitle: string; metaDescription: string }, shot: ShotId = DEFAULT_SHOT) => ({ title: o.metaTitle, description: o.metaDescription, shot });
   switch (page.kind) {
-    case 'home': return { title: p.home.metaTitle, description: p.home.metaDescription, shot: 'dashboard' };
-    case 'solutions': return { title: p.solutionsIndex.metaTitle, description: p.solutionsIndex.metaDescription, shot: 'apps' };
-    case 'solution': { const s = c.solutions[page.param as SolutionKey]; return { title: s.metaTitle, description: s.metaDescription, shot: s.shots[0] }; }
-    case 'industries': return { title: p.industriesIndex.metaTitle, description: p.industriesIndex.metaDescription, shot: 'projects' };
-    case 'industry': { const s = c.industries[page.param as IndustryKey]; return { title: s.metaTitle, description: s.metaDescription, shot: s.shot }; }
-    case 'platform': return { title: p.platform.metaTitle, description: p.platform.metaDescription, shot: 'executive360' };
-    case 'about': return { title: p.about.metaTitle, description: p.about.metaDescription, shot: 'dashboard' };
-    case 'consultation': return { title: p.form.consultation.metaTitle, description: p.form.consultation.metaDescription, shot: 'dashboard' };
-    case 'demo': return { title: p.form.demo.metaTitle, description: p.form.demo.metaDescription, shot: 'dashboard' };
-    case 'thanks': return { title: p.thanks.metaTitle, description: p.thanks.text, shot: 'dashboard' };
-    case 'insights': return { title: p.insights.metaTitle, description: p.insights.metaDescription, shot: 'dashboard' };
+    case 'home': return d(p.home);
+    case 'platform': return d(p.platform);
+    case 'about': return d(p.about);
+    case 'security': return d(c.security);
+    case 'architecture': return d(c.architecture);
+    case 'features': return d(c.featuresIndex);
+    case 'feature': { const f = c.features[page.param as FeatureKey]; return d(f, f.shots[0]); }
+    case 'solutions': return d(p.solutionsIndex);
+    case 'solution': { const s = c.solutions[page.param as SolutionKey]; return d(s, s.shot); }
+    case 'industries': return d(p.industriesIndex);
+    case 'industry': { const s = c.industries[page.param as IndustryKey]; return d(s, s.shot); }
+    case 'ai': return d(c.agents);
+    case 'agent': { const code = page.param as AgentCode; const det = c.agents.details[realCode(code)];
+      return { title: `${agentCard(c, code).name} | AI Intelligence – LandCore`, description: det.summary, shot: det.shot }; }
+    case 'pricing': return d(c.pricing);
+    case 'quote': return d(c.pricing.leadPages.quote);
+    case 'contact': return d(c.pricing.leadPages.contact);
+    case 'demo': return d(c.pricing.leadPages.demo);
+    case 'thanks': return { title: c.ui.thanks.metaTitle, description: c.ui.thanks.text, shot: DEFAULT_SHOT };
+    case 'compare': return d(c.compare);
+    case 'resources': return d(c.resources.hub);
+    case 'blog': return d(c.resources.blog);
+    case 'topic': return d(c.resources.topics[page.param as TopicKey]);
+    case 'downloads': return d(c.resources.downloads);
     case 'article': { const a = c.articles[page.param as ArticleKey]; return { title: `${a.title} | LandCore`, description: a.description, shot: a.cover }; }
-    case 'privacy': return { title: c.legal.metaTitle, description: c.legal.metaDescription, shot: 'dashboard' };
-    case 'pricing': return { title: c.pricing.metaTitle, description: c.pricing.metaDescription, shot: 'executive360' };
-    case 'quote': return { title: c.pricing.quote.metaTitle, description: c.pricing.quote.metaDescription, shot: 'dashboard' };
-    case 'compare': return { title: c.compare.metaTitle, description: c.compare.metaDescription, shot: 'costControl' };
-    case 'resources': return { title: c.resources.metaTitle, description: c.resources.metaDescription, shot: 'dashboard' };
-    case 'security': return { title: c.security.metaTitle, description: c.security.metaDescription, shot: 'executive360' };
-    case 'architecture': return { title: c.architecture.metaTitle, description: c.architecture.metaDescription, shot: 'apps' };
-    case 'agents': return { title: c.agents.metaTitle, description: c.agents.metaDescription, shot: 'aiOs' };
-    case 'agent': { const code = page.param as AgentCode; return { title: `${agentCard(c, code).name} | ${c.agents.eyebrow} LandCore`, description: c.agents.details[code].summary, shot: 'aiOs' }; }
+    case 'privacy': return d(c.legal.privacy);
+    case 'terms': return d(c.legal.terms);
   }
 }
 
 const organization = () => ({
   '@type': 'Organization', '@id': `${site.url}/#organization`, name: site.brand, alternateName: site.fullName, url: site.url + '/',
-  logo: `${site.url}/images/branding/landcore-logo.png`,
+  logo: `${site.url}/images/brand/landcore-logo.png`,
   parentOrganization: { '@type': 'Organization', name: site.legalEntity.name, alternateName: [site.legalEntity.nameEn, site.developer], taxID: site.legalEntity.taxId,
     address: { '@type': 'PostalAddress', streetAddress: site.legalEntity.streetAddress, addressLocality: site.legalEntity.addressLocality, addressCountry: site.legalEntity.addressCountry } },
   ...(site.contact.email || site.contact.phone ? { contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', ...(site.contact.email ? { email: site.contact.email } : {}), ...(site.contact.phone ? { telephone: site.contact.phone } : {}), availableLanguage: ['vi', 'en'] }] } : {}),
 });
 
 const software = (description: string, url: string, name = site.fullName) => ({
-  '@type': 'SoftwareApplication', name, applicationCategory: 'BusinessApplication', applicationSubCategory: 'Construction ERP',
+  '@type': 'SoftwareApplication', name, applicationCategory: 'BusinessApplication', applicationSubCategory: 'Real Estate ERP',
   operatingSystem: 'Web', inLanguage: 'vi', url, description, publisher: { '@id': `${site.url}/#organization` },
 });
 
@@ -103,7 +115,7 @@ export function headFor(pathname: string): HeadData {
   if (!m) {
     const locale = localeOfPath(pathname);
     const c = content(locale);
-    return { lang: locale, title: c.ui.notFound.meta, description: c.ui.notFound.text, robots: 'noindex, follow', alternates: [], ogType: 'website', ogImage: abs(shotSrc('dashboard')), ogImageAlt: c.shots.dashboard.alt, jsonLd: [] };
+    return { lang: locale, title: c.ui.notFound.meta, description: c.ui.notFound.text, robots: 'noindex, follow', alternates: [], ogType: 'website', ogImage: abs(shotSrc(DEFAULT_SHOT)), ogImageAlt: c.shots[DEFAULT_SHOT].alt, jsonLd: [] };
   }
   const { page, locale } = m;
   const c = content(locale);
@@ -118,20 +130,23 @@ export function headFor(pathname: string): HeadData {
     jsonLd.push({ '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url + '/', name: site.brand, inLanguage: locale, publisher: { '@id': `${site.url}/#organization` } });
     jsonLd.push(software(description, canonical));
   }
-  if (page.kind === 'solution') jsonLd.push(software(description, canonical, c.solutions[page.param as SolutionKey].product));
+  if (page.kind === 'feature') jsonLd.push(software(description, canonical, c.features[page.param as FeatureKey].product));
+  if (page.kind === 'platform' || page.kind === 'features') jsonLd.push(software(description, canonical));
   if (page.kind !== 'home') {
     jsonLd.push({ '@type': 'BreadcrumbList', itemListElement: trailFor(page, locale).map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: abs(b.path) })) });
   }
-  if (page.kind === 'security' || page.kind === 'architecture' || page.kind === 'agents') {
-    const f = page.kind === 'security' ? c.security.faq : page.kind === 'agents' ? c.agents.faq : c.architecture.faq;
-    jsonLd.push({ '@type': 'FAQPage', mainEntity: f.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) });
-  }
-  if (page.kind === 'compare') {
-    jsonLd.push({ '@type': 'FAQPage', mainEntity: c.compare.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
-  }
-  if (page.kind === 'pricing') {
-    // No Offer/price markup on purpose: prices are quoted per customer, never published.
-    jsonLd.push({ '@type': 'FAQPage', mainEntity: c.pricing.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+  const faq = (f?: { q: string; a: string }[]) => { if (f?.length) jsonLd.push({ '@type': 'FAQPage', mainEntity: f.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) }); };
+  // Prices are quoted per customer and never published: no Offer markup on purpose.
+  switch (page.kind) {
+    case 'security': faq(c.security.faq); break;
+    case 'architecture': faq(c.architecture.faq); break;
+    case 'ai': faq(c.agents.faq); break;
+    case 'compare': faq(c.compare.faq); break;
+    case 'pricing': faq(c.pricing.faq); break;
+    case 'feature': faq(c.features[page.param as FeatureKey].faq); break;
+    case 'solution': faq(c.solutions[page.param as SolutionKey].faq); break;
+    case 'industry': faq(c.industries[page.param as IndustryKey].faq); break;
+    default: break;
   }
   if (page.kind === 'article') {
     const a = c.articles[page.param as ArticleKey];

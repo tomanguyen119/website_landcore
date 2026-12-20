@@ -73,15 +73,15 @@ public static class AdminEndpoints
     }
 
     /// <summary>
-    /// Priority score (0–100) from what the lead told us: request type, package, company size, legal entities, projects.
+    /// Priority score (0–100) from what the lead told us: request type, package, company size, number of projects, deployment decided.
     /// HIGH ≥ 50, MEDIUM ≥ 25, LOW otherwise. Kept in SQL so the list can be filtered and sorted by it.
     /// </summary>
     internal const string ScoreSql = """
-        (CASE l.Type WHEN 'QUOTE' THEN 20 WHEN 'DEMO' THEN 15 WHEN 'CONSULTATION' THEN 10 WHEN 'CALLBACK' THEN 10 ELSE 0 END
-         + CASE l.Package WHEN 'CORPORATE' THEN 30 WHEN 'ENTERPRISE' THEN 25 WHEN 'PROFESSIONAL' THEN 15 WHEN 'STANDARD' THEN 10 ELSE 0 END
+        (CASE l.Type WHEN 'QUOTE' THEN 20 WHEN 'DEMO' THEN 15 WHEN 'CONTACT' THEN 10 WHEN 'CALLBACK' THEN 10 ELSE 0 END
+         + CASE l.Package WHEN 'ON_PREMISE' THEN 30 WHEN 'ENTERPRISE' THEN 30 WHEN 'PROFESSIONAL' THEN 20 WHEN 'BUSINESS' THEN 12 WHEN 'STARTER' THEN 6 ELSE 0 END
          + CASE l.CompanySize WHEN '1000+' THEN 25 WHEN '501-1000' THEN 20 WHEN '201-500' THEN 15 WHEN '51-200' THEN 8 ELSE 0 END
-         + CASE l.LegalEntities WHEN '10+' THEN 15 WHEN '4-10' THEN 15 WHEN '2-3' THEN 8 ELSE 0 END
-         + CASE l.ActiveProjects WHEN '50+' THEN 15 WHEN '21-50' THEN 12 WHEN '6-20' THEN 6 ELSE 0 END)
+         + CASE l.ProjectCount WHEN '20+' THEN 15 WHEN '11-20' THEN 12 WHEN '6-10' THEN 8 WHEN '3-5' THEN 4 ELSE 0 END
+         + CASE WHEN l.DeploymentMode IN ('CLOUD','ON_PREMISE','HYBRID') THEN 10 ELSE 0 END)
         """;
     private const string OverdueSql = "(CASE WHEN l.Status = 'NEW' AND l.CreatedAt < DATEADD(HOUR, -24, SYSUTCDATETIME()) THEN 1 ELSE 0 END)";
     private static readonly string[] Priorities = ["HIGH", "MEDIUM", "LOW"];
@@ -134,14 +134,14 @@ public static class AdminEndpoints
         await using var c = await db.OpenAsync();
         var rows = await c.QueryAsync($"""
             SELECT TOP (5000) l.Code, l.CreatedAt, l.Type, l.Status, {ScoreSql} AS Score, l.FullName, l.CompanyName, l.JobTitle, l.Phone, l.Email, l.Industry,
-                   l.CompanySize, l.ActiveProjects, l.LegalEntities, l.Package, l.Modules, l.Resource, l.LeadSource, l.Locale, l.SourcePage,
+                   l.CompanySize, l.ProjectCount, l.DeploymentMode, l.Package, l.Modules, l.Resource, l.LeadSource, l.Locale, l.SourcePage,
                    l.UtmSource, l.UtmMedium, l.UtmCampaign, u.DisplayName AS AssignedTo
             FROM web.Lead l LEFT JOIN web.AdminUser u ON u.Id = l.AssignedToId {FilterWhere}
             ORDER BY l.CreatedAt DESC, l.Id DESC
             """, new { f.Status, f.Like, f.Type, f.Package, f.Priority, f.Overdue });
         var sb = new System.Text.StringBuilder();
         string[] cols = ["Code", "CreatedAt", "Type", "Status", "Score", "FullName", "CompanyName", "JobTitle", "Phone", "Email", "Industry", "CompanySize",
-            "ActiveProjects", "LegalEntities", "Package", "Modules", "Resource", "LeadSource", "Locale", "SourcePage", "UtmSource", "UtmMedium", "UtmCampaign", "AssignedTo"];
+            "ProjectCount", "DeploymentMode", "Package", "Modules", "Resource", "LeadSource", "Locale", "SourcePage", "UtmSource", "UtmMedium", "UtmCampaign", "AssignedTo"];
         sb.AppendLine(string.Join(",", cols));
         var n = 0;
         foreach (IDictionary<string, object?> r in rows)
@@ -167,10 +167,10 @@ public static class AdminEndpoints
         await using var c = await db.OpenAsync();
         var lead = await c.QuerySingleOrDefaultAsync($"""
             SELECT l.Id AS id, l.Code AS code, l.Type AS type, l.Status AS status, l.FullName AS fullName, l.CompanyName AS companyName, l.JobTitle AS jobTitle,
-                   l.Phone AS phone, l.Email AS email, l.Industry AS industry, l.CompanySize AS companySize, l.ActiveProjects AS activeProjects, l.Modules AS modules,
-                   l.Package AS package, l.LegalEntities AS legalEntities, l.LeadSource AS leadSource, l.Resource AS resource,
+                   l.Phone AS phone, l.Email AS email, l.Industry AS industry, l.CompanySize AS companySize, l.ProjectCount AS projectCount, l.Modules AS modules,
+                   l.DeploymentMode AS deploymentMode, l.Package AS package, l.LeadSource AS leadSource, l.Resource AS resource,
                    {ScoreSql} AS score,
-                   l.Requirements AS requirements, l.ContactTime AS contactTime, l.PreferredDate AS preferredDate, l.Locale AS locale, l.SourcePage AS sourcePage,
+                   l.Requirements AS requirements, l.PreferredDate AS preferredDate, l.Locale AS locale, l.SourcePage AS sourcePage,
                    l.LandingPage AS landingPage, l.Referrer AS referrer, l.UtmSource AS utmSource, l.UtmMedium AS utmMedium, l.UtmCampaign AS utmCampaign,
                    l.UtmTerm AS utmTerm, l.UtmContent AS utmContent, l.ConsentVersion AS consentVersion, l.ConsentAt AS consentAt, l.CreatedAt AS createdAt,
                    l.UpdatedAt AS updatedAt, l.AssignedToId AS assignedToId, u.DisplayName AS assignedToName

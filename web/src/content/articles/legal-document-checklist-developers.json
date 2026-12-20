@@ -1,0 +1,438 @@
+{
+  "key": "legal-document-checklist-developers",
+  "published": "2026-09-23",
+  "topic": "real-estate-management",
+  "cover": "legalDocuments",
+  "modules": [
+    "legal",
+    "documents",
+    "projects"
+  ],
+  "related": [
+    "sales-gate-legal-readiness",
+    "land-bank-legal-tracking",
+    "document-management-real-estate"
+  ],
+  "vi": {
+    "slug": "danh-muc-ho-so-phap-ly-du-an-chu-dau-tu",
+    "title": "Danh mục hồ sơ pháp lý dự án cho chủ đầu tư bất động sản",
+    "description": "Cách xây dựng và quản lý danh mục hồ sơ pháp lý dự án bất động sản: nhóm hồ sơ theo giai đoạn, xác minh bốn mắt, theo dõi hiệu lực và lưu trữ có phiên bản.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Hồ sơ pháp lý là nền móng vô hình của mọi dự án bất động sản. Một dự án có thể có thiết kế đẹp, vị trí tốt, giá cạnh tranh, nhưng nếu thiếu một văn bản trong chuỗi pháp lý thì không thể mở bán, không thể ký hợp đồng hoặc không thể làm giấy chứng nhận cho khách. Thế nhưng ở nhiều doanh nghiệp, hồ sơ pháp lý vẫn nằm trong tủ của phòng pháp chế, bản scan nằm rải rác trong thư mục chung với tên tệp mỗi người đặt một kiểu, và câu hỏi “dự án này còn thiếu gì?” chỉ một hai người trả lời được."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này đề xuất cách xây dựng danh mục hồ sơ pháp lý dự án như một dữ liệu có cấu trúc, được xác minh và theo dõi liên tục, thay vì một danh sách trong đầu chuyên viên pháp chế."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao cần danh mục có cấu trúc?"
+      },
+      {
+        "type": "p",
+        "text": "Danh mục có cấu trúc giúp trả lời ba câu hỏi mà ban lãnh đạo, phòng kinh doanh và ngân hàng tài trợ đều hỏi: dự án đã có những gì, còn thiếu những gì, và văn bản nào sắp hết hiệu lực. Nó cũng là đầu vào cho cổng bán hàng, cho hồ sơ vay vốn, cho kiểm toán và cho việc chuẩn bị cấp giấy chứng nhận cho người mua."
+      },
+      {
+        "type": "p",
+        "text": "Khi nhân sự pháp chế thay đổi, danh mục có cấu trúc giữ lại tri thức của doanh nghiệp. Người mới không phải đoán xem bản scan nào là bản cuối cùng hay văn bản nào thay thế văn bản nào."
+      },
+      {
+        "type": "h2",
+        "text": "Nhóm hồ sơ theo giai đoạn dự án"
+      },
+      {
+        "type": "p",
+        "text": "Danh mục cụ thể phụ thuộc loại dự án và địa phương, nhưng có thể nhóm theo giai đoạn để dễ quản lý. Bảng dưới đây là khung tham khảo, không phải danh mục pháp lý đầy đủ."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "legal-groups",
+          "kind": "tree",
+          "title": "Khung nhóm hồ sơ pháp lý theo giai đoạn dự án",
+          "caption": "Khung tham khảo để tổ chức hồ sơ; danh mục cụ thể do pháp chế xác định theo loại dự án, địa phương và quy định hiện hành.",
+          "alt": "Sơ đồ cây bốn nhóm hồ sơ pháp lý: đất đai và đầu tư, quy hoạch và xây dựng, điều kiện kinh doanh, bàn giao và cấp giấy chứng nhận.",
+          "root": "Hồ sơ pháp lý dự án",
+          "children": [
+            {
+              "label": "Đất đai, đầu tư",
+              "children": [
+                "Chủ trương đầu tư",
+                "Giao đất, cho thuê đất",
+                "Nghĩa vụ tài chính đất",
+                "Giấy chứng nhận"
+              ]
+            },
+            {
+              "label": "Quy hoạch, xây dựng",
+              "children": [
+                "Quy hoạch chi tiết",
+                "Thiết kế được thẩm định",
+                "Giấy phép xây dựng",
+                "Hồ sơ môi trường, PCCC"
+              ]
+            },
+            {
+              "label": "Điều kiện kinh doanh",
+              "children": [
+                "Nghiệm thu phần móng",
+                "Bảo lãnh ngân hàng",
+                "Thông báo đủ điều kiện bán"
+              ]
+            },
+            {
+              "label": "Bàn giao, cấp sổ",
+              "children": [
+                "Nghiệm thu hoàn thành",
+                "Hồ sơ cấp sổ người mua"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Đất đai và đầu tư"
+      },
+      {
+        "type": "p",
+        "text": "Gồm các văn bản về chủ trương đầu tư, quyết định giao đất hoặc cho thuê đất theo Luật Đất đai 2024, chứng từ hoàn thành nghĩa vụ tài chính về đất, và giấy chứng nhận quyền sử dụng đất của dự án. Đây là nhóm quyết định tư cách pháp lý của chủ đầu tư với khu đất."
+      },
+      {
+        "type": "h3",
+        "text": "Quy hoạch và xây dựng"
+      },
+      {
+        "type": "p",
+        "text": "Quy hoạch chi tiết được phê duyệt, thiết kế được thẩm định, giấy phép xây dựng nếu thuộc diện phải cấp, cùng các hồ sơ chuyên ngành như môi trường, phòng cháy chữa cháy theo yêu cầu của từng loại công trình."
+      },
+      {
+        "type": "h3",
+        "text": "Điều kiện kinh doanh"
+      },
+      {
+        "type": "p",
+        "text": "Với nhà ở hình thành trong tương lai, Luật Kinh doanh bất động sản 2023 yêu cầu thêm các điều kiện như nghiệm thu phần móng đối với nhà chung cư, bảo lãnh ngân hàng cho nghĩa vụ tài chính của chủ đầu tư đối với người mua, và văn bản của cơ quan quản lý nhà ở cấp tỉnh thông báo đủ điều kiện bán, cho thuê mua."
+      },
+      {
+        "type": "h3",
+        "text": "Bàn giao và cấp giấy chứng nhận"
+      },
+      {
+        "type": "p",
+        "text": "Biên bản nghiệm thu hoàn thành công trình đưa vào sử dụng và hồ sơ đề nghị cấp giấy chứng nhận cho người mua là nhóm hồ sơ của giai đoạn cuối, ảnh hưởng trực tiếp tới đợt thu cuối cùng và quan hệ với khách hàng."
+      },
+      {
+        "type": "h2",
+        "text": "Mỗi văn bản cần những thông tin gì?"
+      },
+      {
+        "type": "p",
+        "text": "Một văn bản pháp lý trên hệ thống không chỉ là tệp đính kèm. Để tra cứu và kiểm soát, mỗi văn bản nên có:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Loại văn bản theo danh mục thống nhất của doanh nghiệp.",
+          "Số văn bản, ngày ban hành, cơ quan ban hành.",
+          "Phạm vi áp dụng: cả dự án, một phân khu hay một tòa.",
+          "Ngày hiệu lực và ngày hết hiệu lực nếu có.",
+          "Văn bản thay thế hoặc điều chỉnh văn bản nào.",
+          "Tệp đính kèm có phiên bản, kèm mức độ mật.",
+          "Trạng thái xác minh, người tải lên và người xác minh."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Xác minh bốn mắt và theo dõi hiệu lực"
+      },
+      {
+        "type": "p",
+        "text": "Lỗi nhập liệu ở hồ sơ pháp lý có hậu quả lớn: sai số giấy phép, nhầm phạm vi tòa nhà, gắn nhầm tệp của dự án khác. Nguyên tắc bốn mắt yêu cầu người thứ hai, khác người tải lên, đối chiếu thông tin với bản gốc trước khi văn bản được coi là hợp lệ. Nếu ai đó sửa thông tin sau khi xác minh, trạng thái xác minh phải được đặt lại."
+      },
+      {
+        "type": "p",
+        "text": "Với văn bản có thời hạn, như một số loại giấy phép hay bảo lãnh, hệ thống nên cảnh báo trước khi hết hạn để kịp gia hạn. Một văn bản hết hiệu lực trong danh mục điều kiện mở bán đồng nghĩa với việc cần xem xét đóng cổng bán hàng cho phạm vi đó."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "doc-verification",
+          "kind": "flow",
+          "title": "Vòng đời một văn bản pháp lý trên hệ thống",
+          "caption": "Văn bản chỉ được dùng làm căn cứ sau khi người thứ hai xác minh; sửa dữ liệu buộc xác minh lại, và hệ thống theo dõi hiệu lực.",
+          "alt": "Lưu đồ năm bước: tải văn bản và nhập thông tin, người thứ hai xác minh, dùng làm căn cứ cho cổng bán hàng, cảnh báo trước khi hết hiệu lực, thay thế bằng văn bản mới.",
+          "steps": [
+            {
+              "label": "Tải lên, nhập thông tin",
+              "detail": "Loại, số, ngày, cơ quan, phạm vi"
+            },
+            {
+              "label": "Xác minh bốn mắt",
+              "detail": "Người khác đối chiếu bản gốc"
+            },
+            {
+              "label": "Dùng làm căn cứ",
+              "detail": "Cổng bán hàng, hồ sơ vay"
+            },
+            {
+              "label": "Theo dõi hiệu lực",
+              "detail": "Cảnh báo trước khi hết hạn"
+            },
+            {
+              "label": "Thay thế",
+              "detail": "Văn bản mới, giữ lịch sử"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Lưu trữ và chia sẻ an toàn"
+      },
+      {
+        "type": "p",
+        "text": "Hồ sơ pháp lý thường phải gửi cho ngân hàng, đơn vị tư vấn, kiểm toán. Gửi tệp qua email làm mất kiểm soát. Cách an toàn hơn là chia sẻ bằng liên kết có thời hạn, giới hạn số lượt tải và có thể thu hồi, kèm nhật ký truy cập. Tài liệu được phân loại mật không nên được chia sẻ ra ngoài theo cách này. Tệp tải lên cần được quét virus trước khi lưu, và mỗi lần cập nhật tạo phiên bản mới thay vì ghi đè."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore quản lý hồ sơ pháp lý như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, văn bản pháp lý được ghi nhận theo dự án với loại văn bản lấy từ danh mục do doanh nghiệp quản lý (thêm, sửa, ngừng dùng), có số, ngày, cơ quan và tệp đính kèm, và được người thứ hai xác minh. Danh mục hồ sơ bắt buộc để mở bán là quy tắc nghiệp vụ đã duyệt, làm căn cứ cho cổng bán hàng. Thư viện tài liệu lưu tệp có phiên bản chỉ ghi thêm, mức mật, kiểm tra loại tệp theo nội dung, quét virus khi được cấu hình, tải xuống qua liên kết ký có hạn, và chia sẻ ra ngoài bằng liên kết có thời hạn, giới hạn lượt tải, có thể thu hồi. Thửa đất có xác minh pháp lý riêng với giấy chứng nhận đính kèm."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Danh mục hồ sơ pháp lý có giống nhau cho mọi dự án không?",
+        "a": "Không. Danh mục phụ thuộc loại dự án, loại sản phẩm và địa phương. Doanh nghiệp nên có khung chung và để pháp chế điều chỉnh cho từng dự án."
+      },
+      {
+        "q": "Ai nên xác minh văn bản pháp lý?",
+        "a": "Một người khác người tải lên, có chuyên môn đối chiếu với bản gốc, thường là chuyên viên pháp chế cấp cao hoặc trưởng bộ phận pháp chế."
+      },
+      {
+        "q": "Có nên gửi hồ sơ pháp lý cho ngân hàng qua email?",
+        "a": "Nên dùng liên kết chia sẻ có thời hạn, giới hạn lượt tải và nhật ký truy cập để giữ kiểm soát, và không chia sẻ ra ngoài các tài liệu được phân loại mật."
+      }
+    ]
+  },
+  "en": {
+    "slug": "project-legal-document-checklist-developers",
+    "title": "Project Legal Document Checklist for Real Estate Developers",
+    "description": "How to build and manage a project legal document checklist: documents grouped by stage, four-eyes verification, validity tracking and versioned storage.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Legal documents are the invisible foundation of every real estate project. A project may have great design, a strong location and competitive prices, but one missing document in the legal chain means it cannot be launched, contracts cannot be signed or buyers cannot receive their certificates. Yet in many companies the originals sit in the legal team's cabinet, scans are scattered across shared folders with inconsistent file names, and only one or two people can answer \"what is this project still missing?\""
+      },
+      {
+        "type": "p",
+        "text": "This article proposes treating the project legal checklist as structured data that is verified and monitored continuously, rather than a list in a legal officer's head."
+      },
+      {
+        "type": "h2",
+        "text": "Why a structured checklist?"
+      },
+      {
+        "type": "p",
+        "text": "A structured checklist answers three questions that management, sales and lending banks all ask: what does the project have, what is missing, and what is about to expire? It also feeds the sales gate, loan applications, audits and the preparation of buyers' certificates."
+      },
+      {
+        "type": "p",
+        "text": "When legal staff change, a structured checklist keeps the company's knowledge. Newcomers do not have to guess which scan is the final version or which document replaced which."
+      },
+      {
+        "type": "h2",
+        "text": "Group documents by project stage"
+      },
+      {
+        "type": "p",
+        "text": "The exact list depends on project type and locality, but grouping by stage makes it manageable. The diagram below is a reference frame, not a complete legal list."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "legal-groups",
+          "kind": "tree",
+          "title": "Legal document groups by project stage",
+          "caption": "A reference frame for organising documents; the specific list is set by your legal team per project type, locality and current regulations.",
+          "alt": "Tree diagram of four legal document groups: land and investment, planning and construction, sale eligibility, handover and certificates.",
+          "root": "Project legal documents",
+          "children": [
+            {
+              "label": "Land, investment",
+              "children": [
+                "Investment policy",
+                "Land allocation or lease",
+                "Land financial duties",
+                "Land use certificate"
+              ]
+            },
+            {
+              "label": "Planning, construction",
+              "children": [
+                "Detailed plan",
+                "Appraised design",
+                "Construction permit",
+                "Environment, fire safety"
+              ]
+            },
+            {
+              "label": "Sale eligibility",
+              "children": [
+                "Foundation acceptance",
+                "Bank guarantee",
+                "Eligibility notice"
+              ]
+            },
+            {
+              "label": "Handover, certificates",
+              "children": [
+                "Completion acceptance",
+                "Buyer certificate files"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Land and investment"
+      },
+      {
+        "type": "p",
+        "text": "Investment policy decisions, land allocation or lease decisions under the 2024 Land Law, evidence that land-related financial obligations have been paid, and the project's land use rights certificate. This group establishes the developer's legal standing on the site."
+      },
+      {
+        "type": "h3",
+        "text": "Planning and construction"
+      },
+      {
+        "type": "p",
+        "text": "The approved detailed plan, appraised design, a construction permit where required, and specialised files such as environmental and fire safety approvals depending on the type of building."
+      },
+      {
+        "type": "h3",
+        "text": "Sale eligibility"
+      },
+      {
+        "type": "p",
+        "text": "For off-plan housing, the 2023 Law on Real Estate Business adds conditions such as foundation acceptance for apartment buildings, a bank guarantee of the developer's financial obligations to buyers, and a notice from the provincial housing authority confirming eligibility for sale or lease-purchase."
+      },
+      {
+        "type": "h3",
+        "text": "Handover and certificates"
+      },
+      {
+        "type": "p",
+        "text": "Completion acceptance for putting the building into use and the dossier for issuing buyers' certificates belong to the final stage, which directly affects the last installment and the customer relationship."
+      },
+      {
+        "type": "h2",
+        "text": "What information does each document need?"
+      },
+      {
+        "type": "p",
+        "text": "In the system, a legal document is more than an attachment. To search and control it, each document should have:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A type from the company's standard list.",
+          "Document number, issue date and issuing authority.",
+          "Scope: the whole project, a subdivision or a tower.",
+          "Effective date and expiry date if any.",
+          "Which document it replaces or amends.",
+          "Versioned attachments with a confidentiality level.",
+          "Verification status, uploader and verifier."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Four-eyes verification and validity tracking"
+      },
+      {
+        "type": "p",
+        "text": "Data entry errors in legal documents are costly: a wrong permit number, the wrong tower scope, a file from another project. The four-eyes principle requires a second person, other than the uploader, to compare the data with the original before the document counts as valid. If anyone edits the data after verification, the verification must be reset."
+      },
+      {
+        "type": "p",
+        "text": "For documents with a term, such as some permits or guarantees, the system should warn before expiry so renewal happens in time. An expired document on the launch checklist means the sales gate for that scope should be reviewed."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "doc-verification",
+          "kind": "flow",
+          "title": "The life of a legal document in the system",
+          "caption": "A document becomes a valid basis only after second-person verification; edits force re-verification and the system tracks validity.",
+          "alt": "Five-step flow: upload and enter details, second-person verification, use as basis for the sales gate, warn before expiry, replace with a new document.",
+          "steps": [
+            {
+              "label": "Upload, enter details",
+              "detail": "Type, number, date, issuer, scope"
+            },
+            {
+              "label": "Four-eyes check",
+              "detail": "Another person checks the original"
+            },
+            {
+              "label": "Use as basis",
+              "detail": "Sales gate, loan files"
+            },
+            {
+              "label": "Track validity",
+              "detail": "Warn before expiry"
+            },
+            {
+              "label": "Replace",
+              "detail": "New document, history kept"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Secure storage and sharing"
+      },
+      {
+        "type": "p",
+        "text": "Legal documents often go to banks, consultants and auditors. Emailing files loses control. A safer approach is sharing through links that expire, limit downloads and can be revoked, with an access log. Documents classified as confidential should not be shared externally this way. Uploads should be virus-scanned before storage, and each update should create a new version instead of overwriting."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore manages legal documents"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, legal documents are recorded per project with a type from a list the business manages (add, edit, retire), number, date, issuing authority and attachment, and are verified by a second person. The list of documents required to open sales is an approved business rule that drives the sales gate. The document library stores files with append-only versions, confidentiality levels, content-based file type checks, virus scanning when configured, downloads through short-lived signed links, and external sharing through links that expire, limit downloads and can be revoked. Land parcels have their own legal verification with the certificate attached."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Is the legal checklist the same for every project?",
+        "a": "No. It depends on project type, product type and locality. Keep a common frame and let your legal team adapt it for each project."
+      },
+      {
+        "q": "Who should verify legal documents?",
+        "a": "Someone other than the uploader who is qualified to check against the original, typically a senior legal officer or the head of legal."
+      },
+      {
+        "q": "Should we email legal documents to the bank?",
+        "a": "Use sharing links that expire, limit downloads and log access, so you keep control, and never share confidential documents externally this way."
+      }
+    ]
+  }
+}

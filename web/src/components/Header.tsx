@@ -1,32 +1,49 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Globe, Menu, X } from 'lucide-react';
-import { agentKeys, industryKeys, solutionKeys, alternatePath, matchPath } from '../i18n/routes';
-import { agentCard } from '../content/agentCard';
-import { agentIcons } from './agentIcons';
+import { ArrowRight, ChevronDown, Globe, LogIn, Menu, Sparkles, X } from 'lucide-react';
+import { featureKeys, industryKeys, solutionKeys, topicKeys, alternatePath, matchPath, type FeatureKey } from '../i18n/routes';
 import { useLocale } from '../i18n/context';
 import { loadContent, sectionsFor } from '../content';
 import { site } from '../config/site';
 import { track } from '../lib/analytics';
 import { Logo } from './Logo';
 import { LinkButton } from './ui';
-import { SolutionIcon } from './icons';
+import { FeatureIcon, IndustryIcon, PillarIcon, SolutionIcon, type Pillar } from './icons';
+import { featuresOf } from './cards';
+import { ParcelModules } from './motifs';
 
-type Menu = 'solutions' | 'industries' | null;
+type MenuId = 'platform' | 'solutions' | 'industries' | 'features' | 'resources';
+const PILLARS: Pillar[] = ['land', 'development', 'enterprise', 'ai'];
+
+/** Feature → pillar, used when the features bundle has no `pillar` yet (kept in sync with LANDCORE-FEATURE-INVENTORY.md). */
+const fallbackPillar: Record<FeatureKey, Pillar> = {
+  inventory: 'land', planning: 'land', legal: 'land', investment: 'land',
+  projects: 'development', pricing: 'development', crm: 'development', sales: 'development', brokers: 'development',
+  marketing: 'development', contracts: 'development', handover: 'development',
+  finance: 'enterprise', accounting: 'enterprise', operations: 'enterprise', documents: 'enterprise', portals: 'enterprise', administration: 'enterprise',
+  analytics: 'ai',
+};
 
 export function Header() {
   const { c, locale, path } = useLocale();
-  const { pathname } = useLocation();
-  const [open, setOpen] = useState<Menu>(null);
+  const { pathname, search, hash } = useLocation();
+  const [open, setOpen] = useState<MenuId | null>(null);
   const [mobile, setMobile] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const navRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  const hoverTimer = useRef<number>();
   const other = locale === 'vi' ? 'en' : 'vi';
+  const n = c.ui.nav;
+  const features = featuresOf(c);
 
   useEffect(() => { setOpen(null); setMobile(false); }, [pathname]);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setOpen(null); setMobile(false); } };
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOpen(o => { if (o) document.getElementById(`trigger-${o}`)?.focus(); return null; });
+      setMobile(false);
+    };
     const onClick = (e: MouseEvent) => { if (navRef.current && !navRef.current.contains(e.target as Node)) setOpen(null); };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -34,140 +51,256 @@ export function Header() {
     document.addEventListener('click', onClick);
     return () => { window.removeEventListener('scroll', onScroll); document.removeEventListener('keydown', onKey); document.removeEventListener('click', onClick); };
   }, []);
-  useEffect(() => { document.body.style.overflow = mobile ? 'hidden' : ''; }, [mobile]);
+  useEffect(() => { document.body.style.overflow = mobile ? 'hidden' : ''; return () => { document.body.style.overflow = ''; }; }, [mobile]);
 
-  const navLink = 'whitespace-nowrap rounded-md px-2 py-2 text-[15px] font-medium text-ink hover:text-brand';
-  const toggle = (m: Menu) => setOpen(o => (o === m ? null : m));
-  const trigger = (m: Exclude<Menu, null>, label: string) => (
-    <button type="button" aria-expanded={open === m} aria-controls={`menu-${m}`} onClick={() => toggle(m)}
-      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-md px-2 py-2 text-[15px] font-medium transition-colors hover:text-brand ${open === m ? 'text-brand' : 'text-ink'}`}>
-      {label}<ChevronDown className={`h-4 w-4 transition-transform ${open === m ? 'rotate-180' : ''}`} aria-hidden="true" />
-    </button>
-  );
-  // Warm the other language's texts for this page before the click (normally already loaded on idle).
+  const hoverOpen = (m: MenuId) => { window.clearTimeout(hoverTimer.current); hoverTimer.current = window.setTimeout(() => setOpen(m), 90); };
+  const hoverClose = () => { window.clearTimeout(hoverTimer.current); hoverTimer.current = window.setTimeout(() => setOpen(null), 160); };
+  const isActive = (prefix: string) => pathname === prefix || pathname.startsWith(prefix + '/');
+
+  // Warm the other language's texts for this page before the click. Query string and hash are kept on switch.
   const preloadOther = () => void loadContent(other, sectionsFor(matchPath(pathname)?.page.kind)).catch(() => {});
-  const langLink = (
-    <Link to={alternatePath(pathname, other)} hrefLang={other} title={c.ui.switchLabel}
-      onClick={() => track('switch_language', { to: other })}
-      onMouseEnter={preloadOther} onFocus={preloadOther} onTouchStart={preloadOther}
-      className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-2 text-sm font-semibold text-ink-muted hover:text-brand">
-      <Globe className="h-4 w-4" aria-hidden="true" />{other.toUpperCase()}<span className="sr-only" lang={other}> – {c.ui.switchTo}</span>
+  const langHref = alternatePath(pathname, other) + search + hash;
+  const langLink = (cls = '') => (
+    <Link to={langHref} hrefLang={other} lang={other} title={c.ui.switchLabel}
+      onClick={() => track('switch_language', { to: other })} onMouseEnter={preloadOther} onFocus={preloadOther} onTouchStart={preloadOther}
+      className={`inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-[13px] font-semibold text-ink-muted transition-colors hover:bg-navy-50 hover:text-navy ${cls}`}>
+      <Globe className="h-4 w-4" aria-hidden="true" />
+      <span aria-hidden="true"><span className={locale === 'vi' ? 'text-navy' : ''}>VI</span><span className="mx-1 text-line-strong">|</span><span className={locale === 'en' ? 'text-navy' : ''}>EN</span></span>
+      <span className="sr-only">{c.ui.switchTo}</span>
     </Link>
   );
 
+  const trigger = (m: MenuId, label: string, activePrefix: string) => (
+    <button type="button" id={`trigger-${m}`} aria-expanded={open === m} aria-controls={`menu-${m}`} aria-haspopup="true"
+      onClick={() => setOpen(o => (o === m ? null : m))} onMouseEnter={() => hoverOpen(m)} onMouseLeave={hoverClose}
+      onKeyDown={e => { if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(m); window.setTimeout(() => document.querySelector<HTMLElement>(`#menu-${m} a`)?.focus(), 0); } }}
+      className={`relative inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-md px-2.5 text-[14.5px] font-medium transition-colors hover:text-navy ${open === m || isActive(activePrefix) ? 'text-navy' : 'text-ink-muted'}`}>
+      {label}<ChevronDown className={`h-3.5 w-3.5 opacity-70 transition-transform duration-200 ${open === m ? 'rotate-180' : ''}`} aria-hidden="true" />
+      {isActive(activePrefix) && <span className="absolute inset-x-2.5 -bottom-[15px] h-[2px] rounded-full bg-gold" aria-hidden="true" />}
+    </button>
+  );
+  const plain = (to: string, label: string, extra?: ReactNode) => (
+    <Link to={to} aria-current={pathname === to ? 'page' : undefined}
+      className={`relative inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 text-[14.5px] font-medium transition-colors hover:text-navy ${isActive(to) ? 'text-navy' : 'text-ink-muted'}`}>
+      {extra}{label}{isActive(to) && <span className="absolute inset-x-2.5 -bottom-[15px] h-[2px] rounded-full bg-gold" aria-hidden="true" />}
+    </Link>
+  );
+
+  const panel = (m: MenuId, children: ReactNode) => open === m && (
+    <div id={`menu-${m}`} role="region" aria-labelledby={`trigger-${m}`} onMouseEnter={() => window.clearTimeout(hoverTimer.current)} onMouseLeave={hoverClose}
+      className="absolute inset-x-0 top-full animate-lc-fade-in border-t border-line bg-white shadow-lift">
+      <div className="mx-auto max-h-[calc(100vh-88px)] max-w-site overflow-y-auto px-8 py-8">{children}</div>
+    </div>
+  );
+  const colHead = (label: string, to?: string) => (
+    <p className="mb-3 flex items-center justify-between px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-soft">
+      {to ? <Link to={to} className="hover:text-navy">{label}</Link> : label}
+    </p>
+  );
+  const megaItem = (to: string, icon: ReactNode, title: string, desc?: string) => (
+    <Link to={to} className="group flex items-start gap-3 rounded-lg p-3 transition-colors hover:bg-offwhite">
+      <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-navy-50 text-navy transition-colors group-hover:bg-navy group-hover:text-gold-300">{icon}</span>
+      <span className="min-w-0">
+        <span className="block text-[14.5px] font-semibold leading-snug text-navy">{title}</span>
+        {desc && <span className="mt-0.5 line-clamp-2 block text-[13px] leading-snug text-ink-soft">{desc}</span>}
+      </span>
+    </Link>
+  );
+  const promo = (
+    <div className="on-dark relative flex h-full min-h-[240px] flex-col justify-end overflow-hidden rounded-xl bg-navy-deep p-6 text-white">
+      <ParcelModules className="pointer-events-none absolute -right-16 -top-10 w-[340px] opacity-80" />
+      <p className="relative font-sora text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-300" lang="en">Plan. Develop. Operate. With AI.</p>
+      <p className="relative mt-2 font-display text-lg font-semibold leading-snug">{n.promoTitle}</p>
+      <Link to={path('demo')} className="relative mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-300 hover:text-gold-200">{c.ui.cta.demo}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+    </div>
+  );
+
+  const featureByPillar = (p: Pillar) => featureKeys.filter(k => (features[k]?.pillar ?? fallbackPillar[k]) === p);
+
   return (
-    <header className={`sticky top-0 z-50 border-b transition-shadow ${mobile ? 'bg-white' : 'bg-white/95 backdrop-blur'} ${scrolled ? 'border-slate-200 shadow-sm' : 'border-transparent'}`}>
-      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-2 focus:z-[60] focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:shadow">{c.ui.skip}</a>
-      <div className="mx-auto flex h-[68px] max-w-site items-center justify-between gap-4 px-5 sm:px-8">
-        <Link to={path('home')} className="shrink-0 rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
-          <Logo height={42} />
-        </Link>
+    <header className={`sticky top-0 z-50 h-[72px] transition-[background-color,box-shadow,border-color] duration-300 ${mobile ? 'bg-white' : scrolled ? 'bg-white/90 shadow-[0_1px_0_rgba(11,31,59,.08),0_8px_24px_-16px_rgba(11,31,59,.25)] backdrop-blur-md' : 'bg-white'} border-b ${scrolled ? 'border-transparent' : 'border-line'}`}>
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-navy focus:px-4 focus:py-2 focus:text-white">{c.ui.skip}</a>
+      <div ref={navRef} className="relative h-full">
+        <div className="mx-auto flex h-full max-w-site items-center justify-between gap-4 px-5 sm:px-8">
+          <Link to={path('home')} aria-label={`LandCore – ${n.home}`} className={`shrink-0 origin-left rounded-md transition-transform duration-300 ${scrolled ? 'scale-[0.94]' : ''}`}>
+            <Logo size="md" />
+          </Link>
 
-        <nav ref={navRef} aria-label={c.ui.nav.main} className="relative hidden xl:block">
-          <ul className="flex items-center gap-1">
-            <li><Link to={path('home')} className={navLink}>{c.ui.nav.home}</Link></li>
-            <li><Link to={path('platform')} className={navLink}>{c.ui.nav.product}</Link></li>
-            <li>{trigger('solutions', c.ui.nav.solutions)}</li>
-            <li>{trigger('industries', c.ui.nav.industries)}</li>
-            <li>
-              <Link to={path('pricing')} onClick={() => track('click_pricing', { placement: 'header' })} aria-current={pathname === path('pricing') ? 'page' : undefined}
-                className="relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-2 text-[15px] font-semibold text-brand hover:text-brand-700">
-                <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />{c.ui.nav.pricing}
-              </Link>
-            </li>
-            <li><Link to={path('insights')} className={navLink}>{c.ui.nav.insights}</Link></li>
-            <li><Link to={path('about')} className={navLink}>{c.ui.nav.about}</Link></li>
-          </ul>
+          <nav aria-label={n.main} className="hidden xl:block">
+            <ul className="flex items-center">
+              <li className="hidden 2xl:block">{plain(path('home'), n.home)}</li>
+              <li>{trigger('platform', n.platform, path('platform'))}</li>
+              <li>{trigger('solutions', n.solutions, path('solutions'))}</li>
+              <li>{trigger('industries', n.industries, path('industries'))}</li>
+              <li>{trigger('features', n.features, path('features'))}</li>
+              <li>{plain(path('ai'), n.ai, <Sparkles className="h-3.5 w-3.5 text-teal-600" aria-hidden="true" />)}</li>
+              <li>{trigger('resources', n.resources, path('resources'))}</li>
+              <li><Link to={path('pricing')} onClick={() => track('click_pricing', { placement: 'header' })} aria-current={pathname === path('pricing') ? 'page' : undefined}
+                className={`relative inline-flex h-10 items-center whitespace-nowrap rounded-md px-2.5 text-[14.5px] font-medium transition-colors hover:text-navy ${isActive(path('pricing')) ? 'text-navy' : 'text-ink-muted'}`}>
+                {n.pricing}{isActive(path('pricing')) && <span className="absolute inset-x-2.5 -bottom-[15px] h-[2px] rounded-full bg-gold" aria-hidden="true" />}</Link></li>
+            </ul>
+          </nav>
 
-          {open === 'solutions' && (
-            <div id="menu-solutions" className="fixed left-1/2 top-[68px] mt-2 grid max-h-[calc(100vh-84px)] w-[min(1176px,calc(100vw-64px))] -translate-x-1/2 grid-cols-[3fr_2fr] gap-5 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-5 shadow-xl">
-              <div>
-                <p className="flex items-center justify-between px-3 pb-1.5">
-                  <Link to={path('solutions')} className="text-xs font-bold uppercase tracking-wider text-ink-soft hover:text-brand">{c.ui.nav.solutions}</Link>
-                  <Link to={path('solutions')} className="text-[13px] font-semibold text-brand hover:underline">{c.ui.nav.allSolutions} →</Link>
-                </p>
-                <ul className="grid grid-cols-3 gap-0.5">
-                  {solutionKeys.map(k => (
-                    <li key={k}>
-                      <Link to={path(`solution:${k}`)} className="flex items-center gap-2.5 rounded-lg p-2.5 hover:bg-canvas">
-                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50"><SolutionIcon k={k} className="h-6 w-6" /></span>
-                        <span className="min-w-0"><span className="block text-[14px] font-semibold leading-snug text-ink">{c.solutions[k].name}</span>
-                          <span className="line-clamp-1 block text-[12.5px] text-ink-muted">{c.solutions[k].product}</span></span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="rounded-xl bg-canvas p-3" data-testid="menu-agents">
-                <p className="flex items-center justify-between px-2 pb-1.5">
-                  <Link to={path('ai-agents')} className="text-xs font-bold uppercase tracking-wider text-ink-soft hover:text-brand">{c.agents.eyebrow}</Link>
-                  <Link to={path('ai-agents')} className="text-[13px] font-semibold text-brand hover:underline">{c.agents.detailLabels.allAgents} →</Link>
-                </p>
-                <ul className="grid grid-cols-2 gap-0.5">
-                  {agentKeys.map(k => { const ag = agentCard(c, k); const I = agentIcons[ag.icon]; return (
-                    <li key={k}><Link to={path(`agent:${k}`)} title={ag.name} className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[13.5px] font-medium text-ink hover:bg-white"><I className="h-5 w-5 shrink-0" aria-hidden="true" /><span className="line-clamp-1">{ag.name}</span></Link></li>
-                  ); })}
-                </ul>
-              </div>
-            </div>
-          )}
-          {open === 'industries' && (
-            <div id="menu-industries" className="absolute left-1/2 top-full mt-3 w-[340px] -translate-x-1/2 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl">
-              <ul>
-                {industryKeys.map(k => <li key={k}><Link to={path(`industry:${k}`)} className="block rounded-lg px-3 py-2.5 text-[14.5px] font-medium text-ink hover:bg-canvas">{c.industries[k].name}</Link></li>)}
-                <li><Link to={path('industries')} className="block rounded-lg px-3 py-2.5 text-[14.5px] font-semibold text-brand hover:bg-canvas">{c.ui.nav.allIndustries} →</Link></li>
+          <div className="hidden shrink-0 items-center gap-1.5 xl:flex">
+            {langLink()}
+            {site.appUrl && <a href={site.appUrl} rel="noopener" className="inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-[13.5px] font-semibold text-ink-muted hover:bg-navy-50 hover:text-navy"><LogIn className="h-4 w-4" aria-hidden="true" />{n.signIn}</a>}
+            <LinkButton to={path('contact')} variant="ghost" size="sm" event="click_consultation" className="hidden whitespace-nowrap 2xl:inline-flex">{c.ui.cta.consult}</LinkButton>
+            <LinkButton to={path('demo')} variant="primary" size="sm" event="click_demo" className="whitespace-nowrap">{c.ui.cta.demo}</LinkButton>
+          </div>
+
+          <div className="flex items-center gap-1 xl:hidden">
+            {langLink('hidden sm:inline-flex')}
+            <LinkButton to={path('demo')} variant="primary" size="sm" event="click_demo" className="hidden whitespace-nowrap md:inline-flex">{c.ui.cta.demo}</LinkButton>
+            <button type="button" onClick={() => setMobile(m => !m)} aria-expanded={mobile} aria-controls="mobile-menu" aria-label={mobile ? n.close : n.menu}
+              className="ml-1 inline-flex h-10 w-10 items-center justify-center rounded-md text-navy hover:bg-navy-50">
+              {mobile ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Desktop mega menus */}
+        {panel('platform', (
+          <div className="grid grid-cols-[1.25fr_1fr_0.95fr] gap-8">
+            <div>
+              {colHead(n.platform, path('platform'))}
+              <ul className="grid gap-1">
+                <li>{megaItem(path('platform'), <PillarIcon k="enterprise" className="h-[18px] w-[18px]" />, n.platformOverview, n.platformDesc)}</li>
+                <li>{megaItem(path('architecture'), <PillarIcon k="land" className="h-[18px] w-[18px]" />, n.architecture, n.architectureDesc)}</li>
+                <li>{megaItem(path('security'), <FeatureIcon k="administration" className="h-[18px] w-[18px]" />, n.security, n.securityDesc)}</li>
+                <li>{megaItem(path('compare'), <FeatureIcon k="analytics" className="h-[18px] w-[18px]" />, n.compare, n.compareDesc)}</li>
               </ul>
             </div>
-          )}
-        </nav>
-
-        <div className="hidden shrink-0 items-center gap-2 xl:flex">
-          {langLink}
-          {site.appUrl && <a href={site.appUrl} className="px-2 text-sm font-medium text-ink-muted hover:text-brand" rel="noopener">{c.ui.nav.signIn}</a>}
-          <LinkButton to={path('demo')} variant="outline" size="sm" event="click_demo" className="hidden whitespace-nowrap 2xl:inline-flex">{c.ui.cta.demo}</LinkButton>
-          <LinkButton to={path('consultation')} variant="accent" size="sm" event="click_consultation" className="whitespace-nowrap">{c.ui.cta.consult}</LinkButton>
-        </div>
-
-        <div className="flex items-center gap-1 xl:hidden">
-          {langLink}
-          <LinkButton to={path('consultation')} variant="accent" size="sm" event="click_consultation" className="ml-1 hidden whitespace-nowrap md:inline-flex">{c.ui.cta.consult}</LinkButton>
-          <button type="button" onClick={() => setMobile(m => !m)} aria-expanded={mobile} aria-controls="mobile-menu" aria-label={mobile ? c.ui.nav.close : c.ui.nav.menu} className="rounded-md p-2 text-ink">
-            {mobile ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
-          </button>
-        </div>
+            <div>
+              {colHead(n.pillarsTitle)}
+              <ul className="grid gap-1">
+                {PILLARS.map(p => <li key={p}>{megaItem(path('features'), <PillarIcon k={p} className="h-[18px] w-[18px]" />, c.ui.pillars[p].name, c.ui.pillars[p].short)}</li>)}
+              </ul>
+            </div>
+            {promo}
+          </div>
+        ))}
+        {panel('solutions', (
+          <div className="grid grid-cols-[2fr_0.95fr] gap-8">
+            <div>
+              {colHead(n.solutions, path('solutions'))}
+              <ul className="grid grid-cols-2 gap-1">
+                {solutionKeys.map(k => <li key={k}>{megaItem(path(`solution:${k}`), <SolutionIcon k={k} className="h-[18px] w-[18px]" />, c.solutions[k].name, c.solutions[k].short)}</li>)}
+              </ul>
+              <Link to={path('solutions')} className="mt-3 inline-flex items-center gap-1.5 px-3 text-sm font-semibold text-navy hover:text-gold-700">{n.allSolutions}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            </div>
+            {promo}
+          </div>
+        ))}
+        {panel('industries', (
+          <div className="grid grid-cols-[2fr_0.95fr] gap-8">
+            <div>
+              {colHead(n.industries, path('industries'))}
+              <ul className="grid grid-cols-2 gap-1">
+                {industryKeys.map(k => <li key={k}>{megaItem(path(`industry:${k}`), <IndustryIcon k={k} className="h-[18px] w-[18px]" />, c.industries[k].name, c.industries[k].short)}</li>)}
+              </ul>
+              <Link to={path('industries')} className="mt-3 inline-flex items-center gap-1.5 px-3 text-sm font-semibold text-navy hover:text-gold-700">{n.allIndustries}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            </div>
+            {promo}
+          </div>
+        ))}
+        {panel('features', (
+          <div>
+            <div className="grid grid-cols-4 gap-6">
+              {PILLARS.map(p => (
+                <div key={p}>
+                  <p className="mb-2 flex items-center gap-2 px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-gold-700"><PillarIcon k={p} className="h-4 w-4" />{c.ui.pillars[p].name}</p>
+                  <ul className="grid gap-0.5">
+                    {featureByPillar(p).map(k => (
+                      <li key={k}><Link to={path(`feature:${k}`)} className="group flex items-center gap-2.5 rounded-md px-3 py-2 text-[14px] font-medium text-ink hover:bg-offwhite hover:text-navy">
+                        <FeatureIcon k={k} className="h-4 w-4 shrink-0 text-navy-500 group-hover:text-gold-700" />{features[k]?.name ?? c.ui.featureNames[k]}
+                      </Link></li>
+                    ))}
+                    {p === 'ai' && <li><Link to={path('ai')} className="group flex items-center gap-2.5 rounded-md px-3 py-2 text-[14px] font-medium text-ink hover:bg-offwhite hover:text-navy"><Sparkles className="h-4 w-4 shrink-0 text-teal-600" aria-hidden="true" />{n.ai}</Link></li>}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 flex items-center justify-between border-t border-line pt-5">
+              <p className="text-[13px] text-ink-soft">{c.ui.statusLegend}</p>
+              <Link to={path('features')} className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy hover:text-gold-700">{n.allFeatures}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            </div>
+          </div>
+        ))}
+        {panel('resources', (
+          <div className="grid grid-cols-[1fr_1.4fr_0.95fr] gap-8">
+            <div>
+              {colHead(n.resources, path('resources'))}
+              <ul className="grid gap-1">
+                <li>{megaItem(path('resources'), <FeatureIcon k="documents" className="h-[18px] w-[18px]" />, n.resourcesHub, n.resourcesDesc)}</li>
+                <li>{megaItem(path('blog'), <FeatureIcon k="analytics" className="h-[18px] w-[18px]" />, n.blog, n.blogDesc)}</li>
+                <li>{megaItem(path('downloads'), <FeatureIcon k="contracts" className="h-[18px] w-[18px]" />, n.downloads, n.downloadsDesc)}</li>
+              </ul>
+            </div>
+            <div>
+              {colHead(n.topics)}
+              <ul className="grid grid-cols-2 gap-0.5">
+                {topicKeys.map(k => <li key={k}><Link to={path(`topic:${k}`)} className="block rounded-md px-3 py-2 text-[14px] font-medium text-ink hover:bg-offwhite hover:text-navy">{c.ui.topics[k]}</Link></li>)}
+              </ul>
+            </div>
+            {promo}
+          </div>
+        ))}
       </div>
 
+      {/* Mobile drawer */}
       {mobile && (
-        <nav id="mobile-menu" aria-label={c.ui.nav.main} className="fixed inset-x-0 bottom-0 top-[68px] overflow-y-auto border-t border-slate-200 bg-white px-5 pb-28 pt-4 xl:hidden">
-          <ul className="grid grid-cols-2 gap-0.5 border-b border-slate-200 pb-4">
-            <li><Link to={path('home')} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.home}</Link></li>
-            <li><Link to={path('platform')} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.product}</Link></li>
-            <li><Link to={path('pricing')} className="flex items-center gap-1.5 rounded-lg px-2 py-2.5 text-[15px] font-semibold text-brand"><span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />{c.ui.nav.pricing}</Link></li>
-            <li><Link to={path('insights')} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.insights}</Link></li>
-            <li><Link to={path('about')} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.about}</Link></li>
+        <nav id="mobile-menu" aria-label={n.main} className="fixed inset-x-0 bottom-0 top-[72px] overflow-y-auto border-t border-line bg-white px-5 pb-32 pt-3 xl:hidden">
+          <ul className="divide-y divide-line">
+            <li><Link to={path('home')} className="block py-3.5 text-[16px] font-semibold text-navy">{n.home}</Link></li>
+            <MobileGroup label={n.platform}>
+              <MobileLink to={path('platform')}>{n.platformOverview}</MobileLink>
+              <MobileLink to={path('architecture')}>{n.architecture}</MobileLink>
+              <MobileLink to={path('security')}>{n.security}</MobileLink>
+              <MobileLink to={path('about')}>{n.about}</MobileLink>
+            </MobileGroup>
+            <MobileGroup label={n.solutions}>
+              {solutionKeys.map(k => <MobileLink key={k} to={path(`solution:${k}`)} icon={<SolutionIcon k={k} className="h-4 w-4" />}>{c.solutions[k].name}</MobileLink>)}
+            </MobileGroup>
+            <MobileGroup label={n.industries}>
+              {industryKeys.map(k => <MobileLink key={k} to={path(`industry:${k}`)} icon={<IndustryIcon k={k} className="h-4 w-4" />}>{c.industries[k].name}</MobileLink>)}
+            </MobileGroup>
+            <MobileGroup label={n.features}>
+              <MobileLink to={path('features')}>{n.allFeatures}</MobileLink>
+              {featureKeys.map(k => <MobileLink key={k} to={path(`feature:${k}`)} icon={<FeatureIcon k={k} className="h-4 w-4" />}>{features[k]?.name ?? c.ui.featureNames[k]}</MobileLink>)}
+            </MobileGroup>
+            <li><Link to={path('ai')} className="flex items-center gap-2 py-3.5 text-[16px] font-semibold text-navy"><Sparkles className="h-4 w-4 text-teal-600" aria-hidden="true" />{n.ai}</Link></li>
+            <MobileGroup label={n.resources}>
+              <MobileLink to={path('resources')}>{n.resourcesHub}</MobileLink>
+              <MobileLink to={path('blog')}>{n.blog}</MobileLink>
+              {topicKeys.map(k => <MobileLink key={k} to={path(`topic:${k}`)}>{c.ui.topics[k]}</MobileLink>)}
+              <MobileLink to={path('downloads')}>{n.downloads}</MobileLink>
+            </MobileGroup>
+            <li><Link to={path('pricing')} className="block py-3.5 text-[16px] font-semibold text-navy">{n.pricing}</Link></li>
+            {site.appUrl && <li><a href={site.appUrl} rel="noopener" className="flex items-center gap-2 py-3.5 text-[16px] font-semibold text-navy"><LogIn className="h-4 w-4" aria-hidden="true" />{n.signIn}</a></li>}
           </ul>
-          <p className="px-2 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-ink-soft">{c.ui.nav.solutions}</p>
-          <ul className="grid grid-cols-1 gap-0.5 sm:grid-cols-2">
-            {solutionKeys.map(k => <li key={k}><Link to={path(`solution:${k}`)} className="flex items-center gap-3 rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink"><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-50"><SolutionIcon k={k} className="h-6 w-6" /></span>{c.solutions[k].name}</Link></li>)}
-          </ul>
-          <details className="mt-3 rounded-lg bg-canvas px-2 py-1" data-testid="mobile-menu-agents">
-            <summary className="cursor-pointer py-2 text-[15px] font-semibold text-ink">{c.agents.eyebrow} ({agentKeys.length})</summary>
-            <ul className="pb-2">
-              {agentKeys.map(k => { const ag = agentCard(c, k); const I = agentIcons[ag.icon]; return (
-                <li key={k}><Link to={path(`agent:${k}`)} className="flex items-center gap-2.5 rounded-lg px-1 py-2 text-[15px] text-ink"><I className="h-4 w-4 shrink-0 text-brand" aria-hidden="true" />{ag.name}</Link></li>
-              ); })}
-              <li><Link to={path('ai-agents')} className="block px-1 py-2 text-[15px] font-semibold text-brand">{c.agents.detailLabels.allAgents} →</Link></li>
-            </ul>
-          </details>
-          <p className="px-2 pb-1 pt-5 text-xs font-semibold uppercase tracking-wider text-ink-soft">{c.ui.nav.industries}</p>
-          <ul>{industryKeys.map(k => <li key={k}><Link to={path(`industry:${k}`)} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.industries[k].name}</Link></li>)}</ul>
-          {site.appUrl && <ul className="mt-4 border-t border-slate-200 pt-4"><li><a href={site.appUrl} className="block rounded-lg px-2 py-2.5 text-[15px] font-medium text-ink">{c.ui.nav.signIn}</a></li></ul>}
           <div className="mt-6 grid gap-3">
-            <LinkButton to={path('consultation')} variant="accent" event="click_consultation">{c.ui.cta.consult}</LinkButton>
-            <LinkButton to={path('demo')} variant="outline" event="click_demo">{c.ui.cta.demo}</LinkButton>
+            <LinkButton to={path('demo')} variant="primary" size="lg" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>
+            <LinkButton to={path('contact')} variant="outline" size="lg" event="click_consultation">{c.ui.cta.consult}</LinkButton>
+            {langLink('justify-center sm:hidden')}
           </div>
         </nav>
       )}
     </header>
   );
+}
+
+function MobileGroup({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <li>
+      <details className="group">
+        <summary className="flex cursor-pointer list-none items-center justify-between py-3.5 text-[16px] font-semibold text-navy">
+          {label}<ChevronDown className="h-4 w-4 text-ink-soft transition-transform group-open:rotate-180" aria-hidden="true" />
+        </summary>
+        <ul className="grid gap-0.5 pb-3 sm:grid-cols-2">{children}</ul>
+      </details>
+    </li>
+  );
+}
+function MobileLink({ to, children, icon }: { to: string; children: ReactNode; icon?: ReactNode }) {
+  return <li><Link to={to} className="flex items-center gap-2.5 rounded-md px-2 py-2.5 text-[15px] text-ink-muted hover:bg-offwhite hover:text-navy">{icon && <span className="text-navy-500">{icon}</span>}{children}</Link></li>;
 }

@@ -1,0 +1,447 @@
+{
+  "key": "sales-policy-discounts",
+  "published": "2026-09-14",
+  "topic": "real-estate-management",
+  "cover": "salesPolicies",
+  "modules": [
+    "pricing",
+    "sales"
+  ],
+  "related": [
+    "promotion-budget-control",
+    "price-list-versioning",
+    "delegation-of-authority"
+  ],
+  "vi": {
+    "slug": "chinh-sach-ban-hang-chiet-khau-bat-dong-san",
+    "title": "Chính sách bán hàng, chiết khấu bất động sản: thiết kế, kiểm soát",
+    "description": "Thiết kế chính sách bán hàng bất động sản: điều kiện áp dụng, cách tính chiết khấu, quy tắc cộng dồn, thẩm quyền duyệt, phiên bản và mô phỏng trước khi áp dụng.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Trong một đợt mở bán, chính sách bán hàng thường dày không kém bảng giá: chiết khấu thanh toán nhanh, chiết khấu khách hàng thân thiết, ưu đãi cho khách mua nhiều căn, chiết khấu theo đại lý, quà tặng, hỗ trợ lãi suất. Mỗi chính sách đều hợp lý khi đứng riêng. Vấn đề phát sinh khi chúng chồng lên nhau: một khách hội đủ năm điều kiện và nhận tổng chiết khấu vượt xa dự tính của ban giám đốc, hoặc hai nhân viên tính cùng một căn ra hai số tiền khác nhau."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách thiết kế chính sách bán hàng và chiết khấu sao cho rõ ràng, tính được tự động và kiểm soát được thẩm quyền."
+      },
+      {
+        "type": "h2",
+        "text": "Chính sách bán hàng gồm những thành phần nào?"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi chính sách, dù đơn giản hay phức tạp, đều nên được mô tả bằng bốn thành phần. Cách mô tả này đủ chặt để máy tính được, đồng thời đủ dễ hiểu để nhân viên kinh doanh giải thích cho khách."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "policy-anatomy",
+          "kind": "tree",
+          "title": "Cấu trúc một chính sách bán hàng",
+          "caption": "Mô tả chính sách bằng điều kiện, cách tính, quy tắc cộng dồn và hiệu lực giúp tính tự động và tránh hiểu khác nhau giữa các kênh.",
+          "alt": "Sơ đồ cây chính sách bán hàng gồm bốn nhánh: điều kiện áp dụng, cách tính ưu đãi, quy tắc cộng dồn, hiệu lực và phạm vi.",
+          "root": "Chính sách bán hàng",
+          "children": [
+            {
+              "label": "Điều kiện",
+              "children": [
+                "Căn, tầng, loại sản phẩm",
+                "Đợt mở bán, kênh, đại lý",
+                "Khách cũ, số căn mua",
+                "Phương thức thanh toán"
+              ]
+            },
+            {
+              "label": "Cách tính",
+              "children": [
+                "Phần trăm trên giá",
+                "Số tiền cố định",
+                "Quà tặng, hỗ trợ lãi suất"
+              ]
+            },
+            {
+              "label": "Cộng dồn",
+              "children": [
+                "Được cộng hay loại trừ",
+                "Thứ tự áp dụng",
+                "Tổng tối đa"
+              ]
+            },
+            {
+              "label": "Hiệu lực",
+              "children": [
+                "Dự án, phân khu",
+                "Từ ngày, đến ngày",
+                "Phiên bản đã duyệt"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Điều kiện áp dụng"
+      },
+      {
+        "type": "p",
+        "text": "Điều kiện phải đo được từ dữ liệu: căn thuộc tầng nào, loại sản phẩm nào, đợt mở bán nào, giao dịch qua đại lý nào, khách đã từng mua chưa, mua bao nhiêu căn, chọn phương thức thanh toán nào. Những điều kiện mơ hồ như “khách VIP” cần được chuyển thành tiêu chí cụ thể, ví dụ thẻ phân đoạn khách hàng do ai gắn và theo quy định nào."
+      },
+      {
+        "type": "h3",
+        "text": "Cách tính ưu đãi"
+      },
+      {
+        "type": "p",
+        "text": "Ưu đãi có thể là phần trăm trên giá trước thuế, số tiền cố định, quà tặng hoặc hỗ trợ lãi suất. Cần nói rõ cơ sở tính: chiết khấu trên giá trước VAT hay sau VAT, có tính trên kinh phí bảo trì hay không. Thông thường, chiết khấu không áp lên kinh phí bảo trì vì đây là khoản thu hộ cho phần sở hữu chung."
+      },
+      {
+        "type": "h3",
+        "text": "Quy tắc cộng dồn"
+      },
+      {
+        "type": "p",
+        "text": "Đây là phần dễ bị bỏ qua nhất. Chính sách nào được cộng với chính sách nào, chính sách nào loại trừ nhau, áp dụng theo thứ tự nào (chiết khấu thứ hai tính trên giá gốc hay giá đã trừ chiết khấu thứ nhất), và tổng ưu đãi tối đa là bao nhiêu."
+      },
+      {
+        "type": "h3",
+        "text": "Hiệu lực và phạm vi"
+      },
+      {
+        "type": "p",
+        "text": "Chính sách áp dụng cho dự án, phân khu nào, từ ngày nào đến ngày nào. Giống bảng giá, chính sách nên có phiên bản và được duyệt trước khi hiệu lực."
+      },
+      {
+        "type": "h2",
+        "text": "Thẩm quyền chiết khấu: ai được cho thêm?"
+      },
+      {
+        "type": "p",
+        "text": "Thực tế luôn có những trường hợp ngoài chính sách: khách mua số lượng lớn xin thêm chiết khấu, đối tác chiến lược, căn tồn lâu cần đẩy. Doanh nghiệp cần một ma trận thẩm quyền rõ ràng thay vì để từng quản lý tự quyết."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "discount-authority",
+          "kind": "matrix",
+          "title": "Ví dụ ma trận thẩm quyền chiết khấu ngoài chính sách",
+          "caption": "Ví dụ giả định; mức ngưỡng do ban giám đốc quyết định theo quy chế. Chiết khấu ngoài chính sách luôn cần người duyệt khác người đề xuất.",
+          "alt": "Bảng ví dụ giả định: chiết khấu trong chính sách không cần duyệt thêm; vượt nhỏ cần trưởng phòng kinh doanh; vượt vừa cần giám đốc kinh doanh; vượt lớn cần tổng giám đốc.",
+          "corner": "Mức chiết khấu",
+          "columns": [
+            "Người đề xuất",
+            "Người duyệt"
+          ],
+          "rows": [
+            {
+              "label": "Trong chính sách đã duyệt",
+              "cells": [
+                "Nhân viên",
+                "Không cần duyệt thêm"
+              ]
+            },
+            {
+              "label": "Vượt đến 1% giá bán",
+              "cells": [
+                "Nhân viên",
+                "Trưởng phòng kinh doanh"
+              ]
+            },
+            {
+              "label": "Vượt 1% đến 3%",
+              "cells": [
+                "Trưởng phòng",
+                "Giám đốc kinh doanh"
+              ]
+            },
+            {
+              "label": "Vượt trên 3%",
+              "cells": [
+                "Giám đốc kinh doanh",
+                "Tổng giám đốc"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc quan trọng là người đề xuất không tự duyệt và giao dịch không được chốt khi chiết khấu chưa được duyệt. Mỗi quyết định được ghi lại cùng lý do để sau này phân tích được chiết khấu ngoài chính sách tập trung ở dự án, đại lý hay nhân viên nào."
+      },
+      {
+        "type": "h2",
+        "text": "Mô phỏng trước khi áp dụng"
+      },
+      {
+        "type": "p",
+        "text": "Trước khi ban hành một chính sách mới, nên chạy mô phỏng trên một số căn và tình huống tiêu biểu: căn góc mua thanh toán nhanh qua đại lý, khách cũ mua hai căn, khách mới vay ngân hàng. Mô phỏng giúp phát hiện tổ hợp cộng dồn ngoài dự kiến và ước lượng mức giảm doanh thu. Mô phỏng chỉ đọc dữ liệu, không tạo giao dịch."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ, một dự án có ba chính sách: chiết khấu 3% cho thanh toán nhanh, 1% cho khách cũ và 2% cho căn thuộc đợt mở bán đầu. Nếu không có quy tắc cộng dồn, khách cũ chọn thanh toán nhanh ở đợt đầu được giảm 6%. Nếu chiết khấu thứ hai tính trên giá đã giảm, con số thực tế sẽ thấp hơn một chút; nếu tính trên giá gốc, đúng 6%. Hai cách đều hợp lệ, nhưng phải được viết ra và tính giống nhau ở mọi kênh. Mô phỏng cho thấy ngay những con số này trước khi khách hàng thấy chúng trên bảng tính của nhân viên kinh doanh."
+      },
+      {
+        "type": "h2",
+        "text": "Chính sách và pháp lý"
+      },
+      {
+        "type": "p",
+        "text": "Chiết khấu làm thay đổi giá trị hợp đồng, do đó ảnh hưởng tới các giới hạn tính theo giá trị hợp đồng như tiền đặt cọc và các lần thanh toán trước bàn giao theo Luật Kinh doanh bất động sản 2023. Khi giá sau chiết khấu thay đổi, các mức trần cần được kiểm tra lại trên giá mới. Thông tin chính sách công bố cho khách cũng phải nhất quán với nội dung trên hợp đồng."
+      },
+      {
+        "type": "h2",
+        "text": "Sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Ban hành chính sách bằng thông báo nội bộ, mỗi kênh tự hiểu và tự tính.",
+          "Không quy định cộng dồn, dẫn tới tổng chiết khấu vượt kế hoạch.",
+          "Cho phép sửa giá sau chiết khấu trên báo giá mà không có duyệt.",
+          "Không lưu phiên bản chính sách đã áp dụng cho từng giao dịch, nên khi khách khiếu nại không chứng minh được mức ưu đãi."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ chính sách bán hàng ra sao"
+      },
+      {
+        "type": "p",
+        "text": "LandCore cho phép khai báo chính sách bán hàng với điều kiện và cách tính có cấu trúc, phiên bản, duyệt qua quy trình phê duyệt và xem thử kết quả áp dụng. Khuyến mãi mở rộng điều kiện theo căn, tầng, đợt mở bán, đại lý, khách cũ, số căn, thanh toán nhanh, giữ chỗ sớm; ưu đãi theo phần trăm đợt thanh toán, quà tặng, hỗ trợ lãi suất, miễn phí quản lý; có quy tắc cộng dồn và tổng tối đa. Chiết khấu vượt tổng tối đa phải được duyệt qua quy trình chiết khấu báo giá, người lập không tự duyệt. Báo giá lưu kết quả tính để đối chiếu, và trần thu tiền được kiểm tra trên giá mới khi đổi phương thức."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chiết khấu nên tính trên giá trước hay sau VAT?",
+        "a": "Doanh nghiệp tự quy định nhưng phải ghi rõ trong chính sách và nhất quán trên báo giá, hợp đồng. Thông thường chiết khấu không áp lên kinh phí bảo trì."
+      },
+      {
+        "q": "Có nên giới hạn tổng chiết khấu của một giao dịch?",
+        "a": "Nên. Tổng tối đa giúp kiểm soát trường hợp nhiều chính sách cùng thỏa điều kiện; vượt mức thì phải có người có thẩm quyền duyệt."
+      },
+      {
+        "q": "Làm sao biết chính sách nào đã áp cho một giao dịch cũ?",
+        "a": "Hệ thống cần lưu mã và phiên bản chính sách cùng kết quả tính trên báo giá, để tra lại chính xác khi có khiếu nại hoặc kiểm toán."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-sales-policy-discount-control",
+    "title": "Real Estate Sales Policies and Discounts: Design and Control",
+    "description": "Design real estate sales policies: eligibility conditions, discount calculation, stacking rules, approval authority, versioning and simulation before launch.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "During a launch, the sales policy is often as thick as the price list: early-payment discounts, loyalty discounts, multi-unit offers, agency discounts, gifts and interest support. Each policy makes sense on its own. The trouble starts when they stack: a buyer meets five conditions and receives a total discount far beyond what the board intended, or two salespeople calculate the same unit and get two different amounts."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to design sales policies and discounts that are clear, calculated automatically and controlled by authority."
+      },
+      {
+        "type": "h2",
+        "text": "What makes up a sales policy?"
+      },
+      {
+        "type": "p",
+        "text": "Every policy, simple or complex, should be described with four components. This is strict enough for a machine to calculate and clear enough for a salesperson to explain to a buyer."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "policy-anatomy",
+          "kind": "tree",
+          "title": "Anatomy of a sales policy",
+          "caption": "Describing a policy by conditions, calculation, stacking rules and validity allows automatic calculation and avoids different readings across channels.",
+          "alt": "Tree diagram of a sales policy with four branches: eligibility conditions, benefit calculation, stacking rules, validity and scope.",
+          "root": "Sales policy",
+          "children": [
+            {
+              "label": "Conditions",
+              "children": [
+                "Unit, floor, product type",
+                "Release, channel, agency",
+                "Returning buyer, unit count",
+                "Payment method"
+              ]
+            },
+            {
+              "label": "Calculation",
+              "children": [
+                "Percentage of price",
+                "Fixed amount",
+                "Gift, interest support"
+              ]
+            },
+            {
+              "label": "Stacking",
+              "children": [
+                "Combinable or exclusive",
+                "Order of application",
+                "Overall maximum"
+              ]
+            },
+            {
+              "label": "Validity",
+              "children": [
+                "Project, subdivision",
+                "Start and end date",
+                "Approved version"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Conditions"
+      },
+      {
+        "type": "p",
+        "text": "Conditions must be measurable from data: floor, product type, release, agency, whether the buyer has bought before, how many units, which payment method. Vague conditions such as \"VIP customer\" need to become concrete criteria, for example a customer segment tag applied by a named role under a stated rule."
+      },
+      {
+        "type": "h3",
+        "text": "Calculation"
+      },
+      {
+        "type": "p",
+        "text": "A benefit may be a percentage of the pre-tax price, a fixed amount, a gift or interest support. State the base clearly: before or after VAT, and whether it applies to the maintenance fund. Normally discounts do not apply to the maintenance fund, which is collected on behalf of the common areas."
+      },
+      {
+        "type": "h3",
+        "text": "Stacking rules"
+      },
+      {
+        "type": "p",
+        "text": "This is the part most often skipped. Which policies combine, which exclude each other, in which order they apply (is the second discount on the base price or on the already discounted price), and what is the maximum total benefit?"
+      },
+      {
+        "type": "h3",
+        "text": "Validity and scope"
+      },
+      {
+        "type": "p",
+        "text": "Which project and subdivisions the policy covers, and from when to when. Like price lists, policies should be versioned and approved before they take effect."
+      },
+      {
+        "type": "h2",
+        "text": "Discount authority: who can give more?"
+      },
+      {
+        "type": "p",
+        "text": "There are always exceptions: a bulk buyer asks for more, a strategic partner, a slow-moving unit that needs a push. The business needs a clear authority matrix rather than leaving each manager to decide."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "discount-authority",
+          "kind": "matrix",
+          "title": "Example authority matrix for off-policy discounts",
+          "caption": "Hypothetical example; thresholds are set by the board under internal rules. An off-policy discount always needs an approver other than the proposer.",
+          "alt": "Hypothetical table: discounts within policy need no extra approval; small excess needs the sales manager; medium excess the sales director; large excess the CEO.",
+          "corner": "Discount level",
+          "columns": [
+            "Proposed by",
+            "Approved by"
+          ],
+          "rows": [
+            {
+              "label": "Within approved policy",
+              "cells": [
+                "Salesperson",
+                "No extra approval"
+              ]
+            },
+            {
+              "label": "Up to 1% above policy",
+              "cells": [
+                "Salesperson",
+                "Sales manager"
+              ]
+            },
+            {
+              "label": "1% to 3% above policy",
+              "cells": [
+                "Sales manager",
+                "Sales director"
+              ]
+            },
+            {
+              "label": "More than 3% above",
+              "cells": [
+                "Sales director",
+                "CEO"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The key rule is that proposers never approve their own requests, and a deal cannot be closed while its discount is pending. Each decision is recorded with a reason, so you can later see whether off-policy discounts concentrate in particular projects, agencies or salespeople."
+      },
+      {
+        "type": "h2",
+        "text": "Simulate before you publish"
+      },
+      {
+        "type": "p",
+        "text": "Before issuing a new policy, simulate it on representative units and scenarios: a corner unit paid quickly through an agency, a returning buyer purchasing two units, a new buyer with a bank loan. Simulation exposes unexpected stacking and estimates the revenue impact. It reads data only and creates no transactions."
+      },
+      {
+        "type": "p",
+        "text": "Suppose a project has three policies: 3% for fast payment, 1% for returning buyers and 2% for units in the first release. Without stacking rules, a returning buyer paying fast in the first release gets 6%. If the second discount applies to the already discounted price, the real figure is slightly lower; if it applies to the base price, it is exactly 6%. Both approaches are valid, but they must be written down and calculated the same way in every channel. Simulation shows these numbers before buyers see them on a salesperson's spreadsheet."
+      },
+      {
+        "type": "h2",
+        "text": "Policies and the law"
+      },
+      {
+        "type": "p",
+        "text": "Discounts change the contract value and therefore the limits that depend on it, such as the deposit and pre-handover payments under the 2023 Law on Real Estate Business. When the discounted price changes, the caps must be rechecked against the new price. Policy information given to buyers must also match the contract."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Issuing policies as internal memos that each channel interprets and calculates itself.",
+          "No stacking rules, so total discounts exceed plan.",
+          "Allowing the discounted price on a quotation to be edited without approval.",
+          "Not storing which policy version applied to each deal, so the benefit cannot be proven when a buyer complains."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports sales policies"
+      },
+      {
+        "type": "p",
+        "text": "LandCore lets you declare sales policies with structured conditions and calculations, versions, approval through the workflow engine and a preview of the result. Promotions extend conditions to unit, floor, release, agency, returning buyer, unit count, fast payment and early hold, with benefits such as a percentage of an installment, gifts, interest support and free management fees, plus stacking rules and an overall maximum. Discounts above the maximum must be approved through the quotation discount workflow, and the preparer cannot approve. Quotations store the calculation result for reference, and collection caps are rechecked on the new price when the payment method changes."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should discounts be calculated before or after VAT?",
+        "a": "That is your decision, but state it in the policy and apply it consistently on quotations and contracts. Discounts normally do not apply to the maintenance fund."
+      },
+      {
+        "q": "Should total discount per deal be capped?",
+        "a": "Yes. A cap controls cases where many policies qualify at once; anything above it needs someone with authority to approve."
+      },
+      {
+        "q": "How do we know which policy applied to an old deal?",
+        "a": "The system should store the policy code and version with the calculation result on the quotation, so it can be traced exactly during a complaint or audit."
+      }
+    ]
+  }
+}

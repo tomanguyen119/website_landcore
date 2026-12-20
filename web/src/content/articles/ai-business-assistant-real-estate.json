@@ -1,0 +1,406 @@
+{
+ "key": "ai-business-assistant-real-estate",
+ "published": "2026-09-18",
+ "topic": "ai-in-real-estate",
+ "cover": "aiAssistant",
+ "modules": [
+  "analytics",
+  "sales",
+  "finance"
+ ],
+ "related": [
+  "ai-in-real-estate-business",
+  "ai-agents-by-role",
+  "ai-reporting-grounded-numbers"
+ ],
+ "vi": {
+  "slug": "tro-ly-ai-cho-doanh-nghiep-bat-dong-san",
+  "title": "Trợ lý AI cho doanh nghiệp bất động sản: hỏi nhanh, đúng quyền",
+  "description": "Trợ lý AI giúp ban điều hành, kinh doanh, thu tiền hỏi dữ liệu bằng tiếng Việt: trả lời đúng quyền, có nguồn và không thay con người quyết định.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Hình dung một buổi sáng của giám đốc kinh doanh: trước cuộc họp 8 giờ, bà cần biết số căn giữ chỗ sắp hết hạn trong ngày, ba đại lý có tỷ lệ hủy cao nhất tháng này và những khách hàng đặt cọc quá 30 ngày chưa ký hợp đồng. Thông thường, bà sẽ nhắn ba người, đợi họ lọc file và gửi lại. Với một trợ lý AI được kết nối đúng cách vào hệ thống quản trị, bà gõ ba câu hỏi và nhận câu trả lời kèm nguồn dữ liệu trong vài giây."
+   },
+   {
+    "type": "p",
+    "text": "Nghe đơn giản, nhưng để trợ lý AI thực sự hữu ích và an toàn trong doanh nghiệp bất động sản, cần giải quyết ba vấn đề: AI được đọc dữ liệu gì, câu trả lời có đúng không, và ai chịu trách nhiệm khi có quyết định dựa trên câu trả lời đó."
+   },
+   {
+    "type": "h2",
+    "text": "Trợ lý AI khác chatbot thông thường ở đâu"
+   },
+   {
+    "type": "p",
+    "text": "Một chatbot dùng mô hình ngôn ngữ chung có thể viết email hay tóm tắt văn bản, nhưng không biết gì về bảng hàng, hợp đồng hay công nợ của doanh nghiệp. Trợ lý AI trong hệ thống quản trị khác ở ba điểm:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Có công cụ đọc dữ liệu thật: danh sách giao dịch, tuổi nợ theo đợt, lead, yêu cầu hỗ trợ, KPI điều hành.",
+     "Chạy dưới quyền của người hỏi: nhân viên kinh doanh hỏi công nợ toàn công ty sẽ bị từ chối nếu không có quyền.",
+     "Biết ngữ cảnh màn hình: khi đang xem một yêu cầu hỗ trợ hay một hợp đồng, câu hỏi “tóm tắt giúp tôi” được hiểu là về bản ghi đó."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Đường đi của một câu hỏi"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "request-path",
+     "kind": "flow",
+     "title": "Đường đi của một câu hỏi tới trợ lý AI",
+     "caption": "Câu hỏi đi qua kiểm tra quyền, định tuyến tới tác tử phù hợp, công cụ chỉ đọc và kiểm tra con số trước khi trả lời kèm nguồn.",
+     "alt": "Sơ đồ luồng câu hỏi tới trợ lý AI: người dùng hỏi, kiểm tra quyền và chính sách, định tuyến tới tác tử theo vai trò, công cụ đọc dữ liệu theo quyền, kiểm tra con số với dữ liệu, trả lời kèm nguồn và ghi nhật ký.",
+     "steps": [
+      {
+       "label": "Người dùng hỏi",
+       "detail": "Kèm ngữ cảnh màn hình đang xem"
+      },
+      {
+       "label": "Kiểm tra quyền",
+       "detail": "Bật AI, chính sách, ngân sách"
+      },
+      {
+       "label": "Định tuyến",
+       "detail": "Chọn tác tử theo câu hỏi"
+      },
+      {
+       "label": "Công cụ chỉ đọc",
+       "detail": "Truy vấn trong phạm vi quyền"
+      },
+      {
+       "label": "Kiểm tra con số",
+       "detail": "Đối chiếu số với dữ liệu trả về"
+      },
+      {
+       "label": "Trả lời kèm nguồn",
+       "detail": "Ghi nhật ký chỉ ghi thêm"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Mỗi bước là một hàng rào. Nếu AI chưa được bật, chính sách dữ liệu chưa được duyệt hoặc đã hết ngân sách tháng, câu hỏi bị từ chối kèm lý do rõ ràng thay vì trả lời bằng kiến thức chung."
+   },
+   {
+    "type": "h2",
+    "text": "Những câu hỏi trợ lý AI trả lời tốt"
+   },
+   {
+    "type": "h3",
+    "text": "Ban điều hành"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Doanh số tuần này so với kế hoạch thế nào?",
+     "Dự án nào có tiền quá hạn lớn nhất?",
+     "Tóm tắt tình hình bán hàng tháng này trong năm ý."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Kinh doanh và CRM"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Liệt kê giao dịch đặt cọc quá 30 ngày chưa ký hợp đồng.",
+     "Lead nào được giao cho tôi đã quá thời hạn xử lý?",
+     "Căn nào trong phân khu B còn sẵn sàng?"
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Thu tiền và chăm sóc khách hàng"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Danh sách đợt thanh toán quá hạn trên 60 ngày của dự án A.",
+     "Yêu cầu hỗ trợ nào sắp quá hạn xử lý?",
+     "Soạn nháp tin nhắc hạn thanh toán cho đợt này."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Ba nguyên tắc viết câu hỏi để AI trả lời tốt"
+   },
+   {
+    "type": "p",
+    "text": "Chất lượng câu trả lời phụ thuộc nhiều vào cách đặt câu hỏi. Nên hướng dẫn người dùng ba nguyên tắc đơn giản ngay trong buổi đào tạo đầu tiên."
+   },
+   {
+    "type": "p",
+    "text": "Thứ nhất, nêu rõ phạm vi: dự án nào, giai đoạn nào, khoảng thời gian nào. “Đợt thanh toán quá hạn” sẽ cho kết quả rộng hơn nhiều so với “đợt thanh toán quá hạn trên 30 ngày của dự án A tính đến hôm nay”."
+   },
+   {
+    "type": "p",
+    "text": "Thứ hai, hỏi một việc mỗi lần. Thay vì một câu hỏi dài gộp doanh số, công nợ và lead, hãy tách thành ba câu để mỗi câu được định tuyến tới đúng tác tử và đúng công cụ."
+   },
+   {
+    "type": "p",
+    "text": "Thứ ba, hỏi lại khi con số bất thường. Nếu câu trả lời cho thấy doanh số giảm mạnh, hãy hỏi tiếp “chi tiết theo đại lý” hoặc mở báo cáo gốc để kiểm tra, thay vì dùng ngay con số đó trong cuộc họp."
+   },
+   {
+    "type": "h2",
+    "text": "Những điều trợ lý AI không làm"
+   },
+   {
+    "type": "p",
+    "text": "Ranh giới cần được nói rõ với người dùng ngay từ đầu:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Không tạo, sửa hay xóa dữ liệu nghiệp vụ.",
+     "Không duyệt bất kỳ chứng từ nào.",
+     "Không tự gửi tin nhắn cho khách hàng; bản nháp phải được người dùng xem, sửa và tự gửi.",
+     "Không kết luận pháp lý, ví dụ dự án đã đủ điều kiện mở bán hay chưa – chỉ thuật lại tình trạng do người dùng đã ghi nhận.",
+     "Không trả lời khi thiếu dữ liệu; khi đó nên nói rõ “không có dữ liệu” thay vì suy đoán."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Đo lường hiệu quả trợ lý AI"
+   },
+   {
+    "type": "p",
+    "text": "Nên theo dõi một vài chỉ số đơn giản sau ba tháng sử dụng:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Số câu hỏi mỗi người dùng mỗi tuần và loại câu hỏi phổ biến.",
+     "Tỷ lệ câu trả lời có con số khớp với dữ liệu nguồn.",
+     "Tỷ lệ câu hỏi bị từ chối vì thiếu quyền – nếu cao, có thể quyền đang thiết kế chưa phù hợp, hoặc người dùng chưa hiểu phạm vi.",
+     "Chi phí mô hình theo người dùng và theo tính năng so với thời gian tổng hợp báo cáo tiết kiệm được."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Trợ lý AI trên LandCore"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Ngăn trợ lý trên thanh đầu cho người dùng có quyền sử dụng AI, gửi kèm bản ghi đang xem; nút hỏi nhanh trên nhiều màn hình chi tiết gửi đúng tác tử.",
+     "Bộ định tuyến ưu tiên quy tắc chọn tác tử theo vai trò; mỗi tác tử chỉ dùng công cụ đọc của mình, chạy theo quyền và phạm vi của người hỏi.",
+     "Câu trả lời hiện nguồn dữ liệu và trạng thái bị chặn hoặc từ chối; hệ thống kiểm tra nguồn gốc con số và cảnh báo khi không khớp.",
+     "Lịch sử trò chuyện chỉ người dùng đó xem được; nội dung đã che dữ liệu cá nhân được báo rõ.",
+     "AI tắt theo mặc định, chỉ bật khi chính sách dữ liệu đã được duyệt và có ngân sách tháng."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Trợ lý AI có thấy dữ liệu của phòng ban khác không?",
+    "a": "Chỉ khi người hỏi có quyền với dữ liệu đó. Trợ lý chạy dưới đúng quyền và phạm vi của người đặt câu hỏi."
+   },
+   {
+    "q": "Trợ lý AI có thể tự gửi tin nhắc nợ cho khách không?",
+    "a": "Không. Trợ lý chỉ soạn nháp; người dùng xem, sửa và tự gửi qua kênh đã được cấu hình."
+   },
+   {
+    "q": "Nếu AI trả lời sai thì sao?",
+    "a": "Câu trả lời luôn kèm nguồn để người dùng kiểm tra; hệ thống cảnh báo khi con số không khớp dữ liệu công cụ trả về, và quyết định cuối cùng vẫn thuộc về con người."
+   }
+  ]
+ },
+ "en": {
+  "slug": "ai-business-assistant-real-estate",
+  "title": "AI assistants for real estate: fast answers, right access",
+  "description": "An AI assistant lets executives, sales and collections ask data questions in plain language – within permissions, with sources, never deciding for people.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Picture a sales director’s morning: before the 8 o’clock meeting she needs the holds expiring today, the three agencies with the highest cancellation rates this month and the customers whose deposits are more than 30 days old without a contract. Normally she messages three people and waits for filtered spreadsheets. With an AI assistant properly connected to the management system, she types three questions and gets answers with data sources in seconds."
+   },
+   {
+    "type": "p",
+    "text": "It sounds simple, but for an AI assistant to be useful and safe in a real estate company, three issues must be solved: what data AI may read, whether its answers are right, and who is accountable for decisions based on them."
+   },
+   {
+    "type": "h2",
+    "text": "How an AI assistant differs from a generic chatbot"
+   },
+   {
+    "type": "p",
+    "text": "A chatbot on a general language model can write emails or summarise text, but knows nothing about your inventory, contracts or receivables. An assistant inside the management system differs in three ways:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "It has tools that read real data: transactions, instalment ageing, leads, service tickets, executive KPIs.",
+     "It runs under the asking user’s permissions: a salesperson asking for company-wide receivables is refused without the right access.",
+     "It knows the screen context: while viewing a ticket or contract, “summarise this for me” refers to that record."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "The path of a question"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "request-path",
+     "kind": "flow",
+     "title": "The path of a question to the AI assistant",
+     "caption": "A question passes permission checks, routing to the right agent, read-only tools and a number check before the answer is returned with sources.",
+     "alt": "Flow of a question to the AI assistant: user asks, permission and policy check, routing to a role-based agent, read-only tools within permissions, number check against tool data, answer with sources and append-only logging.",
+     "steps": [
+      {
+       "label": "User asks",
+       "detail": "With the current screen context"
+      },
+      {
+       "label": "Permission check",
+       "detail": "AI enabled, policy, budget"
+      },
+      {
+       "label": "Routing",
+       "detail": "Pick the agent for the question"
+      },
+      {
+       "label": "Read-only tools",
+       "detail": "Query within permissions"
+      },
+      {
+       "label": "Number check",
+       "detail": "Compare figures with tool data"
+      },
+      {
+       "label": "Answer with sources",
+       "detail": "Append-only log entry"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Each step is a guardrail. If AI is not enabled, the data policy is not approved or the monthly budget is exhausted, the question is refused with a clear reason instead of being answered from general knowledge."
+   },
+   {
+    "type": "h2",
+    "text": "Questions an assistant answers well"
+   },
+   {
+    "type": "h3",
+    "text": "Executives"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "How do this week’s sales compare with plan?",
+     "Which project has the largest overdue amount?",
+     "Summarise this month’s sales in five points."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Sales and CRM"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "List deposits older than 30 days without a contract.",
+     "Which of my leads are past their handling deadline?",
+     "Which units in subdivision B are still available?"
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Collections and customer service"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Instalments more than 60 days overdue in project A.",
+     "Which tickets are about to breach their SLA?",
+     "Draft a payment reminder for this instalment."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Three rules for asking good questions"
+   },
+   {
+    "type": "p",
+    "text": "Answer quality depends heavily on the question. State the scope – which project, phase and period: “overdue instalments” returns far more than “instalments more than 30 days overdue in project A as of today”. Ask one thing at a time, so each question is routed to the right agent and tool. And follow up when a number looks odd: ask for the breakdown by agency or open the source report before using the figure in a meeting."
+   },
+   {
+    "type": "h2",
+    "text": "What the assistant does not do"
+   },
+   {
+    "type": "p",
+    "text": "Make the boundaries clear to users from day one:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "It does not create, edit or delete business data.",
+     "It does not approve any document.",
+     "It does not message customers itself; drafts are reviewed, edited and sent by the user.",
+     "It does not draw legal conclusions, such as whether a project may open for sale – it only restates the status users have recorded.",
+     "It does not guess when data is missing; it says “no data” instead."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Measuring the assistant’s value"
+   },
+   {
+    "type": "p",
+    "text": "After three months, track a few simple measures:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Questions per user per week and the most common question types.",
+     "Share of answers whose numbers match the source data.",
+     "Share of questions refused for lack of permission – if high, permissions may be poorly designed or users may not understand their scope.",
+     "Model cost per user and feature against the report-consolidation time saved."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "The AI assistant in LandCore"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "An assistant panel in the top bar for users with AI permission, sending the record being viewed; quick-ask buttons on many detail screens go to the right agent.",
+     "A rule-first router picks a role-based agent; each agent uses only its own read tools, under the asking user’s permissions and scope.",
+     "Answers show data sources and blocked or refused states; the system checks where each number comes from and warns on mismatches.",
+     "Chat history is visible only to its owner, with masked personal data clearly flagged.",
+     "AI is off by default and enabled only once a data policy is approved and a monthly budget is set."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can the assistant see other departments’ data?",
+    "a": "Only if the asking user has access to it. The assistant runs under exactly the asker’s permissions and scope."
+   },
+   {
+    "q": "Can the assistant send payment reminders to customers itself?",
+    "a": "No. It only drafts; the user reviews, edits and sends through the configured channel."
+   },
+   {
+    "q": "What if AI answers incorrectly?",
+    "a": "Answers always cite sources so users can check; the system warns when numbers do not match the tool data, and the final decision stays with people."
+   }
+  ]
+ }
+}

@@ -3,18 +3,19 @@ import { Link } from 'react-router-dom';
 import { RotateCcw, Sparkles } from 'lucide-react';
 import { useLocale } from '../i18n/context';
 import { track } from '../lib/analytics';
-import { packageKeys, type PackageKey } from '../content/pricing-keys';
+import { type PackageKey } from '../content/pricing-keys';
 
 const level: Record<string, number> = { s: 0, m: 1, l: 2, xl: 3 };
+const tiers: PackageKey[] = ['starter', 'business', 'professional', 'enterprise'];
 
 /**
- * Deterministic, client-only suggestion: the highest tier any answer points to wins
- * (a group of 10+ legal entities is Corporate even when other answers are small).
- * It is indicative only – the page says so – and never shows a price.
+ * Deterministic, client-only suggestion: a wish to run on the company's own servers means On-Premise; otherwise the
+ * highest tier any size/scope answer points to wins. Indicative only – the page says so – and never shows a price.
  */
 export function recommendPackage(answers: Record<string, string>): PackageKey {
-  const max = Math.max(...Object.values(answers).map(a => level[a] ?? 0));
-  return packageKeys[Math.min(max, packageKeys.length - 1)];
+  if (answers.deploy === 'onprem') return 'onpremise';
+  const max = Math.max(0, ...Object.entries(answers).filter(([k]) => k !== 'deploy').map(([, a]) => level[a] ?? 0));
+  return tiers[Math.min(max, tiers.length - 1)];
 }
 
 export function PackageQuiz() {
@@ -53,7 +54,7 @@ export function PackageQuiz() {
               <p className="mt-3 text-[14px] font-semibold uppercase tracking-wider text-white/70">{q.result}</p>
               <p className="mt-1 font-display text-3xl font-extrabold" data-testid="quiz-package">{c.pricing.packages[rec].name}</p>
               <p className="mt-2 text-[14.5px] leading-relaxed text-white/80">{c.pricing.packages[rec].audience}</p>
-              <Link to={`${path('quote')}?package=${rec}`} onClick={() => track('click_quote', { package: rec, placement: 'pricing_quiz' })}
+              <Link to={`${path('quote')}?plan=${rec}`} onClick={() => track('click_pricing', { package: rec, placement: 'pricing_quiz' })}
                 className="mt-5 inline-flex h-11 items-center rounded-lg bg-accent px-5 text-[15px] font-semibold text-navy hover:bg-accent-600">{q.cta}</Link>
               <button type="button" onClick={() => setAnswers({})} className="ml-3 inline-flex h-11 items-center gap-1.5 text-[14px] font-semibold text-white/80 hover:text-white">
                 <RotateCcw className="h-4 w-4" aria-hidden="true" />{q.reset}

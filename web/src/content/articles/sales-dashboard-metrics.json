@@ -1,0 +1,371 @@
+{
+ "key": "sales-dashboard-metrics",
+ "published": "2026-09-22",
+ "topic": "business-intelligence",
+ "cover": "dashSales",
+ "modules": [
+  "analytics",
+  "sales",
+  "brokers"
+ ],
+ "related": [
+  "real-estate-kpi-framework",
+  "agency-sales-performance",
+  "sales-targets-vs-actual"
+ ],
+ "vi": {
+  "slug": "chi-so-dashboard-ban-hang-bat-dong-san",
+  "title": "Chỉ số dashboard bán hàng bất động sản: phễu, tốc độ, kênh",
+  "description": "Các chỉ số cần có trên dashboard bán hàng bất động sản: phễu giữ chỗ – đặt cọc – hợp đồng, tốc độ bán, tỷ lệ hủy, chiết khấu và hiệu quả theo đại lý, nhân viên.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Nếu dashboard điều hành trả lời câu hỏi “công ty có đang đi đúng hướng không”, thì dashboard bán hàng trả lời câu hỏi cụ thể hơn: hôm nay, tuần này, đội kinh doanh và các đại lý cần làm gì. Người xem chính là giám đốc kinh doanh, trưởng nhóm và quản lý kênh phân phối – những người cần chi tiết đến từng giao dịch, từng đại lý."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này đi qua các nhóm chỉ số nên có trên dashboard bán hàng bất động sản, cách định nghĩa từng chỉ số và những bẫy thường gặp khi đọc số."
+   },
+   {
+    "type": "h2",
+    "text": "Phễu bán hàng bất động sản"
+   },
+   {
+    "type": "p",
+    "text": "Khác với bán lẻ, một giao dịch bất động sản đi qua nhiều giai đoạn kéo dài từ vài ngày đến vài tháng. Phễu điển hình:"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "funnel",
+     "kind": "flow",
+     "title": "Phễu bán hàng của một dự án bất động sản",
+     "caption": "Mỗi bước chuyển là một điểm rơi rụng cần đo: lead thành giữ chỗ, giữ chỗ thành đặt cọc, đặt cọc thành hợp đồng.",
+     "alt": "Sơ đồ phễu bán hàng bất động sản gồm năm bước: lead, cơ hội, giữ chỗ, đặt cọc và ký hợp đồng mua bán, mỗi bước kèm chỉ số chuyển đổi cần theo dõi.",
+     "highlight": 3,
+     "steps": [
+      {
+       "label": "Lead",
+       "detail": "Nguồn, chiến dịch, SLA xử lý"
+      },
+      {
+       "label": "Cơ hội",
+       "detail": "Nhu cầu, ngân sách, căn quan tâm"
+      },
+      {
+       "label": "Giữ chỗ",
+       "detail": "Thời hạn, số căn mỗi người"
+      },
+      {
+       "label": "Đặt cọc",
+       "detail": "Phiếu thu đã xác nhận"
+      },
+      {
+       "label": "Ký hợp đồng",
+       "detail": "Hợp đồng mua bán đã ký"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Với mỗi bước, dashboard nên hiển thị số lượng, giá trị và tỷ lệ chuyển đổi sang bước tiếp theo trong cùng một nhóm thời gian (cohort). Ví dụ: trong số giữ chỗ tạo ra trong tháng 9, bao nhiêu phần trăm đã đặt cọc, sau trung bình bao nhiêu ngày."
+   },
+   {
+    "type": "h3",
+    "text": "Bẫy: so sánh chéo kỳ"
+   },
+   {
+    "type": "p",
+    "text": "Một lỗi phổ biến là chia số đặt cọc trong tháng cho số giữ chỗ trong tháng. Hai con số này có thể thuộc các khách khác nhau – nhiều đặt cọc tháng này đến từ giữ chỗ tháng trước. Tỷ lệ chuyển đổi đúng phải theo dõi cùng một nhóm giao dịch."
+   },
+   {
+    "type": "h2",
+    "text": "Tốc độ bán và tỷ lệ hấp thụ"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tỷ lệ hấp thụ: số căn bán (đặt cọc hoặc ký) trên số căn đã mở bán trong kỳ.",
+     "Tốc độ bán: số căn bán trung bình mỗi tuần, theo loại sản phẩm, theo phân khu.",
+     "Thời gian bán trung bình: từ ngày mở bán căn đến ngày đặt cọc.",
+     "Phân bố căn còn lại theo tầng, hướng, diện tích – để phát hiện sớm nhóm sản phẩm “khó bán”."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Tốc độ bán là đầu vào quan trọng cho phân tích độ nhạy và dự báo dòng tiền. Nếu tốc độ thực tế thấp hơn kịch bản cơ sở trong nhiều tuần liên tiếp, đó là tín hiệu cần xem lại giá hoặc chính sách."
+   },
+   {
+    "type": "h2",
+    "text": "Hủy, đổi căn và chiết khấu"
+   },
+   {
+    "type": "p",
+    "text": "Những chỉ số này thường bị bỏ qua nhưng phản ánh chất lượng doanh số:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tỷ lệ hủy theo giai đoạn (hủy giữ chỗ, hủy cọc, thanh lý hợp đồng) và theo lý do.",
+     "Số giao dịch đổi căn, đổi phương thức thanh toán.",
+     "Chiết khấu bình quân so với giá niêm yết, theo đại lý và theo nhân viên.",
+     "Số đề xuất chiết khấu vượt hạn mức và tỷ lệ được duyệt."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Doanh số cao đi kèm tỷ lệ hủy cao hoặc chiết khấu sâu bất thường ở một đại lý là tín hiệu cần kiểm tra."
+   },
+   {
+    "type": "h2",
+    "text": "Hiệu quả theo kênh, đại lý và nhân viên"
+   },
+   {
+    "type": "p",
+    "text": "Dashboard bán hàng nên cho phép phân rã mọi chỉ số trên theo kênh (trực tiếp, đại lý), theo từng đại lý và từng nhân viên. Một số chỉ số riêng cho kênh:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Doanh số và số giao dịch theo đại lý, so với chỉ tiêu giao.",
+     "Tỷ lệ chuyển đổi giữ chỗ sang đặt cọc theo đại lý.",
+     "Số khách trùng giữa các đại lý và kết quả xử lý.",
+     "Lead được giao và tỷ lệ xử lý đúng thời hạn theo nhân viên."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Định nghĩa và nguồn dữ liệu của từng chỉ số"
+   },
+   {
+    "type": "p",
+    "text": "Dashboard bán hàng chỉ đáng tin khi mỗi chỉ số có định nghĩa ghi rõ ràng. Với các chỉ số phễu, cần chốt ba điểm. Thứ nhất, giao dịch được tính vào bước nào khi nào: giữ chỗ tính từ lúc tạo hay lúc được xác nhận, đặt cọc tính từ lúc lập phiếu thu hay lúc người thứ hai xác nhận tiền đã về. Cách an toàn là tính đặt cọc khi phiếu thu đã được xác nhận, vì trước thời điểm đó tiền chưa chắc chắn. Thứ hai, giá trị giao dịch lấy theo giá niêm yết, giá sau chiết khấu hay giá trên hợp đồng; nên hiển thị rõ đơn vị và có hay không gồm VAT. Thứ ba, giao dịch đổi căn được tính là một giao dịch mới hay tiếp nối giao dịch cũ – nếu tính hai lần, doanh số sẽ bị thổi phồng."
+   },
+   {
+    "type": "p",
+    "text": "Nguồn dữ liệu nên là sự kiện giao dịch được hệ thống ghi lại tự động khi trạng thái thay đổi, không phải bảng tổng hợp do nhân viên cập nhật cuối ngày. Khi sự kiện được ghi kèm thời điểm, người thực hiện và kênh, mọi phân rã theo ngày, theo đại lý, theo nhân viên đều tính được mà không cần nhập thêm."
+   },
+   {
+    "type": "h2",
+    "text": "Nhịp sử dụng dashboard bán hàng"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Đầu ngày: giữ chỗ sắp hết hạn, lead mới chưa xử lý.",
+     "Họp tuần: phễu theo cohort, tốc độ bán, xếp hạng đại lý.",
+     "Cuối tháng: so với chỉ tiêu, hủy và chiết khấu, đề xuất điều chỉnh chính sách."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Một nguyên tắc nên giữ: mọi con số trên dashboard bán hàng phải mở được ra danh sách giao dịch chi tiết. Khi trưởng nhóm thấy tỷ lệ hủy tăng, họ cần biết ngay những giao dịch nào bị hủy và lý do, thay vì phải nhờ người khác lọc dữ liệu."
+   },
+   {
+    "type": "h2",
+    "text": "Dashboard bán hàng trên LandCore"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Dashboard bán hàng và dashboard động lấy dữ liệu từ sự kiện giao dịch: giữ chỗ, đặt cọc, ký hợp đồng, hủy.",
+     "Doanh số đại lý tính theo sự kiện; giao dịch hủy được ghi âm vào kỳ hủy để không sửa kỳ đã chốt.",
+     "Kế hoạch, chỉ tiêu có phiên bản và hiển thị “so với kế hoạch”.",
+     "Report Studio có bộ dữ liệu bảng hàng, sự kiện giao dịch, hợp đồng, lead, phễu marketing và bán hàng kênh đại lý; hỗ trợ gộp theo ngày, tuần, tháng, quý, pivot và xuất Excel có ghi nhật ký.",
+     "Lý do mất lead, lý do hủy được chọn từ danh mục bắt buộc, giúp phân tích nguyên nhân."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Tỷ lệ chuyển đổi nên tính theo kỳ hay theo cohort?",
+    "a": "Nên theo cohort: theo dõi cùng một nhóm giữ chỗ hoặc lead qua các bước, để tránh chia chéo các giao dịch thuộc kỳ khác nhau."
+   },
+   {
+    "q": "Giao dịch hủy nên trừ vào kỳ nào?",
+    "a": "Cách phổ biến là ghi âm vào kỳ hủy để các báo cáo đã chốt không thay đổi, đồng thời vẫn theo dõi được tỷ lệ hủy theo kỳ phát sinh."
+   },
+   {
+    "q": "Dashboard bán hàng khác dashboard điều hành thế nào?",
+    "a": "Dashboard bán hàng chi tiết đến giao dịch, đại lý và nhân viên, phục vụ hành động hằng ngày; dashboard điều hành tổng hợp và so với kế hoạch cho ban lãnh đạo."
+   }
+  ]
+ },
+ "en": {
+  "slug": "real-estate-sales-dashboard-metrics",
+  "title": "Real estate sales dashboard metrics: funnel, velocity, channels",
+  "description": "Metrics for a real estate sales dashboard: hold-deposit-contract funnel, sales velocity, cancellations, discounts and performance by agency and salesperson.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "If the executive dashboard answers “is the company on track?”, the sales dashboard answers something more concrete: what do the sales team and agencies need to do today and this week? Its viewers are the sales director, team leads and channel managers – people who need detail down to each transaction and agency."
+   },
+   {
+    "type": "p",
+    "text": "This article covers the metric groups a real estate sales dashboard should have, how to define each one and the traps in reading them."
+   },
+   {
+    "type": "h2",
+    "text": "The real estate sales funnel"
+   },
+   {
+    "type": "p",
+    "text": "Unlike retail, a real estate deal passes through several stages over days or months. A typical funnel:"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "funnel",
+     "kind": "flow",
+     "title": "The sales funnel of a real estate project",
+     "caption": "Each transition is a drop-off point to measure: lead to hold, hold to deposit, deposit to contract.",
+     "alt": "Five-step real estate sales funnel – lead, opportunity, hold, deposit and signed sale and purchase contract – each with the conversion metric to track.",
+     "highlight": 3,
+     "steps": [
+      {
+       "label": "Lead",
+       "detail": "Source, campaign, handling SLA"
+      },
+      {
+       "label": "Opportunity",
+       "detail": "Needs, budget, units of interest"
+      },
+      {
+       "label": "Hold",
+       "detail": "Expiry, units per person"
+      },
+      {
+       "label": "Deposit",
+       "detail": "Confirmed receipt"
+      },
+      {
+       "label": "Contract",
+       "detail": "Signed sale and purchase contract"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "For each step, show count, value and conversion to the next step within the same cohort – for example, of the holds created in September, what percentage became deposits and after how many days on average."
+   },
+   {
+    "type": "h3",
+    "text": "Trap: cross-period ratios"
+   },
+   {
+    "type": "p",
+    "text": "A common error is dividing this month’s deposits by this month’s holds. They may concern different customers – many deposits this month come from last month’s holds. True conversion tracks the same group of transactions."
+   },
+   {
+    "type": "h2",
+    "text": "Velocity and absorption"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Absorption: units sold (deposited or signed) over units released in the period.",
+     "Velocity: average units sold per week, by product type and subdivision.",
+     "Average time to sell: from release to deposit.",
+     "Remaining units by floor, orientation and size – to spot hard-to-sell groups early."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Velocity feeds sensitivity analysis and cash-flow forecasts. If actual velocity runs below the base case for several weeks, review prices or policies."
+   },
+   {
+    "type": "h2",
+    "text": "Cancellations, swaps and discounts"
+   },
+   {
+    "type": "p",
+    "text": "Often ignored, these reflect the quality of sales:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Cancellation rate by stage (hold, deposit, contract termination) and by reason.",
+     "Unit swaps and payment-method changes.",
+     "Average discount against list price, by agency and salesperson.",
+     "Discount requests above the limit and their approval rate."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "High sales combined with high cancellations or unusually deep discounts at one agency deserve a closer look."
+   },
+   {
+    "type": "h2",
+    "text": "Performance by channel, agency and salesperson"
+   },
+   {
+    "type": "p",
+    "text": "Every metric above should break down by channel (direct, agency), agency and salesperson. Channel-specific metrics include sales against assigned targets, hold-to-deposit conversion by agency, duplicate customers across agencies and their resolution, and leads handled within the deadline per salesperson."
+   },
+   {
+    "type": "h2",
+    "text": "Definitions and data sources"
+   },
+   {
+    "type": "p",
+    "text": "A sales dashboard is only trusted when each metric has a written definition. For funnel metrics, settle three points. When does a deal count at each stage – a hold when created or when confirmed; a deposit when the receipt is recorded or when a second person confirms the money arrived? The safe choice is to count deposits on confirmed receipts. Is value at list price, net of discount or contract price, and does it include VAT? And does a unit swap count as a new deal or a continuation? Counting it twice inflates sales."
+   },
+   {
+    "type": "p",
+    "text": "The source should be transaction events recorded automatically when status changes, not a summary updated by staff at day end. When each event carries a timestamp, the user and the channel, every breakdown by day, agency or salesperson can be computed without extra data entry."
+   },
+   {
+    "type": "h2",
+    "text": "Cadence"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Start of day: holds about to expire, new leads not yet handled.",
+     "Weekly meeting: cohort funnel, velocity, agency ranking.",
+     "Month end: versus target, cancellations and discounts, proposed policy changes."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Keep one rule: every number on the sales dashboard must open into a list of transactions, so a team lead who sees cancellations rising can see which deals and why without asking someone to filter data."
+   },
+   {
+    "type": "h2",
+    "text": "Sales dashboards in LandCore"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The sales dashboard and dynamic dashboards read transaction events: holds, deposits, signed contracts and cancellations.",
+     "Agency sales are event-based; cancellations are booked negatively in the cancellation period so closed periods do not change.",
+     "Plans and targets are versioned and shown as “versus plan”.",
+     "Report Studio offers datasets for inventory, transaction events, contracts, leads, the marketing funnel and agency-channel sales, with day/week/month/quarter grouping, pivots and audited Excel export.",
+     "Lost-lead and cancellation reasons come from a mandatory list, making root-cause analysis possible."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Should conversion be measured by period or by cohort?",
+    "a": "By cohort: follow the same group of holds or leads through the stages to avoid dividing across periods."
+   },
+   {
+    "q": "Which period absorbs a cancellation?",
+    "a": "Commonly the cancellation period, booked negatively, so closed reports stay unchanged while you can still analyse cancellations by original period."
+   },
+   {
+    "q": "How does a sales dashboard differ from an executive one?",
+    "a": "It goes down to transactions, agencies and salespeople for daily action; the executive dashboard summarises and compares with plan for leadership."
+   }
+  ]
+ }
+}

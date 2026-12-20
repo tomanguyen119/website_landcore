@@ -1,0 +1,368 @@
+{
+  "key": "sale-purchase-contract-management",
+  "published": "2026-10-04",
+  "topic": "real-estate-management",
+  "cover": "contracts",
+  "modules": [
+    "contracts",
+    "sales",
+    "legal"
+  ],
+  "related": [
+    "contract-template-governance",
+    "signing-authority-two-person",
+    "contract-document-archiving"
+  ],
+  "vi": {
+    "slug": "quan-ly-hop-dong-mua-ban-bat-dong-san",
+    "title": "Quản lý hợp đồng mua bán bất động sản trên một hệ thống",
+    "description": "Quản lý hợp đồng mua bán bất động sản: soạn từ giao dịch, kiểm tra nhất quán, rà soát pháp lý, phê duyệt, ký hai người, phụ lục và lưu trữ phiên bản.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Hợp đồng mua bán là văn bản có giá trị lớn nhất mà chủ đầu tư ký với khách hàng. Một dự án vài nghìn căn đồng nghĩa với vài nghìn hợp đồng, mỗi hợp đồng có thể đi kèm nhiều phụ lục trong suốt vòng đời: đổi phương thức thanh toán, điều chỉnh diện tích, bổ sung đồng sở hữu. Khi hợp đồng được quản lý bằng tệp Word rời rạc, mỗi bản lưu một nơi, doanh nghiệp đối mặt với những câu hỏi khó trả lời: bản nào là bản đã ký, phụ lục nào đang hiệu lực, lịch thanh toán thực tế của khách là gì."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách quản lý hợp đồng mua bán bất động sản như một đối tượng dữ liệu có vòng đời, gắn chặt với giao dịch, lịch thanh toán và công nợ."
+      },
+      {
+        "type": "h2",
+        "text": "Vòng đời của một hợp đồng mua bán"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "contract-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời hợp đồng mua bán",
+          "caption": "Hợp đồng chỉ có một bản đã ký có hiệu lực tại một thời điểm; mọi thay đổi sau ký đi qua phụ lục có duyệt.",
+          "alt": "Lưu đồ sáu bước: soạn thảo từ giao dịch, kiểm tra nhất quán, rà soát pháp lý, phê duyệt, ký và xác nhận ký, phụ lục và thanh lý nếu có.",
+          "steps": [
+            {
+              "label": "Soạn từ giao dịch",
+              "detail": "Mẫu đã duyệt, dữ liệu chép sẵn"
+            },
+            {
+              "label": "Kiểm tra nhất quán",
+              "detail": "Giá, lịch, bên mua, thẩm quyền"
+            },
+            {
+              "label": "Rà soát pháp lý",
+              "detail": "Điều khoản khác mẫu"
+            },
+            {
+              "label": "Phê duyệt",
+              "detail": "Theo giá trị, loại hợp đồng"
+            },
+            {
+              "label": "Ký, xác nhận ký",
+              "detail": "Hai người, lịch theo hợp đồng"
+            },
+            {
+              "label": "Phụ lục, thanh lý",
+              "detail": "Có duyệt, giữ lịch sử"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Soạn hợp đồng từ dữ liệu, không từ tệp cũ"
+      },
+      {
+        "type": "p",
+        "text": "Thói quen phổ biến là mở hợp đồng của khách trước, sửa tên, sửa mã căn, sửa giá rồi lưu thành hợp đồng mới. Cách làm này là nguồn gốc của rất nhiều sai sót: còn sót tên khách cũ ở một trang, quên sửa diện tích, dùng điều khoản của phiên bản mẫu đã hết hiệu lực."
+      },
+      {
+        "type": "p",
+        "text": "Cách đúng là hợp đồng được sinh ra từ giao dịch đã đặt cọc và mẫu hợp đồng đang hiệu lực. Mọi dữ liệu như bên mua, căn, diện tích, giá, thuế, kinh phí bảo trì, lịch thanh toán, chính sách phạt chậm trả được trộn tự động. Thời hạn của các đợt chưa có ngày cụ thể được in bằng câu chữ chuẩn hóa từ mẫu lịch thanh toán. Số tiền bằng chữ được sinh tự động để tránh sai lệch với số."
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm tra nhất quán trước khi trình"
+      },
+      {
+        "type": "p",
+        "text": "Trước khi hợp đồng được trình duyệt, hệ thống nên tự kiểm tra một loạt điều kiện để người duyệt không phải dò từng con số:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giá trị hợp đồng khớp báo giá đã được khách chấp nhận.",
+          "Lịch thanh toán đủ 100%, không vượt các trần lũy kế theo quy tắc của dự án.",
+          "Bên mua có đúng một người mua chính, tổng tỷ lệ sở hữu đủ 100%.",
+          "Giao dịch vẫn ở trạng thái đã đặt cọc, căn vẫn thuộc giao dịch.",
+          "Mẫu hợp đồng ở phiên bản đã duyệt.",
+          "Người ký có thẩm quyền với loại và giá trị hợp đồng."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Lỗi ở bất kỳ kiểm tra nào phải được sửa ở nguồn, tức là ở giao dịch hoặc cấu hình, chứ không sửa trực tiếp trên văn bản."
+      },
+      {
+        "type": "h2",
+        "text": "Rà soát pháp lý và phê duyệt"
+      },
+      {
+        "type": "p",
+        "text": "Không phải hợp đồng nào cũng cần pháp chế đọc từng chữ. Nếu hợp đồng được sinh từ mẫu đã duyệt mà không có thỏa thuận riêng, pháp chế chỉ cần xác nhận nhanh. Ngược lại, hợp đồng có điều khoản riêng, như thời hạn bàn giao khác hoặc cam kết đặc biệt, cần được rà soát kỹ. Phê duyệt theo giá trị và loại hợp đồng giúp tập trung thời gian của lãnh đạo vào những hợp đồng có rủi ro cao. Hợp đồng nên bị khóa sửa trong lúc đang duyệt, người soạn không tự duyệt, và mọi ý kiến của người duyệt được lưu lại trong lịch sử phê duyệt. Khi bị trả lại, hợp đồng quay về người soạn kèm lý do cụ thể, thay vì trao đổi qua điện thoại mà không ai ghi nhận."
+      },
+      {
+        "type": "h2",
+        "text": "Ký và xác nhận ký bởi hai người"
+      },
+      {
+        "type": "p",
+        "text": "Hợp đồng ký tay cần được ghi nhận trên hệ thống bởi một người, kèm bản scan, và được người thứ hai xác nhận đúng phiên bản đã duyệt, đủ chữ ký và dấu. Chỉ khi xác nhận, giao dịch và căn mới chuyển sang trạng thái đã ký, và lịch thanh toán theo hợp đồng chính thức thay thế lịch cọc. Thẩm quyền ký phía chủ đầu tư cũng nên được quản lý: ai được ký loại hợp đồng nào, đến giá trị bao nhiêu, theo văn bản ủy quyền nào."
+      },
+      {
+        "type": "h2",
+        "text": "Phụ lục hợp đồng: thay đổi sau ký"
+      },
+      {
+        "type": "p",
+        "text": "Sau khi ký, mọi thay đổi về giá, phương thức thanh toán hay bên mua đều phải đi qua phụ lục. Một nguyên tắc quan trọng với phụ lục đổi phương thức thanh toán: số tiền đã thu giữ nguyên, chỉ phần chưa thu được xếp lại; các đợt cũ chưa thu được đánh dấu bị thay thế thay vì bị xóa. Phụ lục cũng cần được kiểm tra trần thu tiền trên giá mới, được duyệt và xác nhận ký như hợp đồng gốc."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "contract-vs-file",
+          "kind": "compare",
+          "title": "Hợp đồng là tệp Word và hợp đồng là dữ liệu",
+          "caption": "Khi hợp đồng là dữ liệu có vòng đời, lịch thanh toán, công nợ và trạng thái căn luôn khớp với văn bản đã ký.",
+          "alt": "So sánh: hợp đồng là tệp Word dễ sót dữ liệu cũ, không biết bản nào đã ký, phụ lục rời rạc; hợp đồng là dữ liệu được sinh từ giao dịch, có kiểm tra, phiên bản và lịch thanh toán gắn liền.",
+          "left": {
+            "title": "Hợp đồng là tệp Word",
+            "items": [
+              "Sửa từ hợp đồng cũ, dễ sót",
+              "Không rõ bản nào đã ký",
+              "Phụ lục lưu rời rạc",
+              "Lịch thu nhập lại vào Excel"
+            ]
+          },
+          "right": {
+            "title": "Hợp đồng là dữ liệu",
+            "items": [
+              "Sinh từ giao dịch và mẫu",
+              "Phiên bản đã ký được xác nhận",
+              "Phụ lục gắn với hợp đồng gốc",
+              "Lịch thanh toán sinh từ hợp đồng"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Lưu trữ và truy xuất"
+      },
+      {
+        "type": "p",
+        "text": "Bản hợp đồng đã ký nên được lưu trong kho tài liệu có phiên bản, phân quyền theo mức mật và có nhật ký truy cập, vì hợp đồng chứa dữ liệu cá nhân của khách hàng. Việc tạo lại văn bản từ mẫu nên tạo phiên bản mới chứ không ghi đè bản cũ. Khi khách hàng, ngân hàng cho vay hay cơ quan nhà nước yêu cầu bản sao hợp đồng, người được giao nhiệm vụ cần tìm được ngay bản đã ký cùng mọi phụ lục đang hiệu lực, thay vì lục tìm trong nhiều thư mục."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore quản lý hợp đồng mua bán như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore soạn hợp đồng từ giao dịch đã cọc với giá trị chép từ báo giá, dùng mẫu hợp đồng có duyệt và tạo văn bản Word với trường trộn, dòng lặp các đợt thanh toán và số tiền bằng chữ. Hợp đồng qua 10 kiểm tra nhất quán, rà soát pháp lý, phê duyệt theo quy trình hợp đồng, ký tay do một người ghi nhận và người thứ hai xác nhận; thẩm quyền ký là hai người. Khi xác nhận, giao dịch và căn sang đã ký, lịch thanh toán theo hợp đồng thay lịch cọc. Đổi phương thức sau ký dùng phụ lục chỉ xếp lại phần chưa thu. Lịch sử phê duyệt hiển thị trên trang chi tiết hợp đồng; văn bản lưu trong kho tài liệu có phiên bản."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên cho phép sửa trực tiếp văn bản hợp đồng đã sinh?",
+        "a": "Hạn chế tối đa. Sai sót nên được sửa ở dữ liệu nguồn rồi tạo lại văn bản; điều khoản riêng cần được pháp chế rà soát và ghi nhận."
+      },
+      {
+        "q": "Phụ lục đổi phương thức thanh toán ảnh hưởng gì tới tiền đã thu?",
+        "a": "Tiền đã thu giữ nguyên; chỉ phần chưa thu được xếp lại theo phương thức mới, và các đợt cũ chưa thu được đánh dấu bị thay thế."
+      },
+      {
+        "q": "Vì sao cần người thứ hai xác nhận hợp đồng đã ký?",
+        "a": "Để bảo đảm bản ký đúng phiên bản đã duyệt, đủ chữ ký và dấu, trước khi trạng thái giao dịch, căn và lịch thanh toán thay đổi."
+      }
+    ]
+  },
+  "en": {
+    "slug": "sale-purchase-contract-management",
+    "title": "Managing Real Estate Sale and Purchase Contracts in One System",
+    "description": "Manage real estate sale and purchase contracts: drafting from the deal, consistency checks, legal review, approval, two-person signing, addenda and versions.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "The sale and purchase contract is the most valuable document a developer signs with a buyer. A project of a few thousand units means a few thousand contracts, each of which may gather several addenda over its life: a payment method change, an area adjustment, a new co-owner. When contracts are managed as loose Word files saved in different places, the business faces hard questions: which copy was signed, which addendum is in force, what is the buyer's actual schedule?"
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to manage sale and purchase contracts as data objects with a lifecycle, tightly linked to the transaction, the payment schedule and receivables."
+      },
+      {
+        "type": "h2",
+        "text": "The life of a sale and purchase contract"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "contract-lifecycle",
+          "kind": "flow",
+          "title": "The sale and purchase contract lifecycle",
+          "caption": "Only one signed version is in force at any time; every change after signing goes through an approved addendum.",
+          "alt": "Six-step flow: drafted from the transaction, consistency checks, legal review, approval, signing and confirmation, addenda and liquidation if any.",
+          "steps": [
+            {
+              "label": "Draft from the deal",
+              "detail": "Approved template, data pre-filled"
+            },
+            {
+              "label": "Consistency checks",
+              "detail": "Price, schedule, buyers, authority"
+            },
+            {
+              "label": "Legal review",
+              "detail": "Terms that differ from template"
+            },
+            {
+              "label": "Approval",
+              "detail": "By value and contract type"
+            },
+            {
+              "label": "Sign, confirm",
+              "detail": "Two people, contract schedule"
+            },
+            {
+              "label": "Addenda, liquidation",
+              "detail": "Approved, history kept"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Draft from data, not from old files"
+      },
+      {
+        "type": "p",
+        "text": "A common habit is to open the previous buyer's contract, change the name, unit and price, and save it as a new contract. This causes many errors: the old buyer's name left on one page, an area not updated, clauses from an expired template version."
+      },
+      {
+        "type": "p",
+        "text": "The right way is to generate the contract from the deposited transaction and the template in force. Buyer, unit, area, price, tax, maintenance fund, schedule and late-payment policy are merged automatically. Installments without dates are printed with standardised wording from the schedule template. Amounts in words are generated automatically so they never contradict the figures."
+      },
+      {
+        "type": "h2",
+        "text": "Consistency checks before submission"
+      },
+      {
+        "type": "p",
+        "text": "Before a contract is submitted, the system should check a series of conditions so approvers do not have to hunt through every figure:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Contract value matches the quotation the buyer accepted.",
+          "The schedule totals 100% and stays within the project's cumulative caps.",
+          "There is exactly one main buyer and ownership shares total 100%.",
+          "The transaction is still deposited and the unit still belongs to it.",
+          "The template is an approved version.",
+          "The signatory has authority for this contract type and value."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Any failed check is fixed at the source, in the transaction or configuration, never directly in the document."
+      },
+      {
+        "type": "h2",
+        "text": "Legal review and approval"
+      },
+      {
+        "type": "p",
+        "text": "Not every contract needs legal to read every word. If it was generated from an approved template with no special terms, a quick confirmation is enough. Contracts with special terms, such as a different handover date or a particular commitment, need careful review. Approval by value and contract type focuses leadership time on the riskiest contracts. The contract should be locked while under approval, the drafter should not approve, and every approver comment should be kept in the approval history. When returned, the contract goes back to the drafter with a specific reason rather than a phone call nobody records."
+      },
+      {
+        "type": "h2",
+        "text": "Two-person signing and confirmation"
+      },
+      {
+        "type": "p",
+        "text": "A paper-signed contract should be recorded in the system by one person with a scan, and confirmed by a second person as the approved version with all signatures and seals. Only then do the transaction and unit become signed and the contract schedule officially replace the deposit schedule. The developer's signing authority should be managed too: who may sign which contract types, up to what value, under which power of attorney."
+      },
+      {
+        "type": "h2",
+        "text": "Addenda: changes after signing"
+      },
+      {
+        "type": "p",
+        "text": "After signing, any change to price, payment method or buyers goes through an addendum. One key principle for payment-method addenda: money already collected stays unchanged and only the uncollected balance is rescheduled; old unpaid installments are marked superseded rather than deleted. Addenda are also checked against collection caps on the new price, approved and confirmed like the original contract."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "contract-vs-file",
+          "kind": "compare",
+          "title": "Contracts as Word files vs contracts as data",
+          "caption": "When the contract is data with a lifecycle, the schedule, receivables and unit status always match the signed document.",
+          "alt": "Comparison: contracts as Word files leave old data behind, hide which copy was signed and scatter addenda; contracts as data are generated from the deal with checks, versions and a linked schedule.",
+          "left": {
+            "title": "Contract as a Word file",
+            "items": [
+              "Edited from an old contract",
+              "Unclear which copy was signed",
+              "Addenda stored separately",
+              "Schedule retyped into Excel"
+            ]
+          },
+          "right": {
+            "title": "Contract as data",
+            "items": [
+              "Generated from deal and template",
+              "Signed version confirmed",
+              "Addenda linked to the contract",
+              "Schedule generated from contract"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Storage and retrieval"
+      },
+      {
+        "type": "p",
+        "text": "Signed contracts should be stored in a versioned document repository with access by confidentiality level and an access log, because contracts contain buyers' personal data. Regenerating a document from a template should create a new version rather than overwrite the old one."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore manages sale and purchase contracts"
+      },
+      {
+        "type": "p",
+        "text": "LandCore drafts contracts from deposited transactions with the value copied from the quotation, using approved templates and generating Word documents with merge fields, repeating installment rows and amounts in words. Contracts pass 10 consistency checks, legal review and approval through the contract workflow; paper signing is recorded by one person and confirmed by a second, under two-person signing authority. On confirmation, the transaction and unit become signed and the contract schedule replaces the deposit schedule. Payment-method changes after signing use an addendum that reschedules only the uncollected balance. Approval history is shown on the contract page, and documents are stored in a versioned repository."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should generated contract documents be edited directly?",
+        "a": "As little as possible. Fix errors in the source data and regenerate; special terms should be reviewed and recorded by legal."
+      },
+      {
+        "q": "What does a payment-method addendum do to money already collected?",
+        "a": "Collected money stays as is; only the uncollected balance is rescheduled under the new method, and old unpaid installments are marked superseded."
+      },
+      {
+        "q": "Why does a second person confirm a signed contract?",
+        "a": "To ensure the signed copy is the approved version with all signatures and seals before the transaction, unit and schedule change status."
+      }
+    ]
+  }
+}

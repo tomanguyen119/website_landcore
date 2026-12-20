@@ -1,165 +1,84 @@
-// "LandCore vs Excel & disconnected software" comparison page.
-// Every LandCore statement is checked against LANDCORE_FEATURE_INVENTORY.md; no customers, market figures or competitor names.
+// "LandCore vs spreadsheets (Excel / Google Sheets) / disconnected tools" page (English). Same facts as content/vi/compare.ts.
 import type { CompareContent } from '../vi/compare';
 
 export const compare: CompareContent = {
-  metaTitle: 'Construction management spreadsheets vs ERP | LandCore',
-  metaDescription: 'Construction management spreadsheets vs ERP: when Excel is still enough, signs it is time to replace Excel, and a sensible step-by-step path to moving off it.',
-  eyebrow: 'Comparison',
-  title: 'LandCore vs Excel & disconnected software: when to make the move',
-  lead: 'Excel is flexible and familiar, and many construction companies have run well on it for years. This page compares both approaches honestly, shows when Excel is still enough, and explains how to move to construction management software without disrupting work.',
+  metaTitle: 'Managing real estate in Excel or software? LandCore vs spreadsheets | LandCore',
+  metaDescription: 'How far can spreadsheets take a real estate business for inventory, holds, contracts and receivables? An honest comparison of spreadsheets and LandCore, the signs it is time to switch, and a migration path.',
+  eyebrow: 'Compare',
+  title: 'LandCore vs spreadsheets: when should a real estate business switch?',
+  lead: 'Excel and Google Sheets are flexible, familiar and good enough at the start. As projects, agencies and units grow, inventory, holds, contracts and receivables spread across many files start to drift apart and create risk. This page compares both approaches honestly.',
 
-  tableTitle: 'Excel / disconnected tools vs LandCore, task by task',
+  tableTitle: 'Spreadsheets / disconnected tools vs LandCore, task by task',
   colTopic: 'Topic',
-  colSheets: 'Excel / disconnected tools',
+  colSheets: 'Spreadsheets / disconnected tools',
   colLandcore: 'LandCore',
   rows: [
-    {
-      topic: 'Data sources',
-      sheets: 'One file per department: estimating, purchasing, stores, accounting. Figures are copied across and drift apart.',
-      landcore: 'One shared database for estimates, budgets, purchasing, stock, contracts and finance, with shared master data and cost codes.',
-    },
-    {
-      topic: 'Versions',
-      sheets: '“Final”, “final v2” files sent by email and chat; hard to tell who changed what, and when.',
-      landcore: 'Estimate versions with section-level comparison; original and revised budgets; WBS baselines to compare against.',
-    },
-    {
-      topic: 'Approvals',
-      sheets: 'Wet signatures or an “ok” in a chat; no record of who approved or against which limit.',
-      landcore: 'Configurable multi-step approval by value threshold, with delegation; approval history kept on every document.',
-    },
-    {
-      topic: 'Budget vs commitment vs actual',
-      sheets: 'Usually only the estimate vs invoiced cost; orders placed but not yet delivered are easily missed.',
-      landcore: 'Budget / Committed / Incurred / Forecast by WBS × cost code; can warn on or block commitments that exceed budget.',
-    },
-    {
-      topic: 'Progress',
-      sheets: 'Self-reported quantities compiled by hand each week; hard to match against cost incurred.',
-      landcore: 'WBS progress entries verified by a second person before roll-up; plan vs actual. Tasks have a Gantt chart with dependencies, critical path and plan-version comparison.',
-    },
-    {
-      topic: 'Purchasing & stock',
-      sheets: 'Requests, quotes and stock slips are scattered; site stock levels lag behind.',
-      landcore: 'Purchase requests with stock check, sealed RFQs, POs, receipts and issues; issues to site post cost to the WBS.',
-    },
-    {
-      topic: 'Cash flow',
-      sheets: 'A separate cash-flow sheet owned by one person; hard to separate firm figures from expected ones.',
-      landcore: 'Project and company cash-flow forecasts labelled actual / confirmed / forecast; weekly payment plan based on available balance.',
-    },
-    {
-      topic: 'Permissions & audit',
-      sheets: 'File passwords or hidden sheets; whoever has the file sees everything, including cost and margin.',
-      landcore: 'Role-based permissions with data scope by company, branch and project, checked on the server; audit log of actions.',
-    },
-    {
-      topic: 'Reporting speed',
-      sheets: 'Monthly reports take days of collecting files and checking formulas; figures may be stale on arrival.',
-      landcore: 'Dashboards and reports read live operational data; build your own reports, schedule delivery; export to Excel, PDF, CSV.',
-    },
-    {
-      topic: 'Field data',
-      sheets: 'Photos and notes live in phones and chat groups; hard to find again at acceptance or in a dispute.',
-      landcore: 'Site diary; field issues with before/after photos, recordable offline. Responsive web on phones, no native app.',
-    },
+    { topic: 'Source of data', sheets: 'One file per team: inventory, customers, contracts, collections, commissions. Figures are copied across and drift apart.', landcore: 'One shared database from land bank, projects and units to transactions, contracts, collections and accounting; modules share the same master data.' },
+    { topic: 'Inventory & unit status', sheets: 'Colour-coded sheets sent around in many versions; two salespeople can offer the same unit.', landcore: 'Inventory grid by project, sub-zone and tower, with unit status driven by real transactions; bulk unit import with a preview and confirm step.' },
+    { topic: 'Holds & unit conflicts', sheets: 'Holds tracked by hand, expiry remembered by people; overlapping agency holds are hard to spot.', landcore: 'Holds are serialised by the system so a unit has only one active hold; limits, extensions, automatic expiry; per-agency hold quotas.' },
+    { topic: 'Legal & sales readiness', sheets: 'Legal documents in a separate file; nothing stops a deposit when the legal file is incomplete.', landcore: 'A sales gate per sub-zone (Closed → Hold → Deposit → Contract) with required documents; transactions and contracts are blocked until the gate allows them.' },
+    { topic: 'Price lists & policies', sheets: 'Prices, discounts and promotions live in different files; hard to tell which version a quote used.', landcore: 'Versioned, approved price lists; quotes computed from price list + policy + promotion + VAT + payment schedule; discounts beyond authority go through approval.' },
+    { topic: 'Contracts', sheets: 'Drafted from Word templates and edited by hand for each buyer; hard to control which version is in use.', landcore: 'Versioned contract templates, .docx contracts generated from transaction data, appendices, configurable signing authority.' },
+    { topic: 'Collections & receivables', sheets: 'Instalment schedules calculated by hand; ageing and late penalties compiled at month end.', landcore: 'Schedules generated from the payment plan; receipts, instalment receivables, ageing, payment reminders and late penalties from configured rules.' },
+    { topic: 'Agencies & commissions', sheets: 'Commission statements built by hand per agency, error-prone when deals are cancelled or units swapped.', landcore: 'Configurable commission policies (%, fixed, tiered, target bonus), recalculated on cancellation or unit swap, statements per period, confirmed by agencies on their portal.' },
+    { topic: 'Approvals & control', sheets: 'Approvals by chat message or wet signature; no record of who approved and against which threshold.', landcore: 'Configurable multi-step approvals, delegation, four-eyes rule (maker ≠ checker), append-only audit log.' },
+    { topic: 'Access & security', sheets: 'Whoever has the file sees everything, including customers’ personal data.', landcore: 'Role-based permissions, legal-entity data isolation at database level, encrypted personal data, two-factor authentication.' },
+    { topic: 'Executive reporting', sheets: 'Compiled by hand from many files, days late and dependent on whoever builds the report.', landcore: 'KPI dashboard, dynamic dashboards, Report Studio with audited Excel/CSV export; figures follow the viewer’s permissions.' },
   ],
 
-  hiddenTitle: 'The hidden costs of running on spreadsheets',
+  hiddenTitle: 'The hidden cost of running on spreadsheets',
   hidden: [
-    {
-      title: 'Time spent collecting and reconciling',
-      text: 'Engineers, QS and accountants spend hours every month copying figures and chasing differences between files. That time adds nothing to the project and peaks exactly when a report is urgent.',
-    },
-    {
-      title: 'Formula errors that go unnoticed',
-      text: 'One overwritten cell, a SUM range missing rows or a broken file link can throw off a whole summary. Excel raises no alarm, so errors often surface only at final settlement.',
-    },
-    {
-      title: 'Dependence on the file owner',
-      text: 'When the person who built the workbook leaves or moves project, the logic leaves with them. Whoever takes over has to reverse-engineer it or start again.',
-    },
-    {
-      title: 'Decisions on late numbers',
-      text: 'When cost, commitments and progress are consolidated weeks after the fact, overruns are spotted weeks late too – when it is already hard to change purchasing or the construction approach.',
-    },
+    { title: 'Double-selling units', text: 'When unit status is not updated instantly, two deals can hit the same unit; cleaning up costs time and reputation.' },
+    { title: 'Deposits before legal readiness', text: 'Without an automatic block, opening sales too early depends entirely on each person’s care.' },
+    { title: 'Receivables that do not reconcile', text: 'Schedules, receipts and accounting sit in different files, so each team reports a different balance.' },
+    { title: 'Commission disputes', text: 'Hand-made statements are hard to explain after cancellations, unit swaps or mid-period policy changes.' },
+    { title: 'Personal data exposure', text: 'Customer files travel by email and chat; nobody knows who holds a copy.' },
+    { title: 'Late reporting', text: 'Executives get figures after days of compiling, while decisions are needed during the sales launch.' },
   ],
 
-  signsTitle: '6 signs it is time to move off spreadsheets',
+  signsTitle: 'Signs it is time to move off spreadsheets',
   signs: [
-    'The same metric comes back with a different number from each department.',
-    'The monthly project cost report takes days to compile and still needs repeated corrections.',
-    'You run several projects at once and management cannot say for sure which ones are losing money.',
-    'Budget overruns are discovered at final settlement, not while there is still time to act.',
-    'Purchase and payment approvals happen in chat messages, with no trace of who approved what, based on which figures.',
-    'A few people hold the “master files” and everyone else waits for them.',
+    'Two or three projects, or several sub-zones on sale at the same time.',
+    'Working with several agencies that need inventory allocation and hold quotas.',
+    'A unit has already been double-booked or shown with the wrong status.',
+    'Instalment receivables are reconciled by hand between sales and accounting.',
+    'Several legal entities must keep data apart yet report together.',
+    'Executives need same-day sales and collection figures.',
   ],
-
-  stillFineTitle: 'When Excel is still enough',
+  stillFineTitle: 'When spreadsheets are still enough',
   stillFine: [
-    'You run one or two small projects at a time and the owner personally oversees every payment.',
-    'Processes are still changing and departments have not agreed how to work – standardise first, move to software later.',
-    'Your need is mainly one-off estimates or quick calculations, not tracking cost, purchasing and cash flow per project.',
-    'Nobody has time to lead an implementation: a well-organised workbook beats software that nobody uses.',
+    'One small project, few units, one sales team and no agencies.',
+    'Early feasibility work, before sales open and before any contract.',
+    'One-off analyses that need no version control or permissions.',
   ],
 
-  migrationTitle: 'Replacing Excel for construction management: 5 sensible steps',
+  migrationTitle: 'Moving from spreadsheets to LandCore',
   migration: [
-    {
-      title: 'Set the scope',
-      text: 'Pick the few most painful problems (for example project budget vs cost, or purchasing and stock) instead of moving everything at once. Name an owner and define what success looks like.',
-    },
-    {
-      title: 'Clean up master data',
-      text: 'Tidy partner, material, unit, cost code (CBS) and WBS template lists, and merge duplicate codes before loading. This is the most laborious step and it sets data quality from then on.',
-    },
-    {
-      title: 'Agree opening balances and budgets',
-      text: 'Choose a cut-over date: receivables and payables, stock, contracts in progress and each project’s remaining budget. Budgets can be imported from Excel by WBS × cost code.',
-    },
-    {
-      title: 'Pilot one project',
-      text: 'Choose a live project with a willing team. Run a full cycle: purchase request → approval → order → receipt → issue to site → cost report.',
-    },
-    {
-      title: 'Run in parallel, then cut over',
-      text: 'Keep Excel running alongside for one or two reporting periods to reconcile. Once the figures match, set the date the old files stop being updated and bring the remaining projects in.',
-    },
+    { title: 'Discovery', text: 'Review the files in use and today’s sales, approval and collection processes.' },
+    { title: 'Configuration', text: 'Set up legal entities, projects, sub-zones, roles, approval flows and business rules.' },
+    { title: 'Data migration', text: 'Bulk-import units from a file with preview and confirm; move customers and live deals within the agreed scope.' },
+    { title: 'Parallel run', text: 'Run one project or sub-zone first and reconcile the figures with the old spreadsheets.' },
+    { title: 'Roll-out', text: 'Bring the remaining projects, modules and agencies on board once the team is comfortable.' },
   ],
 
-  limitsTitle: 'Being clear about LandCore’s scope',
+  limitsTitle: 'Stated plainly, so you can decide well',
   limits: [
-    'The LandCore user interface is currently available in Vietnamese only.',
-    'The task Gantt uses calendar days (no working calendars or public holidays yet) and does not import or export Microsoft Project or Primavera files.',
-    'No government norms or unit prices are preloaded: you import the officially published norm and price sets from Excel and verify them.',
-    'Excel stays useful: copy and paste estimate data with Excel, import norms, budgets and WBS from Excel, and export reports to Excel.',
+    'Bulk import is available for the unit catalogue; other data migration is delivered as an implementation work item within the agreed scope.',
+    'Contracts are generated as .docx; LandCore does not yet offer digital / electronic signatures.',
+    'Customers cannot yet place holds, deposits or online payments on the customer portal.',
+    'Software does not replace process: results depend on agreeing business rules before implementation.',
   ],
 
   faqTitle: 'Frequently asked questions',
   faq: [
-    {
-      q: 'How long does it take to replace Excel with construction management software?',
-      a: 'It depends on scope and how clean your master data is. The safe route is to start with one pilot project, run in parallel for one or two reporting periods, then expand.',
-    },
-    {
-      q: 'Do we have to give up Excel completely?',
-      a: 'No. Excel remains useful for quick calculations and ad-hoc analysis. LandCore imports some data from Excel (norms, budgets, WBS, bank statements) and exports reports to Excel.',
-    },
-    {
-      q: 'Can we reuse estimates we built in Excel?',
-      a: 'The LandCore estimate grid supports copy and paste with Excel, and norm sets can be imported from Excel with a row-by-row error preview. For large historical data, test on a sample before fixing the migration scope.',
-    },
-    {
-      q: 'Does the site team need to install an app?',
-      a: 'There is no native app; LandCore is a responsive web application that runs in a phone browser. Field issues with photos can be recorded offline and sync later; site diaries and progress entries need a connection.',
-    },
-    {
-      q: 'Does a small contractor need an ERP?',
-      a: 'Not always. If you run few projects and the owner oversees every payment, a well-organised workbook may be enough. An ERP pays off when there are many projects, many people entering data and a real need to control approvals.',
-    },
+    { q: 'Can we keep using Excel alongside LandCore?', a: 'Yes. Report Studio and dashboards export to Excel/CSV for further analysis, and every export is audited. The difference is that the source data lives in one place.' },
+    { q: 'Can our current inventory sheets be brought in?', a: 'The unit catalogue has bulk import from a file with a preview and confirm step. Customers and live deals are migrated within the scope agreed in the implementation project.' },
+    { q: 'How long does the switch take?', a: 'It depends on the number of projects, the modules chosen and how clean today’s data is. A concrete timeline is agreed after discovery.' },
+    { q: 'Does a small company need LandCore?', a: 'With a single small project and no agencies, spreadsheets may still be enough. LandCore fits once projects, agencies and deals grow and you need control, permissions and real-time reporting.' },
   ],
 
-  ctaTitle: 'See LandCore on work that looks like yours',
-  ctaText: 'Book a demo to see estimates, budgets, purchasing and cost reporting running in one system – and get an honest view of whether your spreadsheets are still enough.',
+  galleryTitle: 'What spreadsheets struggle with – on the real LandCore system',
+  galleryLead: 'Screenshots from LandCore with demo data: inventory, holds, sales gate, receivables, approvals and the executive dashboard.',
+  ctaTitle: 'See your own process run on LandCore',
+  ctaText: 'Book a demo on sample data: from inventory, holds and contracts to collections and executive reporting.',
 };

@@ -1,0 +1,364 @@
+{
+ "key": "approval-workflow-design",
+ "published": "2026-09-24",
+ "topic": "real-estate-technology",
+ "cover": "workflows",
+ "modules": [
+  "documents",
+  "administration",
+  "sales"
+ ],
+ "related": [
+  "delegation-of-authority",
+  "signing-authority-two-person",
+  "business-rules-configuration"
+ ],
+ "vi": {
+  "slug": "thiet-ke-quy-trinh-phe-duyet-bat-dong-san",
+  "title": "Thiết kế quy trình phê duyệt cho doanh nghiệp bất động sản",
+  "description": "Cách thiết kế quy trình phê duyệt chiết khấu, hợp đồng, thanh toán, ngân sách trong doanh nghiệp bất động sản: ngưỡng, bước duyệt, SLA, ủy quyền và lịch sử.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Trong doanh nghiệp bất động sản, phần lớn rủi ro tài chính đi qua một cánh cửa: phê duyệt. Chiết khấu vượt hạn mức, hợp đồng mua bán, đề nghị thanh toán cho nhà thầu, ngân sách dự án, đổi phương thức thanh toán của khách – mỗi loại chứng từ cần đúng người duyệt, đúng ngưỡng và để lại dấu vết."
+   },
+   {
+    "type": "p",
+    "text": "Khi phê duyệt chạy qua tin nhắn và chữ ký tay, ba vấn đề thường xuất hiện: không biết chứng từ đang nằm ở bàn ai, người duyệt vắng mặt làm tắc cả quy trình, và khi có tranh chấp thì không chứng minh được ai đã duyệt phiên bản nào. Bài viết này trình bày cách thiết kế quy trình phê duyệt có cấu trúc, áp dụng được cho cả doanh nghiệp vừa và tập đoàn nhiều pháp nhân."
+   },
+   {
+    "type": "h2",
+    "text": "Những chứng từ cần phê duyệt trong kinh doanh bất động sản"
+   },
+   {
+    "type": "p",
+    "text": "Danh sách thường gặp, theo mức độ rủi ro:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Bán hàng: chiết khấu vượt hạn mức trên báo giá, đổi phương thức thanh toán, hủy cọc và hoàn tiền, thanh lý hợp đồng.",
+     "Pháp lý và hợp đồng: mẫu hợp đồng, hợp đồng mua bán cụ thể, quyết định mở hoặc đóng cổng bán hàng.",
+     "Tài chính: đề nghị thanh toán, ngân sách dự án và các phiên bản điều chỉnh, kế hoạch và chỉ tiêu.",
+     "Đại lý: hợp đồng phân phối, chính sách hoa hồng.",
+     "Quản trị: gán vai trò trọng yếu, thay đổi quy tắc nghiệp vụ, công thức tính giá."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Năm thành phần của một quy trình phê duyệt"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "workflow-parts",
+     "kind": "flow",
+     "title": "Năm thành phần của một quy trình phê duyệt",
+     "caption": "Một quy trình rõ ràng xác định điều kiện kích hoạt, bước duyệt, người duyệt, thời hạn và cách xử lý khi trả lại hoặc vắng mặt.",
+     "alt": "Sơ đồ năm thành phần quy trình phê duyệt: điều kiện và ngưỡng, các bước duyệt tuần tự, người duyệt theo vai trò, thời hạn xử lý có nhắc nhở, trả lại, rút lại và ủy quyền.",
+     "steps": [
+      {
+       "label": "Điều kiện, ngưỡng",
+       "detail": "Loại chứng từ, giá trị, dự án"
+      },
+      {
+       "label": "Bước duyệt",
+       "detail": "Tuần tự; một người hoặc tất cả"
+      },
+      {
+       "label": "Người duyệt",
+       "detail": "Theo vai trò, trưởng phòng, quản lý"
+      },
+      {
+       "label": "Thời hạn",
+       "detail": "SLA, nhắc nhở, báo chậm"
+      },
+      {
+       "label": "Ngoại lệ",
+       "detail": "Trả lại, rút lại, ủy quyền"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Điều kiện và ngưỡng"
+   },
+   {
+    "type": "p",
+    "text": "Không phải mọi chứng từ đều cần cùng một chuỗi duyệt. Chiết khấu dưới 1% có thể chỉ cần trưởng nhóm; trên 3% cần giám đốc kinh doanh; trên 5% cần tổng giám đốc. Ngưỡng nên được cấu hình như dữ liệu, không viết cứng trong quy định giấy."
+   },
+   {
+    "type": "h3",
+    "text": "Bước duyệt"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi bước có thể yêu cầu một người bất kỳ trong nhóm duyệt (ANY) hoặc tất cả mọi người (ALL). Ví dụ: hợp đồng mua bán cần một người của pháp chế và một người của tài chính – hai bước tuần tự, mỗi bước ANY."
+   },
+   {
+    "type": "h3",
+    "text": "Người duyệt"
+   },
+   {
+    "type": "p",
+    "text": "Người duyệt nên được xác định theo vai trò và phạm vi (ai có quyền duyệt loại chứng từ này ở pháp nhân này), hoặc theo cơ cấu tổ chức (trưởng phòng, quản lý trực tiếp của người trình). Tránh gắn cứng tên người: khi nhân sự thay đổi, quy trình không bị gãy."
+   },
+   {
+    "type": "h3",
+    "text": "Thời hạn"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi bước có thời hạn xử lý. Khi gần hoặc quá hạn, hệ thống nhắc người duyệt và báo cho người trình. Có tự động chuyển người duyệt hay không là quyết định quản trị, không nên mặc định."
+   },
+   {
+    "type": "h3",
+    "text": "Ngoại lệ"
+   },
+   {
+    "type": "p",
+    "text": "Người duyệt có thể trả lại kèm lý do; người trình có thể rút lại khi phát hiện sai sót; người duyệt vắng mặt có thể ủy quyền trong khoảng thời gian xác định."
+   },
+   {
+    "type": "h2",
+    "text": "Nguyên tắc bất biến: người tạo không tự duyệt"
+   },
+   {
+    "type": "p",
+    "text": "Dù quy trình cấu hình thế nào, một nguyên tắc nên được hệ thống chặn cứng: người tạo hoặc người trình chứng từ không được duyệt chính chứng từ đó, kể cả khi họ có quyền duyệt. Tương tự, người được ủy quyền không được duyệt chứng từ do chính họ tạo."
+   },
+   {
+    "type": "h2",
+    "text": "Phiên bản quy trình và lịch sử"
+   },
+   {
+    "type": "p",
+    "text": "Quy trình phê duyệt cũng thay đổi theo thời gian: thêm bước, đổi ngưỡng. Mỗi thay đổi nên tạo phiên bản mới; chứng từ đang chạy tiếp tục theo phiên bản cũ, chứng từ mới dùng phiên bản mới. Lịch sử của mỗi chứng từ phải ghi đủ: ai trình, ai duyệt hoặc trả lại ở bước nào, lúc nào, với lý do gì."
+   },
+   {
+    "type": "h2",
+    "text": "Ví dụ: quy trình duyệt chiết khấu trên báo giá"
+   },
+   {
+    "type": "p",
+    "text": "Một chủ đầu tư có thể thiết kế quy trình duyệt chiết khấu như sau. Mọi báo giá có tổng ưu đãi nằm trong hạn mức của chính sách bán hàng được chấp nhận ngay, không cần duyệt. Khi nhân viên đề xuất thêm chiết khấu ngoài chính sách, báo giá chuyển sang trạng thái chờ duyệt. Nếu phần vượt dưới một ngưỡng nhỏ, trưởng phòng kinh doanh dự án duyệt; nếu vượt ngưỡng lớn hơn, cần thêm giám đốc kinh doanh; trường hợp đặc biệt cần tổng giám đốc. Mỗi bước có thời hạn một ngày làm việc, quá hạn thì nhắc người duyệt và báo cho nhân viên trình."
+   },
+   {
+    "type": "p",
+    "text": "Báo giá đã duyệt được khóa giá trị; nếu khách đổi căn hay đổi phương thức thanh toán, báo giá mới phải đi lại quy trình. Toàn bộ lịch sử – ai đề xuất, mức chiết khấu, ai duyệt ở bước nào – được lưu cùng giao dịch, để khi kiểm toán hay đối chiếu hoa hồng đều tra lại được."
+   },
+   {
+    "type": "h2",
+    "text": "Đo lường quy trình phê duyệt"
+   },
+   {
+    "type": "p",
+    "text": "Sau vài tháng vận hành, nên xem lại số liệu thực tế: thời gian duyệt trung bình theo loại chứng từ, bước nào hay bị trễ, tỷ lệ bị trả lại và lý do phổ biến. Một bước duyệt thường xuyên quá hạn có thể do ngưỡng đặt quá thấp khiến người duyệt quá tải, hoặc do người duyệt không có đủ thông tin để quyết định. Điều chỉnh ngưỡng và bổ sung thông tin đính kèm thường hiệu quả hơn là thêm người duyệt."
+   },
+   {
+    "type": "h2",
+    "text": "Quy trình phê duyệt trên LandCore"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Bộ máy phê duyệt dùng chung: định nghĩa có phiên bản, bước ANY hoặc ALL, ngưỡng, SLA, ủy quyền, trả lại, rút lại và lịch sử đầy đủ.",
+     "Hơn hai mươi loại chứng từ chạy qua quy trình: báo giá chiết khấu, hợp đồng mua bán, đổi phương thức thanh toán, đề nghị thanh toán, ngân sách, hợp đồng phân phối, công thức, quy tắc nghiệp vụ, gán vai trò trọng yếu và nhiều loại khác.",
+     "Người duyệt theo vai trò và phạm vi, hoặc trưởng phòng, quản lý trực tiếp theo sơ đồ tổ chức – vẫn cần quyền duyệt và nguyên tắc bốn mắt.",
+     "Hộp duyệt tập trung, chuông thông báo, email thông báo; job SLA nhắc người duyệt và báo người trình khi chậm.",
+     "Người tạo không tự duyệt được kiểm tra trong hệ thống; AI không duyệt bất kỳ chứng từ nào."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Có nên cho phép tự động duyệt chứng từ giá trị nhỏ không?",
+    "a": "Có thể, nếu doanh nghiệp quyết định rõ ngưỡng và loại chứng từ. Nhưng các chứng từ liên quan đến tiền và hợp đồng nên luôn có ít nhất một người duyệt khác người tạo."
+   },
+   {
+    "q": "Người duyệt vắng mặt dài ngày thì xử lý thế nào?",
+    "a": "Dùng ủy quyền có thời hạn cho một đồng nghiệp có thẩm quyền tương đương; ủy quyền phải được ghi lại và có ngày kết thúc."
+   },
+   {
+    "q": "Thay đổi quy trình duyệt có ảnh hưởng chứng từ đang chờ duyệt không?",
+    "a": "Không nên. Chứng từ đang chạy tiếp tục theo phiên bản quy trình cũ; phiên bản mới áp dụng cho chứng từ trình sau thời điểm thay đổi."
+   }
+  ]
+ },
+ "en": {
+  "slug": "approval-workflow-design-real-estate",
+  "title": "Designing approval workflows for real estate companies",
+  "description": "How to design approval workflows for discounts, contracts, payments and budgets in real estate: thresholds, steps, SLAs, delegation and history.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "In a real estate company, most financial risk passes through one door: approval. Discounts above the limit, sale and purchase contracts, contractor payment requests, project budgets, a buyer’s payment-method change – each needs the right approver, the right threshold and a trace."
+   },
+   {
+    "type": "p",
+    "text": "When approvals run through chat and wet signatures, three problems appear: nobody knows whose desk a document is on, an absent approver blocks the whole chain, and in a dispute nobody can prove who approved which version. This article shows how to design structured approval workflows for mid-sized companies and multi-entity groups alike."
+   },
+   {
+    "type": "h2",
+    "text": "Documents that need approval"
+   },
+   {
+    "type": "p",
+    "text": "Typical items, by risk:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Sales: discounts above the limit, payment-method changes, deposit cancellations and refunds, contract terminations.",
+     "Legal and contracts: contract templates, individual sale contracts, decisions to open or close the sales gate.",
+     "Finance: payment requests, project budgets and revisions, plans and targets.",
+     "Agencies: distribution contracts, commission policies.",
+     "Administration: critical role assignments, business-rule changes, pricing formulas."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Five components of an approval workflow"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "workflow-parts",
+     "kind": "flow",
+     "title": "Five components of an approval workflow",
+     "caption": "A clear workflow defines its trigger conditions, steps, approvers, deadlines and how returns and absences are handled.",
+     "alt": "Five components of an approval workflow: conditions and thresholds, sequential steps, approvers by role, deadlines with reminders, and returns, withdrawals and delegation.",
+     "steps": [
+      {
+       "label": "Conditions, thresholds",
+       "detail": "Document type, value, project"
+      },
+      {
+       "label": "Steps",
+       "detail": "Sequential; any one or all"
+      },
+      {
+       "label": "Approvers",
+       "detail": "By role, department head, manager"
+      },
+      {
+       "label": "Deadlines",
+       "detail": "SLA, reminders, late alerts"
+      },
+      {
+       "label": "Exceptions",
+       "detail": "Return, withdraw, delegate"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Conditions and thresholds"
+   },
+   {
+    "type": "p",
+    "text": "Not every document needs the same chain. A discount under 1% may need only a team lead; above 3% the sales director; above 5% the CEO. Configure thresholds as data rather than writing them into a paper policy."
+   },
+   {
+    "type": "h3",
+    "text": "Steps"
+   },
+   {
+    "type": "p",
+    "text": "Each step may require any one member of the approver group (ANY) or all of them (ALL). For example, a sale contract may need one person from legal and one from finance – two sequential steps, each ANY."
+   },
+   {
+    "type": "h3",
+    "text": "Approvers"
+   },
+   {
+    "type": "p",
+    "text": "Define approvers by role and scope (who may approve this document type in this legal entity) or by organisation structure (department head, the submitter’s line manager). Avoid hard-coding names, so staff changes do not break the workflow."
+   },
+   {
+    "type": "h3",
+    "text": "Deadlines"
+   },
+   {
+    "type": "p",
+    "text": "Each step has a deadline. Near or past it, the system reminds the approver and informs the submitter. Whether to reassign automatically is a management decision, not a default."
+   },
+   {
+    "type": "h3",
+    "text": "Exceptions"
+   },
+   {
+    "type": "p",
+    "text": "Approvers can return a document with a reason; submitters can withdraw it when they spot an error; absent approvers can delegate for a defined period."
+   },
+   {
+    "type": "h2",
+    "text": "The invariant: creators never approve their own documents"
+   },
+   {
+    "type": "p",
+    "text": "However the workflow is configured, the system should hard-block one thing: the creator or submitter cannot approve that document, even with approval rights. Likewise, a delegate cannot approve a document they created."
+   },
+   {
+    "type": "h2",
+    "text": "Versioned workflows and history"
+   },
+   {
+    "type": "p",
+    "text": "Workflows change over time – steps are added, thresholds move. Each change should create a new version; in-flight documents continue on the old version and new documents use the new one. Each document’s history must record who submitted, who approved or returned it at which step, when and why."
+   },
+   {
+    "type": "h2",
+    "text": "Example: approving discounts on quotes"
+   },
+   {
+    "type": "p",
+    "text": "A developer might design discount approval like this. Quotes whose total incentives stay within the sales policy are accepted without approval. When a salesperson proposes an extra discount, the quote becomes pending. A small excess is approved by the project sales manager; a larger one also needs the sales director; exceptional cases need the CEO. Each step has a one-working-day deadline with reminders. An approved quote is locked; if the buyer swaps units or payment method, the new quote goes through approval again, and the full history stays with the transaction for audits and commission checks."
+   },
+   {
+    "type": "h2",
+    "text": "Measuring the workflow"
+   },
+   {
+    "type": "p",
+    "text": "After a few months, review actual data: average approval time by document type, which steps run late, return rates and common reasons. A step that is often overdue may have a threshold set too low, overloading approvers, or approvers may lack the information to decide. Adjusting thresholds and attachments usually works better than adding approvers."
+   },
+   {
+    "type": "h2",
+    "text": "Approval workflows in LandCore"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "A shared approval engine: versioned definitions, ANY or ALL steps, thresholds, SLAs, delegation, return, withdrawal and full history.",
+     "More than twenty document types run through it: discounted quotes, sale contracts, payment-method changes, payment requests, budgets, distribution contracts, formulas, business rules, critical role assignments and more.",
+     "Approvers by role and scope, or the department head or line manager from the org chart – still requiring approval rights and four eyes.",
+     "A central approval inbox, in-app and email notifications; an SLA job reminds approvers and informs submitters when late.",
+     "Self-approval is blocked by the system; AI never approves any document."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Should small-value documents be auto-approved?",
+    "a": "Possibly, if you define the threshold and document types explicitly. Documents involving money and contracts should always have at least one approver other than the creator."
+   },
+   {
+    "q": "What if an approver is away for a long time?",
+    "a": "Use time-bound delegation to a colleague with equivalent authority; the delegation must be recorded and have an end date."
+   },
+   {
+    "q": "Does changing a workflow affect documents already pending?",
+    "a": "It should not. Pending documents continue on the old version; the new version applies to documents submitted afterwards."
+   }
+  ]
+ }
+}

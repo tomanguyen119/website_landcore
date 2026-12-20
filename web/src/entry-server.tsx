@@ -10,6 +10,7 @@ import { localeOfPath, matchPath } from './i18n/routes';
 import parts from 'virtual:content/parts';
 import { pageModuleFor, registerPageModules } from './pages/registry';
 import * as Home from './pages/Home';
+import * as Features from './pages/Features';
 import * as Solutions from './pages/Solutions';
 import * as Industries from './pages/Industries';
 import * as Insights from './pages/Insights';
@@ -26,7 +27,7 @@ import en from './content/en';
 
 registerContent('vi', vi);
 registerContent('en', en);
-registerPageModules({ Home, Solutions, Industries, Insights, Company, LeadForm, Thanks, Pricing, Compare, Resources, Technology, Agents });
+registerPageModules({ Home, Features, Solutions, Industries, Insights, Company, LeadForm, Thanks, Pricing, Compare, Resources, Technology, Agents });
 
 // The prerender has every article body available synchronously (the browser loads them per article).
 registerArticleBodies(Object.values(import.meta.glob<ArticleRecord>('./content/articles/*.json', { eager: true, import: 'default' })));

@@ -1,0 +1,404 @@
+{
+  "key": "late-payment-penalties",
+  "published": "2026-10-18",
+  "topic": "real-estate-management",
+  "cover": "latePenalties",
+  "modules": [
+    "finance",
+    "contracts",
+    "legal"
+  ],
+  "related": [
+    "receivables-aging-real-estate",
+    "payment-schedule-design",
+    "formula-engine-pricing"
+  ],
+  "vi": {
+    "slug": "phat-cham-thanh-toan-hop-dong-bat-dong-san",
+    "title": "Phạt chậm thanh toán hợp đồng bất động sản: chính sách, cách tính",
+    "description": "Cách xây dựng chính sách phạt chậm thanh toán: lãi chậm trả và phạt vi phạm, trần lãi suất, ân hạn, cơ sở tính, thông báo phạt và miễn giảm có kiểm soát.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Phạt chậm thanh toán là điều khoản có trong hầu hết hợp đồng mua bán bất động sản, nhưng lại là phần được thực thi kém nhất. Nhiều chủ đầu tư có điều khoản phạt trên giấy nhưng không tính được chính xác số tiền phạt cho từng khách, hoặc tính bằng bảng tính với công thức mỗi người một kiểu. Kết quả là phạt không được áp dụng nhất quán: khách này bị phạt, khách kia được bỏ qua, và khi khách khiếu nại, doanh nghiệp không chứng minh được cách tính."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách xây dựng chính sách phạt chậm thanh toán rõ ràng, tính toán tự động và có kiểm soát khi miễn giảm."
+      },
+      {
+        "type": "h2",
+        "text": "Lãi chậm trả và phạt vi phạm: hai khái niệm khác nhau"
+      },
+      {
+        "type": "p",
+        "text": "Cần phân biệt hai chế tài. Lãi chậm trả là khoản lãi tính trên số tiền chậm thanh toán theo thời gian chậm. Phạt vi phạm là khoản tiền phạt cho hành vi vi phạm hợp đồng, phải được các bên thỏa thuận trong hợp đồng. Bộ luật Dân sự 2015 quy định lãi suất theo thỏa thuận không vượt quá 20%/năm, và đây cũng là tham chiếu thường dùng cho lãi chậm trả. Mức phạt vi phạm và việc áp dụng đồng thời hai chế tài phụ thuộc vào thỏa thuận trong hợp đồng và luật điều chỉnh. Doanh nghiệp nên để pháp chế xác định khung áp dụng cho từng loại hợp đồng; bài viết này không phải tư vấn pháp lý."
+      },
+      {
+        "type": "h2",
+        "text": "Các tham số của một chính sách phạt"
+      },
+      {
+        "type": "p",
+        "text": "Một chính sách phạt chậm thanh toán có thể tính được tự động cần trả lời rõ các câu hỏi sau:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "penalty-params",
+          "kind": "tree",
+          "title": "Các tham số của chính sách phạt chậm thanh toán",
+          "caption": "Mỗi tham số phải được viết rõ trong chính sách và hợp đồng; thiếu một tham số là đủ để hai người tính ra hai con số khác nhau.",
+          "alt": "Sơ đồ cây chính sách phạt gồm bốn nhánh: cơ sở tính, mức và trần, thời gian, xử lý và miễn giảm.",
+          "root": "Chính sách phạt chậm trả",
+          "children": [
+            {
+              "label": "Cơ sở tính",
+              "children": [
+                "Nợ gốc quá hạn của đợt",
+                "Có gồm VAT hay không",
+                "Loại trừ cọc, phí bảo trì"
+              ]
+            },
+            {
+              "label": "Mức và trần",
+              "children": [
+                "Lãi suất theo ngày, năm",
+                "Trần theo luật",
+                "Làm tròn"
+              ]
+            },
+            {
+              "label": "Thời gian",
+              "children": [
+                "Ân hạn theo đợt",
+                "Tính từ ngày nào",
+                "Tính đến ngày thu"
+              ]
+            },
+            {
+              "label": "Xử lý",
+              "children": [
+                "Thông báo phạt",
+                "Miễn giảm có duyệt",
+                "Phân bổ khi thu"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Cơ sở tính"
+      },
+      {
+        "type": "p",
+        "text": "Phạt thường tính trên nợ gốc quá hạn của từng đợt. Cần quy định có tính trên phần thuế giá trị gia tăng không, và có loại trừ tiền cọc, kinh phí bảo trì không. Các lựa chọn này nên được kế toán trưởng và pháp chế thống nhất."
+      },
+      {
+        "type": "h3",
+        "text": "Mức, trần và làm tròn"
+      },
+      {
+        "type": "p",
+        "text": "Lãi suất phạt có thể quy định theo năm hoặc theo ngày. Hệ thống nên lưu mức trần pháp lý như dữ liệu có hiệu lực theo ngày, chặn chính sách vượt trần và kẹp kết quả tính không vượt trần. Quy tắc làm tròn cũng cần thống nhất, thường làm tròn xuống để có lợi cho khách."
+      },
+      {
+        "type": "h3",
+        "text": "Ân hạn và khoảng thời gian"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều doanh nghiệp cho ân hạn vài ngày trước khi tính phạt. Ân hạn có thể khác nhau theo đợt. Phạt tính từ ngày nào (sau ngày đến hạn hay sau ân hạn) và đến ngày nào (ngày thu tiền thực tế) cần được nêu rõ."
+      },
+      {
+        "type": "h2",
+        "text": "Chính sách gắn với phương thức thanh toán và hợp đồng"
+      },
+      {
+        "type": "p",
+        "text": "Chính sách phạt nên có phiên bản và được duyệt bởi người thứ hai, theo pháp nhân hoặc dự án. Mỗi phương thức thanh toán gắn với một chính sách đã duyệt; khi ký hợp đồng, chính sách được chụp lại cùng lịch thanh toán. Nhờ đó, nếu doanh nghiệp đổi chính sách cho các hợp đồng mới, hợp đồng đã ký vẫn tính theo chính sách tại thời điểm ký."
+      },
+      {
+        "type": "h2",
+        "text": "Tính thử và thông báo phạt"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "penalty-flow",
+          "kind": "flow",
+          "title": "Từ đợt quá hạn đến thông báo phạt",
+          "caption": "Tính thử trước, phát hành sau; mọi thông báo phạt và miễn giảm đều cần người thứ hai, và việc phạt không tự làm thay đổi công nợ gốc.",
+          "alt": "Lưu đồ năm bước: đợt quá hạn sau ân hạn, tính thử theo ngày trên nợ gốc quá hạn, lập thông báo phạt, người thứ hai duyệt và phát hành, miễn giảm một phần nếu có với người thứ hai duyệt.",
+          "steps": [
+            {
+              "label": "Đợt quá hạn",
+              "detail": "Sau thời gian ân hạn"
+            },
+            {
+              "label": "Tính thử",
+              "detail": "Theo ngày, trên nợ gốc quá hạn"
+            },
+            {
+              "label": "Lập thông báo phạt",
+              "detail": "Từ mẫu văn bản đã duyệt"
+            },
+            {
+              "label": "Duyệt, phát hành",
+              "detail": "Người thứ hai"
+            },
+            {
+              "label": "Miễn giảm nếu có",
+              "detail": "Có lý do, người thứ hai duyệt"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "Trước khi phát hành, bộ phận thu tiền nên chạy tính thử theo ngày cho từng đợt quá hạn để kiểm tra con số. Thông báo phạt được lập, duyệt bởi người thứ hai rồi mới phát hành cho khách, dùng mẫu văn bản đã duyệt. Miễn hoặc giảm phạt là quyết định có ảnh hưởng tài chính, cần lý do và người duyệt khác người đề xuất."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ minh họa cách tính"
+      },
+      {
+        "type": "p",
+        "text": "Giả sử đợt 4 của một hợp đồng có nợ gốc 600 triệu đồng, đến hạn ngày 10, ân hạn 5 ngày, lãi chậm trả quy định tương đương 0,03% mỗi ngày trên nợ gốc quá hạn, không tính trên kinh phí bảo trì. Khách thanh toán đủ vào ngày 30 cùng tháng. Nếu chính sách tính phạt từ sau ngày hết ân hạn, số ngày tính phạt là 15 ngày, tiền phạt là 600 triệu × 0,03% × 15 = 2,7 triệu đồng. Nếu chính sách tính từ ngày sau ngày đến hạn, số ngày là 20 và tiền phạt là 3,6 triệu đồng. Chênh lệch tưởng nhỏ nhưng nhân với hàng trăm hợp đồng thì đáng kể; đó là lý do mọi tham số phải được viết rõ. Ví dụ trên là giả định, mức lãi thực tế theo hợp đồng và quy định pháp luật."
+      },
+      {
+        "type": "p",
+        "text": "Nếu khách chỉ trả một phần, phạt tiếp tục tính trên phần nợ gốc còn lại. Thứ tự phân bổ phiếu thu, trả gốc trước hay phạt trước, cũng cần được quy định trong quy tắc phân bổ đã duyệt."
+      },
+      {
+        "type": "h2",
+        "text": "Miễn giảm: cần linh hoạt nhưng có kiểm soát"
+      },
+      {
+        "type": "p",
+        "text": "Trong thực tế, chủ đầu tư thường miễn giảm phạt cho khách có lý do chính đáng, như chậm do ngân hàng giải ngân chậm hay do chính chủ đầu tư thông báo mốc trễ. Linh hoạt là cần thiết, nhưng nếu không kiểm soát, miễn giảm trở thành ưu đãi ngầm. Mỗi quyết định miễn giảm nên ghi rõ lý do, số tiền, người đề xuất, người duyệt. Báo cáo định kỳ về tổng phạt phát sinh, đã thu và đã miễn giảm theo dự án giúp ban giám đốc thấy bức tranh đầy đủ."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ phạt chậm thanh toán như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore có bộ tính phạt chậm thanh toán không có giá trị mặc định: chính sách theo pháp nhân hoặc dự án có phiên bản và duyệt bốn mắt, tính thử theo ngày trên nợ gốc quá hạn. Trần lãi chậm trả 20%/năm được lưu là dữ liệu hệ thống có hiệu lực theo ngày, chặn chính sách vượt trần và kẹp khi tính; phạt vi phạm hợp đồng được tách riêng. Thiết lập doanh nghiệp quy định có gồm VAT, không tính trên cọc và kinh phí bảo trì, làm tròn xuống, ân hạn theo đợt. Phương thức thanh toán gắn chính sách phạt đã duyệt và được chụp vào lịch hợp đồng khi ký. Thông báo phạt lập, duyệt, phát hành, miễn giảm có người thứ hai; phạt không làm đổi công nợ gốc và không tự ghi sổ."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Lãi chậm trả tối đa là bao nhiêu?",
+        "a": "Bộ luật Dân sự 2015 giới hạn lãi suất thỏa thuận ở mức 20%/năm. Việc áp dụng cụ thể cho từng hợp đồng nên được pháp chế xác nhận."
+      },
+      {
+        "q": "Hợp đồng đã ký có bị ảnh hưởng khi doanh nghiệp đổi chính sách phạt?",
+        "a": "Không nên. Chính sách phạt được chụp lại khi ký hợp đồng và tiếp tục áp dụng cho hợp đồng đó; chính sách mới chỉ áp dụng cho hợp đồng ký sau."
+      },
+      {
+        "q": "Ai được miễn giảm phạt cho khách?",
+        "a": "Người có thẩm quyền theo quy chế, khác người đề xuất, với lý do được ghi nhận. Báo cáo miễn giảm định kỳ giúp kiểm soát ưu đãi ngầm."
+      }
+    ]
+  },
+  "en": {
+    "slug": "late-payment-penalties-real-estate-contracts",
+    "title": "Late-Payment Penalties in Real Estate Contracts: Policy and Math",
+    "description": "How to build a late-payment penalty policy: late interest versus contractual penalties, legal ceilings, grace periods, calculation base, notices and waivers.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Late-payment penalties appear in almost every sale and purchase contract, yet they are among the least consistently enforced terms. Many developers have penalty clauses on paper but cannot calculate the exact amount for each buyer, or calculate it in spreadsheets with formulas that differ from person to person. Penalties end up applied unevenly: one buyer is charged, another is let off, and when a buyer complains, the company cannot prove its calculation."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to build a clear late-payment penalty policy, calculate it automatically and control waivers."
+      },
+      {
+        "type": "h2",
+        "text": "Late interest and contractual penalties are different"
+      },
+      {
+        "type": "p",
+        "text": "There are two separate remedies. Late interest is charged on the overdue amount for the period of delay. A contractual penalty is a sum payable for breaching the contract and must be agreed in the contract. The 2015 Civil Code caps agreed interest at 20% per year, which is also the usual reference for late interest. The level of contractual penalties and whether both remedies can apply together depend on the contract and the governing law. Have legal define the frame for each contract type; this article is not legal advice."
+      },
+      {
+        "type": "h2",
+        "text": "The parameters of a penalty policy"
+      },
+      {
+        "type": "p",
+        "text": "A penalty policy that can be calculated automatically must answer these questions clearly:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "penalty-params",
+          "kind": "tree",
+          "title": "Parameters of a late-payment penalty policy",
+          "caption": "Each parameter must be explicit in the policy and the contract; one missing parameter is enough for two people to get two different numbers.",
+          "alt": "Tree diagram of a penalty policy with four branches: calculation base, rate and ceiling, timing, processing and waivers.",
+          "root": "Late-payment policy",
+          "children": [
+            {
+              "label": "Base",
+              "children": [
+                "Overdue principal",
+                "Including VAT or not",
+                "Excluding deposit, fund"
+              ]
+            },
+            {
+              "label": "Rate and ceiling",
+              "children": [
+                "Daily or annual rate",
+                "Legal ceiling",
+                "Rounding"
+              ]
+            },
+            {
+              "label": "Timing",
+              "children": [
+                "Grace per installment",
+                "Start date",
+                "Until payment date"
+              ]
+            },
+            {
+              "label": "Processing",
+              "children": [
+                "Penalty notice",
+                "Approved waivers",
+                "Allocation on payment"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Base"
+      },
+      {
+        "type": "p",
+        "text": "Penalties are usually charged on each installment's overdue principal. Decide whether the VAT portion is included and whether deposits and the maintenance fund are excluded. The chief accountant and legal should agree these choices."
+      },
+      {
+        "type": "h3",
+        "text": "Rate, ceiling and rounding"
+      },
+      {
+        "type": "p",
+        "text": "The rate may be annual or daily. The system should store the legal ceiling as date-effective data, block policies above it and clamp calculated results to it. Agree a rounding rule too, often rounding down in the buyer's favour."
+      },
+      {
+        "type": "h3",
+        "text": "Grace and period"
+      },
+      {
+        "type": "p",
+        "text": "Many developers allow a few days' grace before penalties start, which may differ by installment. State clearly when the penalty starts (after the due date or after grace) and when it ends (the actual payment date)."
+      },
+      {
+        "type": "h2",
+        "text": "Policies linked to payment methods and contracts"
+      },
+      {
+        "type": "p",
+        "text": "Penalty policies should be versioned and approved by a second person, per legal entity or project. Each payment method links to an approved policy; at signing, the policy is captured with the schedule. If the company later changes its policy for new contracts, signed contracts keep the policy in force at signing."
+      },
+      {
+        "type": "h2",
+        "text": "Test calculation and penalty notices"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "penalty-flow",
+          "kind": "flow",
+          "title": "From overdue installment to penalty notice",
+          "caption": "Calculate first, issue later; every notice and waiver needs a second person, and penalties do not change the underlying receivable on their own.",
+          "alt": "Five-step flow: installment overdue after grace, daily test calculation on overdue principal, penalty notice drafted, second person approves and issues, partial waiver if any with second-person approval.",
+          "steps": [
+            {
+              "label": "Installment overdue",
+              "detail": "After the grace period"
+            },
+            {
+              "label": "Test calculation",
+              "detail": "Daily, on overdue principal"
+            },
+            {
+              "label": "Draft notice",
+              "detail": "From an approved template"
+            },
+            {
+              "label": "Approve, issue",
+              "detail": "Second person"
+            },
+            {
+              "label": "Waiver if any",
+              "detail": "With reason, second person"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "Before issuing, collections should run a daily test calculation for each overdue installment to check the figure. The penalty notice is drafted, approved by a second person and only then issued to the buyer using an approved template. Waiving or reducing a penalty has financial impact and needs a reason and an approver other than the proposer."
+      },
+      {
+        "type": "h2",
+        "text": "A worked example"
+      },
+      {
+        "type": "p",
+        "text": "Suppose installment 4 has overdue principal of VND 600 million, due on the 10th, with 5 days' grace and late interest equivalent to 0.03% per day on overdue principal, excluding the maintenance fund. The buyer pays in full on the 30th of the same month. If the policy charges from the end of the grace period, that is 15 days: 600 million × 0.03% × 15 = VND 2.7 million. If it charges from the day after the due date, that is 20 days and VND 3.6 million. The gap looks small but adds up across hundreds of contracts, which is why every parameter must be written down. This example is hypothetical; actual rates follow the contract and the law."
+      },
+      {
+        "type": "p",
+        "text": "If the buyer pays only part, the penalty continues on the remaining principal. Whether receipts settle principal or penalties first must also be set in the approved allocation rule."
+      },
+      {
+        "type": "h2",
+        "text": "Waivers: flexible but controlled"
+      },
+      {
+        "type": "p",
+        "text": "In practice developers often waive penalties for good reasons, such as slow bank disbursement or a milestone notice the developer itself sent late. Flexibility is necessary, but uncontrolled waivers become hidden discounts. Each waiver should record reason, amount, proposer and approver. Regular reporting on penalties charged, collected and waived by project gives management the full picture."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports late-payment penalties"
+      },
+      {
+        "type": "p",
+        "text": "LandCore's penalty calculator has no default values: policies per legal entity or project are versioned and four-eyes approved, with daily test calculation on overdue principal. The 20% per year late-interest ceiling is stored as date-effective system data that blocks policies above it and clamps calculations; contractual breach penalties are kept separate. Company settings decide whether VAT is included, exclude deposits and the maintenance fund, round down and allow grace per installment. Payment methods link to approved penalty policies, captured into the contract schedule at signing. Penalty notices are drafted, approved, issued and waived with a second person; penalties do not change the underlying receivable and are not posted automatically."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the maximum late-payment interest?",
+        "a": "The 2015 Civil Code caps agreed interest at 20% per year. Have legal confirm how it applies to each contract."
+      },
+      {
+        "q": "Are signed contracts affected when the penalty policy changes?",
+        "a": "They should not be. The policy is captured at signing and keeps applying to that contract; new policies apply only to later contracts."
+      },
+      {
+        "q": "Who may waive a buyer's penalty?",
+        "a": "An authorised person under internal rules, other than the proposer, with the reason recorded. Regular waiver reports keep hidden discounts in check."
+      }
+    ]
+  }
+}

@@ -1,0 +1,472 @@
+{
+ "key": "ai-in-real-estate-business",
+ "published": "2026-09-02",
+ "topic": "ai-in-real-estate",
+ "cover": "aiAssistant",
+ "modules": [
+  "analytics",
+  "crm",
+  "administration"
+ ],
+ "related": [
+  "ai-business-assistant-real-estate",
+  "ai-data-governance",
+  "real-estate-erp-guide"
+ ],
+ "vi": {
+  "slug": "ai-trong-doanh-nghiep-bat-dong-san",
+  "title": "AI trong doanh nghiệp bất động sản: dùng ở đâu, kiểm soát thế nào",
+  "description": "AI giúp doanh nghiệp bất động sản đọc nhanh dữ liệu bán hàng, công nợ, khách hàng. Việc nên giao cho AI, việc giữ cho con người và cách kiểm soát.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 6,
+  "body": [
+   {
+    "type": "p",
+    "text": "Gần như mọi buổi họp giao ban ở một chủ đầu tư bất động sản đều bắt đầu bằng cùng một loại câu hỏi: tuần này giữ chỗ bao nhiêu căn, còn bao nhiêu căn đặt cọc chưa ký hợp đồng, đợt thu nào sắp quá hạn, đại lý nào đang chậm. Câu trả lời thường nằm rải rác trong bảng hàng, file công nợ, báo cáo đại lý và tin nhắn nhóm. Người tổng hợp mất vài giờ, và đến khi số liệu lên màn hình thì nó đã cũ."
+   },
+   {
+    "type": "p",
+    "text": "Trí tuệ nhân tạo (AI) tạo sinh hứa hẹn rút ngắn khoảng cách đó: hỏi bằng tiếng Việt, nhận câu trả lời trong vài giây. Nhưng với một ngành mà mỗi căn hộ có giá trị hàng tỷ đồng và mỗi hợp đồng gắn với nghĩa vụ pháp lý, câu hỏi quan trọng không phải là “AI làm được gì” mà là “AI được phép làm đến đâu”. Bài viết này đi qua những việc AI thực sự hữu ích trong doanh nghiệp bất động sản, những việc nên giữ cho con người và cách đặt hàng rào kiểm soát trước khi bật AI."
+   },
+   {
+    "type": "h2",
+    "text": "AI tạo ra giá trị ở đâu trong chuỗi kinh doanh bất động sản"
+   },
+   {
+    "type": "p",
+    "text": "Giá trị lớn nhất của AI trong doanh nghiệp bất động sản hiện nay không nằm ở việc “ra quyết định thay”, mà ở việc đọc nhanh một khối dữ liệu lớn và trả lời đúng câu hỏi của từng vai trò. Một số tình huống điển hình:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Ban điều hành hỏi tình hình bán hàng tuần, tỷ lệ chuyển đổi từ giữ chỗ sang đặt cọc, số tiền đến hạn trong tháng.",
+     "Trưởng phòng kinh doanh hỏi những căn giữ chỗ sắp hết hạn, những giao dịch đặt cọc chưa chuyển sang hợp đồng sau 30 ngày.",
+     "Bộ phận thu tiền hỏi danh sách đợt thanh toán quá hạn theo nhóm tuổi nợ, kèm khách hàng và dự án.",
+     "Chăm sóc khách hàng hỏi những yêu cầu hỗ trợ đang trễ hạn xử lý và soạn nháp câu trả lời cho khách.",
+     "Bộ phận pháp lý hỏi tình trạng hồ sơ pháp lý của từng phân khu đã được ghi nhận đến đâu."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Điểm chung của các tình huống này: dữ liệu đã có trong hệ thống, câu hỏi lặp lại thường xuyên và câu trả lời phục vụ một quyết định mà con người vẫn chịu trách nhiệm."
+   },
+   {
+    "type": "h2",
+    "text": "Những việc chưa nên giao cho AI"
+   },
+   {
+    "type": "p",
+    "text": "Có những quyết định mà chỉ một con số sai cũng đủ gây thiệt hại thực sự hoặc rủi ro pháp lý. Với các việc này, AI nên dừng ở mức đọc và gợi ý:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Duyệt chiết khấu, khuyến mãi vượt hạn mức hoặc thay đổi bảng giá.",
+     "Xác nhận phiếu thu, ghi nhận tiền đã về hay miễn giảm tiền phạt chậm thanh toán.",
+     "Kết luận một phân khu đã đủ điều kiện mở bán theo pháp luật.",
+     "Ký, phát hành hợp đồng hoặc phụ lục với khách hàng.",
+     "Thay đổi quyền truy cập của người dùng hay quy tắc nghiệp vụ."
+    ]
+   },
+   {
+    "type": "quote",
+    "text": "Nguyên tắc an toàn: AI đọc và gợi ý, con người quyết định và chịu trách nhiệm. Mọi thay đổi dữ liệu vẫn đi qua quy trình duyệt như khi không có AI."
+   },
+   {
+    "type": "h2",
+    "text": "Bốn mức tự chủ của AI và mức phù hợp cho từng việc"
+   },
+   {
+    "type": "p",
+    "text": "Thay vì hỏi “có dùng AI hay không”, doanh nghiệp nên quyết định mức tự chủ cho từng loại việc. Một thang bốn mức thường được dùng như sau."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "autonomy",
+     "kind": "matrix",
+     "title": "Mức tự chủ của AI trong doanh nghiệp bất động sản",
+     "caption": "Với các việc liên quan đến tiền, giá bán, hợp đồng và pháp lý, AI nên dừng ở mức đọc, gợi ý hoặc soạn nháp – con người quyết định.",
+     "alt": "Bảng bốn mức tự chủ của AI: đọc, gợi ý, soạn nháp và tự thực hiện; mô tả AI làm gì, vai trò con người và ví dụ trong kinh doanh bất động sản cho từng mức.",
+     "corner": "Mức tự chủ",
+     "columns": [
+      "AI làm gì",
+      "Con người",
+      "Ví dụ"
+     ],
+     "rows": [
+      {
+       "label": "Đọc",
+       "cells": [
+        "Tra cứu, tóm tắt",
+        "Tự đọc kết quả",
+        "Đợt thu quá hạn tuần này"
+       ]
+      },
+      {
+       "label": "Gợi ý",
+       "cells": [
+        "Cảnh báo, xếp ưu tiên",
+        "Quyết định có làm",
+        "Lead nên gọi trước"
+       ]
+      },
+      {
+       "label": "Soạn nháp",
+       "cells": [
+        "Tạo bản nháp",
+        "Sửa, gửi hoặc bỏ",
+        "Tin nhắc hạn thanh toán"
+       ]
+      },
+      {
+       "label": "Tự thực hiện",
+       "cells": [
+        "Ghi dữ liệu",
+        "Không khuyến nghị",
+        "Không áp dụng"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Ở mức đọc, AI chỉ truy vấn và trình bày dữ liệu. Ở mức gợi ý, AI chỉ ra điều đáng chú ý nhưng không làm thay. Ở mức soạn nháp, AI tạo văn bản để người dùng sửa và tự gửi. Mức tự thực hiện – AI trực tiếp ghi dữ liệu hay gửi tin cho khách – chưa phù hợp với nghiệp vụ tài chính, hợp đồng và pháp lý."
+   },
+   {
+    "type": "h2",
+    "text": "Năm hàng rào cần có trước khi bật AI"
+   },
+   {
+    "type": "h3",
+    "text": "Dữ liệu: AI chỉ thấy những gì người hỏi được thấy"
+   },
+   {
+    "type": "p",
+    "text": "Một nhân viên kinh doanh không được xem công nợ toàn công ty thì trợ lý AI của họ cũng không được xem. AI phải chạy dưới đúng quyền và phạm vi dữ liệu của người đặt câu hỏi, theo pháp nhân và dự án. Dữ liệu cá nhân của khách hàng cần được che trước khi gửi tới mô hình."
+   },
+   {
+    "type": "h3",
+    "text": "Chính sách: tắt mặc định cho đến khi có chính sách được duyệt"
+   },
+   {
+    "type": "p",
+    "text": "Doanh nghiệp cần một chính sách dữ liệu nêu rõ loại dữ liệu nào được gửi tới nhà cung cấp mô hình, ai sở hữu việc vận hành AI và việc gì không được dùng AI. Khi chính sách chưa được duyệt, AI nên ở trạng thái tắt."
+   },
+   {
+    "type": "h3",
+    "text": "Chi phí: ngân sách tháng và theo dõi theo người dùng"
+   },
+   {
+    "type": "p",
+    "text": "Chi phí gọi mô hình tăng nhanh khi nhiều người cùng dùng. Cần ngân sách tháng, cảnh báo khi gần chạm ngưỡng và báo cáo chi phí theo người dùng, theo tính năng."
+   },
+   {
+    "type": "h3",
+    "text": "Kiểm chứng: biết con số đến từ đâu"
+   },
+   {
+    "type": "p",
+    "text": "Câu trả lời có số liệu cần kèm nguồn dữ liệu. Tốt hơn nữa là hệ thống tự đối chiếu con số trong câu trả lời với dữ liệu mà công cụ đã trả về và cảnh báo khi không khớp."
+   },
+   {
+    "type": "h3",
+    "text": "Nhật ký: mọi lần hỏi đều được ghi lại"
+   },
+   {
+    "type": "p",
+    "text": "Nhật ký chỉ ghi thêm cho phép trả lời câu hỏi “AI đã nói gì, với ai, dựa trên dữ liệu nào” khi có tranh chấp hoặc kiểm tra nội bộ."
+   },
+   {
+    "type": "h2",
+    "text": "Lộ trình áp dụng AI an toàn trong 90 ngày"
+   },
+   {
+    "type": "p",
+    "text": "Doanh nghiệp không cần một dự án AI lớn. Một lộ trình ba bước thường đủ để biết AI có tạo ra giá trị hay không:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Tháng thứ nhất: chuẩn hóa dữ liệu gốc (bảng hàng, giao dịch, lịch thanh toán, lead) và phân quyền. AI không thể trả lời đúng trên dữ liệu sai.",
+     "Tháng thứ hai: duyệt chính sách dữ liệu, đặt ngân sách, bật AI cho một nhóm nhỏ – ví dụ ban điều hành và trưởng phòng kinh doanh – với các câu hỏi chỉ đọc.",
+     "Tháng thứ ba: đánh giá chất lượng câu trả lời trên bộ câu hỏi mẫu, mở rộng cho thu tiền và chăm sóc khách hàng, thêm tính năng soạn nháp có người duyệt."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Thước đo nên đơn giản: số giờ tổng hợp báo cáo tiết kiệm được, tỷ lệ câu trả lời có con số khớp nguồn, số lần người dùng phải hỏi lại."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ AI có kiểm soát như thế nào"
+   },
+   {
+    "type": "p",
+    "text": "LandCore được thiết kế theo hướng AI-first nhưng AI không tự quyết. Những gì hệ thống đang có:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Trợ lý AI mức đọc và gợi ý, tắt theo mặc định và bị chặn cho đến khi chính sách dữ liệu được duyệt và ngân sách tháng được đặt.",
+     "Các tác tử AI theo vai trò (điều hành, kinh doanh, khách hàng, thu tiền, pháp lý, CFO…) chỉ dùng công cụ đọc của mình và chạy dưới quyền của người hỏi.",
+     "Câu trả lời hiển thị nguồn dữ liệu; hệ thống kiểm tra nguồn gốc con số và cảnh báo khi số liệu không khớp dữ liệu công cụ trả về.",
+     "Soạn nháp trả lời yêu cầu chăm sóc khách hàng và tin nhắc hạn thanh toán – người dùng tự sửa và tự gửi, dữ liệu cá nhân được che.",
+     "Màn hình quản trị AI: bật hoặc tắt, nhà cung cấp, mô hình, ngân sách và chi phí theo người dùng, theo tác tử; nhật ký chỉ ghi thêm."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Nếu doanh nghiệp chưa sẵn sàng bật AI, toàn bộ nghiệp vụ vẫn chạy đầy đủ mà không cần AI."
+   }
+  ],
+  "faq": [
+   {
+    "q": "AI có thể tự duyệt giao dịch hay chiết khấu không?",
+    "a": "Không nên. Trong LandCore, AI chỉ đọc, gợi ý hoặc soạn nháp; mọi phê duyệt vẫn đi qua quy trình duyệt và do người có thẩm quyền quyết định."
+   },
+   {
+    "q": "Dữ liệu khách hàng có bị gửi ra ngoài khi dùng AI không?",
+    "a": "Doanh nghiệp quyết định qua chính sách dữ liệu được duyệt. Dữ liệu cá nhân cần được che trước khi gửi tới mô hình, và AI chỉ truy cập dữ liệu trong quyền của người hỏi."
+   },
+   {
+    "q": "Doanh nghiệp nhỏ có cần AI ngay không?",
+    "a": "Không bắt buộc. Nên chuẩn hóa dữ liệu bán hàng, thu tiền và phân quyền trước; AI chỉ hữu ích khi dữ liệu gốc đã đúng."
+   },
+   {
+    "q": "Làm sao biết AI trả lời đúng?",
+    "a": "Yêu cầu câu trả lời kèm nguồn, đối chiếu con số với dữ liệu gốc và đánh giá định kỳ trên một bộ câu hỏi mẫu có đáp án."
+   }
+  ]
+ },
+ "en": {
+  "slug": "ai-in-real-estate-business",
+  "title": "AI in real estate businesses: where it helps and how to govern it",
+  "description": "AI helps real estate companies read sales, receivables and customer data in seconds. Which tasks suit AI, which stay human and which controls come first.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Almost every weekly meeting at a Vietnamese developer starts with the same questions: how many units went on hold this week, how many deposits have not turned into contracts, which instalments are about to fall overdue, which agency is lagging. The answers sit across the inventory sheet, the receivables file, agency reports and chat groups. Someone spends hours consolidating them, and by the time they reach the screen they are already stale."
+   },
+   {
+    "type": "p",
+    "text": "Generative AI promises to close that gap: ask in plain language, get an answer in seconds. But in a business where each unit is worth billions of dong and every contract carries legal obligations, the real question is not what AI can do, but how far it should be allowed to go. This article covers where AI genuinely helps, what to keep with people, and which guardrails to put in place before switching it on."
+   },
+   {
+    "type": "h2",
+    "text": "Where AI creates value in the real estate sales chain"
+   },
+   {
+    "type": "p",
+    "text": "Today the biggest value of AI is not making decisions for you; it is reading a large body of data quickly and answering the right question for each role. Typical cases:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Executives ask for weekly sales, hold-to-deposit conversion and amounts falling due this month.",
+     "Sales managers ask which holds are about to expire and which deposits have not become contracts after 30 days.",
+     "Collections asks for overdue instalments by ageing bucket, with customer and project.",
+     "Customer service asks which tickets are late and drafts replies to customers.",
+     "Legal asks how far the recorded legal documents of each phase have progressed."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "What these share: the data is already in the system, the question recurs, and the answer feeds a decision that a person remains accountable for."
+   },
+   {
+    "type": "h2",
+    "text": "What not to hand over to AI yet"
+   },
+   {
+    "type": "p",
+    "text": "Some decisions are costly or legally risky if a single number is wrong. For these, AI should stop at reading and suggesting:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Approving discounts or promotions above the limit, or changing the price list.",
+     "Confirming receipts, recording incoming cash or waiving late-payment penalties.",
+     "Concluding that a phase legally qualifies for sale.",
+     "Signing or issuing contracts and addenda.",
+     "Changing user permissions or business rules."
+    ]
+   },
+   {
+    "type": "quote",
+    "text": "The safe principle: AI reads and suggests; people decide and remain accountable. Every data change still goes through the same approval process as without AI."
+   },
+   {
+    "type": "h2",
+    "text": "Four levels of AI autonomy"
+   },
+   {
+    "type": "p",
+    "text": "Rather than asking whether to use AI at all, decide the level of autonomy per type of task."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "autonomy",
+     "kind": "matrix",
+     "title": "AI autonomy levels in a real estate business",
+     "caption": "For anything touching money, prices, contracts or legal status, AI should stop at reading, suggesting or drafting – people decide.",
+     "alt": "Table of four AI autonomy levels – read, suggest, draft and act – showing what AI does, the human role and a real estate example for each level.",
+     "corner": "Autonomy",
+     "columns": [
+      "What AI does",
+      "People",
+      "Example"
+     ],
+     "rows": [
+      {
+       "label": "Read",
+       "cells": [
+        "Look up, summarise",
+        "Read the result",
+        "Overdue instalments"
+       ]
+      },
+      {
+       "label": "Suggest",
+       "cells": [
+        "Flag, prioritise",
+        "Decide whether to act",
+        "Leads to call first"
+       ]
+      },
+      {
+       "label": "Draft",
+       "cells": [
+        "Prepare a draft",
+        "Edit, send or discard",
+        "Payment reminder text"
+       ]
+      },
+      {
+       "label": "Act",
+       "cells": [
+        "Write data",
+        "Not recommended",
+        "Not applicable"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "At the read level AI only queries and presents data. At the suggest level it points out what matters but does not act. At the draft level it prepares text that the user edits and sends. The act level – AI writing data or messaging customers directly – is not appropriate for finance, contracts or legal work."
+   },
+   {
+    "type": "h2",
+    "text": "Five guardrails before you switch AI on"
+   },
+   {
+    "type": "h3",
+    "text": "Data: AI sees only what the user may see"
+   },
+   {
+    "type": "p",
+    "text": "If a salesperson may not see company-wide receivables, neither may their assistant. AI must run under the asking user’s permissions and data scope, by legal entity and project, with customer personal data masked before it reaches a model."
+   },
+   {
+    "type": "h3",
+    "text": "Policy: off by default until a policy is approved"
+   },
+   {
+    "type": "p",
+    "text": "A data policy should state which data may go to a model provider, who owns AI operations and which tasks are off-limits. Until it is approved, AI stays off."
+   },
+   {
+    "type": "h3",
+    "text": "Cost: a monthly budget and per-user tracking"
+   },
+   {
+    "type": "p",
+    "text": "Model costs grow quickly as usage spreads. Set a monthly budget, alerts near the threshold and cost reports per user and feature."
+   },
+   {
+    "type": "h3",
+    "text": "Verification: know where each number comes from"
+   },
+   {
+    "type": "p",
+    "text": "Answers with figures should cite their data source. Better still, the system checks the numbers in the answer against what the tools returned and warns on mismatches."
+   },
+   {
+    "type": "h3",
+    "text": "Logging: every question is recorded"
+   },
+   {
+    "type": "p",
+    "text": "An append-only log answers “what did AI say, to whom, based on which data” when there is a dispute or an internal review."
+   },
+   {
+    "type": "h2",
+    "text": "A 90-day roadmap for safe adoption"
+   },
+   {
+    "type": "p",
+    "text": "You do not need a big AI programme. Three steps are usually enough to see whether AI pays off:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Month one: clean up source data (inventory, transactions, payment schedules, leads) and permissions. AI cannot answer correctly on wrong data.",
+     "Month two: approve the data policy, set a budget and enable AI for a small group – executives and sales managers – with read-only questions.",
+     "Month three: evaluate answer quality on a sample question set, extend to collections and customer service, and add drafting with human review."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Keep the measures simple: hours of report consolidation saved, share of answers whose numbers match the source, and how often users need to re-ask."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports governed AI"
+   },
+   {
+    "type": "p",
+    "text": "LandCore is AI-first, but AI never decides on its own. What the system offers today:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "An AI assistant at read and suggest level, off by default and blocked until a data policy is approved and a monthly budget is set.",
+     "Role-based AI agents (executive, sales, customer, collections, legal, CFO and more) that use only their own read tools and run under the asking user’s permissions.",
+     "Answers show their data sources; the system checks where each number comes from and warns when it does not match the tool data.",
+     "Drafts for customer-service replies and payment reminders – users edit and send them, with personal data masked.",
+     "An AI administration screen: on/off, provider, model, budget and cost by user and agent, plus an append-only log."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "If you are not ready to switch AI on, every business process still runs fully without it."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can AI approve transactions or discounts by itself?",
+    "a": "It should not. In LandCore, AI only reads, suggests or drafts; every approval still goes through the approval workflow and is decided by an authorised person."
+   },
+   {
+    "q": "Is customer data sent outside when we use AI?",
+    "a": "You decide through an approved data policy. Personal data should be masked before it reaches a model, and AI only accesses data within the asking user’s permissions."
+   },
+   {
+    "q": "Does a small company need AI right away?",
+    "a": "No. Clean up sales, collection data and permissions first; AI is only useful once the source data is right."
+   },
+   {
+    "q": "How do we know AI answers are correct?",
+    "a": "Require sources, check figures against source data, and evaluate regularly on a sample question set with known answers."
+   }
+  ]
+ }
+}

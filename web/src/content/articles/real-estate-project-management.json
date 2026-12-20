@@ -1,0 +1,470 @@
+{
+  "key": "real-estate-project-management",
+  "published": "2026-09-05",
+  "topic": "real-estate-management",
+  "cover": "projectDetail",
+  "modules": [
+    "projects",
+    "planning",
+    "operations"
+  ],
+  "related": [
+    "project-phase-subdivision-structure",
+    "construction-milestones-collection",
+    "project-budget-control"
+  ],
+  "vi": {
+    "slug": "quan-ly-du-an-bat-dong-san",
+    "title": "Quản lý dự án bất động sản: từ quỹ đất đến bàn giao",
+    "description": "Quản lý dự án bất động sản theo vòng đời: quỹ đất, pháp lý, cấu trúc phân khu, ngân sách, mốc thi công, mở bán, bàn giao, cùng vai trò và dữ liệu cần kiểm soát.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Với chủ đầu tư bất động sản, dự án không chỉ là một công trình xây dựng. Đó là một đơn vị kinh doanh có vòng đời nhiều năm, bắt đầu từ lúc tìm quỹ đất, qua thủ tục pháp lý, thiết kế, thi công, mở bán, thu tiền, bàn giao và vận hành. Mỗi giai đoạn do một nhóm khác nhau phụ trách, dùng công cụ khác nhau, nhưng tất cả cùng xoay quanh một đối tượng: dự án."
+      },
+      {
+        "type": "p",
+        "text": "Khi dữ liệu dự án bị phân tán, rủi ro không nằm ở việc thiếu thông tin mà ở việc thông tin mâu thuẫn. Ban dự án dùng một danh sách phân khu, phòng kinh doanh dùng một danh sách khác, kế toán theo dõi chi phí theo mã riêng. Bài viết này đề xuất cách quản lý dự án bất động sản như một trục dữ liệu chung cho cả doanh nghiệp."
+      },
+      {
+        "type": "h2",
+        "text": "Vòng đời dự án bất động sản"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "project-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời một dự án bất động sản",
+          "caption": "Mỗi giai đoạn tạo dữ liệu cho giai đoạn sau; giữ chung một mã dự án và cây phân khu giúp nối liền từ đất đến bàn giao.",
+          "alt": "Lưu đồ sáu giai đoạn: quỹ đất và đầu tư, pháp lý và quy hoạch, thiết kế và ngân sách, thi công, kinh doanh và thu tiền, bàn giao và vận hành.",
+          "steps": [
+            {
+              "label": "Quỹ đất, đầu tư",
+              "detail": "Thửa đất, phương án đầu tư"
+            },
+            {
+              "label": "Pháp lý, quy hoạch",
+              "detail": "Hồ sơ dự án, giấy phép"
+            },
+            {
+              "label": "Thiết kế, ngân sách",
+              "detail": "Cấu trúc sản phẩm, mã chi phí"
+            },
+            {
+              "label": "Thi công",
+              "detail": "Mốc tiến độ, mua sắm"
+            },
+            {
+              "label": "Kinh doanh, thu tiền",
+              "detail": "Mở bán, hợp đồng, đợt thu"
+            },
+            {
+              "label": "Bàn giao, vận hành",
+              "detail": "Bàn giao, bảo hành, CSKH"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Giai đoạn chuẩn bị"
+      },
+      {
+        "type": "p",
+        "text": "Ở giai đoạn quỹ đất và đầu tư, dữ liệu chính là thửa đất, tình trạng pháp lý, phương án đầu tư với các chỉ tiêu tài chính. Dự án được hình thành khi phương án được duyệt. Từ đây, mã dự án nên được tạo trên hệ thống để mọi chi phí, hồ sơ và quyết định về sau đều gắn vào cùng một mã."
+      },
+      {
+        "type": "h3",
+        "text": "Giai đoạn phát triển"
+      },
+      {
+        "type": "p",
+        "text": "Thiết kế xác định cấu trúc sản phẩm: giai đoạn, phân khu, tòa, tầng, căn. Ngân sách được lập theo mã chi phí và được duyệt. Thi công diễn ra theo các mốc tiến độ, đồng thời mua sắm phát sinh đề nghị mua, đơn mua, nhận hàng."
+      },
+      {
+        "type": "h3",
+        "text": "Giai đoạn kinh doanh và vận hành"
+      },
+      {
+        "type": "p",
+        "text": "Khi hồ sơ pháp lý đủ điều kiện, sản phẩm được đưa vào kinh doanh. Doanh thu, công nợ và tiến độ thu tiền theo dõi theo dự án và phân khu. Sau bàn giao, dự án chuyển sang bảo hành, chăm sóc khách hàng và vận hành. Ở giai đoạn này, dữ liệu về lỗi tồn tại, yêu cầu bảo hành và khiếu nại trở thành thước đo chất lượng của chính dự án, và là bài học đầu vào cho dự án tiếp theo của doanh nghiệp."
+      },
+      {
+        "type": "h2",
+        "text": "Dữ liệu nền của một dự án"
+      },
+      {
+        "type": "p",
+        "text": "Một hồ sơ dự án tốt cần ít nhất các nhóm thông tin sau, được quản lý tập trung:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thông tin định danh: mã, tên, pháp nhân chủ đầu tư, loại dự án, địa chỉ theo danh mục đơn vị hành chính hiện hành.",
+          "Trạng thái dự án và lịch sử thay đổi trạng thái có lý do.",
+          "Giai đoạn với thời gian dự kiến và trạng thái riêng.",
+          "Cây phân khu, tòa, block, là khung để gắn sản phẩm, mốc thi công, bàn giao.",
+          "Thành viên dự án và vai trò, dùng để giới hạn phạm vi dữ liệu.",
+          "Hồ sơ pháp lý, ngân sách, mốc tiến độ và các tài liệu liên quan."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Ai làm gì trên dự án?"
+      },
+      {
+        "type": "p",
+        "text": "Quản lý dự án bất động sản là công việc liên phòng ban. Phân định rõ ai sở hữu dữ liệu nào giúp tránh tình trạng một thông tin được nhập ở ba nơi."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "project-raci",
+          "kind": "matrix",
+          "title": "Ví dụ phân công sở hữu dữ liệu dự án",
+          "caption": "Ví dụ tham khảo; mỗi doanh nghiệp điều chỉnh theo cơ cấu tổ chức. Nguyên tắc là mỗi loại dữ liệu có một bộ phận chịu trách nhiệm cập nhật.",
+          "alt": "Bảng ví dụ phân công: ban dự án sở hữu cấu trúc dự án và mốc thi công, pháp chế sở hữu hồ sơ pháp lý, kinh doanh sở hữu bảng hàng và giá, tài chính sở hữu ngân sách và thu tiền.",
+          "corner": "Dữ liệu",
+          "columns": [
+            "Chịu trách nhiệm",
+            "Tham gia duyệt",
+            "Sử dụng"
+          ],
+          "rows": [
+            {
+              "label": "Cấu trúc dự án, phân khu",
+              "cells": [
+                "Ban dự án",
+                "Ban giám đốc",
+                "Mọi bộ phận"
+              ]
+            },
+            {
+              "label": "Hồ sơ pháp lý",
+              "cells": [
+                "Pháp chế",
+                "Người thứ hai xác minh",
+                "Kinh doanh"
+              ]
+            },
+            {
+              "label": "Bảng giá, chính sách",
+              "cells": [
+                "Kinh doanh",
+                "Giám đốc kinh doanh",
+                "Đại lý, tài chính"
+              ]
+            },
+            {
+              "label": "Ngân sách",
+              "cells": [
+                "Tài chính, ban dự án",
+                "Ban giám đốc",
+                "Mua sắm"
+              ]
+            },
+            {
+              "label": "Mốc thi công",
+              "cells": [
+                "Ban dự án",
+                "Người thứ hai xác nhận",
+                "Thu tiền"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Phạm vi dữ liệu theo dự án"
+      },
+      {
+        "type": "p",
+        "text": "Doanh nghiệp có nhiều dự án thường muốn nhân viên chỉ thấy dữ liệu dự án mình tham gia. Đây không chỉ là vấn đề bảo mật mà còn giảm nhiễu: nhân viên kinh doanh dự án A không cần thấy bảng hàng dự án B. Thành viên dự án kết hợp phân quyền theo vai trò là cách đơn giản để làm điều này. Ban lãnh đạo và các bộ phận chức năng như tài chính có phạm vi toàn pháp nhân."
+      },
+      {
+        "type": "h2",
+        "text": "Liên kết tiến độ thi công với thu tiền"
+      },
+      {
+        "type": "p",
+        "text": "Ở nhiều dự án hình thành trong tương lai, một số đợt thanh toán đến hạn khi hoàn thành mốc xây dựng như xong móng hoặc cất nóc. Nếu ban dự án báo mốc qua email và kế toán tự cập nhật hạn thanh toán, khả năng sai lệch là rất lớn. Cách tốt hơn là mốc được báo cáo kèm biên bản, được người thứ hai xác nhận, và việc xác nhận tự làm đến hạn các đợt thu gắn với mốc đó."
+      },
+      {
+        "type": "h2",
+        "text": "Những sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tạo dự án trên hệ thống quá muộn, khi chi phí giai đoạn chuẩn bị đã phát sinh ở nơi khác.",
+          "Thay đổi cấu trúc phân khu sau khi đã mở bán mà không đánh giá ảnh hưởng tới hợp đồng và báo cáo.",
+          "Đổi trạng thái dự án không ghi lý do, khiến không ai giải thích được vì sao dự án tạm dừng.",
+          "Không phân định thành viên dự án, dẫn tới hoặc ai cũng thấy hết, hoặc phải phân quyền thủ công từng người.",
+          "Theo dõi chi phí ngoài hệ thống, khiến báo cáo so sánh ngân sách với cam kết luôn chậm một tháng và không ai tin số liệu."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Chỉ số nên theo dõi theo dự án"
+      },
+      {
+        "type": "p",
+        "text": "Ban lãnh đạo không cần mọi chi tiết, nhưng cần một nhóm chỉ số ổn định cho từng dự án, được tính từ cùng một nguồn dữ liệu: tỷ lệ hấp thụ của quỹ căn đã mở bán, giá trị hợp đồng đã ký, số tiền đã thu so với số phải thu đến hạn, công nợ quá hạn theo tuổi nợ, mức sử dụng ngân sách theo mã chi phí, số mốc thi công đã xác nhận so với kế hoạch và số căn đã bàn giao. Khi các chỉ số này được tính tự động thay vì tổng hợp tay vào cuối tháng, cuộc họp giao ban có thể dành thời gian cho quyết định thay vì đối chiếu số."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ quản lý dự án ra sao"
+      },
+      {
+        "type": "p",
+        "text": "LandCore quản lý dự án theo pháp nhân với giai đoạn, cây phân khu và tòa (chặn vòng lặp), thành viên dự án và phạm vi dữ liệu theo dự án. Đổi trạng thái dự án bắt buộc lý do. Địa chỉ dự án dùng danh mục đơn vị hành chính hai cấp mới. Trên cùng trục dự án là sổ thửa đất, phương án đầu tư, hồ sơ pháp lý và cổng bán hàng, ngân sách theo mã chi phí, đề nghị mua và đơn mua, mốc tiến độ có người thứ hai xác nhận và nối với đợt thu theo mốc, kế hoạch bàn giao. Bảng điều hành và báo cáo lọc theo dự án."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Khi nào nên tạo dự án trên hệ thống?",
+        "a": "Ngay khi phương án đầu tư được chấp thuận hoặc khi bắt đầu phát sinh chi phí chuẩn bị, để mọi hồ sơ và chi phí về sau gắn vào cùng một mã dự án."
+      },
+      {
+        "q": "Có nên tách mỗi giai đoạn thành một dự án riêng?",
+        "a": "Thường không cần. Giữ một dự án với nhiều giai đoạn giúp báo cáo tổng thể dễ hơn; chỉ tách khi các giai đoạn thuộc pháp nhân khác nhau hoặc được quản lý như dự án độc lập."
+      },
+      {
+        "q": "Làm sao giới hạn nhân viên chỉ thấy dự án mình phụ trách?",
+        "a": "Gán nhân viên làm thành viên dự án và cấp vai trò theo phạm vi dự án; người không phải thành viên sẽ không thấy dữ liệu dự án đó."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-project-management-land-to-handover",
+    "title": "Real Estate Project Management: From Land Bank to Handover",
+    "description": "Manage real estate projects across the lifecycle: land, legal, subdivision structure, budget, construction milestones, launch and handover, with data owners.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "For a property developer, a project is more than a construction site. It is a business unit with a multi-year lifecycle that starts with sourcing land and runs through permits, design, construction, sales, collections, handover and operations. Each stage is run by a different team with different tools, yet they all revolve around one object: the project."
+      },
+      {
+        "type": "p",
+        "text": "When project data is scattered, the risk is not missing information but conflicting information. The project team uses one list of subdivisions, sales uses another, and accounting tracks costs under its own codes. This article proposes managing the project as a shared data backbone for the whole company."
+      },
+      {
+        "type": "h2",
+        "text": "The real estate project lifecycle"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "project-lifecycle",
+          "kind": "flow",
+          "title": "The lifecycle of a real estate project",
+          "caption": "Each stage feeds the next; keeping one project code and one subdivision tree connects everything from land to handover.",
+          "alt": "Six-stage flow: land and investment, legal and planning, design and budget, construction, sales and collections, handover and operations.",
+          "steps": [
+            {
+              "label": "Land, investment",
+              "detail": "Parcels, investment case"
+            },
+            {
+              "label": "Legal, planning",
+              "detail": "Project dossier, permits"
+            },
+            {
+              "label": "Design, budget",
+              "detail": "Product structure, cost codes"
+            },
+            {
+              "label": "Construction",
+              "detail": "Milestones, procurement"
+            },
+            {
+              "label": "Sales, collections",
+              "detail": "Launch, contracts, installments"
+            },
+            {
+              "label": "Handover, operations",
+              "detail": "Handover, warranty, service"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Preparation"
+      },
+      {
+        "type": "p",
+        "text": "During land sourcing and investment, the key data are parcels, their legal status and an investment case with financial indicators. The project is born when the case is approved. From that point the project code should exist in the system so every cost, document and decision is attached to the same code."
+      },
+      {
+        "type": "h3",
+        "text": "Development"
+      },
+      {
+        "type": "p",
+        "text": "Design defines the product structure: phases, subdivisions, buildings, floors and units. The budget is prepared by cost code and approved. Construction follows milestones, while procurement produces purchase requests, purchase orders and goods receipts."
+      },
+      {
+        "type": "h3",
+        "text": "Sales and operations"
+      },
+      {
+        "type": "p",
+        "text": "Once the legal dossier meets the conditions, units go on sale. Revenue, receivables and collection progress are tracked by project and subdivision. After handover, the project moves into warranty, customer service and operations. At this stage, defects, warranty requests and complaints become a measure of the project's own quality and a lesson for the developer's next project."
+      },
+      {
+        "type": "h2",
+        "text": "The core data of a project"
+      },
+      {
+        "type": "p",
+        "text": "A good project record should hold, in one place, at least:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Identity: code, name, developer legal entity, project type and an address based on the current administrative unit list.",
+          "Project status, with a reasoned history of changes.",
+          "Phases with planned dates and their own status.",
+          "The subdivision and building tree, which anchors units, milestones and handover.",
+          "Project members and roles, used to limit data scope.",
+          "Legal documents, budgets, milestones and related files."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Who does what on a project?"
+      },
+      {
+        "type": "p",
+        "text": "Project management in real estate is cross-functional. Being clear about who owns which data prevents the same fact from being entered in three places."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "project-raci",
+          "kind": "matrix",
+          "title": "Example ownership of project data",
+          "caption": "Reference example; adapt it to your organisation. The principle is that each type of data has one team accountable for keeping it current.",
+          "alt": "Example table: the project team owns structure and milestones, legal owns legal documents, sales owns inventory and prices, finance owns budgets and collections.",
+          "corner": "Data",
+          "columns": [
+            "Owner",
+            "Approver",
+            "Users"
+          ],
+          "rows": [
+            {
+              "label": "Project structure",
+              "cells": [
+                "Project team",
+                "Board",
+                "All teams"
+              ]
+            },
+            {
+              "label": "Legal documents",
+              "cells": [
+                "Legal",
+                "Second verifier",
+                "Sales"
+              ]
+            },
+            {
+              "label": "Price lists, policies",
+              "cells": [
+                "Sales",
+                "Sales director",
+                "Agencies, finance"
+              ]
+            },
+            {
+              "label": "Budget",
+              "cells": [
+                "Finance, project team",
+                "Board",
+                "Procurement"
+              ]
+            },
+            {
+              "label": "Construction milestones",
+              "cells": [
+                "Project team",
+                "Second confirmer",
+                "Collections"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Project-based data scope"
+      },
+      {
+        "type": "p",
+        "text": "Developers with several projects usually want staff to see only the projects they work on. This is not only about security; it reduces noise. A salesperson on project A does not need project B's inventory. Project membership combined with role-based access is the simplest way to achieve this, while management and functions such as finance work across the whole legal entity."
+      },
+      {
+        "type": "h2",
+        "text": "Linking construction progress to collections"
+      },
+      {
+        "type": "p",
+        "text": "On many off-plan projects, some installments fall due when a construction milestone is reached, such as completing the foundation or topping out. If the project team reports milestones by email and accounting updates due dates by hand, mistakes are likely. A better approach: the milestone is reported with its minutes, confirmed by a second person, and the confirmation makes the linked installments due automatically."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Creating the project in the system too late, after preparation costs have been booked elsewhere.",
+          "Changing the subdivision structure after launch without assessing the impact on contracts and reports.",
+          "Changing project status without a reason, so nobody can explain why it was put on hold.",
+          "Not defining project members, so either everyone sees everything or access has to be granted person by person.",
+          "Tracking costs outside the system, so budget-versus-commitment reports are always a month late and nobody trusts them."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Indicators to track per project"
+      },
+      {
+        "type": "p",
+        "text": "Management does not need every detail, but it does need a stable set of indicators per project, calculated from the same data: absorption of released inventory, value of signed contracts, cash collected against amounts due, overdue receivables by age, budget usage by cost code, construction milestones confirmed against plan, and units handed over. When these are calculated automatically rather than assembled by hand at month-end, the management meeting can spend its time on decisions instead of reconciling numbers."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports project management"
+      },
+      {
+        "type": "p",
+        "text": "LandCore manages projects per legal entity with phases, a subdivision and building tree (with loop protection), project members and project-scoped data. Changing project status requires a reason, and project addresses use the new two-level administrative unit list. On the same project backbone sit the parcel register, investment cases, legal documents and the sales gate, budgets by cost code, purchase requests and orders, milestones confirmed by a second person and linked to milestone installments, and handover plans. Dashboards and reports filter by project."
+      }
+    ],
+    "faq": [
+      {
+        "q": "When should a project be created in the system?",
+        "a": "As soon as the investment case is approved or preparation costs start, so all later documents and costs carry the same project code."
+      },
+      {
+        "q": "Should each phase be a separate project?",
+        "a": "Usually not. One project with several phases makes consolidated reporting easier; split only when phases belong to different legal entities or are run as independent projects."
+      },
+      {
+        "q": "How do we restrict staff to their own projects?",
+        "a": "Add them as project members and grant roles scoped to the project; non-members will not see that project's data."
+      }
+    ]
+  }
+}

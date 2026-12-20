@@ -1,0 +1,383 @@
+{
+  "key": "price-list-versioning",
+  "published": "2026-09-12",
+  "topic": "real-estate-management",
+  "cover": "priceListVersion",
+  "modules": [
+    "pricing",
+    "sales"
+  ],
+  "related": [
+    "sales-policy-discounts",
+    "formula-engine-pricing",
+    "approval-workflow-design"
+  ],
+  "vi": {
+    "slug": "quan-ly-bang-gia-bat-dong-san-theo-phien-ban",
+    "title": "Quản lý bảng giá bất động sản theo phiên bản và ngày hiệu lực",
+    "description": "Quản lý bảng giá bất động sản theo phiên bản: cấu trúc giá, VAT, phí bảo trì, làm tròn, phê duyệt, ngày hiệu lực và cách giữ giá đã chốt cho từng giao dịch.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Giá bán là con số nhạy cảm nhất trong kinh doanh bất động sản. Một dự án có thể điều chỉnh giá nhiều lần: giá đợt mở bán đầu tiên, giá tăng sau khi hấp thụ tốt, giá riêng cho căn góc hay tầng đẹp, giá điều chỉnh khi thị trường chững lại. Nếu bảng giá chỉ là một tệp Excel được sửa đè, doanh nghiệp sẽ không trả lời được những câu hỏi tưởng đơn giản: giao dịch ký tháng trước áp dụng giá nào, ai duyệt mức giá đó, và giá thay đổi từ ngày nào."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách quản lý bảng giá bất động sản theo phiên bản, sao cho mỗi giao dịch đều truy được về đúng mức giá đã được duyệt tại thời điểm báo giá."
+      },
+      {
+        "type": "h2",
+        "text": "Một bảng giá bất động sản gồm những gì?"
+      },
+      {
+        "type": "p",
+        "text": "Giá niêm yết của một căn không chỉ là một con số. Bảng giá cần tách rõ các thành phần để tính đúng tổng tiền phải thanh toán và để in đúng lên hợp đồng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giá trước thuế, có thể tách thành giá trị quyền sử dụng đất và giá trị xây dựng tùy loại sản phẩm.",
+          "Thuế giá trị gia tăng tính trên phần giá chịu thuế theo quy định.",
+          "Kinh phí bảo trì phần sở hữu chung đối với căn hộ chung cư, theo Luật Nhà ở là 2% giá bán.",
+          "Quy tắc làm tròn số tiền để tránh lệch vài đồng giữa bảng giá, báo giá và hợp đồng.",
+          "Phạm vi áp dụng: dự án, phân khu, loại sản phẩm hoặc danh sách căn cụ thể."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cách tính VAT, phí bảo trì và làm tròn nên được cấu hình thành quy tắc thay vì công thức trong từng ô, để mọi bảng giá của dự án tính nhất quán."
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao phải quản lý bảng giá theo phiên bản?"
+      },
+      {
+        "type": "p",
+        "text": "Sửa trực tiếp giá trên bảng hàng là nguyên nhân phổ biến nhất của tranh chấp về giá. Một nhân viên báo giá cho khách theo mức cũ, trong khi bảng giá đã được sửa sáng hôm đó. Hoặc ngược lại, giá mới được áp cho giao dịch đã chốt từ trước. Quản lý theo phiên bản giải quyết vấn đề này bằng ba nguyên tắc."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "price-version-flow",
+          "kind": "flow",
+          "title": "Vòng đời một phiên bản bảng giá",
+          "caption": "Phiên bản chỉ được sửa khi còn là bản nháp; sau khi duyệt, phiên bản bất biến và có hiệu lực từ ngày đã định, thay thế phiên bản trước.",
+          "alt": "Lưu đồ năm bước: lập bản nháp, tính VAT phí bảo trì và làm tròn, trình duyệt, duyệt bởi người khác, kích hoạt theo ngày hiệu lực và thay phiên bản cũ.",
+          "steps": [
+            {
+              "label": "Lập bản nháp",
+              "detail": "Nhập giá theo căn hoặc nhóm căn"
+            },
+            {
+              "label": "Tính theo quy tắc",
+              "detail": "VAT, phí bảo trì, làm tròn"
+            },
+            {
+              "label": "Trình duyệt",
+              "detail": "Kèm so sánh với phiên bản trước"
+            },
+            {
+              "label": "Duyệt",
+              "detail": "Người duyệt khác người lập"
+            },
+            {
+              "label": "Hiệu lực theo ngày",
+              "detail": "Thay phiên bản cũ, không sửa nữa"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Nguyên tắc 1: Bản đã duyệt là bất biến"
+      },
+      {
+        "type": "p",
+        "text": "Khi một phiên bản đã được duyệt, không ai được sửa giá trong phiên bản đó. Muốn đổi giá, tạo phiên bản mới, sao chép từ bản hiện hành rồi điều chỉnh. Nhờ vậy, mọi phiên bản cũ vẫn còn nguyên để đối chiếu."
+      },
+      {
+        "type": "h3",
+        "text": "Nguyên tắc 2: Hiệu lực theo ngày, không theo thời điểm bấm nút"
+      },
+      {
+        "type": "p",
+        "text": "Bảng giá mới thường được công bố trước và áp dụng từ một ngày cụ thể. Hệ thống nên cho phép duyệt trước và tự kích hoạt khi đến ngày hiệu lực, thay vì phụ thuộc vào một người phải nhớ bấm nút đúng nửa đêm."
+      },
+      {
+        "type": "h3",
+        "text": "Nguyên tắc 3: Giao dịch giữ giá đã chốt"
+      },
+      {
+        "type": "p",
+        "text": "Khi khách chấp nhận báo giá, giá trên báo giá được chép vào giao dịch và sau đó vào hợp đồng. Phiên bản bảng giá mới không được tự động thay đổi giá của giao dịch đã chốt. Trường hợp cần đổi giá sau khi ký, ví dụ do đổi phương thức thanh toán, phải đi qua phụ lục hợp đồng có duyệt."
+      },
+      {
+        "type": "h2",
+        "text": "Phê duyệt bảng giá"
+      },
+      {
+        "type": "p",
+        "text": "Bảng giá quyết định trực tiếp doanh thu nên cần được duyệt bởi người khác người lập, thường là giám đốc kinh doanh hoặc ban giám đốc tùy quy mô điều chỉnh. Khi trình duyệt, người duyệt nên thấy được so sánh với phiên bản đang hiệu lực: bao nhiêu căn tăng giá, bao nhiêu căn giảm, mức thay đổi bình quân theo phân khu. Một bảng giá dài hàng nghìn dòng mà không có bản so sánh thì người duyệt thực chất chỉ ký cho xong. Với các điều chỉnh nhỏ, như tăng giá đồng loạt một tỷ lệ cho một tòa, quy chế có thể cho phép cấp duyệt thấp hơn; với điều chỉnh làm giảm giá trị tồn kho hoặc thay đổi cấu trúc giá giữa các tầng, nên cần cấp cao hơn. Lý do điều chỉnh, chẳng hạn tốc độ hấp thụ hay mặt bằng giá khu vực, nên được ghi kèm phiên bản."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "price-compare",
+          "kind": "compare",
+          "title": "Sửa đè bảng giá và quản lý theo phiên bản",
+          "caption": "Phiên bản hóa không làm chậm việc điều chỉnh giá; nó chỉ bảo đảm mọi thay đổi đều có người duyệt, ngày hiệu lực và lịch sử.",
+          "alt": "So sánh: sửa đè bảng giá mất lịch sử và gây tranh chấp; quản lý theo phiên bản có bản nháp, người duyệt, ngày hiệu lực và giữ giá cho giao dịch đã chốt.",
+          "left": {
+            "title": "Sửa đè trên bảng hàng",
+            "items": [
+              "Mất giá cũ, không truy lại được",
+              "Không rõ ai quyết định giá",
+              "Áp giá mới cho giao dịch cũ",
+              "Phụ thuộc người nhớ cập nhật"
+            ]
+          },
+          "right": {
+            "title": "Quản lý theo phiên bản",
+            "items": [
+              "Mọi phiên bản được lưu nguyên",
+              "Người duyệt khác người lập",
+              "Hiệu lực tự động theo ngày",
+              "Giao dịch giữ giá đã báo"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Giá theo phương thức thanh toán"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều dự án áp dụng giá khác nhau theo phương thức thanh toán: thanh toán nhanh được chiết khấu, thanh toán theo tiến độ chuẩn, hoặc có hỗ trợ lãi suất. Thay vì tạo nhiều bảng giá song song, cách gọn hơn là giữ một bảng giá gốc và định nghĩa công thức tính giá theo từng phương thức. Công thức cũng cần có phiên bản, được xác nhận trước khi dùng, và kết quả tính cho từng báo giá được lưu lại để có thể tính lại đúng như lúc báo."
+      },
+      {
+        "type": "h2",
+        "text": "Sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Lập nhiều tệp bảng giá cho từng đại lý, dẫn tới chênh lệch giá giữa các kênh mà không ai kiểm soát.",
+          "Ghi giá đã gồm VAT nhưng không tách phần giá trị quyền sử dụng đất, làm sai số thuế trên hợp đồng.",
+          "Quên phạm vi áp dụng, khiến bảng giá của tòa này vô tình áp cho căn tòa khác.",
+          "Làm tròn ở từng bước khác nhau, khiến tổng tiền trên báo giá và hợp đồng lệch nhau vài đồng nhưng phải giải trình nhiều ngày."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore quản lý bảng giá như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, bảng giá có phiên bản; giá được tính VAT, phí bảo trì và làm tròn theo quy tắc đã duyệt của doanh nghiệp. Phiên bản được duyệt qua quy trình phê duyệt và kích hoạt theo ngày hiệu lực. Sản phẩm chỉ chuyển sang đang mở bán khi đã có giá trong bảng giá được duyệt và cổng bán hàng đã mở. Báo giá chép giá vào giao dịch; giá theo phương thức thanh toán có thể tính bằng công thức có phiên bản, lưu mã, phiên bản và ảnh chụp kết quả cho từng báo giá. Đổi giá sau ký đi qua phụ lục, giữ nguyên số tiền đã thu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên cho đại lý dùng bảng giá riêng không?",
+        "a": "Nên giữ một bảng giá gốc cho mọi kênh; chênh lệch cho đại lý thể hiện qua chính sách bán hàng hoặc hoa hồng, để giá cho khách cuối nhất quán."
+      },
+      {
+        "q": "Bảng giá mới có ảnh hưởng tới căn đang giữ chỗ không?",
+        "a": "Tùy quy định của doanh nghiệp, nhưng giao dịch đã có báo giá được chấp nhận phải giữ giá đã báo. Nên quy định rõ cách xử lý căn đang giữ chỗ khi giá đổi."
+      },
+      {
+        "q": "Ai nên duyệt bảng giá?",
+        "a": "Người có thẩm quyền về doanh thu, khác người lập, như giám đốc kinh doanh hoặc ban giám đốc tùy mức điều chỉnh theo quy chế nội bộ."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-price-list-versioning",
+    "title": "Real Estate Price List Versioning and Effective Dates",
+    "description": "Manage real estate price lists by version: price components, VAT, maintenance fund, rounding, approval, effective dates and keeping agreed prices on each deal.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Price is the most sensitive number in real estate sales. A project may change prices many times: the launch price, an increase after strong absorption, premiums for corner units or high floors, adjustments when the market slows. If the price list is a spreadsheet that gets overwritten, the business cannot answer basic questions: which price applied to last month's deal, who approved it, and from what date did it change?"
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to manage real estate price lists by version, so that every transaction traces back to the exact approved price at the time of quotation."
+      },
+      {
+        "type": "h2",
+        "text": "What a real estate price list contains"
+      },
+      {
+        "type": "p",
+        "text": "A unit's list price is more than one number. The price list should separate its components so the total payable is calculated correctly and printed correctly on the contract:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The pre-tax price, split into land use rights and construction value where the product type requires it.",
+          "VAT on the taxable part of the price.",
+          "The maintenance fund for common areas of apartment buildings, set by the Law on Housing at 2% of the sale price.",
+          "Rounding rules, so the price list, quotation and contract never differ by a few dong.",
+          "Scope: project, subdivision, product type or a list of specific units."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "VAT, maintenance fund and rounding should be configured as rules rather than cell formulas, so every price list in the project calculates consistently."
+      },
+      {
+        "type": "h2",
+        "text": "Why version price lists?"
+      },
+      {
+        "type": "p",
+        "text": "Editing prices directly on the inventory is the most common cause of price disputes. A salesperson quotes the old price while the list was changed that morning, or a new price is applied to a deal already agreed. Versioning solves this with three principles."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "price-version-flow",
+          "kind": "flow",
+          "title": "The life of a price list version",
+          "caption": "A version can be edited only while it is a draft; once approved it is immutable and takes effect on its date, replacing the previous version.",
+          "alt": "Five-step flow: create a draft, calculate VAT, maintenance fund and rounding, submit for approval, approved by someone else, take effect on the date and replace the old version.",
+          "steps": [
+            {
+              "label": "Create draft",
+              "detail": "Prices per unit or group"
+            },
+            {
+              "label": "Apply rules",
+              "detail": "VAT, maintenance fund, rounding"
+            },
+            {
+              "label": "Submit",
+              "detail": "With comparison to current version"
+            },
+            {
+              "label": "Approve",
+              "detail": "Approver is not the preparer"
+            },
+            {
+              "label": "Effective on date",
+              "detail": "Replaces old version, now locked"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Principle 1: Approved versions are immutable"
+      },
+      {
+        "type": "p",
+        "text": "Once a version is approved, nobody edits its prices. To change prices, create a new version by copying the current one and adjusting it. Every earlier version remains intact for reference."
+      },
+      {
+        "type": "h3",
+        "text": "Principle 2: Effective by date, not by button"
+      },
+      {
+        "type": "p",
+        "text": "New prices are usually announced in advance and apply from a set date. The system should allow approval ahead of time and activate the version automatically on its effective date, rather than relying on someone to click at midnight."
+      },
+      {
+        "type": "h3",
+        "text": "Principle 3: Transactions keep the agreed price"
+      },
+      {
+        "type": "p",
+        "text": "When a buyer accepts a quotation, its price is copied to the transaction and later to the contract. A new price list version must not change the price of an agreed deal. If the price must change after signing, for example because the payment method changes, it goes through an approved contract addendum."
+      },
+      {
+        "type": "h2",
+        "text": "Approving price lists"
+      },
+      {
+        "type": "p",
+        "text": "Price lists drive revenue directly, so they should be approved by someone other than the preparer, typically the sales director or the board depending on the size of the change. The approver should see a comparison with the version in force: how many units go up, how many go down, the average change by subdivision. A price list thousands of lines long without a comparison is approved on trust, not on review. Small adjustments, such as a uniform increase for one tower, may need a lower approval level, while changes that reduce inventory value or reshape the floor premium structure deserve a higher one. Record the reason, such as absorption speed or local market levels, with the version."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "price-compare",
+          "kind": "compare",
+          "title": "Overwriting prices vs versioned price lists",
+          "caption": "Versioning does not slow price changes down; it ensures every change has an approver, an effective date and a history.",
+          "alt": "Comparison: overwriting loses history and causes disputes; versioned price lists have drafts, approvers, effective dates and keep agreed prices on transactions.",
+          "left": {
+            "title": "Overwriting the sheet",
+            "items": [
+              "Old prices are lost",
+              "Unclear who decided the price",
+              "New price hits old deals",
+              "Depends on someone remembering"
+            ]
+          },
+          "right": {
+            "title": "Versioned price lists",
+            "items": [
+              "Every version is preserved",
+              "Approver differs from preparer",
+              "Effective automatically by date",
+              "Deals keep the quoted price"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Pricing by payment method"
+      },
+      {
+        "type": "p",
+        "text": "Many projects price differently by payment method: a discount for fast payment, a standard schedule, or an interest-support option. Rather than maintaining parallel price lists, keep one base list and define a formula per payment method. Formulas also need versions and confirmation before use, and the result for each quotation should be stored so it can be recalculated exactly as quoted."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Separate price files per agency, creating uncontrolled price differences between channels.",
+          "VAT-inclusive prices without separating the land use rights value, which makes the tax on the contract wrong.",
+          "Forgetting the scope, so one tower's price list accidentally applies to another tower's units.",
+          "Rounding at different steps, so quotation and contract totals differ by a few dong and take days to explain."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore manages price lists"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, price lists are versioned; VAT, maintenance fund and rounding are calculated by the business's approved rules. Versions are approved through the approval workflow and activated on their effective date. A unit only becomes available once it has a price in an approved list and the sales gate is open. Quotations copy the price into the transaction; prices by payment method can be calculated with versioned formulas, storing the formula code, version and a snapshot of the result for each quotation. Price changes after signing go through an addendum, keeping amounts already collected unchanged."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should agencies have their own price lists?",
+        "a": "Keep one base price list for every channel; differences for agencies belong in sales policies or commission, so the end-buyer price stays consistent."
+      },
+      {
+        "q": "Does a new price list affect units currently on hold?",
+        "a": "That depends on your policy, but a transaction with an accepted quotation must keep the quoted price. Define clearly how held units are treated when prices change."
+      },
+      {
+        "q": "Who should approve price lists?",
+        "a": "Someone with authority over revenue who did not prepare the list, such as the sales director or the board, depending on the size of the change and your internal rules."
+      }
+    ]
+  }
+}

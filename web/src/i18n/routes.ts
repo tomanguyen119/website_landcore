@@ -23,8 +23,8 @@ export type SolutionKey = (typeof solutionKeys)[number];
 export const industryKeys = ['developers', 'investment-companies', 'agencies', 'brokerages', 'property-management', 'industrial', 'commercial', 'residential'] as const;
 export type IndustryKey = (typeof industryKeys)[number];
 
-/** AI agents as defined in LandBase (ADR-099, codes as in the system). Each has its own page under AI Intelligence. */
-export const agentKeys = ['EXECUTIVE', 'INVESTMENT', 'LEGAL', 'PROJECT', 'PRODUCT', 'CUSTOMER', 'SALES', 'CONTRACT', 'COLLECTION', 'CFO', 'ACCOUNTING', 'CUSTOMER_SERVICE'] as const;
+/** AI agents exactly as defined in LandBase (src/Platform/LandBase.Platform.AI/Agents.cs, ADR-099). Each has its own page under AI Intelligence. */
+export const agentKeys = ['EXECUTIVE', 'INVESTMENT', 'LEGAL', 'PROJECT', 'PROPERTY', 'CRM', 'SALES', 'CONTRACT', 'COLLECTION', 'CFO', 'ACCOUNTING', 'CUSTOMER_SERVICE', 'PROCUREMENT', 'HANDOVER'] as const;
 export type AgentCode = (typeof agentKeys)[number];
 
 /** Resource-centre categories; each article JSON has a `topic` that is one of these. */

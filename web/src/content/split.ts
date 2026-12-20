@@ -8,7 +8,7 @@
  * Plain data only: no imports from the app, so it runs in Node and in the browser.
  */
 
-export const sectionNames = ['solutions', 'industries', 'agents', 'pricing', 'compare', 'resources', 'tech', 'legal'] as const;
+export const sectionNames = ['features', 'solutions', 'industries', 'agents', 'pricing', 'compare', 'resources', 'tech', 'legal'] as const;
 export type Section = (typeof sectionNames)[number];
 
 type Dict = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
@@ -21,8 +21,10 @@ export function coreOf(full: Dict): Dict {
   return {
     ui: full.ui, shots: full.shots, pages: full.pages,
     // Cards, menus and footer: name and one-line description; the page body is in the "solutions" / "industries" section.
-    solutions: mapValues(full.solutions, s => pick(s, ['key', 'product', 'name', 'short', 'shots', 'related'])),
-    industries: mapValues(full.industries, s => pick(s, ['key', 'name', 'short', 'shot', 'modules'])),
+    features: mapValues(full.features, s => pick(s, ['key', 'product', 'name', 'short', 'pillar', 'shots', 'related'])),
+    featuresIndex: full.featuresIndex,
+    solutions: mapValues(full.solutions, s => pick(s, ['key', 'name', 'short', 'shot', 'icon'])),
+    industries: mapValues(full.industries, s => pick(s, ['key', 'name', 'short', 'shot', 'modules', 'icon'])),
     agents: {
       ...pick(full.agents, ['eyebrow', 'banner', 'detailLabels']),
       groups: full.agents.groups.map((g: Dict) => ({ title: g.title, agents: g.agents.map((a: Dict) => pick(a, ['code', 'icon', 'name'])) })),
@@ -40,7 +42,7 @@ export function sectionOf(full: Dict, name: Section): Dict {
 /** Merges a section into a language's texts in place (the object the pages already hold). Idempotent. */
 export function assemble(target: Dict, part: Dict): Dict {
   for (const [k, v] of Object.entries(part)) {
-    if (k === 'solutions' || k === 'industries') for (const [key, item] of Object.entries(v as Dict)) target[k][key] = { ...target[k][key], ...item };
+    if (k === 'features' || k === 'solutions' || k === 'industries') for (const [key, item] of Object.entries(v as Dict)) target[k][key] = { ...target[k][key], ...item };
     else target[k] = { ...target[k], ...v };
   }
   return target;

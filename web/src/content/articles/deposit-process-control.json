@@ -1,0 +1,362 @@
+{
+  "key": "deposit-process-control",
+  "published": "2026-09-27",
+  "topic": "real-estate-management",
+  "cover": "transactionDetail",
+  "modules": [
+    "sales",
+    "finance",
+    "legal"
+  ],
+  "related": [
+    "unit-hold-reservation",
+    "receipt-confirmation-four-eyes",
+    "booking-to-contract-workflow"
+  ],
+  "vi": {
+    "slug": "quy-trinh-dat-coc-bat-dong-san-kiem-soat",
+    "title": "Quy trình đặt cọc bất động sản: điều kiện, trần cọc, kiểm soát",
+    "description": "Kiểm soát quy trình đặt cọc bất động sản: điều kiện nhận cọc theo Luật Kinh doanh BĐS 2023, trần 5%, thỏa thuận đặt cọc, xác nhận tiền cọc bởi người thứ hai.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Đặt cọc là thời điểm giao dịch bất động sản chuyển từ ý định sang cam kết có tiền. Với khách hàng, đó là lúc họ bỏ ra khoản tiền đầu tiên và chờ đợi căn hộ được giữ chắc chắn. Với chủ đầu tư, đó là dòng tiền đầu tiên của giao dịch và cũng là thời điểm phát sinh nghĩa vụ pháp lý. Một sai sót ở bước này, như nhận cọc khi dự án chưa đủ điều kiện, nhận vượt mức cho phép hay ghi nhận cọc cho khách khi tiền chưa thực sự về, đều có thể dẫn tới tranh chấp kéo dài."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này phân tích các điểm kiểm soát chính trong quy trình đặt cọc của chủ đầu tư nhà ở hình thành trong tương lai tại Việt Nam."
+      },
+      {
+        "type": "h2",
+        "text": "Khung pháp lý về đặt cọc"
+      },
+      {
+        "type": "p",
+        "text": "Luật Kinh doanh bất động sản 2023 đặt ra hai giới hạn quan trọng với nhà ở hình thành trong tương lai. Thứ nhất, chủ đầu tư chỉ được thu tiền đặt cọc khi nhà ở đã đủ điều kiện đưa vào kinh doanh, và thỏa thuận đặt cọc phải ghi rõ giá bán. Thứ hai, tiền đặt cọc không quá 5% giá bán. Đồng thời, tiền đặt cọc được tính vào lần thanh toán đầu tiên, mà lần này không vượt quá 30% giá trị hợp đồng."
+      },
+      {
+        "type": "p",
+        "text": "Ngoài ra, Bộ luật Dân sự quy định về hậu quả của đặt cọc khi một bên từ chối giao kết hoặc thực hiện hợp đồng, trừ khi có thỏa thuận khác. Điều khoản xử lý cọc khi khách hủy hoặc khi chủ đầu tư không ký hợp đồng cần được pháp chế soạn kỹ trong mẫu thỏa thuận đặt cọc. Bài viết chỉ mang tính tham khảo, không thay thế tư vấn pháp lý."
+      },
+      {
+        "type": "h2",
+        "text": "Các điểm kiểm soát trong quy trình đặt cọc"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "deposit-controls",
+          "kind": "flow",
+          "title": "Các điểm kiểm soát trong quy trình đặt cọc",
+          "caption": "Mỗi bước có một kiểm tra cụ thể: điều kiện pháp lý, mức cọc, thỏa thuận, tiền thực về và xác nhận bởi người thứ hai.",
+          "alt": "Lưu đồ sáu bước: báo giá được chấp nhận, kiểm tra cổng bán hàng ở mức đặt cọc, kiểm tra mức cọc theo quy tắc, lập thỏa thuận đặt cọc, ghi nhận phiếu thu, người thứ hai xác nhận và giao dịch chuyển sang đã cọc.",
+          "steps": [
+            {
+              "label": "Báo giá được chấp nhận",
+              "detail": "Giá đã chốt vào giao dịch"
+            },
+            {
+              "label": "Kiểm tra cổng bán hàng",
+              "detail": "Đủ điều kiện nhận cọc"
+            },
+            {
+              "label": "Kiểm tra mức cọc",
+              "detail": "Theo quy tắc đã duyệt"
+            },
+            {
+              "label": "Thỏa thuận đặt cọc",
+              "detail": "Từ mẫu đã duyệt"
+            },
+            {
+              "label": "Ghi nhận phiếu thu",
+              "detail": "Tiền thực về tài khoản"
+            },
+            {
+              "label": "Xác nhận bởi người khác",
+              "detail": "Đủ cọc: đã đặt cọc"
+            }
+          ],
+          "highlight": 5
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Kiểm tra điều kiện trước khi nhận cọc"
+      },
+      {
+        "type": "p",
+        "text": "Hệ thống nên chặn việc lập đặt cọc nếu cổng bán hàng của phạm vi căn chưa mở ở mức cho phép nhận cọc. Đây là cách đơn giản nhất để không nhận tiền cho sản phẩm chưa đủ điều kiện, kể cả khi nhân viên hay đại lý chịu áp lực từ khách."
+      },
+      {
+        "type": "h3",
+        "text": "Mức cọc theo quy tắc, không nhập tay"
+      },
+      {
+        "type": "p",
+        "text": "Số tiền cọc nên được tính theo quy tắc đã được duyệt cho dự án, chẳng hạn một tỷ lệ trên giá bán hoặc một số tiền cố định, và được kiểm tra với trần pháp lý. Cho phép nhân viên gõ tự do số tiền cọc là mở ra rủi ro vượt trần hoặc thỏa thuận ngầm với khách."
+      },
+      {
+        "type": "h3",
+        "text": "Thỏa thuận đặt cọc từ mẫu đã duyệt"
+      },
+      {
+        "type": "p",
+        "text": "Thỏa thuận đặt cọc nên được tạo từ mẫu đã được pháp chế duyệt, với các trường như thông tin khách hàng, căn, giá bán, số tiền cọc, lịch thanh toán được trộn tự động từ dữ liệu giao dịch. Điều này tránh sai lệch giữa văn bản ký với khách và dữ liệu trên hệ thống."
+      },
+      {
+        "type": "h2",
+        "text": "Tiền cọc chỉ được ghi nhận khi tiền thật đã về"
+      },
+      {
+        "type": "p",
+        "text": "Một rủi ro phổ biến là căn được đánh dấu “đã cọc” trên bảng hàng dựa trên lời báo của nhân viên, trong khi tiền chưa về hoặc khách chỉ chuyển một phần. Cách kiểm soát là tách hai vai trò: một người ghi nhận phiếu thu (chuyển khoản, tiền mặt, POS) kèm chứng từ, và một người thứ hai, không phải nhân viên bán hàng của giao dịch, xác nhận tiền đã thực sự về sau khi đối chiếu sao kê. Chỉ khi phiếu thu được xác nhận và phân bổ đủ vào đợt cọc, giao dịch và căn mới chuyển sang trạng thái đã đặt cọc."
+      },
+      {
+        "type": "p",
+        "text": "Lưu ý thêm rằng Luật Kinh doanh bất động sản 2023 yêu cầu việc thanh toán trong giao dịch bất động sản của doanh nghiệp kinh doanh bất động sản được thực hiện qua tài khoản tại tổ chức tín dụng; chủ đầu tư nên hạn chế tối đa thu tiền mặt và để pháp chế hướng dẫn trường hợp ngoại lệ."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "deposit-roles",
+          "kind": "compare",
+          "title": "Ghi nhận cọc theo lời báo và theo xác nhận hai người",
+          "caption": "Tách người ghi nhận và người xác nhận giúp trạng thái “đã cọc” trên bảng hàng luôn khớp với tiền thực tế trong tài khoản.",
+          "alt": "So sánh: ghi nhận theo lời báo có rủi ro căn đã cọc nhưng tiền chưa về; xác nhận hai người đối chiếu sao kê, người bán không tự xác nhận, trạng thái chỉ đổi khi đủ tiền.",
+          "left": {
+            "title": "Theo lời báo của nhân viên",
+            "items": [
+              "Căn báo đã cọc khi tiền chưa về",
+              "Không rõ khách chuyển bao nhiêu",
+              "Người bán tự cập nhật trạng thái",
+              "Khó phát hiện cọc thiếu"
+            ]
+          },
+          "right": {
+            "title": "Xác nhận bởi người thứ hai",
+            "items": [
+              "Phiếu thu kèm chứng từ",
+              "Đối chiếu sao kê trước khi xác nhận",
+              "Người bán không tự xác nhận",
+              "Đủ cọc mới chuyển trạng thái"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Lịch cọc và cọc nhiều lần"
+      },
+      {
+        "type": "p",
+        "text": "Một số dự án cho phép cọc thành hai đợt, ví dụ một phần khi ký thỏa thuận và phần còn lại sau vài ngày. Khi đó, lịch cọc nên được tạo cùng phiếu đặt cọc với các đợt cụ thể, và trạng thái “đã cọc” chỉ đạt khi tổng các đợt được thanh toán đủ. Các đợt cọc quá hạn cần được theo dõi như mọi khoản phải thu khác. Nếu đợt cọc thứ hai không được thanh toán đúng hạn, doanh nghiệp cần quy định rõ căn được giữ thêm bao lâu và khi nào giao dịch bị coi là không tiếp tục."
+      },
+      {
+        "type": "h2",
+        "text": "Khi khách hủy sau khi đã cọc"
+      },
+      {
+        "type": "p",
+        "text": "Khách hủy sau khi đặt cọc là tình huống cần xử lý cẩn thận. Đề nghị hủy nên được duyệt bởi người khác người bán, căn cứ vào điều khoản trong thỏa thuận đặt cọc. Nếu đã thu tiền, việc hoàn trả hoặc giữ lại tiền cọc phải đi qua quy trình hoàn tiền có hồ sơ và có duyệt, không được xử lý bằng cách sửa tay số liệu."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore kiểm soát đặt cọc như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, đặt cọc chỉ thực hiện được sau khi báo giá được chấp nhận, trong quy tắc đã duyệt và khi cổng bán hàng ở mức đặt cọc đã mở; số tiền cọc không nhập tay. Lịch cọc được tạo cùng phiếu đặt cọc. Phiếu thu chuyển khoản, tiền mặt hoặc POS do một người ghi và người thứ hai xác nhận (xác thực lại, không phải người bán); phân bổ vào đợt cọc bằng thủ tục cơ sở dữ liệu, cọc đủ thì giao dịch và căn chuyển sang đã đặt cọc. Thỏa thuận đặt cọc có thể tạo từ mẫu Word đã duyệt với trường trộn và số tiền bằng chữ. Hủy giao dịch đi qua quy trình duyệt, hoàn tiền đi qua hồ sơ hoàn tiền có duyệt."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chủ đầu tư được nhận đặt cọc tối đa bao nhiêu?",
+        "a": "Với nhà ở hình thành trong tương lai, Luật Kinh doanh bất động sản 2023 quy định tiền đặt cọc không quá 5% giá bán và chỉ được thu khi đủ điều kiện đưa vào kinh doanh. Pháp chế nên xác nhận cách áp dụng cho dự án cụ thể."
+      },
+      {
+        "q": "Vì sao người bán không được tự xác nhận tiền cọc?",
+        "a": "Để tách nhiệm vụ: người có lợi ích từ giao dịch không tự xác nhận tiền đã về. Người thứ hai đối chiếu sao kê giúp trạng thái căn luôn khớp với tiền thực tế."
+      },
+      {
+        "q": "Thỏa thuận đặt cọc có cần mẫu riêng không?",
+        "a": "Nên có mẫu được pháp chế duyệt, với dữ liệu trộn tự động từ giao dịch để tránh sai lệch giữa văn bản ký và hệ thống."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-deposit-process-control",
+    "title": "Real Estate Deposit Process: Conditions, Caps and Controls",
+    "description": "Control real estate deposits: eligibility under the 2023 Real Estate Business Law, the 5% cap, deposit agreements and receipts confirmed by a second person.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "The deposit is the moment a real estate deal turns from intention into a commitment backed by money. For the buyer, it is the first payment and the expectation that the unit is now secured. For the developer, it is the deal's first cash and the point where legal obligations begin. A mistake here, such as taking a deposit before the project is eligible, collecting more than allowed or marking a deposit as paid before the money actually arrives, can lead to long disputes."
+      },
+      {
+        "type": "p",
+        "text": "This article looks at the key controls in the deposit process for developers of off-plan housing in Vietnam."
+      },
+      {
+        "type": "h2",
+        "text": "The legal frame for deposits"
+      },
+      {
+        "type": "p",
+        "text": "The 2023 Law on Real Estate Business sets two important limits for off-plan housing. First, the developer may only collect a deposit once the housing is eligible for sale, and the deposit agreement must state the sale price. Second, the deposit may not exceed 5% of the sale price. The deposit also counts towards the first payment, which may not exceed 30% of the contract value."
+      },
+      {
+        "type": "p",
+        "text": "The Civil Code governs what happens to a deposit when one party refuses to enter into or perform the contract, unless agreed otherwise. Clauses on deposits when the buyer cancels or the developer does not sign should be drafted carefully by legal in the deposit agreement template. This article is for reference and does not replace legal advice."
+      },
+      {
+        "type": "h2",
+        "text": "Control points in the deposit process"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "deposit-controls",
+          "kind": "flow",
+          "title": "Control points in the deposit process",
+          "caption": "Each step has a specific check: legal eligibility, deposit amount, agreement, real money received and confirmation by a second person.",
+          "alt": "Six-step flow: quotation accepted, sales gate checked at deposit level, deposit amount checked against rule, deposit agreement prepared, receipt recorded, second person confirms and the deal becomes deposited.",
+          "steps": [
+            {
+              "label": "Quotation accepted",
+              "detail": "Price fixed on the deal"
+            },
+            {
+              "label": "Check sales gate",
+              "detail": "Eligible to take deposits"
+            },
+            {
+              "label": "Check amount",
+              "detail": "Per the approved rule"
+            },
+            {
+              "label": "Deposit agreement",
+              "detail": "From an approved template"
+            },
+            {
+              "label": "Record receipt",
+              "detail": "Money actually received"
+            },
+            {
+              "label": "Second-person check",
+              "detail": "Fully paid: deposited"
+            }
+          ],
+          "highlight": 5
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Check eligibility before accepting a deposit"
+      },
+      {
+        "type": "p",
+        "text": "The system should block a deposit if the sales gate for the unit's scope is not open at the deposit level. It is the simplest way to avoid taking money for units that are not yet eligible, even when staff or agencies are under pressure from buyers."
+      },
+      {
+        "type": "h3",
+        "text": "Amount by rule, not typed in"
+      },
+      {
+        "type": "p",
+        "text": "The deposit amount should be calculated from the rule approved for the project, such as a percentage of the price or a fixed amount, and checked against the legal cap. Letting staff type any amount invites cap breaches or side agreements with buyers."
+      },
+      {
+        "type": "h3",
+        "text": "Deposit agreement from an approved template"
+      },
+      {
+        "type": "p",
+        "text": "The deposit agreement should be generated from a template approved by legal, with customer details, unit, price, deposit amount and schedule merged from the transaction. This prevents differences between the document signed with the buyer and the data in the system."
+      },
+      {
+        "type": "h2",
+        "text": "Record a deposit only when the money has arrived"
+      },
+      {
+        "type": "p",
+        "text": "A common risk is a unit marked \"deposited\" on the inventory because a salesperson said so, while the money has not arrived or only part was transferred. The control is to separate two roles: one person records the receipt (bank transfer, cash, card) with evidence, and a second person, not the salesperson on the deal, confirms the money has actually arrived after checking the bank statement. Only when the receipt is confirmed and fully allocated to the deposit installment do the transaction and unit become deposited."
+      },
+      {
+        "type": "p",
+        "text": "Note also that the 2023 Law on Real Estate Business requires payments in real estate transactions by real estate businesses to go through accounts at credit institutions; developers should minimise cash and let legal guide any exceptions."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "deposit-roles",
+          "kind": "compare",
+          "title": "Deposits on word of mouth vs two-person confirmation",
+          "caption": "Separating the recorder and the confirmer keeps the inventory's deposited status aligned with the money actually in the bank.",
+          "alt": "Comparison: recording on a salesperson's word risks units marked deposited without money; two-person confirmation checks the statement, sellers cannot confirm, status changes only when fully paid.",
+          "left": {
+            "title": "On the salesperson's word",
+            "items": [
+              "Deposited before money arrives",
+              "Unclear how much was paid",
+              "Seller updates status",
+              "Short deposits go unnoticed"
+            ]
+          },
+          "right": {
+            "title": "Second-person confirmation",
+            "items": [
+              "Receipt with evidence",
+              "Statement checked before confirming",
+              "Seller cannot confirm",
+              "Status changes only when paid in full"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Deposit schedules and split deposits"
+      },
+      {
+        "type": "p",
+        "text": "Some projects allow the deposit in two parts, for example one at the agreement and the rest a few days later. The deposit schedule should then be created with the deposit itself, with specific installments, and \"deposited\" is reached only when the total is paid. Overdue deposit installments should be tracked like any other receivable."
+      },
+      {
+        "type": "h2",
+        "text": "When a buyer cancels after depositing"
+      },
+      {
+        "type": "p",
+        "text": "Cancellation after a deposit needs care. The cancellation request should be approved by someone other than the seller, based on the terms of the deposit agreement. If money has been collected, refunding or retaining it must go through a documented, approved refund process, never through manual edits to figures."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore controls deposits"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, a deposit can only be made after a quotation is accepted, within the approved rule and with the sales gate open at the deposit level; the amount is never typed in. The deposit schedule is created with the deposit. Bank, cash or card receipts are recorded by one person and confirmed by a second (with re-authentication, not the seller); allocation to the deposit installment runs as a database procedure, and once the deposit is fully paid the transaction and unit become deposited. Deposit agreements can be generated from an approved Word template with merge fields and amounts in words. Cancellations go through approval, and refunds through an approved refund case."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the maximum deposit a developer may take?",
+        "a": "For off-plan housing, the 2023 Law on Real Estate Business caps the deposit at 5% of the sale price and allows it only once the project is eligible for sale. Have legal confirm how it applies to your project."
+      },
+      {
+        "q": "Why can't the salesperson confirm the deposit?",
+        "a": "Segregation of duties: someone who benefits from the deal should not confirm the money arrived. A second person checking the statement keeps unit status aligned with real cash."
+      },
+      {
+        "q": "Does the deposit agreement need its own template?",
+        "a": "Yes. Use a template approved by legal, with data merged automatically from the transaction to avoid differences between the signed document and the system."
+      }
+    ]
+  }
+}

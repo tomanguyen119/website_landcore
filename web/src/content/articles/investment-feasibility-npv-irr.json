@@ -1,0 +1,396 @@
+{
+ "key": "investment-feasibility-npv-irr",
+ "published": "2026-10-10",
+ "topic": "business-intelligence",
+ "cover": "investmentAnalytics",
+ "modules": [
+  "investment",
+  "finance",
+  "analytics"
+ ],
+ "related": [
+  "sensitivity-analysis-price-velocity",
+  "cash-flow-planning-developers",
+  "land-law-2024-developers"
+ ],
+ "vi": {
+  "slug": "phan-tich-hieu-qua-dau-tu-npv-irr-du-an",
+  "title": "Phân tích hiệu quả đầu tư dự án BĐS: NPV, IRR, hoàn vốn, vốn đỉnh",
+  "description": "Cách đọc NPV, IRR, MIRR, thời gian hoàn vốn, điểm hòa vốn và vốn đỉnh trong phương án đầu tư dự án bất động sản, kèm những bẫy thường gặp khi dùng bảng tính.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Mọi dự án bất động sản đều bắt đầu bằng một phương án đầu tư: dự kiến chi bao nhiêu, thu bao nhiêu, vào thời điểm nào, và dự án có đáng làm không. Ở nhiều doanh nghiệp, phương án này là một file Excel lớn, được chuyên viên đầu tư xây dựng trong nhiều tuần, chỉ một hai người hiểu hết công thức. Khi ban điều hành hỏi “nếu giá bán giảm 5% thì sao”, câu trả lời phải đợi đến hôm sau."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này giải thích các chỉ số hiệu quả đầu tư phổ biến theo cách dễ hiểu cho ban điều hành, những bẫy thường gặp khi tính trên bảng tính, và cách tổ chức phương án đầu tư để so sánh được giữa các kịch bản và các phiên bản."
+   },
+   {
+    "type": "h2",
+    "text": "Bắt đầu từ lịch dòng tiền"
+   },
+   {
+    "type": "p",
+    "text": "Mọi chỉ số hiệu quả đều được tính từ một lịch dòng tiền theo kỳ (thường theo tháng hoặc quý), gồm:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Dòng chi: tiền sử dụng đất hoặc tiền thuê đất, chi phí bồi thường nếu có, chi phí xây dựng theo tiến độ, chi phí bán hàng và hoa hồng, chi phí quản lý, lãi vay.",
+     "Dòng thu: tiền thu từ khách hàng theo tiến độ bán hàng và lịch thanh toán, có tính đến giới hạn thu tiền theo luật.",
+     "Dòng tiền thuần mỗi kỳ và dòng tiền lũy kế."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Chất lượng của mọi chỉ số phụ thuộc vào chất lượng lịch dòng tiền. Một giả định sai về tốc độ bán hay tiến độ thu tiền sẽ làm sai toàn bộ NPV, IRR."
+   },
+   {
+    "type": "h2",
+    "text": "Các chỉ số hiệu quả và ý nghĩa"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "metrics",
+     "kind": "matrix",
+     "title": "Các chỉ số hiệu quả đầu tư và câu hỏi chúng trả lời",
+     "caption": "Mỗi chỉ số trả lời một câu hỏi khác nhau; không chỉ số nào đủ để quyết định một mình.",
+     "alt": "Bảng các chỉ số hiệu quả đầu tư bất động sản gồm NPV, IRR, MIRR, thời gian hoàn vốn, điểm hòa vốn và vốn đỉnh, kèm câu hỏi mỗi chỉ số trả lời và lưu ý khi dùng.",
+     "corner": "Chỉ số",
+     "columns": [
+      "Trả lời câu hỏi",
+      "Lưu ý"
+     ],
+     "rows": [
+      {
+       "label": "NPV",
+       "cells": [
+        "Tạo thêm bao nhiêu giá trị?",
+        "Phụ thuộc lãi suất chiết khấu"
+       ]
+      },
+      {
+       "label": "IRR",
+       "cells": [
+        "Tỷ suất sinh lời nội bộ?",
+        "Có thể vô nghiệm, nhiều nghiệm"
+       ]
+      },
+      {
+       "label": "MIRR",
+       "cells": [
+        "IRR với giả định tái đầu tư?",
+        "Cần lãi suất tái đầu tư"
+       ]
+      },
+      {
+       "label": "Hoàn vốn",
+       "cells": [
+        "Bao lâu thì thu hồi vốn?",
+        "Nên xem cả bản chiết khấu"
+       ]
+      },
+      {
+       "label": "Hòa vốn",
+       "cells": [
+        "Bán bao nhiêu căn thì hòa?",
+        "Tính theo % và số căn"
+       ]
+      },
+      {
+       "label": "Vốn đỉnh",
+       "cells": [
+        "Cần tối đa bao nhiêu vốn?",
+        "Quyết định nhu cầu tài trợ"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "NPV – giá trị hiện tại thuần"
+   },
+   {
+    "type": "p",
+    "text": "NPV chiết khấu toàn bộ dòng tiền về hiện tại với một lãi suất chiết khấu (thường là chi phí vốn của doanh nghiệp). NPV dương nghĩa là dự án tạo thêm giá trị so với lợi suất yêu cầu. NPV nhạy với lãi suất chiết khấu; nên ghi rõ lãi suất dùng và lý do."
+   },
+   {
+    "type": "h3",
+    "text": "IRR và MIRR"
+   },
+   {
+    "type": "p",
+    "text": "IRR là lãi suất làm NPV bằng 0. Dễ hiểu và dễ so sánh, nhưng có hai bẫy: dòng tiền đổi dấu nhiều lần (âm – dương – âm, thường gặp khi có khoản chi lớn ở cuối dự án) có thể cho nhiều IRR, hoặc không có IRR nào. Một công cụ tốt phải báo rõ các trường hợp này thay vì trả về một con số ngẫu nhiên. MIRR khắc phục phần nào bằng cách giả định lãi suất tái đầu tư cho dòng tiền dương."
+   },
+   {
+    "type": "h3",
+    "text": "Thời gian hoàn vốn"
+   },
+   {
+    "type": "p",
+    "text": "Số kỳ cần thiết để dòng tiền lũy kế trở lại dương. Phiên bản có chiết khấu thận trọng hơn vì tính đến giá trị thời gian của tiền."
+   },
+   {
+    "type": "h3",
+    "text": "Điểm hòa vốn và vốn đỉnh"
+   },
+   {
+    "type": "p",
+    "text": "Điểm hòa vốn cho biết cần bán bao nhiêu phần trăm sản phẩm (hoặc bao nhiêu căn) để thu đủ bù chi. Vốn đỉnh là mức âm sâu nhất của dòng tiền lũy kế – con số mà ban tài chính cần để thu xếp vốn chủ sở hữu và vay. Với dự án bất động sản, vốn đỉnh thường quan trọng không kém IRR."
+   },
+   {
+    "type": "h2",
+    "text": "Bẫy thường gặp khi tính trên bảng tính"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Công thức IRR trả về một con số ngay cả khi dòng tiền có nhiều nghiệm – người đọc không biết.",
+     "Kịch bản được tạo bằng cách sao chép sheet, sau vài lần sửa không còn biết sheet nào là bản đã duyệt.",
+     "Sai số làm tròn khi dùng số thực dấu phẩy động với giá trị hàng nghìn tỷ đồng.",
+     "IRR được gõ tay vào báo cáo trình ban điều hành, không cập nhật khi dòng tiền thay đổi."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Kịch bản, phiên bản và phê duyệt"
+   },
+   {
+    "type": "p",
+    "text": "Một phương án đầu tư nên có ít nhất ba kịch bản: cơ sở, lạc quan, bi quan – khác nhau ở các biến chính như giá bán, tốc độ bán, chi phí đất, chi phí xây dựng, tiến độ. Khi phương án được trình duyệt, kết quả tính toán phải được “đóng băng” cùng phiên bản dữ liệu đầu vào, để sau này so sánh được thực tế với đúng bản đã duyệt. Mỗi lần điều chỉnh tạo phiên bản mới, không sửa đè."
+   },
+   {
+    "type": "h2",
+    "text": "Từ phương án đến theo dõi thực tế"
+   },
+   {
+    "type": "p",
+    "text": "Giá trị của phương án đầu tư không dừng ở lúc duyệt. Khi dự án đi vào triển khai, so sánh định kỳ giữa phương án đã duyệt và thực tế – giá bán bình quân, tốc độ bán, chi phí đã cam kết, tiền đã thu – cho biết dự án đang đi đúng hay lệch hướng, và lệch ở biến nào. Đó là lý do mã chi phí trong phương án nên dùng lại mã ngân sách dự án: cùng một ngôn ngữ từ lúc lập phương án đến lúc theo dõi."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ phân tích đầu tư như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Lịch dòng tiền theo kịch bản cơ sở, lạc quan, bi quan; mã chi dùng lại mã ngân sách; nhập từ Excel.",
+     "Tính NPV, IRR (báo rõ khi không có nghiệm hoặc có nhiều nghiệm), MIRR, hoàn vốn và hoàn vốn có chiết khấu, ROI và biên lợi nhuận, hòa vốn theo % và số căn, vốn đỉnh – tính bằng số thập phân chính xác.",
+     "Độ nhạy giá × tốc độ bán; so sánh kịch bản và so sánh phương án.",
+     "Ảnh chụp kết quả gắn với phiên bản dữ liệu và đóng băng khi phương án được duyệt qua quy trình; IRR nhập tay bị đánh dấu cũ khi dữ liệu thay đổi.",
+     "Tác tử AI đầu tư chỉ đọc kết quả, không tự tính lại hay sửa phương án."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "NPV và IRR, nên ưu tiên chỉ số nào?",
+    "a": "Nên xem cùng nhau. NPV cho biết giá trị tạo thêm theo tiền, IRR cho biết tỷ suất. Với dự án có dòng tiền đổi dấu nhiều lần, NPV đáng tin cậy hơn."
+   },
+   {
+    "q": "Vì sao IRR có thể không có nghiệm?",
+    "a": "Khi dòng tiền đổi dấu nhiều lần hoặc luôn âm, phương trình NPV bằng 0 có thể có nhiều nghiệm hoặc không có nghiệm. Công cụ cần báo rõ thay vì trả về một con số."
+   },
+   {
+    "q": "Lãi suất chiết khấu nên lấy bao nhiêu?",
+    "a": "Thường dựa trên chi phí vốn bình quân của doanh nghiệp hoặc lợi suất yêu cầu của nhà đầu tư; quan trọng là ghi rõ căn cứ và dùng nhất quán giữa các phương án."
+   }
+  ]
+ },
+ "en": {
+  "slug": "real-estate-investment-feasibility-npv-irr",
+  "title": "Real estate investment analysis: NPV, IRR, payback, peak capital",
+  "description": "How to read NPV, IRR, MIRR, payback, break-even and peak capital in a real estate investment case, plus the common traps of building it in spreadsheets.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Every real estate project starts with an investment case: how much will we spend and collect, when, and is it worth doing? In many companies this is a large Excel file built over weeks by an investment analyst, with formulas only one or two people fully understand. When executives ask “what if prices fall 5%?”, the answer arrives the next day."
+   },
+   {
+    "type": "p",
+    "text": "This article explains common return metrics in executive-friendly terms, the traps of calculating them in spreadsheets, and how to organise investment cases so scenarios and versions can be compared."
+   },
+   {
+    "type": "h2",
+    "text": "Start from the cash-flow schedule"
+   },
+   {
+    "type": "p",
+    "text": "All return metrics come from a periodic cash-flow schedule (usually monthly or quarterly):"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Outflows: land-use fees or rent, compensation where applicable, construction by progress, sales costs and commissions, overheads, interest.",
+     "Inflows: customer collections by sales pace and payment schedules, respecting statutory collection caps.",
+     "Net cash flow per period and cumulative cash flow."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Every metric is only as good as the schedule. A wrong assumption about sales velocity or collection timing distorts NPV and IRR alike."
+   },
+   {
+    "type": "h2",
+    "text": "Return metrics and what they mean"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "metrics",
+     "kind": "matrix",
+     "title": "Investment return metrics and the questions they answer",
+     "caption": "Each metric answers a different question; none is enough to decide on its own.",
+     "alt": "Table of real estate investment metrics – NPV, IRR, MIRR, payback, break-even and peak capital – with the question each answers and a caution for its use.",
+     "corner": "Metric",
+     "columns": [
+      "Answers the question",
+      "Caution"
+     ],
+     "rows": [
+      {
+       "label": "NPV",
+       "cells": [
+        "How much value is created?",
+        "Depends on discount rate"
+       ]
+      },
+      {
+       "label": "IRR",
+       "cells": [
+        "What is the internal return?",
+        "May have no or many roots"
+       ]
+      },
+      {
+       "label": "MIRR",
+       "cells": [
+        "IRR with reinvestment rate?",
+        "Needs a reinvestment rate"
+       ]
+      },
+      {
+       "label": "Payback",
+       "cells": [
+        "When is capital recovered?",
+        "Check discounted payback too"
+       ]
+      },
+      {
+       "label": "Break-even",
+       "cells": [
+        "How many units to break even?",
+        "In % and in units"
+       ]
+      },
+      {
+       "label": "Peak capital",
+       "cells": [
+        "Maximum funding needed?",
+        "Drives financing needs"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "NPV"
+   },
+   {
+    "type": "p",
+    "text": "NPV discounts all cash flows to today at a discount rate (often the company’s cost of capital). A positive NPV means the project creates value above the required return. NPV is sensitive to the discount rate; record the rate and why."
+   },
+   {
+    "type": "h3",
+    "text": "IRR and MIRR"
+   },
+   {
+    "type": "p",
+    "text": "IRR is the rate at which NPV equals zero. It is intuitive, but has two traps: cash flows that change sign several times (negative – positive – negative, common with large late costs) can yield several IRRs or none. A good tool says so instead of returning an arbitrary number. MIRR partly fixes this by assuming a reinvestment rate for positive flows."
+   },
+   {
+    "type": "h3",
+    "text": "Payback"
+   },
+   {
+    "type": "p",
+    "text": "The number of periods until cumulative cash flow turns positive. The discounted version is more conservative."
+   },
+   {
+    "type": "h3",
+    "text": "Break-even and peak capital"
+   },
+   {
+    "type": "p",
+    "text": "Break-even shows what percentage of units (or how many units) must sell to cover costs. Peak capital is the deepest point of cumulative cash flow – the figure finance needs to arrange equity and debt. In real estate, peak capital often matters as much as IRR."
+   },
+   {
+    "type": "h2",
+    "text": "Spreadsheet traps"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The IRR formula returns a number even when there are multiple roots – readers never know.",
+     "Scenarios are copied sheets; after a few edits nobody knows which one was approved.",
+     "Floating-point rounding on values in the thousands of billions of dong.",
+     "IRR typed by hand into the board paper and never updated when cash flows change."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Scenarios, versions and approval"
+   },
+   {
+    "type": "p",
+    "text": "An investment case should have at least three scenarios – base, upside, downside – differing in key variables such as price, velocity, land cost, construction cost and timing. When the case is submitted, results must be frozen together with the input version, so actuals can later be compared with exactly what was approved. Each revision creates a new version rather than overwriting."
+   },
+   {
+    "type": "h2",
+    "text": "From investment case to tracking"
+   },
+   {
+    "type": "p",
+    "text": "The case does not stop mattering once approved. During delivery, compare the approved case with actuals – average price, velocity, committed costs, cash collected – to see whether the project is on track and which variable drifts. That is why cost codes in the case should reuse project budget codes: one language from planning to tracking."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports investment analysis"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Cash-flow schedules by base, upside and downside scenario; cost codes reuse budget codes; Excel import.",
+     "NPV, IRR (clearly flagging no root or multiple roots), MIRR, payback and discounted payback, ROI and margin, break-even in % and units, and peak capital – calculated with exact decimals.",
+     "Price × velocity sensitivity; scenario and case comparison.",
+     "Result snapshots tied to the data revision and frozen when the case is approved through workflow; manually entered IRR is flagged stale when data changes.",
+     "The investment AI agent only reads results; it never recalculates or edits a case."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "NPV or IRR – which matters more?",
+    "a": "Look at both. NPV gives value created in money, IRR gives a rate. With cash flows that change sign several times, NPV is more reliable."
+   },
+   {
+    "q": "Why can IRR have no solution?",
+    "a": "When cash flows change sign several times or are always negative, the NPV-equals-zero equation may have several roots or none. A tool should say so rather than return a number."
+   },
+   {
+    "q": "Which discount rate should we use?",
+    "a": "Usually the company’s weighted cost of capital or the investor’s required return; what matters is recording the basis and using it consistently across cases."
+   }
+  ]
+ }
+}

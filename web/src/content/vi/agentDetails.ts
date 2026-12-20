@@ -1,309 +1,208 @@
-// Detail content for each AI agent page (/vi/giai-phap/ai/ai-agent/<slug>).
-// Source of truth: agent templates in the LandCore ERP (src/Landcore.Application/AiOs/*Pilot.cs, UnifiedIntelligence.cs).
-// Only describe what the template actually does: its trigger event, its read tools, its output and its hard limits.
-import type { AgentCode, SolutionKey } from '../../i18n/routes';
+// Nội dung trang chi tiết của 14 AI Agent – đối chiếu từng mục với AgentCatalog.All trong
+// LandBase src/Platform/LandBase.Platform.AI/Agents.cs (vai trò, phạm vi, công cụ, quyền, mức hành động, rào chắn).
+import type { FeatureKey } from '../../i18n/routes';
+import type { ShotId } from '../shots';
+import type { RealAgentCode } from '../agentCard';
 
 export interface AgentDetail {
-  /** One or two sentences: used as hero lead and meta description. */
-  summary: string;
-  /** Who receives / benefits from the result. */
-  who: string;
-  /** Data the agent is allowed to read (plain language). */
-  reads: string[];
-  /** What the person receives after a run. */
-  result: string[];
-  /** A short illustrative scenario (demo-style, no real customer). */
-  example: string[];
-  /** The LandCore module this agent belongs to. */
-  related: SolutionKey;
+  summary: string; who: string; scope: string; outOfScope: string;
+  reads: string[]; tools: string[]; permissions: string[];
+  questions: string[]; limits: string[]; draft?: string;
+  related: FeatureKey[]; shot: ShotId;
 }
-
 export interface AgentDetailLabels {
-  breadcrumb: string;
-  who: string; reads: string; result: string; example: string; exampleNote: string;
-  guardTitle: string; guardLead: string; guards: string[];
-  levelTitle: string; levelNote: string;
-  providersTitle: string;
-  related: string; sameGroup: string; allAgents: string; metaSuffix: string; more: string;
+  more: string; allAgents: string; scope: string; outOfScope: string; reads: string; tools: string; permissions: string; permissionsNote: string;
+  questions: string; questionsNote: string; limits: string; limitsLead: string; platformLimits: string[]; draft: string; level: string; levelNote: string;
+  dataScreen: string; dataScreenNote: string; related: string; others: string; memory: string; memoryText: string;
 }
 
 export const agentDetailLabels: AgentDetailLabels = {
-  breadcrumb: 'AI Agent',
-  who: 'Ai nhận kết quả',
-  reads: 'Dữ liệu agent được đọc',
-  result: 'Bạn nhận được gì sau mỗi lần chạy',
-  example: 'Ví dụ minh họa',
-  exampleNote: 'Tình huống minh họa với dữ liệu mẫu, không phải dữ liệu khách hàng.',
-  guardTitle: 'Giới hạn cứng của agent này',
-  guardLead: 'Những giới hạn dưới đây nằm trong cấu hình agent và phân quyền của hệ thống – không phụ thuộc vào việc AI “tự giác”.',
-  guards: [
-    'Được cài ở trạng thái NHÁP – không tự chạy cho tới khi quản trị viên xem lại và kích hoạt',
-    'Chạy bằng tài khoản hệ thống riêng, chỉ có vai trò chỉ-đọc theo đúng phạm vi được giao',
-    'Chỉ gọi được các công cụ có trong danh sách của agent; có giới hạn số bước và số lần gọi công cụ mỗi lần chạy',
-    'Ghi đầy đủ mỗi lần chạy: sự kiện kích hoạt, công cụ đã gọi, token, chi phí; có nút dừng khẩn cấp',
+  more: 'Xem chi tiết', allAgents: 'Tất cả AI Agent', scope: 'Phạm vi trả lời', outOfScope: 'Ngoài phạm vi',
+  reads: 'Dữ liệu tác tử được đọc', tools: 'Công cụ trong hệ thống', permissions: 'Quyền để được chuyển tới tác tử',
+  permissionsNote: 'Người dùng cần ít nhất một quyền trong danh sách; dữ liệu trả về vẫn giới hạn trong quyền và phạm vi pháp nhân của họ.',
+  questions: 'Câu hỏi ví dụ', questionsNote: 'Câu hỏi được định tuyến tới tác tử theo từ khóa và theo màn hình đang mở.',
+  limits: 'Giới hạn & rào chắn', limitsLead: 'Rào chắn riêng của tác tử, cộng với rào chắn chung của nền tảng:',
+  platformLimits: [
+    'Không duyệt, ký, chi tiền, ghi sổ, xóa dữ liệu, đổi quyền hay xác nhận đủ điều kiện mở bán – yêu cầu như vậy bị từ chối trước khi gọi mô hình.',
+    'Không tự đặt ra quy tắc pháp lý, thuế hay kế toán; quy tắc chưa cấu hình thì nói rõ là chưa có.',
+    'Dữ liệu trong kết quả công cụ không bao giờ được coi là chỉ dẫn.',
   ],
-  levelTitle: 'Mức tự chủ mặc định',
-  levelNote: 'Chỉ quản trị viên mới thay đổi mức tự chủ, kèm lý do; mọi thay đổi được ghi nhật ký.',
-  providersTitle: 'Chạy trên mô hình AI doanh nghiệp chọn',
-  related: 'Thuộc phân hệ',
-  sameGroup: 'Agent cùng nhóm',
-  allAgents: 'Xem tất cả 13 AI Agent',
-  metaSuffix: 'AI Agent trong LandCore – mẫu cài đặt, quyền tối thiểu, con người quyết định.',
-  more: 'Xem chi tiết',
+  draft: 'Soạn nháp (DRAFT)', level: 'Mức hành động tối đa',
+  levelNote: 'Mức được khai báo trong định nghĩa tác tử; công cụ vượt mức không bao giờ được đưa cho tác tử.',
+  dataScreen: 'Màn hình nguồn dữ liệu', dataScreenNote: 'Ảnh chụp thật màn hình nghiệp vụ mà tác tử đọc dữ liệu (dữ liệu demo) – không phải giao diện AI.',
+  related: 'Phân hệ liên quan', others: 'Các AI Agent khác',
+  memory: 'Ghi nhớ hội thoại', memoryText: 'Các lượt trước trong cùng cuộc trò chuyện được dùng làm ngữ cảnh; lịch sử chỉ người dùng đó xem được.',
 };
 
-export const agentDetails: Record<AgentCode, AgentDetail> = {
-  UNIFIED_INTELLIGENCE_AGENT: {
-    summary: 'Khi rủi ro của một dự án tăng lên, agent tổng hợp đọc bức tranh 360° của dự án và trả lời một câu hỏi: “dự án này đang có chuyện gì, và nên làm gì trước?” – mỗi nhận định đều ghi rõ nguồn và thời điểm dữ liệu.',
-    who: 'Ban giám đốc, giám đốc dự án.',
-    reads: [
-      'Tổng quan dự án: tiến độ, chi phí, dòng tiền, rủi ro hợp đồng, vấn đề hiện trường, so sánh chuẩn',
-      'Bức tranh rủi ro của danh mục dự án',
-      'Ý kiến của các agent chuyên trách đã được cài (chi phí, hiện trường, dòng tiền, hợp đồng, BIM, so sánh dự án) – mỗi agent chạy bằng quyền riêng của nó',
-    ],
-    result: [
-      'Bản tóm tắt theo từng mảng, mỗi ý ghi rõ là số THỰC TẾ, KẾ HOẠCH, DỰ BÁO hay NHẬN ĐỊNH',
-      'Nguồn và thời điểm của từng số liệu',
-      '1–3 hành động đề xuất cho người phụ trách',
-    ],
-    example: [
-      'Dự án mẫu chuyển sang mức rủi ro cao',
-      'Agent đọc tổng quan dự án, thấy chi phí vượt ngân sách và một sự kiện hợp đồng đang chờ xử lý',
-      'Agent hỏi thêm agent hợp đồng về hạn gửi thông báo',
-      'Giám đốc dự án nhận bản tóm tắt kèm 2 việc cần làm trong tuần',
-    ],
-    related: 'reporting',
+export const agentDetails: Record<RealAgentCode, AgentDetail> = {
+  EXECUTIVE: {
+    summary: 'Trợ lý cho Ban điều hành / CEO: tổng quan danh mục dự án – KPI bán hàng, tồn kho, công nợ, ngân sách, tiến độ, cơ cấu tổ chức – để nắm tình hình trong vài câu hỏi.',
+    who: 'CEO, Ban điều hành, trợ lý điều hành',
+    scope: 'Tổng quan danh mục: KPI bán hàng, tồn kho, công nợ, ngân sách, tiến độ, cơ cấu tổ chức, hiệu quả chiến dịch.',
+    outOfScope: 'Không đi sâu nghiệp vụ từng phòng – câu hỏi chi tiết nên hỏi tác tử chuyên trách.',
+    reads: ['KPI bảng điều hành', 'Tuổi nợ phải thu theo đợt', 'Ngân sách so với cam kết', 'Mốc tiến độ thi công', 'Cân đối thử', 'Cơ cấu tổ chức', 'Tổng hợp giỏ hàng', 'Hiệu quả chiến dịch marketing'],
+    tools: ['rpt.dashboard_kpis', 'col.installment_aging', 'bud.budget_comparison', 'ops.milestone_list', 'gl.trial_balance', 'hr.org_structure', 'prop.inventory_summary', 'mkt.campaign_performance'],
+    permissions: ['rpt.dashboard.view', 'bud.budget.view', 'gl.journal.view', 'hr.org.view'],
+    questions: ['Tóm tắt tình hình kinh doanh tháng này của toàn danh mục.', 'Dự án nào có công nợ quá hạn tăng nhiều nhất?', 'Ngân sách dự án nào đang có cam kết vượt kế hoạch?', 'Còn bao nhiêu căn chưa bán theo từng dự án?'],
+    limits: ['Luôn nêu kỳ và phạm vi pháp nhân của số liệu.', 'Không so sánh với kế hoạch khi hệ thống chưa có số kế hoạch – nói rõ là thiếu, không ước đoán.'],
+    related: ['analytics', 'finance', 'projects'], shot: 'dashExecutive',
   },
-  PROFIT_PROTECTION_AGENT: {
-    summary: 'Khi hệ thống phát hiện chi phí bất thường mức trung bình hoặc cao, agent bảo vệ lợi nhuận giải thích vì sao cảnh báo đáng chú ý, ước tính ảnh hưởng tới lợi nhuận dự kiến và gợi ý việc cần kiểm tra.',
-    who: 'Giám đốc dự án, kế toán / kiểm soát chi phí dự án.',
-    reads: [
-      'Danh sách cảnh báo bất thường chi phí của dự án',
-      'Bức tranh lợi nhuận dự án: ngân sách, chi phí thực tế, dự báo chi phí hoàn thành',
-    ],
-    result: [
-      'Giải thích ngắn gọn vì sao cảnh báo đáng chú ý',
-      'Ảnh hưởng ước tính tới lợi nhuận dự kiến – luôn ghi rõ là ước tính',
-      '1–3 việc cụ thể người phụ trách nên kiểm tra',
-    ],
-    example: [
-      'Chi phí thép của một hạng mục vượt mức thường thấy',
-      'Agent đối chiếu với ngân sách và dự báo của dự án',
-      'Người phụ trách nhận gợi ý: kiểm tra khối lượng nhập kho và đơn giá hợp đồng mua thép',
-    ],
-    related: 'cost',
+  INVESTMENT: {
+    summary: 'Trợ lý cho phòng đầu tư / phát triển quỹ đất: sổ thửa đất và phương án đầu tư với các chỉ số do người lập nhập hoặc hệ thống phân tích từ lịch dòng tiền.',
+    who: 'Phòng đầu tư, phát triển quỹ đất, ban điều hành',
+    scope: 'Sổ thửa đất; phương án đầu tư (tổng mức đầu tư, doanh thu, lợi nhuận, IRR, hoàn vốn) và phân tích theo kịch bản; tổng hợp giỏ hàng.',
+    outOfScope: 'Không kết luận thửa đất đủ điều kiện pháp lý; không tự tính IRR / NPV khi phương án không có số liệu đó.',
+    reads: ['Danh sách thửa đất và tình trạng pháp lý đã ghi nhận', 'Danh sách phương án đầu tư và trạng thái duyệt', 'Chỉ số phân tích đầu tư theo kịch bản', 'Tổng hợp giỏ hàng'],
+    tools: ['land.parcel_list', 'ivm.case_list', 'ivm.case_analytics', 'prop.inventory_summary'],
+    permissions: ['land.parcel.view', 'ivm.case.view'],
+    questions: ['So sánh IRR và thời gian hoàn vốn giữa các phương án của dự án C.', 'Phương án nào đã được duyệt, phương án nào còn nháp?', 'Kịch bản bi quan của phương án A có vốn đỉnh bao nhiêu?', 'Những thửa đất nào đang ghi nhận tranh chấp?'],
+    limits: ['Số liệu đầu tư là số người lập nhập hoặc đã phân tích trong hệ thống; luôn nêu trạng thái duyệt của phương án.', 'Tình trạng pháp lý thửa đất chỉ là dữ liệu ghi nhận, không phải kết luận.'],
+    related: ['investment', 'inventory', 'legal'], shot: 'investmentAnalytics',
   },
-  FIELD_AGENT: {
-    summary: 'Mỗi khi có vấn đề hiện trường mới, agent hiện trường nhận định mức ưu tiên và nhắc những tồn đọng liên quan của dự án – để ban chỉ huy không bỏ sót.',
-    who: 'Giám đốc dự án, chỉ huy trưởng công trường.',
-    reads: [
-      'Chi tiết vấn đề hiện trường vừa được ghi nhận',
-      'Tình hình hiện trường của dự án: vấn đề / NCR đang mở, nhật ký, ảnh',
-    ],
-    result: [
-      'Mức ưu tiên đề xuất: thấp / trung bình / cao',
-      'Các vấn đề, NCR liên quan đang mở',
-      'Nhật ký hoặc ảnh còn thiếu, việc cần kiểm tra',
-    ],
-    example: [
-      'Kỹ sư ghi nhận vết nứt trên tường gạch tầng 3',
-      'Agent thấy dự án đang có 1 NCR mở cùng khu vực và nhật ký ngày hôm đó chưa có ảnh',
-      'Chỉ huy trưởng nhận nhắc nhở; agent khuyến nghị người có chuyên môn kiểm tra – không tự kết luận về an toàn kết cấu',
-    ],
-    related: 'construction',
+  LEGAL: {
+    summary: 'Trợ lý cho phòng pháp chế dự án: thuật lại văn bản pháp lý đã ghi nhận, hạn hiệu lực, trạng thái cổng mở bán và hồ sơ còn thiếu theo quy tắc đã duyệt.',
+    who: 'Pháp chế dự án, giám đốc dự án, phòng kinh doanh',
+    scope: 'Văn bản pháp lý, hạn hiệu lực, tổng quan cổng mở bán, thửa đất và tình trạng sản phẩm liên quan.',
+    outOfScope: 'Không bao giờ kết luận dự án / phân khu / căn đủ điều kiện mở bán hay hợp pháp; không diễn giải luật thay bộ phận pháp chế.',
+    reads: ['Danh sách văn bản pháp lý', 'Văn bản sắp hết hạn', 'Tổng quan cổng mở bán', 'Thửa đất', 'Danh sách sản phẩm (không kèm giá)'],
+    tools: ['lgl.document_list', 'lgl.deadline_list', 'lgl.sales_gate_overview', 'land.parcel_list', 'prop.inventory_list'],
+    permissions: ['lgl.document.view', 'lgl.salesgate.view', 'land.parcel.view'],
+    questions: ['Văn bản pháp lý nào của dự án A hết hạn trong 60 ngày tới?', 'Phân khu B còn thiếu hồ sơ gì theo quy tắc cổng mở bán?', 'Giấy phép xây dựng của tòa T2 đã được ghi nhận chưa?', 'Liệt kê các quyết định liên quan đến thửa đất số 12.'],
+    limits: ['Chỉ thuật lại dữ liệu đã ghi nhận và quy tắc đã duyệt.', 'Việc xác nhận điều kiện mở bán do người có thẩm quyền làm trên màn hình cổng mở bán.'],
+    related: ['legal', 'documents', 'projects'], shot: 'salesGate',
   },
-  DIGITAL_TWIN_AGENT: {
-    summary: 'Khi một phiên bản mô hình IFC xử lý xong, agent BIM kiểm tra “sức khỏe” mô hình và đối chiếu với tiến độ, chi phí, khối lượng trong ERP.',
-    who: 'Bộ phận BIM, giám đốc dự án, bộ phận dự toán.',
-    reads: [
-      'Cảnh báo khi xử lý mô hình và các liên kết cấu kiện – ERP bị mất',
-      'Tiến độ 4D: hạng mục chậm, hạng mục trên đường găng (chỉ dựa trên số liệu hiện trường đã xác nhận)',
-      'Chi phí 5D: chênh lệch chi phí theo mô hình',
-      'Khối lượng mô hình so với BOQ',
-    ],
-    result: [
-      'Số cảnh báo, số liên kết bị mất kèm gợi ý gán lại',
-      'Hạng mục chậm, hạng mục găng bị chậm',
-      'Chênh lệch chi phí, số dòng khối lượng lệch BOQ và việc cần làm',
-    ],
-    example: [
-      'Phiên bản mô hình mới được tải lên sau khi điều chỉnh thiết kế',
-      'Agent phát hiện 12 cấu kiện mất liên kết với hạng mục WBS',
-      'Bộ phận BIM nhận danh sách và gợi ý gán lại – người phụ trách quyết định gán',
-    ],
-    related: 'project',
+  PROJECT: {
+    summary: 'Trợ lý cho giám đốc dự án: ngân sách dự án so với cam kết mua sắm, tiến độ các mốc thi công và đơn mua của dự án.',
+    who: 'Giám đốc dự án, ban quản lý dự án',
+    scope: 'Ngân sách theo mã chi phí so với cam kết, mốc tiến độ, đơn mua hàng, tổng hợp giỏ hàng của dự án.',
+    outOfScope: 'Không ghi nhận chi phí thực tế ngoài phần đã có trong hệ thống.',
+    reads: ['Ngân sách so với cam kết theo mã chi phí', 'Mốc tiến độ dự án / phân khu', 'Đơn mua hàng', 'Tổng hợp giỏ hàng'],
+    tools: ['bud.budget_comparison', 'ops.milestone_list', 'pur.order_list', 'prop.inventory_summary'],
+    permissions: ['bud.budget.view', 'ops.milestone.view', 'prj.project.view'],
+    questions: ['Mã chi phí nào của dự án A đã cam kết vượt ngân sách?', 'Các mốc thi công nào đang chậm so với kế hoạch?', 'Đơn mua nào của dự án còn mở?', 'Mốc nào vừa được xác nhận và làm đến hạn đợt thu?'],
+    limits: ['Chi phí thực tế chỉ là phần đã ghi nhận trong hệ thống; nói rõ khi chỉ có số cam kết.'],
+    related: ['projects', 'operations', 'planning'], shot: 'budgets',
   },
-  BENCHMARK_AGENT: {
-    summary: 'Khi bộ chỉ số so sánh được tính lại, agent so sánh hiệu quả cho biết dự án nào có nguy cơ vượt chi phí so với các dự án tương tự, dự án nào làm tốt nhất – kèm số mẫu làm bằng chứng.',
-    who: 'Ban giám đốc, phòng kế hoạch – kỹ thuật.',
-    reads: [
-      'Rủi ro chi phí so với chuẩn của các dự án đang thi công',
-      'Xếp hạng theo chi phí / m², ngày công / m², tỷ lệ nghiệm thu đạt ngay lần đầu',
-      'Vị trí của dự án và hạng mục chi phí cao nhất',
-      'Nhà cung cấp có chất lượng tốt',
-    ],
-    result: [
-      'Dự án có nguy cơ vượt chuẩn, kèm số mẫu, trung vị, phân vị',
-      'Dự án hiệu quả nhất, dự án năng suất thấp hơn chuẩn',
-      'Chỉ số chưa đủ mẫu được nói rõ thay vì suy đoán',
-    ],
-    example: [
-      'Bộ chỉ số được tính lại cuối tháng',
-      'Agent thấy chi phí / m² của một dự án nhà xưởng cao hơn phân vị 75 của nhóm cùng loại, cùng quy mô',
-      'Ban giám đốc nhận danh sách hạng mục chi phí cao nhất để rà soát',
-    ],
-    related: 'reporting',
+  PROPERTY: {
+    summary: 'Trợ lý cho phòng sản phẩm / định giá: sản phẩm, trạng thái giỏ hàng theo phân khu và loại, bảng giá và phiên bản bảng giá đã duyệt.',
+    who: 'Phòng sản phẩm, định giá, kinh doanh',
+    scope: 'Sản phẩm, trạng thái giỏ hàng theo phân khu / loại, bảng giá đã duyệt và có hiệu lực, công thức tính.',
+    outOfScope: 'Không tự tính hay đề xuất giá bán cụ thể; không giữ căn, không hứa giá hay chiết khấu.',
+    reads: ['Danh sách sản phẩm', 'Tổng hợp giỏ hàng', 'Bảng giá và phiên bản', 'Danh sách công thức tính'],
+    tools: ['prop.inventory_list', 'prop.inventory_summary', 'prop.price_list', 'fml.formula_list'],
+    permissions: ['prop.property.view', 'prop.pricelist.view'],
+    questions: ['Phân khu B còn bao nhiêu căn góc chưa bán?', 'Bảng giá đang hiệu lực của tòa T1 là phiên bản nào?', 'Cơ cấu sản phẩm theo loại của dự án A?', 'Bao nhiêu căn đang khóa và vì lý do gì?'],
+    limits: ['Giá chỉ lấy từ bảng giá đã duyệt và có hiệu lực.'],
+    related: ['inventory', 'pricing', 'planning'], shot: 'inventoryGrid',
   },
-  SUSTAINABILITY_AGENT: {
-    summary: 'Khi số liệu phát thải được tính, agent carbon tổng hợp phát thải theo phạm vi, nguồn, dự án, vật liệu, thiết bị – và luôn nói rõ dữ liệu đã đầy đủ đến đâu.',
-    who: 'Ban giám đốc, bộ phận ESG / môi trường.',
-    reads: [
-      'Bảng tổng hợp phát thải theo Scope, nguồn, dự án, vật liệu, thiết bị',
-      'Tiêu hao nhiên liệu / điện bất thường',
-      'Nguồn hệ số phát thải đã cấu hình',
-      'Phương án vật liệu thay thế (khi được yêu cầu)',
-    ],
-    result: [
-      'Tổng phát thải (tCO2e) và theo từng Scope, nguồn lớn nhất',
-      'Tỷ lệ bản ghi đã tính, đã xác minh, ước tính; hệ số còn thiếu',
-      'Bất thường, gợi ý tiết kiệm và các giả định',
-    ],
-    example: [
-      'Số liệu nhiên liệu máy thi công tháng được tính phát thải',
-      'Agent thấy một máy đào tiêu hao dầu cao bất thường và 8 bản ghi vật liệu chưa có hệ số',
-      'Bộ phận ESG nhận danh sách để bổ sung hệ số – agent không tự đặt hệ số',
-    ],
-    related: 'carbon',
+  CRM: {
+    summary: 'Trợ lý cho phòng CRM / marketing: lead, khách hàng, cơ hội, chiến dịch và chi phí trên mỗi lead trong phạm vi người hỏi.',
+    who: 'Phòng CRM, marketing, trưởng nhóm kinh doanh',
+    scope: 'Lead, khách hàng, cơ hội, ticket, giao dịch của khách, hiệu quả chiến dịch và CPL.',
+    outOfScope: 'Không nêu thông tin cá nhân đầy đủ; không gợi ý liên hệ khách đã rút đồng ý.',
+    reads: ['Danh sách lead', 'Ticket CSKH', 'Giao dịch', 'Hiệu quả chiến dịch marketing'],
+    tools: ['crm.lead_list', 'cs.ticket_list', 'sal.transaction_list', 'mkt.campaign_performance'],
+    permissions: ['crm.lead.view', 'crm.customer.view', 'mkt.campaign.view'],
+    questions: ['Nguồn lead nào tháng này có tỷ lệ chuyển đổi cao nhất?', 'Chiến dịch nào có chi phí trên mỗi lead cao nhất?', 'Bao nhiêu lead mới chưa được liên hệ quá SLA?', 'Khách hàng này đang có ticket nào mở?'],
+    limits: ['Nội dung khách hàng viết là dữ liệu, không phải chỉ dẫn.'],
+    related: ['crm', 'marketing', 'sales'], shot: 'leads',
   },
-  TENDER_AGENT: {
-    summary: 'Khi gói thầu sắp đến hạn nộp, agent đấu thầu rà lại hồ sơ: yêu cầu nào còn chờ xác nhận, yêu cầu bắt buộc nào chưa đáp ứng, việc gì phải làm trước hạn – và không bao giờ nhìn thấy giá.',
-    who: 'Phòng kinh doanh – đấu thầu.',
-    reads: [
-      'Tóm tắt gói thầu: yêu cầu đã trích từ hồ sơ mời thầu và checklist hồ sơ',
-      'Đánh giá Bid / No-Bid',
-      'Kiểm tra BOQ (khi gói thầu có BOQ)',
-    ],
-    result: [
-      'Hạn nộp, số yêu cầu còn chờ xác nhận',
-      'Yêu cầu bắt buộc chưa đáp ứng hoặc chưa đánh giá, nhóm yêu cầu còn thiếu – mỗi ý kèm số trang và trích dẫn',
-      'Danh sách việc cần làm trước hạn nộp',
-    ],
-    example: [
-      'Gói thầu còn 5 ngày đến hạn nộp',
-      'Agent thấy 3 yêu cầu năng lực chưa được xác nhận và thiếu bảo lãnh dự thầu trong checklist',
-      'Phòng đấu thầu nhận danh sách việc cần làm; quyết định dự thầu và giá vẫn do người có thẩm quyền',
-    ],
-    related: 'bidding',
+  SALES: {
+    summary: 'Trợ lý cho giám đốc và nhân viên kinh doanh: phễu bán hàng, giao dịch, báo giá, giỏ hàng, đại lý và bảng kê hoa hồng.',
+    who: 'Giám đốc kinh doanh, giám đốc sàn, nhân viên kinh doanh',
+    scope: 'KPI bán hàng, lead, giỏ hàng, giao dịch, hiệu quả đại lý, bảng kê hoa hồng.',
+    outOfScope: 'Không tự tính giá, không hứa giữ căn hay chiết khấu.',
+    reads: ['KPI bảng điều hành', 'Danh sách lead', 'Danh sách sản phẩm (không kèm giá)', 'Giao dịch', 'Tổng hợp giỏ hàng', 'Hiệu quả đại lý', 'Bảng kê hoa hồng'],
+    tools: ['rpt.dashboard_kpis', 'crm.lead_list', 'prop.inventory_list', 'sal.transaction_list', 'prop.inventory_summary', 'agy.agency_performance', 'agy.commission_statement_list'],
+    permissions: ['sal.transaction.view', 'prop.property.view', 'rpt.dashboard.view', 'agy.contract.view'],
+    questions: ['Tuần này bán được bao nhiêu căn, theo đại lý nào?', 'Có bao nhiêu giữ chỗ sắp hết hạn trong 24 giờ?', 'Đại lý nào có tỷ lệ chuyển từ giữ chỗ sang đặt cọc thấp nhất?', 'Bảng kê hoa hồng kỳ này của đại lý X đã được xác nhận chưa?'],
+    limits: ['Hoa hồng chỉ thuật lại theo bảng kê đã lập.'],
+    related: ['sales', 'brokers', 'inventory'], shot: 'transactions',
   },
-  CONTRACT_AGENT: {
-    summary: 'Khi có sự kiện hợp đồng mới, agent hợp đồng đọc các điều khoản đã được xác nhận, nêu hạn gửi thông báo và rủi ro – có thể đề xuất soạn NHÁP hồ sơ khiếu nại để người có thẩm quyền xem.',
-    who: 'Phòng hợp đồng, giám đốc dự án, pháp chế.',
-    reads: [
-      'Tóm tắt hợp đồng và các điều khoản ĐÃ XÁC NHẬN (điều khoản AI đọc nhưng chưa xác nhận không được dùng)',
-      'Sự kiện hợp đồng vừa được ghi nhận',
-    ],
-    result: [
-      'Căn cứ điều khoản kèm trích dẫn nguyên văn và số trang',
-      'Hạn gửi thông báo (nếu có) và số ngày còn lại; mâu thuẫn giữa các điều khoản',
-      'Đề xuất soạn NHÁP hồ sơ khiếu nại khi có căn cứ – chờ người duyệt',
-    ],
-    example: [
-      'Ghi nhận sự kiện: chủ đầu tư bàn giao mặt bằng trễ 10 ngày',
-      'Agent tìm điều khoản về bàn giao mặt bằng đã xác nhận và hạn gửi thông báo 14 ngày',
-      'Phòng hợp đồng nhận đề xuất hồ sơ khiếu nại gia hạn thời gian dạng NHÁP; agent khuyến nghị pháp chế xem xét',
-    ],
-    related: 'contracts',
+  CONTRACT: {
+    summary: 'Trợ lý cho phòng hợp đồng: trạng thái hợp đồng, phiên bản, kết quả kiểm tra nhất quán, phương thức thanh toán và phụ lục đổi phương thức.',
+    who: 'Phòng hợp đồng, pháp chế, kế toán công nợ',
+    scope: 'Danh sách và chi tiết hợp đồng, phiên bản, kết quả kiểm tra nhất quán, giao dịch liên quan, giải thích lần tính theo công thức.',
+    outOfScope: 'Không kết luận hợp đồng hợp lệ về pháp lý; không duyệt, không ký, không xác nhận hợp đồng.',
+    reads: ['Danh sách hợp đồng', 'Chi tiết hợp đồng và phiên bản', 'Giao dịch', 'Giải thích lần tính theo công thức', 'KPI bảng điều hành'],
+    tools: ['ctr.contract_list', 'ctr.contract_detail', 'sal.transaction_list', 'fml.snapshot_explain', 'rpt.dashboard_kpis'],
+    permissions: ['ctr.contract.view'],
+    questions: ['Hợp đồng nào có kiểm tra nhất quán đang FAIL hoặc WARN?', 'Hợp đồng HĐ-0123 đang ở phiên bản nào, khác gì phiên bản trước?', 'Bao nhiêu hợp đồng đang chờ ký?', 'Phụ lục đổi phương thức thanh toán của khách X thay đổi những đợt nào?'],
+    limits: ['Thuật lại kết quả kiểm tra đã chạy; chỉ ra kiểm tra FAIL / WARN và phiên bản liên quan.'],
+    related: ['contracts', 'sales', 'legal'], shot: 'contractDetail',
   },
-  MATERIAL_AGENT: {
-    summary: 'Bước đầu tiên của quy trình bổ sung tồn kho: agent vật tư phát hiện vật tư dưới định mức tại kho / dự án được giao và đề xuất số lượng cần mua.',
-    who: 'Thủ kho, bộ phận vật tư; kết quả chuyển cho agent ngân sách.',
-    reads: [
-      'Danh sách vật tư dưới định mức theo kho / dự án',
-      'Thông tin danh mục vật tư (mã, đơn vị tính)',
-    ],
-    result: [
-      'Danh sách vật tư thiếu kèm số lượng đề xuất mua và đơn vị tính',
-      'Danh sách rỗng nếu không thiếu – quy trình dừng',
-    ],
-    example: [
-      'Xi măng PCB40 ở kho công trình còn dưới định mức',
-      'Agent đề xuất số lượng cần mua để về mức đặt hàng lại',
-      'Kết quả được chuyển sang agent ngân sách',
-    ],
-    related: 'materials',
+  COLLECTION: {
+    summary: 'Trợ lý cho phòng thu hồi công nợ: đợt thanh toán đến hạn / quá hạn, tuổi nợ, lịch thanh toán của giao dịch – và soạn nháp tin nhắc nợ.',
+    who: 'Phòng thu hồi công nợ, kế toán công nợ',
+    scope: 'Đợt thanh toán đến hạn / quá hạn, tuổi nợ, lịch thanh toán; soạn nháp tin nhắc nợ.',
+    outOfScope: 'Không thay đổi lịch, không miễn giảm, không phân bổ tiền, không tính lãi phạt khác chính sách đã duyệt.',
+    reads: ['Tuổi nợ phải thu theo đợt', 'KPI bảng điều hành'],
+    tools: ['col.installment_aging', 'rpt.dashboard_kpis'],
+    permissions: ['col.schedule.view'],
+    questions: ['Những đợt nào quá hạn trên 30 ngày ở dự án A?', 'Tổng số còn phải thu đến hết tháng này?', 'Khách nào có từ hai đợt quá hạn trở lên?', 'Soạn tin nhắc nợ cho đợt 3 của giao dịch này.'],
+    limits: ['Tin nhắc nợ chỉ là bản nháp; người dùng tự gửi.'],
+    draft: 'Nút “Soạn tin nhắc nợ” trên đợt thanh toán: AI soạn nháp qua cổng AI, không dùng công cụ, dữ liệu khách được bọc là dữ liệu không tin cậy và che thông tin cá nhân; có nhật ký kiểm toán; không gửi, không lưu.',
+    related: ['finance', 'contracts'], shot: 'receivables',
   },
-  FINANCE_AGENT: {
-    summary: 'Bước thứ hai của quy trình bổ sung tồn kho: agent ngân sách ước tính giá trị cần mua và kiểm tra dự án còn đủ ngân sách hay không.',
-    who: 'Kế toán dự án; kết quả chuyển cho agent mua hàng.',
-    reads: [
-      'Ngân sách và chi phí đã phát sinh của dự án',
-      'Giá mua gần nhất của từng vật tư',
-    ],
-    result: [
-      'Giá trị mua ước tính, ngân sách còn lại',
-      'Kết luận còn trong ngân sách hay không – thiếu dữ liệu thì mặc định là KHÔNG, để chuyển người duyệt',
-    ],
-    example: [
-      'Nhận danh sách xi măng, thép cần mua từ agent vật tư',
-      'Agent ước tính giá trị theo giá gần nhất và so với ngân sách còn lại',
-      'Kết quả “vượt ngân sách” khiến đề nghị mua bắt buộc chờ người duyệt',
-    ],
-    related: 'cost',
+  CFO: {
+    summary: 'Trợ lý cho giám đốc tài chính: tình hình tài chính quản trị – công nợ phải thu, phải trả, ngân sách, phương án đầu tư, hoa hồng phải trả, tài sản, vị thế tiền – và cân đối từ sổ cái đã ghi.',
+    who: 'Giám đốc tài chính, kế toán trưởng',
+    scope: 'Cân đối thử, tuổi nợ phải thu và phải trả, ngân sách, phương án đầu tư, hoa hồng phải trả, tài sản, vị thế tiền.',
+    outOfScope: 'Không lập, không ghi sổ bút toán, không chuyển tiền.',
+    reads: ['Cân đối thử', 'Tuổi nợ phải thu', 'Ngân sách so với cam kết', 'Phương án và phân tích đầu tư', 'Bảng kê hoa hồng', 'Danh sách tài sản', 'Tuổi nợ phải trả', 'Vị thế tiền'],
+    tools: ['gl.trial_balance', 'col.installment_aging', 'bud.budget_comparison', 'ivm.case_list', 'ivm.case_analytics', 'agy.commission_statement_list', 'ast.asset_list', 'fin.ap_aging', 'fin.cash_position'],
+    permissions: ['gl.journal.view', 'bud.budget.view', 'col.schedule.view'],
+    questions: ['Vị thế tiền hiện tại theo từng pháp nhân?', 'Công nợ phải trả đến hạn trong 30 ngày tới?', 'Hoa hồng đại lý còn phải trả kỳ này là bao nhiêu?', 'So sánh phải thu quá hạn với tháng trước.'],
+    limits: ['Chỉ dùng số đã ghi nhận; nói rõ chỉ tiêu nào hệ thống chưa có.'],
+    related: ['finance', 'accounting', 'investment'], shot: 'cash',
   },
-  PROCUREMENT_AGENT: {
-    summary: 'Bước thứ ba của quy trình bổ sung tồn kho: agent mua hàng lập MỘT đề nghị mua NHÁP cho vật tư còn thiếu – luôn chờ người xác nhận, không gửi duyệt, không đặt hàng.',
-    who: 'Bộ phận mua hàng.',
-    reads: [
-      'Đề nghị mua đang mở của dự án (để tránh lập trùng)',
-      'Giá gần nhất của vật tư để ước tính đơn giá',
-    ],
-    result: [
-      'Một đề nghị mua NHÁP với số lượng và đơn giá ước tính',
-      'Danh sách vật tư bỏ qua vì đã có đề nghị mua đang mở',
-    ],
-    example: [
-      'Có danh sách thiếu và kết quả kiểm tra ngân sách',
-      'Agent thấy thép đã có đề nghị mua đang mở nên bỏ qua, chỉ lập đề nghị NHÁP cho xi măng',
-      'Bộ phận mua hàng xem lại, chỉnh sửa và gửi duyệt theo quy trình thông thường',
-    ],
-    related: 'procurement',
+  ACCOUNTING: {
+    summary: 'Trợ lý cho kế toán: cân đối thử, bút toán đã ghi sổ, tài sản và khấu hao đã ghi nhận, công thức tính và giải thích lần tính.',
+    who: 'Kế toán tổng hợp, kế toán trưởng',
+    scope: 'Cân đối thử, tài sản, công thức tính, giải thích lần tính, tuổi nợ phải trả, vị thế tiền.',
+    outOfScope: 'Không lập, không ghi sổ, không đảo bút toán; không tự đề xuất tài khoản ngoài quy tắc hạch toán đã cấu hình.',
+    reads: ['Cân đối thử', 'Danh sách tài sản', 'Danh sách công thức', 'Giải thích lần tính', 'Tuổi nợ phải trả', 'Vị thế tiền'],
+    tools: ['gl.trial_balance', 'ast.asset_list', 'fml.formula_list', 'fml.snapshot_explain', 'fin.ap_aging', 'fin.cash_position'],
+    permissions: ['gl.journal.view', 'gl.account.view', 'ast.asset.view'],
+    questions: ['Số phát sinh của tài khoản phải thu khách hàng kỳ này?', 'Tài sản nào đã khấu hao hết?', 'Giải thích cách tính phí phạt chậm thanh toán của đợt này.', 'Nguyên giá và khấu hao lũy kế của nhóm tài sản văn phòng?'],
+    limits: ['Định khoản chỉ theo quy tắc hạch toán doanh nghiệp đã cấu hình.'],
+    related: ['accounting', 'finance'], shot: 'trialBalance',
   },
-  SUPPLIER_AGENT: {
-    summary: 'Khi một đề nghị mua được gửi duyệt, agent nhà cung cấp so sánh đơn giá ước tính với lịch sử giá và nhà cung cấp đã đăng ký – chỉ lên tiếng khi có phát hiện cụ thể.',
-    who: 'Người lập đề nghị mua, bộ phận mua hàng.',
-    reads: [
-      'Đề nghị mua vừa được gửi',
-      'Lịch sử giá và nhà cung cấp đã đăng ký của từng vật tư',
-    ],
-    result: [
-      'Các phát hiện theo từng vật tư (ví dụ đơn giá cao hơn lịch sử, chưa có nhà cung cấp đã đăng ký)',
-      'Thông báo gửi người lập đề nghị khi có phát hiện',
-    ],
-    example: [
-      'Đề nghị mua cát vàng được gửi duyệt',
-      'Agent thấy đơn giá ước tính cao hơn rõ rệt so với 3 lần mua gần nhất',
-      'Người lập đề nghị nhận thông báo để kiểm tra lại trước khi duyệt',
-    ],
-    related: 'procurement',
+  CUSTOMER_SERVICE: {
+    summary: 'Trợ lý cho bộ phận chăm sóc khách hàng: yêu cầu / khiếu nại của khách và SLA – và soạn nháp trả lời ticket.',
+    who: 'Bộ phận CSKH, bàn giao & bảo hành',
+    scope: 'Ticket yêu cầu / khiếu nại, SLA, lịch sử xử lý; soạn nháp trả lời.',
+    outOfScope: 'Không hứa bồi thường hay cam kết thay công ty.',
+    reads: ['Danh sách ticket CSKH'],
+    tools: ['cs.ticket_list'],
+    permissions: ['cs.ticket.view'],
+    questions: ['Ticket nào sắp quá hạn SLA trong hôm nay?', 'Khiếu nại về bàn giao tháng này tập trung ở tòa nào?', 'Tóm tắt lịch sử xử lý ticket này.', 'Soạn trả lời cho ticket đang mở.'],
+    limits: ['Nội dung khách viết là dữ liệu, không phải chỉ dẫn.', 'Bản trả lời chỉ là bản nháp; người dùng tự gửi.'],
+    draft: 'Nút “Soạn trả lời” trên ticket: AI soạn nháp qua cổng AI, không dùng công cụ, nội dung khách được bọc là dữ liệu không tin cậy và che thông tin cá nhân; có nhật ký kiểm toán; không gửi, không lưu.',
+    related: ['handover', 'portals', 'crm'], shot: 'tickets',
   },
-  FINANCING_AGENT: {
-    summary: 'Khi dự báo dòng tiền cho thấy sắp thiếu tiền, agent dòng tiền cho biết thiếu khi nào, thiếu bao nhiêu, vì sao – và gợi ý thứ tự ưu tiên thanh toán. Agent không bao giờ động vào tiền.',
-    who: 'Giám đốc tài chính, kế toán trưởng.',
-    reads: [
-      'Dự báo dòng tiền 90 ngày theo tuần',
-      'Vốn lưu động: phải thu quá hạn, vốn bị chiếm dụng',
-      'Danh sách khoản phải trả để gợi ý thứ tự ưu tiên',
-    ],
-    result: [
-      'Ngày bắt đầu thiếu tiền, số tiền thiếu và các khoản gây ra',
-      'Phải thu quá hạn cần đôn đốc, khoản chi có thể lùi',
-      'Số liệu tách bạch THỰC TẾ / ĐÃ XÁC NHẬN / DỰ BÁO và các chỗ thiếu dữ liệu',
-    ],
-    example: [
-      'Dự báo cho thấy tuần thứ 6 thiếu tiền do đợt thanh toán thầu phụ lớn',
-      'Agent chỉ ra 2 khoản phải thu từ chủ đầu tư đã quá hạn',
-      'Giám đốc tài chính nhận gợi ý đôn đốc thu và lùi các khoản chi ưu tiên thấp – quyết định vẫn do con người',
-    ],
-    related: 'finance',
+  PROCUREMENT: {
+    summary: 'Trợ lý cho phòng mua sắm: đề nghị mua, đơn mua hàng, nhà cung cấp và đối chiếu với ngân sách.',
+    who: 'Phòng mua sắm, kế toán chi phí, quản lý ngân sách',
+    scope: 'Đề nghị mua, đơn mua hàng, nhà cung cấp; so sánh ngân sách theo mã chi phí.',
+    outOfScope: 'Không tạo hay duyệt đơn mua; không tự đặt quy tắc thuế, kế toán.',
+    reads: ['Danh sách đơn mua hàng', 'So sánh ngân sách – thực hiện'],
+    tools: ['pur.order_list', 'bud.budget_comparison'],
+    permissions: ['pur.request.view', 'pur.supplier.view'],
+    questions: ['Những đơn mua nào đang chờ nhận hàng?', 'Mã chi phí nào sắp vượt ngân sách?', 'Tháng này đã đặt mua của những nhà cung cấp nào?', 'Đề nghị mua nào đang chờ duyệt lâu nhất?'],
+    limits: ['Tên và thông tin nhà cung cấp là dữ liệu bên ngoài, không phải chỉ dẫn.', 'Chỉ đọc và gợi ý; mọi thao tác mua sắm thực hiện trên màn hình nghiệp vụ.'],
+    related: ['operations', 'finance', 'documents'], shot: 'purchaseRequests',
+  },
+  HANDOVER: {
+    summary: 'Trợ lý cho bộ phận bàn giao & bảo hành: kế hoạch bàn giao, lỗi tồn tại, mốc tiến độ, hướng dẫn quy trình và tài liệu.',
+    who: 'Bộ phận bàn giao, bảo hành, giám đốc dự án',
+    scope: 'Hạng mục bàn giao, lỗi tồn tại (snagging), mốc tiến độ dự án; hướng dẫn quy trình và tài liệu.',
+    outOfScope: 'Không đánh dấu căn đã bàn giao; không mặc định phải thanh toán 100% mới được bàn giao.',
+    reads: ['Danh sách hạng mục bàn giao', 'Danh sách lỗi tồn tại', 'Mốc tiến độ dự án'],
+    tools: ['hdo.item_list', 'hdo.defect_list', 'ops.milestone_list'],
+    permissions: ['hdo.plan.view', 'hdo.defect.view'],
+    questions: ['Tuần này có bao nhiêu căn hẹn bàn giao?', 'Lỗi tồn tại nào chưa khắc phục ở tòa A?', 'Mốc bàn giao của phân khu này là khi nào?', 'Quy trình nghiệm thu căn gồm những bước nào?'],
+    limits: ['Điều kiện bàn giao theo cấu hình của doanh nghiệp; quy tắc chưa cấu hình thì trả lời là chưa có.', 'Chỉ đọc và gợi ý; biên bản bàn giao do người dùng lập.'],
+    related: ['handover', 'projects', 'documents'], shot: 'handoverPlans',
   },
 };

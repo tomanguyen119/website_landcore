@@ -1,0 +1,420 @@
+{
+ "key": "real-estate-kpi-framework",
+ "published": "2026-09-06",
+ "topic": "business-intelligence",
+ "cover": "dashExecutive",
+ "modules": [
+  "analytics",
+  "sales",
+  "finance"
+ ],
+ "related": [
+  "metric-dictionary",
+  "executive-dashboard-real-estate",
+  "sales-targets-vs-actual"
+ ],
+ "vi": {
+  "slug": "bo-kpi-kinh-doanh-bat-dong-san",
+  "title": "Bộ KPI kinh doanh bất động sản: 5 nhóm chỉ số ban điều hành cần",
+  "description": "Khung KPI cho chủ đầu tư bất động sản: quỹ hàng, bán hàng, kênh phân phối, thu tiền và dòng tiền – kèm định nghĩa, nguồn dữ liệu và cách tránh số liệu vênh.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Hỏi mười chủ đầu tư bất động sản xem họ theo dõi chỉ số nào, bạn sẽ nhận được mười danh sách khác nhau – và thường rất dài. Vấn đề không nằm ở việc thiếu chỉ số, mà ở chỗ có quá nhiều chỉ số không có định nghĩa thống nhất. Cùng là “doanh số tháng”, phòng kinh doanh tính theo ngày đặt cọc, kế toán tính theo hợp đồng đã ký, còn đại lý tính theo ngày khách đồng ý mua."
+   },
+   {
+    "type": "p",
+    "text": "Một bộ KPI tốt cho ban điều hành cần ngắn gọn, có định nghĩa rõ, có người sở hữu và lấy được từ dữ liệu giao dịch gốc. Bài viết này đề xuất một khung năm nhóm chỉ số, phù hợp với chủ đầu tư và doanh nghiệp phân phối bất động sản tại Việt Nam."
+   },
+   {
+    "type": "h2",
+    "text": "Nguyên tắc chọn KPI cho ban điều hành"
+   },
+   {
+    "type": "p",
+    "text": "Trước khi liệt kê chỉ số, cần thống nhất vài nguyên tắc:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mỗi KPI gắn với một quyết định. Nếu con số thay đổi mà không ai làm gì khác, đó là thông tin tham khảo, không phải KPI.",
+     "Mỗi KPI có một định nghĩa duy nhất, ghi rõ công thức, thời điểm ghi nhận và nguồn dữ liệu.",
+     "Mỗi KPI có một người sở hữu chịu trách nhiệm giải thích biến động.",
+     "Ưu tiên chỉ số tính được từ dữ liệu giao dịch, hạn chế chỉ số phải nhập tay.",
+     "Ban điều hành nên xem 12–20 chỉ số, không phải 80."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Năm nhóm chỉ số cốt lõi"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "kpi-groups",
+     "kind": "tree",
+     "title": "Năm nhóm KPI điều hành kinh doanh bất động sản",
+     "caption": "Mỗi nhóm trả lời một câu hỏi điều hành: còn bao nhiêu hàng, bán nhanh đến đâu, kênh nào hiệu quả, tiền về thế nào và dòng tiền ra sao.",
+     "alt": "Sơ đồ cây năm nhóm KPI: quỹ hàng, bán hàng, kênh phân phối, thu tiền và dòng tiền, mỗi nhóm kèm các chỉ số tiêu biểu như tỷ lệ hấp thụ, tỷ lệ chuyển đổi, doanh số đại lý, tuổi nợ và chênh lệch kế hoạch.",
+     "root": "KPI điều hành",
+     "children": [
+      {
+       "label": "Quỹ hàng",
+       "children": [
+        "Căn theo trạng thái",
+        "Tỷ lệ hấp thụ",
+        "Căn khóa"
+       ]
+      },
+      {
+       "label": "Bán hàng",
+       "children": [
+        "Chuyển đổi theo giai đoạn",
+        "Tỷ lệ hủy",
+        "% đạt chỉ tiêu"
+       ]
+      },
+      {
+       "label": "Kênh phân phối",
+       "children": [
+        "Doanh số đại lý",
+        "Chi phí mỗi lead"
+       ]
+      },
+      {
+       "label": "Thu tiền",
+       "children": [
+        "Đến hạn, đã thu",
+        "Tuổi nợ quá hạn"
+       ]
+      },
+      {
+       "label": "Dòng tiền",
+       "children": [
+        "Thu, chi dự kiến",
+        "Kế hoạch – thực tế"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Quỹ hàng"
+   },
+   {
+    "type": "p",
+    "text": "Câu hỏi: còn bao nhiêu hàng và hàng nào đang “kẹt”? Chỉ số tiêu biểu gồm số căn theo trạng thái (sẵn sàng, giữ chỗ, đã cọc, đã ký, đã bàn giao, khóa), giá trị quỹ hàng còn lại theo bảng giá hiệu lực, tỷ lệ hấp thụ (số căn bán ra trên số căn mở bán trong kỳ) và số căn bị khóa kèm lý do."
+   },
+   {
+    "type": "h3",
+    "text": "Bán hàng"
+   },
+   {
+    "type": "p",
+    "text": "Câu hỏi: bán nhanh đến đâu và rơi rụng ở bước nào? Cần theo dõi số giao dịch theo giai đoạn, tỷ lệ chuyển đổi từ giữ chỗ sang đặt cọc và từ đặt cọc sang hợp đồng, tỷ lệ hủy theo lý do, chiết khấu bình quân so với giá niêm yết và doanh số so với chỉ tiêu."
+   },
+   {
+    "type": "h3",
+    "text": "Kênh phân phối"
+   },
+   {
+    "type": "p",
+    "text": "Câu hỏi: đại lý và chiến dịch nào hiệu quả? Doanh số và tỷ lệ chuyển đổi theo đại lý, hoa hồng phải trả theo kỳ, chi phí trên mỗi lead theo chiến dịch, số giao dịch hủy theo đại lý."
+   },
+   {
+    "type": "h3",
+    "text": "Thu tiền"
+   },
+   {
+    "type": "p",
+    "text": "Câu hỏi: tiền có về đúng hạn không? Số tiền đến hạn, đã thu và quá hạn trong kỳ; tuổi nợ quá hạn theo nhóm ngày; số phiếu thu chờ xác nhận; tiền phạt chậm trả đã tính và đã miễn giảm."
+   },
+   {
+    "type": "h3",
+    "text": "Dòng tiền và hiệu quả"
+   },
+   {
+    "type": "p",
+    "text": "Câu hỏi: dự án có đủ tiền và có lãi như kế hoạch không? Dòng tiền thu dự kiến theo lịch thanh toán còn phải thu, dòng tiền chi dự kiến theo nghĩa vụ đã cam kết, chênh lệch kế hoạch – thực tế theo tháng, và các chỉ số hiệu quả đầu tư như NPV, IRR theo kịch bản đã duyệt."
+   },
+   {
+    "type": "h2",
+    "text": "Định nghĩa: nơi các bộ KPI thường thất bại"
+   },
+   {
+    "type": "p",
+    "text": "Phần lớn tranh luận trong họp giao ban không phải về chiến lược mà về con số nào đúng. Ba quyết định định nghĩa cần chốt sớm:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Thời điểm ghi nhận doanh số: đặt cọc, ký hợp đồng mua bán hay thu đủ một tỷ lệ nhất định. Có thể theo dõi cả ba, nhưng phải gọi tên khác nhau.",
+     "Giao dịch bị hủy được trừ vào kỳ nào: kỳ phát sinh giao dịch hay kỳ hủy. Cách làm phổ biến là ghi âm vào kỳ hủy để không phải sửa báo cáo đã chốt.",
+     "Giá trị tính theo giá niêm yết hay giá sau chiết khấu, có hay không gồm VAT và phí bảo trì."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Các định nghĩa này nên được ghi trong một từ điển chỉ số dùng chung cho dashboard, báo cáo và cả trợ lý AI. Khi một định nghĩa thay đổi – ví dụ doanh nghiệp quyết định tính doanh số theo giá sau chiết khấu thay vì giá niêm yết – cần ghi ngày áp dụng và giữ cách tính cũ cho các kỳ đã chốt, để so sánh giữa các kỳ không bị méo."
+   },
+   {
+    "type": "h2",
+    "text": "Từ chỉ số đến nhịp điều hành"
+   },
+   {
+    "type": "p",
+    "text": "KPI chỉ có giá trị khi gắn với nhịp xem xét cố định:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Hằng ngày trong giai đoạn mở bán: quỹ hàng, giữ chỗ sắp hết hạn, tiền cọc đã thu.",
+     "Hằng tuần: chuyển đổi theo giai đoạn, doanh số theo đại lý, lead quá SLA.",
+     "Hằng tháng: so với kế hoạch, thu tiền và tuổi nợ, dòng tiền kế hoạch – thực tế.",
+     "Hằng quý: hiệu quả đầu tư theo dự án, điều chỉnh kế hoạch."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ bộ KPI như thế nào"
+   },
+   {
+    "type": "p",
+    "text": "Trên LandCore, các nhóm chỉ số trên lấy từ dữ liệu giao dịch gốc:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Dashboard điều hành hiển thị KPI từ các view báo cáo, ẩn những chỉ số người xem không có quyền với dữ liệu nguồn.",
+     "Kế hoạch và chỉ tiêu có phiên bản, duyệt bốn mắt, nhập được từ Excel; dashboard hiện “so với kế hoạch” với % đạt và chênh lệch.",
+     "Dashboard động cho phép dựng thẻ KPI so kỳ trước, biểu đồ và bảng trên các bộ dữ liệu của Report Studio; bố cục chia sẻ được nhưng số liệu luôn theo quyền người xem.",
+     "Tuổi nợ tính từ ngày đến hạn với các mốc do doanh nghiệp cấu hình; doanh số đại lý tính theo sự kiện, giao dịch hủy ghi âm vào kỳ hủy."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Ban điều hành nên theo dõi bao nhiêu KPI?",
+    "a": "Thường 12–20 chỉ số là đủ cho cấp điều hành. Các phòng ban có thể theo dõi chi tiết hơn, nhưng phải dùng cùng định nghĩa."
+   },
+   {
+    "q": "Nên ghi nhận doanh số bất động sản tại thời điểm nào?",
+    "a": "Không có một đáp án đúng cho mọi doanh nghiệp. Quan trọng là chọn một định nghĩa, đặt tên rõ ràng và dùng thống nhất; có thể theo dõi song song doanh số đặt cọc và doanh số hợp đồng."
+   },
+   {
+    "q": "KPI có cần nhập tay không?",
+    "a": "Nên hạn chế tối đa. KPI tính từ dữ liệu giao dịch gốc ít sai sót hơn và cập nhật liên tục."
+   },
+   {
+    "q": "Bộ KPI có cần thay đổi theo giai đoạn dự án không?",
+    "a": "Có. Giai đoạn mở bán tập trung vào quỹ hàng và chuyển đổi; giai đoạn xây dựng tập trung vào thu tiền và dòng tiền; giai đoạn bàn giao tập trung vào điều kiện bàn giao và chăm sóc khách hàng."
+   }
+  ]
+ },
+ "en": {
+  "slug": "real-estate-kpi-framework",
+  "title": "Real estate KPI framework: the five metric groups executives need",
+  "description": "A KPI framework for real estate developers – inventory, sales, distribution, collections, cash flow – with definitions, data sources and owners.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Ask ten developers which metrics they track and you will get ten different, usually long, lists. The problem is rarely a lack of metrics; it is too many metrics without a shared definition. “Monthly sales” means deposits to the sales team, signed contracts to accounting and verbal commitments to agencies."
+   },
+   {
+    "type": "p",
+    "text": "A good executive KPI set is short, clearly defined, owned and derived from source transactions. This article proposes a five-group framework that fits developers and distributors in Vietnam."
+   },
+   {
+    "type": "h2",
+    "text": "Principles for choosing executive KPIs"
+   },
+   {
+    "type": "p",
+    "text": "Agree on a few principles first:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Every KPI is tied to a decision. If the number moves and nobody acts differently, it is information, not a KPI.",
+     "Every KPI has one definition: formula, recognition point and data source.",
+     "Every KPI has an owner who explains its movements.",
+     "Prefer metrics computed from transaction data over manually entered ones.",
+     "Executives should watch 12–20 metrics, not 80."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "The five core metric groups"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "kpi-groups",
+     "kind": "tree",
+     "title": "Five groups of executive KPIs for real estate sales",
+     "caption": "Each group answers one executive question: how much stock is left, how fast it sells, which channel works, how cash comes in and how cash flows.",
+     "alt": "Tree of five KPI groups – inventory, sales, distribution, collections and cash flow – each with typical metrics such as absorption rate, stage conversion, agency sales, overdue ageing and plan variance.",
+     "root": "Executive KPIs",
+     "children": [
+      {
+       "label": "Inventory",
+       "children": [
+        "Units by status",
+        "Absorption rate",
+        "Locked units"
+       ]
+      },
+      {
+       "label": "Sales",
+       "children": [
+        "Stage conversion",
+        "Cancellation rate",
+        "% of target"
+       ]
+      },
+      {
+       "label": "Distribution",
+       "children": [
+        "Sales by agency",
+        "Cost per lead"
+       ]
+      },
+      {
+       "label": "Collections",
+       "children": [
+        "Due vs collected",
+        "Overdue ageing"
+       ]
+      },
+      {
+       "label": "Cash flow",
+       "children": [
+        "Expected in and out",
+        "Plan vs actual"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Inventory"
+   },
+   {
+    "type": "p",
+    "text": "Question: how much is left and what is stuck? Units by status (available, on hold, deposited, signed, handed over, locked), remaining inventory value at the active price list, absorption rate (units sold over units released in the period) and locked units with reasons."
+   },
+   {
+    "type": "h3",
+    "text": "Sales"
+   },
+   {
+    "type": "p",
+    "text": "Question: how fast are we selling and where do deals drop out? Transactions by stage, hold-to-deposit and deposit-to-contract conversion, cancellations by reason, average discount against list price and sales against target."
+   },
+   {
+    "type": "h3",
+    "text": "Distribution"
+   },
+   {
+    "type": "p",
+    "text": "Question: which agencies and campaigns work? Sales and conversion by agency, commission payable per period, cost per lead by campaign and cancellations by agency."
+   },
+   {
+    "type": "h3",
+    "text": "Collections"
+   },
+   {
+    "type": "p",
+    "text": "Question: is cash arriving on time? Amounts due, collected and overdue in the period; overdue ageing by bucket; receipts awaiting confirmation; late-payment penalties calculated and waived."
+   },
+   {
+    "type": "h3",
+    "text": "Cash flow and returns"
+   },
+   {
+    "type": "p",
+    "text": "Question: does the project have enough cash and is it as profitable as planned? Expected inflows from remaining schedules, expected outflows from committed obligations, plan versus actual by month, and investment returns such as NPV and IRR by approved scenario."
+   },
+   {
+    "type": "h2",
+    "text": "Definitions: where KPI sets usually fail"
+   },
+   {
+    "type": "p",
+    "text": "Most arguments in management meetings are not about strategy but about which number is right. Settle three definitions early:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "When a sale is recognised: deposit, signed contract or a collected percentage. You may track all three, but name them differently.",
+     "Which period absorbs a cancellation: the original period or the cancellation period. A common practice is to book it negatively in the cancellation period so closed reports never change.",
+     "Whether value is at list price or net of discounts, and whether it includes VAT and maintenance fees."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Record these definitions in a metric dictionary shared by dashboards, reports and the AI assistant. When a definition changes – say, sales move from list price to net price – record the effective date and keep the old method for closed periods, so period-on-period comparisons stay fair."
+   },
+   {
+    "type": "h2",
+    "text": "From metrics to a management rhythm"
+   },
+   {
+    "type": "p",
+    "text": "KPIs only matter when tied to a fixed review cadence:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Daily during a launch: inventory, holds about to expire, deposits received.",
+     "Weekly: stage conversion, sales by agency, leads past SLA.",
+     "Monthly: versus plan, collections and ageing, cash-flow plan versus actual.",
+     "Quarterly: investment returns by project and plan revisions."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports the KPI set"
+   },
+   {
+    "type": "p",
+    "text": "In LandCore these metric groups come from source transactions:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The executive dashboard shows KPIs from reporting views and hides metrics whose source data the viewer may not access.",
+     "Plans and targets are versioned, approved by two people and importable from Excel; the dashboard shows “versus plan” with % achieved and variance.",
+     "Dynamic dashboards let users build KPI cards with prior-period comparison, charts and tables on Report Studio datasets; layouts can be shared, but numbers always follow the viewer’s permissions.",
+     "Ageing runs from the due date with buckets configured by the company; agency sales are event-based, with cancellations booked negatively in the cancellation period."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many KPIs should executives track?",
+    "a": "Usually 12–20 metrics are enough at executive level. Departments can track more detail, but with the same definitions."
+   },
+   {
+    "q": "When should real estate sales be recognised?",
+    "a": "There is no single right answer. Choose one definition, name it clearly and use it consistently; you can track deposit sales and contract sales side by side."
+   },
+   {
+    "q": "Should KPIs be entered manually?",
+    "a": "As little as possible. KPIs computed from source transactions are less error-prone and always current."
+   },
+   {
+    "q": "Should the KPI set change by project phase?",
+    "a": "Yes. Launch focuses on inventory and conversion, construction on collections and cash flow, handover on handover conditions and customer care."
+   }
+  ]
+ }
+}

@@ -10,7 +10,7 @@ import { LinkButton, Section, SectionHead } from '../components/ui';
 import { CtaBand } from '../components/CtaBand';
 
 /** Real screenshots only (see content/shots.ts) – the "product tour" in place of a video. */
-const tourShots: ShotId[] = ['dashboard', 'estimate', 'costControl', 'purchaseRequests', 'wbsProgress', 'cashflow'];
+const tourShots: ShotId[] = ['inventoryGrid', 'holds', 'salesGate', 'receivables', 'commission', 'approvals', 'dashExecutive', 'auditLog'];
 
 export function Compare({ page }: { page: PageDef }) {
   const { c, locale, path } = useLocale();
@@ -20,20 +20,20 @@ export function Compare({ page }: { page: PageDef }) {
       <PageHero trail={trailFor(page, locale)} eyebrow={p.eyebrow} title={p.title} lead={p.lead}>
         <div className="mt-8 flex flex-wrap gap-3">
           <LinkButton to={`${path('demo')}?source=compare`} variant="accent" size="lg" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>
-          <LinkButton to={path('pricing')} variant="outline" size="lg">{c.ui.nav.pricing}</LinkButton>
+          <LinkButton to={path('pricing')} variant="outline" size="lg" event="click_pricing">{c.ui.nav.pricing}</LinkButton>
         </div>
       </PageHero>
 
       <Section labelledBy="h-cmp-table">
         <SectionHead title={p.tableTitle} id="h-cmp-table" />
-        <div className="overflow-x-auto rounded-2xl ring-1 ring-slate-200">
+        <div className="overflow-x-auto rounded-2xl ring-1 ring-line">
           <table className="w-full min-w-[720px] border-collapse text-left text-[14.5px]" data-testid="compare-table">
             <caption className="sr-only">{p.tableTitle}</caption>
             <thead>
               <tr className="bg-navy text-white">
                 <th scope="col" className="w-[18%] px-4 py-3.5 font-semibold">{p.colTopic}</th>
                 <th scope="col" className="w-[41%] px-4 py-3.5 font-semibold">{p.colSheets}</th>
-                <th scope="col" className="w-[41%] bg-brand px-4 py-3.5 font-semibold">{p.colLandcore}</th>
+                <th scope="col" className="w-[41%] bg-navy-700 text-gold px-4 py-3.5 font-semibold">{p.colLandcore}</th>
               </tr>
             </thead>
             <tbody>
@@ -41,7 +41,7 @@ export function Compare({ page }: { page: PageDef }) {
                 <tr key={r.topic} className={i % 2 ? 'bg-canvas' : 'bg-white'}>
                   <th scope="row" className="px-4 py-3 align-top font-semibold text-ink">{r.topic}</th>
                   <td className="px-4 py-3 align-top text-ink-muted">{r.sheets}</td>
-                  <td className="bg-brand-50/50 px-4 py-3 align-top text-ink">{r.landcore}</td>
+                  <td className="bg-gold-50/60 px-4 py-3 align-top text-ink">{r.landcore}</td>
                 </tr>
               ))}
             </tbody>
@@ -53,8 +53,8 @@ export function Compare({ page }: { page: PageDef }) {
         <SectionHead title={p.hiddenTitle} id="h-cmp-hidden" />
         <ul className="grid gap-5 sm:grid-cols-2">
           {p.hidden.map(h => (
-            <li key={h.title} className="rounded-2xl bg-white p-6 ring-1 ring-slate-200">
-              <h3 className="flex items-center gap-2 font-display text-[17px] font-bold text-ink"><AlertTriangle className="h-5 w-5 text-accent-700" aria-hidden="true" />{h.title}</h3>
+            <li key={h.title} className="rounded-2xl bg-white p-6 ring-1 ring-line">
+              <h3 className="flex items-center gap-2 font-display text-[17px] font-bold text-ink"><AlertTriangle className="h-5 w-5 text-gold-700" aria-hidden="true" />{h.title}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">{h.text}</p>
             </li>
           ))}
@@ -86,8 +86,8 @@ export function Compare({ page }: { page: PageDef }) {
         <SectionHead title={p.migrationTitle} id="h-cmp-migration" />
         <ol className="grid gap-5 md:grid-cols-2 lg:grid-cols-5">
           {p.migration.map((m, i) => (
-            <li key={m.title} className="rounded-2xl bg-white p-5 ring-1 ring-slate-200">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand font-display text-[16px] font-bold text-white" aria-hidden="true">{i + 1}</span>
+            <li key={m.title} className="rounded-2xl bg-white p-5 ring-1 ring-line">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-navy font-display text-[16px] font-bold text-white" aria-hidden="true">{i + 1}</span>
               <h3 className="mt-4 font-display text-[16.5px] font-bold leading-snug text-ink">{m.title}</h3>
               <p className="mt-2 text-[14.5px] leading-relaxed text-ink-muted">{m.text}</p>
             </li>
@@ -96,7 +96,7 @@ export function Compare({ page }: { page: PageDef }) {
       </Section>
 
       <Section labelledBy="h-tour" id="product-tour">
-        <SectionHead eyebrow={c.ui.tour.eyebrow} title={c.ui.tour.title} lead={c.ui.tour.lead} id="h-tour" />
+        <SectionHead eyebrow={c.ui.tour.eyebrow} title={p.galleryTitle} lead={p.galleryLead} id="h-tour" />
         <Gallery ids={tourShots} />
       </Section>
 
@@ -111,14 +111,14 @@ export function Compare({ page }: { page: PageDef }) {
         <SectionHead title={p.faqTitle} id="h-cmp-faq" />
         <dl className="grid gap-4 lg:grid-cols-2">
           {p.faq.map(f => (
-            <div key={f.q} className="rounded-2xl bg-canvas p-6 ring-1 ring-slate-200">
+            <div key={f.q} className="rounded-2xl bg-canvas p-6 ring-1 ring-line">
               <dt className="font-display text-[17px] font-bold text-ink">{f.q}</dt>
               <dd className="mt-2 text-[15px] leading-relaxed text-ink-muted">{f.a}</dd>
             </div>
           ))}
         </dl>
         <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px] font-semibold">
-          <Link to={path('resources')} className="inline-flex items-center gap-1.5 text-brand hover:underline"><Check className="h-4 w-4" aria-hidden="true" />{c.ui.resourcesNav}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+          <Link to={path('resources')} className="inline-flex items-center gap-1.5 text-navy hover:underline"><Check className="h-4 w-4" aria-hidden="true" />{c.ui.resourcesNav}<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
         </p>
       </Section>
 

@@ -1,0 +1,338 @@
+{
+ "key": "executive-dashboard-real-estate",
+ "published": "2026-09-11",
+ "topic": "business-intelligence",
+ "cover": "dashExecutive",
+ "modules": [
+  "analytics",
+  "sales",
+  "finance"
+ ],
+ "related": [
+  "real-estate-kpi-framework",
+  "sales-dashboard-metrics",
+  "portfolio-reporting-multi-project"
+ ],
+ "vi": {
+  "slug": "dashboard-dieu-hanh-bat-dong-san",
+  "title": "Dashboard điều hành bất động sản: thiết kế cho quyết định thật",
+  "description": "Cách thiết kế dashboard điều hành cho chủ đầu tư bất động sản: chọn chỉ số, bố cục theo câu hỏi, so với kế hoạch, phân quyền số liệu và nhịp xem xét hằng tuần.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Nhiều doanh nghiệp bất động sản đã có dashboard nhưng ban điều hành vẫn yêu cầu báo cáo Excel mỗi sáng thứ Hai. Lý do thường không phải vì dashboard xấu, mà vì nó không trả lời đúng câu hỏi người xem đang có, hoặc vì không ai tin số liệu trên đó. Một dashboard đẹp với ba mươi biểu đồ nhưng con số doanh số khác báo cáo kế toán sẽ nhanh chóng bị bỏ quên."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này trình bày cách thiết kế một dashboard điều hành cho chủ đầu tư và doanh nghiệp phân phối bất động sản: bắt đầu từ câu hỏi, chọn ít chỉ số nhưng có định nghĩa rõ, so với kế hoạch và đảm bảo mỗi người chỉ thấy số liệu trong phạm vi quyền của mình."
+   },
+   {
+    "type": "h2",
+    "text": "Bắt đầu từ câu hỏi, không bắt đầu từ biểu đồ"
+   },
+   {
+    "type": "p",
+    "text": "Trước khi chọn loại biểu đồ, hãy liệt kê những câu hỏi mà tổng giám đốc, giám đốc kinh doanh và giám đốc tài chính thực sự hỏi trong các buổi họp. Với một chủ đầu tư đang có dự án mở bán, danh sách thường gồm:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tuần này bán được bao nhiêu căn, giá trị bao nhiêu, so với kế hoạch đạt bao nhiêu phần trăm?",
+     "Quỹ hàng còn lại bao nhiêu, căn nào đang bị khóa và vì sao?",
+     "Bao nhiêu giao dịch đặt cọc chưa chuyển sang hợp đồng, kéo dài bao lâu?",
+     "Tháng này đến hạn thu bao nhiêu, đã thu bao nhiêu, quá hạn bao nhiêu?",
+     "Đại lý nào đang dẫn đầu, đại lý nào có tỷ lệ hủy cao?",
+     "Dòng tiền tháng tới có đủ cho các nghĩa vụ thanh toán đã cam kết không?"
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Mỗi câu hỏi tương ứng một khối thông tin trên dashboard. Nếu một biểu đồ không trả lời câu hỏi nào trong danh sách, nó nên được chuyển sang báo cáo chi tiết."
+   },
+   {
+    "type": "h2",
+    "text": "Bố cục ba tầng của một dashboard điều hành"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "layout",
+     "kind": "stack",
+     "title": "Ba tầng thông tin của dashboard điều hành",
+     "caption": "Tầng trên trả lời “mọi thứ có ổn không”, tầng giữa chỉ ra chỗ lệch, tầng dưới cho phép đi vào chi tiết khi cần.",
+     "alt": "Sơ đồ ba tầng dashboard điều hành bất động sản: thẻ KPI so với kế hoạch ở trên, biểu đồ xu hướng và phân rã theo dự án, đại lý ở giữa, danh sách ngoại lệ cần xử lý ở dưới.",
+     "layers": [
+      {
+       "label": "Thẻ KPI so với kế hoạch",
+       "detail": "Doanh số, quỹ hàng, tiền thu, % đạt và chênh lệch"
+      },
+      {
+       "label": "Xu hướng và phân rã",
+       "detail": "Theo tuần, theo dự án, theo đại lý, theo giai đoạn"
+      },
+      {
+       "label": "Danh sách ngoại lệ",
+       "detail": "Giữ chỗ sắp hết hạn, đợt quá hạn, cọc chưa ký"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Tầng 1: thẻ KPI"
+   },
+   {
+    "type": "p",
+    "text": "Bốn đến tám thẻ, mỗi thẻ gồm giá trị kỳ này, so với kỳ trước và so với kế hoạch. Ví dụ: giá trị giao dịch đặt cọc trong tháng, số căn còn lại, tiền đã thu trong tháng, tổng nợ quá hạn. Màu sắc chỉ dùng để báo hiệu lệch kế hoạch, không dùng để trang trí."
+   },
+   {
+    "type": "h3",
+    "text": "Tầng 2: xu hướng và phân rã"
+   },
+   {
+    "type": "p",
+    "text": "Biểu đồ đường theo tuần cho doanh số và tiền thu; biểu đồ cột phân rã theo dự án, theo đại lý; phễu chuyển đổi từ giữ chỗ, đặt cọc đến ký hợp đồng. Tầng này giúp trả lời câu hỏi “lệch ở đâu”."
+   },
+   {
+    "type": "h3",
+    "text": "Tầng 3: danh sách ngoại lệ"
+   },
+   {
+    "type": "p",
+    "text": "Dashboard điều hành tốt luôn kết thúc bằng danh sách việc cần làm: giữ chỗ sắp hết hạn, đặt cọc quá 30 ngày chưa ký hợp đồng, đợt thanh toán quá hạn trên 60 ngày, căn bị khóa quá lâu. Đây là phần biến thông tin thành hành động."
+   },
+   {
+    "type": "h2",
+    "text": "So với kế hoạch: con số không có mốc thì không có ý nghĩa"
+   },
+   {
+    "type": "p",
+    "text": "Một con số doanh số 120 tỷ đồng trong tháng là tốt hay xấu? Không thể biết nếu không có kế hoạch. Dashboard điều hành nên hiển thị mọi chỉ số chính cùng chỉ tiêu tương ứng, phần trăm đạt và chênh lệch tuyệt đối."
+   },
+   {
+    "type": "p",
+    "text": "Để làm được điều này, kế hoạch cần được quản lý như dữ liệu, không phải một file trình chiếu:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Kế hoạch có phiên bản; khi điều chỉnh giữa năm, bản cũ vẫn được giữ để so sánh.",
+     "Kế hoạch được duyệt bởi người có thẩm quyền trước khi dùng trên dashboard.",
+     "Kế hoạch chi tiết theo tháng, theo dự án và nếu cần theo đại lý."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Phân quyền số liệu: cùng một dashboard, mỗi người một phạm vi"
+   },
+   {
+    "type": "p",
+    "text": "Ban điều hành tập đoàn cần thấy toàn bộ; giám đốc dự án chỉ cần dự án của mình; trưởng phòng kinh doanh không nhất thiết thấy công nợ chi tiết. Thay vì dựng nhiều dashboard riêng, cách bền vững là chia sẻ cùng một bố cục nhưng số liệu luôn được lọc theo quyền và phạm vi của người xem. Một chỉ số mà người xem không có quyền với dữ liệu nguồn nên được ẩn đi thay vì hiển thị số 0, vì số 0 dễ bị hiểu nhầm là “không có vấn đề”."
+   },
+   {
+    "type": "h2",
+    "text": "Những lỗi thường gặp"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Quá nhiều chỉ số: dashboard trở thành báo cáo in ra màn hình.",
+     "Dữ liệu nhập tay: con số trên dashboard phụ thuộc vào người cập nhật file.",
+     "Không có định nghĩa: mỗi người hiểu “doanh số” một kiểu.",
+     "Không có hành động: dashboard chỉ để xem, không dẫn tới danh sách việc cần làm.",
+     "Không có nhịp xem xét: dashboard không gắn với cuộc họp nào cụ thể."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ dashboard điều hành như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Dashboard điều hành lấy KPI từ các view báo cáo trên dữ liệu giao dịch gốc, ẩn chỉ số khi người xem không có quyền với dữ liệu nguồn.",
+     "Kế hoạch và chỉ tiêu có phiên bản, duyệt bốn mắt, nhập từ Excel; dashboard hiện “so với kế hoạch” với % đạt và chênh lệch.",
+     "Dashboard động: người dùng tự dựng lưới widget gồm thẻ KPI so kỳ trước kèm sparkline, biểu đồ cột, đường, tròn và bảng; bộ lọc thời gian, dự án, pháp nhân; xuất CSV từng widget.",
+     "Chia sẻ dashboard cho người, vai trò hoặc phòng ban được chọn; số liệu luôn theo quyền người xem.",
+     "Trợ lý AI của tác tử điều hành có thể đọc KPI trong phạm vi quyền để trả lời câu hỏi nhanh – khi doanh nghiệp đã bật AI theo chính sách được duyệt."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Dashboard điều hành nên có bao nhiêu biểu đồ?",
+    "a": "Thường từ 6 đến 12 khối thông tin là đủ. Nếu cần nhiều hơn, hãy tách thành dashboard theo chủ đề như bán hàng, thu tiền, dòng tiền."
+   },
+   {
+    "q": "Nên cập nhật dashboard theo thời gian thực hay theo ngày?",
+    "a": "Với giai đoạn mở bán, quỹ hàng và giữ chỗ cần gần thời gian thực. Các chỉ số tài chính như dòng tiền có thể cập nhật theo ngày."
+   },
+   {
+    "q": "Làm sao để ban điều hành tin số liệu trên dashboard?",
+    "a": "Lấy số từ dữ liệu giao dịch gốc, công bố định nghĩa chỉ số và đối chiếu với báo cáo kế toán trong vài kỳ đầu."
+   }
+  ]
+ },
+ "en": {
+  "slug": "executive-dashboard-real-estate",
+  "title": "Real estate executive dashboards: designed for real decisions",
+  "description": "Designing an executive dashboard for real estate developers: pick metrics, lay out by question, compare with plan and scope data by permission.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Many real estate companies already have dashboards, yet executives still ask for an Excel report every Monday morning. Usually the dashboard is not ugly; it simply does not answer the questions viewers have, or nobody trusts its numbers. A beautiful dashboard with thirty charts whose sales figure differs from accounting is soon ignored."
+   },
+   {
+    "type": "p",
+    "text": "This article shows how to design an executive dashboard for developers and distributors: start from questions, pick a few well-defined metrics, compare with plan and make sure everyone sees only the data within their permissions."
+   },
+   {
+    "type": "h2",
+    "text": "Start from questions, not charts"
+   },
+   {
+    "type": "p",
+    "text": "Before choosing chart types, list the questions the CEO, sales director and CFO actually ask in meetings. For a developer with a project on sale, the list usually includes:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "How many units did we sell this week, at what value, and what percentage of plan is that?",
+     "How much inventory is left, and which units are locked and why?",
+     "How many deposits have not become contracts, and for how long?",
+     "How much falls due this month, how much has been collected and how much is overdue?",
+     "Which agencies lead, and which have high cancellation rates?",
+     "Will next month’s cash flow cover committed payments?"
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Each question maps to one block on the dashboard. A chart that answers none of them belongs in a detailed report."
+   },
+   {
+    "type": "h2",
+    "text": "A three-tier layout"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "layout",
+     "kind": "stack",
+     "title": "Three tiers of an executive dashboard",
+     "caption": "The top tier answers “is everything on track”, the middle shows where the gap is, the bottom lets you drill into detail.",
+     "alt": "Three-tier executive dashboard: KPI cards versus plan at the top, trends and breakdowns by project and agency in the middle, exception lists to act on at the bottom.",
+     "layers": [
+      {
+       "label": "KPI cards versus plan",
+       "detail": "Sales, inventory, cash in, % achieved and variance"
+      },
+      {
+       "label": "Trends and breakdowns",
+       "detail": "By week, project, agency and stage"
+      },
+      {
+       "label": "Exception lists",
+       "detail": "Expiring holds, overdue instalments, unsigned deposits"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Tier 1: KPI cards"
+   },
+   {
+    "type": "p",
+    "text": "Four to eight cards, each with this period’s value, the change from last period and the comparison with plan – for example deposit value this month, units remaining, cash collected this month and total overdue. Use colour only to signal deviation from plan."
+   },
+   {
+    "type": "h3",
+    "text": "Tier 2: trends and breakdowns"
+   },
+   {
+    "type": "p",
+    "text": "Weekly lines for sales and collections, bars by project and agency, and a funnel from hold to deposit to signed contract. This tier answers “where is the gap?”"
+   },
+   {
+    "type": "h3",
+    "text": "Tier 3: exception lists"
+   },
+   {
+    "type": "p",
+    "text": "A good executive dashboard ends with a to-do list: holds about to expire, deposits unsigned after 30 days, instalments more than 60 days overdue, units locked for too long. This is where information turns into action."
+   },
+   {
+    "type": "h2",
+    "text": "Versus plan: a number without a benchmark means nothing"
+   },
+   {
+    "type": "p",
+    "text": "Is 120 billion dong of monthly sales good or bad? You cannot tell without a plan. Show every key metric with its target, % achieved and absolute variance. To do that, manage plans as data, not slides:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Plans are versioned; when revised mid-year, the old version is kept for comparison.",
+     "Plans are approved by an authorised person before they appear on the dashboard.",
+     "Plans are broken down by month, project and, where needed, agency."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Data permissions: one dashboard, different scopes"
+   },
+   {
+    "type": "p",
+    "text": "Group executives need everything; project directors only their project; sales managers do not necessarily need detailed receivables. Instead of building many dashboards, share one layout and always filter the numbers by the viewer’s permissions and scope. Hide a metric whose source data the viewer may not access rather than showing zero, which reads as “no problem”."
+   },
+   {
+    "type": "h2",
+    "text": "Common mistakes"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Too many metrics: the dashboard becomes a printed report on screen.",
+     "Manual data: numbers depend on whoever updates a file.",
+     "No definitions: everyone reads “sales” differently.",
+     "No action: the dashboard is for looking only and leads to no to-do list.",
+     "No cadence: it is not tied to any specific meeting."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports executive dashboards"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The executive dashboard draws KPIs from reporting views over source transactions and hides metrics when the viewer lacks access to the source data.",
+     "Plans and targets are versioned, approved by two people and importable from Excel; the dashboard shows “versus plan” with % achieved and variance.",
+     "Dynamic dashboards let users build widget grids – KPI cards with prior-period comparison and sparklines, bar, line, pie charts and tables – with time, project and legal-entity filters and CSV export per widget.",
+     "Dashboards can be shared with selected people, roles or departments; numbers always follow the viewer’s permissions.",
+     "Once AI is enabled under an approved policy, the executive agent can read KPIs within the user’s permissions to answer quick questions."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many charts should an executive dashboard have?",
+    "a": "Usually 6 to 12 blocks are enough. If you need more, split into topic dashboards such as sales, collections and cash flow."
+   },
+   {
+    "q": "Real-time or daily updates?",
+    "a": "During a launch, inventory and holds should be near real time. Financial metrics such as cash flow can update daily."
+   },
+   {
+    "q": "How do we get executives to trust the numbers?",
+    "a": "Take numbers from source transactions, publish metric definitions and reconcile with accounting reports for the first few periods."
+   }
+  ]
+ }
+}

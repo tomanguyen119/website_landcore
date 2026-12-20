@@ -1,0 +1,376 @@
+{
+  "key": "payment-schedule-design",
+  "published": "2026-09-18",
+  "topic": "real-estate-management",
+  "cover": "paymentPlans",
+  "modules": [
+    "pricing",
+    "contracts",
+    "finance"
+  ],
+  "related": [
+    "collection-by-installment",
+    "construction-milestones-collection",
+    "real-estate-business-law-2023"
+  ],
+  "vi": {
+    "slug": "thiet-ke-lich-thanh-toan-bat-dong-san",
+    "title": "Thiết kế lịch thanh toán bất động sản theo đúng quy định",
+    "description": "Thiết kế lịch thanh toán bất động sản: đợt theo ngày, theo mốc xây dựng, khi bàn giao, khi cấp sổ; trần thu tiền theo Luật KDBĐS 2023 và cách kiểm tra tự động.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Lịch thanh toán, hay phương thức thanh toán, là phần của hợp đồng mua bán mà khách hàng đọc kỹ nhất và kế toán dùng nhiều nhất. Nó quyết định dòng tiền của chủ đầu tư trong suốt quá trình xây dựng, quyết định khi nào khách bị coi là chậm thanh toán và là căn cứ khi có tranh chấp. Thế nhưng nhiều dự án vẫn thiết kế lịch thanh toán bằng một bảng tính với các ô ngày tháng nhập tay, mỗi phương thức một tệp, và không ai kiểm tra lịch đó có vượt các giới hạn pháp luật hay không."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này giới thiệu cách thiết kế mẫu lịch thanh toán cho dự án nhà ở hình thành trong tương lai, các loại điều kiện đến hạn và cách kiểm soát trần thu tiền."
+      },
+      {
+        "type": "h2",
+        "text": "Các loại đợt thanh toán"
+      },
+      {
+        "type": "p",
+        "text": "Một lịch thanh toán gồm nhiều đợt. Điều quan trọng không chỉ là tỷ lệ mỗi đợt mà là điều kiện khiến đợt đó đến hạn. Thực tế có bốn nhóm điều kiện phổ biến:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "installment-triggers",
+          "kind": "matrix",
+          "title": "Các loại điều kiện đến hạn của đợt thanh toán",
+          "caption": "Mỗi đợt nên gắn một điều kiện đến hạn rõ ràng; ngày cụ thể chỉ xác định được khi sự kiện xảy ra với các đợt theo mốc, bàn giao, cấp sổ.",
+          "alt": "Bảng bốn loại điều kiện đến hạn: theo ngày hoặc số ngày sau ký, theo mốc xây dựng, khi bàn giao, khi cấp giấy chứng nhận; kèm ví dụ và nguồn xác định ngày.",
+          "corner": "Điều kiện",
+          "columns": [
+            "Ví dụ",
+            "Ngày đến hạn xác định bởi"
+          ],
+          "rows": [
+            {
+              "label": "Theo ngày",
+              "cells": [
+                "Trong 7 ngày sau ký",
+                "Ngày ký hoặc ngày cố định"
+              ]
+            },
+            {
+              "label": "Theo mốc xây dựng",
+              "cells": [
+                "Hoàn thành phần móng",
+                "Ngày xác nhận mốc"
+              ]
+            },
+            {
+              "label": "Khi bàn giao",
+              "cells": [
+                "Nhận bàn giao căn",
+                "Thông báo bàn giao"
+              ]
+            },
+            {
+              "label": "Khi cấp sổ",
+              "cells": [
+                "Bàn giao giấy chứng nhận",
+                "Thông báo nhận sổ"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Theo ngày: một ngày cố định hoặc số ngày kể từ một mốc như ngày ký hợp đồng. Đây là loại đơn giản nhất.",
+          "Theo mốc xây dựng: đến hạn khi dự án hoặc tòa nhà đạt một mốc tiến độ như hoàn thành móng, cất nóc. Ngày cụ thể chỉ biết khi mốc được xác nhận.",
+          "Khi bàn giao: đến hạn theo thông báo bàn giao căn.",
+          "Khi cấp giấy chứng nhận: thường là đợt cuối, đến hạn khi bàn giao giấy chứng nhận cho người mua."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Vì nhiều đợt chưa có ngày cụ thể khi ký, hợp đồng cần ghi thời hạn bằng chữ, ví dụ “trong vòng 10 ngày kể từ ngày chủ đầu tư thông báo hoàn thành phần móng”. Câu chữ này nên được chuẩn hóa ngay trong mẫu lịch thanh toán thay vì để mỗi người soạn hợp đồng tự viết."
+      },
+      {
+        "type": "h2",
+        "text": "Giới hạn thu tiền theo Luật Kinh doanh bất động sản 2023"
+      },
+      {
+        "type": "p",
+        "text": "Với nhà ở, công trình xây dựng hình thành trong tương lai, Luật Kinh doanh bất động sản 2023 quy định giới hạn tỷ lệ thu tiền theo từng giai đoạn. Theo đó, tiền đặt cọc không quá 5% giá bán và chỉ được thu khi dự án đủ điều kiện đưa vào kinh doanh; lần thanh toán đầu tiên không quá 30% giá trị hợp đồng, bao gồm cả tiền đặt cọc; tổng số tiền thu trước khi bàn giao không quá 70% giá trị hợp đồng (không quá 50% nếu bên bán là doanh nghiệp có vốn đầu tư nước ngoài); và trước khi người mua được cấp giấy chứng nhận, không thu quá 95% giá trị hợp đồng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "collection-caps",
+          "kind": "bars",
+          "title": "Trần thu tiền lũy kế theo giai đoạn",
+          "caption": "Mức trần lũy kế theo Luật Kinh doanh bất động sản 2023 cho nhà ở hình thành trong tương lai; doanh nghiệp cần pháp chế xác nhận mức áp dụng cho từng dự án.",
+          "alt": "Biểu đồ cột bốn mốc trần lũy kế: đặt cọc tối đa 5%, lần thanh toán đầu tối đa 30%, trước bàn giao tối đa 70%, trước khi cấp giấy chứng nhận tối đa 95%.",
+          "unit": "% giá trị HĐ",
+          "note": "Trần lũy kế; bên bán có vốn nước ngoài: 50% trước bàn giao",
+          "items": [
+            {
+              "label": "Đặt cọc",
+              "value": 5,
+              "tone": "muted"
+            },
+            {
+              "label": "Lần thanh toán đầu",
+              "value": 30,
+              "tone": "base"
+            },
+            {
+              "label": "Trước bàn giao",
+              "value": 70,
+              "tone": "base"
+            },
+            {
+              "label": "Trước khi cấp sổ",
+              "value": 95,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Đây là các giới hạn lũy kế, nghĩa là tổng các đợt tính đến thời điểm đó, kể cả tiền đã thu, không được vượt mức trần. Khi chiết khấu làm thay đổi giá trị hợp đồng hoặc khi khách đổi phương thức thanh toán, các mức trần phải được kiểm tra lại trên giá mới. Bài viết mang tính tham khảo; doanh nghiệp cần bộ phận pháp chế xác nhận cách áp dụng cho từng dự án và từng loại sản phẩm."
+      },
+      {
+        "type": "h2",
+        "text": "Thiết kế mẫu lịch thanh toán thay vì từng lịch riêng"
+      },
+      {
+        "type": "p",
+        "text": "Thay vì lập lịch cho từng hợp đồng, nên thiết kế một số mẫu lịch thanh toán cho dự án: phương thức chuẩn theo tiến độ, phương thức thanh toán nhanh, phương thức có hỗ trợ vay. Mỗi mẫu xác định số đợt, tỷ lệ hoặc số tiền, cơ sở tính (trên giá trước thuế, trên tổng giá có VAT, kinh phí bảo trì thu riêng) và điều kiện đến hạn. Khi tạo giao dịch, lịch của khách được sinh ra từ mẫu và giá của giao dịch."
+      },
+      {
+        "type": "p",
+        "text": "Mẫu lịch nên được kiểm tra trần ngay khi trình duyệt, không đợi tới khi soạn hợp đồng. Một mẫu vi phạm trần mà đã được dùng cho hàng trăm báo giá thì việc sửa sẽ rất tốn công. Trước khi duyệt, nên chạy thử mẫu trên một giá bán giả định để xem số tiền từng đợt, tổng lũy kế tại từng mốc và câu chữ thời hạn sẽ in ra hợp đồng. Bước chạy thử này giúp phát hiện lỗi làm tròn và các đợt có tỷ lệ cộng không đủ 100%."
+      },
+      {
+        "type": "h2",
+        "text": "Gắn chính sách phạt chậm thanh toán với phương thức"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi phương thức thanh toán nên gắn với một chính sách phạt chậm thanh toán đã được duyệt, để khi ký hợp đồng, điều khoản phạt được chụp lại cùng lịch thanh toán và không bị ảnh hưởng nếu chính sách sau này thay đổi. Lãi chậm trả cần tuân thủ mức trần theo Bộ luật Dân sự."
+      },
+      {
+        "type": "h2",
+        "text": "Khi khách muốn đổi phương thức thanh toán"
+      },
+      {
+        "type": "p",
+        "text": "Đổi phương thức sau khi đã đặt cọc hoặc đã ký là tình huống thường gặp. Trước khi ký, có thể lập lại báo giá và bản hợp đồng nháp. Sau khi ký, việc đổi phải qua phụ lục: số tiền đã thu giữ nguyên, phần chưa thu được xếp lại theo phương thức mới, các đợt cũ chưa thu chuyển sang trạng thái bị thay thế. Thay đổi cần được duyệt bởi người khác người đề xuất và kiểm tra lại trần trên giá mới, bao gồm cả tiền đã thu."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ thiết kế lịch thanh toán ra sao"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, mẫu lịch thanh toán (phương thức thanh toán) gồm các đợt theo mốc và cơ sở tính, mỗi đợt có thời hạn bằng chữ được đóng băng khi duyệt và in vào hợp đồng, phiếu báo khi chưa có ngày. Mẫu được kiểm tra trần thu tiền theo quy tắc doanh nghiệp khai báo khi trình và có thể chạy thử lịch. Phương thức gắn chính sách phạt chậm trả đã duyệt; trần lãi chậm trả theo luật được lưu như dữ liệu có hiệu lực theo ngày. Đổi phương thức sau báo giá hoặc đặt cọc đi qua quy trình duyệt, so sánh trước và sau, kiểm tra trần trên giá mới; sau ký dùng phụ lục chỉ xếp lại phần chưa thu. Đợt theo mốc đến hạn khi mốc thi công được người thứ hai xác nhận."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Tiền đặt cọc có tính vào lần thanh toán đầu tiên không?",
+        "a": "Theo Luật Kinh doanh bất động sản 2023, lần thanh toán đầu tiên không quá 30% giá trị hợp đồng và bao gồm cả tiền đặt cọc. Doanh nghiệp nên để pháp chế xác nhận cách áp dụng cụ thể."
+      },
+      {
+        "q": "Kinh phí bảo trì có tính vào trần thu tiền không?",
+        "a": "Cách xác định cơ sở tính trần cần pháp chế xác nhận theo từng dự án; điều quan trọng là quy tắc được khai báo rõ và hệ thống kiểm tra nhất quán."
+      },
+      {
+        "q": "Ngày đến hạn của đợt theo mốc xây dựng được xác định thế nào?",
+        "a": "Khi mốc được xác nhận, các đợt gắn với mốc đó đến hạn theo thời hạn đã ghi trong hợp đồng, ví dụ số ngày kể từ ngày thông báo."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-payment-schedule-design",
+    "title": "Designing Compliant Real Estate Payment Schedules in Vietnam",
+    "description": "Design real estate payment schedules: date, milestone, handover and certificate installments, plus 2023 Real Estate Business Law caps and automatic checks.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "The payment schedule, or payment method, is the part of the sale and purchase contract buyers read most carefully and accountants use most often. It shapes the developer's cash flow throughout construction, decides when a buyer is considered late and is the reference point in any dispute. Yet many projects still design schedules in spreadsheets with hand-typed dates, one file per payment method, and nobody checks whether the schedule exceeds legal limits."
+      },
+      {
+        "type": "p",
+        "text": "This article covers how to design payment schedule templates for off-plan housing, the types of due conditions and how to control collection caps."
+      },
+      {
+        "type": "h2",
+        "text": "Types of installments"
+      },
+      {
+        "type": "p",
+        "text": "A schedule has several installments. What matters is not only the percentage of each but the condition that makes it fall due. There are four common groups:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "installment-triggers",
+          "kind": "matrix",
+          "title": "Types of installment due conditions",
+          "caption": "Each installment needs a clear due condition; for milestone, handover and certificate installments the actual date is only known when the event happens.",
+          "alt": "Table of four due conditions: by date or days after signing, by construction milestone, at handover, at certificate issuance, with examples and what sets the date.",
+          "corner": "Condition",
+          "columns": [
+            "Example",
+            "Due date set by"
+          ],
+          "rows": [
+            {
+              "label": "By date",
+              "cells": [
+                "Within 7 days of signing",
+                "Signing or fixed date"
+              ]
+            },
+            {
+              "label": "Construction milestone",
+              "cells": [
+                "Foundation completed",
+                "Milestone confirmation"
+              ]
+            },
+            {
+              "label": "At handover",
+              "cells": [
+                "Unit handed over",
+                "Handover notice"
+              ]
+            },
+            {
+              "label": "At certificate",
+              "cells": [
+                "Certificate delivered",
+                "Certificate notice"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "By date: a fixed date or a number of days after an event such as signing. The simplest type.",
+          "By construction milestone: due when the project or tower reaches a milestone such as completed foundation or topping out. The date is only known once the milestone is confirmed.",
+          "At handover: due according to the unit handover notice.",
+          "At certificate issuance: usually the last installment, due when the certificate is delivered to the buyer."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Because many installments have no date at signing, the contract needs a written due term, for example \"within 10 days of the developer's notice that the foundation is complete\". These phrases should be standardised in the schedule template rather than written by each contract drafter."
+      },
+      {
+        "type": "h2",
+        "text": "Collection caps under the 2023 Law on Real Estate Business"
+      },
+      {
+        "type": "p",
+        "text": "For off-plan housing and buildings, the 2023 Law on Real Estate Business caps collections by stage. The deposit may not exceed 5% of the sale price and may only be taken once the project is eligible for sale; the first payment may not exceed 30% of the contract value, including the deposit; total collections before handover may not exceed 70% of the contract value (50% if the seller is a foreign-invested enterprise); and before the buyer receives the certificate, no more than 95% may be collected."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "collection-caps",
+          "kind": "bars",
+          "title": "Cumulative collection caps by stage",
+          "caption": "Cumulative caps under the 2023 Law on Real Estate Business for off-plan housing; have your legal team confirm how they apply to each project.",
+          "alt": "Bar chart of four cumulative caps: deposit up to 5%, first payment up to 30%, before handover up to 70%, before certificate up to 95%.",
+          "unit": "% of contract",
+          "note": "Cumulative caps; foreign-invested seller: 50% before handover",
+          "items": [
+            {
+              "label": "Deposit",
+              "value": 5,
+              "tone": "muted"
+            },
+            {
+              "label": "First payment",
+              "value": 30,
+              "tone": "base"
+            },
+            {
+              "label": "Before handover",
+              "value": 70,
+              "tone": "base"
+            },
+            {
+              "label": "Before certificate",
+              "value": 95,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "These are cumulative limits: the sum of installments up to that point, including money already collected, must stay under the cap. When a discount changes the contract value or the buyer switches payment method, the caps must be rechecked on the new price. This article is for reference only; your legal team should confirm how the rules apply to each project and product type."
+      },
+      {
+        "type": "h2",
+        "text": "Design templates, not individual schedules"
+      },
+      {
+        "type": "p",
+        "text": "Rather than building a schedule per contract, design a few templates per project: a standard progress-based method, a fast-payment method, a loan-supported method. Each template defines the number of installments, percentages or amounts, the base (pre-tax price, VAT-inclusive total, maintenance fund collected separately) and the due conditions. When a transaction is created, the buyer's schedule is generated from the template and the deal price."
+      },
+      {
+        "type": "p",
+        "text": "Templates should be checked against the caps when submitted for approval, not at contract drafting. Fixing a non-compliant template that has already been used in hundreds of quotations is costly."
+      },
+      {
+        "type": "h2",
+        "text": "Attach a late-payment policy to each method"
+      },
+      {
+        "type": "p",
+        "text": "Each payment method should be linked to an approved late-payment policy, so that at signing the penalty terms are captured with the schedule and are unaffected by later policy changes. Late-payment interest must respect the ceiling set by the Civil Code."
+      },
+      {
+        "type": "h2",
+        "text": "When a buyer wants to change payment method"
+      },
+      {
+        "type": "p",
+        "text": "Switching methods after a deposit or signing is common. Before signing, the quotation and draft contract can simply be redone. After signing, the change needs an addendum: money collected stays as is, the uncollected balance is rescheduled under the new method and the old unpaid installments are marked superseded. The change must be approved by someone other than the proposer, with caps rechecked on the new price, including amounts already collected."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports payment schedule design"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, payment schedule templates (payment methods) consist of installments with due conditions and bases; each installment has a written due term that is frozen on approval and printed on contracts and payment notices when no date exists yet. Templates are checked against the collection caps you declare when submitted, and can be test-run. Each method links to an approved late-payment policy, with the legal ceiling for late interest stored as date-effective data. Changing method after quotation or deposit goes through approval with a before-and-after comparison and cap checks on the new price; after signing, an addendum reschedules only the uncollected balance. Milestone installments fall due when a second person confirms the construction milestone."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Does the deposit count towards the first payment?",
+        "a": "Under the 2023 Law on Real Estate Business, the first payment may not exceed 30% of the contract value including the deposit. Have your legal team confirm the exact application."
+      },
+      {
+        "q": "Does the maintenance fund count towards the caps?",
+        "a": "Your legal team should confirm the base for each project; what matters is that the rule is declared clearly and checked consistently by the system."
+      },
+      {
+        "q": "How is the due date of a milestone installment set?",
+        "a": "Once the milestone is confirmed, linked installments fall due according to the term written in the contract, such as a number of days after the notice."
+      }
+    ]
+  }
+}

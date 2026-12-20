@@ -1,0 +1,371 @@
+{
+ "key": "metric-dictionary",
+ "published": "2026-10-01",
+ "topic": "business-intelligence",
+ "cover": "reportStudio",
+ "modules": [
+  "analytics",
+  "administration"
+ ],
+ "related": [
+  "real-estate-kpi-framework",
+  "ai-reporting-grounded-numbers",
+  "data-quality-real-estate"
+ ],
+ "vi": {
+  "slug": "tu-dien-chi-so-bao-cao-bat-dong-san",
+  "title": "Từ điển chỉ số: để mọi phòng ban nói cùng một con số",
+  "description": "Từ điển chỉ số giúp doanh nghiệp bất động sản thống nhất định nghĩa doanh số, tỷ lệ hấp thụ, tuổi nợ, dòng tiền giữa các phòng ban và trợ lý AI.",
+  "category": "Phân tích kinh doanh",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Cuộc họp giao ban tháng mở đầu bằng hai con số doanh số khác nhau: phòng kinh doanh báo 180 tỷ đồng, kế toán báo 132 tỷ đồng. Hai mươi phút tiếp theo dành cho việc tìm hiểu vì sao lệch – hóa ra kinh doanh tính theo ngày đặt cọc, giá niêm yết, đã gồm VAT; còn kế toán tính theo hợp đồng đã ký, giá sau chiết khấu, chưa gồm VAT. Cả hai đều đúng theo cách của mình, và cả hai đều không giúp ban điều hành ra quyết định."
+   },
+   {
+    "type": "p",
+    "text": "Từ điển chỉ số (metric dictionary) là công cụ đơn giản để chấm dứt tình trạng này. Đó là một tài liệu – tốt nhất là một phần của hệ thống – ghi lại định nghĩa chính thức của mọi chỉ số được dùng trong báo cáo, dashboard và cả câu trả lời của trợ lý AI."
+   },
+   {
+    "type": "h2",
+    "text": "Một mục trong từ điển chỉ số gồm những gì"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "dictionary-entry",
+     "kind": "matrix",
+     "title": "Hai mục trong từ điển chỉ số: hai chỉ số, hai tên",
+     "caption": "Ví dụ minh họa: “Doanh số đặt cọc” và “Doanh số hợp đồng” là hai chỉ số riêng, mỗi chỉ số một định nghĩa đầy đủ và một người sở hữu.",
+     "alt": "Bảng so sánh hai mục từ điển chỉ số doanh số đặt cọc và doanh số hợp đồng theo các trường công thức, thời điểm ghi nhận, cơ sở giá trị, cách xử lý hủy và người sở hữu.",
+     "corner": "Trường",
+     "columns": [
+      "Doanh số đặt cọc",
+      "Doanh số hợp đồng"
+     ],
+     "rows": [
+      {
+       "label": "Công thức",
+       "cells": [
+        "Giá trị giao dịch đã cọc",
+        "Giá trị HĐ đã ký"
+       ]
+      },
+      {
+       "label": "Thời điểm ghi nhận",
+       "cells": [
+        "Phiếu thu cọc xác nhận",
+        "Ngày ký HĐ mua bán"
+       ]
+      },
+      {
+       "label": "Cơ sở giá trị",
+       "cells": [
+        "Sau chiết khấu, có VAT",
+        "Giá trên hợp đồng"
+       ]
+      },
+      {
+       "label": "Hủy giao dịch",
+       "cells": [
+        "Ghi âm vào kỳ hủy",
+        "Ghi âm kỳ thanh lý"
+       ]
+      },
+      {
+       "label": "Người sở hữu",
+       "cells": [
+        "Giám đốc kinh doanh",
+        "Kế toán trưởng"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Ngoài các trường trên, mỗi mục nên có: đơn vị và cách làm tròn, các chiều phân rã được phép (dự án, đại lý, nhân viên, loại sản phẩm), quyền xem, ngày áp dụng định nghĩa và lịch sử thay đổi."
+   },
+   {
+    "type": "h2",
+    "text": "Những chỉ số cần định nghĩa sớm nhất"
+   },
+   {
+    "type": "p",
+    "text": "Không cần định nghĩa một trăm chỉ số ngay từ đầu. Hãy bắt đầu với những chỉ số hay gây tranh cãi nhất:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Doanh số: theo giữ chỗ, đặt cọc hay hợp đồng; giá niêm yết hay sau chiết khấu; gồm hay không gồm VAT, phí bảo trì.",
+     "Số căn đã bán: căn đổi sang căn khác tính thế nào; căn hủy rồi bán lại tính thế nào.",
+     "Tỷ lệ hấp thụ: mẫu số là số căn mở bán trong kỳ hay lũy kế.",
+     "Tiền đã thu: tính khi lập phiếu thu hay khi được xác nhận; tiền cọc chuyển sang đợt hợp đồng tính ra sao.",
+     "Nợ quá hạn và tuổi nợ: tính từ ngày đến hạn hay ngày phát hành thông báo; các mốc nhóm tuổi nợ.",
+     "Hoa hồng phải trả: ghi nhận ở giai đoạn nào; thu hồi khi hủy ghi vào kỳ nào."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Quy trình quản lý từ điển chỉ số"
+   },
+   {
+    "type": "p",
+    "text": "Một từ điển chỉ số chỉ hữu ích khi được duy trì. Quy trình gợi ý:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Mỗi chỉ số có một người sở hữu nghiệp vụ, chịu trách nhiệm định nghĩa và giải thích biến động.",
+     "Đề xuất thay đổi định nghĩa phải nêu lý do và ngày áp dụng; người sở hữu và ban điều hành duyệt.",
+     "Khi định nghĩa thay đổi, các kỳ đã chốt giữ nguyên cách tính cũ hoặc được tính lại có ghi chú rõ ràng.",
+     "Mọi báo cáo, dashboard mới phải dùng chỉ số trong từ điển; chỉ số mới phải được thêm vào từ điển trước khi xuất hiện trên báo cáo."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Từ điển chỉ số và trợ lý AI"
+   },
+   {
+    "type": "p",
+    "text": "Khi doanh nghiệp bắt đầu dùng trợ lý AI để hỏi số liệu, từ điển chỉ số trở nên quan trọng hơn bao giờ hết. Nếu ban điều hành hỏi “doanh số tháng này” và AI tự hiểu theo một cách khác với dashboard, niềm tin vào cả hai sẽ giảm. Nguyên tắc nên áp dụng: công cụ dữ liệu của AI dùng đúng các view báo cáo và định nghĩa mà dashboard dùng, và câu trả lời ghi rõ chỉ số được tính theo định nghĩa nào."
+   },
+   {
+    "type": "p",
+    "text": "Cũng nên kiểm thử định kỳ: chuẩn bị một bộ câu hỏi về chỉ số có đáp án tính độc lập từ dữ liệu gốc, rồi so sánh với câu trả lời của dashboard và của AI. Chênh lệch là dấu hiệu định nghĩa chưa được áp dụng nhất quán."
+   },
+   {
+    "type": "h2",
+    "text": "Bắt đầu từ đâu trong tuần đầu tiên"
+   },
+   {
+    "type": "p",
+    "text": "Cách nhanh nhất để khởi động là lấy ba báo cáo được dùng nhiều nhất trong các cuộc họp – thường là báo cáo bán hàng tuần, báo cáo thu tiền tháng và báo cáo quỹ hàng – liệt kê mọi con số xuất hiện trên đó, rồi hỏi người lập báo cáo: con số này tính thế nào, lấy từ đâu, tính đến thời điểm nào. Những chỗ mà câu trả lời của hai người khác nhau chính là những mục cần đưa vào từ điển đầu tiên. Sau một tuần, doanh nghiệp thường có khoảng mười lăm đến hai mươi mục đủ dùng cho cấp điều hành."
+   },
+   {
+    "type": "h2",
+    "text": "Những lỗi thường gặp khi xây từ điển chỉ số"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Viết định nghĩa bằng ngôn ngữ kỹ thuật mà người sở hữu nghiệp vụ không đọc được.",
+     "Định nghĩa trong tài liệu nhưng báo cáo vẫn tính theo công thức riêng của từng người.",
+     "Không ghi ngày áp dụng, khiến so sánh giữa các kỳ bị méo.",
+     "Quá nhiều biến thể của cùng một chỉ số, mỗi phòng ban một phiên bản."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Một dấu hiệu tốt cho thấy từ điển chỉ số đang phát huy tác dụng: các cuộc họp giao ban không còn mở đầu bằng tranh luận con số nào đúng, mà đi thẳng vào nguyên nhân và hành động."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ thống nhất chỉ số như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Dashboard điều hành, dashboard động và Report Studio dùng chung các bộ dữ liệu và view báo cáo được khai báo trong hệ thống, với các cột và phép tổng hợp cho phép, thay vì mỗi báo cáo tự viết công thức.",
+     "Bộ kiểm thử chất lượng AI đối chiếu số liệu từ công cụ AI với view báo cáo và từ điển chỉ số, với đáp án tính độc lập từ dữ liệu gốc.",
+     "Doanh số đại lý tính theo sự kiện, giao dịch hủy ghi âm vào kỳ hủy; tuổi nợ tính từ ngày đến hạn với các mốc do doanh nghiệp cấu hình.",
+     "Chỉ số tính toán trong Report Studio xử lý an toàn trường hợp chia cho 0 (để trống thay vì báo lỗi hay hiện số sai)."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Từ điển chỉ số nên do ai quản lý?",
+    "a": "Mỗi chỉ số có một người sở hữu nghiệp vụ; một đầu mối (thường thuộc phòng kế hoạch hoặc tài chính) điều phối việc cập nhật và duyệt thay đổi."
+   },
+   {
+    "q": "Có nên cho phép mỗi phòng ban có định nghĩa riêng?",
+    "a": "Có thể có nhiều chỉ số liên quan, nhưng mỗi chỉ số phải có tên riêng. “Doanh số đặt cọc” và “Doanh số hợp đồng” là hai chỉ số khác nhau, không phải hai cách tính của cùng một chỉ số."
+   },
+   {
+    "q": "Bao lâu nên rà soát từ điển chỉ số một lần?",
+    "a": "Rà soát khi có chỉ số mới hoặc thay đổi chính sách, và ít nhất mỗi năm một lần khi lập kế hoạch năm."
+   }
+  ]
+ },
+ "en": {
+  "slug": "metric-dictionary-real-estate-reporting",
+  "title": "The metric dictionary: one number for every department",
+  "description": "A metric dictionary aligns how a real estate company defines sales, absorption, ageing and cash flow across departments and the AI assistant.",
+  "category": "Business Intelligence",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "The monthly meeting opens with two sales figures: sales reports 180 billion dong, accounting 132 billion. The next twenty minutes go on finding out why – sales counts by deposit date at list price including VAT; accounting by signed contract, net of discounts, excluding VAT. Both are right in their own way, and neither helps management decide."
+   },
+   {
+    "type": "p",
+    "text": "A metric dictionary ends this. It is a document – ideally part of the system – that records the official definition of every metric used in reports, dashboards and AI answers."
+   },
+   {
+    "type": "h2",
+    "text": "What a dictionary entry contains"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "dictionary-entry",
+     "kind": "matrix",
+     "title": "Two dictionary entries: two metrics, two names",
+     "caption": "Illustrative example: “Deposit sales” and “Contract sales” are separate metrics, each with a full definition and an owner.",
+     "alt": "Table comparing two metric dictionary entries – deposit sales and contract sales – by formula, recognition point, value basis, cancellation handling and owner.",
+     "corner": "Field",
+     "columns": [
+      "Deposit sales",
+      "Contract sales"
+     ],
+     "rows": [
+      {
+       "label": "Formula",
+       "cells": [
+        "Value of deposited deals",
+        "Value of signed contracts"
+       ]
+      },
+      {
+       "label": "Recognition point",
+       "cells": [
+        "Deposit receipt confirmed",
+        "Contract signing date"
+       ]
+      },
+      {
+       "label": "Value basis",
+       "cells": [
+        "Net of discount, incl. VAT",
+        "Contract price"
+       ]
+      },
+      {
+       "label": "Cancellations",
+       "cells": [
+        "Negative in cancel period",
+        "Negative at termination"
+       ]
+      },
+      {
+       "label": "Owner",
+       "cells": [
+        "Sales director",
+        "Chief accountant"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Each entry should also state the unit and rounding, allowed breakdowns (project, agency, salesperson, product type), who may view it, the effective date of the definition and its change history."
+   },
+   {
+    "type": "h2",
+    "text": "Metrics to define first"
+   },
+   {
+    "type": "p",
+    "text": "You do not need a hundred definitions on day one. Start with the most disputed:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Sales: by hold, deposit or contract; list or net price; with or without VAT and maintenance fees.",
+     "Units sold: how swaps count; how a cancelled and resold unit counts.",
+     "Absorption: is the denominator units released in the period or cumulative?",
+     "Cash collected: when the receipt is recorded or confirmed; how deposits carried into contract instalments count.",
+     "Overdue and ageing: from due date or notice date; the ageing buckets.",
+     "Commission payable: at which stage it is recognised; which period absorbs clawbacks."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Managing the dictionary"
+   },
+   {
+    "type": "p",
+    "text": "A dictionary is only useful when maintained:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Each metric has a business owner who defines it and explains its movements.",
+     "Change requests state a reason and an effective date and are approved by the owner and management.",
+     "When a definition changes, closed periods keep the old method or are restated with a clear note.",
+     "New reports and dashboards use dictionary metrics only; a new metric enters the dictionary before it appears in a report."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "The metric dictionary and the AI assistant"
+   },
+   {
+    "type": "p",
+    "text": "Once people ask an AI assistant for numbers, the dictionary matters more than ever. If executives ask for “sales this month” and AI interprets it differently from the dashboard, trust in both falls. The rule: AI data tools use the same reporting views and definitions as dashboards, and answers say which definition was used."
+   },
+   {
+    "type": "p",
+    "text": "Test regularly: prepare a set of metric questions with answers computed independently from source data, and compare dashboard and AI answers against them. Differences show where definitions are not applied consistently."
+   },
+   {
+    "type": "h2",
+    "text": "Where to start in week one"
+   },
+   {
+    "type": "p",
+    "text": "Take the three reports used most in meetings – usually weekly sales, monthly collections and inventory – list every number on them and ask the person who prepares each report how it is calculated, from which source and up to which point in time. Wherever two people answer differently, you have found your first dictionary entries. After a week most companies have fifteen to twenty entries, enough for executive use."
+   },
+   {
+    "type": "h2",
+    "text": "Common mistakes"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Definitions written in technical language business owners cannot read.",
+     "Definitions on paper while reports still use each person’s own formula.",
+     "No effective dates, distorting period comparisons.",
+     "Many variants of the same metric, one per department."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "A good sign the dictionary works: meetings no longer start by arguing which number is right, but go straight to causes and actions."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore keeps metrics consistent"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The executive dashboard, dynamic dashboards and Report Studio share datasets and reporting views declared in the system, with allowed columns and aggregations, instead of each report writing its own formula.",
+     "The AI quality test suite reconciles AI tool figures with reporting views and the metric dictionary, using answers computed independently from source data.",
+     "Agency sales are event-based with cancellations booked in the cancellation period; ageing runs from the due date with company-configured buckets.",
+     "Calculated metrics in Report Studio handle division by zero safely, leaving the cell blank rather than showing an error or a wrong number."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Who should manage the metric dictionary?",
+    "a": "Each metric has a business owner; one coordinator, often in planning or finance, manages updates and approvals."
+   },
+   {
+    "q": "May each department have its own definition?",
+    "a": "You may have several related metrics, but each needs its own name. “Deposit sales” and “contract sales” are two metrics, not two ways of calculating one."
+   },
+   {
+    "q": "How often should the dictionary be reviewed?",
+    "a": "Whenever a metric is added or a policy changes, and at least once a year during annual planning."
+   }
+  ]
+ }
+}

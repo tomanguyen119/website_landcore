@@ -14,14 +14,12 @@ const outDir = path.join(root, 'public/resources');
 fs.mkdirSync(outDir, { recursive: true });
 
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-const logo = `data:image/png;base64,${fs.readFileSync(path.join(root, 'public/images/branding/landcore-logo.png')).toString('base64')}`;
-const fontCss = ['@fontsource-variable/inter/index.css', '@fontsource-variable/manrope/index.css']
-  .map(f => {
-    // Inline the latin + vietnamese subsets as data URIs (file:// URLs are blocked in setContent pages).
-    const p = require.resolve(f);
-    return fs.readFileSync(p, 'utf8').split('/*').filter(b => /latin|vietnamese/.test(b)).map(b => '/*' + b)
-      .join('').replace(/url\(\.\/files\/([^)]+)\)/g, (_, n) => `url(data:font/woff2;base64,${fs.readFileSync(path.join(path.dirname(p), 'files', n)).toString('base64')})`);
-  }).join('\n');
+// Fonts as data URIs: Sora (EN headings) / Lexend (VI headings) / Inter from the design system (src/assets/fonts).
+const fontDir = path.join(root, 'src/assets/fonts');
+const fontFiles = fs.existsSync(fontDir) ? fs.readdirSync(fontDir) : [];
+const face = (fam, re) => fontFiles.filter(f => re.test(f)).map(f => `@font-face{font-family:'${fam}';font-weight:100 900;src:url(data:font/woff2;base64,${fs.readFileSync(path.join(fontDir, f)).toString('base64')}) format('woff2');}`).join('\n');
+const fontCss = [face('PDF Display en', /^sora.*\.woff2$/i), face('PDF Display vi', /^lexend.*\.woff2$/i), face('PDF Text', /^inter.*\.woff2$/i)].join('\n');
+const mark = `<svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="3" fill="#D4AF6B"/><rect x="22" y="2" width="16" height="16" rx="3" fill="none" stroke="#5EC8E5" stroke-width="2.5"/><rect x="2" y="22" width="16" height="16" rx="3" fill="none" stroke="#5EC8E5" stroke-width="2.5"/><rect x="22" y="22" width="16" height="16" rx="3" fill="#fff"/></svg>`;
 
 const server = await createServer({ root, configFile: path.join(root, 'vite.config.ts'), server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
 const browser = await chromium.launch();
@@ -35,24 +33,25 @@ try {
     for (const [key, r] of Object.entries(resources.items)) {
       const html = `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><style>${fontCss}
         @page { size: A4; margin: 18mm 16mm 20mm; }
-        * { box-sizing: border-box; } body { font-family: 'Inter Variable', sans-serif; color: #0F1B2D; font-size: 10.5pt; line-height: 1.5; margin: 0; }
-        h1, h2 { font-family: 'Manrope Variable', sans-serif; }
-        .cover { background: #082653; color: #fff; border-radius: 10px; padding: 26px 28px; position: relative; overflow: hidden; }
-        .cover:after { content: ''; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255,138,0,.45), transparent 70%); }
-        .logo { background: #fff; display: inline-block; padding: 8px 12px; border-radius: 8px; } .logo img { height: 34px; display: block; }
-        .tag { color: #FF8A00; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 8.5pt; margin-top: 18px; }
+        * { box-sizing: border-box; } body { font-family: 'PDF Text', sans-serif; color: #0B1F3B; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+        h1, h2, .word { font-family: 'PDF Display ${locale}', sans-serif; }
+        .cover { background: #0B1F3B; color: #fff; border-radius: 10px; padding: 26px 28px; position: relative; overflow: hidden;
+          background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 22px 22px; }
+        .cover:after { content: ''; position: absolute; right: -60px; top: -60px; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(94,200,229,.35), transparent 70%); }
+        .logo { display: inline-flex; align-items: center; gap: 10px; } .word { font-family: 'PDF Display en', sans-serif; font-weight: 700; font-size: 17pt; }
+        .tag { color: #D4AF6B; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: 8.5pt; margin-top: 18px; }
         h1 { font-size: 21pt; line-height: 1.2; margin: 6px 0 8px; } .sum { color: rgba(255,255,255,.85); margin: 0; }
         .intro { margin: 18px 0 6px; }
-        h2 { color: #0B3D91; font-size: 13pt; margin: 18px 0 6px; padding-bottom: 4px; border-bottom: 2px solid #FF8A00; break-after: avoid; }
+        h2 { color: #0B1F3B; font-size: 13pt; margin: 18px 0 6px; padding-bottom: 4px; border-bottom: 2px solid #D4AF6B; break-after: avoid; }
         table { width: 100%; border-collapse: collapse; } tr { break-inside: avoid; }
-        td { padding: 6px 4px; border-bottom: 1px solid #E2E8F0; vertical-align: top; }
+        td { padding: 6px 4px; border-bottom: 1px solid #E5EAF1; vertical-align: top; }
         td.n { width: 30px; color: #64748B; font-weight: 600; } td.box { width: 52px; text-align: center; }
-        .cb { display: inline-block; width: 13px; height: 13px; border: 1.5px solid #0B3D91; border-radius: 3px; margin-top: 2px; }
+        .cb { display: inline-block; width: 13px; height: 13px; border: 1.5px solid #0B1F3B; border-radius: 3px; margin-top: 2px; }
         th { font-size: 8pt; color: #64748B; text-align: center; font-weight: 600; }
-        .note { margin-top: 20px; background: #EEF3FB; border-left: 4px solid #0B3D91; padding: 10px 14px; border-radius: 4px; break-inside: avoid; }
+        .note { margin-top: 20px; background: #F8FAFC; border: 1px solid #E5EAF1; border-left: 4px solid #5EC8E5; padding: 10px 14px; border-radius: 4px; break-inside: avoid; }
         .foot { margin-top: 18px; color: #64748B; font-size: 8.5pt; }
       </style></head><body>
-        <div class="cover"><div class="logo"><img src="${logo}" alt="LandCore"></div>
+        <div class="cover"><div class="logo">${mark}<span class="word">LandCore</span></div>
           <div class="tag">LandCore · Checklist</div><h1>${esc(r.title)}</h1><p class="sum">${esc(r.summary)}</p></div>
         <p class="intro">${esc(r.intro)}</p>
         ${r.sections.map((s, si) => `<h2>${esc(s.title)}</h2><table>${si === 0 ? `<tr><th></th><th></th><th>${L.done}</th></tr>` : ''}

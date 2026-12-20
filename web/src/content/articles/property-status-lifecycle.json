@@ -1,0 +1,458 @@
+{
+  "key": "property-status-lifecycle",
+  "published": "2026-09-09",
+  "topic": "real-estate-management",
+  "cover": "propertyStatus",
+  "modules": [
+    "inventory",
+    "sales",
+    "handover"
+  ],
+  "related": [
+    "sales-inventory-management",
+    "handover-planning",
+    "audit-trail-real-estate"
+  ],
+  "vi": {
+    "slug": "vong-doi-trang-thai-can-ho-bat-dong-san",
+    "title": "Vòng đời trạng thái căn: quản lý trạng thái sản phẩm đa chiều",
+    "description": "Vì sao một cột trạng thái không đủ cho sản phẩm bất động sản; cách tách trạng thái kinh doanh, thanh toán, xây dựng, bàn giao, pháp lý và ràng buộc liên chiều.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Hỏi một nhân viên kinh doanh căn B-08-12 đang ở trạng thái nào, câu trả lời thường là “đã ký hợp đồng”. Hỏi kế toán, câu trả lời là “đang chậm đợt 4”. Hỏi ban dự án, đó là “đã nghiệm thu, sẵn sàng bàn giao”. Hỏi pháp chế, đó là “đang làm hồ sơ cấp giấy chứng nhận”. Cả bốn đều đúng. Vấn đề là phần lớn bảng hàng và phần mềm chỉ có một cột trạng thái, buộc doanh nghiệp chọn một trong bốn câu trả lời và đánh mất ba câu còn lại."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này giải thích vì sao sản phẩm bất động sản cần mô hình trạng thái đa chiều, các chiều nên tách ra như thế nào, và cách kiểm soát để các chiều không mâu thuẫn nhau."
+      },
+      {
+        "type": "h2",
+        "text": "Vấn đề của một cột trạng thái duy nhất"
+      },
+      {
+        "type": "p",
+        "text": "Một cột trạng thái kiểu “trống, giữ chỗ, đặt cọc, đã bán, đã bàn giao, đã cấp sổ” trộn lẫn nhiều khía cạnh khác nhau vào một chuỗi tuyến tính. Khi căn được bàn giao, cột chuyển thành “đã bàn giao” và thông tin “đã ký hợp đồng” biến mất. Khi khách chậm thanh toán, không có chỗ nào để ghi nhận ngoài một ghi chú. Khi tòa nhà đã nghiệm thu nhưng khách chưa đủ điều kiện tài chính để nhận nhà, cột trạng thái không thể diễn tả cả hai cùng lúc."
+      },
+      {
+        "type": "p",
+        "text": "Hậu quả là doanh nghiệp tạo thêm cột phụ trong Excel, mỗi bộ phận một cột, và những cột này không ai đồng bộ. Báo cáo “số căn đã bán” lệch giữa các bộ phận chỉ vì mỗi người hiểu “đã bán” theo một nghĩa."
+      },
+      {
+        "type": "h2",
+        "text": "Tách trạng thái thành các chiều độc lập"
+      },
+      {
+        "type": "p",
+        "text": "Cách tiếp cận bền vững là tách trạng thái thành nhiều chiều, mỗi chiều trả lời một câu hỏi và có một bộ phận chịu trách nhiệm ghi."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "status-dimensions",
+          "kind": "matrix",
+          "title": "Các chiều trạng thái của một sản phẩm bất động sản",
+          "caption": "Mỗi chiều trả lời một câu hỏi riêng và chỉ một nghiệp vụ được ghi vào chiều đó; nhờ vậy các trạng thái không ghi đè lên nhau.",
+          "alt": "Bảng sáu chiều trạng thái: kinh doanh, thanh toán, xây dựng, bàn giao, pháp lý, sử dụng và bảo hành; mỗi chiều có câu hỏi trả lời và nguồn thay đổi.",
+          "corner": "Chiều",
+          "columns": [
+            "Trả lời câu hỏi",
+            "Thay đổi bởi"
+          ],
+          "rows": [
+            {
+              "label": "Kinh doanh",
+              "cells": [
+                "Căn còn bán được không?",
+                "Giữ chỗ, cọc, hợp đồng"
+              ]
+            },
+            {
+              "label": "Thanh toán",
+              "cells": [
+                "Khách nộp tiền đúng hạn?",
+                "Tính từ công nợ theo đợt"
+              ]
+            },
+            {
+              "label": "Xây dựng",
+              "cells": [
+                "Căn đã xây tới đâu?",
+                "Mốc tiến độ, nghiệm thu"
+              ]
+            },
+            {
+              "label": "Bàn giao",
+              "cells": [
+                "Căn đã giao chưa?",
+                "Kế hoạch, biên bản"
+              ]
+            },
+            {
+              "label": "Pháp lý",
+              "cells": [
+                "Hồ sơ cấp sổ tới đâu?",
+                "Hồ sơ giấy chứng nhận"
+              ]
+            },
+            {
+              "label": "Sử dụng, bảo hành",
+              "cells": [
+                "Căn đang được dùng ra sao?",
+                "Bàn giao, bảo hành"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Chiều kinh doanh"
+      },
+      {
+        "type": "p",
+        "text": "Đây là chiều quen thuộc nhất: chưa mở bán, sẵn sàng mở bán, đang mở bán, khóa quỹ căn, đang giữ chỗ, đang booking, đã đặt cọc, đã ký hợp đồng, đang thanh lý, đã hủy. Sau khi ký, chiều kinh doanh giữ nguyên “đã ký” kể cả khi căn đã bàn giao hay đã cấp sổ, vì các mốc đó thuộc chiều khác."
+      },
+      {
+        "type": "h3",
+        "text": "Chiều thanh toán"
+      },
+      {
+        "type": "p",
+        "text": "Chiều thanh toán không nên sửa tay. Nó nên được tính lại mỗi khi có phiếu thu được phân bổ, đợt thanh toán chuyển sang quá hạn hoặc có hoàn tiền. Nhờ vậy, “đang chậm thanh toán” luôn phản ánh đúng công nợ thực tế."
+      },
+      {
+        "type": "h3",
+        "text": "Chiều xây dựng và bàn giao"
+      },
+      {
+        "type": "p",
+        "text": "Chiều xây dựng thay đổi theo mốc tiến độ và nghiệm thu, thường áp hàng loạt theo phạm vi như một tòa hoặc một dãy. Chiều bàn giao phản ánh căn đã được đưa vào kế hoạch, đủ điều kiện, đã hẹn, đã bàn giao hay bàn giao có tồn tại."
+      },
+      {
+        "type": "h3",
+        "text": "Chiều pháp lý, sử dụng và bảo hành"
+      },
+      {
+        "type": "p",
+        "text": "Chiều pháp lý theo dõi hồ sơ giấy chứng nhận của từng căn. Chiều sử dụng cho biết căn chưa đưa vào sử dụng, đã bàn giao, đang sử dụng hay đang cho thuê. Chiều bảo hành cho biết căn chưa bắt đầu, đang trong hoặc đã hết thời hạn bảo hành. Các trạng thái như “đang có khiếu nại” hay “đang có lỗi chờ sửa” nên là bộ đếm tính từ bản ghi gốc, vì chúng có thể xảy ra đồng thời."
+      },
+      {
+        "type": "h2",
+        "text": "Ràng buộc giữa các chiều"
+      },
+      {
+        "type": "p",
+        "text": "Tách chiều không có nghĩa là các chiều độc lập hoàn toàn. Có những tổ hợp không được phép xảy ra, và hệ thống cần chặn chúng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Căn chưa ký hợp đồng thì không thể ở trạng thái đã bàn giao.",
+          "Căn đã hủy giao dịch thì không thể có trạng thái thanh toán đang chậm.",
+          "Căn chưa nghiệm thu kỹ thuật thì không được đưa vào trạng thái đủ điều kiện bàn giao.",
+          "Căn đang thanh lý hợp đồng thì không được hẹn bàn giao."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Những ràng buộc cốt lõi nên do hệ thống định nghĩa và không tắt được. Doanh nghiệp có thể bổ sung ràng buộc riêng ở mức cảnh báo hoặc chặn, tùy loại sản phẩm."
+      },
+      {
+        "type": "h2",
+        "text": "Mỗi lần đổi trạng thái phải trả lời được năm câu hỏi"
+      },
+      {
+        "type": "p",
+        "text": "Lịch sử trạng thái là bằng chứng khi có tranh chấp với khách hàng hoặc khi kiểm toán. Mỗi bản ghi lịch sử nên cho biết: chiều nào thay đổi, từ trạng thái nào sang trạng thái nào, thời điểm ghi và thời điểm nghiệp vụ, ai thực hiện hoặc nghiệp vụ nào kích hoạt, và chứng từ nguồn là gì. Lịch sử chỉ được ghi thêm, không sửa, không xóa."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "status-write-path",
+          "kind": "flow",
+          "title": "Một đường ghi duy nhất cho trạng thái căn",
+          "caption": "Mọi thay đổi trạng thái đi qua cùng một cửa: kiểm tra quyền sở hữu chiều, chuyển đổi hợp lệ, ràng buộc liên chiều, rồi mới ghi và lưu lịch sử.",
+          "alt": "Lưu đồ năm bước: nghiệp vụ yêu cầu đổi trạng thái, kiểm tra chiều thuộc nghiệp vụ nào, kiểm tra chuyển đổi hợp lệ, kiểm tra ràng buộc liên chiều, ghi trạng thái và lịch sử chỉ ghi thêm.",
+          "steps": [
+            {
+              "label": "Nghiệp vụ yêu cầu",
+              "detail": "Cọc được xác nhận, mốc nghiệm thu…"
+            },
+            {
+              "label": "Kiểm tra chủ sở hữu chiều",
+              "detail": "Chỉ nghiệp vụ được phép ghi chiều đó"
+            },
+            {
+              "label": "Kiểm tra chuyển đổi",
+              "detail": "Từ trạng thái hiện tại sang mới"
+            },
+            {
+              "label": "Kiểm tra liên chiều",
+              "detail": "Chặn tổ hợp không hợp lệ"
+            },
+            {
+              "label": "Ghi và lưu lịch sử",
+              "detail": "Lịch sử chỉ ghi thêm, phát sự kiện"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Cấu hình theo loại sản phẩm"
+      },
+      {
+        "type": "p",
+        "text": "Không phải loại sản phẩm nào cũng cần mọi trạng thái. Đất nền không có chiều xây dựng như căn hộ; doanh nghiệp không dùng bước booking có thể tắt trạng thái đó. Mã trạng thái chuẩn nên do hệ thống định nghĩa vì logic nghiệp vụ dựa vào mã, còn nhãn hiển thị, màu sắc và việc bật tắt từng trạng thái được cấu hình theo loại sản phẩm hoặc loại dự án."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore quản lý vòng đời trạng thái như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore theo dõi trạng thái sản phẩm trên bảy chiều: kinh doanh, thanh toán, xây dựng, bàn giao, pháp lý, sử dụng và bảo hành, kèm các bộ đếm lỗi, yêu cầu bảo hành và khiếu nại đang mở. Mọi thay đổi đi qua một đường ghi duy nhất ở cơ sở dữ liệu, kiểm tra ràng buộc liên chiều và ghi lịch sử chỉ ghi thêm, đồng thời phát sự kiện cho các phân hệ khác. Khóa và mở khóa quỹ căn yêu cầu lý do. Cập nhật thủ công các chiều được phép như tiến độ xây dựng có kiểm tra trước, lý do bắt buộc và xác thực lại. Trang chi tiết căn hiển thị lịch sử trạng thái để tra cứu khi cần."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Vì sao không dùng một cột trạng thái cho đơn giản?",
+        "a": "Vì các khía cạnh kinh doanh, thanh toán, bàn giao, pháp lý xảy ra đồng thời. Một cột buộc phải chọn một giá trị và làm mất thông tin, dẫn tới báo cáo lệch giữa các bộ phận."
+      },
+      {
+        "q": "Trạng thái thanh toán có nên cho sửa tay không?",
+        "a": "Không. Trạng thái thanh toán nên được tính từ công nợ theo đợt và phiếu thu đã phân bổ, để luôn khớp với số liệu tài chính."
+      },
+      {
+        "q": "Sau khi bàn giao, trạng thái kinh doanh của căn là gì?",
+        "a": "Vẫn là đã ký hợp đồng. Việc bàn giao được ghi ở chiều bàn giao và chiều sử dụng, nên không làm mất thông tin về hợp đồng."
+      }
+    ]
+  },
+  "en": {
+    "slug": "property-status-lifecycle-multi-dimensional",
+    "title": "Property Status Lifecycle: Multi-Dimensional Unit Status",
+    "description": "Why one status column fails for real estate units, how to separate sales, payment, construction, handover and legal status, and how to keep them consistent.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Ask a salesperson what state unit B-08-12 is in and you will hear \"contract signed\". Ask accounting and you will hear \"late on installment 4\". The project team says \"accepted, ready for handover\". Legal says \"certificate application in progress\". All four are right. The problem is that most inventory sheets and many software packages have one status column, forcing the business to pick one answer and lose the other three."
+      },
+      {
+        "type": "p",
+        "text": "This article explains why real estate units need a multi-dimensional status model, how to split the dimensions and how to keep them from contradicting one another."
+      },
+      {
+        "type": "h2",
+        "text": "The problem with a single status column"
+      },
+      {
+        "type": "p",
+        "text": "A column like \"available, held, deposited, sold, handed over, certificate issued\" squeezes several different aspects into one linear sequence. Once the unit is handed over, the column says \"handed over\" and the fact that a contract was signed disappears. When the buyer pays late, there is nowhere to record it except a note. When the building has been accepted but the buyer has not met the financial conditions for handover, the column cannot express both at once."
+      },
+      {
+        "type": "p",
+        "text": "The result is extra spreadsheet columns, one per department, which nobody keeps in sync. The \"units sold\" figure differs between departments simply because each defines \"sold\" differently."
+      },
+      {
+        "type": "h2",
+        "text": "Split status into independent dimensions"
+      },
+      {
+        "type": "p",
+        "text": "The durable approach is to split status into several dimensions, each answering one question and each written by one accountable process."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "status-dimensions",
+          "kind": "matrix",
+          "title": "Status dimensions of a real estate unit",
+          "caption": "Each dimension answers its own question and only one process may write to it, so statuses never overwrite one another.",
+          "alt": "Table of six status dimensions: sales, payment, construction, handover, legal, occupancy and warranty, each with the question it answers and what changes it.",
+          "corner": "Dimension",
+          "columns": [
+            "Answers the question",
+            "Changed by"
+          ],
+          "rows": [
+            {
+              "label": "Sales",
+              "cells": [
+                "Can the unit be sold?",
+                "Holds, deposits, contracts"
+              ]
+            },
+            {
+              "label": "Payment",
+              "cells": [
+                "Is the buyer paying on time?",
+                "Derived from installments"
+              ]
+            },
+            {
+              "label": "Construction",
+              "cells": [
+                "How far is it built?",
+                "Milestones, acceptance"
+              ]
+            },
+            {
+              "label": "Handover",
+              "cells": [
+                "Has it been handed over?",
+                "Plans, handover minutes"
+              ]
+            },
+            {
+              "label": "Legal",
+              "cells": [
+                "Where is the certificate?",
+                "Certificate dossier"
+              ]
+            },
+            {
+              "label": "Occupancy, warranty",
+              "cells": [
+                "How is it being used?",
+                "Handover, warranty"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Sales"
+      },
+      {
+        "type": "p",
+        "text": "The familiar one: not released, ready for sale, available, locked, on hold, booked, deposited, contract signed, liquidating, cancelled. After signing, the sales dimension stays \"signed\" even once the unit is handed over or certified, because those milestones live on other dimensions."
+      },
+      {
+        "type": "h3",
+        "text": "Payment"
+      },
+      {
+        "type": "p",
+        "text": "Payment status should never be edited by hand. It should be recalculated whenever a receipt is allocated, an installment becomes overdue or a refund is made, so \"late payer\" always reflects the real receivable."
+      },
+      {
+        "type": "h3",
+        "text": "Construction and handover"
+      },
+      {
+        "type": "p",
+        "text": "Construction status follows milestones and acceptance, usually applied in bulk to a tower or row. Handover status shows whether the unit is in a plan, eligible, scheduled, handed over, or handed over with outstanding defects."
+      },
+      {
+        "type": "h3",
+        "text": "Legal, occupancy and warranty"
+      },
+      {
+        "type": "p",
+        "text": "The legal dimension tracks each unit's certificate dossier. Occupancy says whether the unit is not yet in use, handed over, in use or leased. Warranty says whether the warranty period has not started, is running or has ended. Conditions such as \"open complaint\" or \"defects awaiting repair\" are best kept as counters derived from the source records, because they can coexist."
+      },
+      {
+        "type": "h2",
+        "text": "Constraints between dimensions"
+      },
+      {
+        "type": "p",
+        "text": "Separate dimensions are not completely independent. Some combinations must never happen, and the system should block them:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A unit without a signed contract cannot be handed over.",
+          "A cancelled unit cannot have a late-payment status.",
+          "A unit that has not passed technical acceptance cannot become eligible for handover.",
+          "A unit whose contract is being liquidated cannot be scheduled for handover."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Core constraints should be system-defined and impossible to switch off. The business can add its own, as warnings or blocks, per product type. Constraints also protect against well-meant shortcuts: a site engineer who wants to schedule a handover for a friendly buyer before payments are complete, or a salesperson who tries to re-release a unit while its cancellation is still being approved."
+      },
+      {
+        "type": "h2",
+        "text": "Every status change must answer five questions"
+      },
+      {
+        "type": "p",
+        "text": "Status history is evidence in a dispute with a buyer or during an audit. Each history record should state which dimension changed, from what to what, when it was recorded and when it took effect in business terms, who or which process triggered it, and the source document. History is append-only: no edits, no deletions."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "status-write-path",
+          "kind": "flow",
+          "title": "A single write path for unit status",
+          "caption": "Every status change goes through the same door: dimension ownership, valid transition and cross-dimension constraints are checked before the change and its history are written.",
+          "alt": "Five-step flow: a process requests a status change, the system checks which process owns the dimension, checks the transition, checks cross-dimension constraints, then writes the status and append-only history.",
+          "steps": [
+            {
+              "label": "Process requests change",
+              "detail": "Deposit confirmed, milestone accepted…"
+            },
+            {
+              "label": "Check dimension owner",
+              "detail": "Only the owning process may write"
+            },
+            {
+              "label": "Check transition",
+              "detail": "From current status to new status"
+            },
+            {
+              "label": "Check other dimensions",
+              "detail": "Block invalid combinations"
+            },
+            {
+              "label": "Write with history",
+              "detail": "Append-only history, publish event"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Configuration by product type"
+      },
+      {
+        "type": "p",
+        "text": "Not every product needs every status. A land plot has no construction dimension like an apartment; a developer that does not use bookings can switch that status off. Standard status codes should be system-defined because business logic depends on them, while display labels, colours and which statuses are enabled are configured per product or project type."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore manages the status lifecycle"
+      },
+      {
+        "type": "p",
+        "text": "LandCore tracks unit status on seven dimensions: sales, payment, construction, handover, legal, occupancy and warranty, plus counters for open defects, warranty requests and complaints. Every change goes through a single write path in the database that checks cross-dimension constraints, writes append-only history and publishes an event for other modules. Locking and unlocking units requires a reason. Manual updates to permitted dimensions such as construction progress include a pre-check, a mandatory reason and re-authentication. The unit detail page shows the full status history."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Why not keep one status column for simplicity?",
+        "a": "Because sales, payment, handover and legal aspects happen at the same time. One column forces a single value and loses information, which leads to reports that disagree between departments."
+      },
+      {
+        "q": "Should payment status be editable by hand?",
+        "a": "No. It should be derived from installment receivables and allocated receipts so it always matches the financial data."
+      },
+      {
+        "q": "What is a unit's sales status after handover?",
+        "a": "It stays \"contract signed\". Handover is recorded on the handover and occupancy dimensions, so the contract information is not lost."
+      }
+    ]
+  }
+}

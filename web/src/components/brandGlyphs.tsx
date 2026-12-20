@@ -2,11 +2,12 @@ import type { ReactNode } from 'react';
 
 /**
  * Two-tone outline icons drawn for the website in the same style as the LandCore brand-board module icons
- * (navy outline + orange accent, round caps, 48×48 grid). Used where the brand board has no icon:
+ * (navy outline + gold accent, round caps, 48×48 grid). Used where the brand board has no icon:
  * the Work, Assets, AI, Accounting, Approvals, Quality & Safety and Portals modules (BIM reuses the BIM agent glyph) and the 13 AI agents. The LandCore logo itself is never redrawn.
  */
-const N = '#0A1F5C';
-const O = '#F77A00';
+/** LandCore palette: Deep Navy outline + Refined Gold accent (gold-600 keeps ≥3:1 against white for graphics). */
+const N = '#0B1F3B';
+const O = '#A67F3D';
 
 export type GlyphName = 'work' | 'assets' | 'ai' | 'accounting' | 'approvals' | 'quality' | 'portals' | 'subcontracts' | 'documents'
   | 'intel' | 'profit' | 'field' | 'bim' | 'benchmark' | 'carbon' | 'tender' | 'contract' | 'material' | 'budget' | 'purchase' | 'supplier' | 'cash';

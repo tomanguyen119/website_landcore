@@ -1,0 +1,511 @@
+{
+  "key": "real-estate-erp-guide",
+  "published": "2026-09-01",
+  "topic": "real-estate-management",
+  "cover": "dashExecutive",
+  "modules": [
+    "projects",
+    "inventory",
+    "sales",
+    "contracts",
+    "finance",
+    "analytics"
+  ],
+  "related": [
+    "real-estate-erp-vs-spreadsheets",
+    "choosing-real-estate-software",
+    "erp-implementation-roadmap-real-estate"
+  ],
+  "vi": {
+    "slug": "erp-bat-dong-san-la-gi-huong-dan-toan-dien",
+    "title": "ERP bất động sản là gì? Hướng dẫn toàn diện cho chủ đầu tư",
+    "description": "ERP bất động sản kết nối dự án, bảng hàng, bán hàng, hợp đồng, thu tiền, bàn giao và kế toán trên một dữ liệu. Hướng dẫn phạm vi, lợi ích, lộ trình triển khai.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 7,
+    "body": [
+      {
+        "type": "p",
+        "text": "Một chủ đầu tư bất động sản tầm trung ở Việt Nam thường vận hành bằng hàng chục tệp Excel: bảng hàng do phòng kinh doanh giữ, lịch thanh toán do kế toán lập, danh sách khách do từng nhân viên quản lý, hồ sơ pháp lý nằm trong thư mục chung. Khi dự án nhỏ, cách làm này vẫn chạy. Khi mở bán nhiều phân khu cùng lúc, có thêm đại lý phân phối và hàng trăm hợp đồng thu tiền theo đợt, những tệp rời rạc bắt đầu mâu thuẫn nhau: một căn vừa được giữ chỗ ở sàn này đã được báo còn trống ở sàn khác, khoản thu đã về tài khoản nhưng hợp đồng vẫn báo quá hạn."
+      },
+      {
+        "type": "p",
+        "text": "ERP bất động sản ra đời để giải quyết đúng vấn đề đó. Bài viết này giải thích ERP bất động sản là gì, gồm những phân hệ nào, khác gì với phần mềm CRM hay phần mềm kế toán đơn lẻ, và doanh nghiệp nên chuẩn bị gì trước khi triển khai."
+      },
+      {
+        "type": "h2",
+        "text": "ERP bất động sản là gì?"
+      },
+      {
+        "type": "p",
+        "text": "ERP (Enterprise Resource Planning) là hệ thống quản trị nguồn lực doanh nghiệp dùng chung một cơ sở dữ liệu cho nhiều bộ phận. ERP bất động sản là ERP được thiết kế quanh vòng đời đặc thù của ngành: từ quỹ đất, dự án, sản phẩm, bảng giá, bán hàng, hợp đồng mua bán, thu tiền theo tiến độ, cho tới bàn giao, chăm sóc khách hàng và hạch toán. Điểm cốt lõi không nằm ở số lượng chức năng mà ở chỗ mỗi dữ liệu chỉ được nhập một lần và được các bộ phận khác dùng lại."
+      },
+      {
+        "type": "p",
+        "text": "Ví dụ, khi một căn hộ được đặt cọc, trạng thái căn trên bảng hàng thay đổi ngay, lịch thu tiền cọc được tạo, công nợ khách hàng xuất hiện ở phòng tài chính và số liệu doanh số cập nhật trên bảng điều hành. Không ai phải gửi email báo cho bộ phận khác hay sao chép số liệu sang tệp khác."
+      },
+      {
+        "type": "h2",
+        "text": "Các phân hệ cốt lõi của một ERP bất động sản"
+      },
+      {
+        "type": "p",
+        "text": "Phạm vi có thể khác nhau tùy mô hình kinh doanh, nhưng một chủ đầu tư nhà ở thương mại thường cần các nhóm chức năng sau:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "erp-modules",
+          "kind": "tree",
+          "title": "Các nhóm phân hệ của ERP bất động sản",
+          "caption": "ERP bất động sản bao trùm vòng đời từ quỹ đất đến vận hành; các nhóm dùng chung dữ liệu dự án, sản phẩm và khách hàng.",
+          "alt": "Sơ đồ cây ERP bất động sản gồm năm nhánh: phát triển dự án, kinh doanh, hợp đồng và tài chính, vận hành sau bán, quản trị và phân tích.",
+          "root": "ERP bất động sản",
+          "children": [
+            {
+              "label": "Phát triển dự án",
+              "children": [
+                "Quỹ đất, thửa đất",
+                "Dự án, phân khu",
+                "Pháp lý, cổng bán hàng",
+                "Ngân sách, mua sắm"
+              ]
+            },
+            {
+              "label": "Kinh doanh",
+              "children": [
+                "Bảng hàng, bảng giá",
+                "CRM, lead",
+                "Giữ chỗ, đặt cọc",
+                "Đại lý, hoa hồng"
+              ]
+            },
+            {
+              "label": "Hợp đồng và tài chính",
+              "children": [
+                "Hợp đồng mua bán",
+                "Thu tiền theo đợt",
+                "Quỹ, ngân hàng",
+                "Kế toán"
+              ]
+            },
+            {
+              "label": "Sau bán hàng",
+              "children": [
+                "Bàn giao",
+                "Chăm sóc khách hàng",
+                "Cổng khách hàng"
+              ]
+            },
+            {
+              "label": "Quản trị, phân tích",
+              "children": [
+                "Phân quyền, phê duyệt",
+                "Báo cáo, KPI",
+                "Trợ lý AI"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Phát triển dự án và quỹ đất"
+      },
+      {
+        "type": "p",
+        "text": "Gồm sổ thửa đất, tình trạng pháp lý từng thửa, phương án đầu tư, cấu trúc dự án theo giai đoạn, phân khu, tòa, và ngân sách theo mã chi phí. Đây là nền tảng để mọi số liệu bán hàng về sau gắn đúng vào dự án."
+      },
+      {
+        "type": "h3",
+        "text": "Kinh doanh và phân phối"
+      },
+      {
+        "type": "p",
+        "text": "Bảng hàng thời gian thực, bảng giá có phiên bản, chính sách bán hàng và khuyến mãi, quản lý lead và khách hàng, giữ chỗ, báo giá, đặt cọc, quản lý đại lý và hoa hồng."
+      },
+      {
+        "type": "h3",
+        "text": "Hợp đồng, thu tiền và kế toán"
+      },
+      {
+        "type": "p",
+        "text": "Mẫu hợp đồng, soạn hợp đồng từ giao dịch, lịch thanh toán theo đợt, phiếu thu, công nợ theo tuổi nợ, nhắc hạn, phạt chậm trả, hoàn tiền, công nợ phải trả, quỹ và ngân hàng, sổ cái."
+      },
+      {
+        "type": "h3",
+        "text": "Sau bán hàng và quản trị"
+      },
+      {
+        "type": "p",
+        "text": "Kế hoạch bàn giao, checklist kiểm tra, xử lý lỗi tồn tại, ticket chăm sóc khách hàng, cổng khách hàng, cùng với phân quyền, quy trình phê duyệt, nhật ký kiểm toán và báo cáo điều hành."
+      },
+      {
+        "type": "h2",
+        "text": "ERP khác gì CRM và phần mềm kế toán?"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều doanh nghiệp đã có một CRM để quản lý khách và một phần mềm kế toán để lập báo cáo tài chính. Vấn đề nằm ở khoảng trống giữa hai hệ thống: bảng hàng, giao dịch, hợp đồng và lịch thanh toán. Đây chính là phần nghiệp vụ đặc thù của bất động sản và cũng là nơi phát sinh nhiều sai sót nhất."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "CRM mạnh ở quản lý cơ hội bán hàng nhưng thường không biết căn nào còn trống, giá nào đang hiệu lực, khách đã nộp đến đợt nào.",
+          "Phần mềm kế toán ghi nhận đúng chứng từ nhưng không quản lý vòng đời giao dịch, không kiểm soát được việc giữ chỗ trùng hay chiết khấu vượt thẩm quyền.",
+          "ERP bất động sản nối liền hai đầu: giao dịch sinh ra từ CRM, hợp đồng sinh ra từ giao dịch, công nợ sinh ra từ hợp đồng, và kế toán nhận dữ liệu đã được kiểm soát."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Lợi ích thực tế cho chủ đầu tư"
+      },
+      {
+        "type": "p",
+        "text": "Lợi ích của ERP không nên được đo bằng những con số hứa hẹn chung chung. Doanh nghiệp nên đánh giá trên các câu hỏi vận hành cụ thể mà hệ thống giúp trả lời nhanh và tin cậy hơn:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Còn bao nhiêu căn trống theo phân khu, loại sản phẩm, và giá trị tồn kho theo bảng giá hiện hành là bao nhiêu?",
+          "Khoản nào sắp đến hạn trong 30 ngày tới, khoản nào đã quá hạn trên 90 ngày, thuộc dự án nào?",
+          "Căn nào đã đủ điều kiện bàn giao, căn nào còn vướng tài chính hoặc lỗi kỹ thuật?",
+          "Ai đã duyệt mức chiết khấu cho giao dịch này, theo phiên bản chính sách nào?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Một lợi ích ít được nhắc tới là kiểm soát nội bộ. Khi quy tắc như hạn mức giữ chỗ, trần thu tiền trước bàn giao hay thẩm quyền chiết khấu được cấu hình và kiểm tra bởi hệ thống, rủi ro phụ thuộc vào sự cẩn thận của từng cá nhân giảm đi đáng kể."
+      },
+      {
+        "type": "h2",
+        "text": "Pháp lý Việt Nam ảnh hưởng đến thiết kế hệ thống"
+      },
+      {
+        "type": "p",
+        "text": "Luật Kinh doanh bất động sản 2023 và Luật Đất đai 2024 đặt ra nhiều điều kiện mà hệ thống phải phản ánh được. Ví dụ, nhà ở hình thành trong tương lai chỉ được đưa vào kinh doanh khi đủ hồ sơ và điều kiện luật định; tiền đặt cọc và các lần thanh toán trước bàn giao có giới hạn theo tỷ lệ giá trị hợp đồng. Dữ liệu cá nhân của khách hàng phải được xử lý theo quy định bảo vệ dữ liệu cá nhân. Một ERP phù hợp với thị trường Việt Nam không tự mặc định các con số này mà cho phép doanh nghiệp khai báo quy tắc có căn cứ, có người duyệt và có ngày hiệu lực."
+      },
+      {
+        "type": "h2",
+        "text": "Lộ trình triển khai gợi ý"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "erp-roadmap",
+          "kind": "flow",
+          "title": "Lộ trình triển khai ERP bất động sản",
+          "caption": "Triển khai theo lát nghiệp vụ, bắt đầu từ dữ liệu dự án và bảng hàng, giúp có kết quả sớm và giảm rủi ro chuyển đổi.",
+          "alt": "Lưu đồ năm bước: chuẩn hóa dữ liệu dự án và sản phẩm, cấu hình quy tắc và phê duyệt, vận hành bán hàng và hợp đồng, thu tiền và kế toán, bàn giao và báo cáo.",
+          "steps": [
+            {
+              "label": "Dữ liệu dự án, sản phẩm",
+              "detail": "Cây phân khu, loại sản phẩm, bảng hàng"
+            },
+            {
+              "label": "Quy tắc và phê duyệt",
+              "detail": "Bảng giá, chính sách, phân quyền"
+            },
+            {
+              "label": "Bán hàng, hợp đồng",
+              "detail": "Giữ chỗ, cọc, ký hợp đồng"
+            },
+            {
+              "label": "Thu tiền, kế toán",
+              "detail": "Lịch đợt, phiếu thu, công nợ"
+            },
+            {
+              "label": "Bàn giao, báo cáo",
+              "detail": "Kế hoạch bàn giao, KPI"
+            }
+          ],
+          "highlight": 0
+        }
+      },
+      {
+        "type": "p",
+        "text": "Thay vì bật mọi phân hệ cùng lúc, nên triển khai theo lát: chuẩn hóa dữ liệu dự án và bảng hàng trước, sau đó đưa quy trình bán hàng và hợp đồng lên hệ thống, rồi đến thu tiền và kế toán. Mỗi lát cần một người chủ nghiệp vụ chịu trách nhiệm về dữ liệu và quy tắc. Việc chuyển dữ liệu từ Excel nên đi kèm bước đối soát số dư công nợ và trạng thái căn trước khi ngừng dùng tệp cũ."
+      },
+      {
+        "type": "quote",
+        "text": "ERP không thay thế quy chế nội bộ; nó buộc quy chế được viết rõ ràng đến mức máy có thể kiểm tra."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ chủ đầu tư như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore là nền tảng ERP AI-first cho chủ đầu tư, đại lý và sàn bất động sản. Hệ thống quản lý dự án theo giai đoạn và cây phân khu, bảng hàng với trạng thái căn đa chiều, cổng bán hàng theo hồ sơ pháp lý, bảng giá có phiên bản, chính sách bán hàng và khuyến mãi, CRM có mã hóa dữ liệu cá nhân, giữ chỗ, báo giá, đặt cọc, hợp đồng mua bán với ký hai người, thu tiền theo đợt với xác nhận phiếu thu bởi người thứ hai, nhắc hạn qua SMS và Zalo, bàn giao có checklist, chăm sóc khách hàng, đại lý và hoa hồng, mua sắm, ngân sách, quỹ và ngân hàng, sổ cái."
+      },
+      {
+        "type": "p",
+        "text": "Các quy tắc nhạy cảm như trần thu tiền, điều kiện tài chính để bàn giao hay cách phân bổ phiếu thu không có giá trị mặc định: doanh nghiệp khai báo, người thứ hai duyệt, hệ thống áp dụng theo ngày hiệu lực. Trợ lý AI của LandCore đọc dữ liệu theo đúng quyền của người hỏi để trả lời câu hỏi vận hành, không tự ghi dữ liệu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "ERP bất động sản phù hợp với doanh nghiệp quy mô nào?",
+        "a": "Phù hợp khi doanh nghiệp có từ một dự án mở bán theo nhiều đợt, có nhiều kênh phân phối hoặc nhiều hợp đồng thu tiền theo tiến độ. Quy mô nhỏ hơn vẫn có thể bắt đầu với các phân hệ bảng hàng, bán hàng và thu tiền."
+      },
+      {
+        "q": "Có cần bỏ phần mềm kế toán hiện tại khi dùng ERP không?",
+        "a": "Không nhất thiết. Nhiều doanh nghiệp giữ phần mềm kế toán để lập báo cáo tài chính và dùng ERP cho nghiệp vụ bán hàng, hợp đồng, thu tiền; điều quan trọng là thống nhất nguồn dữ liệu gốc cho từng loại chứng từ."
+      },
+      {
+        "q": "Triển khai ERP bất động sản mất bao lâu?",
+        "a": "Phụ thuộc số dự án, chất lượng dữ liệu hiện có và số phân hệ. Triển khai theo lát nghiệp vụ giúp đưa bảng hàng và bán hàng vào sử dụng trước, các phân hệ khác bổ sung dần."
+      },
+      {
+        "q": "ERP có tự áp dụng các giới hạn của Luật Kinh doanh bất động sản không?",
+        "a": "Hệ thống nên cho phép khai báo các giới hạn như trần đặt cọc, trần thu trước bàn giao kèm căn cứ và ngày hiệu lực để kiểm tra tự động. Việc xác định con số áp dụng cho từng dự án vẫn cần bộ phận pháp chế xác nhận."
+      }
+    ]
+  },
+  "en": {
+    "slug": "what-is-real-estate-erp-complete-guide",
+    "title": "What Is Real Estate ERP? A Complete Guide for Developers",
+    "description": "Real estate ERP connects projects, inventory, sales, contracts, collections, handover and accounting on one data set. Learn the scope, benefits, rollout path.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "A mid-sized property developer in Vietnam typically runs on dozens of spreadsheets: the sales team owns the inventory sheet, accounting maintains payment schedules, each salesperson keeps their own customer list, and legal documents sit in a shared folder. With one small project, this works. Once several subdivisions are on sale at the same time, agencies are distributing units and hundreds of contracts are being collected in installments, the files start to contradict each other: a unit held by one agency still shows as available to another, and a payment already in the bank still appears overdue on the contract."
+      },
+      {
+        "type": "p",
+        "text": "Real estate ERP exists to solve exactly that problem. This guide explains what real estate ERP is, which modules it covers, how it differs from a standalone CRM or accounting package, and what a developer should prepare before rolling it out."
+      },
+      {
+        "type": "h2",
+        "text": "What is real estate ERP?"
+      },
+      {
+        "type": "p",
+        "text": "ERP (Enterprise Resource Planning) is a system that lets many departments work on one shared database. Real estate ERP is built around the industry's own lifecycle: land bank, projects, units, price lists, sales, sale and purchase contracts, installment collections, handover, customer service and accounting. What matters is not the number of features but the principle that each piece of data is entered once and reused everywhere else."
+      },
+      {
+        "type": "p",
+        "text": "When a unit is deposited, for example, its status on the inventory grid changes immediately, a deposit schedule is created, the receivable appears for the finance team and the sales figures on the executive dashboard update. Nobody has to email another department or copy numbers into another file."
+      },
+      {
+        "type": "h2",
+        "text": "The core modules of a real estate ERP"
+      },
+      {
+        "type": "p",
+        "text": "Scope varies by business model, but a residential developer usually needs the following groups:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "erp-modules",
+          "kind": "tree",
+          "title": "Module groups of a real estate ERP",
+          "caption": "Real estate ERP spans the lifecycle from land bank to operations; every group shares the same project, unit and customer data.",
+          "alt": "Tree diagram of real estate ERP with five branches: project development, sales, contracts and finance, after-sales, and administration and analytics.",
+          "root": "Real estate ERP",
+          "children": [
+            {
+              "label": "Project development",
+              "children": [
+                "Land bank, parcels",
+                "Projects, subdivisions",
+                "Legal, sales gate",
+                "Budget, procurement"
+              ]
+            },
+            {
+              "label": "Sales",
+              "children": [
+                "Inventory, price lists",
+                "CRM, leads",
+                "Holds, deposits",
+                "Agencies, commission"
+              ]
+            },
+            {
+              "label": "Contracts and finance",
+              "children": [
+                "Sale contracts",
+                "Installment collection",
+                "Cash and bank",
+                "Accounting"
+              ]
+            },
+            {
+              "label": "After-sales",
+              "children": [
+                "Handover",
+                "Customer service",
+                "Customer portal"
+              ]
+            },
+            {
+              "label": "Admin and analytics",
+              "children": [
+                "Access, approvals",
+                "Reports, KPIs",
+                "AI assistant"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Project development and land"
+      },
+      {
+        "type": "p",
+        "text": "Parcel register, legal status of each parcel, investment cases, project structure by phase, subdivision and building, and budgets by cost code. This is the foundation that lets every later sales figure attach to the right project."
+      },
+      {
+        "type": "h3",
+        "text": "Sales and distribution"
+      },
+      {
+        "type": "p",
+        "text": "A live inventory grid, versioned price lists, sales policies and promotions, lead and customer management, holds, quotations, deposits, agencies and commissions."
+      },
+      {
+        "type": "h3",
+        "text": "Contracts, collections and accounting"
+      },
+      {
+        "type": "p",
+        "text": "Contract templates, contracts drafted from transactions, installment schedules, receipts, receivables aging, reminders, late-payment penalties, refunds, payables, cash and bank, and the general ledger."
+      },
+      {
+        "type": "h3",
+        "text": "After-sales and administration"
+      },
+      {
+        "type": "p",
+        "text": "Handover planning, inspection checklists, defect tracking, customer service tickets and a customer portal, plus access control, approval workflows, audit logs and executive reporting."
+      },
+      {
+        "type": "h2",
+        "text": "How is ERP different from CRM and accounting software?"
+      },
+      {
+        "type": "p",
+        "text": "Many developers already use a CRM for customers and an accounting package for financial statements. The problem is the gap between them: inventory, transactions, contracts and payment schedules. That is the industry-specific core of real estate, and also where most errors occur."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A CRM is good at managing opportunities, but usually does not know which unit is free, which price is in force or which installment the buyer has reached.",
+          "Accounting software records documents correctly, but does not manage the transaction lifecycle and cannot stop double holds or discounts beyond someone's authority.",
+          "Real estate ERP connects both ends: transactions come from CRM, contracts come from transactions, receivables come from contracts, and accounting receives data that has already been controlled."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Practical benefits for developers"
+      },
+      {
+        "type": "p",
+        "text": "The value of ERP should not be judged by generic promises. Judge it by the operating questions it lets you answer faster and with more confidence:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "How many units are still available by subdivision and product type, and what is the inventory worth at the current price list?",
+          "Which installments fall due in the next 30 days, which are more than 90 days overdue, and in which project?",
+          "Which units are ready for handover, and which are still blocked by payments or defects?",
+          "Who approved the discount on this transaction, and under which policy version?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "An often overlooked benefit is internal control. When rules such as hold limits, caps on pre-handover collections or discount authority are configured and enforced by the system, the business depends far less on each individual being careful."
+      },
+      {
+        "type": "h2",
+        "text": "Vietnamese regulations shape the system design"
+      },
+      {
+        "type": "p",
+        "text": "The 2023 Law on Real Estate Business and the 2024 Land Law set conditions the system has to reflect. Off-plan housing, for instance, may only be sold once the required documents and conditions are in place, and deposits and pre-handover payments are capped as a share of the contract value. Customer personal data must be processed under Vietnam's personal data protection rules. A system fit for Vietnam should not hard-code these figures; it should let the business declare each rule with its legal basis, an approver and an effective date."
+      },
+      {
+        "type": "h2",
+        "text": "A suggested rollout path"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "erp-roadmap",
+          "kind": "flow",
+          "title": "Real estate ERP rollout path",
+          "caption": "Rolling out by business slice, starting with project data and inventory, delivers early results and lowers migration risk.",
+          "alt": "Five-step flow: standardise project and unit data, configure rules and approvals, run sales and contracts, collections and accounting, handover and reporting.",
+          "steps": [
+            {
+              "label": "Project and unit data",
+              "detail": "Subdivision tree, unit types, inventory"
+            },
+            {
+              "label": "Rules and approvals",
+              "detail": "Price lists, policies, access rights"
+            },
+            {
+              "label": "Sales and contracts",
+              "detail": "Holds, deposits, signing"
+            },
+            {
+              "label": "Collections, accounting",
+              "detail": "Installments, receipts, receivables"
+            },
+            {
+              "label": "Handover, reporting",
+              "detail": "Handover plans, KPIs"
+            }
+          ],
+          "highlight": 0
+        }
+      },
+      {
+        "type": "p",
+        "text": "Rather than switching every module on at once, roll out in slices: clean up project and inventory data first, then move sales and contracts onto the system, then collections and accounting. Each slice needs a business owner accountable for its data and rules. Migrating from Excel should include reconciling receivable balances and unit statuses before the old files are retired."
+      },
+      {
+        "type": "quote",
+        "text": "ERP does not replace your internal policies; it forces them to be written clearly enough for a machine to check."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports developers"
+      },
+      {
+        "type": "p",
+        "text": "LandCore is an AI-first ERP for developers, agencies and brokerages. It manages projects by phase and subdivision tree, an inventory grid with multi-dimensional unit status, a sales gate driven by legal documents, versioned price lists, sales policies and promotions, a CRM with encrypted personal data, holds, quotations, deposits, sale contracts with two-person signing, installment collection with receipts confirmed by a second person, SMS and Zalo reminders, handover with checklists, customer service, agencies and commissions, procurement, budgets, cash and bank, and the general ledger."
+      },
+      {
+        "type": "p",
+        "text": "Sensitive rules such as collection caps, financial conditions for handover or receipt allocation order have no built-in defaults: the business declares them, a second person approves, and the system applies them by effective date. LandCore's AI assistant reads data within the asking user's permissions to answer operational questions; it never writes data on its own."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What size of business is real estate ERP suitable for?",
+        "a": "It pays off once you have at least one project sold in several launches, multiple distribution channels or many contracts collected in installments. Smaller teams can start with inventory, sales and collections."
+      },
+      {
+        "q": "Do we have to replace our accounting software?",
+        "a": "Not necessarily. Many developers keep their accounting package for statutory reporting and use ERP for sales, contracts and collections; what matters is agreeing on one source of truth for each document type."
+      },
+      {
+        "q": "How long does a real estate ERP rollout take?",
+        "a": "It depends on the number of projects, the quality of existing data and the modules in scope. Rolling out by slice puts inventory and sales into use first and adds the rest gradually."
+      },
+      {
+        "q": "Will the ERP apply the limits of the Law on Real Estate Business automatically?",
+        "a": "A good system lets you declare limits such as the deposit cap and the pre-handover collection cap, with legal basis and effective date, and then checks them automatically. Deciding which figures apply to each project still needs your legal team."
+      }
+    ]
+  }
+}

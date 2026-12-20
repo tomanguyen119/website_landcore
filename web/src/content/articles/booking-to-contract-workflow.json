@@ -1,0 +1,432 @@
+{
+  "key": "booking-to-contract-workflow",
+  "published": "2026-09-30",
+  "topic": "real-estate-management",
+  "cover": "transactions",
+  "modules": [
+    "sales",
+    "contracts",
+    "finance"
+  ],
+  "related": [
+    "deposit-process-control",
+    "sale-purchase-contract-management",
+    "approval-workflow-design"
+  ],
+  "vi": {
+    "slug": "quy-trinh-tu-giu-cho-den-ky-hop-dong",
+    "title": "Quy trình từ giữ chỗ đến ký hợp đồng mua bán bất động sản",
+    "description": "Toàn cảnh quy trình bán hàng bất động sản từ giữ chỗ, báo giá, đặt cọc, soạn hợp đồng, rà soát, phê duyệt đến ký hai người, cùng các điểm kiểm soát.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Một giao dịch bất động sản đi qua nhiều tay trước khi hợp đồng được ký: nhân viên kinh doanh giữ chỗ và báo giá, kế toán xác nhận tiền cọc, bộ phận hợp đồng soạn văn bản, pháp chế rà soát, ban giám đốc phê duyệt và người có thẩm quyền ký. Mỗi lần chuyển tay là một lần dữ liệu có thể bị nhập lại, bị hiểu sai hoặc bị chậm. Khách hàng không quan tâm nội bộ có bao nhiêu bước; họ chỉ thấy hợp đồng ra chậm, giá trên hợp đồng khác với báo giá hay tên đồng sở hữu bị sai."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này mô tả quy trình từ giữ chỗ đến ký hợp đồng mua bán như một chuỗi liền mạch, trong đó dữ liệu chỉ được nhập một lần và mỗi bước có điểm kiểm soát rõ ràng."
+      },
+      {
+        "type": "h2",
+        "text": "Toàn cảnh quy trình"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "booking-contract-flow",
+          "kind": "flow",
+          "title": "Từ giữ chỗ đến hợp đồng đã ký",
+          "caption": "Dữ liệu đi một chiều từ giữ chỗ tới hợp đồng; mỗi bước chỉ bổ sung thông tin mới chứ không nhập lại thông tin đã có.",
+          "alt": "Lưu đồ sáu bước: giữ chỗ, báo giá và chấp nhận, đặt cọc và xác nhận tiền, soạn hợp đồng từ giao dịch, rà soát và phê duyệt, ký và xác nhận ký.",
+          "steps": [
+            {
+              "label": "Giữ chỗ",
+              "detail": "Khóa căn có thời hạn"
+            },
+            {
+              "label": "Báo giá, chấp nhận",
+              "detail": "Giá, chính sách, lịch thanh toán"
+            },
+            {
+              "label": "Đặt cọc",
+              "detail": "Tiền cọc được xác nhận"
+            },
+            {
+              "label": "Soạn hợp đồng",
+              "detail": "Từ giao dịch và mẫu đã duyệt"
+            },
+            {
+              "label": "Rà soát, phê duyệt",
+              "detail": "Kiểm tra nhất quán, pháp lý"
+            },
+            {
+              "label": "Ký và xác nhận",
+              "detail": "Hai người, lịch theo hợp đồng"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Giai đoạn bán hàng: giữ chỗ, báo giá, đặt cọc"
+      },
+      {
+        "type": "p",
+        "text": "Giai đoạn đầu do phòng kinh doanh dẫn dắt, nhưng đã có sự tham gia của kế toán ở bước xác nhận tiền. Mục tiêu của giai đoạn này là chốt được ba thứ: căn, giá và tiền cọc thật."
+      },
+      {
+        "type": "h3",
+        "text": "Bước 1–2: Giữ chỗ và báo giá"
+      },
+      {
+        "type": "p",
+        "text": "Giữ chỗ khóa căn trong thời gian ngắn để khách cân nhắc. Trong thời gian đó, nhân viên lập báo giá dựa trên bảng giá đang hiệu lực, chính sách bán hàng và phương thức thanh toán khách chọn. Báo giá tính ra giá sau chiết khấu, thuế giá trị gia tăng, kinh phí bảo trì và lịch thanh toán dự kiến, đồng thời kiểm tra trần thu tiền theo quy tắc của dự án. Nếu chiết khấu vượt thẩm quyền, báo giá phải được duyệt trước khi gửi khách."
+      },
+      {
+        "type": "p",
+        "text": "Khi khách chấp nhận báo giá, mọi con số trên báo giá được chốt vào giao dịch. Đây là điểm mấu chốt: từ đây trở đi, không ai nhập lại giá. Thông tin bên mua cũng được hoàn thiện ở giai đoạn này, bao gồm người mua chính, đồng sở hữu với tỷ lệ sở hữu và người bảo lãnh nếu có."
+      },
+      {
+        "type": "h3",
+        "text": "Bước 3: Đặt cọc và xác nhận tiền"
+      },
+      {
+        "type": "p",
+        "text": "Đặt cọc chỉ được lập khi cổng bán hàng cho phép và số tiền theo quy tắc đã duyệt. Tiền cọc được ghi nhận bằng phiếu thu và được người thứ hai, không phải người bán, xác nhận sau khi đối chiếu sao kê. Khi cọc đủ, giao dịch chuyển sang trạng thái đã đặt cọc và có thể bắt đầu soạn hợp đồng. Thời gian từ khi đủ cọc đến khi ký hợp đồng nên được quy định trong thỏa thuận đặt cọc, và hệ thống nên giúp theo dõi các giao dịch đã cọc lâu mà chưa có hợp đồng, vì đây là nhóm dễ phát sinh tranh chấp nếu giá hoặc chính sách thay đổi trong thời gian chờ."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 4: Soạn hợp đồng từ giao dịch"
+      },
+      {
+        "type": "p",
+        "text": "Hợp đồng mua bán nên được tạo trực tiếp từ giao dịch đã cọc, dùng mẫu hợp đồng đã được duyệt cho dự án. Giá trị hợp đồng, lịch thanh toán, thông tin căn và bên mua được chép từ giao dịch thay vì gõ lại. Văn bản Word được trộn dữ liệu tự động, kể cả số tiền bằng chữ và bảng các đợt thanh toán."
+      },
+      {
+        "type": "p",
+        "text": "Trước khi trình duyệt, hệ thống nên chạy các kiểm tra nhất quán, ví dụ:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giá trị hợp đồng khớp với báo giá đã chấp nhận.",
+          "Tổng tỷ lệ các đợt thanh toán bằng 100% và không vượt trần lũy kế.",
+          "Tổng tỷ lệ sở hữu của bên mua bằng 100%, có đúng một người mua chính.",
+          "Căn vẫn thuộc giao dịch này và ở trạng thái đã đặt cọc.",
+          "Mẫu hợp đồng đang ở phiên bản đã duyệt và còn hiệu lực.",
+          "Người ký phía chủ đầu tư có thẩm quyền ký với giá trị hợp đồng này."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Bước 5: Rà soát pháp lý và phê duyệt"
+      },
+      {
+        "type": "p",
+        "text": "Pháp chế rà soát những điểm khác biệt so với mẫu, như điều khoản thỏa thuận riêng với khách. Sau đó hợp đồng đi qua quy trình phê duyệt theo giá trị và loại hợp đồng. Người soạn không được tự duyệt. Hợp đồng bị khóa sửa trong khi đang duyệt, để người duyệt sau thấy đúng nội dung người duyệt trước đã xem."
+      },
+      {
+        "type": "h2",
+        "text": "Bước 6: Ký và xác nhận ký"
+      },
+      {
+        "type": "p",
+        "text": "Ký hợp đồng thường diễn ra trực tiếp trên giấy. Trên hệ thống, việc ký được ghi nhận bởi một người kèm bản scan, và người thứ hai xác nhận bản ký đúng phiên bản đã duyệt, đủ chữ ký và dấu. Khi xác nhận, giao dịch và căn chuyển sang đã ký, lịch thanh toán theo hợp đồng thay thế lịch cọc và tiền cọc đã thu được chuyển sang đợt đầu theo thỏa thuận."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "handoffs",
+          "kind": "matrix",
+          "title": "Ai làm gì trong quy trình giữ chỗ đến ký",
+          "caption": "Ví dụ phân vai tham khảo; nguyên tắc là người tạo và người xác nhận ở các bước có tiền hoặc cam kết pháp lý luôn là hai người khác nhau.",
+          "alt": "Bảng phân vai ví dụ cho các bước báo giá, xác nhận cọc, soạn hợp đồng, phê duyệt, xác nhận ký với người thực hiện và người kiểm soát.",
+          "corner": "Bước",
+          "columns": [
+            "Người thực hiện",
+            "Người kiểm soát"
+          ],
+          "rows": [
+            {
+              "label": "Báo giá vượt chính sách",
+              "cells": [
+                "Nhân viên kinh doanh",
+                "Người có thẩm quyền"
+              ]
+            },
+            {
+              "label": "Phiếu thu tiền cọc",
+              "cells": [
+                "Kế toán thu",
+                "Người thứ hai xác nhận"
+              ]
+            },
+            {
+              "label": "Soạn hợp đồng",
+              "cells": [
+                "Bộ phận hợp đồng",
+                "Pháp chế rà soát"
+              ]
+            },
+            {
+              "label": "Phê duyệt hợp đồng",
+              "cells": [
+                "Người trình",
+                "Người duyệt theo quy trình"
+              ]
+            },
+            {
+              "label": "Ghi nhận ký",
+              "cells": [
+                "Bộ phận hợp đồng",
+                "Người thứ hai xác nhận"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Những nút thắt thường gặp"
+      },
+      {
+        "type": "p",
+        "text": "Ở nhiều doanh nghiệp, hợp đồng chậm không phải do một bước nào quá lâu mà do thời gian chờ giữa các bước. Hồ sơ nằm trong hộp thư của người duyệt đi công tác, bản soạn bị trả lại vì sai tên đồng sở hữu, kế toán chưa xác nhận cọc vì chưa nhận được sao kê. Đo thời gian ở từng bước giúp tìm đúng nút thắt: nếu phần lớn thời gian nằm ở chờ duyệt, cần xem lại quy trình phê duyệt và cơ chế ủy quyền; nếu nằm ở soạn thảo, cần chuẩn hóa mẫu và dữ liệu đầu vào."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ quy trình này như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore nối liền các bước trên một giao dịch: giữ chỗ tuần tự hóa tranh chấp căn, báo giá tính theo bảng giá, chính sách, VAT, lịch thanh toán và trần thu tiền, chiết khấu vượt thẩm quyền đi qua quy trình duyệt. Đặt cọc trong quy tắc đã duyệt, phiếu thu do người thứ hai xác nhận. Hợp đồng được soạn từ giao dịch đã cọc với giá trị chép từ báo giá, chạy 10 kiểm tra nhất quán, rà soát pháp lý, duyệt qua quy trình phê duyệt hợp đồng; ký tay do một người ghi nhận và người thứ hai xác nhận, khi đó lịch thanh toán theo hợp đồng thay lịch cọc. Bên mua, đồng sở hữu, người bảo lãnh có thể sửa trước hợp đồng với lịch sử đầy đủ."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên cho phép sửa giá khi soạn hợp đồng?",
+        "a": "Không. Giá nên được chốt khi khách chấp nhận báo giá và chép sang hợp đồng. Thay đổi giá sau đó phải đi qua quy trình đổi phương thức hoặc phụ lục có duyệt."
+      },
+      {
+        "q": "Ai xác nhận hợp đồng đã ký?",
+        "a": "Một người khác người ghi nhận việc ký, kiểm tra bản ký đúng phiên bản đã duyệt và đủ chữ ký, dấu, trước khi giao dịch chuyển sang trạng thái đã ký."
+      },
+      {
+        "q": "Làm sao rút ngắn thời gian từ cọc đến ký?",
+        "a": "Đo thời gian từng bước để tìm nút thắt, chuẩn hóa mẫu hợp đồng, kiểm tra nhất quán tự động trước khi trình và thiết lập ủy quyền duyệt khi người duyệt vắng mặt."
+      }
+    ]
+  },
+  "en": {
+    "slug": "booking-to-contract-workflow-real-estate",
+    "title": "The Real Estate Workflow from Hold to Signed Contract",
+    "description": "The full real estate sales workflow from hold, quotation and deposit to contract drafting, review, approval and two-person signing, with its control points.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "A real estate deal passes through many hands before the contract is signed: the salesperson holds and quotes, accounting confirms the deposit, the contracts team drafts, legal reviews, management approves and an authorised signatory signs. Each handoff is a chance for data to be retyped, misread or delayed. Buyers do not care how many internal steps there are; they only see a contract that arrives late, a price that differs from the quotation or a co-owner's name spelled wrong."
+      },
+      {
+        "type": "p",
+        "text": "This article describes the path from hold to signed contract as one continuous chain in which data is entered once and each step has a clear control point."
+      },
+      {
+        "type": "h2",
+        "text": "The workflow at a glance"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "booking-contract-flow",
+          "kind": "flow",
+          "title": "From hold to signed contract",
+          "caption": "Data flows one way from hold to contract; each step adds new information rather than re-entering what already exists.",
+          "alt": "Six-step flow: hold, quotation and acceptance, deposit and confirmation, contract drafted from the transaction, review and approval, signing and confirmation.",
+          "steps": [
+            {
+              "label": "Hold",
+              "detail": "Unit locked for a period"
+            },
+            {
+              "label": "Quote, accept",
+              "detail": "Price, policy, schedule"
+            },
+            {
+              "label": "Deposit",
+              "detail": "Deposit money confirmed"
+            },
+            {
+              "label": "Draft contract",
+              "detail": "From the deal and approved template"
+            },
+            {
+              "label": "Review, approve",
+              "detail": "Consistency and legal checks"
+            },
+            {
+              "label": "Sign, confirm",
+              "detail": "Two people, contract schedule"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h2",
+        "text": "The sales stage: hold, quotation, deposit"
+      },
+      {
+        "type": "p",
+        "text": "The first stage is led by sales, with accounting joining to confirm money. Its goal is to fix three things: the unit, the price and a real deposit."
+      },
+      {
+        "type": "h3",
+        "text": "Steps 1–2: Hold and quotation"
+      },
+      {
+        "type": "p",
+        "text": "A hold locks the unit briefly while the buyer decides. Meanwhile the salesperson prepares a quotation from the price list in force, sales policies and the chosen payment method. The quotation calculates the discounted price, VAT, maintenance fund and expected schedule, and checks collection caps under the project's rules. If the discount exceeds the salesperson's authority, the quotation must be approved before it goes to the buyer."
+      },
+      {
+        "type": "p",
+        "text": "When the buyer accepts, every figure on the quotation is fixed on the transaction. This is the crucial point: from here on, nobody retypes the price. Buyer details are completed at this stage too, including the main buyer, co-owners with ownership shares and any guarantor."
+      },
+      {
+        "type": "h3",
+        "text": "Step 3: Deposit and confirmation"
+      },
+      {
+        "type": "p",
+        "text": "A deposit can only be created when the sales gate allows it and the amount follows the approved rule. The money is recorded on a receipt and confirmed by a second person, not the seller, after checking the bank statement. Once the deposit is fully paid, the transaction becomes deposited and contract drafting can start."
+      },
+      {
+        "type": "h2",
+        "text": "Step 4: Draft the contract from the transaction"
+      },
+      {
+        "type": "p",
+        "text": "The sale and purchase contract should be generated directly from the deposited transaction, using the contract template approved for the project. Contract value, schedule, unit and buyer details are copied from the transaction, not retyped. The Word document is merged automatically, including amounts in words and the installment table."
+      },
+      {
+        "type": "p",
+        "text": "Before submission, the system should run consistency checks such as:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Contract value matches the accepted quotation.",
+          "Installment percentages total 100% and stay within cumulative caps.",
+          "Ownership shares total 100% with exactly one main buyer.",
+          "The unit still belongs to this transaction and is deposited.",
+          "The template is an approved, current version.",
+          "The developer's signatory has authority for this contract value."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Step 5: Legal review and approval"
+      },
+      {
+        "type": "p",
+        "text": "Legal reviews any departures from the template, such as special terms agreed with the buyer. The contract then goes through approval by value and contract type. The drafter cannot approve. The contract is locked while under approval, so later approvers see exactly what earlier approvers saw."
+      },
+      {
+        "type": "h2",
+        "text": "Step 6: Signing and confirmation"
+      },
+      {
+        "type": "p",
+        "text": "Signing usually happens on paper. In the system, one person records the signing with a scan, and a second person confirms the signed copy is the approved version with all signatures and seals. On confirmation, the transaction and unit become signed, the contract schedule replaces the deposit schedule and the deposit collected moves to the first installment as agreed."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "handoffs",
+          "kind": "matrix",
+          "title": "Who does what from hold to signing",
+          "caption": "Reference role split; the principle is that wherever money or legal commitment is involved, the creator and the confirmer are different people.",
+          "alt": "Example role table for off-policy quotation, deposit receipt, contract drafting, approval and signing confirmation, showing who acts and who controls.",
+          "corner": "Step",
+          "columns": [
+            "Performed by",
+            "Controlled by"
+          ],
+          "rows": [
+            {
+              "label": "Off-policy quotation",
+              "cells": [
+                "Salesperson",
+                "Authorised approver"
+              ]
+            },
+            {
+              "label": "Deposit receipt",
+              "cells": [
+                "Cashier",
+                "Second-person confirmer"
+              ]
+            },
+            {
+              "label": "Contract drafting",
+              "cells": [
+                "Contracts team",
+                "Legal review"
+              ]
+            },
+            {
+              "label": "Contract approval",
+              "cells": [
+                "Submitter",
+                "Workflow approvers"
+              ]
+            },
+            {
+              "label": "Signing record",
+              "cells": [
+                "Contracts team",
+                "Second-person confirmer"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Common bottlenecks"
+      },
+      {
+        "type": "p",
+        "text": "In many companies contracts are slow not because one step takes too long but because of waiting between steps. The file sits in the inbox of an approver who is travelling, the draft is returned because a co-owner's name is wrong, accounting has not confirmed the deposit because the statement has not arrived. Measuring time per step finds the real bottleneck: if most of it is waiting for approval, revisit the approval workflow and delegation; if it is drafting, standardise templates and input data."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports this workflow"
+      },
+      {
+        "type": "p",
+        "text": "LandCore connects every step on one transaction: holds serialise contention for units, quotations calculate from the price list, policies, VAT, schedule and collection caps, and discounts beyond authority go through approval. Deposits follow the approved rule, and receipts are confirmed by a second person. Contracts are drafted from deposited transactions with the value copied from the quotation, pass 10 consistency checks and legal review, and are approved through the contract workflow; paper signing is recorded by one person and confirmed by another, at which point the contract schedule replaces the deposit schedule. Buyers, co-owners and guarantors can be edited before the contract with full history."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should prices be editable during contract drafting?",
+        "a": "No. The price is fixed when the buyer accepts the quotation and copied into the contract. Later changes must go through an approved payment-method change or addendum."
+      },
+      {
+        "q": "Who confirms that a contract has been signed?",
+        "a": "Someone other than the person who recorded the signing, who checks the signed copy is the approved version with all signatures and seals before the deal becomes signed."
+      },
+      {
+        "q": "How can we shorten the time from deposit to signing?",
+        "a": "Measure each step to find the bottleneck, standardise templates, run automatic consistency checks before submission and set up delegation when approvers are away."
+      }
+    ]
+  }
+}

@@ -1,0 +1,395 @@
+{
+ "key": "guide-launching-a-project-for-sale",
+ "published": "2026-09-09",
+ "topic": "guides",
+ "cover": "salesGate",
+ "modules": [
+  "legal",
+  "inventory",
+  "pricing",
+  "sales"
+ ],
+ "related": [
+  "sales-gate-legal-readiness",
+  "price-list-versioning",
+  "unit-hold-reservation"
+ ],
+ "vi": {
+  "slug": "huong-dan-chuan-bi-mo-ban-du-an",
+  "title": "Hướng dẫn chuẩn bị mở bán dự án bất động sản từng bước",
+  "description": "Chuẩn bị mở bán dự án bất động sản: kiểm tra pháp lý, chốt bảng hàng, duyệt bảng giá, phân giỏ đại lý, diễn tập giữ chỗ – đặt cọc và báo cáo ngày mở bán.",
+  "category": "Hướng dẫn thực hành",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Ngày mở bán là thời điểm áp lực nhất của một dự án bất động sản. Hàng trăm khách hàng, hàng chục đại lý và đội kinh doanh cùng thao tác trên một quỹ căn giới hạn trong vài giờ. Mọi thiếu sót trong khâu chuẩn bị – một căn chưa khóa, một bảng giá chưa duyệt, một đại lý không rõ giỏ hàng – đều lộ ra cùng lúc."
+   },
+   {
+    "type": "p",
+    "text": "Hướng dẫn này chia việc chuẩn bị mở bán thành sáu bước, mỗi bước có người chịu trách nhiệm và đầu ra cụ thể. Thứ tự các bước quan trọng: không nên duyệt bảng giá khi bảng hàng chưa chốt, và không nên phân giỏ đại lý khi cổng mở bán chưa được duyệt."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "launch-steps",
+     "kind": "flow",
+     "title": "Sáu bước chuẩn bị mở bán dự án",
+     "caption": "Pháp lý đi trước, bảng hàng và bảng giá chốt trước khi phân giỏ; ngày mở bán chỉ là bước cuối của một chuỗi chuẩn bị.",
+     "alt": "Sơ đồ sáu bước chuẩn bị mở bán: kiểm tra pháp lý, chốt bảng hàng, duyệt bảng giá và chính sách, phân giỏ đại lý, diễn tập quy trình giữ chỗ đặt cọc, vận hành và báo cáo ngày mở bán.",
+     "highlight": 0,
+     "steps": [
+      {
+       "label": "Kiểm tra pháp lý",
+       "detail": "Danh mục hồ sơ, xác minh, duyệt mở cổng"
+      },
+      {
+       "label": "Chốt bảng hàng",
+       "detail": "Mã căn, thuộc tính, căn khóa"
+      },
+      {
+       "label": "Duyệt bảng giá",
+       "detail": "Phiên bản, VAT, phí bảo trì, chính sách"
+      },
+      {
+       "label": "Phân giỏ đại lý",
+       "detail": "Hợp đồng phân phối, giỏ hàng"
+      },
+      {
+       "label": "Diễn tập quy trình",
+       "detail": "Giữ chỗ, đặt cọc, phiếu thu"
+      },
+      {
+       "label": "Ngày mở bán",
+       "detail": "Đối soát, báo cáo cuối ngày"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Bước 1: Kiểm tra pháp lý và quyết định mở cổng bán hàng"
+   },
+   {
+    "type": "p",
+    "text": "Người chịu trách nhiệm: pháp chế, phối hợp với giám đốc dự án. Đầu ra: quyết định mở cổng bán hàng được phê duyệt cho phạm vi cụ thể."
+   },
+   {
+    "type": "p",
+    "text": "Theo Luật Kinh doanh bất động sản 2023, nhà ở hình thành trong tương lai chỉ được đưa vào kinh doanh khi đáp ứng các điều kiện luật định, trong đó có văn bản của cơ quan quản lý nhà ở cấp tỉnh xác nhận nhà ở đủ điều kiện được bán, cho thuê mua, và chủ đầu tư phải có bảo lãnh của ngân hàng cho nghĩa vụ tài chính với người mua. Luật cũng giới hạn tiền đặt cọc không quá 5% giá bán khi nhà ở đã đủ điều kiện đưa vào kinh doanh."
+   },
+   {
+    "type": "p",
+    "text": "Trong thực tế, nên lập một danh mục hồ sơ bắt buộc cho từng đợt mở bán và giao người phụ trách từng hồ sơ:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mỗi giấy tờ được người thứ hai đối chiếu với bản gốc, ghi số, ngày cấp, cơ quan cấp và thời hạn nếu có.",
+     "Phạm vi mở bán (giai đoạn, phân khu, tòa) được ghi rõ trong quyết định.",
+     "Mẫu thỏa thuận đặt cọc và hợp đồng mua bán đã được pháp chế duyệt.",
+     "Thông tin dự án cần công khai theo quy định đã được chuẩn bị."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Bước 2: Chốt bảng hàng"
+   },
+   {
+    "type": "p",
+    "text": "Người chịu trách nhiệm: phòng kinh doanh, phối hợp với dự án. Đầu ra: bảng hàng chính thức của đợt mở bán."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mỗi căn có mã duy nhất và đầy đủ thuộc tính: diện tích, tầng hoặc lô, hướng, loại sản phẩm.",
+     "Căn chưa đủ điều kiện hoặc giữ lại cho chủ đầu tư được khóa, ghi lý do.",
+     "Trạng thái căn chỉ thay đổi qua một quy trình, có lịch sử."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Bước 3: Duyệt bảng giá và chính sách bán hàng"
+   },
+   {
+    "type": "p",
+    "text": "Người chịu trách nhiệm: giám đốc kinh doanh, tài chính. Đầu ra: bảng giá có phiên bản, ngày hiệu lực, đã duyệt."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Cách tính VAT, phí bảo trì và quy tắc làm tròn được kế toán xác nhận.",
+     "Chính sách chiết khấu, khuyến mãi có điều kiện áp dụng, trần cộng dồn và ngân sách giới hạn.",
+     "Phương thức thanh toán có lịch thu tiền nằm trong giới hạn luật cho phép.",
+     "Thử tính báo giá cho vài căn đại diện và đối chiếu với bảng tính của tài chính."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Bước 4: Phân giỏ hàng cho đại lý"
+   },
+   {
+    "type": "p",
+    "text": "Người chịu trách nhiệm: phòng phát triển kênh. Đầu ra: hợp đồng phân phối đã duyệt và giỏ hàng của từng đại lý."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Không có căn nằm trong hai giỏ cùng lúc.",
+     "Chính sách hoa hồng có phiên bản, thời điểm ghi nhận và điều kiện thu hồi khi hủy.",
+     "Quy tắc xử lý khách trùng giữa các đại lý được công bố trước."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Bước 5: Diễn tập quy trình giữ chỗ, đặt cọc, thu tiền"
+   },
+   {
+    "type": "p",
+    "text": "Người chịu trách nhiệm: trưởng phòng kinh doanh, kế toán thu. Đầu ra: biên bản diễn tập và danh sách lỗi đã xử lý."
+   },
+   {
+    "type": "p",
+    "text": "Chạy thử toàn bộ chuỗi trên một vài căn: giữ chỗ, hết hạn giữ chỗ, đặt cọc, lập phiếu thu, xác nhận phiếu thu bởi người thứ hai, hủy cọc và đổi căn. Diễn tập giúp phát hiện quyền người dùng thiếu, mẫu chứng từ sai và các điểm nghẽn phê duyệt trước khi khách thật xuất hiện."
+   },
+   {
+    "type": "p",
+    "text": "Nên mời cả đại diện một vài đại lý tham gia diễn tập. Họ là người thao tác nhiều nhất trong ngày mở bán và thường phát hiện những điểm khó hiểu mà nội bộ đã quen mắt: nút giữ chỗ nằm ở đâu, thời hạn giữ chỗ hiển thị thế nào, cần nộp chứng từ gì để chuyển sang đặt cọc. Mỗi lỗi phát hiện được ghi vào danh sách, có người xử lý và hạn hoàn thành trước ngày mở bán."
+   },
+   {
+    "type": "h2",
+    "text": "Bước 6: Vận hành và báo cáo ngày mở bán"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Một đầu mối trực xử lý tranh chấp căn và khách.",
+     "Báo cáo giữ chỗ, đặt cọc, hủy theo giờ hoặc cuối ngày.",
+     "Tiền cọc đối chiếu với sao kê ngân hàng trong ngày.",
+     "Họp rút kinh nghiệm trong vòng một tuần."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ mở bán như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Danh mục hồ sơ mở bán lấy từ quy tắc đã duyệt; văn bản pháp lý được người thứ hai xác minh; quyết định mở hoặc đóng cổng chạy qua quy trình phê duyệt.",
+     "Bảng giá có phiên bản, tính VAT, phí bảo trì và làm tròn theo quy tắc, kích hoạt theo ngày hiệu lực; khuyến mãi có điều kiện, trần cộng dồn và ngân sách.",
+     "Giữ chỗ có thời hạn; phiếu thu cọc do một người ghi, người thứ hai không phải người bán xác nhận.",
+     "Đại lý xem giỏ hàng được phân trên cổng đại lý; dashboard bán hàng cập nhật trong ngày."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Bạn có thể tải checklist mở bán dự án dạng PDF ở mục Tài liệu tải về để dùng trong buổi họp chuẩn bị."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Nên bắt đầu chuẩn bị mở bán trước bao lâu?",
+    "a": "Tùy quy mô dự án, nhưng các bước pháp lý và bảng giá thường cần vài tuần. Diễn tập quy trình nên làm ít nhất một tuần trước ngày mở bán để kịp xử lý lỗi."
+   },
+   {
+    "q": "Có được thu tiền giữ chỗ trước khi dự án đủ điều kiện kinh doanh không?",
+    "a": "Đây là vấn đề pháp lý cần pháp chế của doanh nghiệp xác nhận theo quy định hiện hành. Luật Kinh doanh bất động sản 2023 chỉ cho phép thu đặt cọc khi nhà ở đã đủ điều kiện đưa vào kinh doanh và giới hạn ở mức không quá 5% giá bán."
+   },
+   {
+    "q": "Làm sao tránh bán trùng căn trong ngày mở bán?",
+    "a": "Chỉ cho phép đổi trạng thái căn qua một quy trình có kiểm soát đồng thời, phân giỏ không chồng lấn giữa các đại lý và đối soát bảng hàng cuối ngày."
+   }
+  ]
+ },
+ "en": {
+  "slug": "guide-launching-a-project-for-sale",
+  "title": "Guide: preparing a real estate project launch step by step",
+  "description": "Preparing a real estate sales launch: legal checks, inventory sign-off, price approval, agency allocation, hold and deposit rehearsal and launch-day reports.",
+  "category": "Guides",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Launch day is the most stressful moment in a real estate project. Hundreds of customers, dozens of agencies and the sales team all work on a limited pool of units within a few hours. Every gap in preparation – an unlocked unit, an unapproved price list, an agency unsure of its allocation – shows up at once."
+   },
+   {
+    "type": "p",
+    "text": "This guide splits launch preparation into six steps, each with an owner and a concrete output. The order matters: do not approve prices before the inventory is final, and do not allocate units to agencies before the sales gate is approved."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "launch-steps",
+     "kind": "flow",
+     "title": "Six steps to prepare a sales launch",
+     "caption": "Legal comes first; inventory and prices are final before allocation; launch day is only the last step in a chain of preparation.",
+     "alt": "Six-step flow for launch preparation: legal check, inventory sign-off, price list and policy approval, agency allocation, rehearsal of hold and deposit, launch-day operations and reporting.",
+     "highlight": 0,
+     "steps": [
+      {
+       "label": "Legal check",
+       "detail": "Document list, verification, gate approval"
+      },
+      {
+       "label": "Inventory sign-off",
+       "detail": "Unit codes, attributes, locks"
+      },
+      {
+       "label": "Price list approval",
+       "detail": "Version, VAT, maintenance fee, policies"
+      },
+      {
+       "label": "Agency allocation",
+       "detail": "Distribution contracts, allocations"
+      },
+      {
+       "label": "Process rehearsal",
+       "detail": "Holds, deposits, receipts"
+      },
+      {
+       "label": "Launch day",
+       "detail": "Reconciliation, end-of-day report"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Step 1: Legal check and the decision to open the sales gate"
+   },
+   {
+    "type": "p",
+    "text": "Owner: legal, with the project director. Output: an approved decision to open sales for a defined scope."
+   },
+   {
+    "type": "p",
+    "text": "Under the 2023 Law on Real Estate Business, off-plan housing may only be sold once statutory conditions are met, including written confirmation from the provincial housing authority that the housing is eligible for sale or lease-purchase and a bank guarantee for the developer’s financial obligations to buyers. The law also caps deposits at 5% of the sale price once the housing is eligible for sale."
+   },
+   {
+    "type": "p",
+    "text": "In practice, build a required document list for each launch and assign an owner to each document:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "A second person checks each document against the original and records its number, date, issuing body and validity.",
+     "The launch scope (phase, subdivision, block) is stated in the decision.",
+     "Legal has approved the deposit agreement and sale and purchase contract templates.",
+     "Project information that must be publicly disclosed is ready."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Step 2: Sign off the inventory"
+   },
+   {
+    "type": "p",
+    "text": "Owner: sales, with the project team. Output: the official inventory for this launch."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Every unit has a unique code and full attributes: area, floor or lot, orientation, product type.",
+     "Units that are not ready or reserved by the developer are locked with a reason.",
+     "Unit status changes only through one process, with history."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Step 3: Approve the price list and sales policies"
+   },
+   {
+    "type": "p",
+    "text": "Owner: sales director and finance. Output: a versioned, dated, approved price list."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Accounting confirms VAT, maintenance fee and rounding rules.",
+     "Discounts and promotions have eligibility conditions, a stacking cap and a limited budget.",
+     "Payment methods have schedules within legal limits.",
+     "Quotes for a few representative units are checked against finance’s spreadsheet."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Step 4: Allocate inventory to agencies"
+   },
+   {
+    "type": "p",
+    "text": "Owner: channel development. Output: approved distribution contracts and each agency’s allocation."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "No unit sits in two allocations at once.",
+     "The commission policy is versioned, with recognition points and clawback on cancellation.",
+     "The rule for duplicate customers across agencies is published in advance."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Step 5: Rehearse holds, deposits and collection"
+   },
+   {
+    "type": "p",
+    "text": "Owner: sales manager and receivables accountant. Output: rehearsal minutes and a list of fixed issues."
+   },
+   {
+    "type": "p",
+    "text": "Run the full chain on a few units: hold, hold expiry, deposit, receipt, confirmation of the receipt by a second person, deposit cancellation and unit swap. A rehearsal surfaces missing permissions, wrong document templates and approval bottlenecks before real customers arrive."
+   },
+   {
+    "type": "p",
+    "text": "Invite a few agency representatives to the rehearsal. They will use the process most on launch day and often spot what the internal team no longer notices: where the hold button is, how hold expiry is shown, which documents are needed to move to a deposit. Log every issue with an owner and a deadline before launch day."
+   },
+   {
+    "type": "h2",
+    "text": "Step 6: Run and report launch day"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "One coordinator resolves disputes over units and customers.",
+     "Holds, deposits and cancellations are reported hourly or at day end.",
+     "Deposits are reconciled with bank statements the same day.",
+     "A retrospective takes place within a week."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports a launch"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The launch document list comes from an approved rule; legal documents are verified by a second person; opening or closing the sales gate runs through an approval workflow.",
+     "Price lists are versioned, compute VAT, maintenance fees and rounding by rule and activate on their effective date; promotions have conditions, stacking caps and budgets.",
+     "Holds expire; deposit receipts are recorded by one person and confirmed by a second person who is not the seller.",
+     "Agencies see their allocation in the agency portal; the sales dashboard updates during the day."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "You can download the sales launch checklist as a PDF from the Downloads page for your preparation meeting."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How far ahead should launch preparation start?",
+    "a": "It depends on project size, but legal and pricing steps usually take several weeks. Rehearse the process at least a week before launch so there is time to fix issues."
+   },
+   {
+    "q": "May we collect booking money before the project is eligible for sale?",
+    "a": "This is a legal question your legal team must confirm under current regulations. The 2023 Law on Real Estate Business only allows deposits once the housing is eligible for sale and caps them at 5% of the sale price."
+   },
+   {
+    "q": "How do we avoid double-selling on launch day?",
+    "a": "Allow unit status changes only through one process with concurrency control, keep agency allocations non-overlapping and reconcile inventory at day end."
+   }
+  ]
+ }
+}

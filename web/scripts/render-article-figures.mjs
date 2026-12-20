@@ -1,4 +1,4 @@
-// Renders every article figure (type "figure" blocks in src/content/articles/*.json) to WebP:
+// Renders every LandCore article figure (type "figure" blocks in src/content/articles/*.json) to WebP:
 //   public/images/articles/<key>-<id>-<locale>.webp (1760 px) and ...-880.webp (880 px),
 // and writes their sizes to src/content/article-figures.json (used for width/height on <img>, no layout shift).
 // Usage: npm run articles:figures [-- <article-key>]
@@ -23,7 +23,7 @@ const server = await createServer({ root, configFile: path.join(root, 'vite.conf
 await server.listen();
 const browser = await chromium.launch();
 const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
-const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'cb-fig-'));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'lc-fig-'));
 const problems = [];
 let count = 0;
 try {

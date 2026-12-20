@@ -1,0 +1,358 @@
+{
+ "key": "audit-trail-real-estate",
+ "published": "2026-10-03",
+ "topic": "real-estate-technology",
+ "cover": "auditLog",
+ "modules": [
+  "administration",
+  "documents",
+  "finance"
+ ],
+ "related": [
+  "role-based-access-real-estate",
+  "property-status-lifecycle",
+  "contract-document-archiving"
+ ],
+ "vi": {
+  "slug": "nhat-ky-kiem-toan-he-thong-bat-dong-san",
+  "title": "Nhật ký kiểm toán trong doanh nghiệp bất động sản: ghi gì, ai xem",
+  "description": "Nhật ký kiểm toán giúp doanh nghiệp bất động sản trả lời ai đã đổi trạng thái căn, sửa giá, xem dữ liệu khách hàng. Những gì cần ghi, cách lưu và ai được xem.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Một khách hàng khiếu nại rằng căn hộ họ đã giữ chỗ bị bán cho người khác. Nhân viên kinh doanh khẳng định đã giữ đúng hạn; trưởng nhóm nói hệ thống tự trả căn; đại lý kia nói căn hiển thị còn trống khi họ đặt cọc. Để giải quyết, doanh nghiệp chỉ cần một thứ: bản ghi chính xác về việc ai đã làm gì, lúc nào, với căn đó. Nếu không có, cuộc tranh luận sẽ dựa vào trí nhớ và thiện chí."
+   },
+   {
+    "type": "p",
+    "text": "Nhật ký kiểm toán (audit trail) là bộ nhớ chính thức của hệ thống. Trong ngành bất động sản – nơi mỗi thao tác có thể gắn với hàng tỷ đồng và nghĩa vụ pháp lý – đây không phải tính năng “có thì tốt” mà là điều kiện để kiểm soát nội bộ, giải quyết tranh chấp và đáp ứng yêu cầu bảo vệ dữ liệu cá nhân."
+   },
+   {
+    "type": "h2",
+    "text": "Ba loại dấu vết cần phân biệt"
+   },
+   {
+    "type": "p",
+    "text": "Không phải mọi dấu vết đều giống nhau. Có ba loại cần thiết kế riêng:"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "trail-types",
+     "kind": "compare",
+     "title": "Lịch sử nghiệp vụ và nhật ký kiểm toán",
+     "caption": "Lịch sử nghiệp vụ phục vụ người dùng hằng ngày; nhật ký kiểm toán phục vụ kiểm soát và điều tra, với quyền xem hạn chế.",
+     "alt": "So sánh hai cột: lịch sử nghiệp vụ như lịch sử trạng thái căn, lịch sử duyệt, hiển thị trên màn hình cho người dùng; nhật ký kiểm toán ghi ai xem dữ liệu nhạy cảm, đổi quyền, xuất dữ liệu, chỉ người có quyền kiểm toán xem.",
+     "left": {
+      "title": "Lịch sử nghiệp vụ",
+      "items": [
+       "Trạng thái căn qua từng bước",
+       "Ai trình, ai duyệt, ở bước nào",
+       "Phiên bản bảng giá, hợp đồng",
+       "Hiển thị ngay trên bản ghi"
+      ]
+     },
+     "right": {
+      "title": "Nhật ký kiểm toán",
+      "items": [
+       "Ai xem đầy đủ dữ liệu cá nhân, lý do",
+       "Ai đổi quyền, vai trò, quy tắc",
+       "Ai xuất dữ liệu, xuất file gì",
+       "Chỉ người có quyền kiểm toán xem"
+      ]
+     }
+    }
+   },
+   {
+    "type": "p",
+    "text": "Loại thứ ba là nhật ký kỹ thuật – lỗi hệ thống, thời gian phản hồi – phục vụ đội vận hành và không nên lẫn với hai loại trên."
+   },
+   {
+    "type": "h2",
+    "text": "Những sự kiện bắt buộc phải ghi"
+   },
+   {
+    "type": "h3",
+    "text": "Thay đổi trạng thái và giá trị"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Mọi thay đổi trạng thái căn: từ đâu sang đâu, ai, lúc nào, qua giao dịch nào, lý do khóa hoặc mở khóa.",
+     "Thay đổi giá: bảng giá phiên bản nào được kích hoạt, ai duyệt; chiết khấu nào được áp dụng trên báo giá.",
+     "Thay đổi tài chính: phiếu thu, xác nhận, đảo phân bổ; bút toán, ghi sổ, đảo bút toán."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Truy cập dữ liệu nhạy cảm"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Ai xem đầy đủ thông tin cá nhân của khách hàng (số giấy tờ, số điện thoại), với lý do gì.",
+     "Ai tải xuống tài liệu mật, tạo link chia sẻ ra ngoài, ai truy cập link đó."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Quản trị hệ thống"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tạo, khóa người dùng; gán, thu hồi vai trò; sửa quyền của vai trò.",
+     "Sửa quy tắc nghiệp vụ, công thức, quy trình phê duyệt.",
+     "Xuất dữ liệu ra file: ai xuất, bộ dữ liệu nào, khi nào."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Bốn nguyên tắc thiết kế nhật ký"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Chỉ ghi thêm: không ai, kể cả quản trị viên, sửa hay xóa được bản ghi nhật ký qua giao diện ứng dụng.",
+     "Ghi trước và sau: với thao tác sửa, lưu giá trị cũ và giá trị mới để biết chính xác điều gì đã thay đổi.",
+     "Che dữ liệu cá nhân: bản thân nhật ký không nên trở thành nơi lộ thông tin khách hàng; hiển thị dạng che khi xem.",
+     "Phân quyền xem: chỉ người có quyền kiểm toán, theo pháp nhân, được xem nhật ký."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Dùng nhật ký trong thực tế"
+   },
+   {
+    "type": "p",
+    "text": "Nhật ký chỉ có giá trị khi được dùng. Một vài tình huống sử dụng định kỳ:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Hằng tháng, kiểm soát nội bộ rà danh sách người đã xem đầy đủ dữ liệu cá nhân khách hàng và lý do, đối chiếu với công việc của họ.",
+     "Hằng quý, rà các thay đổi quyền và vai trò trọng yếu.",
+     "Sau mỗi đợt mở bán, rà các trường hợp khóa, mở khóa căn và hủy giữ chỗ bất thường.",
+     "Khi có tranh chấp, truy vết toàn bộ lịch sử của căn và giao dịch liên quan."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Lịch sử trạng thái căn: ví dụ cụ thể"
+   },
+   {
+    "type": "p",
+    "text": "Quay lại tình huống tranh chấp ở đầu bài. Nếu mọi thay đổi trạng thái căn đều đi qua một đường ghi duy nhất và được lưu lịch sử chỉ ghi thêm, doanh nghiệp có thể dựng lại toàn bộ diễn biến: căn được giữ chỗ lúc 9 giờ 05 bởi nhân viên A với thời hạn hai giờ; lúc 11 giờ 05 giữ chỗ hết hạn và căn tự trả về trạng thái sẵn sàng; lúc 11 giờ 12 đại lý B tạo giữ chỗ mới và đặt cọc lúc 11 giờ 40. Với dữ liệu như vậy, tranh chấp được giải quyết dựa trên sự kiện thay vì cảm nhận, và doanh nghiệp còn biết cần điều chỉnh điều gì – có thể là nhắc nhân viên trước khi giữ chỗ hết hạn, hoặc cho phép gia hạn có duyệt."
+   },
+   {
+    "type": "p",
+    "text": "Điều kiện để có lịch sử đáng tin cậy là không có “đường tắt”: không ai được sửa trạng thái căn trực tiếp trong cơ sở dữ liệu hay qua một màn hình quản trị bỏ qua quy trình. Mọi ngoại lệ, kể cả khóa căn khẩn cấp, cũng phải đi qua cùng một đường ghi và có lý do."
+   },
+   {
+    "type": "h2",
+    "text": "Nhật ký và bảo vệ dữ liệu cá nhân"
+   },
+   {
+    "type": "p",
+    "text": "Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân và Luật Bảo vệ dữ liệu cá nhân 2025 đặt ra yêu cầu về việc kiểm soát xử lý dữ liệu cá nhân. Nhật ký truy cập dữ liệu cá nhân là bằng chứng quan trọng cho thấy doanh nghiệp kiểm soát ai đã xử lý dữ liệu, với mục đích gì. Doanh nghiệp nên để pháp chế xác định thời hạn lưu nhật ký phù hợp với quy định và chính sách nội bộ."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore ghi nhật ký như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Lịch sử trạng thái căn chỉ ghi thêm, mọi thay đổi đi qua một đường ghi duy nhất; khóa và mở khóa có lý do.",
+     "Màn hình Nhật ký hoạt động chỉ xem, theo quyền kiểm toán và pháp nhân, che dữ liệu cá nhân; thao tác sửa pháp nhân lưu nhật ký trước và sau.",
+     "Xem đầy đủ dữ liệu cá nhân khách hàng cần quyền, xác thực lại, lý do và có hạn mức; mọi lần xem được ghi lại.",
+     "Xuất CSV, Excel từ báo cáo được ghi nhật ký; link chia sẻ tài liệu ra ngoài có nhật ký truy cập và thu hồi được.",
+     "Nhật ký AI chỉ ghi thêm, ghi phiên bản prompt cho mỗi câu trả lời."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Quản trị viên có xóa được nhật ký không?",
+    "a": "Không nên có cách nào xóa hay sửa nhật ký qua ứng dụng, kể cả với quản trị viên. Nhật ký chỉ ghi thêm."
+   },
+   {
+    "q": "Nhật ký nên lưu bao lâu?",
+    "a": "Tùy quy định pháp luật và chính sách nội bộ; pháp chế nên xác định thời hạn cho từng loại nhật ký, đặc biệt nhật ký truy cập dữ liệu cá nhân."
+   },
+   {
+    "q": "Nhân viên kinh doanh có được xem nhật ký không?",
+    "a": "Thường chỉ xem lịch sử nghiệp vụ trên bản ghi của mình; nhật ký kiểm toán dành cho người có quyền kiểm toán."
+   }
+  ]
+ },
+ "en": {
+  "slug": "audit-trail-real-estate-systems",
+  "title": "Audit trails in real estate companies: what to log, who sees it",
+  "description": "An audit trail shows who changed a unit status, edited a price or viewed customer data. What a real estate company should log and who may see it.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "A customer complains that the unit they held was sold to someone else. The salesperson says the hold was valid; the team lead says the system released the unit; the other agency says the unit showed as available when they took a deposit. To resolve it, the company needs one thing: an exact record of who did what to that unit, and when. Without it, the argument rests on memory and goodwill."
+   },
+   {
+    "type": "p",
+    "text": "An audit trail is the system’s official memory. In real estate, where each action can involve billions of dong and legal obligations, it is a precondition for internal control, dispute resolution and personal-data protection – not a nice-to-have."
+   },
+   {
+    "type": "h2",
+    "text": "Three kinds of trace"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "trail-types",
+     "kind": "compare",
+     "title": "Business history versus the audit log",
+     "caption": "Business history serves users daily; the audit log serves control and investigation, with restricted access.",
+     "alt": "Two columns: business history such as unit status and approval history shown on screen to users; the audit log records who viewed sensitive data, changed permissions or exported data, visible only to auditors.",
+     "left": {
+      "title": "Business history",
+      "items": [
+       "Unit status at each step",
+       "Who submitted and approved, at which step",
+       "Price list and contract versions",
+       "Shown on the record itself"
+      ]
+     },
+     "right": {
+      "title": "Audit log",
+      "items": [
+       "Who viewed full personal data, and why",
+       "Who changed permissions, roles, rules",
+       "Who exported which data",
+       "Visible only with audit permission"
+      ]
+     }
+    }
+   },
+   {
+    "type": "p",
+    "text": "The third kind – technical logs of errors and response times – serves operations and should not be mixed with the first two."
+   },
+   {
+    "type": "h2",
+    "text": "Events you must record"
+   },
+   {
+    "type": "h3",
+    "text": "Status and value changes"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Every unit status change: from, to, who, when, via which transaction, and the reason for locks and unlocks.",
+     "Price changes: which price-list version was activated and who approved it; which discounts were applied to a quote.",
+     "Financial changes: receipts, confirmations and allocation reversals; journal entries, postings and reversals."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Access to sensitive data"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Who viewed full customer personal data (ID numbers, phone numbers) and why.",
+     "Who downloaded confidential documents or created external share links, and who accessed them."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "System administration"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Creating and locking users; granting and revoking roles; editing role permissions.",
+     "Editing business rules, formulas and approval workflows.",
+     "Exporting data: who, which dataset, when."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Four design principles"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Append-only: nobody, administrators included, can edit or delete log entries through the application.",
+     "Before and after: edits store old and new values so you know exactly what changed.",
+     "Mask personal data: the log must not become a leak itself; show masked values.",
+     "Restricted access: only users with audit permission, per legal entity, may view the log."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Using the log in practice"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Monthly, internal control reviews who viewed full customer data and why, against their jobs.",
+     "Quarterly, review changes to critical roles and permissions.",
+     "After each launch, review unusual unit locks, unlocks and hold cancellations.",
+     "In a dispute, trace the full history of the unit and related transactions."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Unit status history: a concrete example"
+   },
+   {
+    "type": "p",
+    "text": "Back to the dispute at the start. If every unit status change goes through one write path with append-only history, you can reconstruct events exactly: the unit was held at 9:05 by salesperson A for two hours; at 11:05 the hold expired and the unit returned to available; at 11:12 agency B created a new hold and took a deposit at 11:40. The dispute is settled on facts rather than impressions, and you learn what to adjust – perhaps reminding staff before holds expire, or allowing approved extensions."
+   },
+   {
+    "type": "p",
+    "text": "Reliable history requires that there are no shortcuts: nobody edits unit status directly in the database or through an admin screen that bypasses the process. Every exception, even an emergency lock, goes through the same write path with a reason."
+   },
+   {
+    "type": "h2",
+    "text": "Audit logs and personal data protection"
+   },
+   {
+    "type": "p",
+    "text": "Decree 13/2023/ND-CP on personal data protection and the 2025 Personal Data Protection Law require control over how personal data is processed. Logs of access to personal data are key evidence that the company knows who processed data and for what purpose. Have your legal team set retention periods in line with regulations and internal policy."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore logs activity"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Append-only unit status history; every change goes through one write path; locks and unlocks need a reason.",
+     "A read-only Activity Log screen, gated by audit permission and legal entity, with personal data masked; legal-entity edits store before-and-after values.",
+     "Viewing full customer personal data needs permission, re-authentication, a reason and a quota; every view is logged.",
+     "CSV and Excel exports from reports are logged; external document share links have an access log and can be revoked.",
+     "The AI log is append-only and records the prompt version used for each answer."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Can administrators delete the log?",
+    "a": "There should be no way to delete or edit log entries through the application, administrators included. The log is append-only."
+   },
+   {
+    "q": "How long should logs be kept?",
+    "a": "That depends on law and internal policy; legal should set retention per log type, especially for personal-data access logs."
+   },
+   {
+    "q": "Can salespeople see the audit log?",
+    "a": "Usually they see business history on their own records; the audit log is for users with audit permission."
+   }
+  ]
+ }
+}

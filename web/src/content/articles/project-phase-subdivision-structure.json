@@ -1,0 +1,449 @@
+{
+  "key": "project-phase-subdivision-structure",
+  "published": "2026-09-07",
+  "topic": "real-estate-management",
+  "cover": "projectStructure",
+  "modules": [
+    "projects",
+    "inventory"
+  ],
+  "related": [
+    "real-estate-project-management",
+    "sales-inventory-management",
+    "guide-launching-a-project-for-sale"
+  ],
+  "vi": {
+    "slug": "cau-truc-du-an-giai-doan-phan-khu-toa",
+    "title": "Cấu trúc dự án bất động sản: giai đoạn, phân khu, tòa, căn",
+    "description": "Thiết kế cấu trúc dự án bất động sản theo giai đoạn, phân khu, tòa, tầng, căn để bảng hàng, bảng giá, thu tiền và bàn giao dùng chung một khung dữ liệu.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Trước khi nhập căn đầu tiên lên hệ thống, chủ đầu tư cần trả lời một câu hỏi tưởng đơn giản: dự án được chia như thế nào? Cách chia này sẽ đi theo dự án suốt nhiều năm. Nó quyết định bảng hàng được lọc ra sao, bảng giá áp dụng cho phạm vi nào, đại lý được phân giỏ hàng theo đơn vị nào, mốc thi công gắn vào đâu và kế hoạch bàn giao chia đợt thế nào. Một cấu trúc thiết kế vội thường phải sửa lại khi đã có hợp đồng, và lúc đó mọi thay đổi đều tốn kém."
+      },
+      {
+        "type": "h2",
+        "text": "Hai trục khác nhau: thời gian và không gian"
+      },
+      {
+        "type": "p",
+        "text": "Nhiều doanh nghiệp trộn lẫn giai đoạn và phân khu. Thực ra đây là hai trục khác nhau. Giai đoạn là trục thời gian và đầu tư: giai đoạn 1 triển khai trước, giai đoạn 2 sau, mỗi giai đoạn có thời gian dự kiến và trạng thái riêng. Phân khu, tòa, block là trục không gian: sản phẩm nằm ở đâu trên mặt bằng."
+      },
+      {
+        "type": "p",
+        "text": "Một phân khu có thể thuộc trọn một giai đoạn, nhưng cũng có trường hợp một tòa được bán trong hai đợt khác nhau. Tách hai trục giúp bảng hàng lọc được theo cả hai cách mà không phải đặt tên ghép kiểu “GĐ1-PK A”. Tên ghép có vẻ tiện lúc đầu, nhưng khi kế hoạch thay đổi, chẳng hạn một dãy liền kề được dời sang giai đoạn sau, doanh nghiệp buộc phải đổi tên nút và kéo theo đổi hàng loạt báo cáo, bộ lọc, tài liệu đã phát hành. Gắn giai đoạn như một thuộc tính riêng thì chỉ cần cập nhật một trường."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "structure-tree",
+          "kind": "tree",
+          "title": "Ví dụ cấu trúc dự án khu đô thị hỗn hợp",
+          "caption": "Ví dụ giả định. Cây không gian gồm phân khu, tòa hoặc block, tầng; căn là lá của cây. Giai đoạn là trục riêng gắn với từng nhánh.",
+          "alt": "Sơ đồ cây dự án ví dụ gồm phân khu thấp tầng với các dãy liền kề và biệt thự, phân khu cao tầng với hai tòa căn hộ, phân khu thương mại với shophouse.",
+          "root": "Dự án khu đô thị",
+          "children": [
+            {
+              "label": "Phân khu thấp tầng",
+              "children": [
+                "Dãy liền kề LK01",
+                "Dãy liền kề LK02",
+                "Biệt thự BT01"
+              ]
+            },
+            {
+              "label": "Phân khu cao tầng",
+              "children": [
+                "Tòa C1",
+                "Tòa C2"
+              ]
+            },
+            {
+              "label": "Phân khu thương mại",
+              "children": [
+                "Dãy shophouse SH01",
+                "Dãy shophouse SH02"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc thiết kế cây phân khu"
+      },
+      {
+        "type": "h3",
+        "text": "Bám theo cách bán và cách bàn giao"
+      },
+      {
+        "type": "p",
+        "text": "Cây phân khu nên phản ánh đơn vị mà doanh nghiệp thực sự ra quyết định: mở bán theo tòa, phân giỏ đại lý theo dãy, bàn giao theo block. Nếu hồ sơ pháp lý và nghiệm thu đi theo tòa, tòa nên là một nút trong cây."
+      },
+      {
+        "type": "h3",
+        "text": "Không quá sâu"
+      },
+      {
+        "type": "p",
+        "text": "Ba đến bốn cấp thường là đủ: phân khu, tòa hoặc dãy, tầng nếu là cao tầng. Cây quá sâu làm nhập liệu khó và báo cáo rối. Thông tin như hướng hay view nên là thuộc tính của căn chứ không phải một cấp trong cây."
+      },
+      {
+        "type": "h3",
+        "text": "Mã ổn định, tên có thể đổi"
+      },
+      {
+        "type": "p",
+        "text": "Mã nút nên ngắn, duy nhất trong dự án và không đổi sau khi mở bán. Tên hiển thị có thể thay đổi theo chiến lược marketing, ví dụ đổi “Tòa C1” thành tên thương mại, mà không làm hỏng dữ liệu đã gắn."
+      },
+      {
+        "type": "h3",
+        "text": "Chặn vòng lặp"
+      },
+      {
+        "type": "p",
+        "text": "Khi cho phép di chuyển nút, hệ thống phải ngăn trường hợp một nút trở thành con của chính nhánh con của nó. Lỗi này hiếm nhưng làm hỏng mọi báo cáo tổng hợp theo cây."
+      },
+      {
+        "type": "h3",
+        "text": "Loại sản phẩm và mã căn"
+      },
+      {
+        "type": "p",
+        "text": "Song song với cây phân khu là danh mục loại sản phẩm: căn hộ, liền kề, biệt thự, shophouse, đất nền, nhà xưởng. Loại sản phẩm quyết định thuộc tính cần nhập, cách tính giá, và trạng thái nào được bật. Ví dụ đất nền không có chiều xây dựng như căn hộ."
+      },
+      {
+        "type": "p",
+        "text": "Mã căn nên tuân theo một quy ước rõ ràng, ví dụ mã tòa, tầng, số căn, và thống nhất với mã trên hợp đồng, bản vẽ, hồ sơ pháp lý. Mã căn là khóa nối giữa bảng hàng và hợp đồng nên không nên đổi sau khi đã có giao dịch."
+      },
+      {
+        "type": "h2",
+        "text": "Cấu trúc ảnh hưởng tới những gì?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "structure-impact",
+          "kind": "matrix",
+          "title": "Cấu trúc dự án được dùng ở đâu",
+          "caption": "Cùng một cây phân khu được dùng lại ở nhiều nghiệp vụ; vì vậy cần thống nhất trước khi mở bán.",
+          "alt": "Bảng cho thấy giai đoạn, phân khu, tòa và loại sản phẩm được dùng trong bảng giá, phân giỏ đại lý, mốc thi công và bàn giao.",
+          "corner": "Nghiệp vụ",
+          "columns": [
+            "Giai đoạn",
+            "Phân khu, tòa",
+            "Loại sản phẩm"
+          ],
+          "rows": [
+            {
+              "label": "Bảng hàng, báo cáo",
+              "cells": [
+                "Lọc, tổng hợp",
+                "Lọc, tổng hợp",
+                "Lọc, tổng hợp"
+              ]
+            },
+            {
+              "label": "Bảng giá, chính sách",
+              "cells": [
+                "Phạm vi đợt bán",
+                "Phạm vi áp dụng",
+                "Điều kiện áp dụng"
+              ]
+            },
+            {
+              "label": "Giỏ hàng đại lý",
+              "cells": [
+                "Không bắt buộc",
+                "Phân giỏ, độc quyền",
+                "Không bắt buộc"
+              ]
+            },
+            {
+              "label": "Mốc thi công",
+              "cells": [
+                "Kế hoạch",
+                "Phạm vi mốc",
+                "Không"
+              ]
+            },
+            {
+              "label": "Bàn giao",
+              "cells": [
+                "Đợt bàn giao",
+                "Phạm vi kế hoạch",
+                "Checklist"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Nhập sản phẩm hàng loạt an toàn"
+      },
+      {
+        "type": "p",
+        "text": "Dự án lớn có hàng nghìn căn, không thể nhập tay. Quy trình nhập hàng loạt nên có bước xem trước: hệ thống đọc tệp, báo dòng lỗi như mã trùng, nút phân khu không tồn tại, diện tích thiếu, rồi người dùng mới xác nhận ghi. Nhập lại tệp đã sửa không được tạo căn trùng. Sau khi nhập, bảng tổng hợp theo phân khu và loại sản phẩm là cách nhanh nhất để đối chiếu với danh mục sản phẩm của thiết kế."
+      },
+      {
+        "type": "h2",
+        "text": "Khi phải thay đổi cấu trúc sau mở bán"
+      },
+      {
+        "type": "p",
+        "text": "Đôi khi điều chỉnh quy hoạch buộc phải đổi cấu trúc: gộp hai tòa, tách một dãy. Trước khi sửa, cần liệt kê ảnh hưởng: các căn đang có giao dịch, bảng giá đang hiệu lực theo phạm vi, giỏ hàng đại lý, kế hoạch bàn giao. Mọi thay đổi nên được ghi lại với lý do và người duyệt."
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ: một khu đô thị ba giai đoạn"
+      },
+      {
+        "type": "p",
+        "text": "Giả sử một khu đô thị có ba giai đoạn. Giai đoạn 1 gồm hai dãy liền kề và một dãy shophouse ven trục chính, giai đoạn 2 là hai tòa căn hộ, giai đoạn 3 là biệt thự. Cây không gian sẽ có ba phân khu: thấp tầng, cao tầng, thương mại; mỗi dãy hoặc tòa là một nút con, tầng chỉ dùng cho cao tầng. Bảng giá đợt 1 được giới hạn cho các dãy của giai đoạn 1. Đại lý A được phân độc quyền dãy shophouse, đại lý B cùng phòng kinh doanh nội bộ chia nhau hai dãy liền kề. Mốc hoàn thành móng được khai báo riêng cho từng tòa căn hộ để các đợt thu theo mốc đến hạn đúng tòa. Khi bàn giao, kế hoạch được lập theo dãy, và checklist kiểm tra chọn theo loại sản phẩm."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ cấu trúc dự án như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, mỗi dự án có danh sách giai đoạn (mã, tên, thứ tự, thời gian dự kiến, trạng thái) và cây phân khu, tòa có kiểm tra chống vòng lặp. Danh mục loại sản phẩm do doanh nghiệp khai báo; sản phẩm được đăng ký theo dự án, phân khu và loại, có thể nhập hàng loạt với bước xem trước rồi xác nhận. Bảng hàng và bảng tổng hợp phân khu × loại × trạng thái dùng chính cấu trúc này, cũng như bảng giá, phân giỏ đại lý, mốc thi công và kế hoạch bàn giao."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Giai đoạn và phân khu khác nhau như thế nào?",
+        "a": "Giai đoạn là trục thời gian và đầu tư, phân khu là trục vị trí trên mặt bằng. Tách riêng giúp lọc và báo cáo linh hoạt theo cả hai."
+      },
+      {
+        "q": "Cây phân khu nên có bao nhiêu cấp?",
+        "a": "Thường ba đến bốn cấp là đủ. Các đặc tính như hướng, view nên là thuộc tính của căn thay vì thêm cấp vào cây."
+      },
+      {
+        "q": "Có được đổi mã căn sau khi ký hợp đồng không?",
+        "a": "Không nên. Mã căn là khóa nối với hợp đồng và hồ sơ; nếu cần đổi tên thương mại, hãy đổi tên hiển thị và giữ nguyên mã."
+      }
+    ]
+  },
+  "en": {
+    "slug": "project-structure-phases-subdivisions-buildings",
+    "title": "Real Estate Project Structure: Phases, Zones, Buildings, Units",
+    "description": "Design your project structure by phase, subdivision, building, floor and unit so inventory, pricing, collections and handover share one consistent data frame.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Before entering the first unit into a system, a developer has to answer a question that sounds simple: how is the project divided? The answer stays with the project for years. It decides how inventory is filtered, which scope a price list covers, how agencies receive allocations, where construction milestones attach and how handover waves are planned. A structure designed in a hurry often has to change after contracts exist, and by then every change is expensive."
+      },
+      {
+        "type": "h2",
+        "text": "Two different axes: time and space"
+      },
+      {
+        "type": "p",
+        "text": "Many developers mix phases and subdivisions. They are two different axes. A phase is about time and investment: phase 1 goes first, phase 2 later, each with its own planned dates and status. Subdivisions, buildings and blocks are about space: where the unit sits on the master plan."
+      },
+      {
+        "type": "p",
+        "text": "A subdivision may belong entirely to one phase, but sometimes a tower is sold in two separate releases. Keeping the axes apart lets inventory be filtered either way without composite names like \"P1-Zone A\". Composite names look convenient at first, but when plans change, say a townhouse row moves to a later phase, you have to rename the node and with it a series of reports, filters and published documents. With the phase as a separate attribute, you update one field."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "structure-tree",
+          "kind": "tree",
+          "title": "Example structure of a mixed-use township",
+          "caption": "Hypothetical example. The spatial tree runs subdivision, building or row, floor; units are the leaves. Phases are a separate axis linked to each branch.",
+          "alt": "Tree diagram of an example township with a low-rise zone of townhouse rows and villas, a high-rise zone with two apartment towers and a commercial zone with shophouse rows.",
+          "root": "Township project",
+          "children": [
+            {
+              "label": "Low-rise zone",
+              "children": [
+                "Townhouse row LK01",
+                "Townhouse row LK02",
+                "Villa row BT01"
+              ]
+            },
+            {
+              "label": "High-rise zone",
+              "children": [
+                "Tower C1",
+                "Tower C2"
+              ]
+            },
+            {
+              "label": "Commercial zone",
+              "children": [
+                "Shophouse row SH01",
+                "Shophouse row SH02"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Principles for designing the subdivision tree"
+      },
+      {
+        "type": "h3",
+        "text": "Follow how you sell and hand over"
+      },
+      {
+        "type": "p",
+        "text": "The tree should mirror the units you actually decide on: releases by tower, agency allocations by row, handover by block. If legal documents and acceptance follow the tower, the tower should be a node."
+      },
+      {
+        "type": "h3",
+        "text": "Keep it shallow"
+      },
+      {
+        "type": "p",
+        "text": "Three or four levels are usually enough: zone, building or row, and floor for high-rise. Deep trees make data entry hard and reports messy. Attributes such as orientation or view belong on the unit, not as a level in the tree."
+      },
+      {
+        "type": "h3",
+        "text": "Stable codes, flexible names"
+      },
+      {
+        "type": "p",
+        "text": "Node codes should be short, unique within the project and unchanged after launch. Display names can follow marketing, for instance renaming \"Tower C1\" to a commercial name, without breaking linked data."
+      },
+      {
+        "type": "h3",
+        "text": "Prevent loops"
+      },
+      {
+        "type": "p",
+        "text": "If nodes can be moved, the system must stop a node from becoming a child of its own descendant. It is rare, but it breaks every roll-up report."
+      },
+      {
+        "type": "h3",
+        "text": "Product types and unit codes"
+      },
+      {
+        "type": "p",
+        "text": "Alongside the tree sits a list of product types: apartment, townhouse, villa, shophouse, land plot, factory. The product type decides which attributes are required, how prices are calculated and which statuses apply; a land plot, for example, has no construction dimension like an apartment."
+      },
+      {
+        "type": "p",
+        "text": "Unit codes should follow a clear convention, such as building, floor and number, and match the codes on contracts, drawings and legal documents. The unit code links inventory to contracts and should not change once a transaction exists."
+      },
+      {
+        "type": "h2",
+        "text": "What depends on the structure?"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "structure-impact",
+          "kind": "matrix",
+          "title": "Where the project structure is used",
+          "caption": "The same subdivision tree is reused across many processes, so agree on it before launch.",
+          "alt": "Table showing phase, subdivision or building and product type used in price lists, agency allocation, construction milestones and handover.",
+          "corner": "Process",
+          "columns": [
+            "Phase",
+            "Zone, building",
+            "Product type"
+          ],
+          "rows": [
+            {
+              "label": "Inventory, reports",
+              "cells": [
+                "Filter, roll-up",
+                "Filter, roll-up",
+                "Filter, roll-up"
+              ]
+            },
+            {
+              "label": "Price lists, policies",
+              "cells": [
+                "Release scope",
+                "Scope",
+                "Condition"
+              ]
+            },
+            {
+              "label": "Agency allocations",
+              "cells": [
+                "Optional",
+                "Allocation, exclusivity",
+                "Optional"
+              ]
+            },
+            {
+              "label": "Construction milestones",
+              "cells": [
+                "Plan",
+                "Milestone scope",
+                "No"
+              ]
+            },
+            {
+              "label": "Handover",
+              "cells": [
+                "Handover wave",
+                "Plan scope",
+                "Checklist"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Importing units safely in bulk"
+      },
+      {
+        "type": "p",
+        "text": "Large projects have thousands of units; nobody types them in by hand. A bulk import should have a preview step: the system reads the file, flags faulty rows such as duplicate codes, unknown subdivision nodes or missing areas, and only then does the user confirm. Re-importing a corrected file must not create duplicates. Afterwards, a summary by subdivision and product type is the quickest way to reconcile against the design schedule."
+      },
+      {
+        "type": "h2",
+        "text": "When the structure must change after launch"
+      },
+      {
+        "type": "p",
+        "text": "Sometimes a planning adjustment forces a change: merging two towers, splitting a row. Before editing, list the impact on units with transactions, price lists scoped to those nodes, agency allocations and handover plans. Record every change with a reason and an approver."
+      },
+      {
+        "type": "h2",
+        "text": "Example: a three-phase township"
+      },
+      {
+        "type": "p",
+        "text": "Imagine a township with three phases. Phase 1 has two townhouse rows and a shophouse row on the main boulevard, phase 2 two apartment towers, phase 3 villas. The spatial tree has three zones, low-rise, high-rise and commercial, with each row or tower as a child node and floors only for high-rise. The first price list is scoped to the phase 1 rows. Agency A gets exclusive rights to the shophouse row, while agency B and the in-house team share the two townhouse rows. The foundation milestone is declared per tower so that milestone installments fall due for the right building. At handover, plans are made per row and the inspection checklist is chosen by product type."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports project structure"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore each project has phases (code, name, order, planned dates, status) and a subdivision and building tree with loop protection. Product types are defined by the business; units are registered by project, subdivision and type, and can be bulk-imported with a preview before confirmation. The inventory grid and the subdivision × type × status summary use this structure, as do price lists, agency allocations, construction milestones and handover plans."
+      }
+    ],
+    "faq": [
+      {
+        "q": "What is the difference between a phase and a subdivision?",
+        "a": "A phase is about time and investment; a subdivision is about location on the master plan. Keeping them separate allows flexible filtering and reporting on both."
+      },
+      {
+        "q": "How many levels should the tree have?",
+        "a": "Three or four are usually enough. Characteristics such as orientation or view should be unit attributes rather than extra levels."
+      },
+      {
+        "q": "Can a unit code change after signing?",
+        "a": "It should not. The unit code links to contracts and documents; if you need a new commercial name, change the display name and keep the code."
+      }
+    ]
+  }
+}

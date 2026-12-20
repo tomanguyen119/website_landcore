@@ -1,165 +1,84 @@
-// Trang so sánh “LandCore và Excel / phần mềm rời rạc”.
-// Mọi nội dung về LandCore đối chiếu với LANDCORE_FEATURE_INVENTORY.md; không nêu khách hàng, số liệu thị trường hay tên đối thủ.
+// Trang so sánh “LandCore và bảng tính (Excel / Google Sheets) / phần mềm rời rạc” cho doanh nghiệp bất động sản.
+// Mọi nội dung về LandCore đối chiếu với LANDCORE-FEATURE-INVENTORY.md; không nêu khách hàng, số liệu thị trường hay tên đối thủ.
 export const compare = {
-  metaTitle: 'Quản lý dự án xây dựng bằng Excel hay phần mềm? | LandCore',
-  metaDescription: 'Quản lý dự án xây dựng bằng Excel đến đâu là đủ, khi nào nên chuyển sang phần mềm quản lý xây dựng? So sánh thẳng thắn, dấu hiệu cần chuyển và lộ trình chuyển.',
+  metaTitle: 'Quản lý bất động sản bằng Excel hay phần mềm? LandCore so với bảng tính | LandCore',
+  metaDescription: 'Quản lý giỏ hàng, giữ chỗ, hợp đồng, công nợ dự án bất động sản bằng Excel đến đâu là đủ? So sánh thẳng thắn bảng tính và LandCore, dấu hiệu nên chuyển và lộ trình chuyển đổi.',
   eyebrow: 'So sánh',
-  title: 'LandCore và Excel / phần mềm rời rạc: khi nào nên chuyển?',
-  lead: 'Excel linh hoạt, quen tay và nhiều doanh nghiệp xây dựng đã vận hành ổn với nó suốt nhiều năm. Trang này so sánh thẳng thắn hai cách làm, chỉ ra lúc Excel vẫn đủ dùng và cách chuyển sang phần mềm quản lý xây dựng mà không làm gián đoạn công việc.',
+  title: 'LandCore và bảng tính: khi nào doanh nghiệp bất động sản nên chuyển?',
+  lead: 'Excel và Google Sheets linh hoạt, quen tay và đủ dùng ở giai đoạn đầu. Khi số dự án, số đại lý và số căn tăng lên, bảng hàng, giữ chỗ, hợp đồng và công nợ nằm rải rác ở nhiều file bắt đầu gây lệch số và rủi ro. Trang này so sánh thẳng thắn hai cách làm.',
 
-  tableTitle: 'Excel / phần mềm rời rạc và LandCore, theo từng việc',
+  tableTitle: 'Bảng tính / phần mềm rời rạc và LandCore, theo từng việc',
   colTopic: 'Nội dung',
-  colSheets: 'Excel / phần mềm rời rạc',
+  colSheets: 'Bảng tính / phần mềm rời rạc',
   colLandcore: 'LandCore',
   rows: [
-    {
-      topic: 'Nguồn dữ liệu',
-      sheets: 'Mỗi phòng một file: dự toán, mua hàng, kho, kế toán. Số liệu chép qua lại nên dễ lệch giữa các bản.',
-      landcore: 'Một cơ sở dữ liệu chung cho dự toán, ngân sách, mua hàng, kho, hợp đồng, tài chính; dùng chung danh mục và mã chi phí.',
-    },
-    {
-      topic: 'Phiên bản',
-      sheets: 'File “bản cuối”, “bản cuối sửa 2” gửi qua email, nhóm chat; khó biết ai sửa gì, sửa lúc nào.',
-      landcore: 'Dự toán có phiên bản và so sánh theo hạng mục; ngân sách gốc / điều chỉnh; WBS có baseline để đối chiếu.',
-    },
-    {
-      topic: 'Phê duyệt',
-      sheets: 'Ký tay hoặc nhắn “ok anh”; không còn dấu vết ai duyệt, duyệt theo ngưỡng nào.',
-      landcore: 'Luồng duyệt nhiều bước cấu hình theo ngưỡng giá trị, có ủy quyền; lưu lịch sử duyệt trên từng chứng từ.',
-    },
-    {
-      topic: 'Ngân sách – cam kết – thực tế',
-      sheets: 'Thường chỉ so dự toán với chi phí đã có hóa đơn; khoản đã đặt hàng mà chưa về dễ bị bỏ sót.',
-      landcore: 'Tách Ngân sách / Cam kết / Thực tế / Dự báo theo WBS × mã chi phí; có thể cảnh báo hoặc chặn cam kết vượt ngân sách.',
-    },
-    {
-      topic: 'Tiến độ',
-      sheets: 'Khối lượng tự khai, tổng hợp tay cuối tuần; khó đối chiếu với chi phí đã phát sinh.',
-      landcore: 'Báo cáo tiến độ theo WBS do người thứ hai xác nhận rồi mới cộng dồn; so kế hoạch với thực tế. Công việc có Gantt với phụ thuộc, đường găng và so sánh phiên bản kế hoạch.',
-    },
-    {
-      topic: 'Mua hàng & kho',
-      sheets: 'Đề nghị mua, báo giá, phiếu nhập xuất nằm rải rác; tồn kho công trường cập nhật chậm.',
-      landcore: 'Đề nghị mua kiểm tra tồn kho, RFQ niêm phong, đơn hàng, nhập – xuất kho; xuất cho công trình ghi chi phí vào WBS.',
-    },
-    {
-      topic: 'Dòng tiền',
-      sheets: 'Bảng dòng tiền lập riêng, phụ thuộc người giữ file; khó tách số đã chắc chắn với số dự kiến.',
-      landcore: 'Dự báo dòng tiền dự án và công ty, gắn nhãn thực tế / đã xác nhận / dự báo; kế hoạch chi tuần theo số dư khả dụng.',
-    },
-    {
-      topic: 'Phân quyền & dấu vết',
-      sheets: 'Đặt mật khẩu file hoặc ẩn sheet; ai có file là xem được tất cả, kể cả giá vốn và lãi.',
-      landcore: 'Phân quyền theo vai trò và phạm vi dữ liệu (công ty, chi nhánh, dự án), kiểm tra ở máy chủ; có nhật ký thao tác.',
-    },
-    {
-      topic: 'Tốc độ báo cáo',
-      sheets: 'Báo cáo tháng mất nhiều ngày gom file, dò công thức; số liệu đến tay lãnh đạo có thể đã cũ.',
-      landcore: 'Bảng điều khiển, báo cáo đọc từ dữ liệu đang vận hành; tự thiết kế báo cáo, lập lịch gửi; xuất Excel, PDF, CSV.',
-    },
-    {
-      topic: 'Dữ liệu hiện trường',
-      sheets: 'Ảnh và ghi chép nằm trong điện thoại, nhóm chat; khó tìm lại khi nghiệm thu hay khi có tranh chấp.',
-      landcore: 'Nhật ký công trường; vấn đề hiện trường kèm ảnh trước/sau, ghi được khi mất mạng. Web chạy trên điện thoại, chưa có app riêng.',
-    },
+    { topic: 'Nguồn dữ liệu', sheets: 'Mỗi phòng một file: bảng hàng, khách hàng, hợp đồng, thu tiền, hoa hồng. Số liệu chép qua lại nên dễ lệch giữa các bản.', landcore: 'Một cơ sở dữ liệu chung từ quỹ đất, dự án, sản phẩm tới giao dịch, hợp đồng, thu tiền và kế toán; các phân hệ dùng chung danh mục.' },
+    { topic: 'Bảng hàng & trạng thái căn', sheets: 'Bảng hàng tô màu thủ công, gửi đi nhiều phiên bản; hai nhân viên có thể cùng chào một căn.', landcore: 'Lưới bảng hàng theo dự án – phân khu – tòa, trạng thái căn cập nhật theo giao dịch thật; nhập sản phẩm hàng loạt có bước xem trước và xác nhận.' },
+    { topic: 'Giữ chỗ & tranh chấp căn', sheets: 'Giữ chỗ ghi tay, hạn giữ chỗ do người nhớ; đại lý giữ chồng căn khó phát hiện.', landcore: 'Giữ chỗ được hệ thống tuần tự hóa nên một căn chỉ có một giữ chỗ hiệu lực; hạn mức, gia hạn, tự hết hạn; hạn mức riêng cho từng đại lý.' },
+    { topic: 'Pháp lý & điều kiện mở bán', sheets: 'Danh sách giấy tờ ở một file riêng; không có gì ngăn việc nhận cọc khi hồ sơ pháp lý chưa đủ.', landcore: 'Cổng bán hàng theo phân khu (Đóng → Giữ chỗ → Đặt cọc → Ký HĐ) với danh mục hồ sơ bắt buộc; giao dịch, hợp đồng bị chặn khi cổng chưa đủ mức.' },
+    { topic: 'Bảng giá & chính sách', sheets: 'Bảng giá, chiết khấu, khuyến mãi nằm ở các file khác nhau; khó biết báo giá đã dùng phiên bản nào.', landcore: 'Bảng giá có phiên bản và duyệt; báo giá tính từ bảng giá + chính sách + khuyến mãi + VAT + lịch thanh toán; chiết khấu vượt thẩm quyền đi qua quy trình duyệt.' },
+    { topic: 'Hợp đồng', sheets: 'Soạn từ file Word mẫu, sửa tay từng hợp đồng; khó kiểm soát bản đang dùng.', landcore: 'Mẫu hợp đồng có phiên bản, sinh hợp đồng .docx từ dữ liệu giao dịch, phụ lục, thẩm quyền ký theo cấu hình.' },
+    { topic: 'Thu tiền & công nợ', sheets: 'Lịch thanh toán theo đợt tính tay; tuổi nợ, phạt chậm trả tổng hợp cuối tháng.', landcore: 'Lịch thanh toán sinh từ phương án thanh toán; phiếu thu, công nợ theo đợt, tuổi nợ, nhắc thanh toán, phạt chậm trả theo quy tắc cấu hình.' },
+    { topic: 'Đại lý & hoa hồng', sheets: 'Bảng kê hoa hồng làm tay cho từng đại lý, dễ sai khi giao dịch bị hủy hoặc đổi căn.', landcore: 'Chính sách hoa hồng cấu hình được (%, cố định, bậc thang, thưởng chỉ tiêu), tính lại khi hủy/đổi căn, bảng kê theo kỳ, đại lý xác nhận trên cổng.' },
+    { topic: 'Phê duyệt & kiểm soát', sheets: 'Duyệt qua tin nhắn hoặc chữ ký tay; không còn dấu vết ai duyệt, theo ngưỡng nào.', landcore: 'Quy trình duyệt nhiều bước cấu hình được, ủy quyền, nguyên tắc bốn mắt (người lập ≠ người duyệt), nhật ký kiểm toán chỉ ghi thêm.' },
+    { topic: 'Phân quyền & bảo mật', sheets: 'Ai có file là xem được toàn bộ, kể cả thông tin cá nhân khách hàng.', landcore: 'Phân quyền theo vai trò, cách ly dữ liệu theo pháp nhân ở tầng cơ sở dữ liệu, mã hóa thông tin cá nhân, xác thực hai lớp.' },
+    { topic: 'Báo cáo điều hành', sheets: 'Tổng hợp tay từ nhiều file, số liệu chậm vài ngày và phụ thuộc người làm báo cáo.', landcore: 'Bảng điều hành KPI, dashboard động, Report Studio xuất Excel/CSV có ghi nhật ký; số liệu theo quyền người xem.' },
   ],
 
-  hiddenTitle: 'Chi phí ẩn của việc quản lý bằng bảng tính',
+  hiddenTitle: 'Chi phí ẩn của việc vận hành bằng bảng tính',
   hidden: [
-    {
-      title: 'Thời gian gom và đối chiếu số liệu',
-      text: 'Kỹ sư, QS, kế toán dành nhiều giờ mỗi tháng để chép số và dò chênh lệch giữa các file. Thời gian đó không tạo thêm giá trị cho công trình, lại dồn đúng vào lúc cần báo cáo gấp.',
-    },
-    {
-      title: 'Lỗi công thức khó phát hiện',
-      text: 'Một ô bị gõ đè, một vùng cộng thiếu dòng hay một liên kết file bị gãy có thể làm lệch cả bảng tổng hợp. Excel không báo lỗi, nên sai sót thường chỉ lộ ra khi quyết toán.',
-    },
-    {
-      title: 'Phụ thuộc vào người giữ file',
-      text: 'Khi người lập bảng nghỉ việc hoặc chuyển dự án, cách tính trong file đi theo họ. Người tiếp nhận phải đoán lại logic, hoặc làm lại từ đầu.',
-    },
-    {
-      title: 'Quyết định dựa trên số liệu trễ',
-      text: 'Khi chi phí, cam kết và tiến độ chỉ được tổng hợp sau vài tuần, việc phát hiện vượt ngân sách cũng trễ theo – lúc đó đã khó điều chỉnh mua hàng hay phương án thi công.',
-    },
+    { title: 'Bán trùng căn', text: 'Khi trạng thái căn không cập nhật tức thời, hai giao dịch có thể chạm cùng một căn; xử lý hậu quả tốn thời gian và uy tín.' },
+    { title: 'Nhận cọc khi pháp lý chưa đủ', text: 'Không có cơ chế chặn tự động, việc mở bán sớm phụ thuộc hoàn toàn vào sự cẩn trọng của từng người.' },
+    { title: 'Lệch số công nợ', text: 'Lịch thanh toán, phiếu thu và kế toán nằm ở các file khác nhau nên số công nợ mỗi phòng một kiểu.' },
+    { title: 'Tranh chấp hoa hồng', text: 'Bảng kê làm tay khó giải thích khi giao dịch bị hủy, đổi căn hay đổi chính sách giữa kỳ.' },
+    { title: 'Rủi ro dữ liệu cá nhân', text: 'File khách hàng được gửi qua email, nhóm chat; khó kiểm soát ai đang giữ bản sao.' },
+    { title: 'Báo cáo chậm', text: 'Ban điều hành nhận số liệu sau nhiều ngày tổng hợp, khi quyết định cần đưa ra ngay trong đợt mở bán.' },
   ],
 
-  signsTitle: '6 dấu hiệu đã đến lúc rời bảng tính',
+  signsTitle: 'Dấu hiệu nên chuyển khỏi bảng tính',
   signs: [
-    'Cùng một chỉ tiêu nhưng mỗi phòng báo một con số khác nhau.',
-    'Báo cáo chi phí dự án hằng tháng mất nhiều ngày để tổng hợp và vẫn phải sửa đi sửa lại.',
-    'Doanh nghiệp chạy song song nhiều công trình, lãnh đạo không biết chắc dự án nào đang lỗ.',
-    'Vượt ngân sách được phát hiện khi quyết toán, không phải lúc còn kịp xử lý.',
-    'Duyệt mua hàng, duyệt chi diễn ra qua tin nhắn, không truy lại được ai đã duyệt và dựa trên số nào.',
-    'Vài người giữ “file gốc” và cả bộ máy phải chờ họ.',
+    'Từ 2–3 dự án hoặc nhiều phân khu mở bán cùng lúc.',
+    'Làm việc với nhiều đại lý, cần phân giỏ hàng và hạn mức giữ chỗ.',
+    'Đã từng xảy ra trùng căn hoặc nhầm trạng thái căn.',
+    'Công nợ theo đợt phải đối chiếu thủ công giữa kinh doanh và kế toán.',
+    'Nhiều pháp nhân cần tách dữ liệu nhưng vẫn cần báo cáo tổng.',
+    'Ban điều hành cần số liệu bán hàng, thu tiền trong ngày.',
   ],
-
-  stillFineTitle: 'Khi nào Excel vẫn đủ dùng',
+  stillFineTitle: 'Khi nào bảng tính vẫn đủ dùng',
   stillFine: [
-    'Doanh nghiệp chỉ làm một, hai công trình nhỏ cùng lúc và chủ doanh nghiệp trực tiếp nắm mọi khoản chi.',
-    'Quy trình còn thay đổi liên tục, các bộ phận chưa thống nhất cách làm – nên chuẩn hóa trước, đưa lên phần mềm sau.',
-    'Nhu cầu chủ yếu là lập dự toán đơn lẻ hoặc tính nhanh, chưa cần theo dõi chi phí, mua hàng, dòng tiền theo dự án.',
-    'Chưa có ai đủ thời gian làm đầu mối triển khai: khi đó một bộ Excel tổ chức tốt vẫn hiệu quả hơn phần mềm không ai dùng.',
+    'Một dự án nhỏ, ít sản phẩm, một đội kinh doanh và không làm việc qua đại lý.',
+    'Giai đoạn nghiên cứu ý tưởng, chưa mở bán và chưa phát sinh hợp đồng.',
+    'Phân tích tạm thời một lần, không cần kiểm soát phiên bản hay phân quyền.',
   ],
 
-  migrationTitle: 'Chuyển từ Excel sang phần mềm quản lý xây dựng: 5 bước hợp lý',
+  migrationTitle: 'Lộ trình chuyển từ bảng tính sang LandCore',
   migration: [
-    {
-      title: 'Khoanh phạm vi',
-      text: 'Chọn vài bài toán gây đau nhất (ví dụ ngân sách – chi phí dự án, mua hàng – kho) thay vì đưa mọi thứ lên cùng lúc. Ghi rõ ai chịu trách nhiệm và thế nào là thành công.',
-    },
-    {
-      title: 'Chuẩn hóa dữ liệu danh mục',
-      text: 'Làm sạch danh mục đối tác, vật tư, đơn vị tính, mã chi phí (CBS) và mẫu WBS; gộp mã trùng trước khi nhập. Bước này tốn công nhất nhưng quyết định chất lượng số liệu về sau.',
-    },
-    {
-      title: 'Chốt số dư đầu kỳ và ngân sách',
-      text: 'Chọn một ngày chuyển đổi: công nợ, tồn kho, hợp đồng đang chạy, ngân sách còn lại của từng dự án. Ngân sách có thể nhập từ Excel theo WBS × mã chi phí.',
-    },
-    {
-      title: 'Chạy thử một dự án',
-      text: 'Chọn một dự án đang thi công có đội ngũ sẵn lòng thử. Đi đủ một vòng: đề nghị mua → duyệt → đặt hàng → nhập kho → xuất cho công trình → báo cáo chi phí.',
-    },
-    {
-      title: 'Chạy song song rồi chuyển hẳn',
-      text: 'Giữ Excel song song một đến hai kỳ báo cáo để đối chiếu. Khi số liệu khớp, chốt ngày ngừng cập nhật file cũ và đưa các dự án còn lại vào hệ thống.',
-    },
+    { title: 'Khảo sát', text: 'Rà soát các file đang dùng, quy trình bán hàng, duyệt và thu tiền hiện tại.' },
+    { title: 'Cấu hình', text: 'Thiết lập pháp nhân, dự án, phân khu, vai trò, quy trình duyệt và quy tắc nghiệp vụ.' },
+    { title: 'Chuyển dữ liệu', text: 'Nhập sản phẩm hàng loạt từ tệp với bước xem trước – xác nhận; chuyển khách hàng, giao dịch đang chạy theo phạm vi thống nhất.' },
+    { title: 'Chạy song song', text: 'Vận hành thử một dự án hoặc phân khu, đối chiếu số liệu với bảng tính cũ.' },
+    { title: 'Mở rộng', text: 'Đưa các dự án, phân hệ và đại lý còn lại vào hệ thống khi đội ngũ đã quen.' },
   ],
 
-  limitsTitle: 'Nói rõ phạm vi của LandCore',
+  limitsTitle: 'Nói rõ để doanh nghiệp quyết định đúng',
   limits: [
-    'Giao diện LandCore hiện chỉ có tiếng Việt.',
-    'Gantt công việc tính theo ngày lịch (chưa có lịch làm việc, ngày nghỉ lễ) và chưa nhập / xuất tệp Microsoft Project hoặc Primavera.',
-    'Không cài sẵn định mức, đơn giá Nhà nước: doanh nghiệp nhập các bộ định mức, bảng giá đã công bố từ file Excel và tự kiểm tra.',
-    'Excel vẫn có chỗ đứng: dán dữ liệu dự toán qua lại với Excel, nhập định mức, ngân sách, WBS từ Excel và xuất báo cáo ra Excel.',
+    'Nhập hàng loạt hiện có cho danh mục sản phẩm; chuyển đổi dữ liệu khác được thực hiện như một hạng mục triển khai theo phạm vi.',
+    'Hợp đồng được sinh ở dạng .docx; LandCore chưa có chữ ký số / ký điện tử.',
+    'Khách hàng chưa tự giữ chỗ, đặt cọc hay thanh toán trực tuyến trên cổng khách hàng.',
+    'Phần mềm không thay thế được quy trình: hiệu quả phụ thuộc vào việc thống nhất quy tắc nghiệp vụ trước khi triển khai.',
   ],
 
   faqTitle: 'Câu hỏi thường gặp',
   faq: [
-    {
-      q: 'Chuyển từ Excel sang phần mềm quản lý xây dựng mất bao lâu?',
-      a: 'Tùy phạm vi và mức độ sạch của dữ liệu danh mục. Cách an toàn là bắt đầu với một dự án thử, chạy song song một đến hai kỳ báo cáo rồi mới mở rộng.',
-    },
-    {
-      q: 'Có phải bỏ hẳn Excel không?',
-      a: 'Không. Excel vẫn hữu ích để tính nhanh và phân tích riêng. LandCore cho nhập một số dữ liệu từ Excel (định mức, ngân sách, WBS, sao kê ngân hàng) và xuất báo cáo ra Excel.',
-    },
-    {
-      q: 'Dự toán đang làm trên Excel có dùng lại được không?',
-      a: 'Bảng dự toán trong LandCore cho sao chép – dán qua lại với Excel, còn bộ định mức nhập được từ file Excel kèm xem trước lỗi từng dòng. Với dữ liệu lịch sử lớn, nên thử trên một mẫu trước khi chốt phạm vi chuyển.',
-    },
-    {
-      q: 'Đội công trường có phải cài ứng dụng không?',
-      a: 'Không có ứng dụng riêng; LandCore là web dùng được trên trình duyệt điện thoại. Ghi vấn đề hiện trường kèm ảnh làm được khi mất mạng và tự đồng bộ lại; nhật ký và báo cáo tiến độ cần có mạng.',
-    },
-    {
-      q: 'Doanh nghiệp nhỏ có cần ERP không?',
-      a: 'Không phải lúc nào cũng cần. Nếu làm ít công trình và chủ doanh nghiệp nắm trực tiếp mọi khoản chi, một bộ Excel tổ chức tốt có thể vẫn đủ. ERP phát huy khi có nhiều dự án, nhiều người cùng nhập số và cần kiểm soát phê duyệt.',
-    },
+    { q: 'Có thể tiếp tục dùng Excel song song không?', a: 'Có. Report Studio và dashboard cho phép xuất Excel/CSV để phân tích thêm; việc xuất được ghi nhật ký kiểm toán. Điểm khác là dữ liệu gốc nằm ở một nơi.' },
+    { q: 'Dữ liệu bảng hàng hiện tại có đưa vào được không?', a: 'Danh mục sản phẩm có chức năng nhập hàng loạt từ tệp với bước xem trước và xác nhận. Dữ liệu khách hàng, giao dịch đang chạy được chuyển theo phạm vi thống nhất trong dự án triển khai.' },
+    { q: 'Chuyển đổi mất bao lâu?', a: 'Phụ thuộc số dự án, số phân hệ và mức độ sạch của dữ liệu hiện có. Thời gian cụ thể được thống nhất sau buổi khảo sát.' },
+    { q: 'Doanh nghiệp nhỏ có cần LandCore không?', a: 'Nếu chỉ có một dự án nhỏ và không làm việc qua đại lý, bảng tính có thể vẫn đủ. LandCore phù hợp khi số dự án, đại lý và giao dịch tăng lên, và cần kiểm soát, phân quyền, báo cáo theo thời gian thực.' },
   ],
 
-  ctaTitle: 'Xem LandCore trên nghiệp vụ giống công việc của bạn',
-  ctaText: 'Đặt lịch demo để xem dự toán, ngân sách, mua hàng và báo cáo chi phí chạy trên cùng một hệ thống – và cùng đánh giá thẳng thắn Excel của bạn đã đủ dùng hay chưa.',
+  galleryTitle: 'Những việc bảng tính khó làm – trên hệ thống LandCore thật',
+  galleryLead: 'Ảnh chụp từ LandCore với dữ liệu demo: bảng hàng, giữ chỗ, cổng mở bán, công nợ, phê duyệt và bảng điều hành.',
+  ctaTitle: 'Xem quy trình của doanh nghiệp bạn chạy trên LandCore',
+  ctaText: 'Đặt lịch demo trên dữ liệu mẫu: từ bảng hàng, giữ chỗ, hợp đồng tới thu tiền và báo cáo điều hành.',
 };
-
 export type CompareContent = typeof compare;

@@ -11,7 +11,7 @@ import { track } from '../lib/analytics';
 export function CallbackForm({ placement, tone = 'dark' }: { placement: string; tone?: 'dark' | 'light' }) {
   const { c, locale, path } = useLocale();
   const t = c.ui.callback;
-  const e = c.pages.form.errors;
+  const e = c.ui.form.errors;
   const uid = useId();
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -74,16 +74,16 @@ export function CallbackForm({ placement, tone = 'dark' }: { placement: string; 
           {err.phone && <p id={`${uid}-ep`} className={errCls}>{err.phone}</p>}
         </div>
         <button type="submit" disabled={sending} className="h-11 whitespace-nowrap rounded-lg bg-accent px-5 text-[15px] font-semibold text-navy hover:bg-accent-600 disabled:opacity-70">
-          {sending ? c.pages.form.sending : t.submit}
+          {sending ? c.ui.form.sending : t.submit}
         </button>
       </div>
       <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
-        <input tabIndex={-1} autoComplete="off" name="website" value={hp} onChange={ev => setHp(ev.target.value)} />
+        <input tabIndex={-1} autoComplete="off" name="website" aria-label={c.ui.form.fields.honeypot} value={hp} onChange={ev => setHp(ev.target.value)} />
       </div>
       <label className={`mt-3 flex cursor-pointer gap-2.5 text-[13.5px] leading-relaxed ${sub}`}>
         <input type="checkbox" checked={consent} onChange={ev => setConsent(ev.target.checked)} className="mt-1 h-4 w-4 shrink-0 accent-[#FF8A00]"
           aria-invalid={err.consent ? true : undefined} />
-        <span>{t.consent} <Link to={path('privacy')} target="_blank" className={`font-semibold underline ${dark ? 'text-white' : 'text-brand'}`}>{c.pages.form.fields.consentLink}</Link>.</span>
+        <span>{t.consent} <Link to={path('privacy')} target="_blank" className={`font-semibold underline ${dark ? 'text-white' : 'text-brand'}`}>{c.ui.form.fields.consentLink}</Link>.</span>
       </label>
       {err.consent && <p className={errCls}>{err.consent}</p>}
       {err.form && <p role="alert" className={errCls}>{err.form}</p>}

@@ -9,12 +9,14 @@ export function MobileCtaBar({ hidden = false }: { hidden?: boolean }) {
   const { c, path } = useLocale();
   if (hidden) return null;
   const phone = site.contact.phone;
-  const cell = 'flex flex-1 flex-col items-center justify-center gap-0.5 py-2 text-[12.5px] font-semibold';
+  const cell = 'flex flex-1 items-center justify-center gap-2 rounded-lg text-[14px] font-semibold h-11';
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 flex border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(8,38,83,0.08)] backdrop-blur lg:hidden">
-      {phone && <a href={telHref(phone)} onClick={() => track('click_phone', { placement: 'mobile_bar' })} className={`${cell} text-brand`}><Phone className="h-5 w-5" aria-hidden="true" />{c.ui.mobileBar.call}</a>}
-      <Link to={path('demo')} onClick={() => track('click_demo', { placement: 'mobile_bar' })} className={`${cell} text-brand`}><CalendarCheck className="h-5 w-5" aria-hidden="true" />{c.ui.mobileBar.demo}</Link>
-      <Link to={path('consultation')} onClick={() => track('click_consultation', { placement: 'mobile_bar' })} className={`${cell} m-1.5 rounded-lg bg-accent text-navy`}><MessageSquareText className="h-5 w-5" aria-hidden="true" />{c.ui.mobileBar.consult}</Link>
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 px-3 pb-[calc(env(safe-area-inset-bottom)+8px)] pt-2 shadow-[0_-8px_24px_-12px_rgba(11,31,59,0.2)] backdrop-blur lg:hidden">
+      <div className="flex gap-2">
+        {phone && <a href={telHref(phone)} onClick={() => track('click_phone', { placement: 'mobile_bar' })} aria-label={c.ui.mobileBar.call} className={`${cell} max-w-[3rem] text-navy ring-1 ring-inset ring-line`}><Phone className="h-5 w-5" aria-hidden="true" /></a>}
+        <Link to={path('contact')} onClick={() => track('click_consultation', { placement: 'mobile_bar' })} className={`${cell} text-navy ring-1 ring-inset ring-navy/20`}><MessageSquareText className="h-4 w-4" aria-hidden="true" />{c.ui.mobileBar.consult}</Link>
+        <Link to={path('demo')} onClick={() => track('click_demo', { placement: 'mobile_bar' })} className={`${cell} bg-gold-sheen text-navy shadow-gold`}><CalendarCheck className="h-4 w-4" aria-hidden="true" />{c.ui.mobileBar.demo}</Link>
+      </div>
     </div>
   );
 }

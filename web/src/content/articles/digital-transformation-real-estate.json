@@ -1,0 +1,328 @@
+{
+ "key": "digital-transformation-real-estate",
+ "published": "2026-10-08",
+ "topic": "real-estate-technology",
+ "cover": "home",
+ "modules": [
+  "projects",
+  "sales",
+  "analytics"
+ ],
+ "related": [
+  "erp-implementation-roadmap-real-estate",
+  "real-estate-erp-vs-spreadsheets",
+  "proptech-trends-vietnam"
+ ],
+ "vi": {
+  "slug": "chuyen-doi-so-doanh-nghiep-bat-dong-san",
+  "title": "Chuyển đổi số doanh nghiệp bất động sản: bắt đầu từ dữ liệu gốc",
+  "description": "Chuyển đổi số trong doanh nghiệp bất động sản không bắt đầu từ ứng dụng hào nhoáng mà từ dữ liệu gốc: bảng hàng, giao dịch, tiền thu, phê duyệt.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "“Chuyển đổi số” đã trở thành cụm từ quen thuộc trong mọi kế hoạch chiến lược của doanh nghiệp bất động sản. Nhưng khi hỏi cụ thể đã chuyển đổi được gì, câu trả lời thường là: có website, có fanpage, có ứng dụng xem dự án 3D, có nhóm chat cho từng dự án. Trong khi đó, bảng hàng vẫn là file Excel gửi qua tin nhắn, phiếu thu vẫn ký tay, công nợ vẫn được tổng hợp cuối tháng bởi một người."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này đề xuất một cách nhìn thực tế hơn: chuyển đổi số trong doanh nghiệp bất động sản bắt đầu từ dữ liệu gốc của hoạt động kinh doanh, không phải từ các công cụ hướng ra khách hàng. Khi dữ liệu gốc đúng và được chia sẻ có kiểm soát, các công cụ phía trước mới phát huy tác dụng."
+   },
+   {
+    "type": "h2",
+    "text": "Ba tầng của chuyển đổi số"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "layers",
+     "kind": "stack",
+     "title": "Ba tầng chuyển đổi số trong doanh nghiệp bất động sản",
+     "caption": "Tầng dữ liệu gốc và quy trình là nền móng; tầng phân tích và AI chỉ đáng tin khi hai tầng dưới đã vững.",
+     "alt": "Sơ đồ ba tầng chuyển đổi số: tầng trên là phân tích, dashboard và AI; tầng giữa là quy trình số có phê duyệt và phân quyền; tầng dưới là dữ liệu gốc gồm bảng hàng, giao dịch, hợp đồng, tiền thu.",
+     "layers": [
+      {
+       "label": "Phân tích, dashboard, AI",
+       "detail": "Ra quyết định nhanh trên số liệu đúng"
+      },
+      {
+       "label": "Quy trình số",
+       "detail": "Giữ chỗ, đặt cọc, duyệt, ký, thu tiền"
+      },
+      {
+       "label": "Dữ liệu gốc",
+       "detail": "Dự án, căn, khách, giao dịch, hợp đồng, phiếu thu"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Tầng 1: dữ liệu gốc"
+   },
+   {
+    "type": "p",
+    "text": "Đây là những đối tượng mà mọi phòng ban cùng dùng: dự án và cấu trúc phân khu, sản phẩm và trạng thái, khách hàng, giao dịch, hợp đồng, lịch thanh toán, phiếu thu. Yêu cầu của tầng này: mỗi đối tượng chỉ có một bản ghi chính thức, có mã duy nhất, có lịch sử thay đổi."
+   },
+   {
+    "type": "h3",
+    "text": "Tầng 2: quy trình số"
+   },
+   {
+    "type": "p",
+    "text": "Khi dữ liệu gốc đã có, các quy trình được thực hiện trên chính dữ liệu đó thay vì trên giấy và tin nhắn: giữ chỗ trên hệ thống, phiếu thu được xác nhận bởi người thứ hai trên hệ thống, hợp đồng được soạn từ giao dịch và duyệt qua quy trình. Mỗi bước tự cập nhật dữ liệu gốc."
+   },
+   {
+    "type": "h3",
+    "text": "Tầng 3: phân tích và AI"
+   },
+   {
+    "type": "p",
+    "text": "Dashboard, báo cáo tự thiết kế, phân tích đầu tư và trợ lý AI đọc từ dữ liệu gốc. Nếu tầng 1 và tầng 2 chưa vững, tầng 3 chỉ trình bày đẹp hơn những con số sai."
+   },
+   {
+    "type": "h2",
+    "text": "Vì sao nhiều dự án chuyển đổi số không đạt kỳ vọng"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Bắt đầu từ công cụ thay vì vấn đề: mua phần mềm trước khi thống nhất quy trình và định nghĩa dữ liệu.",
+     "Số hóa nguyên trạng: đưa quy trình giấy lên phần mềm mà không bỏ bớt bước thừa, không xác định lại ai chịu trách nhiệm.",
+     "Chạy song song quá lâu: hệ thống mới và Excel cùng tồn tại, người dùng không biết tin bên nào.",
+     "Thiếu người sở hữu nghiệp vụ: dự án do IT dẫn dắt, phòng kinh doanh và kế toán chỉ “hỗ trợ”.",
+     "Đo bằng số tính năng thay vì kết quả: không ai đo thời gian tổng hợp báo cáo hay số lần bán trùng trước và sau."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Năm câu hỏi đánh giá mức độ sẵn sàng"
+   },
+   {
+    "type": "p",
+    "text": "Trước khi lập kế hoạch, ban điều hành nên trả lời thẳng thắn năm câu hỏi:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Có ai trả lời được ngay số căn còn lại của từng dự án mà không cần gọi điện hỏi?",
+     "Có biết chính xác ai đã đổi trạng thái một căn và lúc nào không?",
+     "Doanh số của kinh doanh và kế toán có khớp nhau không?",
+     "Có danh sách đợt thanh toán sắp đến hạn được cập nhật hằng ngày không?",
+     "Khi một nhân viên nghỉ việc, dữ liệu khách hàng họ phụ trách còn lại ở đâu?"
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Mỗi câu trả lời “không” là một điểm khởi đầu cụ thể cho chuyển đổi số."
+   },
+   {
+    "type": "h2",
+    "text": "Lộ trình theo giai đoạn"
+   },
+   {
+    "type": "p",
+    "text": "Một lộ trình thực tế cho chủ đầu tư quy mô vừa thường đi theo thứ tự rủi ro:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Bảng hàng, trạng thái căn, giữ chỗ – nơi rủi ro bán trùng và tranh chấp cao nhất.",
+     "Đặt cọc, phiếu thu, hợp đồng, lịch thanh toán – nơi gắn với tiền.",
+     "Đại lý, hoa hồng, CRM – nơi gắn với kênh phân phối.",
+     "Dashboard điều hành, báo cáo, phân tích đầu tư, dòng tiền.",
+     "AI ở mức đọc và gợi ý, khi dữ liệu đã đủ tin cậy."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Mỗi giai đoạn có thước đo riêng: số lần bán trùng, thời gian từ đặt cọc đến ký hợp đồng, số ngày tổng hợp công nợ, độ lệch doanh số giữa các phòng ban."
+   },
+   {
+    "type": "h2",
+    "text": "Vai trò của con người"
+   },
+   {
+    "type": "p",
+    "text": "Chuyển đổi số không thay thế đội ngũ kinh doanh hay kế toán. Nó thay đổi công việc của họ: ít thời gian nhập liệu và đối chiếu, nhiều thời gian cho khách hàng và phân tích. Thành công phụ thuộc vào việc chọn đúng người sở hữu nghiệp vụ cho từng giai đoạn, đào tạo theo vai trò và lắng nghe phản hồi trong vài tuần đầu. Một nguyên tắc nên giữ: lãnh đạo dùng chính hệ thống mới trong các cuộc họp – khi tổng giám đốc mở dashboard thay vì hỏi file Excel, cả tổ chức sẽ chuyển theo."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ chuyển đổi số như thế nào"
+   },
+   {
+    "type": "p",
+    "text": "LandCore được thiết kế theo đúng ba tầng trên: dữ liệu gốc về dự án, quỹ đất, sản phẩm, khách hàng, giao dịch, hợp đồng và thu tiền với lịch sử chỉ ghi thêm; quy trình số có phê duyệt, tách nhiệm vụ và phân quyền theo vai trò, pháp nhân, dự án; tầng phân tích gồm dashboard điều hành, dashboard động, Report Studio, phân tích đầu tư và trợ lý AI chỉ đọc. Doanh nghiệp có thể triển khai theo từng giai đoạn, bắt đầu từ bảng hàng và giao dịch."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Chuyển đổi số có cần bắt đầu bằng AI không?",
+    "a": "Không. AI chỉ hữu ích khi dữ liệu gốc và quy trình đã đúng. Nên bắt đầu từ bảng hàng, giao dịch và thu tiền."
+   },
+   {
+    "q": "Doanh nghiệp nhỏ có cần chuyển đổi số không?",
+    "a": "Có, nhưng ở quy mô phù hợp: chuẩn hóa dữ liệu và một vài quy trình rủi ro cao trước, không cần triển khai mọi phân hệ."
+   },
+   {
+    "q": "Ai nên dẫn dắt dự án chuyển đổi số?",
+    "a": "Một lãnh đạo nghiệp vụ có thẩm quyền, phối hợp với IT. Dự án chỉ do IT dẫn dắt thường thiếu sự tham gia của người dùng chính."
+   }
+  ]
+ },
+ "en": {
+  "slug": "digital-transformation-real-estate",
+  "title": "Digital transformation in real estate: start from source data",
+  "description": "Digital transformation in real estate does not start with flashy apps but with source data: inventory, transactions, collections, approvals and access control.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "“Digital transformation” appears in every real estate strategy plan. Ask what has actually been transformed, though, and the answer is often a website, a fan page, a 3D viewer and a chat group per project – while the inventory is still an Excel file sent by message, receipts are still signed by hand and receivables are still compiled at month end by one person."
+   },
+   {
+    "type": "p",
+    "text": "This article proposes a more practical view: in real estate, digital transformation starts with the source data of the business, not with customer-facing tools. Once source data is correct and shared under control, front-end tools can deliver."
+   },
+   {
+    "type": "h2",
+    "text": "Three layers of digital transformation"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "layers",
+     "kind": "stack",
+     "title": "Three layers of digital transformation in real estate",
+     "caption": "Source data and processes are the foundation; analytics and AI are only trustworthy once the two lower layers are solid.",
+     "alt": "Three-layer diagram: analytics, dashboards and AI on top; digital processes with approvals and access control in the middle; source data – inventory, transactions, contracts, receipts – at the bottom.",
+     "layers": [
+      {
+       "label": "Analytics, dashboards, AI",
+       "detail": "Fast decisions on correct numbers"
+      },
+      {
+       "label": "Digital processes",
+       "detail": "Hold, deposit, approve, sign, collect"
+      },
+      {
+       "label": "Source data",
+       "detail": "Projects, units, customers, deals, contracts, receipts"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Layer 1: source data"
+   },
+   {
+    "type": "p",
+    "text": "The objects every department shares: projects and their structure, units and status, customers, transactions, contracts, payment schedules and receipts. Each must have one official record, a unique code and change history."
+   },
+   {
+    "type": "h3",
+    "text": "Layer 2: digital processes"
+   },
+   {
+    "type": "p",
+    "text": "With source data in place, processes run on that data instead of paper and chat: holds in the system, receipts confirmed by a second person in the system, contracts drafted from transactions and approved through workflow. Each step updates the source data."
+   },
+   {
+    "type": "h3",
+    "text": "Layer 3: analytics and AI"
+   },
+   {
+    "type": "p",
+    "text": "Dashboards, self-service reports, investment analysis and AI assistants read from source data. If layers 1 and 2 are weak, layer 3 only presents wrong numbers more attractively."
+   },
+   {
+    "type": "h2",
+    "text": "Why many transformation projects disappoint"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Starting from tools rather than problems: buying software before agreeing processes and data definitions.",
+     "Digitising as-is: moving paper processes into software without removing steps or redefining accountability.",
+     "Running in parallel too long: the new system and Excel coexist and users do not know which to trust.",
+     "No business owner: IT leads while sales and accounting merely “support”.",
+     "Measuring features, not outcomes: nobody measures report preparation time or double sales before and after."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Five readiness questions"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Can anyone state remaining units per project without phoning around?",
+     "Do you know exactly who changed a unit’s status, and when?",
+     "Do sales and accounting report the same sales figure?",
+     "Is there a daily-updated list of instalments about to fall due?",
+     "When a salesperson leaves, where does their customer data go?"
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Every “no” is a concrete starting point."
+   },
+   {
+    "type": "h2",
+    "text": "A phased roadmap"
+   },
+   {
+    "type": "p",
+    "text": "A practical roadmap for a mid-sized developer follows risk:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Inventory, unit status, holds – where double-selling and disputes are most likely.",
+     "Deposits, receipts, contracts, payment schedules – where money is involved.",
+     "Agencies, commissions, CRM – the distribution channel.",
+     "Executive dashboards, reporting, investment analysis, cash flow.",
+     "AI at read-and-suggest level, once data is reliable."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Each phase has its own measure: double sales, days from deposit to contract, days to compile receivables, sales variance between departments. Measure them before you start, so the improvement can be shown rather than asserted – a baseline taken in the first month is often the most persuasive argument for the next phase."
+   },
+   {
+    "type": "h2",
+    "text": "The human side"
+   },
+   {
+    "type": "p",
+    "text": "Digital transformation does not replace sales or accounting staff; it changes their work – less data entry and reconciliation, more time for customers and analysis. Success depends on the right business owner per phase, role-based training and listening in the first weeks. One rule: leaders use the new system in meetings. When the CEO opens the dashboard instead of asking for a spreadsheet, the organisation follows."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports transformation"
+   },
+   {
+    "type": "p",
+    "text": "LandCore follows these three layers: source data for projects, land, units, customers, transactions, contracts and collections with append-only history; digital processes with approvals, segregation of duties and access by role, legal entity and project; and an analytics layer with the executive dashboard, dynamic dashboards, Report Studio, investment analysis and a read-only AI assistant. You can roll it out in phases, starting with inventory and transactions."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Should digital transformation start with AI?",
+    "a": "No. AI is only useful once source data and processes are right. Start with inventory, transactions and collections."
+   },
+   {
+    "q": "Does a small company need digital transformation?",
+    "a": "Yes, at the right scale: standardise data and a few high-risk processes first; you do not need every module."
+   },
+   {
+    "q": "Who should lead it?",
+    "a": "A business leader with authority, working with IT. Projects led by IT alone usually lack key-user involvement."
+   }
+  ]
+ }
+}

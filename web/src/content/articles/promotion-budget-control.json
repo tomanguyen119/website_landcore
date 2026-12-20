@@ -1,0 +1,420 @@
+{
+  "key": "promotion-budget-control",
+  "published": "2026-09-16",
+  "topic": "real-estate-management",
+  "cover": "promotions",
+  "modules": [
+    "pricing",
+    "sales",
+    "marketing"
+  ],
+  "related": [
+    "sales-policy-discounts",
+    "marketing-campaign-cpl",
+    "sales-dashboard-metrics"
+  ],
+  "vi": {
+    "slug": "kiem-soat-ngan-sach-khuyen-mai-bat-dong-san",
+    "title": "Kiểm soát ngân sách khuyến mãi bất động sản: suất và hạn mức",
+    "description": "Kiểm soát ngân sách khuyến mãi bất động sản: giới hạn suất ưu đãi, ngân sách theo chương trình, giữ và trả suất an toàn, cộng dồn, báo cáo chi phí thực tế.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Khuyến mãi là công cụ quen thuộc để kích cầu trong các đợt mở bán bất động sản: tặng gói nội thất cho 50 khách đầu tiên, hỗ trợ lãi suất 12 tháng, miễn phí quản lý hai năm, chiết khấu thêm cho khách giữ chỗ sớm. Mỗi chương trình đều có chi phí thật, nhưng chi phí đó thường không hiện ra ngay trên sổ sách. Nó nằm rải rác trong giá bán thực thu thấp hơn, trong khoản chi mua quà tặng, trong cam kết hỗ trợ lãi suất kéo dài nhiều tháng. Đến khi tổng hợp, doanh nghiệp mới phát hiện số suất đã trao vượt kế hoạch hoặc ngân sách đã tiêu gấp rưỡi."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này tập trung vào câu hỏi: làm sao kiểm soát ngân sách khuyến mãi ngay tại thời điểm bán, chứ không phải phát hiện khi đã quá muộn."
+      },
+      {
+        "type": "h2",
+        "text": "Hai loại giới hạn: số suất và ngân sách"
+      },
+      {
+        "type": "p",
+        "text": "Một chương trình khuyến mãi nên có ít nhất một trong hai giới hạn, nhiều trường hợp cần cả hai:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Giới hạn số suất: ví dụ chỉ 50 khách đầu tiên được tặng gói nội thất. Phù hợp với ưu đãi có giá trị tương đối đồng đều.",
+          "Giới hạn ngân sách: ví dụ tổng giá trị hỗ trợ lãi suất không vượt một mức đã duyệt. Phù hợp với ưu đãi có giá trị thay đổi theo giá căn hoặc theo khoản vay."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Giới hạn phải được kiểm tra tự động mỗi khi một giao dịch muốn dùng ưu đãi. Nếu kiểm tra bằng cách cuối ngày đếm lại trên bảng tính, trong ngày mở bán sôi động con số có thể vượt trước khi ai kịp nhận ra."
+      },
+      {
+        "type": "h2",
+        "text": "Vòng đời của một suất khuyến mãi"
+      },
+      {
+        "type": "p",
+        "text": "Điểm khó trong kiểm soát suất là giao dịch bất động sản không chốt ngay. Khách giữ chỗ hôm nay, có thể đặt cọc sau ba ngày hoặc hủy. Nếu suất chỉ được trừ khi ký hợp đồng, nhiều khách cùng được hứa một suất cuối cùng. Nếu suất bị trừ vĩnh viễn ngay khi báo giá, các giao dịch hủy sẽ làm “mất” suất."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "promo-slot-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời một suất khuyến mãi",
+          "caption": "Suất được giữ tạm khi báo giá, xác nhận khi giao dịch chắc chắn và trả lại khi hủy; mọi bước phải an toàn khi nhiều giao dịch xảy ra cùng lúc.",
+          "alt": "Lưu đồ năm bước: kiểm tra điều kiện, giữ suất tạm khi báo giá, xác nhận suất khi đặt cọc hoặc ký, trả suất khi hủy hoặc hết hạn, báo cáo suất và ngân sách còn lại.",
+          "steps": [
+            {
+              "label": "Kiểm tra điều kiện",
+              "detail": "Căn, đợt, kênh, khách"
+            },
+            {
+              "label": "Giữ suất tạm",
+              "detail": "Khi báo giá có khuyến mãi"
+            },
+            {
+              "label": "Xác nhận suất",
+              "detail": "Khi giao dịch được chốt"
+            },
+            {
+              "label": "Trả suất",
+              "detail": "Khi hủy hoặc hết hạn giữ"
+            },
+            {
+              "label": "Báo cáo",
+              "detail": "Suất, ngân sách còn lại"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "p",
+        "text": "Mô hình giữ, xác nhận, trả lại giải quyết cả hai vấn đề. Suất được giữ tạm khi báo giá, được xác nhận khi giao dịch đạt mốc doanh nghiệp quy định, và được trả về quỹ khi giao dịch hủy hoặc báo giá hết hạn. Các thao tác này phải an toàn khi nhiều nhân viên cùng thao tác trong cùng một giây, nghĩa là được xử lý ở tầng dữ liệu chứ không chỉ kiểm tra trên giao diện."
+      },
+      {
+        "type": "h2",
+        "text": "Cộng dồn với chính sách bán hàng"
+      },
+      {
+        "type": "p",
+        "text": "Khuyến mãi hiếm khi đứng một mình. Nó cộng với chiết khấu thanh toán nhanh, chiết khấu khách cũ, chính sách đại lý. Cần quy định rõ khuyến mãi nào được cộng dồn, khuyến mãi nào loại trừ nhau, và tổng ưu đãi tối đa trên một giao dịch. Vượt tổng tối đa thì giao dịch phải qua phê duyệt chiết khấu với người có thẩm quyền."
+      },
+      {
+        "type": "p",
+        "text": "Một điểm hay bị nhầm là cách thể hiện khuyến mãi trên lịch thanh toán. Ưu đãi trừ vào tổng giá và hiển thị phân bổ theo đợt giúp khách hiểu mình được lợi ở đâu. Với ưu đãi có điều kiện, chẳng hạn chỉ hưởng nếu thanh toán đủ trước một ngày nhất định, cần đánh dấu rõ là ưu đãi tạm tính để không gây tranh chấp nếu khách không đáp ứng điều kiện."
+      },
+      {
+        "type": "h2",
+        "text": "Đo chi phí thực của khuyến mãi"
+      },
+      {
+        "type": "p",
+        "text": "Ngân sách khuyến mãi chỉ có ý nghĩa khi so được với kết quả. Báo cáo khuyến mãi nên trả lời:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "promo-report",
+          "kind": "matrix",
+          "title": "Ví dụ báo cáo theo chương trình khuyến mãi",
+          "caption": "Ví dụ giả định. Theo dõi suất đã dùng, giá trị ưu đãi và số giao dịch giúp đánh giá chương trình nào thực sự hiệu quả.",
+          "alt": "Bảng ví dụ giả định ba chương trình khuyến mãi với các cột suất đã dùng trên tổng suất, giá trị ưu đãi đã xác nhận, số giao dịch đã ký.",
+          "corner": "Chương trình",
+          "columns": [
+            "Suất dùng / tổng",
+            "Ưu đãi đã xác nhận",
+            "Giao dịch đã ký"
+          ],
+          "rows": [
+            {
+              "label": "Gói nội thất 50 khách đầu",
+              "cells": [
+                "42 / 50",
+                "Theo giá trị gói",
+                "38"
+              ]
+            },
+            {
+              "label": "Hỗ trợ lãi suất 12 tháng",
+              "cells": [
+                "Không giới hạn suất",
+                "68% ngân sách",
+                "25"
+              ]
+            },
+            {
+              "label": "Giữ chỗ sớm",
+              "cells": [
+                "120 / 150",
+                "Theo % giá bán",
+                "71"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Bao nhiêu suất đã giữ, đã xác nhận, đã trả lại.",
+          "Tổng giá trị ưu đãi đã xác nhận so với ngân sách được duyệt.",
+          "Số giao dịch đi đến ký hợp đồng trong số giao dịch có dùng khuyến mãi.",
+          "Khuyến mãi phân bổ theo dự án, phân khu, kênh bán."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Khi kết hợp với chi phí marketing, doanh nghiệp có thể so sánh chi phí trên mỗi giao dịch thành công giữa các chương trình và quyết định chương trình nào nên kéo dài."
+      },
+      {
+        "type": "h2",
+        "text": "Phê duyệt và thay đổi chương trình"
+      },
+      {
+        "type": "p",
+        "text": "Chương trình khuyến mãi nên được duyệt như một phiên bản chính sách: có phạm vi, thời gian, giới hạn suất, ngân sách và quy tắc cộng dồn. Khi muốn tăng suất hoặc kéo dài thời gian, tạo phiên bản mới thay vì sửa trực tiếp, để giao dịch đã áp dụng vẫn tham chiếu đúng phiên bản cũ."
+      },
+      {
+        "type": "h2",
+        "text": "Checklist trước khi tung khuyến mãi"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Mô tả điều kiện bằng dữ liệu đo được, không dùng tiêu chí cảm tính.",
+          "Xác định giới hạn suất, ngân sách hoặc cả hai, và người duyệt khi muốn tăng.",
+          "Quy định mốc xác nhận suất và thời điểm trả suất.",
+          "Viết rõ quy tắc cộng dồn với các chính sách đang hiệu lực.",
+          "Chạy mô phỏng trên vài tình huống tiêu biểu để ước tính chi phí.",
+          "Thống nhất cách thể hiện ưu đãi trên báo giá, lịch thanh toán và hợp đồng."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ kiểm soát khuyến mãi ra sao"
+      },
+      {
+        "type": "p",
+        "text": "Khuyến mãi trên LandCore là phần mở rộng của chính sách bán hàng: điều kiện theo căn, tầng, đợt mở bán, đại lý, khách cũ, số căn, thanh toán nhanh, giữ chỗ sớm; ưu đãi theo phần trăm đợt thanh toán, quà tặng, hỗ trợ lãi suất, miễn phí quản lý. Mỗi chương trình có quy tắc cộng dồn, tổng tối đa, suất và ngân sách được giữ, xác nhận, trả lại an toàn khi nhiều giao dịch đồng thời. Có mô phỏng chỉ đọc, báo cáo và tập dữ liệu khuyến mãi trong Report Studio. Ưu đãi trừ vào tổng giá, hiển thị theo đợt và đánh dấu ưu đãi có điều kiện. LandCore không ghi sổ hay chi trả khuyến mãi; phần hạch toán do kế toán thực hiện."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Khi nào suất khuyến mãi nên được trừ?",
+        "a": "Nên giữ tạm khi báo giá, xác nhận khi giao dịch đạt mốc doanh nghiệp quy định như đặt cọc, và trả lại khi hủy hoặc hết hạn, để không hứa trùng suất và không mất suất."
+      },
+      {
+        "q": "Có nên giới hạn ngân sách thay vì số suất?",
+        "a": "Với ưu đãi có giá trị khác nhau theo căn như hỗ trợ lãi suất, giới hạn ngân sách phù hợp hơn. Nhiều chương trình nên dùng cả hai."
+      },
+      {
+        "q": "Làm sao biết khuyến mãi có hiệu quả?",
+        "a": "So sánh giá trị ưu đãi đã xác nhận với số giao dịch đi đến ký hợp đồng và chi phí marketing liên quan, theo từng chương trình và kênh."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-promotion-budget-control",
+    "title": "Real Estate Promotion Budget Control: Slots, Caps, Reporting",
+    "description": "How to control real estate promotion budgets: limited slots, programme budgets, safe reserve and release of slots, stacking rules and reporting the real cost.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Promotions are a familiar way to stimulate demand during a launch: a furniture package for the first 50 buyers, 12 months of interest support, two years of free management fees, an extra discount for early holds. Each programme has a real cost, but it rarely shows up immediately in the books. It hides in lower net prices, in purchases of gifts, in interest-support commitments that run for months. By the time anyone adds it up, the business discovers it has granted more slots than planned or spent half again its budget."
+      },
+      {
+        "type": "p",
+        "text": "This article focuses on one question: how do you control promotion budgets at the moment of sale, rather than discovering overruns too late?"
+      },
+      {
+        "type": "h2",
+        "text": "Two kinds of limit: slots and budget"
+      },
+      {
+        "type": "p",
+        "text": "A promotion should have at least one of two limits, and often both:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "A slot limit: only the first 50 buyers receive the furniture package. Suits benefits of roughly equal value.",
+          "A budget limit: total interest support may not exceed an approved amount. Suits benefits whose value depends on the unit price or the loan."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Limits must be checked automatically whenever a transaction wants to use the promotion. Counting on a spreadsheet at the end of the day means the limit can be exceeded on a busy launch day before anyone notices."
+      },
+      {
+        "type": "h2",
+        "text": "The lifecycle of a promotion slot"
+      },
+      {
+        "type": "p",
+        "text": "The difficulty is that real estate deals do not close instantly. A buyer holds today and may deposit in three days or walk away. If the slot is only deducted at signing, several buyers can be promised the last slot. If it is deducted permanently at quotation, cancelled deals make slots disappear."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "promo-slot-lifecycle",
+          "kind": "flow",
+          "title": "The lifecycle of a promotion slot",
+          "caption": "A slot is reserved at quotation, confirmed when the deal is firm and released on cancellation; every step must be safe under concurrent transactions.",
+          "alt": "Five-step flow: check eligibility, reserve the slot at quotation, confirm the slot at deposit or signing, release the slot on cancellation or expiry, report remaining slots and budget.",
+          "steps": [
+            {
+              "label": "Check eligibility",
+              "detail": "Unit, release, channel, buyer"
+            },
+            {
+              "label": "Reserve slot",
+              "detail": "When a quotation uses the promotion"
+            },
+            {
+              "label": "Confirm slot",
+              "detail": "When the deal is firm"
+            },
+            {
+              "label": "Release slot",
+              "detail": "On cancellation or expiry"
+            },
+            {
+              "label": "Report",
+              "detail": "Slots and budget remaining"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "p",
+        "text": "The reserve-confirm-release model solves both problems. The slot is reserved at quotation, confirmed when the deal reaches the milestone you define, and returned to the pool when the deal is cancelled or the quotation expires. These operations must be safe when several salespeople act in the same second, which means enforcing them in the data layer, not just checking in the user interface."
+      },
+      {
+        "type": "h2",
+        "text": "Stacking with sales policies"
+      },
+      {
+        "type": "p",
+        "text": "Promotions rarely stand alone. They combine with early-payment discounts, loyalty discounts and agency policies. Define which promotions stack, which exclude each other, and the maximum total benefit per deal. Above that maximum, the deal needs discount approval from someone with authority."
+      },
+      {
+        "type": "p",
+        "text": "A common source of confusion is how promotions appear on the payment schedule. Deducting the benefit from the total price and showing how it spreads across installments helps buyers see where they gain. For conditional benefits, for instance only if the buyer pays in full before a given date, flag them clearly as provisional to avoid disputes if the condition is not met."
+      },
+      {
+        "type": "h2",
+        "text": "Measuring the real cost"
+      },
+      {
+        "type": "p",
+        "text": "A promotion budget only means something when compared with results. Promotion reporting should answer:"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "promo-report",
+          "kind": "matrix",
+          "title": "Example report by promotion programme",
+          "caption": "Hypothetical example. Tracking slots used, benefit value and deals signed shows which programmes actually work.",
+          "alt": "Hypothetical table of three promotion programmes with columns for slots used over total, confirmed benefit value and signed deals.",
+          "corner": "Programme",
+          "columns": [
+            "Slots used / total",
+            "Benefit confirmed",
+            "Deals signed"
+          ],
+          "rows": [
+            {
+              "label": "Furniture, first 50 buyers",
+              "cells": [
+                "42 / 50",
+                "Package value",
+                "38"
+              ]
+            },
+            {
+              "label": "12-month interest support",
+              "cells": [
+                "No slot limit",
+                "68% of budget",
+                "25"
+              ]
+            },
+            {
+              "label": "Early hold",
+              "cells": [
+                "120 / 150",
+                "% of price",
+                "71"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "ul",
+        "items": [
+          "How many slots have been reserved, confirmed and released.",
+          "Total confirmed benefit against the approved budget.",
+          "How many promoted deals reached a signed contract.",
+          "Benefits by project, subdivision and sales channel."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Combined with marketing spend, this lets you compare the cost per successful deal across programmes and decide which ones to extend."
+      },
+      {
+        "type": "h2",
+        "text": "Approving and changing programmes"
+      },
+      {
+        "type": "p",
+        "text": "A promotion should be approved like a policy version: scope, period, slot limit, budget and stacking rules. To add slots or extend the period, create a new version instead of editing in place, so deals that already used the promotion still refer to the right version."
+      },
+      {
+        "type": "h2",
+        "text": "Checklist before launching a promotion"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Describe conditions with measurable data, not subjective criteria.",
+          "Set the slot limit, budget or both, and who approves an increase.",
+          "Define when a slot is confirmed and when it is released.",
+          "Write the stacking rules against the policies in force.",
+          "Simulate a few typical scenarios to estimate the cost.",
+          "Agree how the benefit appears on quotations, schedules and contracts."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports promotion control"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, promotions extend sales policies: conditions by unit, floor, release, agency, returning buyer, number of units, fast payment and early hold; benefits as a percentage of an installment, gifts, interest support or free management fees. Each programme has stacking rules and an overall maximum, with slots and budgets reserved, confirmed and released safely under concurrent deals. There is a read-only simulation, reporting and a promotions dataset in Report Studio. Benefits are deducted from the total price, shown by installment and flagged when conditional. LandCore does not post or pay promotions; accounting handles that."
+      }
+    ],
+    "faq": [
+      {
+        "q": "When should a promotion slot be deducted?",
+        "a": "Reserve it at quotation, confirm it when the deal reaches your defined milestone such as the deposit, and release it on cancellation or expiry, so slots are neither double-promised nor lost."
+      },
+      {
+        "q": "Should we limit budget rather than slots?",
+        "a": "For benefits whose value varies by unit, such as interest support, a budget limit fits better. Many programmes should use both."
+      },
+      {
+        "q": "How do we know a promotion works?",
+        "a": "Compare confirmed benefit value with the number of deals that reached signing and the related marketing spend, by programme and channel."
+      }
+    ]
+  }
+}

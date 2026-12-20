@@ -28,7 +28,7 @@ function FaqList({ title, faq, id }: { title: string; faq: Faq[]; id: string }) 
   );
 }
 
-export function Security({ page }: { page: PageDef }) {
+export function SecurityPage({ page }: { page: PageDef }) {
   const { c, locale, path } = useLocale();
   const s = c.security;
   return (
@@ -51,7 +51,7 @@ export function Security({ page }: { page: PageDef }) {
           </ol>
         }>
         <div className="mt-8 flex flex-wrap gap-3">
-          <LinkButton to={`${path('consultation')}?source=security`} variant="accent" event="click_consultation" arrow>{c.ui.cta.consult}</LinkButton>
+          <LinkButton to={`${path('contact')}?source=security`} variant="accent" event="click_consultation" arrow>{c.ui.cta.consult}</LinkButton>
           <LinkButton to={path('architecture')} variant="outline">{s.architectureLink}</LinkButton>
         </div>
       </PageHero>
@@ -130,7 +130,7 @@ const archIcons: Record<ArchIcon, LucideIcon> = {
   backup: DatabaseBackup, test: FlaskConical, home: Building2, eye: Eye, key: KeyRound, ai: Bot,
 };
 
-export function Architecture({ page }: { page: PageDef }) {
+export function ArchitecturePage({ page }: { page: PageDef }) {
   const { c, locale, path } = useLocale();
   const a = c.architecture;
   return (
@@ -219,3 +219,6 @@ export function Architecture({ page }: { page: PageDef }) {
     </>
   );
 }
+
+/** Old names, kept until App.tsx imports SecurityPage / ArchitecturePage. */
+export { SecurityPage as Security, ArchitecturePage as Architecture };

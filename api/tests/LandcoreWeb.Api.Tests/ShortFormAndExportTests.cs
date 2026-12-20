@@ -52,9 +52,9 @@ public sealed class ShortFormAndExportTests(ApiFactory f)
     }
 
     [Theory]
-    [InlineData("cost-control-checklist", HttpStatusCode.OK)]
-    [InlineData("unknown-file", HttpStatusCode.BadRequest)]
-    public async Task Resource_download_needs_email_company_and_a_known_resource(string resource, HttpStatusCode expected)
+    [InlineData("landcore-buyers-guide", HttpStatusCode.OK)]
+    [InlineData("../etc/passwd", HttpStatusCode.BadRequest)]
+    public async Task Resource_download_needs_email_company_and_a_valid_resource_key(string resource, HttpStatusCode expected)
     {
         var body = Short("RESOURCE", "Tải tài liệu"); body["email"] = "res@example.test"; body["companyName"] = "Công ty Tài liệu"; body["resource"] = resource;
         var res = await f.Https().PostAsJsonAsync("/api/leads", body);
@@ -70,7 +70,7 @@ public sealed class ShortFormAndExportTests(ApiFactory f)
     public async Task Lead_list_filters_by_type_and_priority_and_scores_quotes()
     {
         var q = LeadApiTests.ValidLead("Ưu tiên cao " + Guid.NewGuid().ToString("N")[..6]);
-        q["type"] = "QUOTE"; q["package"] = "CORPORATE"; q["companySize"] = "1000+"; q["legalEntities"] = "4-10";
+        q["type"] = "QUOTE"; q["package"] = "ENTERPRISE"; q["companySize"] = "1000+"; q["projectCount"] = "20+";
         var code = await Code(await f.Https().PostAsJsonAsync("/api/leads", q));
         var admin = await Login(ApiFactory.AdminEmail, ApiFactory.AdminPassword);
         var list = await admin.GetFromJsonAsync<JsonElement>("/api/admin/leads?type=QUOTE&priority=HIGH&pageSize=100");

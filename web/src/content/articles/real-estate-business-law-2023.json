@@ -1,0 +1,342 @@
+{
+ "key": "real-estate-business-law-2023",
+ "published": "2026-09-15",
+ "topic": "real-estate-technology",
+ "cover": "salesGate",
+ "modules": [
+  "legal",
+  "sales",
+  "finance"
+ ],
+ "related": [
+  "sales-gate-legal-readiness",
+  "land-law-2024-developers",
+  "payment-schedule-design"
+ ],
+ "vi": {
+  "slug": "luat-kinh-doanh-bat-dong-san-2023-quy-trinh",
+  "title": "Luật Kinh doanh BĐS 2023: điều chủ đầu tư cần đổi trong quy trình",
+  "description": "Luật Kinh doanh bất động sản 2023 thay đổi quy trình bán hàng: điều kiện mở bán, đặt cọc, trần thu tiền, công khai thông tin và môi giới.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Luật Kinh doanh bất động sản số 29/2023/QH15 có hiệu lực từ ngày 01/08/2024, cùng thời điểm với Luật Đất đai 2024 và Luật Nhà ở 2023. Phần lớn bài phân tích về luật tập trung vào khía cạnh pháp lý; bài viết này nhìn từ góc độ vận hành: những quy định nào buộc chủ đầu tư và doanh nghiệp phân phối phải thay đổi quy trình, dữ liệu và kiểm soát nội bộ."
+   },
+   {
+    "type": "p",
+    "text": "Lưu ý: bài viết mang tính tham khảo nghiệp vụ, không thay thế ý kiến tư vấn pháp lý. Doanh nghiệp cần đối chiếu với văn bản hướng dẫn hiện hành và ý kiến của bộ phận pháp chế trước khi áp dụng."
+   },
+   {
+    "type": "h2",
+    "text": "Điều kiện đưa nhà ở hình thành trong tương lai vào kinh doanh"
+   },
+   {
+    "type": "p",
+    "text": "Luật yêu cầu nhà ở, công trình xây dựng hình thành trong tương lai đáp ứng các điều kiện trước khi được bán, cho thuê mua. Với nhà ở, chủ đầu tư cần có văn bản của cơ quan quản lý nhà ở cấp tỉnh thông báo nhà ở đủ điều kiện được bán, cho thuê mua, cùng với các điều kiện về hồ sơ dự án, tiến độ xây dựng và bảo lãnh của ngân hàng cho nghĩa vụ tài chính của chủ đầu tư."
+   },
+   {
+    "type": "p",
+    "text": "Hệ quả vận hành: “mở bán” không còn là quyết định của riêng phòng kinh doanh. Doanh nghiệp cần một cổng kiểm soát rõ ràng giữa trạng thái “chưa đủ điều kiện” và “được phép giao dịch”, gắn với danh mục hồ sơ bắt buộc và người chịu trách nhiệm xác minh từng hồ sơ."
+   },
+   {
+    "type": "h2",
+    "text": "Đặt cọc và tiến độ thu tiền"
+   },
+   {
+    "type": "p",
+    "text": "Đây là nhóm quy định ảnh hưởng trực tiếp đến lịch thanh toán và hệ thống thu tiền. Theo luật:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Chủ đầu tư chỉ được thu tiền đặt cọc khi nhà ở đã đủ điều kiện đưa vào kinh doanh, mức đặt cọc không quá 5% giá bán, cho thuê mua; thỏa thuận đặt cọc phải ghi rõ giá bán, diện tích.",
+     "Lần thanh toán đầu tiên, bao gồm cả tiền đặt cọc, không quá 30% giá trị hợp đồng.",
+     "Tổng số tiền thu trước khi bàn giao không quá 70% giá trị hợp đồng; với bên bán là doanh nghiệp có vốn đầu tư nước ngoài, mức này là 50%.",
+     "Trước khi bên mua được cấp giấy chứng nhận, bên bán không được thu quá 95% giá trị hợp đồng."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "payment-caps",
+     "kind": "bars",
+     "title": "Các mốc trần thu tiền nhà ở hình thành trong tương lai",
+     "caption": "Trần thu tiền tính trên giá trị hợp đồng, gồm cả tiền đã thu trước đó. Mức trước bàn giao là 50% nếu bên bán có vốn đầu tư nước ngoài.",
+     "alt": "Biểu đồ cột các mốc trần thu tiền theo Luật Kinh doanh bất động sản 2023: đặt cọc 5% giá bán, lần thanh toán đầu 30%, trước bàn giao 70% và trước khi cấp giấy chứng nhận 95% giá trị hợp đồng.",
+     "unit": "%",
+     "note": "Tóm tắt để tham khảo; đối chiếu văn bản luật và hướng dẫn hiện hành.",
+     "items": [
+      {
+       "label": "Đặt cọc",
+       "value": 5,
+       "tone": "muted"
+      },
+      {
+       "label": "Lần thanh toán đầu",
+       "value": 30
+      },
+      {
+       "label": "Trước bàn giao",
+       "value": 70
+      },
+      {
+       "label": "Trước khi cấp sổ",
+       "value": 95,
+       "tone": "accent"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Hệ quả vận hành: lịch thanh toán của từng phương thức phải được kiểm tra với các mốc trần ngay khi thiết kế, và kiểm tra lại mỗi khi có thay đổi – đổi phương thức thanh toán, điều chỉnh giá, áp dụng chiết khấu thanh toán nhanh. Một chính sách “thanh toán sớm nhận ưu đãi” có thể vô tình đẩy tổng tiền thu vượt trần trước bàn giao nếu không được kiểm tra."
+   },
+   {
+    "type": "h2",
+    "text": "Thanh toán và công khai thông tin"
+   },
+   {
+    "type": "p",
+    "text": "Luật đặt yêu cầu về việc thanh toán trong giao dịch kinh doanh bất động sản qua tài khoản tại tổ chức tín dụng, và yêu cầu doanh nghiệp công khai thông tin về bất động sản đưa vào kinh doanh trên hệ thống thông tin về nhà ở và thị trường bất động sản cũng như trên trang thông tin của doanh nghiệp. Với vận hành, điều này có nghĩa:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Phiếu thu tiền mặt cần được rà soát theo quy định và hướng dẫn hiện hành; ưu tiên chuyển khoản có đối chiếu sao kê.",
+     "Thông tin công khai (pháp lý dự án, tiến độ, giá, phương thức thanh toán) phải nhất quán với dữ liệu nội bộ."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Môi giới và sàn giao dịch"
+   },
+   {
+    "type": "p",
+    "text": "Luật siết chặt hoạt động môi giới: cá nhân hành nghề môi giới phải có chứng chỉ và hành nghề trong một doanh nghiệp kinh doanh dịch vụ môi giới hoặc sàn giao dịch, không hành nghề độc lập. Với chủ đầu tư làm việc với nhiều đại lý, điều này ảnh hưởng đến:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Hồ sơ đối tác: lưu thông tin pháp nhân, chứng chỉ của người môi giới tham gia giao dịch.",
+     "Chi trả hoa hồng: hồ sơ thuế của người nhận, khấu trừ thuế thu nhập cá nhân khi chi cho cá nhân.",
+     "Hợp đồng phân phối: điều khoản về trách nhiệm, phạm vi giỏ hàng và quy trình xử lý khách trùng."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Danh sách việc cần làm cho chủ đầu tư"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Rà soát mọi phương thức thanh toán đang áp dụng với các mốc trần thu tiền.",
+     "Xây dựng danh mục hồ sơ mở bán theo từng loại sản phẩm và quy trình duyệt mở cổng bán hàng.",
+     "Chuẩn hóa mẫu thỏa thuận đặt cọc và hợp đồng mua bán theo quy định và văn bản hướng dẫn.",
+     "Cập nhật hồ sơ đối tác phân phối và quy trình chi hoa hồng.",
+     "Rà soát nội dung công khai thông tin dự án."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ tuân thủ như thế nào"
+   },
+   {
+    "type": "p",
+    "text": "LandCore không cài sẵn “quy tắc pháp lý mặc định”; các tham số do doanh nghiệp khai báo và người có thẩm quyền duyệt. Những gì hệ thống cung cấp:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Cổng mở bán: danh mục hồ sơ từ quy tắc đã duyệt, văn bản pháp lý được người thứ hai xác minh, quyết định mở hoặc đóng cổng qua quy trình phê duyệt.",
+     "Quy tắc trần thu tiền (gồm cọc tối đa và trần riêng cho bên bán có vốn nước ngoài) được kiểm tra trên lịch thanh toán, kể cả khi đổi phương thức thanh toán, tính cả tiền đã thu.",
+     "Hồ sơ thuế người nhận hoa hồng, cảnh báo khi chi cho cá nhân theo Luật Kinh doanh bất động sản 2023.",
+     "Quy tắc chưa được cấu hình thì hệ thống chặn thao tác thay vì tự giả định."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Luật Kinh doanh bất động sản 2023 có hiệu lực từ khi nào?",
+    "a": "Từ ngày 01/08/2024, cùng với Luật Đất đai 2024 và Luật Nhà ở 2023, sớm hơn thời điểm 01/01/2025 ban đầu."
+   },
+   {
+    "q": "Mức đặt cọc tối đa khi bán nhà ở hình thành trong tương lai là bao nhiêu?",
+    "a": "Không quá 5% giá bán, cho thuê mua, và chỉ được thu khi nhà ở đã đủ điều kiện đưa vào kinh doanh."
+   },
+   {
+    "q": "Có cần kiểm tra lại trần thu tiền khi khách đổi phương thức thanh toán không?",
+    "a": "Có. Mọi thay đổi về giá hoặc lịch thanh toán đều có thể làm thay đổi các mốc đã thu so với giá trị hợp đồng, nên cần kiểm tra lại, tính cả tiền đã thu."
+   },
+   {
+    "q": "Bài viết có thay thế tư vấn pháp lý không?",
+    "a": "Không. Đây là tài liệu tham khảo nghiệp vụ; doanh nghiệp cần đối chiếu văn bản hiện hành và ý kiến pháp chế."
+   }
+  ]
+ },
+ "en": {
+  "slug": "vietnam-real-estate-business-law-2023",
+  "title": "Vietnam’s 2023 Real Estate Business Law: what developers must change",
+  "description": "How Vietnam’s 2023 Law on Real Estate Business changes daily sales processes: launch conditions, deposits, payment caps, public disclosure and brokerage rules.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Law No. 29/2023/QH15 on Real Estate Business took effect on 1 August 2024, together with the 2024 Land Law and the 2023 Housing Law. Most commentary focuses on the legal side; this article takes an operational view: which provisions force developers and distributors to change processes, data and internal controls."
+   },
+   {
+    "type": "p",
+    "text": "Note: this is operational guidance, not legal advice. Check current implementing regulations and your legal team’s opinion before applying it."
+   },
+   {
+    "type": "h2",
+    "text": "Conditions for selling off-plan housing"
+   },
+   {
+    "type": "p",
+    "text": "The law requires off-plan housing and buildings to meet conditions before they can be sold or lease-purchased. For housing, the developer needs written notice from the provincial housing authority that the housing is eligible for sale or lease-purchase, together with conditions on project documents, construction progress and a bank guarantee for the developer’s financial obligations."
+   },
+   {
+    "type": "p",
+    "text": "Operational consequence: “opening sales” is no longer a sales-team decision alone. You need a clear gate between “not eligible” and “open for transactions”, tied to a required document list and a named person verifying each document."
+   },
+   {
+    "type": "h2",
+    "text": "Deposits and payment progress"
+   },
+   {
+    "type": "p",
+    "text": "These provisions directly shape payment schedules and collection systems. Under the law:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Developers may only take deposits once the housing is eligible for sale, capped at 5% of the sale or lease-purchase price; the deposit agreement must state the price and area.",
+     "The first payment, including the deposit, may not exceed 30% of the contract value.",
+     "Total collections before handover may not exceed 70% of the contract value, or 50% where the seller is a foreign-invested enterprise.",
+     "Before the buyer receives the certificate, the seller may not collect more than 95% of the contract value."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "payment-caps",
+     "kind": "bars",
+     "title": "Collection caps for off-plan housing",
+     "caption": "Caps apply to the contract value and include amounts already collected. The pre-handover cap is 50% for foreign-invested sellers.",
+     "alt": "Bar chart of collection caps under the 2023 Law on Real Estate Business: deposit 5% of price, first payment 30%, before handover 70% and before certificate issuance 95% of contract value.",
+     "unit": "%",
+     "note": "Summary for reference; check the law and current guidance.",
+     "items": [
+      {
+       "label": "Deposit",
+       "value": 5,
+       "tone": "muted"
+      },
+      {
+       "label": "First payment",
+       "value": 30
+      },
+      {
+       "label": "Before handover",
+       "value": 70
+      },
+      {
+       "label": "Before certificate",
+       "value": 95,
+       "tone": "accent"
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Operational consequence: every payment method’s schedule must be checked against these caps when designed, and again whenever something changes – a switched payment method, a price adjustment or an early-payment discount. A “pay early, get a discount” policy can quietly push collections above the pre-handover cap if nobody checks."
+   },
+   {
+    "type": "h2",
+    "text": "Payments and public disclosure"
+   },
+   {
+    "type": "p",
+    "text": "The law sets requirements for paying through accounts at credit institutions and for disclosing information on properties put up for sale on the national housing and real estate information system and on the company’s own website. In practice:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Cash receipts need review against current rules and guidance; prefer bank transfers reconciled with statements.",
+     "Public information (project legal status, progress, prices, payment methods) must be consistent with internal data."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Brokers and trading floors"
+   },
+   {
+    "type": "p",
+    "text": "The law tightens brokerage: individual brokers need a practising certificate and must work within a brokerage or trading-floor company rather than independently. For developers working with many agencies this affects:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Partner records: legal entity details and the certificates of brokers involved in each deal.",
+     "Commission payments: recipient tax profiles and personal income tax withholding when paying individuals.",
+     "Distribution contracts: responsibilities, allocation scope and duplicate-customer handling."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "A to-do list for developers"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Review every payment method in use against the collection caps.",
+     "Build a launch document list per product type and an approval process for opening sales.",
+     "Standardise deposit agreements and sale contracts in line with regulations and guidance.",
+     "Update distribution partner records and the commission payment process.",
+     "Review publicly disclosed project information."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports compliance"
+   },
+   {
+    "type": "p",
+    "text": "LandCore ships no “default legal rules”; parameters are declared by the company and approved by an authorised person. What the system provides:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "A sales gate: the document list comes from an approved rule, legal documents are verified by a second person, and opening or closing the gate runs through approval.",
+     "Collection-cap rules (including maximum deposit and a separate cap for foreign-invested sellers) are checked on payment schedules, including when the payment method changes and counting amounts already collected.",
+     "Tax profiles for commission recipients, with a warning when paying individuals under the 2023 law.",
+     "When a rule is not configured, the system blocks the action instead of assuming a value."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "When did the 2023 Law on Real Estate Business take effect?",
+    "a": "On 1 August 2024, together with the 2024 Land Law and the 2023 Housing Law, earlier than the originally planned 1 January 2025."
+   },
+   {
+    "q": "What is the maximum deposit for off-plan housing?",
+    "a": "No more than 5% of the sale or lease-purchase price, and only once the housing is eligible for sale."
+   },
+   {
+    "q": "Should collection caps be rechecked when a buyer switches payment method?",
+    "a": "Yes. Any change in price or schedule can change collections relative to the contract value, so recheck, counting amounts already collected."
+   },
+   {
+    "q": "Does this article replace legal advice?",
+    "a": "No. It is operational guidance; check current regulations and your legal team’s view."
+   }
+  ]
+ }
+}

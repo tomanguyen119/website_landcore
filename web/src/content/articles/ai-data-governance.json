@@ -1,0 +1,310 @@
+{
+ "key": "ai-data-governance",
+ "published": "2026-10-05",
+ "topic": "ai-in-real-estate",
+ "cover": "aiAdmin",
+ "modules": [
+  "administration",
+  "crm",
+  "analytics"
+ ],
+ "related": [
+  "ai-in-real-estate-business",
+  "personal-data-protection-real-estate",
+  "ai-readiness-checklist"
+ ],
+ "vi": {
+  "slug": "quan-tri-du-lieu-khi-dung-ai-bat-dong-san",
+  "title": "Quản trị dữ liệu khi dùng AI trong doanh nghiệp bất động sản",
+  "description": "Khung quản trị dữ liệu khi dùng AI trong doanh nghiệp bất động sản: chính sách dữ liệu, che dữ liệu cá nhân, quyền truy cập, chi phí và nhật ký.",
+  "category": "AI trong bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Khi một doanh nghiệp bất động sản kết nối AI vào hệ thống quản trị, AI không chỉ “trả lời câu hỏi”. Nó đọc bảng hàng, giao dịch, công nợ, thông tin khách hàng, ghi chú chăm sóc – những dữ liệu nhạy cảm nhất của doanh nghiệp. Câu hỏi đầu tiên vì vậy không phải “AI thông minh đến đâu” mà là “dữ liệu nào được đi đâu, dưới quyền của ai, và ai chịu trách nhiệm”."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết đề xuất một khung quản trị dữ liệu cho việc dùng AI, phù hợp với doanh nghiệp bất động sản Việt Nam trong bối cảnh Nghị định 13/2023/NĐ-CP và Luật Bảo vệ dữ liệu cá nhân 2025. Khung này không đòi hỏi đội ngũ AI chuyên sâu; nó đòi hỏi những quyết định rõ ràng từ ban điều hành và cơ chế kỹ thuật để thực thi các quyết định đó."
+   },
+   {
+    "type": "h2",
+    "text": "Năm câu hỏi chính sách dữ liệu phải trả lời"
+   },
+   {
+    "type": "p",
+    "text": "Trước khi bật AI, doanh nghiệp nên có một chính sách dữ liệu bằng văn bản, được người có thẩm quyền duyệt, trả lời năm câu hỏi:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Mục đích: AI được dùng cho những việc gì (tra cứu số liệu, tóm tắt, soạn nháp) và không được dùng cho việc gì (quyết định giá, duyệt chứng từ, kết luận pháp lý).",
+     "Dữ liệu: loại dữ liệu nào được đưa vào ngữ cảnh của mô hình, loại nào tuyệt đối không (ví dụ số giấy tờ tùy thân đầy đủ).",
+     "Nhà cung cấp: dùng nhà cung cấp mô hình nào, dữ liệu được xử lý ở đâu, điều khoản lưu trữ và sử dụng dữ liệu của nhà cung cấp ra sao.",
+     "Người chịu trách nhiệm: ai sở hữu việc vận hành AI, ai duyệt thay đổi cấu hình, ai xử lý sự cố.",
+     "Giới hạn: ngân sách hằng tháng, người dùng nào được dùng, cách tắt khẩn cấp."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Khi chính sách chưa được duyệt, AI nên ở trạng thái tắt. Đây là nguyên tắc đơn giản nhưng ngăn được tình trạng “dùng thử” lan rộng trước khi có kiểm soát."
+   },
+   {
+    "type": "h2",
+    "text": "Bốn lớp kiểm soát kỹ thuật"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "control-layers",
+     "kind": "stack",
+     "title": "Bốn lớp kiểm soát dữ liệu khi dùng AI",
+     "caption": "Chính sách ở trên quyết định; ba lớp kỹ thuật bên dưới thực thi: quyền truy cập, bảo vệ dữ liệu khi gửi đi và nhật ký làm bằng chứng.",
+     "alt": "Sơ đồ bốn lớp kiểm soát dữ liệu khi dùng AI: chính sách dữ liệu được duyệt, quyền truy cập theo người hỏi, che dữ liệu cá nhân và chống chèn lệnh, nhật ký và đánh giá chỉ ghi thêm.",
+     "layers": [
+      {
+       "label": "Chính sách được duyệt",
+       "detail": "Mục đích, dữ liệu, nhà cung cấp, ngân sách"
+      },
+      {
+       "label": "Quyền theo người hỏi",
+       "detail": "Pháp nhân, dự án, công cụ chỉ đọc"
+      },
+      {
+       "label": "Bảo vệ khi gửi đi",
+       "detail": "Che dữ liệu cá nhân, chống chèn lệnh"
+      },
+      {
+       "label": "Nhật ký và đánh giá",
+       "detail": "Chỉ ghi thêm, bộ kiểm thử có phiên bản"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Quyền truy cập theo người hỏi"
+   },
+   {
+    "type": "p",
+    "text": "AI không nên có “tài khoản dịch vụ” thấy mọi dữ liệu. Mỗi lần AI truy vấn dữ liệu, truy vấn phải chạy dưới quyền và phạm vi của chính người đặt câu hỏi: pháp nhân, dự án, vai trò. Công cụ của AI chỉ đọc, không có công cụ ghi."
+   },
+   {
+    "type": "h3",
+    "text": "Bảo vệ dữ liệu khi gửi đi"
+   },
+   {
+    "type": "p",
+    "text": "Dữ liệu cá nhân như số điện thoại, số giấy tờ nên được che trước khi đưa vào ngữ cảnh mô hình. Nội dung do khách hàng nhập (ví dụ nội dung yêu cầu hỗ trợ) cần được đánh dấu là dữ liệu không tin cậy, để mô hình không làm theo các “chỉ dẫn” có thể được chèn vào đó – kỹ thuật gọi là chèn lệnh (prompt injection)."
+   },
+   {
+    "type": "h3",
+    "text": "Nhật ký và đánh giá"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi câu hỏi, công cụ được gọi, chi phí và câu trả lời được ghi vào nhật ký chỉ ghi thêm. Định kỳ, chạy một bộ ca kiểm thử có phiên bản – gồm cả câu hỏi vượt quyền, câu hỏi về pháp nhân khác và câu có chèn lệnh – để chắc chắn các hàng rào vẫn hoạt động sau mỗi thay đổi."
+   },
+   {
+    "type": "h2",
+    "text": "Chi phí cũng là một phần của quản trị"
+   },
+   {
+    "type": "p",
+    "text": "Chi phí mô hình tăng theo số người dùng và độ dài ngữ cảnh. Quản trị tốt gồm: ngân sách tháng chặn khi vượt, báo cáo chi phí theo người dùng, theo tác tử, theo pháp nhân, và chuỗi mô hình dự phòng để không phụ thuộc một nhà cung cấp duy nhất. Khóa API của nhà cung cấp phải nằm trong kho bí mật, không hiển thị trên giao diện."
+   },
+   {
+    "type": "h2",
+    "text": "Quản trị nội dung prompt"
+   },
+   {
+    "type": "p",
+    "text": "Hướng dẫn hệ thống (prompt) của từng tác tử AI quyết định cách AI trả lời. Thay đổi prompt cũng cần kiểm soát như thay đổi quy tắc nghiệp vụ: bản nháp, người xác nhận, phiên bản, và mỗi câu trả lời ghi lại phiên bản prompt đã dùng. Khi có câu trả lời bất thường, doanh nghiệp truy được nguyên nhân là do dữ liệu, do prompt hay do mô hình."
+   },
+   {
+    "type": "h2",
+    "text": "Lộ trình triển khai quản trị dữ liệu cho AI"
+   },
+   {
+    "type": "p",
+    "text": "Doanh nghiệp có thể triển khai khung này theo ba bước. Bước một, pháp chế và ban điều hành soạn và duyệt chính sách dữ liệu, xác định người sở hữu AI. Bước hai, quản trị hệ thống cấu hình nhà cung cấp, ngân sách, danh sách người dùng được phép và kiểm tra rằng dữ liệu cá nhân được che đúng. Bước ba, chạy bộ kiểm thử, bật cho nhóm nhỏ và rà nhật ký sau hai tuần trước khi mở rộng."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore triển khai các lớp kiểm soát ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "AI Gateway tắt mặc định, chặn khi chưa có chính sách dữ liệu được duyệt và ngân sách tháng; màn hình quản trị AI cho phép bật hoặc tắt, chọn nhà cung cấp (chỉ lưu tên bí mật), mô hình, ngân sách và lập – gửi duyệt chính sách.",
+     "Công cụ chỉ đọc chạy dưới quyền người hỏi; dữ liệu khách hàng được bọc là không tin cậy và che dữ liệu cá nhân; guardrails và chuỗi mô hình dự phòng.",
+     "Prompt theo doanh nghiệp có phiên bản nháp – xác nhận – thay thế, mỗi câu trả lời ghi phiên bản; chi phí theo tác tử, người dùng, pháp nhân.",
+     "Bộ đánh giá chất lượng có phiên bản gồm các ca định tuyến, quyền và pháp nhân, số liệu, từ chối, chèn lệnh; nhật ký chỉ ghi thêm."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "AI có được dùng tài khoản riêng thấy toàn bộ dữ liệu không?",
+    "a": "Không nên. Mỗi truy vấn của AI phải chạy dưới quyền của người đặt câu hỏi, để AI không trở thành đường vòng vượt qua phân quyền."
+   },
+   {
+    "q": "Chèn lệnh (prompt injection) là gì và vì sao cần quan tâm?",
+    "a": "Là khi nội dung do người ngoài nhập, như yêu cầu hỗ trợ, chứa câu lệnh nhằm điều khiển AI. Cần đánh dấu nội dung đó là không tin cậy và kiểm thử định kỳ."
+   },
+   {
+    "q": "Ai nên duyệt chính sách dữ liệu cho AI?",
+    "a": "Người có thẩm quyền do doanh nghiệp chỉ định, thường là ban điều hành với ý kiến của pháp chế và người phụ trách bảo vệ dữ liệu cá nhân."
+   }
+  ]
+ },
+ "en": {
+  "slug": "ai-data-governance-real-estate",
+  "title": "AI data governance for real estate companies",
+  "description": "A data governance framework for AI in real estate: approved data policy, personal-data masking, access by user, injection defence, cost and logs.",
+  "category": "AI in Real Estate",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "When a real estate company connects AI to its management system, AI does more than answer questions. It reads inventory, transactions, receivables, customer details and service notes – the company’s most sensitive data. So the first question is not how clever AI is, but which data goes where, under whose permissions, and who is accountable."
+   },
+   {
+    "type": "p",
+    "text": "This article proposes a data governance framework for AI that fits Vietnamese real estate companies under Decree 13/2023/ND-CP and the 2025 Personal Data Protection Law. It needs no deep AI team; it needs clear decisions from management and technical mechanisms that enforce them."
+   },
+   {
+    "type": "h2",
+    "text": "Five questions your data policy must answer"
+   },
+   {
+    "type": "p",
+    "text": "Before switching AI on, have a written data policy approved by an authorised person that answers:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Purpose: what AI is used for (looking up figures, summarising, drafting) and not used for (pricing decisions, approvals, legal conclusions).",
+     "Data: which data may enter the model context and which never may (for example full ID numbers).",
+     "Provider: which model provider, where data is processed, and the provider’s storage and data-use terms.",
+     "Accountability: who owns AI operations, who approves configuration changes, who handles incidents.",
+     "Limits: monthly budget, which users may use AI, and how to switch it off in an emergency."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Until the policy is approved, AI stays off. This simple rule stops “trials” spreading before controls exist."
+   },
+   {
+    "type": "h2",
+    "text": "Four layers of control"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "control-layers",
+     "kind": "stack",
+     "title": "Four layers of data control for AI",
+     "caption": "Policy on top decides; three technical layers enforce it: access, protection in transit and logs as evidence.",
+     "alt": "Four-layer diagram of AI data control: approved data policy, access under the asking user, masking of personal data and prompt-injection defence, and append-only logs and evaluation.",
+     "layers": [
+      {
+       "label": "Approved policy",
+       "detail": "Purpose, data, provider, budget"
+      },
+      {
+       "label": "Access by asking user",
+       "detail": "Entity, project, read-only tools"
+      },
+      {
+       "label": "Protection in transit",
+       "detail": "Mask personal data, resist injection"
+      },
+      {
+       "label": "Logs and evaluation",
+       "detail": "Append-only, versioned test suite"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Access under the asking user"
+   },
+   {
+    "type": "p",
+    "text": "AI should not have a service account that sees everything. Every AI query must run under the permissions and scope of the person asking – legal entity, project, role. AI tools are read-only; there are no write tools."
+   },
+   {
+    "type": "h3",
+    "text": "Protection in transit"
+   },
+   {
+    "type": "p",
+    "text": "Personal data such as phone and ID numbers should be masked before entering the model context. Customer-entered content (such as ticket text) should be marked untrusted so the model ignores any “instructions” injected into it – known as prompt injection."
+   },
+   {
+    "type": "h3",
+    "text": "Logs and evaluation"
+   },
+   {
+    "type": "p",
+    "text": "Each question, tool call, cost and answer goes into an append-only log. Regularly run a versioned test suite – including out-of-permission questions, questions about other legal entities and injected instructions – to confirm the guardrails still hold after each change."
+   },
+   {
+    "type": "h2",
+    "text": "Cost is part of governance"
+   },
+   {
+    "type": "p",
+    "text": "Model cost grows with users and context length. Good governance includes a monthly budget that blocks when exceeded, cost reports by user, agent and legal entity, and a fallback chain of models so you do not depend on a single provider. Provider API keys belong in a secrets store, never on screen."
+   },
+   {
+    "type": "h2",
+    "text": "Governing prompts"
+   },
+   {
+    "type": "p",
+    "text": "Each agent’s system instructions (prompt) shape its answers. Prompt changes need the same control as business-rule changes: a draft, a confirmer, versions, and each answer recording the prompt version used. When an answer looks wrong, you can trace whether the cause is data, prompt or model."
+   },
+   {
+    "type": "h2",
+    "text": "A rollout path"
+   },
+   {
+    "type": "p",
+    "text": "Step one: legal and management draft and approve the data policy and name the AI owner. Step two: the administrator configures provider, budget and allowed users and checks that personal data is masked correctly. Step three: run the test suite, enable a small group and review the logs after two weeks before expanding."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore implements these layers"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "An AI Gateway that is off by default and blocked until a data policy is approved and a monthly budget is set; an AI administration screen to switch AI on or off, choose providers (storing only secret names), models and budgets, and draft and submit the policy.",
+     "Read-only tools run under the asking user’s permissions; customer data is wrapped as untrusted with personal data masked; guardrails and a model fallback chain.",
+     "Tenant prompts are versioned draft – confirm – replace, each answer records its prompt version; cost is tracked by agent, user and legal entity.",
+     "A versioned quality suite covering routing, permissions and legal entities, numbers, refusals and prompt injection; append-only logs."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "May AI use its own account that sees all data?",
+    "a": "It should not. Every AI query must run under the asking user’s permissions so AI never becomes a way around access control."
+   },
+   {
+    "q": "What is prompt injection and why does it matter?",
+    "a": "It is when content entered by outsiders, such as a support ticket, contains instructions aimed at steering AI. Mark such content as untrusted and test regularly."
+   },
+   {
+    "q": "Who should approve the AI data policy?",
+    "a": "The authority the company designates, usually management with input from legal and the person responsible for personal data protection."
+   }
+  ]
+ }
+}

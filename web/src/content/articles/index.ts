@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import index from 'virtual:article-index';
-import type { Locale, SolutionKey } from '../../i18n/routes';
+import type { FeatureKey, Locale, TopicKey } from '../../i18n/routes';
 import type { ShotId } from '../shots';
 import type { FigureSpec } from '../../components/diagrams/types';
 
@@ -17,10 +17,16 @@ export interface ArticleBlock { type: 'p' | 'h2' | 'h3' | 'ul' | 'ol' | 'quote' 
 export interface ArticleFaq { q: string; a: string }
 export interface ArticleLocaleMeta { slug: string; title: string; description: string; category: string; author: string; readingMinutes: number }
 export interface ArticleLocaleData extends ArticleLocaleMeta { body: ArticleBlock[]; faq?: ArticleFaq[] }
-interface Base { key: string; published: string; updated?: string; cover: ShotId; modules: SolutionKey[]; related: string[] }
+/** `topic` = resource-centre category (routes.ts topicKeys); `modules` = LandCore feature pages the article links to (featureKeys). */
+interface Base { key: string; published: string; updated?: string; topic: TopicKey; cover: ShotId; modules: FeatureKey[]; related: string[] }
 export interface ArticleMeta extends Base { vi: ArticleLocaleMeta; en: ArticleLocaleMeta }
 export interface ArticleRecord extends Base { vi: ArticleLocaleData; en: ArticleLocaleData }
 export interface ArticleBody { body: ArticleBlock[]; faq: ArticleFaq[] }
+
+/** Slug used as the HTML id of an H2 (table of contents anchors), stable across renders. */
+export const headingId = (text: string, i: number) =>
+  'h-' + text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) + (i ? `-${i}` : '');
 
 /** Per-language list entry (no slug, no body) – see the article-meta plugin in vite.config.ts. */
 export type ArticleLocaleEntry = Base & Omit<ArticleLocaleMeta, 'slug'>;

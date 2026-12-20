@@ -1,0 +1,382 @@
+{
+  "key": "broker-agency-management",
+  "published": "2026-10-24",
+  "topic": "real-estate-management",
+  "cover": "agencies",
+  "modules": [
+    "brokers",
+    "sales",
+    "portals"
+  ],
+  "related": [
+    "agency-contract-allocation",
+    "commission-calculation",
+    "guide-onboarding-agencies"
+  ],
+  "vi": {
+    "slug": "quan-ly-dai-ly-san-giao-dich-bat-dong-san",
+    "title": "Quản lý đại lý và sàn phân phối bất động sản cho chủ đầu tư",
+    "description": "Cách chủ đầu tư quản lý đại lý, sàn phân phối bất động sản: hồ sơ đối tác, kích hoạt bốn mắt, hợp đồng phân phối, giỏ hàng, giữ chỗ theo kênh và cổng đại lý.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Phần lớn chủ đầu tư bất động sản tại Việt Nam bán hàng qua hệ thống đại lý và sàn giao dịch. Một dự án lớn có thể làm việc cùng lúc với năm, mười đơn vị phân phối, mỗi đơn vị có đội ngũ hàng trăm chuyên viên môi giới. Kênh phân phối giúp mở rộng độ phủ nhanh, nhưng cũng tạo ra những bài toán quản trị khó: giỏ hàng chồng chéo, giá và chính sách bị hiểu khác nhau, tranh chấp khách giữa các đại lý, hoa hồng tính sai và đối soát kéo dài nhiều tháng."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày khung quản lý đại lý từ góc nhìn chủ đầu tư: từ hồ sơ đối tác, hợp đồng phân phối, giỏ hàng đến giao dịch và hoa hồng."
+      },
+      {
+        "type": "h2",
+        "text": "Khung pháp lý cần lưu ý"
+      },
+      {
+        "type": "p",
+        "text": "Luật Kinh doanh bất động sản 2023 quy định về kinh doanh dịch vụ bất động sản, bao gồm dịch vụ sàn giao dịch và môi giới. Theo đó, doanh nghiệp kinh doanh dịch vụ môi giới, sàn giao dịch phải đáp ứng điều kiện luật định, và cá nhân hành nghề môi giới cần có chứng chỉ hành nghề và hành nghề trong một doanh nghiệp kinh doanh dịch vụ sàn giao dịch hoặc môi giới. Với chủ đầu tư, điều này có nghĩa là cần kiểm tra tư cách pháp lý của đối tác phân phối trước khi ký hợp đồng và lưu hồ sơ làm căn cứ. Pháp chế nên xác nhận danh mục hồ sơ cụ thể cần thu thập."
+      },
+      {
+        "type": "h2",
+        "text": "Vòng đời quan hệ với một đại lý"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "agency-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời quan hệ chủ đầu tư – đại lý",
+          "caption": "Đại lý chỉ được bán khi đã được kích hoạt, có hợp đồng phân phối đã duyệt và được phân giỏ hàng; mọi giao dịch qua đại lý đều mang mã kênh.",
+          "alt": "Lưu đồ sáu bước: tiếp nhận hồ sơ đối tác, kích hoạt bốn mắt, ký hợp đồng phân phối có duyệt, phân giỏ hàng, giữ chỗ và giao dịch qua kênh đại lý, tính và đối soát hoa hồng.",
+          "steps": [
+            {
+              "label": "Hồ sơ đối tác",
+              "detail": "Pháp lý, thuế, người liên hệ"
+            },
+            {
+              "label": "Kích hoạt",
+              "detail": "Bốn mắt"
+            },
+            {
+              "label": "Hợp đồng phân phối",
+              "detail": "Điều khoản, hoa hồng, duyệt"
+            },
+            {
+              "label": "Phân giỏ hàng",
+              "detail": "Căn, phân khu, độc quyền"
+            },
+            {
+              "label": "Giao dịch qua kênh",
+              "detail": "Giữ chỗ trong hạn mức"
+            },
+            {
+              "label": "Hoa hồng",
+              "detail": "Tính, bảng kê, đối soát"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Hồ sơ và kích hoạt đối tác"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi đại lý cần một hồ sơ đầy đủ: thông tin pháp nhân, mã số thuế, giấy phép và điều kiện kinh doanh dịch vụ, người đại diện, người liên hệ, tài khoản nhận hoa hồng. Việc kích hoạt đối tác để bắt đầu giao dịch nên được duyệt theo nguyên tắc bốn mắt: người lập hồ sơ không tự kích hoạt. Điều này tránh trường hợp nhân viên kinh doanh “mở cửa” cho một đơn vị chưa được thẩm định."
+      },
+      {
+        "type": "h3",
+        "text": "Hợp đồng phân phối"
+      },
+      {
+        "type": "p",
+        "text": "Hợp đồng phân phối quy định phạm vi sản phẩm, thời hạn, chính sách giá, điều khoản hoa hồng, nghĩa vụ của các bên, điều kiện độc quyền và chấm dứt. Hợp đồng nên đi qua quy trình phê duyệt, và các điều khoản quan trọng như tỷ lệ hoa hồng được ghi nhận thành dữ liệu từ hợp đồng đã ký, không để trong tệp Word mà kế toán phải đọc lại khi tính tiền."
+      },
+      {
+        "type": "h3",
+        "text": "Giỏ hàng và độc quyền"
+      },
+      {
+        "type": "p",
+        "text": "Giỏ hàng là danh sách căn hoặc phân khu đại lý được phép bán. Giỏ hàng có thể độc quyền, chỉ một đại lý được bán, hoặc chia sẻ. Hệ thống phải bảo đảm một căn độc quyền không nằm trong giỏ hàng của hai đại lý cùng lúc."
+      },
+      {
+        "type": "h2",
+        "text": "Giao dịch qua kênh đại lý"
+      },
+      {
+        "type": "p",
+        "text": "Khi đại lý giữ chỗ, hệ thống cần kiểm tra: đại lý đang hoạt động, hợp đồng phân phối còn hiệu lực, căn thuộc giỏ hàng của đại lý, cổng bán hàng đã mở, và đại lý chưa vượt hạn mức giữ chỗ. Giao dịch mang mã kênh đại lý từ đầu, để doanh số và hoa hồng sau này được ghi nhận đúng mà không phải tranh luận “khách này của ai”."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "agency-checks",
+          "kind": "matrix",
+          "title": "Kiểm tra khi đại lý giữ chỗ",
+          "caption": "Các kiểm tra này nên được hệ thống thực hiện tự động mỗi lần đại lý giữ chỗ, thay vì dựa vào sự kiểm soát thủ công của thư ký bảng hàng.",
+          "alt": "Bảng năm kiểm tra khi đại lý giữ chỗ: đối tác đang hoạt động, hợp đồng phân phối còn hiệu lực, căn trong giỏ hàng, cổng bán hàng mở, trong hạn mức; mỗi kiểm tra kèm hậu quả nếu không đạt.",
+          "corner": "Kiểm tra",
+          "columns": [
+            "Không đạt thì"
+          ],
+          "rows": [
+            {
+              "label": "Đối tác đang hoạt động",
+              "cells": [
+                "Chặn giữ chỗ"
+              ]
+            },
+            {
+              "label": "Hợp đồng còn hiệu lực",
+              "cells": [
+                "Chặn giữ chỗ"
+              ]
+            },
+            {
+              "label": "Căn trong giỏ hàng",
+              "cells": [
+                "Chặn, căn không hiển thị"
+              ]
+            },
+            {
+              "label": "Cổng bán hàng đã mở",
+              "cells": [
+                "Chặn giữ chỗ"
+              ]
+            },
+            {
+              "label": "Trong hạn mức giữ chỗ",
+              "cells": [
+                "Chặn đến khi giải phóng"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Cổng đại lý: minh bạch hai chiều"
+      },
+      {
+        "type": "p",
+        "text": "Thay vì gửi bảng hàng qua email và cập nhật qua tin nhắn, chủ đầu tư có thể cấp cho đại lý tài khoản trên một cổng riêng. Trên cổng, đại lý thấy hợp đồng phân phối đã duyệt, giỏ hàng được phân cùng trạng thái bán theo thời gian thực, các giao dịch qua đại lý, và bảng kê hoa hồng để xác nhận hoặc khiếu nại. Minh bạch này giảm đáng kể thời gian đối soát cuối kỳ và tranh chấp về số liệu."
+      },
+      {
+        "type": "h2",
+        "text": "Đánh giá đại lý"
+      },
+      {
+        "type": "p",
+        "text": "Định kỳ, chủ đầu tư nên đánh giá đại lý bằng dữ liệu: số giữ chỗ, tỷ lệ chuyển thành đặt cọc và hợp đồng, tỷ lệ hủy, tình trạng thanh toán của khách do đại lý mang lại, thời gian trung bình đến ký hợp đồng. Dữ liệu này là cơ sở cho việc phân giỏ hàng đợt sau, điều chỉnh hạn mức và chính sách hoa hồng thưởng."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ quản lý đại lý ra sao"
+      },
+      {
+        "type": "p",
+        "text": "LandCore có phân hệ đại lý: đối tác được kích hoạt bốn mắt; hợp đồng phân phối duyệt qua quy trình phê duyệt, điều khoản hoa hồng chép từ hợp đồng đã ký; phân giỏ căn hoặc phân khu có độc quyền; mở kênh đại lý cho giữ chỗ với hạn mức theo đại lý. Hoa hồng được tính theo chính sách có phiên bản, có bảng kê theo đại lý và kỳ. Cổng đại lý riêng cho phép đại lý xem hợp đồng phân phối đã duyệt, giỏ hàng kèm trạng thái bán, giao dịch qua đại lý và xác nhận hoặc khiếu nại bảng kê hoa hồng. Report Studio có tập dữ liệu bán hàng kênh đại lý."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Chủ đầu tư có cần kiểm tra chứng chỉ môi giới của nhân viên đại lý không?",
+        "a": "Chủ đầu tư nên kiểm tra tư cách pháp lý của doanh nghiệp đối tác và yêu cầu cam kết về điều kiện hành nghề của đội ngũ. Pháp chế nên xác định mức độ kiểm tra phù hợp."
+      },
+      {
+        "q": "Làm sao tránh tranh chấp khách giữa các đại lý?",
+        "a": "Giao dịch mang mã kênh từ lúc giữ chỗ, căn độc quyền chỉ thuộc một giỏ hàng, và hệ thống tuần tự hóa giữ chỗ để chỉ một yêu cầu thắng."
+      },
+      {
+        "q": "Có nên cho đại lý truy cập hệ thống của chủ đầu tư?",
+        "a": "Nên cho truy cập qua cổng đại lý riêng với phạm vi giới hạn trong hợp đồng và giỏ hàng của họ, thay vì dùng chung tài khoản nội bộ."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-agency-broker-management",
+    "title": "Managing Real Estate Agencies and Distribution Partners",
+    "description": "How developers manage agencies and distribution partners: partner records, four-eyes activation, distribution contracts, allocations, channel holds and portals.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Most Vietnamese developers sell through agencies and brokerage firms. A large project may work with five or ten distributors at once, each with hundreds of brokers. Distribution channels extend reach quickly, but they create hard management problems: overlapping allocations, different readings of prices and policies, disputes over buyers between agencies, wrong commissions and reconciliations that drag on for months."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out an agency management framework from the developer's perspective, from partner records and distribution contracts to allocations, transactions and commission."
+      },
+      {
+        "type": "h2",
+        "text": "The legal frame"
+      },
+      {
+        "type": "p",
+        "text": "The 2023 Law on Real Estate Business regulates real estate services, including trading floor and brokerage services. Brokerage and trading floor businesses must meet statutory conditions, and individual brokers need a practising certificate and must work within a brokerage or trading floor business. For developers, this means checking a distributor's legal standing before signing and keeping the records as evidence. Legal should confirm which documents to collect."
+      },
+      {
+        "type": "h2",
+        "text": "The lifecycle of an agency relationship"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "agency-lifecycle",
+          "kind": "flow",
+          "title": "The developer–agency relationship lifecycle",
+          "caption": "An agency can only sell once activated, under an approved distribution contract and with an allocation; every agency deal carries the channel code.",
+          "alt": "Six-step flow: receive partner records, four-eyes activation, approved distribution contract, unit allocation, holds and deals through the agency channel, commission calculation and reconciliation.",
+          "steps": [
+            {
+              "label": "Partner records",
+              "detail": "Legal, tax, contacts"
+            },
+            {
+              "label": "Activation",
+              "detail": "Four eyes"
+            },
+            {
+              "label": "Distribution contract",
+              "detail": "Terms, commission, approval"
+            },
+            {
+              "label": "Allocation",
+              "detail": "Units, zones, exclusivity"
+            },
+            {
+              "label": "Channel deals",
+              "detail": "Holds within quota"
+            },
+            {
+              "label": "Commission",
+              "detail": "Calculation, statements"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Partner records and activation"
+      },
+      {
+        "type": "p",
+        "text": "Each agency needs a complete record: legal entity details, tax code, licences and service business conditions, legal representative, contacts and commission bank account. Activating a partner to start trading should follow the four-eyes principle: the person who prepared the record cannot activate it. This stops a salesperson from opening the door to an unvetted firm."
+      },
+      {
+        "type": "h3",
+        "text": "Distribution contracts"
+      },
+      {
+        "type": "p",
+        "text": "The distribution contract sets the product scope, term, pricing policy, commission terms, obligations, exclusivity and termination. It should go through approval, and key terms such as commission rates should be captured as data from the signed contract, not left in a Word file that accounting has to reread at payout time."
+      },
+      {
+        "type": "h3",
+        "text": "Allocations and exclusivity"
+      },
+      {
+        "type": "p",
+        "text": "An allocation is the list of units or subdivisions an agency may sell. It may be exclusive, with only one agency selling, or shared. The system must ensure an exclusive unit is never in two agencies' allocations at the same time."
+      },
+      {
+        "type": "h2",
+        "text": "Deals through the agency channel"
+      },
+      {
+        "type": "p",
+        "text": "When an agency holds a unit, the system should check that the agency is active, the distribution contract is in force, the unit is in its allocation, the sales gate is open and the agency is within its hold quota. The deal carries the agency channel code from the start, so sales credit and commission are recorded correctly without arguing over whose buyer it was."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "agency-checks",
+          "kind": "matrix",
+          "title": "Checks when an agency places a hold",
+          "caption": "The system should run these checks automatically on every agency hold instead of relying on the inventory clerk's manual control.",
+          "alt": "Table of five checks when an agency places a hold: partner active, distribution contract in force, unit in allocation, sales gate open, within hold quota, with the consequence of each failure.",
+          "corner": "Check",
+          "columns": [
+            "If it fails"
+          ],
+          "rows": [
+            {
+              "label": "Partner is active",
+              "cells": [
+                "Hold blocked"
+              ]
+            },
+            {
+              "label": "Contract in force",
+              "cells": [
+                "Hold blocked"
+              ]
+            },
+            {
+              "label": "Unit in allocation",
+              "cells": [
+                "Blocked, unit hidden"
+              ]
+            },
+            {
+              "label": "Sales gate open",
+              "cells": [
+                "Hold blocked"
+              ]
+            },
+            {
+              "label": "Within hold quota",
+              "cells": [
+                "Blocked until released"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "The agency portal: two-way transparency"
+      },
+      {
+        "type": "p",
+        "text": "Instead of emailing inventory and updating by chat, the developer can give agencies accounts on a dedicated portal. There, agencies see their approved distribution contract, their allocation with live sales status, deals made through them and commission statements to confirm or dispute. This transparency cuts month-end reconciliation time and data disputes considerably."
+      },
+      {
+        "type": "h2",
+        "text": "Evaluating agencies"
+      },
+      {
+        "type": "p",
+        "text": "Developers should evaluate agencies regularly with data: holds placed, conversion to deposits and contracts, cancellation rate, payment behaviour of the buyers they bring, and average time to signing. This data informs the next allocation, quota adjustments and bonus commission policies."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports agency management"
+      },
+      {
+        "type": "p",
+        "text": "LandCore's agency module activates partners under four eyes; distribution contracts are approved through the workflow, with commission terms copied from the signed contract; units or subdivisions are allocated with exclusivity; and the agency channel can place holds with per-agency quotas. Commission is calculated by versioned policies, with statements by agency and period. A dedicated agency portal lets agencies see their approved distribution contract, allocation with sales status and deals, and confirm or dispute commission statements. Report Studio includes an agency channel sales dataset."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should developers check the brokers' practising certificates?",
+        "a": "Developers should check the partner firm's legal standing and require commitments on its brokers' qualifications. Legal should decide the appropriate level of checking."
+      },
+      {
+        "q": "How do we avoid disputes over buyers between agencies?",
+        "a": "Deals carry the channel code from the hold, exclusive units belong to one allocation only, and holds are serialised so only one request wins."
+      },
+      {
+        "q": "Should agencies access the developer's system?",
+        "a": "Through a dedicated agency portal limited to their contract and allocation, not through shared internal accounts."
+      }
+    ]
+  }
+}

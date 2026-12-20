@@ -1,0 +1,374 @@
+{
+  "key": "cancel-and-unit-swap",
+  "published": "2026-10-02",
+  "topic": "real-estate-management",
+  "cover": "transactionDetail",
+  "modules": [
+    "sales",
+    "finance",
+    "contracts"
+  ],
+  "related": [
+    "customer-refund-process",
+    "booking-to-contract-workflow",
+    "approval-workflow-design"
+  ],
+  "vi": {
+    "slug": "huy-giao-dich-doi-can-bat-dong-san",
+    "title": "Hủy giao dịch và đổi căn bất động sản: quy trình có kiểm soát",
+    "description": "Cách xử lý hủy giao dịch và đổi căn trước hợp đồng: đề nghị có duyệt, giữ căn đích, xử lý tiền đã thu, hết hạn giữ chỗ và lịch sử đầy đủ cho kiểm toán.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Không phải giao dịch nào cũng đi thẳng tới hợp đồng. Khách đổi ý vì tài chính, muốn chuyển sang căn khác tầng, hay phát hiện căn bên cạnh hợp hướng hơn. Đại lý xin đổi căn cho khách vì căn ban đầu đã bị khách khác chọn trước. Đây là những tình huống bình thường trong kinh doanh bất động sản. Điều không bình thường là cách nhiều doanh nghiệp xử lý chúng: nhân viên tự sửa mã căn trên giao dịch, tự đổi trạng thái căn về trống, hoặc kế toán chỉnh tay số tiền đã thu sang giao dịch mới."
+      },
+      {
+        "type": "p",
+        "text": "Những thao tác tay như vậy tạo ra lỗ hổng lớn: căn bị “thả” ra bảng hàng trong khi khách vẫn nghĩ mình đang giữ, tiền đã thu không còn khớp với giao dịch, và không ai trả lời được vì sao căn A-05 lại được bán cho người khác. Bài viết này đề xuất quy trình hủy và đổi căn có kiểm soát."
+      },
+      {
+        "type": "h2",
+        "text": "Hai loại tình huống, hai mức rủi ro"
+      },
+      {
+        "type": "p",
+        "text": "Hủy giao dịch và đổi căn khác nhau về bản chất. Hủy là chấm dứt giao dịch, căn được trả về quỹ để bán lại. Đổi căn là giữ nguyên khách và giao dịch nhưng chuyển sang một căn khác, kéo theo thay đổi về giá, chính sách và lịch thanh toán."
+      },
+      {
+        "type": "p",
+        "text": "Mức rủi ro phụ thuộc vào giai đoạn: trước khi có tiền, việc xử lý đơn giản hơn nhiều so với khi đã thu cọc; trước khi ký hợp đồng, đơn giản hơn nhiều so với sau khi ký. Sau khi ký, hủy hợp đồng thực chất là thanh lý hợp đồng, cần quy trình riêng với sự tham gia sâu của pháp chế."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cancel-matrix",
+          "kind": "matrix",
+          "title": "Mức kiểm soát theo giai đoạn giao dịch",
+          "caption": "Ví dụ tham khảo. Càng về sau trong vòng đời giao dịch, việc hủy hoặc đổi căn càng cần nhiều bước kiểm soát và sự tham gia của tài chính, pháp chế.",
+          "alt": "Bảng ba giai đoạn: giữ chỗ chưa có tiền, đã đặt cọc, đã ký hợp đồng; với mức xử lý khi hủy và khi đổi căn.",
+          "corner": "Giai đoạn",
+          "columns": [
+            "Hủy giao dịch",
+            "Đổi căn"
+          ],
+          "rows": [
+            {
+              "label": "Giữ chỗ, chưa có tiền",
+              "cells": [
+                "Hủy có lý do",
+                "Hủy giữ chỗ, giữ căn mới"
+              ]
+            },
+            {
+              "label": "Đã đặt cọc",
+              "cells": [
+                "Đề nghị có duyệt, hoàn tiền",
+                "Đề nghị có duyệt, báo giá mới"
+              ]
+            },
+            {
+              "label": "Đã ký hợp đồng",
+              "cells": [
+                "Thanh lý hợp đồng",
+                "Phụ lục hoặc thanh lý"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc chung: đề nghị, duyệt, rồi mới thực hiện"
+      },
+      {
+        "type": "p",
+        "text": "Cả hủy và đổi căn sau khi giao dịch đã có cam kết nên đi theo một khuôn: lập đề nghị kèm lý do, duyệt bởi người khác người lập và khác người bán của giao dịch, rồi hệ thống mới thực hiện thay đổi. Trong thời gian đề nghị chờ duyệt, giao dịch giữ nguyên trạng thái, căn không bị thả ra bảng hàng."
+      },
+      {
+        "type": "p",
+        "text": "Việc người bán không được tự duyệt có lý do rõ ràng: người bán có lợi ích trong việc giữ hay thay giao dịch, ví dụ đổi sang căn có hoa hồng cao hơn hoặc hủy để bán căn cho khách khác trả giá tốt hơn."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình đổi căn trước hợp đồng"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "swap-flow",
+          "kind": "flow",
+          "title": "Quy trình đổi căn trước khi ký hợp đồng",
+          "caption": "Căn đích được giữ ngay khi lập đề nghị để không bị người khác giữ mất trong lúc chờ duyệt; căn cũ chỉ được trả về quỹ khi đề nghị được duyệt.",
+          "alt": "Lưu đồ năm bước: lập đề nghị đổi căn kèm lý do, giữ căn đích ngay, duyệt bởi người khác người lập và người bán, chuyển giao dịch sang căn mới với báo giá mới, trả căn cũ về quỹ bán.",
+          "steps": [
+            {
+              "label": "Lập đề nghị đổi căn",
+              "detail": "Lý do, căn đích"
+            },
+            {
+              "label": "Giữ căn đích ngay",
+              "detail": "Tránh mất căn khi chờ duyệt"
+            },
+            {
+              "label": "Duyệt",
+              "detail": "Không phải người lập, người bán"
+            },
+            {
+              "label": "Chuyển giao dịch",
+              "detail": "Báo giá mới theo căn mới"
+            },
+            {
+              "label": "Trả căn cũ",
+              "detail": "Về quỹ đang mở bán"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "p",
+        "text": "Điểm then chốt là giữ căn đích ngay khi lập đề nghị. Nếu đợi duyệt xong mới giữ, căn đích có thể đã bị người khác chọn. Nếu đề nghị bị từ chối, căn đích được trả lại. Sau khi duyệt, giao dịch chuyển sang căn mới với báo giá mới theo bảng giá và chính sách áp dụng cho căn đó; căn cũ trở về quỹ bán."
+      },
+      {
+        "type": "p",
+        "text": "Với đổi căn, giá mới có thể cao hơn hoặc thấp hơn giá cũ, chính sách áp dụng cho căn mới có thể khác, và lịch thanh toán cần được tính lại. Vì vậy, người duyệt nên thấy được so sánh giữa giao dịch hiện tại và giao dịch sau khi đổi: giá, chiết khấu, tổng tiền phải thanh toán, các đợt đến hạn gần nhất. Nếu căn mới thuộc giỏ hàng của đại lý khác, cũng cần quy định rõ hoa hồng sẽ được xử lý thế nào."
+      },
+      {
+        "type": "p",
+        "text": "Một chi tiết kỹ thuật dễ bị bỏ qua: job tự động hết hạn giữ chỗ phải tôn trọng đề nghị đang chờ. Nếu giữ chỗ của căn cũ hết hạn trong lúc đề nghị đổi căn đang chờ duyệt, hệ thống không được tự hủy giao dịch giữa chừng."
+      },
+      {
+        "type": "h2",
+        "text": "Xử lý tiền đã thu"
+      },
+      {
+        "type": "p",
+        "text": "Đây là phần nhạy cảm nhất. Khi giao dịch đã có tiền, việc hủy hoặc đổi căn không thể chỉ là thao tác trên giao dịch mà phải gắn với nghiệp vụ tài chính:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Khi hủy, số tiền hoàn trả hay giữ lại phải căn cứ vào điều khoản thỏa thuận đặt cọc hoặc hợp đồng, được lập thành hồ sơ hoàn tiền có duyệt và chi qua đề nghị thanh toán.",
+          "Khi đổi căn, tiền đã thu của giao dịch được chuyển sang lịch thanh toán mới theo quy định của doanh nghiệp; trường hợp chênh lệch giá cần được xử lý minh bạch, có chứng từ.",
+          "Không ai được sửa tay số tiền đã thu hay xóa phiếu thu để “dọn” giao dịch cũ."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Nếu hệ thống chưa hỗ trợ đầy đủ việc chuyển tiền giữa giao dịch, nên chặn đổi căn khi đã thu tiền cho tới khi xử lý tài chính xong, thay vì để người dùng tự xoay xở."
+      },
+      {
+        "type": "h2",
+        "text": "Lịch sử và phân tích"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi đề nghị hủy, đổi căn cần được lưu lại với người lập, người duyệt, lý do và thời điểm. Định kỳ, doanh nghiệp nên phân tích lý do hủy theo dự án, sản phẩm, kênh: tỷ lệ hủy cao ở một tòa có thể phản ánh vấn đề về giá hoặc thiết kế; tỷ lệ đổi căn cao ở một đại lý có thể cho thấy việc tư vấn ban đầu chưa tốt."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ hủy và đổi căn ra sao"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, hủy giao dịch đã đặt chỗ và đổi căn trước hợp đồng là đề nghị có duyệt qua các quy trình phê duyệt riêng; người lập và người bán không tự duyệt. Căn đích được giữ ngay khi lập đề nghị đổi căn, và job hết hạn giữ chỗ tôn trọng đề nghị đang chờ. Hệ thống không ghi tiền tay: khi giao dịch đã thu tiền, việc xử lý được chặn chuyển sang phân hệ thu tiền, và hoàn tiền khách đi qua hồ sơ hoàn tiền có duyệt, chi qua đề nghị thanh toán. Đề nghị hiển thị trên trang chi tiết giao dịch cùng lịch sử. Với hợp đồng đã ký, trạng thái căn chuyển sang đang thanh lý trong thời gian xử lý."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Nhân viên bán hàng có được tự hủy giao dịch không?",
+        "a": "Với giao dịch đã có cam kết như đã đặt cọc, không nên. Đề nghị hủy cần người duyệt khác người lập và người bán, vì người bán có lợi ích liên quan."
+      },
+      {
+        "q": "Vì sao phải giữ căn đích ngay khi lập đề nghị đổi căn?",
+        "a": "Để căn đích không bị người khác giữ mất trong lúc chờ duyệt. Nếu đề nghị bị từ chối, căn đích được trả lại quỹ."
+      },
+      {
+        "q": "Tiền cọc của giao dịch bị hủy xử lý thế nào?",
+        "a": "Theo điều khoản thỏa thuận đặt cọc; nếu hoàn trả, lập hồ sơ hoàn tiền có duyệt và chi qua đề nghị thanh toán, không sửa tay số liệu đã thu."
+      }
+    ]
+  },
+  "en": {
+    "slug": "transaction-cancellation-unit-swap",
+    "title": "Real Estate Cancellations and Unit Swaps: A Controlled Process",
+    "description": "Handle cancellations and unit swaps before contract: approved requests, holding the target unit, money already collected, hold expiry and full audit history.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Not every deal goes straight to contract. Buyers change their minds for financial reasons, want a different floor, or find that the unit next door has a better orientation. An agency asks to swap a buyer's unit because another buyer picked the original first. These are normal situations in real estate sales. What is not normal is how many companies handle them: a salesperson edits the unit code on the transaction, sets the unit back to available, or accounting moves collected money to a new deal by hand."
+      },
+      {
+        "type": "p",
+        "text": "Manual edits like these create big gaps: a unit is released to the inventory while the buyer still thinks it is theirs, collected money no longer matches the transaction, and nobody can explain why unit A-05 was sold to someone else. This article proposes a controlled process for cancellations and swaps."
+      },
+      {
+        "type": "h2",
+        "text": "Two situations, two levels of risk"
+      },
+      {
+        "type": "p",
+        "text": "Cancellation and swap are different. A cancellation ends the transaction and the unit returns to stock for resale. A swap keeps the buyer and the transaction but moves them to another unit, changing price, policy and schedule."
+      },
+      {
+        "type": "p",
+        "text": "Risk depends on the stage: before any money changes hands, handling is much simpler than after a deposit; before signing, much simpler than after. After signing, cancellation is really contract liquidation and needs its own process with legal deeply involved."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "cancel-matrix",
+          "kind": "matrix",
+          "title": "Control level by transaction stage",
+          "caption": "Reference example. The later in the deal's life, the more controls a cancellation or swap needs, and the more finance and legal are involved.",
+          "alt": "Table of three stages: hold without money, deposited, contract signed, showing how cancellation and unit swap are handled at each.",
+          "corner": "Stage",
+          "columns": [
+            "Cancellation",
+            "Unit swap"
+          ],
+          "rows": [
+            {
+              "label": "Hold, no money yet",
+              "cells": [
+                "Cancel with reason",
+                "Cancel hold, hold new unit"
+              ]
+            },
+            {
+              "label": "Deposited",
+              "cells": [
+                "Approved request, refund",
+                "Approved request, new quote"
+              ]
+            },
+            {
+              "label": "Contract signed",
+              "cells": [
+                "Contract liquidation",
+                "Addendum or liquidation"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "The general rule: request, approve, then execute"
+      },
+      {
+        "type": "p",
+        "text": "Once a deal carries a commitment, both cancellations and swaps should follow the same pattern: create a request with a reason, have it approved by someone other than the requester and the deal's salesperson, and only then let the system apply the change. While the request is pending, the transaction keeps its status and the unit is not released."
+      },
+      {
+        "type": "p",
+        "text": "The salesperson cannot approve for a clear reason: they have an interest in keeping or replacing the deal, for example swapping to a unit with higher commission or cancelling to sell the unit to a buyer offering more."
+      },
+      {
+        "type": "h2",
+        "text": "Swapping units before the contract"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "swap-flow",
+          "kind": "flow",
+          "title": "Swapping units before signing",
+          "caption": "The target unit is held as soon as the request is created so nobody else takes it during approval; the old unit returns to stock only once the request is approved.",
+          "alt": "Five-step flow: create a swap request with reason, hold the target unit immediately, approval by someone other than requester and seller, move the deal to the new unit with a new quotation, release the old unit to stock.",
+          "steps": [
+            {
+              "label": "Create swap request",
+              "detail": "Reason, target unit"
+            },
+            {
+              "label": "Hold target now",
+              "detail": "Avoid losing it during approval"
+            },
+            {
+              "label": "Approve",
+              "detail": "Not the requester or seller"
+            },
+            {
+              "label": "Move the deal",
+              "detail": "New quotation for the new unit"
+            },
+            {
+              "label": "Release old unit",
+              "detail": "Back to available stock"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "p",
+        "text": "The key is holding the target unit as soon as the request is created. If you wait until approval, someone else may have taken it. If the request is rejected, the target unit is released. Once approved, the transaction moves to the new unit with a new quotation based on the price list and policies for that unit, and the old unit returns to stock."
+      },
+      {
+        "type": "p",
+        "text": "With a swap, the new price may be higher or lower, different policies may apply and the schedule must be recalculated. The approver should therefore see a comparison of the current and swapped deal: price, discount, total payable and the next installments due. If the new unit sits in another agency's allocation, define how commission will be treated."
+      },
+      {
+        "type": "p",
+        "text": "A technical detail often missed: the automatic hold-expiry job must respect pending requests. If the old unit's hold expires while a swap request is awaiting approval, the system must not cancel the deal midway."
+      },
+      {
+        "type": "h2",
+        "text": "Handling money already collected"
+      },
+      {
+        "type": "p",
+        "text": "This is the most sensitive part. Once money has been collected, cancellation or swap cannot be just an edit on the transaction; it has to be tied to finance:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "On cancellation, the amount refunded or retained follows the deposit agreement or contract terms, documented in an approved refund case and paid through a payment request.",
+          "On a swap, money collected moves to the new schedule under the company's rules; any price difference is handled transparently with documents.",
+          "Nobody may edit collected amounts or delete receipts to tidy up the old deal."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If the system does not fully support moving money between transactions, block swaps once money has been collected until finance has handled it, instead of leaving users to improvise."
+      },
+      {
+        "type": "h2",
+        "text": "History and analysis"
+      },
+      {
+        "type": "p",
+        "text": "Every cancellation and swap request should be stored with requester, approver, reason and time. Periodically, analyse reasons by project, product and channel: a high cancellation rate in one tower may point to pricing or design issues; frequent swaps through one agency may show that initial advice was poor."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports cancellations and swaps"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, cancelling a booked transaction and swapping units before contract are approved requests with their own approval workflows; neither the requester nor the seller can approve. The target unit is held as soon as a swap request is created, and the hold-expiry job respects pending requests. The system never edits money by hand: once a transaction has collected money, handling is blocked pending the collections module, and customer refunds go through an approved refund case paid via a payment request. Requests appear on the transaction detail page with their history. For signed contracts, the unit moves to liquidating while the case is processed."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can a salesperson cancel a deal on their own?",
+        "a": "Not once there is a commitment such as a deposit. The cancellation needs an approver other than the requester and the seller, because the seller has an interest."
+      },
+      {
+        "q": "Why hold the target unit as soon as the swap request is created?",
+        "a": "So nobody else holds it during approval. If the request is rejected, the target unit returns to stock."
+      },
+      {
+        "q": "What happens to the deposit of a cancelled deal?",
+        "a": "It follows the deposit agreement; if refunded, create an approved refund case and pay it via a payment request, never by editing collected figures."
+      }
+    ]
+  }
+}

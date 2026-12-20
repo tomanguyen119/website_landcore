@@ -1,0 +1,368 @@
+{
+ "key": "land-law-2024-developers",
+ "published": "2026-09-29",
+ "topic": "real-estate-technology",
+ "cover": "parcels",
+ "modules": [
+  "inventory",
+  "legal",
+  "investment"
+ ],
+ "related": [
+  "land-bank-legal-tracking",
+  "investment-feasibility-npv-irr",
+  "real-estate-business-law-2023"
+ ],
+ "vi": {
+  "slug": "luat-dat-dai-2024-chu-dau-tu",
+  "title": "Luật Đất đai 2024: chủ đầu tư cần cập nhật dữ liệu, quy trình gì",
+  "description": "Luật Đất đai 2024 tác động tới chủ đầu tư bất động sản: bảng giá đất hằng năm, định giá đất cụ thể, quản lý quỹ đất, hồ sơ pháp lý và phân tích hiệu quả dự án.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Luật Đất đai số 31/2024/QH15 có hiệu lực từ ngày 01/08/2024 và được xem là một trong những thay đổi lớn nhất đối với thị trường bất động sản trong nhiều năm. Các bài phân tích pháp lý về luật đã rất nhiều; bài viết này đặt câu hỏi từ góc độ vận hành của chủ đầu tư: những thay đổi nào ảnh hưởng tới cách doanh nghiệp quản lý quỹ đất, lập phương án đầu tư và lưu trữ hồ sơ – và dữ liệu nào cần được tổ chức lại."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết mang tính tham khảo nghiệp vụ, không phải tư vấn pháp lý. Các quy định chi tiết nằm ở nghị định, thông tư hướng dẫn và quyết định của địa phương; doanh nghiệp cần pháp chế đối chiếu văn bản hiện hành trước khi áp dụng."
+   },
+   {
+    "type": "h2",
+    "text": "Những thay đổi lớn liên quan tới chủ đầu tư"
+   },
+   {
+    "type": "p",
+    "text": "Ở góc độ quản trị, có thể nhóm các thay đổi chính thành bốn nhóm:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Giá đất: luật bỏ khung giá đất; bảng giá đất do Ủy ban nhân dân cấp tỉnh xây dựng, công bố và áp dụng từ ngày 01/01 hằng năm, với bảng giá đất lần đầu theo luật mới áp dụng từ 01/01/2026. Giá đất cụ thể được xác định theo các phương pháp luật định như so sánh, thu nhập, thặng dư và hệ số điều chỉnh giá đất.",
+     "Thu hồi và giao đất: các trường hợp Nhà nước thu hồi đất để phát triển kinh tế – xã hội vì lợi ích quốc gia, công cộng được liệt kê cụ thể hơn; đấu giá quyền sử dụng đất và đấu thầu dự án có sử dụng đất là các cơ chế chính để lựa chọn nhà đầu tư.",
+     "Tài chính đất đai: quy định về tiền sử dụng đất, tiền thuê đất và hình thức trả tiền thuê đất có nhiều điều chỉnh, ảnh hưởng trực tiếp tới chi phí dự án.",
+     "Thông tin đất đai: luật nhấn mạnh hệ thống thông tin đất đai quốc gia và số hóa hồ sơ, đòi hỏi dữ liệu của doanh nghiệp phải nhất quán với hồ sơ trên hệ thống nhà nước."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Tác động tới phương án đầu tư"
+   },
+   {
+    "type": "p",
+    "text": "Với chủ đầu tư, thay đổi về giá đất có tác động lớn nhất tới con số cuối cùng. Tiền sử dụng đất hoặc tiền thuê đất có thể là một trong những khoản chi lớn nhất của dự án, và khi bảng giá đất được cập nhật hằng năm, giả định về chi phí đất trong báo cáo khả thi có thể thay đổi giữa thời điểm lập và thời điểm nộp tiền."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "land-impact",
+     "kind": "tree",
+     "title": "Luật Đất đai 2024 tác động tới dữ liệu của chủ đầu tư",
+     "caption": "Mỗi nhóm thay đổi của luật kéo theo dữ liệu cần được tổ chức lại: chi phí đất trong phương án, hồ sơ quỹ đất và địa chỉ hành chính.",
+     "alt": "Sơ đồ cây bốn nhóm tác động của Luật Đất đai 2024 tới chủ đầu tư: giá đất, quỹ đất, hồ sơ pháp lý và thông tin hành chính, mỗi nhóm kèm dữ liệu cần cập nhật.",
+     "root": "Luật Đất đai 2024",
+     "children": [
+      {
+       "label": "Giá đất",
+       "children": [
+        "Bảng giá hằng năm",
+        "Kịch bản chi phí đất"
+       ]
+      },
+      {
+       "label": "Quỹ đất",
+       "children": [
+        "Sổ thửa đất",
+        "Tình trạng pháp lý"
+       ]
+      },
+      {
+       "label": "Hồ sơ pháp lý",
+       "children": [
+        "Giấy chứng nhận",
+        "Xác minh lại khi sửa"
+       ]
+      },
+      {
+       "label": "Thông tin hành chính",
+       "children": [
+        "Tỉnh, xã sau sáp nhập"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "Cách tiếp cận thực tế là đưa chi phí đất vào phương án đầu tư như một biến có kịch bản, không phải một con số cố định:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Kịch bản cơ sở dùng ước tính tốt nhất tại thời điểm lập phương án, ghi rõ căn cứ.",
+     "Kịch bản bi quan tăng chi phí đất theo mức mà ban điều hành cho là có thể xảy ra.",
+     "Phân tích độ nhạy cho biết dự án còn hiệu quả đến mức tăng nào.",
+     "Khi có quyết định giá đất cụ thể, cập nhật phương án và lưu phiên bản mới thay vì sửa đè bản cũ."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Quản lý quỹ đất như một sổ cái có kiểm soát"
+   },
+   {
+    "type": "p",
+    "text": "Nhiều chủ đầu tư vẫn quản lý quỹ đất bằng bảng tính kèm thư mục scan giấy tờ. Với yêu cầu ngày càng cao về tính nhất quán của thông tin đất đai, cách làm này có ba rủi ro: thông tin pháp lý không được xác minh độc lập, sửa đổi không để lại dấu vết, và không biết thửa nào đang có tranh chấp."
+   },
+   {
+    "type": "p",
+    "text": "Một sổ thửa đất có kiểm soát nên ghi cho mỗi thửa:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Vị trí theo đơn vị hành chính hiện hành, diện tích, mục đích sử dụng, thời hạn sử dụng.",
+     "Giấy chứng nhận hoặc văn bản pháp lý đính kèm, số và ngày cấp.",
+     "Trạng thái xác minh: ai ghi nhận, ai xác minh, lúc nào.",
+     "Tranh chấp hoặc vướng mắc, kèm lý do và người theo dõi."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Nguyên tắc quan trọng: khi dữ liệu pháp lý của thửa đất bị sửa, trạng thái xác minh phải được đặt lại và cần người thứ hai xác minh lại."
+   },
+   {
+    "type": "h2",
+    "text": "Hồ sơ dự án và điều kiện kinh doanh"
+   },
+   {
+    "type": "p",
+    "text": "Luật Đất đai 2024 vận hành cùng Luật Kinh doanh bất động sản 2023 và Luật Nhà ở 2023. Điều kiện về đất đai – quyền sử dụng đất, nghĩa vụ tài chính, quy hoạch – là một phần trong danh mục hồ sơ mà chủ đầu tư cần trước khi đưa sản phẩm vào kinh doanh. Vì vậy, sổ thửa đất và danh mục hồ sơ mở bán nên được liên kết: khi một hồ sơ đất đai còn thiếu hoặc chưa được xác minh, cổng bán hàng của phân khu tương ứng không nên được mở."
+   },
+   {
+    "type": "h2",
+    "text": "Thông tin hành chính sau sáp nhập"
+   },
+   {
+    "type": "p",
+    "text": "Từ 01/07/2025, cả nước còn 34 tỉnh, thành phố và chính quyền địa phương hai cấp (tỉnh – xã). Địa chỉ thửa đất và dự án trong hệ thống nội bộ cần được cập nhật theo danh mục mới, đồng thời giữ được địa chỉ cũ để đối chiếu với giấy tờ đã cấp trước đó."
+   },
+   {
+    "type": "h2",
+    "text": "Danh sách việc cần làm"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Rà soát các phương án đầu tư đang triển khai, đưa chi phí đất thành biến kịch bản.",
+     "Lập sổ thửa đất có trạng thái xác minh và tranh chấp.",
+     "Liên kết hồ sơ đất đai với danh mục hồ sơ mở bán.",
+     "Cập nhật địa chỉ theo đơn vị hành chính mới, giữ lại địa chỉ cũ.",
+     "Phân công pháp chế theo dõi văn bản hướng dẫn và quyết định của địa phương."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ ra sao"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Sổ thửa đất với xác minh pháp lý bởi người thứ hai, giấy chứng nhận đính kèm; sửa dữ liệu pháp lý thì phải xác minh lại; ghi nhận tranh chấp có lý do.",
+     "Phương án đầu tư lấy số liệu từ báo cáo khả thi, duyệt qua quy trình phê duyệt; phân tích hiệu quả đầu tư theo kịch bản cơ sở, lạc quan, bi quan với NPV, IRR và độ nhạy; phiên bản đóng băng khi duyệt.",
+     "Danh mục đơn vị hành chính hai cấp có phiên bản theo ngày hiệu lực; mã cũ vẫn đọc được.",
+     "Cổng mở bán gắn danh mục hồ sơ bắt buộc. Lưu ý: nghiệp vụ bồi thường, giải phóng mặt bằng hiện chưa có trong LandCore."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Bảng giá đất theo Luật Đất đai 2024 áp dụng từ khi nào?",
+    "a": "Theo luật, bảng giá đất được công bố và áp dụng từ ngày 01/01 hằng năm; bảng giá đất lần đầu theo luật mới áp dụng từ 01/01/2026. Doanh nghiệp cần theo dõi quyết định cụ thể của từng địa phương."
+   },
+   {
+    "q": "Có cần làm lại phương án đầu tư khi bảng giá đất thay đổi không?",
+    "a": "Nên cập nhật kịch bản chi phí đất và lưu phiên bản mới của phương án, để so sánh với bản đã duyệt và đánh giá tác động tới hiệu quả dự án."
+   },
+   {
+    "q": "Thửa đất có tranh chấp có được đưa vào kinh doanh không?",
+    "a": "Đây là câu hỏi pháp lý cần pháp chế trả lời theo quy định hiện hành. Về quản trị, thửa có tranh chấp nên được đánh dấu rõ và liên kết với cổng mở bán để tránh mở bán nhầm."
+   }
+  ]
+ },
+ "en": {
+  "slug": "vietnam-land-law-2024-developers",
+  "title": "Vietnam’s 2024 Land Law: what developers must update",
+  "description": "How Vietnam’s 2024 Land Law affects developers: annual land price tables, specific land valuation, land bank records, legal files and project feasibility.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Land Law No. 31/2024/QH15 took effect on 1 August 2024 and is one of the largest changes to Vietnam’s property market in years. Legal commentary is plentiful; this article asks the developer’s operational question: which changes affect how you manage land, build investment cases and keep records – and which data needs reorganising?"
+   },
+   {
+    "type": "p",
+    "text": "This is operational guidance, not legal advice. Details sit in decrees, circulars and provincial decisions; have your legal team check current texts before applying anything."
+   },
+   {
+    "type": "h2",
+    "text": "The main changes for developers"
+   },
+   {
+    "type": "p",
+    "text": "From a management perspective the changes fall into four groups:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Land prices: the national land price frame is abolished; provincial People’s Committees build, publish and apply land price tables from 1 January each year, with the first tables under the new law applying from 1 January 2026. Specific land prices are determined by statutory methods such as comparison, income, residual and land price adjustment coefficients.",
+     "Recovery and allocation: cases where the State recovers land for socio-economic development in the national or public interest are listed more specifically; land-use-right auctions and tenders for land-use projects are the main ways to select investors.",
+     "Land finance: rules on land-use fees, land rent and rent payment methods changed, directly affecting project costs.",
+     "Land information: the law emphasises the national land information system and digitised records, so company data must be consistent with official records."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Impact on investment cases"
+   },
+   {
+    "type": "p",
+    "text": "For developers, land price changes have the biggest effect on the bottom line. Land-use fees or rent can be among the largest project costs, and with annual price tables, the land cost assumed in a feasibility study can change between preparation and payment."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "land-impact",
+     "kind": "tree",
+     "title": "How the 2024 Land Law affects developer data",
+     "caption": "Each group of changes means data to reorganise: land cost in investment cases, land bank records and administrative addresses.",
+     "alt": "Tree of four impact areas of the 2024 Land Law on developers – land prices, land bank, legal records and administrative information – each with the data to update.",
+     "root": "2024 Land Law",
+     "children": [
+      {
+       "label": "Land prices",
+       "children": [
+        "Annual price tables",
+        "Land cost scenarios"
+       ]
+      },
+      {
+       "label": "Land bank",
+       "children": [
+        "Parcel register",
+        "Legal status"
+       ]
+      },
+      {
+       "label": "Legal records",
+       "children": [
+        "Certificates",
+        "Re-verify after edits"
+       ]
+      },
+      {
+       "label": "Administrative data",
+       "children": [
+        "Provinces, communes after merger"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "p",
+    "text": "In practice, treat land cost as a scenario variable, not a fixed number:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "The base case uses the best estimate at the time, with its basis recorded.",
+     "A downside case raises land cost by an amount management considers plausible.",
+     "Sensitivity analysis shows how far costs can rise before the project stops being viable.",
+     "When a specific land price decision arrives, update the case and save a new version instead of overwriting the old one."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Manage the land bank like a controlled ledger"
+   },
+   {
+    "type": "p",
+    "text": "Many developers still manage land in spreadsheets plus folders of scans. With growing demand for consistent land information, this carries three risks: legal data is not independently verified, edits leave no trace, and nobody knows which parcels are disputed. A controlled parcel register should record for each parcel:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Location under current administrative units, area, land-use purpose and term.",
+     "The attached certificate or legal document, with number and issue date.",
+     "Verification status: who recorded, who verified and when.",
+     "Disputes or issues, with reasons and an owner."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Key rule: when a parcel’s legal data is edited, its verification is reset and a second person must verify it again."
+   },
+   {
+    "type": "h2",
+    "text": "Project files and eligibility for sale"
+   },
+   {
+    "type": "p",
+    "text": "The 2024 Land Law works alongside the 2023 Real Estate Business Law and 2023 Housing Law. Land conditions – land-use rights, financial obligations, planning – are part of the document list a developer needs before selling. Link the parcel register to the launch document list: when a land document is missing or unverified, the sales gate for that phase should stay closed."
+   },
+   {
+    "type": "h2",
+    "text": "Administrative data after the merger"
+   },
+   {
+    "type": "p",
+    "text": "Since 1 July 2025 Vietnam has 34 provinces and cities with two-level local government (province – commune). Parcel and project addresses must follow the new list while keeping old addresses for matching against documents issued earlier."
+   },
+   {
+    "type": "h2",
+    "text": "To-do list"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Review active investment cases and make land cost a scenario variable.",
+     "Build a parcel register with verification and dispute status.",
+     "Link land records to the launch document list.",
+     "Update addresses to the new administrative units, keeping old ones.",
+     "Assign legal to track implementing regulations and provincial decisions."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore helps"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "A parcel register with legal verification by a second person and attached certificates; editing legal data requires re-verification; disputes are recorded with reasons.",
+     "Investment cases take figures from the feasibility study and are approved through a workflow; investment analysis by base, upside and downside scenario with NPV, IRR and sensitivity; versions freeze on approval.",
+     "A two-level administrative unit list versioned by effective date; old codes remain readable.",
+     "A sales gate tied to required documents. Note: compensation and site clearance processes are not currently part of LandCore."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "When do land price tables under the 2024 Land Law apply?",
+    "a": "Under the law, tables are published and applied from 1 January each year, with the first tables under the new law applying from 1 January 2026. Track each province’s decisions."
+   },
+   {
+    "q": "Must we redo the investment case when land prices change?",
+    "a": "Update the land cost scenario and save a new version of the case, so you can compare with the approved version and assess the impact on returns."
+   },
+   {
+    "q": "Can a disputed parcel be put up for sale?",
+    "a": "That is a legal question for your legal team under current rules. Operationally, mark disputed parcels clearly and link them to the sales gate to avoid opening sales by mistake."
+   }
+  ]
+ }
+}

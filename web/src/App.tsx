@@ -14,24 +14,29 @@ function PageView({ page }: { page?: PageDef }) {
   if (!page) { const { NotFound } = mod('Company'); return <NotFound />; }
   switch (page.kind) {
     case 'home': { const { Home } = mod('Home'); return <Home />; }
-    case 'solutions': { const { SolutionsIndex } = mod('Solutions'); return <SolutionsIndex page={page} />; }
-    case 'solution': { const { Solution } = mod('Solutions'); return <Solution page={page} />; }
-    case 'industries': { const { IndustriesIndex } = mod('Industries'); return <IndustriesIndex page={page} />; }
-    case 'industry': { const { Industry } = mod('Industries'); return <Industry page={page} />; }
     case 'platform': { const { Platform } = mod('Company'); return <Platform page={page} />; }
     case 'about': { const { About } = mod('Company'); return <About page={page} />; }
-    case 'consultation': case 'demo': case 'quote': { const { LeadForm } = mod('LeadForm'); return <LeadForm page={page} />; }
+    case 'privacy': { const { Privacy } = mod('Company'); return <Privacy page={page} />; }
+    case 'terms': { const { Terms } = mod('Company'); return <Terms page={page} />; }
+    case 'security': { const { SecurityPage } = mod('Technology'); return <SecurityPage page={page} />; }
+    case 'architecture': { const { ArchitecturePage } = mod('Technology'); return <ArchitecturePage page={page} />; }
+    case 'features': { const { FeaturesIndexPage } = mod('Features'); return <FeaturesIndexPage page={page} />; }
+    case 'feature': { const { FeaturePage } = mod('Features'); return <FeaturePage page={page} />; }
+    case 'solutions': { const { SolutionsIndexPage } = mod('Solutions'); return <SolutionsIndexPage page={page} />; }
+    case 'solution': { const { SolutionPage } = mod('Solutions'); return <SolutionPage page={page} />; }
+    case 'industries': { const { IndustriesIndexPage } = mod('Industries'); return <IndustriesIndexPage page={page} />; }
+    case 'industry': { const { IndustryPage } = mod('Industries'); return <IndustryPage page={page} />; }
+    case 'ai': { const { AiPage } = mod('Agents'); return <AiPage page={page} />; }
+    case 'agent': { const { AgentPage } = mod('Agents'); return <AgentPage page={page} />; }
     case 'pricing': { const { Pricing } = mod('Pricing'); return <Pricing page={page} />; }
     case 'compare': { const { Compare } = mod('Compare'); return <Compare page={page} />; }
-    case 'resources': { const { Resources } = mod('Resources'); return <Resources page={page} />; }
-    case 'security': { const { Security } = mod('Technology'); return <Security page={page} />; }
-    case 'architecture': { const { Architecture } = mod('Technology'); return <Architecture page={page} />; }
-    case 'agents': { const { Agents } = mod('Agents'); return <Agents page={page} />; }
-    case 'agent': { const { AgentDetail } = mod('Agents'); return <AgentDetail page={page} />; }
+    case 'contact': case 'demo': case 'quote': { const { LeadForm } = mod('LeadForm'); return <LeadForm page={page} />; }
     case 'thanks': { const { Thanks } = mod('Thanks'); return <Thanks />; }
-    case 'insights': { const { InsightsIndex } = mod('Insights'); return <InsightsIndex page={page} />; }
-    case 'article': { const { Article } = mod('Insights'); return <Article page={page} />; }
-    case 'privacy': { const { Privacy } = mod('Company'); return <Privacy page={page} />; }
+    case 'resources': { const { ResourcesPage } = mod('Resources'); return <ResourcesPage page={page} />; }
+    case 'downloads': { const { DownloadsPage } = mod('Resources'); return <DownloadsPage page={page} />; }
+    case 'blog': { const { BlogPage } = mod('Insights'); return <BlogPage page={page} />; }
+    case 'topic': { const { TopicPage } = mod('Insights'); return <TopicPage page={page} />; }
+    case 'article': { const { ArticlePage } = mod('Insights'); return <ArticlePage page={page} />; }
   }
 }
 
@@ -60,11 +65,15 @@ export function App() {
     if (first.current) first.current = false;
     else { applyHead(headFor(pathname)); window.scrollTo(0, 0); document.getElementById('main')?.focus({ preventScroll: true }); }
     track('page_view', { page_path: pathname, page_location: window.location.href, page_title: document.title, language: locale });
-    if (m?.page.kind === 'solution') track('view_solution', { solution: m.page.param, language: locale });
+    const k = m?.page.kind;
+    if (k === 'feature') track('view_feature', { feature: m!.page.param, language: locale });
+    if (k === 'features' || k === 'platform') track('view_product', { page: k, language: locale });
+    if (k === 'solution') track('view_solution', { solution: m!.page.param, language: locale });
+    if (k === 'pricing') track('view_pricing', { language: locale });
   }, [pathname, ready]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!ready) return last.current;
-  const isForm = m?.page.kind === 'consultation' || m?.page.kind === 'demo' || m?.page.kind === 'quote';
+  const isForm = m?.page.kind === 'contact' || m?.page.kind === 'demo' || m?.page.kind === 'quote';
   return (last.current = (
     <LocaleProvider locale={locale} pathname={pathname}>
       <Header />

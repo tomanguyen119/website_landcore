@@ -1,0 +1,410 @@
+{
+ "key": "guide-monthly-sales-review",
+ "published": "2026-10-14",
+ "topic": "guides",
+ "cover": "dashSales",
+ "modules": [
+  "analytics",
+  "sales",
+  "brokers"
+ ],
+ "related": [
+  "sales-dashboard-metrics",
+  "sales-targets-vs-actual",
+  "agency-sales-performance"
+ ],
+ "vi": {
+  "slug": "huong-dan-hop-danh-gia-kinh-doanh-thang",
+  "title": "Hướng dẫn họp đánh giá kinh doanh tháng cho dự án bất động sản",
+  "description": "Quy trình họp đánh giá kinh doanh tháng: chốt số liệu, chương trình 90 phút, phân tích phễu, đại lý, chiết khấu, thu tiền và chốt hành động.",
+  "category": "Hướng dẫn thực hành",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Họp đánh giá kinh doanh tháng là cuộc họp quan trọng nhất của phòng kinh doanh một dự án bất động sản, nhưng cũng là cuộc họp dễ trở nên vô ích nhất. Nửa thời gian dành cho việc thống nhất số liệu, nửa còn lại là kể lại những gì mọi người đã biết, và khi kết thúc không ai nhớ ai phải làm gì."
+   },
+   {
+    "type": "p",
+    "text": "Hướng dẫn này đưa ra một quy trình chuẩn cho cuộc họp tháng: chuẩn bị gì trước bao lâu, chương trình 90 phút gồm những phần nào, đọc số liệu thế nào và chốt hành động ra sao. Mục tiêu: biến cuộc họp thành nơi ra quyết định thay vì nơi tổng hợp báo cáo."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "review-cycle",
+     "kind": "flow",
+     "title": "Chu trình họp đánh giá kinh doanh tháng",
+     "caption": "Số liệu được chốt trước họp; cuộc họp dành cho phân tích nguyên nhân và quyết định; hành động được theo dõi đến tháng sau.",
+     "alt": "Sơ đồ năm bước chu trình họp kinh doanh tháng: chốt số liệu, gửi tài liệu trước họp, họp 90 phút phân tích, chốt hành động có người chịu trách nhiệm và theo dõi thực hiện.",
+     "highlight": 2,
+     "steps": [
+      {
+       "label": "Chốt số liệu",
+       "detail": "Ngày làm việc thứ hai của tháng"
+      },
+      {
+       "label": "Gửi tài liệu",
+       "detail": "Trước họp một ngày"
+      },
+      {
+       "label": "Họp 90 phút",
+       "detail": "Phân tích, quyết định"
+      },
+      {
+       "label": "Chốt hành động",
+       "detail": "Người, hạn, kết quả"
+      },
+      {
+       "label": "Theo dõi",
+       "detail": "Rà lại đầu buổi họp sau"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Trước cuộc họp: chốt số liệu"
+   },
+   {
+    "type": "p",
+    "text": "Người chịu trách nhiệm: trợ lý kinh doanh hoặc chuyên viên phân tích, phối hợp với kế toán thu."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Chốt số liệu tháng vào ngày làm việc thứ hai của tháng sau, khi các phiếu thu cuối tháng đã được xác nhận.",
+     "Dùng đúng định nghĩa chỉ số trong từ điển: doanh số đặt cọc, doanh số hợp đồng, tiền đã thu.",
+     "Đối chiếu nhanh doanh số với kế toán; chênh lệch được giải thích bằng văn bản trước họp, không phải trong họp.",
+     "Gửi tài liệu cho người dự họp trước một ngày để mọi người đọc trước."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Chương trình 90 phút"
+   },
+   {
+    "type": "h3",
+    "text": "Phần 1 (10 phút): rà hành động tháng trước"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi hành động đã chốt ở cuộc họp trước được báo cáo ngắn gọn: đã xong, đang làm, hay không làm được và vì sao. Phần này tạo kỷ luật cho cả chu trình."
+   },
+   {
+    "type": "h3",
+    "text": "Phần 2 (20 phút): kết quả so với kế hoạch"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Doanh số và số căn so với chỉ tiêu tháng và lũy kế năm.",
+     "Quỹ hàng còn lại và tỷ lệ hấp thụ theo phân khu, loại sản phẩm.",
+     "Tốc độ bán so với giả định trong phương án đầu tư."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Phần 3 (25 phút): phân tích phễu và kênh"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Chuyển đổi theo cohort: giữ chỗ sang đặt cọc, đặt cọc sang hợp đồng; bước nào rơi rụng nhiều nhất.",
+     "Xếp hạng đại lý: doanh số, tỷ lệ chuyển đổi, tỷ lệ hủy, chiết khấu bình quân.",
+     "Lead và chiến dịch: nguồn nào mang lại giao dịch, chi phí trên mỗi lead."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Phần 4 (15 phút): chất lượng doanh số và thu tiền"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Hủy và đổi căn theo lý do.",
+     "Đề xuất chiết khấu vượt hạn mức và tỷ lệ được duyệt.",
+     "Đợt thanh toán đến hạn, đã thu, quá hạn; các khách hàng cần phối hợp với bộ phận thu tiền."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Phần 5 (20 phút): quyết định và hành động"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi vấn đề nêu ra ở các phần trước phải kết thúc bằng một trong ba lựa chọn: hành động cụ thể, theo dõi thêm một tháng, hoặc chuyển lên cấp cao hơn. Mỗi hành động có một người chịu trách nhiệm, hạn hoàn thành và kết quả mong đợi đo được."
+   },
+   {
+    "type": "h2",
+    "text": "Những câu hỏi nên đặt khi đọc số liệu"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Doanh số tăng nhờ nhiều căn hơn hay nhờ căn giá trị cao hơn?",
+     "Chuyển đổi giảm ở đại lý nào, loại sản phẩm nào, từ khi nào?",
+     "Chiết khấu bình quân tăng có đi kèm tốc độ bán tăng không?",
+     "Tỷ lệ hủy có tập trung ở một đại lý hay một chính sách thanh toán?",
+     "Những đợt quá hạn có liên quan đến cùng một nhóm khách hàng hoặc cùng một đại lý không?"
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Những sai lầm cần tránh"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Trình bày lại toàn bộ báo cáo trong họp thay vì tập trung vào ngoại lệ.",
+     "Tranh luận định nghĩa số liệu trong họp.",
+     "Kết thúc họp không có biên bản hành động.",
+     "Không có ai rà lại hành động ở cuộc họp sau.",
+     "Chỉ nhìn doanh số mà bỏ qua thu tiền và chất lượng giao dịch."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Điều chỉnh chương trình theo giai đoạn dự án"
+   },
+   {
+    "type": "p",
+    "text": "Chương trình 90 phút ở trên phù hợp với dự án đang trong giai đoạn bán hàng chính. Ở các giai đoạn khác, trọng tâm nên thay đổi. Trong tháng mở bán đầu tiên, dành nhiều thời gian hơn cho quỹ hàng, giữ chỗ và phản hồi của đại lý về chính sách. Khi dự án đã bán phần lớn sản phẩm, trọng tâm chuyển sang thu tiền theo tiến độ, các khách hàng có nguy cơ chậm thanh toán và chuẩn bị điều kiện bàn giao. Với những căn tồn cuối cùng, cuộc họp nên phân tích kỹ đặc điểm sản phẩm khó bán và cân nhắc điều chỉnh giá hay chính sách riêng cho nhóm căn này."
+   },
+   {
+    "type": "p",
+    "text": "Dù ở giai đoạn nào, cấu trúc “rà hành động – kết quả – nguyên nhân – quyết định” vẫn giữ nguyên. Chính sự lặp lại đều đặn của cấu trúc này giúp đội ngũ quen với việc đến họp với số liệu đã đọc và đề xuất đã chuẩn bị."
+   },
+   {
+    "type": "h2",
+    "text": "Sau cuộc họp: biên bản và theo dõi"
+   },
+   {
+    "type": "p",
+    "text": "Biên bản cuộc họp nên ngắn gọn, gửi trong ngày: ba đến năm điểm chính, danh sách hành động với người phụ trách và hạn, các quyết định cần cấp cao hơn phê duyệt. Danh sách hành động được lưu ở một nơi mọi người cùng xem được, và được mở lại ở phần đầu cuộc họp tháng sau."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ cuộc họp tháng như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Dashboard bán hàng và dashboard điều hành hiển thị doanh số so với kế hoạch (% đạt, chênh lệch) từ kế hoạch có phiên bản đã duyệt.",
+     "Report Studio có bộ dữ liệu sự kiện giao dịch, bán hàng kênh đại lý, phễu marketing, tuổi nợ phải thu; lịch gửi email báo cáo định kỳ.",
+     "Lý do hủy, lý do mất lead từ danh mục bắt buộc để phân tích nguyên nhân.",
+     "Khi đã bật AI theo chính sách được duyệt, tác tử kinh doanh có thể tóm tắt tình hình tháng từ dữ liệu trong phạm vi quyền để chuẩn bị tài liệu nhanh hơn – người chuẩn bị vẫn kiểm tra lại số liệu."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Cuộc họp kinh doanh tháng nên có những ai?",
+    "a": "Giám đốc kinh doanh, trưởng các nhóm, quản lý kênh đại lý, đại diện kế toán thu và nếu cần đại diện marketing."
+   },
+   {
+    "q": "Nên chốt số liệu tháng vào ngày nào?",
+    "a": "Sau khi phiếu thu cuối tháng đã được xác nhận, thường là ngày làm việc thứ hai của tháng sau."
+   },
+   {
+    "q": "Có nên mời đại lý dự họp tháng không?",
+    "a": "Họp nội bộ nên tách riêng. Có thể tổ chức buổi làm việc riêng với từng đại lý sau khi đã có kết luận nội bộ."
+   }
+  ]
+ },
+ "en": {
+  "slug": "guide-monthly-sales-review",
+  "title": "Guide: running a monthly sales review for a real estate project",
+  "description": "How to run a monthly sales review: data cut-off, a 90-minute agenda, funnel, agency, discount and collection analysis, and owned action items.",
+  "category": "Guides",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "The monthly sales review is the most important meeting for a project’s sales team – and the easiest to waste. Half the time goes on agreeing the numbers, the other half on retelling what everyone knows, and at the end nobody remembers who must do what."
+   },
+   {
+    "type": "p",
+    "text": "This guide sets a standard process: what to prepare and when, a 90-minute agenda, how to read the data and how to close with actions. The goal is a meeting where decisions are made, not where reports are compiled."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "review-cycle",
+     "kind": "flow",
+     "title": "The monthly sales review cycle",
+     "caption": "Data is closed before the meeting; the meeting is for causes and decisions; actions are tracked into the next month.",
+     "alt": "Five-step monthly review cycle: close the data, send materials in advance, hold a 90-minute analysis meeting, agree owned actions and follow up.",
+     "highlight": 2,
+     "steps": [
+      {
+       "label": "Close the data",
+       "detail": "Second working day of the month"
+      },
+      {
+       "label": "Send materials",
+       "detail": "One day before"
+      },
+      {
+       "label": "90-minute meeting",
+       "detail": "Analyse, decide"
+      },
+      {
+       "label": "Agree actions",
+       "detail": "Owner, deadline, result"
+      },
+      {
+       "label": "Follow up",
+       "detail": "Review at the next meeting"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Before the meeting: close the data"
+   },
+   {
+    "type": "p",
+    "text": "Owner: sales assistant or analyst, with receivables."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Close the month on the second working day, after month-end receipts are confirmed.",
+     "Use the dictionary definitions: deposit sales, contract sales, cash collected.",
+     "Reconcile sales with accounting; explain differences in writing before the meeting, not during it.",
+     "Send materials a day ahead so everyone reads in advance."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "The 90-minute agenda"
+   },
+   {
+    "type": "h3",
+    "text": "Part 1 (10 min): last month’s actions"
+   },
+   {
+    "type": "p",
+    "text": "Each action agreed last time is reported briefly: done, in progress, or not done and why. This creates discipline for the whole cycle."
+   },
+   {
+    "type": "h3",
+    "text": "Part 2 (20 min): results versus plan"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Sales value and units against monthly and year-to-date targets.",
+     "Remaining inventory and absorption by subdivision and product type.",
+     "Velocity against the investment case assumption."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Part 3 (25 min): funnel and channels"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Cohort conversion: hold to deposit, deposit to contract; where most deals drop.",
+     "Agency ranking: sales, conversion, cancellations, average discount.",
+     "Leads and campaigns: which sources produce deals, cost per lead."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Part 4 (15 min): sales quality and collections"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Cancellations and swaps by reason.",
+     "Discount requests above the limit and approval rates.",
+     "Instalments due, collected and overdue; customers needing coordination with collections."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Part 5 (20 min): decisions and actions"
+   },
+   {
+    "type": "p",
+    "text": "Every issue ends with one of three outcomes: a concrete action, another month of monitoring, or escalation. Each action has an owner, a deadline and a measurable expected result."
+   },
+   {
+    "type": "h2",
+    "text": "Questions to ask of the data"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Did sales grow through more units or higher-value units?",
+     "Where did conversion fall – which agency, which product, since when?",
+     "Did a higher average discount bring faster sales?",
+     "Are cancellations concentrated in one agency or one payment policy?",
+     "Are overdue instalments linked to the same customer group or agency?"
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Mistakes to avoid"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Presenting the whole report instead of focusing on exceptions.",
+     "Arguing about metric definitions in the meeting.",
+     "Ending without an action log.",
+     "Nobody reviewing the actions next time.",
+     "Looking only at sales while ignoring collections and deal quality."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Adapting the agenda to the project phase"
+   },
+   {
+    "type": "p",
+    "text": "The agenda above fits a project in its main selling phase. In the first launch month, spend more time on inventory, holds and agency feedback on policies. Once most units are sold, shift to collections by progress, customers at risk of paying late and handover readiness. For the last remaining units, analyse what makes them hard to sell and consider targeted pricing or policies. Whatever the phase, keep the structure – actions, results, causes, decisions. Its regular repetition teaches the team to arrive with the data read and proposals prepared."
+   },
+   {
+    "type": "h2",
+    "text": "After the meeting"
+   },
+   {
+    "type": "p",
+    "text": "Send short minutes the same day: three to five key points, the action list with owners and deadlines, and decisions needing higher approval. Keep the action list where everyone can see it and reopen it at the start of next month’s meeting."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports the monthly review"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Sales and executive dashboards show sales versus plan (% achieved, variance) from versioned, approved plans.",
+     "Report Studio offers transaction-event, agency-channel, marketing-funnel and receivables-ageing datasets, with scheduled email delivery.",
+     "Cancellation and lost-lead reasons come from mandatory lists for root-cause analysis.",
+     "Once AI is enabled under an approved policy, the sales agent can summarise the month from data within the user’s permissions to speed up preparation – the preparer still checks the figures."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Who should attend the monthly review?",
+    "a": "The sales director, team leads, the channel manager, a receivables representative and, if needed, marketing."
+   },
+   {
+    "q": "When should monthly data be closed?",
+    "a": "After month-end receipts are confirmed, usually on the second working day of the next month."
+   },
+   {
+    "q": "Should agencies attend?",
+    "a": "Keep the internal review separate. Hold individual sessions with agencies after internal conclusions are reached."
+   }
+  ]
+ }
+}

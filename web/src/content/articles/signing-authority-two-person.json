@@ -1,0 +1,365 @@
+{
+  "key": "signing-authority-two-person",
+  "published": "2026-10-09",
+  "topic": "real-estate-management",
+  "cover": "signingAuthorities",
+  "modules": [
+    "contracts",
+    "administration"
+  ],
+  "related": [
+    "sale-purchase-contract-management",
+    "delegation-of-authority",
+    "audit-trail-real-estate"
+  ],
+  "vi": {
+    "slug": "tham-quyen-ky-hop-dong-hai-nguoi",
+    "title": "Thẩm quyền ký hợp đồng và nguyên tắc hai người trong bất động sản",
+    "description": "Cách quản lý thẩm quyền ký hợp đồng của chủ đầu tư: người đại diện, ủy quyền, giới hạn theo loại và giá trị, ghi nhận ký và xác nhận bởi người thứ hai.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Mỗi năm, một chủ đầu tư bất động sản có thể ký hàng nghìn văn bản với khách hàng: hợp đồng mua bán, phụ lục, biên bản bàn giao, thanh lý hợp đồng. Người ký phía doanh nghiệp không phải lúc nào cũng là người đại diện theo pháp luật; thường là phó tổng giám đốc, giám đốc kinh doanh hay giám đốc chi nhánh ký theo văn bản ủy quyền. Câu hỏi đặt ra là: làm sao bảo đảm mỗi văn bản được ký bởi đúng người có thẩm quyền tại thời điểm ký, với đúng loại và giá trị văn bản mà người đó được phép?"
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách quản lý thẩm quyền ký và áp dụng nguyên tắc hai người trong khâu ký hợp đồng."
+      },
+      {
+        "type": "h2",
+        "text": "Thẩm quyền ký đến từ đâu?"
+      },
+      {
+        "type": "p",
+        "text": "Theo quy định về doanh nghiệp, người đại diện theo pháp luật có quyền ký các giao dịch nhân danh doanh nghiệp, và có thể ủy quyền cho người khác bằng văn bản. Văn bản ủy quyền thường quy định phạm vi: loại văn bản được ký, giới hạn giá trị, dự án hoặc chi nhánh, thời hạn ủy quyền. Ngoài ra, điều lệ và quy chế nội bộ có thể đặt thêm giới hạn, ví dụ hợp đồng trên một giá trị nhất định cần nghị quyết của hội đồng quản trị."
+      },
+      {
+        "type": "p",
+        "text": "Vấn đề là các văn bản ủy quyền này thường nằm trong hồ sơ hành chính, còn bộ phận soạn hợp đồng chỉ biết “anh A hay ký hợp đồng dự án X”. Khi ủy quyền hết hạn hoặc bị thu hồi, không ai cập nhật cho người soạn hợp đồng."
+      },
+      {
+        "type": "h2",
+        "text": "Quản lý thẩm quyền ký như dữ liệu"
+      },
+      {
+        "type": "p",
+        "text": "Cách bền vững là đưa thẩm quyền ký vào hệ thống như một danh mục có cấu trúc. Mỗi dòng thẩm quyền mô tả ai được ký, ký loại văn bản nào, trong phạm vi nào, giới hạn giá trị bao nhiêu, từ ngày nào đến ngày nào, căn cứ văn bản ủy quyền nào."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "authority-matrix",
+          "kind": "matrix",
+          "title": "Ví dụ danh mục thẩm quyền ký",
+          "caption": "Ví dụ giả định; phạm vi và giới hạn thực tế theo văn bản ủy quyền của doanh nghiệp. Mỗi dòng cần có căn cứ và thời hạn hiệu lực.",
+          "alt": "Bảng ví dụ giả định thẩm quyền ký: tổng giám đốc ký mọi loại không giới hạn; phó tổng giám đốc ký hợp đồng mua bán và phụ lục đến một giá trị; giám đốc dự án ký biên bản bàn giao.",
+          "corner": "Người ký",
+          "columns": [
+            "Loại văn bản",
+            "Giới hạn",
+            "Phạm vi"
+          ],
+          "rows": [
+            {
+              "label": "Tổng giám đốc",
+              "cells": [
+                "Mọi loại",
+                "Theo điều lệ",
+                "Toàn pháp nhân"
+              ]
+            },
+            {
+              "label": "Phó TGĐ kinh doanh",
+              "cells": [
+                "HĐMB, phụ lục",
+                "Theo ủy quyền",
+                "Mọi dự án"
+              ]
+            },
+            {
+              "label": "Giám đốc dự án",
+              "cells": [
+                "Biên bản bàn giao",
+                "Không áp dụng",
+                "Dự án được giao"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Khi soạn hợp đồng, hệ thống chỉ cho chọn người ký có dòng thẩm quyền hợp lệ cho loại văn bản, phạm vi và giá trị đó tại ngày ký. Đây là một trong các kiểm tra nhất quán trước khi trình duyệt hợp đồng. Khi ủy quyền hết hạn, người đó tự động không còn xuất hiện trong danh sách chọn."
+      },
+      {
+        "type": "h2",
+        "text": "Tại sao thẩm quyền ký cần hai người duyệt?"
+      },
+      {
+        "type": "p",
+        "text": "Thêm hoặc mở rộng thẩm quyền ký là thay đổi rất nhạy cảm: một người có thể tự thêm cho mình quyền ký hợp đồng giá trị lớn. Vì vậy, việc tạo hoặc sửa dòng thẩm quyền nên đi theo nguyên tắc lập và duyệt bởi hai người khác nhau, kèm văn bản ủy quyền đính kèm làm căn cứ. Không ai được tự ủy quyền cho chính mình. Dòng thẩm quyền đã duyệt nên bất biến; khi cần thay đổi phạm vi hay giới hạn, tạo dòng mới và thu hồi dòng cũ kèm lý do, để lịch sử luôn cho biết tại một ngày bất kỳ ai có quyền ký loại văn bản nào. Mọi thay đổi được ghi vào nhật ký kiểm toán."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc hai người khi ghi nhận ký"
+      },
+      {
+        "type": "p",
+        "text": "Trên thực tế, hợp đồng bất động sản vẫn chủ yếu được ký tay. Do đó, “ký trên hệ thống” thực chất là ghi nhận việc ký đã diễn ra. Nếu chỉ một người ghi nhận, rủi ro là trạng thái hợp đồng chuyển sang đã ký trong khi bản ký còn thiếu chữ ký, sai phiên bản hoặc chưa đóng dấu."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sign-confirm",
+          "kind": "flow",
+          "title": "Ghi nhận và xác nhận ký hợp đồng",
+          "caption": "Người ghi nhận và người xác nhận là hai người khác nhau; chỉ sau khi xác nhận, hợp đồng mới có hiệu lực trên hệ thống và lịch thanh toán thay đổi.",
+          "alt": "Lưu đồ năm bước: hợp đồng đã duyệt, ký tay với khách và người có thẩm quyền, người thứ nhất ghi nhận kèm bản scan, người thứ hai đối chiếu và xác nhận, hợp đồng có hiệu lực và lịch thanh toán theo hợp đồng.",
+          "steps": [
+            {
+              "label": "Hợp đồng đã duyệt",
+              "detail": "Phiên bản bị khóa"
+            },
+            {
+              "label": "Ký tay",
+              "detail": "Khách và người có thẩm quyền"
+            },
+            {
+              "label": "Ghi nhận ký",
+              "detail": "Ngày ký, người ký, bản scan"
+            },
+            {
+              "label": "Xác nhận",
+              "detail": "Người thứ hai đối chiếu"
+            },
+            {
+              "label": "Hiệu lực",
+              "detail": "Lịch theo hợp đồng"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "Người thứ hai kiểm tra: bản ký đúng phiên bản đã duyệt, đủ chữ ký của các bên mua và đồng sở hữu, chữ ký và dấu phía chủ đầu tư đúng người được chọn, ngày ký hợp lý. Chỉ khi người thứ hai xác nhận, giao dịch và căn mới chuyển sang đã ký và lịch thanh toán theo hợp đồng mới có hiệu lực. Người xác nhận không được là người đã ghi nhận."
+      },
+      {
+        "type": "h2",
+        "text": "Ủy quyền tạm thời và vắng mặt"
+      },
+      {
+        "type": "p",
+        "text": "Người có thẩm quyền ký đi công tác dài ngày là chuyện thường. Thay vì để hợp đồng chờ, doanh nghiệp có thể cấp một ủy quyền tạm thời có thời hạn ngắn cho người khác, qua cùng quy trình lập và duyệt. Cần tránh việc “mượn” tài khoản hoặc ký thay mà không có văn bản, vì điều này làm mất giá trị của toàn bộ cơ chế kiểm soát. Lưu ý rằng ủy quyền ký hợp đồng với khách hàng khác với ủy quyền phê duyệt trong quy trình nội bộ; hai loại này nên được quản lý tách biệt."
+      },
+      {
+        "type": "h2",
+        "text": "Kiểm tra định kỳ"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi quý, bộ phận pháp chế nên rà soát danh mục thẩm quyền ký: dòng nào sắp hết hạn, dòng nào gắn với người đã nghỉ việc hoặc đổi vị trí, giới hạn nào không còn phù hợp với quy mô dự án. Báo cáo hợp đồng theo người ký giúp phát hiện các bất thường, chẳng hạn một người ký số lượng hợp đồng lớn bất thường ở dự án không thuộc phạm vi thường ngày."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore quản lý thẩm quyền ký ra sao"
+      },
+      {
+        "type": "p",
+        "text": "LandCore có màn hình thẩm quyền ký trong phân hệ hợp đồng: người lập khác người duyệt, không tự ủy quyền, chỉ bản đang hiệu lực, đúng phạm vi, dự án và trong hạn mức mới được chấp nhận; thu hồi cần lý do và bản đã duyệt là bất biến. Khi soạn hợp đồng, người ký được kiểm tra trong 10 kiểm tra nhất quán trước khi trình duyệt. Ký tay do một người ghi nhận và người thứ hai xác nhận; khi xác nhận, giao dịch và căn chuyển sang đã ký và lịch thanh toán theo hợp đồng thay lịch cọc. Biên bản bàn giao cũng được ký tay bởi người có thẩm quyền ký và hoàn tất bằng lệnh riêng của người khác người ghi biên bản. Ủy quyền duyệt trong quy trình nội bộ được quản lý ở màn hình ủy quyền riêng. Mọi thay đổi được ghi nhật ký kiểm toán."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Người ký hợp đồng có phải là người đại diện theo pháp luật không?",
+        "a": "Không nhất thiết. Người khác có thể ký nếu được ủy quyền bằng văn bản trong phạm vi phù hợp. Hệ thống nên lưu căn cứ ủy quyền và thời hạn để kiểm tra."
+      },
+      {
+        "q": "Vì sao cần người thứ hai xác nhận việc ký?",
+        "a": "Để bảo đảm bản ký đúng phiên bản, đủ chữ ký và dấu trước khi hợp đồng có hiệu lực trên hệ thống, tránh sai sót do một người ghi nhận."
+      },
+      {
+        "q": "Khi ủy quyền hết hạn, hợp đồng đang soạn xử lý thế nào?",
+        "a": "Người ký đó không còn hợp lệ; hợp đồng cần chọn người ký khác có thẩm quyền tại ngày ký trước khi trình duyệt hoặc xác nhận."
+      }
+    ]
+  },
+  "en": {
+    "slug": "signing-authority-two-person-rule",
+    "title": "Contract Signing Authority and the Two-Person Rule",
+    "description": "How developers manage contract signing authority: legal representatives, powers of attorney, limits by type and value, signing records and second-person checks.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "A developer may sign thousands of documents with buyers each year: sale contracts, addenda, handover minutes, liquidation agreements. The signatory on the company's side is often not the legal representative but a deputy CEO, sales director or branch director acting under a power of attorney. The question is how to ensure each document is signed by the right person with authority on the signing date, for the document type and value that person is allowed."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to manage signing authority and apply the two-person rule at signing."
+      },
+      {
+        "type": "h2",
+        "text": "Where does signing authority come from?"
+      },
+      {
+        "type": "p",
+        "text": "Under Vietnamese corporate rules, the legal representative may sign on the company's behalf and may delegate this in writing. A power of attorney usually defines the scope: document types, value limits, projects or branches, and duration. The company charter and internal rules may add limits, such as requiring a board resolution above a certain value."
+      },
+      {
+        "type": "p",
+        "text": "The problem is that powers of attorney sit in administrative files, while the contracts team only knows that \"Mr A usually signs for project X\". When a power expires or is revoked, nobody tells the contract drafters."
+      },
+      {
+        "type": "h2",
+        "text": "Manage signing authority as data"
+      },
+      {
+        "type": "p",
+        "text": "The durable approach is to hold signing authority in the system as a structured list. Each authority line states who may sign, which document types, within which scope, up to what value, from when to when, and under which power of attorney."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "authority-matrix",
+          "kind": "matrix",
+          "title": "Example signing authority list",
+          "caption": "Hypothetical example; actual scopes and limits follow your powers of attorney. Each line needs a basis and validity dates.",
+          "alt": "Hypothetical signing authority table: CEO signs all types per charter; deputy CEO for sales signs sale contracts and addenda under the power of attorney; project director signs handover minutes.",
+          "corner": "Signatory",
+          "columns": [
+            "Document type",
+            "Limit",
+            "Scope"
+          ],
+          "rows": [
+            {
+              "label": "CEO",
+              "cells": [
+                "All types",
+                "Per charter",
+                "Whole legal entity"
+              ]
+            },
+            {
+              "label": "Deputy CEO, sales",
+              "cells": [
+                "Contracts, addenda",
+                "Per power of attorney",
+                "All projects"
+              ]
+            },
+            {
+              "label": "Project director",
+              "cells": [
+                "Handover minutes",
+                "Not applicable",
+                "Assigned project"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "When drafting a contract, the system only offers signatories with a valid authority line for that document type, scope and value on the signing date. This is one of the consistency checks before a contract is submitted. When a power of attorney expires, that person simply disappears from the list."
+      },
+      {
+        "type": "h2",
+        "text": "Why signing authority needs two approvers"
+      },
+      {
+        "type": "p",
+        "text": "Adding or extending signing authority is highly sensitive: someone could grant themselves authority to sign large contracts. Creating or changing authority lines should therefore follow a maker-checker rule with two different people and the power of attorney attached as evidence. Nobody may grant authority to themselves. Approved authority lines should be immutable; to change a scope or limit, create a new line and revoke the old one with a reason, so history always shows who could sign what on any given date. Every change is written to the audit log."
+      },
+      {
+        "type": "h2",
+        "text": "The two-person rule when recording a signature"
+      },
+      {
+        "type": "p",
+        "text": "In practice, real estate contracts are still mostly signed on paper, so \"signing in the system\" really means recording that a signing took place. If only one person records it, the contract may become signed while the copy is missing a signature, is the wrong version or lacks the company seal."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sign-confirm",
+          "kind": "flow",
+          "title": "Recording and confirming a contract signature",
+          "caption": "The recorder and the confirmer are different people; only after confirmation does the contract take effect in the system and the schedule change.",
+          "alt": "Five-step flow: approved contract, paper signing by buyer and authorised signatory, first person records with scan, second person checks and confirms, contract takes effect with the contract schedule.",
+          "steps": [
+            {
+              "label": "Approved contract",
+              "detail": "Version locked"
+            },
+            {
+              "label": "Paper signing",
+              "detail": "Buyer and authorised signatory"
+            },
+            {
+              "label": "Record signing",
+              "detail": "Date, signatory, scan"
+            },
+            {
+              "label": "Confirm",
+              "detail": "Second person checks"
+            },
+            {
+              "label": "In force",
+              "detail": "Contract schedule applies"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "p",
+        "text": "The second person checks that the signed copy is the approved version, all buyers and co-owners have signed, the developer's signature and seal belong to the selected signatory and the date makes sense. Only after confirmation do the transaction and unit become signed and the contract schedule take effect. The confirmer cannot be the recorder."
+      },
+      {
+        "type": "h2",
+        "text": "Temporary delegation and absence"
+      },
+      {
+        "type": "p",
+        "text": "Signatories travel. Rather than leaving contracts waiting, the company can grant a short-term power of attorney to someone else through the same maker-checker process. Avoid \"borrowing\" accounts or signing on someone's behalf without paperwork, which undermines the whole control. Note that authority to sign contracts with buyers is different from delegation of approvals in internal workflows; manage them separately."
+      },
+      {
+        "type": "h2",
+        "text": "Periodic review"
+      },
+      {
+        "type": "p",
+        "text": "Each quarter, legal should review the signing authority list: lines about to expire, lines for people who have left or changed roles, limits no longer suited to project size. A report of contracts by signatory helps spot anomalies, such as one person signing an unusually large number of contracts in a project outside their normal scope."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore manages signing authority"
+      },
+      {
+        "type": "p",
+        "text": "LandCore has a signing authority screen in the contracts module: the maker differs from the approver, nobody self-authorises, only active lines within scope, project and limit pass the check, revocation needs a reason and approved lines are immutable. When drafting a contract, the signatory is verified among the 10 consistency checks before submission. Paper signing is recorded by one person and confirmed by a second; on confirmation the transaction and unit become signed and the contract schedule replaces the deposit schedule. Handover minutes are also signed by an authorised signatory and completed by a separate command from someone other than the person who recorded the minutes. Delegation of internal approvals is managed on its own screen. Every change is written to the audit log."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Must the contract signatory be the legal representative?",
+        "a": "No. Others may sign under a written power of attorney within its scope. The system should store the basis and validity to check it."
+      },
+      {
+        "q": "Why does a second person confirm the signing?",
+        "a": "To ensure the signed copy is the right version with all signatures and seals before the contract takes effect in the system, avoiding single-person errors."
+      },
+      {
+        "q": "What happens to contracts in drafting when a power of attorney expires?",
+        "a": "That signatory is no longer valid; choose another signatory with authority on the signing date before submission or confirmation."
+      }
+    ]
+  }
+}

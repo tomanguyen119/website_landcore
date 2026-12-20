@@ -1,0 +1,423 @@
+{
+  "key": "receivables-aging-real-estate",
+  "published": "2026-10-13",
+  "topic": "real-estate-management",
+  "cover": "receivables",
+  "modules": [
+    "finance",
+    "analytics"
+  ],
+  "related": [
+    "collection-by-installment",
+    "payment-reminders-sms-zalo",
+    "ai-cfo-cash-forecast"
+  ],
+  "vi": {
+    "slug": "tuoi-no-phai-thu-khach-hang-bat-dong-san",
+    "title": "Tuổi nợ phải thu khách hàng bất động sản: đo lường và xử lý",
+    "description": "Cách lập và dùng báo cáo tuổi nợ phải thu bất động sản: tính từ ngày đến hạn, mốc 30/60/90/180 ngày, phân tích theo dự án, kênh và hành động cho từng nhóm.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Công nợ phải thu là nơi lợi nhuận trên giấy của chủ đầu tư biến thành tiền thật, hoặc không. Một dự án bán tốt nhưng thu chậm có thể thiếu tiền trả nhà thầu, trong khi một dự án bán vừa phải nhưng thu đều lại có dòng tiền khỏe. Báo cáo tuổi nợ là công cụ cơ bản để biết tiền đang “mắc kẹt” ở đâu, kẹt bao lâu và cần làm gì. Tuy vậy, với bất động sản, báo cáo tuổi nợ có những đặc thù khiến cách làm của ngành thương mại thông thường không áp dụng nguyên được."
+      },
+      {
+        "type": "h2",
+        "text": "Tuổi nợ trong bất động sản khác gì?"
+      },
+      {
+        "type": "p",
+        "text": "Trong thương mại, tuổi nợ thường tính từ ngày hóa đơn. Trong bất động sản bán theo tiến độ, công nợ phát sinh theo từng đợt của hợp đồng, nhiều đợt chưa có ngày cụ thể cho tới khi đạt mốc xây dựng hay có thông báo bàn giao. Vì vậy, tuổi nợ nên được tính từ ngày đến hạn của từng đợt, không phải từ ngày ký hợp đồng hay ngày phát hành phiếu báo. Một khách hàng có thể vừa có đợt 3 đã quá hạn 95 ngày, vừa có đợt 4 mới đến hạn hôm qua; báo cáo cần thể hiện được cả hai."
+      },
+      {
+        "type": "p",
+        "text": "Ngoài ra, giá trị một căn rất lớn nên chỉ vài khách chậm đã tạo ra con số công nợ đáng kể. Phân tích theo khách, theo căn quan trọng hơn so với ngành bán lẻ."
+      },
+      {
+        "type": "h3",
+        "text": "Điều kiện để báo cáo tuổi nợ đáng tin"
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo tuổi nợ chỉ đúng khi dữ liệu đầu vào đúng. Ba điều kiện tối thiểu là: lịch thu của mọi hợp đồng nằm trên hệ thống và được sinh từ hợp đồng; ngày đến hạn của đợt theo mốc được cập nhật ngay khi mốc được xác nhận; và phiếu thu được xác nhận, phân bổ trong ngày hoặc chậm nhất vài ngày sau khi tiền về. Nếu một trong ba điều kiện không thỏa, báo cáo sẽ hoặc bỏ sót nợ, hoặc báo quá hạn sai, và người dùng sẽ nhanh chóng mất niềm tin vào con số."
+      },
+      {
+        "type": "h2",
+        "text": "Thiết kế mốc tuổi nợ"
+      },
+      {
+        "type": "p",
+        "text": "Các mốc phổ biến là trong hạn, 1–30 ngày, 31–60 ngày, 61–90 ngày, 91–180 ngày và trên 180 ngày. Mốc nên được doanh nghiệp quy định và kế toán trưởng thống nhất, vì nó gắn với chính sách nhắc nợ, phạt chậm trả và đánh giá khả năng thu hồi."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "aging-buckets",
+          "kind": "bars",
+          "title": "Ví dụ cơ cấu nợ quá hạn theo mốc tuổi nợ",
+          "caption": "Ví dụ giả định để minh họa cách đọc báo cáo: phần lớn nợ quá hạn nằm ở nhóm ngắn ngày, nhưng nhóm trên 90 ngày cần hành động riêng.",
+          "alt": "Biểu đồ cột giả định số tiền quá hạn theo mốc: 1–30 ngày cao nhất, 31–60 ngày, 61–90 ngày, 91–180 ngày và trên 180 ngày thấp dần.",
+          "unit": "tỷ đồng",
+          "note": "Ví dụ giả định, không phải số liệu thực tế",
+          "items": [
+            {
+              "label": "1–30 ngày",
+              "value": 18,
+              "tone": "base"
+            },
+            {
+              "label": "31–60 ngày",
+              "value": 9,
+              "tone": "base"
+            },
+            {
+              "label": "61–90 ngày",
+              "value": 5,
+              "tone": "base"
+            },
+            {
+              "label": "91–180 ngày",
+              "value": 4,
+              "tone": "accent"
+            },
+            {
+              "label": "Trên 180 ngày",
+              "value": 2,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Đọc báo cáo tuổi nợ theo nhiều chiều"
+      },
+      {
+        "type": "p",
+        "text": "Một con số tổng nợ quá hạn ít có ý nghĩa hành động. Báo cáo tuổi nợ hữu ích khi cắt được theo nhiều chiều:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Theo dự án và phân khu: phát hiện dự án có vấn đề về tiến độ hoặc chất lượng khiến khách ngừng thanh toán.",
+          "Theo loại đợt: nợ đọng tập trung ở đợt theo mốc xây dựng có thể phản ánh khách chưa tin vào tiến độ thực tế.",
+          "Theo kênh bán và đại lý: nếu khách của một đại lý chậm thanh toán nhiều bất thường, cần xem lại chất lượng tư vấn ban đầu.",
+          "Theo khách hàng: danh sách khách có tổng nợ quá hạn lớn nhất để ưu tiên liên hệ.",
+          "Theo hình thức tài chính: khách vay ngân hàng có thể chậm vì thủ tục giải ngân, không phải vì thiếu khả năng chi trả."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Mỗi nhóm tuổi nợ, một hành động"
+      },
+      {
+        "type": "p",
+        "text": "Báo cáo tuổi nợ chỉ có giá trị khi gắn với hành động cụ thể. Doanh nghiệp nên viết rõ ai làm gì với từng nhóm."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "aging-actions",
+          "kind": "matrix",
+          "title": "Ví dụ hành động theo nhóm tuổi nợ",
+          "caption": "Ví dụ tham khảo; mỗi doanh nghiệp tự quy định theo hợp đồng và chính sách. Các bước liên quan đến phạt hay chấm dứt hợp đồng cần pháp chế tham gia.",
+          "alt": "Bảng ví dụ hành động theo nhóm tuổi nợ: trước hạn nhắc tự động; 1–30 ngày gọi điện; 31–90 ngày thông báo phạt; trên 90 ngày họp xử lý và xem xét theo hợp đồng.",
+          "corner": "Nhóm",
+          "columns": [
+            "Hành động",
+            "Người phụ trách"
+          ],
+          "rows": [
+            {
+              "label": "Sắp đến hạn",
+              "cells": [
+                "Nhắc tự động SMS, Zalo",
+                "Hệ thống"
+              ]
+            },
+            {
+              "label": "1–30 ngày",
+              "cells": [
+                "Gọi điện, gửi phiếu báo",
+                "Nhân viên thu tiền"
+              ]
+            },
+            {
+              "label": "31–90 ngày",
+              "cells": [
+                "Thông báo phạt chậm trả",
+                "Trưởng bộ phận thu"
+              ]
+            },
+            {
+              "label": "Trên 90 ngày",
+              "cells": [
+                "Họp xử lý theo hợp đồng",
+                "Ban giám đốc, pháp chế"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Với nhóm trên 90 ngày, các biện pháp theo hợp đồng như phạt vi phạm hay đơn phương chấm dứt cần được pháp chế đánh giá từng trường hợp. Báo cáo cũng nên đánh dấu các trường hợp đặc biệt đã được ban giám đốc chấp thuận gia hạn, để không bị nhắc nợ tự động sai."
+      },
+      {
+        "type": "p",
+        "text": "Một thói quen tốt là họp rà soát tuổi nợ hằng tuần trong 30 phút với bộ phận thu tiền, kinh doanh và chăm sóc khách hàng. Cuộc họp chỉ đi qua danh sách khách thuộc nhóm trên 30 ngày có thay đổi kể từ tuần trước: ai đã liên hệ, khách hẹn ngày nào, có vướng mắc gì về tiến độ hay chất lượng mà bộ phận khác cần xử lý. Ghi chú hành động ngay trên hồ sơ khách giúp lần sau không phải hỏi lại từ đầu."
+      },
+      {
+        "type": "h2",
+        "text": "Từ tuổi nợ đến dự báo dòng tiền"
+      },
+      {
+        "type": "p",
+        "text": "Tuổi nợ nhìn về quá khứ; ban giám đốc còn cần nhìn về tương lai. Kết hợp công nợ chưa đến hạn theo lịch hợp đồng với tỷ lệ thu hồi thực tế của từng nhóm tuổi nợ, doanh nghiệp có thể ước tính dòng tiền thu trong các tháng tới. Phần quá hạn nên được tách riêng trong dự báo thay vì giả định sẽ thu đủ đúng hạn, để tránh kế hoạch chi tiêu dựa trên những khoản khó thu."
+      },
+      {
+        "type": "h2",
+        "text": "Sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tính tuổi nợ từ ngày ký hợp đồng, làm mọi khoản đều trông như nợ lâu.",
+          "Gộp nợ đến hạn và chưa đến hạn vào một con số “phải thu”.",
+          "Phiếu thu đã về nhưng chưa phân bổ, khiến khách bị báo quá hạn sai và bị nhắc nợ.",
+          "Không phân biệt khách chậm do chờ ngân hàng giải ngân với khách chậm do không thanh toán.",
+          "Báo cáo chỉ có tổng, không xuống được danh sách khách cụ thể để hành động."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ quản lý tuổi nợ thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore tính công nợ theo từng đợt của lịch hợp đồng, với job hằng ngày cập nhật trạng thái đến hạn và quá hạn. Tuổi nợ tính từ ngày đến hạn, mốc theo thiết lập của doanh nghiệp (mặc định 30, 60, 90, 180 ngày, chờ kế toán trưởng xác nhận). Báo cáo tuổi nợ phải thu có trong Report Studio để lọc theo dự án, nhóm, xuất Excel có nhật ký; mẫu dashboard Thu tiền và công nợ hiển thị trên dashboard động. Dòng tiền dự kiến tách riêng phần quá hạn. Nhắc hạn qua SMS và Zalo cho khách đã đồng ý, phạt chậm trả theo chính sách đã duyệt. Trợ lý AI có công cụ chỉ đọc tuổi nợ đợt thanh toán, chạy theo quyền của người hỏi."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Tuổi nợ bất động sản nên tính từ ngày nào?",
+        "a": "Từ ngày đến hạn của từng đợt thanh toán theo hợp đồng, không phải ngày ký hợp đồng hay ngày phát hành phiếu báo."
+      },
+      {
+        "q": "Có nên gộp các mốc tuổi nợ giống ngành thương mại?",
+        "a": "Có thể dùng mốc tương tự như 30, 60, 90, 180 ngày, nhưng doanh nghiệp nên tự quy định và gắn mỗi mốc với hành động cụ thể."
+      },
+      {
+        "q": "Khách vay ngân hàng chậm giải ngân có tính là quá hạn không?",
+        "a": "Theo hợp đồng thì vẫn quá hạn, nhưng báo cáo nên đánh dấu riêng để có cách xử lý phù hợp, thường là phối hợp với ngân hàng thay vì nhắc nợ thông thường."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-receivables-aging",
+    "title": "Real Estate Receivables Aging: Measure and Act on Overdues",
+    "description": "Build and use a real estate receivables aging report: aging from due date, 30/60/90/180-day buckets, analysis by project and channel, and actions per bucket.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Receivables are where a developer's paper profit turns into cash, or does not. A project that sells well but collects slowly can run short of money for contractors, while a project with moderate sales and steady collection can have healthy cash flow. The aging report is the basic tool for seeing where cash is stuck, for how long and what to do. In real estate, though, aging has particularities that make the usual trading-company approach a poor fit."
+      },
+      {
+        "type": "h2",
+        "text": "How is aging different in real estate?"
+      },
+      {
+        "type": "p",
+        "text": "In trading, aging usually runs from the invoice date. In progress-based real estate sales, receivables arise per contract installment, and many installments have no date until a construction milestone or handover notice. Aging should therefore run from each installment's due date, not from the contract date or the payment notice. One buyer may have installment 3 overdue by 95 days and installment 4 due only yesterday; the report must show both."
+      },
+      {
+        "type": "p",
+        "text": "Unit values are also large, so a handful of late payers create a significant receivable. Analysis by buyer and unit matters more than in retail."
+      },
+      {
+        "type": "h3",
+        "text": "Conditions for a trustworthy aging report"
+      },
+      {
+        "type": "p",
+        "text": "Aging is only as good as its inputs. At a minimum, every contract's schedule must be in the system and generated from the contract; milestone due dates must be updated as soon as milestones are confirmed; and receipts must be confirmed and allocated the same day or within a few days of the money arriving. If any of these fails, the report either misses receivables or shows false overdues, and users quickly lose trust in the numbers."
+      },
+      {
+        "type": "h2",
+        "text": "Designing aging buckets"
+      },
+      {
+        "type": "p",
+        "text": "Common buckets are not yet due, 1–30, 31–60, 61–90, 91–180 and over 180 days. The business should set them with the chief accountant, because they drive the reminder policy, late-payment penalties and recoverability assessments."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "aging-buckets",
+          "kind": "bars",
+          "title": "Example overdue balance by aging bucket",
+          "caption": "Hypothetical example of how to read the report: most overdue money is short-term, but the over-90-day buckets need their own actions.",
+          "alt": "Hypothetical bar chart of overdue amounts by bucket: 1–30 days highest, then 31–60, 61–90, 91–180 and over 180 days declining.",
+          "unit": "VND billion",
+          "note": "Hypothetical example, not real data",
+          "items": [
+            {
+              "label": "1–30 days",
+              "value": 18,
+              "tone": "base"
+            },
+            {
+              "label": "31–60 days",
+              "value": 9,
+              "tone": "base"
+            },
+            {
+              "label": "61–90 days",
+              "value": 5,
+              "tone": "base"
+            },
+            {
+              "label": "91–180 days",
+              "value": 4,
+              "tone": "accent"
+            },
+            {
+              "label": "Over 180 days",
+              "value": 2,
+              "tone": "accent"
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Reading aging from several angles"
+      },
+      {
+        "type": "p",
+        "text": "A single total overdue figure is hard to act on. Aging becomes useful when it can be sliced several ways:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "By project and subdivision: spot projects where progress or quality issues make buyers stop paying.",
+          "By installment type: arrears concentrated in milestone installments may mean buyers doubt the real progress.",
+          "By channel and agency: if one agency's buyers are unusually late, revisit the quality of initial advice.",
+          "By buyer: a list of the largest overdue balances to prioritise calls.",
+          "By financing: buyers with bank loans may be late because of disbursement procedures, not inability to pay."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "One action per bucket"
+      },
+      {
+        "type": "p",
+        "text": "Aging only matters when tied to concrete actions. Write down who does what for each bucket."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "aging-actions",
+          "kind": "matrix",
+          "title": "Example actions by aging bucket",
+          "caption": "Reference example; each business sets its own per contract and policy. Steps involving penalties or termination need legal involvement.",
+          "alt": "Example table of actions by aging bucket: before due automatic reminders; 1–30 days phone calls; 31–90 days penalty notice; over 90 days case meeting under the contract.",
+          "corner": "Bucket",
+          "columns": [
+            "Action",
+            "Owner"
+          ],
+          "rows": [
+            {
+              "label": "Coming due",
+              "cells": [
+                "Automatic SMS, Zalo reminder",
+                "System"
+              ]
+            },
+            {
+              "label": "1–30 days",
+              "cells": [
+                "Phone call, payment notice",
+                "Collections officer"
+              ]
+            },
+            {
+              "label": "31–90 days",
+              "cells": [
+                "Late-payment penalty notice",
+                "Head of collections"
+              ]
+            },
+            {
+              "label": "Over 90 days",
+              "cells": [
+                "Case meeting per contract",
+                "Management, legal"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "For balances over 90 days, contractual measures such as penalties or unilateral termination need case-by-case assessment by legal. The report should also flag special cases where management has approved an extension, so automatic reminders do not go out by mistake."
+      },
+      {
+        "type": "p",
+        "text": "A good habit is a 30-minute weekly aging review with collections, sales and customer service. It covers only buyers over 30 days whose situation changed since last week: who was contacted, what date the buyer promised, and whether progress or quality issues need another team. Logging the action on the customer record means nobody starts from scratch next time."
+      },
+      {
+        "type": "h2",
+        "text": "From aging to cash forecast"
+      },
+      {
+        "type": "p",
+        "text": "Aging looks backwards; management also needs to look ahead. Combining not-yet-due receivables from contract schedules with the actual recovery rate of each bucket gives an estimate of collections in coming months. Overdue amounts should be shown separately in the forecast rather than assumed to arrive on time, so spending plans do not rely on money that is hard to collect."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Aging from the contract date, which makes everything look old.",
+          "Mixing due and not-yet-due amounts into one \"receivable\" figure.",
+          "Receipts received but not allocated, so buyers are wrongly shown as overdue and chased.",
+          "Not distinguishing buyers waiting for bank disbursement from buyers who are not paying.",
+          "Totals only, with no drill-down to the buyers who need action."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports receivables aging"
+      },
+      {
+        "type": "p",
+        "text": "LandCore calculates receivables per contract installment, with a daily job updating due and overdue status. Aging runs from the due date, with buckets set by the business (by default 30, 60, 90 and 180 days, pending the chief accountant's confirmation). The receivables aging dataset in Report Studio can be filtered by project and bucket and exported to Excel with an audit log; the Collections and receivables template appears on dynamic dashboards. The cash forecast shows overdue amounts separately. Reminders go by SMS and Zalo to consenting buyers, and late-payment penalties follow approved policies. The AI assistant has a read-only installment aging tool that runs within the asking user's permissions."
+      }
+    ],
+    "faq": [
+      {
+        "q": "From which date should real estate aging be calculated?",
+        "a": "From each installment's due date under the contract, not the contract date or the payment notice date."
+      },
+      {
+        "q": "Should we use the same buckets as trading companies?",
+        "a": "Similar buckets such as 30, 60, 90 and 180 days work, but set them yourself and tie each to a concrete action."
+      },
+      {
+        "q": "Is a buyer waiting for bank disbursement overdue?",
+        "a": "Contractually yes, but flag them separately so they are handled appropriately, usually by working with the bank rather than standard reminders."
+      }
+    ]
+  }
+}

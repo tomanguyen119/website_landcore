@@ -1,0 +1,420 @@
+{
+  "key": "sales-inventory-management",
+  "published": "2026-09-03",
+  "topic": "real-estate-management",
+  "cover": "inventoryGrid",
+  "modules": [
+    "inventory",
+    "sales",
+    "pricing"
+  ],
+  "related": [
+    "property-status-lifecycle",
+    "price-list-versioning",
+    "sales-dashboard-metrics"
+  ],
+  "vi": {
+    "slug": "quan-ly-bang-hang-bat-dong-san",
+    "title": "Quản lý bảng hàng bất động sản: kiểm soát quỹ căn thời gian thực",
+    "description": "Cách quản lý bảng hàng bất động sản để không bán trùng căn: cấu trúc quỹ căn, trạng thái, phân quyền xem giá, giỏ hàng đại lý và báo cáo tồn kho theo phân khu.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 6,
+    "body": [
+      {
+        "type": "p",
+        "text": "Bảng hàng là tài sản vận hành quan trọng nhất của phòng kinh doanh bất động sản. Đó là nơi trả lời câu hỏi đơn giản nhưng có giá trị hàng tỷ đồng: căn này còn bán được không? Trong thực tế, nhiều chủ đầu tư vẫn quản lý bảng hàng bằng một tệp Excel chia sẻ, kèm hàng loạt tin nhắn nhóm để báo căn vừa giữ chỗ hay vừa hủy. Chỉ cần một tin nhắn đến chậm vài phút trong ngày mở bán là đủ để hai khách cùng đặt một căn, và doanh nghiệp phải xin lỗi một trong hai."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách tổ chức bảng hàng bất động sản như một nguồn dữ liệu duy nhất, đáng tin cậy, cập nhật theo thời gian thực, và những nguyên tắc kiểm soát cần có trước khi mở bán."
+      },
+      {
+        "type": "h2",
+        "text": "Bảng hàng thực chất gồm những gì?"
+      },
+      {
+        "type": "p",
+        "text": "Một bảng hàng tốt không chỉ là danh sách mã căn và giá. Mỗi sản phẩm cần mang đủ thông tin để bộ phận kinh doanh, pháp lý, tài chính và bàn giao cùng dùng:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Vị trí trong cấu trúc dự án: giai đoạn, phân khu, tòa hoặc block, tầng, mã căn.",
+          "Đặc tính sản phẩm: loại sản phẩm, diện tích thông thủy hoặc tim tường, diện tích đất, hướng, số phòng ngủ.",
+          "Giá theo bảng giá đang hiệu lực, kèm thuế, phí bảo trì và các khoản khác theo quy tắc của dự án.",
+          "Trạng thái kinh doanh và các trạng thái khác như thanh toán, xây dựng, bàn giao, pháp lý.",
+          "Kênh phân phối: căn thuộc giỏ hàng đại lý nào, có độc quyền hay không."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Vì sao bảng hàng Excel dễ dẫn tới bán trùng căn?"
+      },
+      {
+        "type": "p",
+        "text": "Vấn đề cốt lõi của Excel không phải công thức mà là tranh chấp đồng thời. Khi hai nhân viên cùng mở tệp, cùng thấy căn A-12-05 còn trống và cùng báo khách, tệp không có cơ chế nào chặn người thứ hai. Phiên bản lưu sau sẽ ghi đè phiên bản trước. Ngoài ra, bảng hàng Excel thường thiếu lịch sử: không ai trả lời được căn đã chuyển từ đang giữ chỗ về trống lúc nào và do ai."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "excel-vs-system",
+          "kind": "compare",
+          "title": "Bảng hàng Excel và bảng hàng trên hệ thống",
+          "caption": "Khác biệt lớn nhất nằm ở cơ chế chống tranh chấp đồng thời và lịch sử thay đổi trạng thái của từng căn.",
+          "alt": "So sánh hai cột: bảng hàng Excel có ghi đè, không lịch sử, phân quyền theo tệp; bảng hàng hệ thống có khóa tranh chấp, lịch sử chỉ ghi thêm, phân quyền theo vai trò và dự án.",
+          "left": {
+            "title": "Bảng hàng Excel",
+            "items": [
+              "Hai người cùng sửa, bản sau ghi đè",
+              "Không biết ai đổi trạng thái, lúc nào",
+              "Ai có tệp là thấy toàn bộ giá",
+              "Gửi tin nhắn để báo căn đã giữ"
+            ]
+          },
+          "right": {
+            "title": "Bảng hàng trên hệ thống",
+            "items": [
+              "Giữ chỗ được tuần tự hóa, chỉ một người thắng",
+              "Lịch sử trạng thái chỉ ghi thêm",
+              "Phân quyền theo vai trò, dự án, kênh",
+              "Mọi người thấy cùng một trạng thái"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Bốn nguyên tắc kiểm soát bảng hàng"
+      },
+      {
+        "type": "p",
+        "text": "Các nguyên tắc dưới đây áp dụng cho mọi quy mô dự án, từ vài chục lô đất nền đến vài nghìn căn hộ. Chúng không phụ thuộc vào phần mềm cụ thể nào, nhưng phần mềm tốt sẽ biến chúng thành ràng buộc mà người dùng không thể bỏ qua, thay vì chỉ là quy định trên giấy mà mọi người phải tự nhớ."
+      },
+      {
+        "type": "h3",
+        "text": "Nguyên tắc 1: Trạng thái căn chỉ đổi qua nghiệp vụ"
+      },
+      {
+        "type": "p",
+        "text": "Trạng thái kinh doanh của căn không nên là một ô ai cũng sửa được. Căn chuyển sang đang giữ chỗ vì có phiếu giữ chỗ, chuyển sang đã đặt cọc vì cọc đã được xác nhận, chuyển sang đã ký vì hợp đồng đã ký. Khi trạng thái chỉ thay đổi qua chứng từ, bảng hàng luôn khớp với giao dịch, và mọi thay đổi đều có nguồn gốc để tra cứu."
+      },
+      {
+        "type": "p",
+        "text": "Những thay đổi thủ công như khóa quỹ căn để chủ đầu tư giữ lại hoặc mở lại căn sau khi hủy cần lý do bắt buộc và được ghi lịch sử."
+      },
+      {
+        "type": "h3",
+        "text": "Nguyên tắc 2: Chặn bán trùng ở tầng dữ liệu"
+      },
+      {
+        "type": "p",
+        "text": "Trong ngày mở bán, hàng chục nhân viên và đại lý có thể cùng nhấn giữ một căn trong vài giây. Hệ thống phải bảo đảm chỉ một yêu cầu thành công, các yêu cầu còn lại nhận thông báo căn không còn trống. Cơ chế này cần được xử lý ở tầng cơ sở dữ liệu chứ không chỉ trên giao diện. Kèm theo đó là hạn mức giữ chỗ theo nhân viên hoặc theo đại lý và thời hạn giữ chỗ tự hết, để tránh tình trạng giữ căn chiếm chỗ mà không có khách thật."
+      },
+      {
+        "type": "h3",
+        "text": "Nguyên tắc 3: Phân quyền xem bảng hàng"
+      },
+      {
+        "type": "p",
+        "text": "Không phải ai cũng cần thấy toàn bộ bảng hàng. Đại lý chỉ nên thấy giỏ hàng được phân. Nhân viên dự án này không cần thấy dự án khác. Một số vai trò được xem tồn kho nhưng không xem giá. Phân quyền theo vai trò kết hợp phạm vi dự án và kênh giúp giảm rò rỉ thông tin giá, nhất là trước ngày mở bán."
+      },
+      {
+        "type": "h3",
+        "text": "Nguyên tắc 4: Bảng tổng hợp để ra quyết định"
+      },
+      {
+        "type": "p",
+        "text": "Bảng hàng dạng lưới giúp nhân viên chọn căn, nhưng ban lãnh đạo cần bảng tổng hợp: số căn theo phân khu, loại sản phẩm và trạng thái; giá trị tồn kho theo bảng giá; tốc độ hấp thụ theo tuần. Từ đó mới quyết định mở thêm đợt, điều chỉnh giá hay đẩy chính sách cho nhóm sản phẩm chậm. Bảng tổng hợp cũng giúp phát hiện các dấu hiệu bất thường: một đại lý giữ chỗ nhiều nhưng ít chuyển thành đặt cọc, một tòa có tỷ lệ hủy cao hơn hẳn các tòa khác, hay số căn bị khóa quỹ tăng dần mà không ai giải thích."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "inventory-summary",
+          "kind": "matrix",
+          "title": "Ví dụ bảng tổng hợp quỹ căn theo phân khu",
+          "caption": "Ví dụ giả định. Bảng tổng hợp phân khu theo trạng thái giúp lãnh đạo thấy ngay nhóm sản phẩm bán chậm và lượng căn đang bị giữ.",
+          "alt": "Bảng ví dụ giả định với ba phân khu và bốn cột trạng thái: đang mở bán, đang giữ chỗ, đã đặt cọc, đã ký hợp đồng.",
+          "corner": "Phân khu",
+          "columns": [
+            "Đang mở bán",
+            "Đang giữ chỗ",
+            "Đã đặt cọc",
+            "Đã ký HĐ"
+          ],
+          "rows": [
+            {
+              "label": "Phân khu A – liền kề",
+              "cells": [
+                "12",
+                "3",
+                "5",
+                "40"
+              ]
+            },
+            {
+              "label": "Phân khu B – shophouse",
+              "cells": [
+                "18",
+                "1",
+                "2",
+                "9"
+              ]
+            },
+            {
+              "label": "Tòa C – căn hộ",
+              "cells": [
+                "64",
+                "6",
+                "11",
+                "119"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Chuẩn bị bảng hàng trước ngày mở bán"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Hoàn thiện cấu trúc dự án và nhập sản phẩm hàng loạt có bước xem trước để phát hiện mã trùng, diện tích thiếu.",
+          "Duyệt bảng giá và chính sách áp dụng cho đợt mở bán, xác định ngày hiệu lực.",
+          "Xác nhận cổng bán hàng: hồ sơ pháp lý đủ điều kiện để đưa sản phẩm vào kinh doanh.",
+          "Phân giỏ hàng cho đại lý, đặt hạn mức giữ chỗ và thời hạn giữ chỗ.",
+          "Kiểm tra phân quyền bằng tài khoản thử của từng vai trò trước khi mở cho đại lý."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Trong chính ngày mở bán, nên phân công một người theo dõi các phiếu giữ chỗ sắp hết hạn và các trường hợp vượt hạn mức, đồng thời thống nhất trước cách giải quyết tranh chấp giữa nhân viên về cùng một căn: thời điểm ghi nhận trên hệ thống là căn cứ, không phải ai gọi điện cho quản lý trước."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore quản lý bảng hàng như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore cung cấp bảng hàng dạng lưới theo dự án và phân khu, cùng bảng tổng hợp phân khu × loại sản phẩm × trạng thái. Trạng thái căn được quản lý theo nhiều chiều độc lập (kinh doanh, thanh toán, xây dựng, bàn giao, pháp lý, sử dụng, bảo hành), chỉ thay đổi qua một đường ghi duy nhất và có lịch sử chỉ ghi thêm. Giữ chỗ được tuần tự hóa ở cơ sở dữ liệu để tránh bán trùng, có hạn mức, gia hạn và tự hết hạn. Căn chỉ chuyển sang đang mở bán khi có giá trong bảng giá đã duyệt và cổng bán hàng đã mở. Đại lý thấy giỏ hàng được phân qua cổng đại lý riêng, còn sản phẩm có thể nhập hàng loạt với bước xem trước và xác nhận."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Bảng hàng nên cập nhật bao lâu một lần?",
+        "a": "Bảng hàng phải phản ánh trạng thái tức thời. Nếu trạng thái chỉ thay đổi qua giữ chỗ, đặt cọc, hợp đồng trên hệ thống thì mọi người luôn thấy cùng một dữ liệu mà không cần cập nhật định kỳ."
+      },
+      {
+        "q": "Làm sao để đại lý không thấy giá của giỏ hàng khác?",
+        "a": "Phân quyền theo kênh và giỏ hàng: tài khoản đại lý chỉ truy cập các căn được phân trong hợp đồng phân phối đã duyệt, qua một cổng riêng thay vì dùng chung tệp."
+      },
+      {
+        "q": "Có nên cho phép sửa trạng thái căn bằng tay?",
+        "a": "Chỉ với các trạng thái không gắn chứng từ như khóa quỹ căn hay cập nhật tiến độ xây dựng, và luôn bắt buộc lý do, ghi lịch sử, giới hạn người có quyền."
+      }
+    ]
+  },
+  "en": {
+    "slug": "real-estate-sales-inventory-management",
+    "title": "Real Estate Sales Inventory Management: Live Unit Control",
+    "description": "How to manage real estate sales inventory without double-selling units: unit structure, statuses, price visibility, agency allocations and stock reports.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "The inventory grid is the sales team's most important operating asset. It answers a simple question worth billions of dong: can this unit still be sold? Yet many developers still run inventory on a shared spreadsheet, backed by chat groups announcing that a unit has just been held or released. One message arriving a few minutes late on launch day is enough for two buyers to reserve the same unit, and someone has to apologise to one of them."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to run sales inventory as a single, reliable, real-time source of truth, and which controls should be in place before a launch."
+      },
+      {
+        "type": "h2",
+        "text": "What does an inventory grid actually contain?"
+      },
+      {
+        "type": "p",
+        "text": "Good inventory is more than unit codes and prices. Each unit should carry enough information for sales, legal, finance and handover to share it:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Position in the project structure: phase, subdivision, building or block, floor, unit code.",
+          "Product attributes: product type, net or gross floor area, land area, orientation, bedrooms.",
+          "Price from the price list in force, with VAT, maintenance fund and other charges per the project's rules.",
+          "Sales status, plus other dimensions such as payment, construction, handover and legal status.",
+          "Distribution channel: which agency allocation the unit belongs to, and whether it is exclusive."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Why spreadsheet inventory leads to double-selling"
+      },
+      {
+        "type": "p",
+        "text": "The real problem with spreadsheets is not formulas but concurrency. When two salespeople open the file, both see unit A-12-05 as free and both tell a buyer, nothing stops the second one. Whoever saves last overwrites the other. Spreadsheet inventory also lacks history: nobody can say when a unit went from held back to available, or who did it."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "excel-vs-system",
+          "kind": "compare",
+          "title": "Spreadsheet inventory vs system inventory",
+          "caption": "The biggest difference is protection against simultaneous bookings and a full history of each unit's status changes.",
+          "alt": "Two-column comparison: spreadsheet inventory overwrites, has no history and file-level access; system inventory serialises holds, keeps append-only history and role and project based access.",
+          "left": {
+            "title": "Spreadsheet inventory",
+            "items": [
+              "Two people edit, the last save wins",
+              "No record of who changed a status",
+              "Anyone with the file sees every price",
+              "Chat messages announce holds"
+            ]
+          },
+          "right": {
+            "title": "System inventory",
+            "items": [
+              "Holds are serialised, only one wins",
+              "Append-only status history",
+              "Access by role, project and channel",
+              "Everyone sees the same status"
+            ]
+          }
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Four principles for controlling inventory"
+      },
+      {
+        "type": "p",
+        "text": "The principles below apply to any project size, from a few dozen land plots to thousands of apartments. They do not depend on any particular software, but good software turns them into constraints users cannot skip, rather than rules on paper that everyone has to remember."
+      },
+      {
+        "type": "h3",
+        "text": "Principle 1: Status changes only through transactions"
+      },
+      {
+        "type": "p",
+        "text": "A unit's sales status should not be a cell anyone can edit. It becomes held because a hold exists, deposited because a deposit was confirmed, signed because a contract was signed. When status changes only through documents, inventory always matches transactions and every change has a traceable source."
+      },
+      {
+        "type": "p",
+        "text": "Manual changes, such as locking units the developer wants to keep back or re-releasing a unit after a cancellation, should require a reason and be recorded in history."
+      },
+      {
+        "type": "h3",
+        "text": "Principle 2: Block double-selling at the data layer"
+      },
+      {
+        "type": "p",
+        "text": "On launch day, dozens of salespeople and agents may click to hold the same unit within seconds. The system must guarantee that exactly one request succeeds and the rest are told the unit is no longer available. This has to be enforced in the database, not just in the user interface. Add hold quotas per salesperson or agency and holds that expire automatically, so nobody parks units without a real buyer."
+      },
+      {
+        "type": "h3",
+        "text": "Principle 3: Control who sees what"
+      },
+      {
+        "type": "p",
+        "text": "Not everyone needs the full grid. Agencies should see only their allocation. Staff on one project do not need another project. Some roles may see stock but not prices. Role-based access combined with project and channel scope reduces price leaks, especially before launch day."
+      },
+      {
+        "type": "h3",
+        "text": "Principle 4: Summaries for decisions"
+      },
+      {
+        "type": "p",
+        "text": "The grid helps salespeople pick units; management needs summaries: units by subdivision, product type and status, inventory value at current prices, absorption per week. That is what drives decisions to open another release, adjust prices or push a policy for slow-moving products. Summaries also reveal warning signs: an agency with many holds but few deposits, a tower with a much higher cancellation rate than the others, or a growing number of locked units that nobody explains."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "inventory-summary",
+          "kind": "matrix",
+          "title": "Example inventory summary by subdivision",
+          "caption": "Hypothetical example. A subdivision-by-status summary shows management at a glance which products are slow and how many units are on hold.",
+          "alt": "Hypothetical table with three subdivisions and four status columns: available, on hold, deposited, contract signed.",
+          "corner": "Subdivision",
+          "columns": [
+            "Available",
+            "On hold",
+            "Deposited",
+            "Signed"
+          ],
+          "rows": [
+            {
+              "label": "Zone A – townhouses",
+              "cells": [
+                "12",
+                "3",
+                "5",
+                "40"
+              ]
+            },
+            {
+              "label": "Zone B – shophouses",
+              "cells": [
+                "18",
+                "1",
+                "2",
+                "9"
+              ]
+            },
+            {
+              "label": "Tower C – apartments",
+              "cells": [
+                "64",
+                "6",
+                "11",
+                "119"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Preparing inventory before launch day"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Complete the project structure and bulk-import units with a preview step to catch duplicate codes and missing areas.",
+          "Approve the price list and policies for the release, with their effective dates.",
+          "Confirm the sales gate: legal documents meet the conditions for putting units on sale.",
+          "Allocate units to agencies and set hold quotas and hold durations.",
+          "Test access with a trial account for each role before opening to agencies."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "On launch day itself, assign one person to watch hold expiries and quota exceptions, and agree in advance how disputes between salespeople over the same unit are settled: the system's timestamp decides, not who called the manager first."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore manages sales inventory"
+      },
+      {
+        "type": "p",
+        "text": "LandCore provides an inventory grid by project and subdivision, plus a summary of subdivision × product type × status. Unit status is tracked on several independent dimensions (sales, payment, construction, handover, legal, occupancy, warranty), changed through a single write path with append-only history. Holds are serialised in the database to prevent double-selling, with quotas, extensions and automatic expiry. A unit only becomes available once it has a price in an approved price list and the sales gate is open. Agencies see their allocation through a dedicated agency portal, and units can be bulk-imported with preview and confirmation."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How often should inventory be updated?",
+        "a": "Inventory should reflect status instantly. If status changes only through holds, deposits and contracts in the system, everyone always sees the same data without periodic updates."
+      },
+      {
+        "q": "How do we stop agencies from seeing other allocations' prices?",
+        "a": "Use channel and allocation-based access: an agency account only reaches units allocated under its approved distribution contract, through its own portal rather than a shared file."
+      },
+      {
+        "q": "Should users be allowed to change unit status by hand?",
+        "a": "Only for statuses not tied to a document, such as locking units or updating construction progress, and always with a mandatory reason, history and a limited set of users."
+      }
+    ]
+  }
+}

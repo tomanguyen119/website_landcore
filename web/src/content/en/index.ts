@@ -1,6 +1,7 @@
 import type { Content } from '../index';
 import { ui, shotText } from './ui';
 import { pages } from './pages';
+import { features, featuresIndex } from './features';
 import { solutions } from './solutions';
 import { industries } from './industries';
 import { articles } from './articles';
@@ -12,5 +13,5 @@ import { security, architecture } from './tech';
 import { agents } from './agents';
 
 /** All EN texts: one lazily loaded chunk in the browser (see content/index.ts). */
-const bundle: Content = { ui, shots: shotText, pages, solutions, industries, articles, legal, pricing, compare, resources, security, architecture, agents };
+const bundle: Content = { ui, shots: shotText, pages, features, featuresIndex, solutions, industries, articles, legal, pricing, compare, resources, security, architecture, agents };
 export default bundle;

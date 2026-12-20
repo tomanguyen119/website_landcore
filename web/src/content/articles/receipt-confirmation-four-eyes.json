@@ -1,0 +1,395 @@
+{
+  "key": "receipt-confirmation-four-eyes",
+  "published": "2026-10-20",
+  "topic": "real-estate-management",
+  "cover": "receipts",
+  "modules": [
+    "finance",
+    "administration"
+  ],
+  "related": [
+    "collection-by-installment",
+    "cash-and-bank-management",
+    "audit-trail-real-estate"
+  ],
+  "vi": {
+    "slug": "xac-nhan-phieu-thu-bon-mat-bat-dong-san",
+    "title": "Xác nhận phiếu thu bốn mắt: kiểm soát tiền khách hàng nộp",
+    "description": "Nguyên tắc bốn mắt trong thu tiền bất động sản: tách người ghi nhận và người xác nhận phiếu thu, đối chiếu sao kê, chống ghi trùng và xử lý sai sót bằng đảo.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Trong một doanh nghiệp bất động sản, tiền khách hàng nộp là dòng tiền lớn nhất và cũng là nơi rủi ro gian lận, sai sót tập trung nhiều nhất. Một phiếu thu ghi nhận khống có thể khiến căn được chuyển sang “đã cọc” trong khi tiền chưa về; một phiếu thu ghi trùng làm công nợ khách bị giảm sai; một khoản tiền mặt nhân viên thu hộ nhưng chưa nộp quỹ có thể biến mất mà không ai phát hiện. Những rủi ro này không cần đến ý đồ xấu mới xảy ra: chỉ cần áp lực doanh số cuối tháng và một quy trình mà một người làm từ đầu đến cuối."
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc bốn mắt, tức hai người khác nhau cùng tham gia một nghiệp vụ trọng yếu, là biện pháp kiểm soát nội bộ cơ bản nhất cho thu tiền. Bài viết này giải thích cách áp dụng nguyên tắc đó trong thực tế."
+      },
+      {
+        "type": "h2",
+        "text": "Nguyên tắc bốn mắt là gì?"
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc bốn mắt yêu cầu một nghiệp vụ trọng yếu phải có ít nhất hai người tham gia: một người thực hiện và một người kiểm tra, xác nhận. Trong thu tiền, người thứ nhất ghi nhận phiếu thu với đầy đủ thông tin và chứng từ; người thứ hai đối chiếu với nguồn độc lập như sao kê ngân hàng, biên lai POS hay quỹ tiền mặt, rồi mới xác nhận. Chỉ khi được xác nhận, phiếu thu mới có hiệu lực: được phân bổ vào công nợ và làm thay đổi trạng thái giao dịch."
+      },
+      {
+        "type": "p",
+        "text": "Điểm quan trọng là người xác nhận phải độc lập với lợi ích của giao dịch. Nhân viên bán hàng của giao dịch, người hưởng hoa hồng khi giao dịch tiến triển, không nên là người xác nhận tiền đã về."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình xác nhận phiếu thu"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "receipt-four-eyes",
+          "kind": "flow",
+          "title": "Quy trình ghi nhận và xác nhận phiếu thu",
+          "caption": "Phiếu thu chỉ có hiệu lực sau khi người thứ hai, độc lập với người bán, đối chiếu nguồn tiền và xác nhận có xác thực lại.",
+          "alt": "Lưu đồ năm bước: tiền về tài khoản, quỹ hoặc POS; người thứ nhất ghi nhận phiếu thu kèm chứng từ; người thứ hai đối chiếu sao kê; xác nhận có xác thực lại; phân bổ vào công nợ và cập nhật trạng thái.",
+          "steps": [
+            {
+              "label": "Tiền về",
+              "detail": "Chuyển khoản, tiền mặt, POS"
+            },
+            {
+              "label": "Ghi nhận phiếu thu",
+              "detail": "Số tiền, ngày, chứng từ, giao dịch"
+            },
+            {
+              "label": "Đối chiếu nguồn",
+              "detail": "Sao kê, biên lai, quỹ"
+            },
+            {
+              "label": "Xác nhận",
+              "detail": "Người thứ hai, xác thực lại"
+            },
+            {
+              "label": "Phân bổ",
+              "detail": "Công nợ và trạng thái căn"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Ghi nhận phiếu thu"
+      },
+      {
+        "type": "p",
+        "text": "Phiếu thu cần có: hình thức thanh toán, số tiền, ngày tiền về, tài khoản hoặc quỹ nhận, giao dịch hay hợp đồng liên quan, người nộp và chứng từ đính kèm như ủy nhiệm chi, biên lai. Thông tin càng đầy đủ, người xác nhận càng dễ đối chiếu."
+      },
+      {
+        "type": "h3",
+        "text": "Đối chiếu nguồn độc lập"
+      },
+      {
+        "type": "p",
+        "text": "Người xác nhận không dựa vào lời của người ghi nhận mà kiểm tra nguồn độc lập. Với chuyển khoản, đó là sao kê ngân hàng; với POS, biên lai và báo cáo quyết toán; với tiền mặt, sổ quỹ và việc nộp tiền vào quỹ. Đây là lý do việc nhập sao kê ngân hàng định kỳ và gợi ý khớp giao dịch rất hữu ích."
+      },
+      {
+        "type": "h3",
+        "text": "Xác nhận có xác thực lại"
+      },
+      {
+        "type": "p",
+        "text": "Xác nhận phiếu thu là thao tác trọng yếu, nên yêu cầu người xác nhận xác thực lại danh tính tại thời điểm xác nhận, ví dụ nhập lại mật khẩu hoặc mã xác thực hai bước. Biện pháp này ngăn trường hợp người khác dùng máy tính đang mở phiên của người có quyền."
+      },
+      {
+        "type": "h2",
+        "text": "Chống ghi trùng phiếu thu"
+      },
+      {
+        "type": "p",
+        "text": "Ghi trùng là lỗi rất hay gặp: nhân viên bấm lưu hai lần do mạng chậm, hoặc hai người cùng ghi nhận một khoản chuyển khoản vì không biết người kia đã làm. Có ba lớp phòng vệ:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Khóa chống gửi trùng ở mức hệ thống: cùng một yêu cầu gửi lại không tạo phiếu thứ hai.",
+          "Cảnh báo khi có phiếu thu cùng số tiền, cùng ngày, cùng giao dịch chưa xác nhận.",
+          "Người xác nhận đối chiếu với sao kê: một khoản tiền về chỉ khớp với một phiếu thu."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Khi phát hiện sai sót: đảo, không xóa"
+      },
+      {
+        "type": "p",
+        "text": "Sai sót sau khi xác nhận vẫn có thể xảy ra, ví dụ phân bổ nhầm đợt hoặc nhầm khách. Nguyên tắc là không xóa, không sửa đè, mà đảo bằng bút toán hoặc dòng âm, có lý do, do người khác người đã thực hiện, rồi ghi nhận lại đúng. Lịch sử đầy đủ cho phép kiểm toán tái hiện từng bước. Tiền cọc đã chuyển thành tiền thanh toán hợp đồng thường không nên đảo bằng thao tác đơn giản vì ảnh hưởng tới trạng thái hợp đồng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sod-matrix",
+          "kind": "matrix",
+          "title": "Ví dụ tách nhiệm vụ trong thu tiền",
+          "caption": "Ví dụ tham khảo. Mỗi thao tác trọng yếu có người thực hiện và người kiểm soát khác nhau; người bán không tham gia xác nhận tiền.",
+          "alt": "Bảng ví dụ tách nhiệm vụ: ghi nhận phiếu thu do kế toán thu; xác nhận do kế toán khác hoặc thủ quỹ; phân bổ tay do kế toán công nợ; đảo phân bổ do người khác với lý do; người bán không được làm các bước này.",
+          "corner": "Thao tác",
+          "columns": [
+            "Người thực hiện",
+            "Không được là"
+          ],
+          "rows": [
+            {
+              "label": "Ghi nhận phiếu thu",
+              "cells": [
+                "Kế toán thu",
+                "—"
+              ]
+            },
+            {
+              "label": "Xác nhận phiếu thu",
+              "cells": [
+                "Kế toán khác, thủ quỹ",
+                "Người ghi nhận, người bán"
+              ]
+            },
+            {
+              "label": "Phân bổ tay",
+              "cells": [
+                "Kế toán công nợ",
+                "Người bán"
+              ]
+            },
+            {
+              "label": "Đảo phân bổ",
+              "cells": [
+                "Kế toán trưởng",
+                "Người đã phân bổ"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ: một ngày cao điểm thu cọc"
+      },
+      {
+        "type": "p",
+        "text": "Trong ngày mở bán, phòng kế toán có thể nhận hàng trăm khoản chuyển khoản tiền cọc. Một cách tổ chức hiệu quả: kế toán thu ghi nhận phiếu thu ngay khi khách gửi ủy nhiệm chi, gắn với giao dịch; cứ mỗi vài giờ, kế toán thứ hai nhập sao kê từ ngân hàng, hệ thống gợi ý khớp các phiếu thu với dòng sao kê theo số tiền, ngày và nội dung; người thứ hai xem gợi ý, xác nhận từng phiếu đã khớp. Phiếu chưa khớp được để lại để kiểm tra, không xác nhận “cho kịp”. Nhờ vậy, đến cuối ngày, số căn ở trạng thái đã cọc trên bảng hàng phản ánh đúng số tiền thực sự đã về."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore áp dụng nguyên tắc bốn mắt thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, phiếu thu chuyển khoản, tiền mặt hoặc POS do một người ghi và người thứ hai xác nhận; người xác nhận phải xác thực lại và không được là người bán của giao dịch. Chỉ phiếu đã xác nhận mới được phân bổ: tự động theo quy tắc thứ tự phân bổ đã duyệt, hoặc phân bổ tay không phải người bán. Đảo phân bổ bằng dòng âm, có lý do, do người khác thực hiện và không đảo cọc. Mọi yêu cầu tạo chứng từ tiền đều bắt buộc khóa chống gửi trùng. Sổ quỹ cho phép nhập sao kê CSV hoặc XLSX với gợi ý khớp để người xác nhận đối chiếu. Mọi thao tác được ghi nhật ký kiểm toán."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Ai nên xác nhận phiếu thu?",
+        "a": "Một người khác người ghi nhận và không phải người bán của giao dịch, thường là kế toán khác hoặc thủ quỹ, sau khi đối chiếu với sao kê hoặc quỹ."
+      },
+      {
+        "q": "Xác nhận phiếu thu có làm chậm quy trình không?",
+        "a": "Có thêm một bước, nhưng nếu kết hợp nhập sao kê và gợi ý khớp, việc xác nhận nhanh và chính xác hơn nhiều so với đối chiếu thủ công cuối tháng."
+      },
+      {
+        "q": "Phiếu thu đã xác nhận bị sai thì xử lý thế nào?",
+        "a": "Không xóa hay sửa đè; đảo bằng dòng âm có lý do, do người khác thực hiện, rồi ghi nhận lại đúng để giữ lịch sử đầy đủ."
+      }
+    ]
+  },
+  "en": {
+    "slug": "four-eyes-receipt-confirmation",
+    "title": "Four-Eyes Receipt Confirmation: Controlling Buyer Payments",
+    "description": "The four-eyes principle in real estate collections: separating who records and who confirms receipts, statement checks, duplicate prevention and reversals.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "In a real estate business, buyers' payments are the largest cash flow and the place where fraud and error risk concentrates. A fictitious receipt can turn a unit \"deposited\" before any money arrives; a duplicate receipt wrongly reduces a buyer's balance; cash collected by a salesperson but not handed to the cashier can disappear unnoticed. None of this requires bad intent: month-end sales pressure and a process one person runs end to end are enough."
+      },
+      {
+        "type": "p",
+        "text": "The four-eyes principle, two different people involved in every critical transaction, is the most basic internal control for collections. This article explains how to apply it in practice."
+      },
+      {
+        "type": "h2",
+        "text": "What is the four-eyes principle?"
+      },
+      {
+        "type": "p",
+        "text": "It requires at least two people in a critical transaction: one performs it and one checks and confirms it. In collections, the first person records the receipt with full details and evidence; the second checks it against an independent source such as the bank statement, card terminal slip or cash count, and only then confirms. Only a confirmed receipt takes effect: it is allocated to receivables and changes the transaction's status."
+      },
+      {
+        "type": "p",
+        "text": "The confirmer must be independent of the deal's interests. The salesperson on the deal, who earns commission as it progresses, should not confirm that money has arrived."
+      },
+      {
+        "type": "h2",
+        "text": "The receipt confirmation process"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "receipt-four-eyes",
+          "kind": "flow",
+          "title": "Recording and confirming a receipt",
+          "caption": "A receipt takes effect only after a second person, independent of the seller, checks the source and confirms with re-authentication.",
+          "alt": "Five-step flow: money arrives in the bank, cash desk or card terminal; first person records the receipt with evidence; second person checks the statement; confirmation with re-authentication; allocation to receivables and status update.",
+          "steps": [
+            {
+              "label": "Money arrives",
+              "detail": "Transfer, cash, card"
+            },
+            {
+              "label": "Record receipt",
+              "detail": "Amount, date, evidence, deal"
+            },
+            {
+              "label": "Check source",
+              "detail": "Statement, slip, cash count"
+            },
+            {
+              "label": "Confirm",
+              "detail": "Second person, re-authenticated"
+            },
+            {
+              "label": "Allocate",
+              "detail": "Receivables and unit status"
+            }
+          ],
+          "highlight": 3
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Recording the receipt"
+      },
+      {
+        "type": "p",
+        "text": "A receipt needs the payment method, amount, value date, receiving account or cash desk, the related transaction or contract, the payer and attached evidence such as a transfer order or slip. The more complete it is, the easier the check."
+      },
+      {
+        "type": "h3",
+        "text": "Checking an independent source"
+      },
+      {
+        "type": "p",
+        "text": "The confirmer does not rely on the recorder's word but on an independent source: the bank statement for transfers, the slip and settlement report for cards, the cash book for cash. That is why importing bank statements regularly with suggested matches is so useful."
+      },
+      {
+        "type": "h3",
+        "text": "Confirming with re-authentication"
+      },
+      {
+        "type": "p",
+        "text": "Confirming a receipt is a critical action, so the confirmer should re-authenticate at that moment, for example by re-entering a password or a two-factor code. This prevents someone else using a computer left logged in by an authorised user."
+      },
+      {
+        "type": "h2",
+        "text": "Preventing duplicate receipts"
+      },
+      {
+        "type": "p",
+        "text": "Duplicates are common: a user clicks save twice on a slow connection, or two people record the same transfer without knowing. There are three layers of defence:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "System-level idempotency: resending the same request does not create a second receipt.",
+          "Warnings when an unconfirmed receipt with the same amount, date and transaction exists.",
+          "Statement matching by the confirmer: one bank line matches only one receipt."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "When errors are found: reverse, don't delete"
+      },
+      {
+        "type": "p",
+        "text": "Errors can still happen after confirmation, such as allocation to the wrong installment or buyer. The rule is never to delete or overwrite but to reverse with a negative line, with a reason, by someone other than the original actor, then record it correctly. Full history lets auditors replay every step. Deposits that have already become contract payments should not be reversed by a simple action, because that affects the contract's status."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "sod-matrix",
+          "kind": "matrix",
+          "title": "Example segregation of duties in collections",
+          "caption": "Reference example. Each critical action has a performer and a different controller; the salesperson never confirms money.",
+          "alt": "Example table: the cashier records receipts; another accountant or the treasurer confirms; the receivables accountant allocates manually; the chief accountant reverses with a reason; the salesperson does none of these.",
+          "corner": "Action",
+          "columns": [
+            "Performed by",
+            "Must not be"
+          ],
+          "rows": [
+            {
+              "label": "Record receipt",
+              "cells": [
+                "Cashier",
+                "—"
+              ]
+            },
+            {
+              "label": "Confirm receipt",
+              "cells": [
+                "Another accountant, treasurer",
+                "Recorder, salesperson"
+              ]
+            },
+            {
+              "label": "Manual allocation",
+              "cells": [
+                "Receivables accountant",
+                "Salesperson"
+              ]
+            },
+            {
+              "label": "Reverse allocation",
+              "cells": [
+                "Chief accountant",
+                "Original allocator"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Example: a peak deposit day"
+      },
+      {
+        "type": "p",
+        "text": "On launch day, accounting may receive hundreds of deposit transfers. An effective set-up: the cashier records each receipt as soon as the buyer sends the transfer order, linked to the transaction; every few hours a second accountant imports the bank statement and the system suggests matches between receipts and statement lines by amount, date and reference; the second person reviews the suggestions and confirms each matched receipt. Unmatched receipts are left for investigation, never confirmed \"to keep up\". By the end of the day, the number of deposited units on the inventory reflects the money actually received."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore applies the four-eyes principle"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, bank, cash or card receipts are recorded by one person and confirmed by a second, who must re-authenticate and cannot be the deal's salesperson. Only confirmed receipts are allocated: automatically by the approved allocation-order rule, or manually by someone other than the seller. Reversals use negative lines with a reason, performed by another person, and deposits are not reversible this way. Every request that creates a money document requires an idempotency key. The cash book supports CSV or XLSX statement imports with suggested matches for the confirmer. Every action is written to the audit log."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Who should confirm receipts?",
+        "a": "Someone other than the recorder and not the deal's salesperson, typically another accountant or the treasurer, after checking the statement or cash."
+      },
+      {
+        "q": "Does confirmation slow things down?",
+        "a": "It adds a step, but with statement imports and suggested matches, confirmation is faster and far more accurate than manual month-end reconciliation."
+      },
+      {
+        "q": "What if a confirmed receipt turns out wrong?",
+        "a": "Do not delete or overwrite it; reverse it with a negative line and a reason, performed by another person, then record it correctly to keep a full history."
+      }
+    ]
+  }
+}

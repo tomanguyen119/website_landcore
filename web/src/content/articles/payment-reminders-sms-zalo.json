@@ -1,0 +1,357 @@
+{
+  "key": "payment-reminders-sms-zalo",
+  "published": "2026-10-15",
+  "topic": "real-estate-management",
+  "cover": "reminders",
+  "modules": [
+    "finance",
+    "crm"
+  ],
+  "related": [
+    "receivables-aging-real-estate",
+    "automation-rules-notifications",
+    "personal-data-protection-real-estate"
+  ],
+  "vi": {
+    "slug": "nhac-han-thanh-toan-sms-zalo-bat-dong-san",
+    "title": "Nhắc hạn thanh toán qua SMS và Zalo cho khách mua bất động sản",
+    "description": "Cách thiết lập nhắc hạn thanh toán tự động qua SMS brandname và Zalo ZNS: chọn thời điểm, nội dung, sự đồng ý của khách, giờ yên lặng và nhật ký gửi.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Phần lớn khách hàng chậm thanh toán không phải vì cố ý mà vì quên. Một lịch thanh toán kéo dài ba năm với mười đợt, nhiều đợt đến hạn theo mốc xây dựng mà khách không theo dõi, rất dễ khiến khách bỏ lỡ hạn nộp. Nhắc hạn kịp thời là cách rẻ nhất để giảm nợ quá hạn, và cũng là cách thể hiện sự chuyên nghiệp của chủ đầu tư. Tuy nhiên, nhắc hạn bằng cách nhân viên tự nhắn tin từ điện thoại cá nhân vừa khó kiểm soát nội dung, vừa đặt ra câu hỏi về bảo vệ dữ liệu cá nhân của khách."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày cách thiết lập nhắc hạn thanh toán tự động qua SMS brandname và Zalo, sao cho hiệu quả, nhất quán và tôn trọng quyền của khách hàng."
+      },
+      {
+        "type": "h2",
+        "text": "Chọn kênh nhắc hạn"
+      },
+      {
+        "type": "p",
+        "text": "Tại Việt Nam, hai kênh phổ biến cho tin nhắn chăm sóc khách hàng là SMS brandname và Zalo Notification Service (ZNS) qua Zalo Official Account. Mỗi kênh có ưu điểm riêng."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "channel-compare",
+          "kind": "compare",
+          "title": "SMS brandname và Zalo ZNS cho nhắc hạn",
+          "caption": "Hai kênh bổ sung cho nhau; nhiều doanh nghiệp dùng Zalo làm kênh chính và SMS làm kênh dự phòng hoặc cho khách không dùng Zalo.",
+          "alt": "So sánh SMS brandname: tiếp cận mọi số điện thoại, nội dung ngắn, mẫu đăng ký với nhà mạng; Zalo ZNS: nội dung trình bày rõ hơn, gắn tài khoản chính thức, mẫu tin cần được duyệt, khách cần dùng Zalo.",
+          "left": {
+            "title": "SMS brandname",
+            "items": [
+              "Đến mọi số điện thoại di động",
+              "Nội dung ngắn, ít định dạng",
+              "Tên thương hiệu đăng ký với nhà mạng",
+              "Phù hợp tin ngắn, khẩn"
+            ]
+          },
+          "right": {
+            "title": "Zalo ZNS",
+            "items": [
+              "Hiển thị qua tài khoản chính thức",
+              "Trình bày rõ hơn, có thể dài hơn",
+              "Mẫu tin cần được duyệt trước",
+              "Khách phải dùng Zalo"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "Dù chọn kênh nào, nội dung tin nhắc hạn nên ngắn gọn, đủ thông tin để khách hành động: mã căn hoặc hợp đồng, đợt thanh toán, số tiền, hạn nộp và cách liên hệ chính thức. Tránh đưa dữ liệu cá nhân không cần thiết vào tin nhắn."
+      },
+      {
+        "type": "h2",
+        "text": "Thời điểm nhắc"
+      },
+      {
+        "type": "p",
+        "text": "Nhắc quá sớm thì khách quên, nhắc quá sát thì khách không kịp chuẩn bị tiền, nhất là với các khoản lớn. Một lịch nhắc hợp lý thường có vài mốc trước hạn và một mốc sau khi quá hạn ngắn."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "reminder-timeline",
+          "kind": "flow",
+          "title": "Ví dụ lịch nhắc cho một đợt thanh toán",
+          "caption": "Ví dụ tham khảo; số ngày do doanh nghiệp chọn. Mỗi mốc chỉ gửi một lần cho mỗi đợt, và chỉ gửi cho khách đã đồng ý nhận tin.",
+          "alt": "Lưu đồ bốn mốc nhắc: phiếu báo thanh toán khi đợt đến hạn được thông báo, nhắc trước hạn vài ngày, nhắc vào ngày đến hạn, nhắc sau khi quá hạn ngắn và chuyển cho nhân viên thu tiền.",
+          "steps": [
+            {
+              "label": "Phiếu báo thanh toán",
+              "detail": "Khi đợt được thông báo"
+            },
+            {
+              "label": "Nhắc trước hạn",
+              "detail": "Ví dụ 7 ngày trước"
+            },
+            {
+              "label": "Nhắc ngày đến hạn",
+              "detail": "Buổi sáng, ngoài giờ yên lặng"
+            },
+            {
+              "label": "Nhắc khi quá hạn",
+              "detail": "Sau đó chuyển nhân viên gọi"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "p",
+        "text": "Với đợt theo mốc xây dựng, ngày đến hạn chỉ xác định khi mốc được xác nhận. Hệ thống nhắc hạn cần lấy ngày đến hạn từ lịch thu thực tế, không từ dự kiến, để không nhắc khách nộp tiền cho một mốc chưa đạt."
+      },
+      {
+        "type": "p",
+        "text": "Mỗi mốc nhắc chỉ nên gửi một lần cho mỗi đợt, kể cả khi job chạy lại. Gửi trùng tin nhắn đòi tiền làm khách khó chịu và tốn chi phí."
+      },
+      {
+        "type": "h2",
+        "text": "Sự đồng ý và dữ liệu cá nhân"
+      },
+      {
+        "type": "p",
+        "text": "Số điện thoại và thông tin thanh toán của khách là dữ liệu cá nhân. Theo Nghị định 13/2023/NĐ-CP và Luật Bảo vệ dữ liệu cá nhân có hiệu lực từ năm 2026, việc xử lý dữ liệu cá nhân cần có căn cứ phù hợp, trong đó sự đồng ý của chủ thể dữ liệu là căn cứ phổ biến cho mục đích gửi tin nhắn. Doanh nghiệp nên ghi nhận sự đồng ý theo từng mục đích, ví dụ nhắc hạn thanh toán, thông tin dự án, khuyến mãi, và chỉ gửi tin cho mục đích khách đã đồng ý. Khi khách rút lại đồng ý, hệ thống phải dừng gửi ngay. Doanh nghiệp nên để pháp chế xác nhận căn cứ xử lý phù hợp với từng loại tin."
+      },
+      {
+        "type": "h2",
+        "text": "Giờ yên lặng và giới hạn tần suất"
+      },
+      {
+        "type": "p",
+        "text": "Tin nhắn đòi tiền gửi lúc 22 giờ là trải nghiệm tệ. Nên cấu hình giờ yên lặng, ví dụ không gửi buổi tối và sáng sớm; tin rơi vào giờ yên lặng được dời sang khung giờ cho phép. Đồng thời, giới hạn số tin mỗi giờ để tránh gửi dồn dập hàng nghìn tin cùng lúc gây quá tải tổng đài khi khách gọi lại."
+      },
+      {
+        "type": "h2",
+        "text": "Viết nội dung tin nhắc hạn"
+      },
+      {
+        "type": "p",
+        "text": "Nội dung tin nhắc hạn ảnh hưởng trực tiếp tới phản ứng của khách. Tin nhắn mang giọng đe dọa ngay từ lần đầu dễ làm khách phật ý, trong khi tin quá mơ hồ không khiến khách hành động. Một số gợi ý thực tế:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mở đầu bằng tên dự án và mã căn để khách nhận ra ngay đây là tin chính thức.",
+          "Nêu rõ đợt thanh toán, số tiền và ngày đến hạn; không viết tắt khó hiểu.",
+          "Hướng dẫn cách thanh toán qua tài khoản chính thức của chủ đầu tư, nhắc khách không chuyển tiền cho cá nhân.",
+          "Kết thúc bằng kênh liên hệ chính thức để khách hỏi lại khi cần.",
+          "Với tin sau khi quá hạn, giữ giọng lịch sự, nêu số ngày quá hạn và mời khách liên hệ nếu có khó khăn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Mẫu tin nên được bộ phận thu tiền và pháp chế cùng duyệt, dùng chung cho mọi dự án và chỉ thay biến số. Điều này giúp thông điệp nhất quán và tránh tình trạng mỗi nhân viên viết một kiểu."
+      },
+      {
+        "type": "h2",
+        "text": "Đo hiệu quả nhắc hạn"
+      },
+      {
+        "type": "p",
+        "text": "Nhật ký gửi cho biết tin nào đã gửi, tới ai, qua kênh nào, thành công hay lỗi. Kết hợp với công nợ, doanh nghiệp đo được tỷ lệ đợt được thanh toán đúng hạn sau khi nhắc, so sánh giữa các kênh, các mốc thời gian. Từ đó điều chỉnh lịch nhắc cho phù hợp. Tin lỗi do số điện thoại sai là tín hiệu cần cập nhật hồ sơ khách. Ngoài ra, nên theo dõi số khách rút lại đồng ý sau khi nhận tin: nếu con số này tăng, có thể tần suất hoặc giọng điệu tin nhắn đang gây phiền, và doanh nghiệp cần điều chỉnh trước khi mất luôn kênh liên lạc quan trọng này."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ nhắc hạn như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore tích hợp SMS brandname (eSMS, SpeedSMS hoặc cổng HTTP) và Zalo OA ZNS, chỉ cần điền tham số, có trang quản trị gửi thử và nhật ký. Nhắc hạn thanh toán cho phép chọn số ngày, kênh và nội dung; mỗi đợt được nhắc một lần ở mỗi mốc và chỉ gửi cho khách đã đồng ý theo mục đích đã khai báo. Quy tắc tự động hóa do doanh nghiệp cấu hình hỗ trợ gửi tin theo sự đồng ý và giờ yên lặng, có giới hạn theo giờ và chống lặp. Trợ lý AI có thể soạn nháp tin nhắc nợ cho một đợt thanh toán để nhân viên xem lại; bản nháp không được tự gửi hay lưu."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có được gửi tin nhắc hạn cho khách chưa đồng ý không?",
+        "a": "Doanh nghiệp cần có căn cứ xử lý dữ liệu phù hợp; cách làm an toàn là ghi nhận sự đồng ý theo mục đích và chỉ gửi cho khách đã đồng ý. Pháp chế nên xác nhận cho từng loại tin."
+      },
+      {
+        "q": "Nên nhắc trước hạn bao nhiêu ngày?",
+        "a": "Tùy giá trị đợt và thói quen khách; đợt lớn nên nhắc sớm hơn để khách chuẩn bị tiền. Đo tỷ lệ thanh toán đúng hạn để điều chỉnh."
+      },
+      {
+        "q": "Đợt theo mốc xây dựng được nhắc thế nào?",
+        "a": "Chỉ nhắc sau khi mốc được xác nhận và đợt có ngày đến hạn thực tế, để không yêu cầu khách nộp tiền cho mốc chưa đạt."
+      }
+    ]
+  },
+  "en": {
+    "slug": "payment-reminders-sms-zalo-real-estate",
+    "title": "Payment Reminders by SMS and Zalo for Property Buyers",
+    "description": "How to set up automatic payment reminders through SMS brandname and Zalo ZNS: timing, content, buyer consent, quiet hours and a delivery log you can audit.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Most late payers are not unwilling; they forget. A three-year schedule with ten installments, several falling due on construction milestones the buyer does not follow, makes missed due dates easy. Timely reminders are the cheapest way to reduce overdues and a sign of a professional developer. But reminders sent by staff from personal phones are hard to control and raise personal data protection questions."
+      },
+      {
+        "type": "p",
+        "text": "This article explains how to set up automatic payment reminders by SMS brandname and Zalo that are effective, consistent and respectful of buyers' rights."
+      },
+      {
+        "type": "h2",
+        "text": "Choosing a channel"
+      },
+      {
+        "type": "p",
+        "text": "In Vietnam, the two common channels for customer-care messages are SMS brandname and Zalo Notification Service (ZNS) through a Zalo Official Account. Each has its strengths."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "channel-compare",
+          "kind": "compare",
+          "title": "SMS brandname vs Zalo ZNS for reminders",
+          "caption": "The channels complement each other; many developers use Zalo as the main channel and SMS as a fallback or for buyers without Zalo.",
+          "alt": "Comparison: SMS brandname reaches every mobile number with short registered templates; Zalo ZNS shows through an official account, allows richer content, needs approved templates and requires buyers to use Zalo.",
+          "left": {
+            "title": "SMS brandname",
+            "items": [
+              "Reaches any mobile number",
+              "Short, plain content",
+              "Brand name registered with carriers",
+              "Good for short, urgent notices"
+            ]
+          },
+          "right": {
+            "title": "Zalo ZNS",
+            "items": [
+              "Delivered via official account",
+              "Clearer, longer layout",
+              "Message templates pre-approved",
+              "Buyer must use Zalo"
+            ]
+          }
+        }
+      },
+      {
+        "type": "p",
+        "text": "Whatever the channel, reminders should be short and actionable: unit or contract code, installment, amount, due date and the official contact. Avoid unnecessary personal data in the message."
+      },
+      {
+        "type": "h2",
+        "text": "Timing"
+      },
+      {
+        "type": "p",
+        "text": "Remind too early and buyers forget; too late and they cannot prepare the money, especially for large amounts. A sensible schedule has a few reminders before the due date and one shortly after it passes."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "reminder-timeline",
+          "kind": "flow",
+          "title": "Example reminder schedule for one installment",
+          "caption": "Reference example; you choose the number of days. Each step is sent once per installment and only to buyers who consented.",
+          "alt": "Four-step reminder flow: payment notice when the installment is announced, reminder some days before, reminder on the due date, reminder shortly after it is overdue then handover to a collections officer.",
+          "steps": [
+            {
+              "label": "Payment notice",
+              "detail": "When the installment is announced"
+            },
+            {
+              "label": "Before due",
+              "detail": "For example 7 days ahead"
+            },
+            {
+              "label": "On due date",
+              "detail": "Morning, outside quiet hours"
+            },
+            {
+              "label": "When overdue",
+              "detail": "Then a collections call"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "p",
+        "text": "For milestone installments, the due date is only known once the milestone is confirmed. Reminders must take the due date from the actual schedule, not the forecast, so buyers are never asked to pay for a milestone that has not been reached."
+      },
+      {
+        "type": "p",
+        "text": "Each reminder step should be sent only once per installment, even if the job runs again. Duplicate payment demands annoy buyers and cost money."
+      },
+      {
+        "type": "h2",
+        "text": "Consent and personal data"
+      },
+      {
+        "type": "p",
+        "text": "Phone numbers and payment details are personal data. Under Decree 13/2023/ND-CP and the Law on Personal Data Protection in force from 2026, processing personal data needs an appropriate legal basis, and consent is a common basis for sending messages. Record consent per purpose, for example payment reminders, project news and promotions, and only send messages for purposes the buyer has agreed to. When consent is withdrawn, sending must stop immediately. Have legal confirm the right basis for each message type."
+      },
+      {
+        "type": "h2",
+        "text": "Quiet hours and rate limits"
+      },
+      {
+        "type": "p",
+        "text": "A payment demand at 10 pm is a poor experience. Configure quiet hours, for instance no messages late in the evening or early morning; messages falling in quiet hours move to the next allowed window. Also cap messages per hour so thousands do not go out at once and overload the hotline when buyers call back."
+      },
+      {
+        "type": "h2",
+        "text": "Writing reminder content"
+      },
+      {
+        "type": "p",
+        "text": "The wording of a reminder directly affects how buyers respond. A threatening tone on the first message offends, while vague wording prompts no action. Some practical tips:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Start with the project name and unit code so the buyer recognises an official message.",
+          "State the installment, amount and due date clearly, without cryptic abbreviations.",
+          "Explain how to pay into the developer's official account and remind buyers never to pay individuals.",
+          "End with the official contact channel for questions.",
+          "After the due date, stay polite, state the days overdue and invite the buyer to get in touch if they have difficulties."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Templates should be approved jointly by collections and legal, shared across projects with only variables changing. This keeps messages consistent and stops every staff member writing their own."
+      },
+      {
+        "type": "h2",
+        "text": "Measuring effectiveness"
+      },
+      {
+        "type": "p",
+        "text": "The delivery log shows what was sent, to whom, through which channel and whether it succeeded. Combined with receivables, you can measure the share of installments paid on time after a reminder and compare channels and timings, then tune the schedule. Failures due to wrong numbers signal that customer records need updating. Also watch how many buyers withdraw consent after receiving messages: if that number rises, frequency or tone may be irritating, and you should adjust before losing this important channel altogether."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports reminders"
+      },
+      {
+        "type": "p",
+        "text": "LandCore integrates SMS brandname (eSMS, SpeedSMS or a generic HTTP gateway) and Zalo OA ZNS through configuration, with an admin page for test sends and a log. Payment reminders let you choose the number of days, channel and content; each installment is reminded once per step and only buyers who consented for that purpose receive messages. Business-configured automation rules send messages based on consent and quiet hours, with hourly limits and de-duplication. The AI assistant can draft a reminder message for an installment for staff to review; the draft is never sent or saved automatically."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Can we send reminders to buyers who have not consented?",
+        "a": "You need an appropriate legal basis; the safe approach is to record consent per purpose and only message buyers who agreed. Have legal confirm for each message type."
+      },
+      {
+        "q": "How many days before the due date should we remind?",
+        "a": "It depends on the amount and buyer habits; large installments deserve earlier reminders. Measure on-time payment rates and adjust."
+      },
+      {
+        "q": "How are milestone installments reminded?",
+        "a": "Only after the milestone is confirmed and the installment has a real due date, so buyers are never asked to pay for an unreached milestone."
+      }
+    ]
+  }
+}

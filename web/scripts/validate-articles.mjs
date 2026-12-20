@@ -1,4 +1,4 @@
-// Validates the knowledge-centre articles (src/content/articles/*.json) before a build.
+// Validates the LandCore resource-centre articles (src/content/articles/*.json) before a build.
 // Fails the build on structural errors; prints warnings for SEO lengths.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,15 +6,20 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dir = path.join(root, 'src/content/articles');
-const shotIds = new Set([...fs.readFileSync(path.join(root, 'src/content/shots.ts'), 'utf8').matchAll(/(\w+): '[\w-]+\/landcore-[\w-]+'/g)].map(m => m[1]));
-// every solution page is a valid article module (read from the routes, so a new module needs no change here)
+const shotIds = new Set([...fs.readFileSync(path.join(root, 'src/content/shots.ts'), 'utf8').matchAll(/(\w+): '[\w/-]*landcore-[\w-]+'/g)].map(m => m[1]));
+// Article modules are LandCore feature pages; topics are resource-centre categories (both read from the route table).
 const routesSrc = fs.readFileSync(path.join(root, 'src/i18n/routes.ts'), 'utf8');
-const modules = new Set([...routesSrc.match(/solutionKeys = \[([^\]]+)\]/)[1].matchAll(/'([\w-]+)'/g)].map(m => m[1]));
-const categoriesOf = loc => {
-  const src = fs.readFileSync(path.join(root, `src/content/${loc}/pages.ts`), 'utf8');
-  return new Set([...src.match(/categories: \[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]));
+const listOf = name => new Set([...routesSrc.match(new RegExp(`${name} = \\[([^\\]]+)\\]`))[1].matchAll(/'([\w-]+)'/g)].map(m => m[1]));
+const modules = listOf('featureKeys');
+const topicKeys = listOf('topicKeys');
+// The category shown on an article must be the topic's name in content/<locale>/resources.ts.
+const topicNames = loc => {
+  const src = fs.readFileSync(path.join(root, `src/content/${loc}/resources.ts`), 'utf8');
+  return Object.fromEntries([...src.matchAll(/'?([a-z-]+)'?: \{\s*name: '([^']+)'/g)].filter(m => topicKeys.has(m[1])).map(m => [m[1], m[2]]));
 };
-const cats = { vi: categoriesOf('vi'), en: categoriesOf('en') };
+const cats = { vi: topicNames('vi'), en: topicNames('en') };
+const authors = { vi: 'Đội ngũ LandCore', en: 'LandCore Team' };
+const minWords = { vi: 900, en: 600 };
 const words = s => s.split(/\s+/).filter(Boolean).length;
 const figureSizes = JSON.parse(fs.readFileSync(path.join(root, 'src/content/article-figures.json'), 'utf8'));
 // Keep in step with src/components/diagrams/types.ts (figureLimits).
@@ -68,9 +73,14 @@ export function validate() {
     if (!/^[a-z0-9-]+$/.test(a.key ?? '')) e('invalid key');
     if (!/^\d{4}-\d{2}-\d{2}$/.test(a.published ?? '')) e('published must be YYYY-MM-DD');
     if (a.updated && !/^\d{4}-\d{2}-\d{2}$/.test(a.updated)) e('updated must be YYYY-MM-DD');
+    if (a.published && (a.published < '2026-01-01' || a.published > '2027-12-31')) e(`published ${a.published} out of range`);
+    if (!topicKeys.has(a.topic)) e(`invalid topic "${a.topic}" (one of ${[...topicKeys].join(', ')})`);
+    if (a.topic === 'case-studies') e('case studies are published only with customer consent – not as articles');
     if (!shotIds.has(a.cover)) e(`unknown cover "${a.cover}"`);
-    if (!Array.isArray(a.modules) || !a.modules.length || a.modules.some(m => !modules.has(m))) e(`invalid modules ${JSON.stringify(a.modules)}`);
+    if (!Array.isArray(a.modules) || !a.modules.length || a.modules.some(m => !modules.has(m))) e(`invalid modules ${JSON.stringify(a.modules)} (feature keys from routes.ts)`);
     if (!Array.isArray(a.related) || !a.related.length) e('related is empty');
+    else if (a.related.length !== 3) w(`related has ${a.related.length} entries (3 expected)`);
+    if (new Set(a.related ?? []).size !== (a.related ?? []).length) e('related has duplicates');
     for (const r of a.related ?? []) { if (r === a.key) e('related contains itself'); else if (!keys.has(r)) e(`related "${r}" does not exist`); }
     for (const loc of ['vi', 'en']) {
       if (!process.env.SKIP_FIGURE_IMAGES && !fs.existsSync(path.join(root, `public/images/og/${a.key}-${loc}.jpg`))) e(`${loc}: no Open Graph image – run npm run articles:og`);
@@ -85,14 +95,17 @@ export function validate() {
       if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(l.slug ?? '')) e(`${loc}.slug invalid`);
       if (slugs[loc].has(l.slug)) e(`${loc}.slug duplicates ${slugs[loc].get(l.slug)}`); else slugs[loc].set(l.slug, file);
       if (titles[loc].has(l.title)) e(`${loc}.title duplicates ${titles[loc].get(l.title)}`); else titles[loc].set(l.title, file);
-      if (!cats[loc].has(l.category)) e(`${loc}.category "${l.category}" is not in pages.insights.categories`);
+      if (cats[loc][a.topic] && l.category !== cats[loc][a.topic]) e(`${loc}.category "${l.category}" must be the topic name "${cats[loc][a.topic]}"`);
+      if (l.author !== authors[loc]) e(`${loc}.author must be "${authors[loc]}"`);
+      if (loc === 'vi' && /[^\x00-\x7f]/.test(l.slug ?? '')) e('vi.slug must not contain diacritics');
       if (!Number.isInteger(l.readingMinutes) || l.readingMinutes < 1) e(`${loc}.readingMinutes invalid`);
       if (!Array.isArray(l.body) || l.body.length < 5) e(`${loc}.body too short`);
-      let n = 0, h2 = 0;
+      let n = 0, h2 = 0, figs = 0;
       for (const b of l.body ?? []) {
         if (['p', 'h2', 'h3', 'quote'].includes(b.type)) { if (typeof b.text !== 'string' || !b.text.trim()) e(`${loc}: ${b.type} without text`); n += words(b.text ?? ''); }
         else if (['ul', 'ol'].includes(b.type)) { if (!Array.isArray(b.items) || !b.items.length) e(`${loc}: ${b.type} without items`); n += words((b.items ?? []).join(' ')); }
         else if (b.type === 'figure') {
+          figs++;
           for (const m of checkFigure(b.figure ?? {})) e(`${loc}: figure "${b.figure?.id}": ${m}`);
           const img = `/images/articles/${a.key}-${b.figure?.id}-${loc}.webp`;
           if (!process.env.SKIP_FIGURE_IMAGES && !figureSizes[img]) e(`${loc}: figure "${b.figure?.id}" has no rendered image – run npm run articles:figures`);
@@ -101,12 +114,19 @@ export function validate() {
         if (b.type === 'h2') h2++;
       }
       for (const f of l.faq ?? []) if (!f.q?.trim() || !f.a?.trim()) e(`${loc}: empty FAQ entry`);
+      if (!Array.isArray(l.faq) || l.faq.length < 3 || l.faq.length > 6) e(`${loc}: FAQ must have 3–5 entries (has ${l.faq?.length ?? 0})`);
+      if (!figs) e(`${loc}: needs at least one figure diagram`);
+      if (n < minWords[loc]) e(`${loc}: body is ${n} words (minimum ${minWords[loc]})`);
+      if (l.body?.[0]?.type !== 'p') e(`${loc}: body must start with a paragraph`);
       const text = JSON.stringify(l);
       for (const [re, what] of forbidden) if (re.test(text)) e(`${loc}: contains ${what} (${text.match(re)[0]})`);
-      if (h2 < 3) w(`${loc}: only ${h2} H2 headings`);
-      if (n < 700) w(`${loc}: body is ${n} words`);
-      if (l.title.length > 80) w(`${loc}.title is ${l.title.length} chars`);
-      if (l.description.length < 110 || l.description.length > 175) w(`${loc}.description is ${l.description.length} chars`);
+      if (h2 < 3) e(`${loc}: only ${h2} H2 headings`); else if (h2 < 4 || h2 > 7) w(`${loc}: ${h2} H2 headings (4–7 recommended)`);
+      if (loc === 'vi' && n > 1600) w(`vi: body is ${n} words (1,000–1,400 recommended)`);
+      if (l.title.length > 80) e(`${loc}.title is ${l.title.length} chars`); else if (l.title.length > 65) w(`${loc}.title is ${l.title.length} chars (≤ 65 recommended)`);
+      if (l.description.length < 110 || l.description.length > 175) e(`${loc}.description is ${l.description.length} chars`);
+      else if (l.description.length < 140 || l.description.length > 160) w(`${loc}.description is ${l.description.length} chars (140–160 recommended)`);
+      const wpm = loc === 'vi' ? 220 : 230;
+      if (Math.abs(l.readingMinutes - Math.max(1, Math.round(n / wpm))) > 2) w(`${loc}.readingMinutes ${l.readingMinutes} vs ~${Math.round(n / wpm)} expected`);
     }
   }
   return { count: list.length, errors, warnings };
@@ -114,7 +134,11 @@ export function validate() {
 
 if (import.meta.url === `file://${process.argv[1]}`) {
   const { count, errors, warnings } = validate();
-  for (const m of warnings) console.warn(`warn  ${m}`);
+  // --keys=a,b,c limits the printout to those articles (the whole set is still checked for slugs and related keys).
+  const only = process.argv.find(x => x.startsWith('--keys='))?.slice(7).split(',');
+  const mine = m => !only || only.some(k => m.startsWith(`${k}.json:`));
+  if (only) { errors.splice(0, errors.length, ...errors.filter(mine)); warnings.splice(0, warnings.length, ...warnings.filter(mine)); }
+  if (!process.argv.includes('--quiet')) for (const m of warnings) console.warn(`warn  ${m}`);
   for (const m of errors) console.error(`ERROR ${m}`);
   console.log(`${count} articles checked: ${errors.length} errors, ${warnings.length} warnings`);
   if (errors.length) process.exit(1);

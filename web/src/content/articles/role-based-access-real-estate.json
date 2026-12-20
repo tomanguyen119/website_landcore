@@ -1,0 +1,434 @@
+{
+ "key": "role-based-access-real-estate",
+ "published": "2026-09-13",
+ "topic": "real-estate-technology",
+ "cover": "roles",
+ "modules": [
+  "administration",
+  "crm",
+  "brokers"
+ ],
+ "related": [
+  "audit-trail-real-estate",
+  "personal-data-protection-real-estate",
+  "two-factor-authentication-enterprise"
+ ],
+ "vi": {
+  "slug": "phan-quyen-theo-vai-tro-bat-dong-san",
+  "title": "Phân quyền theo vai trò trong doanh nghiệp bất động sản",
+  "description": "Thiết kế phân quyền cho doanh nghiệp bất động sản: vai trò, phạm vi theo pháp nhân và dự án, tách nhiệm vụ, quyền trọng yếu và rà soát định kỳ.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Trong một doanh nghiệp bất động sản, dữ liệu nhạy cảm xuất hiện ở khắp nơi: bảng giá nội bộ trước ngày công bố, thông tin cá nhân của khách hàng, chính sách hoa hồng từng đại lý, công nợ từng hợp đồng, hồ sơ pháp lý dự án. Khi mọi người cùng làm việc trên một hệ thống, câu hỏi “ai được thấy gì, ai được làm gì” trở thành nền móng của cả quy trình kiểm soát nội bộ."
+   },
+   {
+    "type": "p",
+    "text": "Phân quyền kém thường không gây sự cố ngay lập tức. Nó tích tụ dần: một nhân viên đã chuyển phòng vẫn còn quyền cũ, một tài khoản đại lý thấy cả giỏ hàng của đại lý khác, một người vừa lập phiếu thu vừa tự xác nhận. Đến khi có tranh chấp hoặc thất thoát, doanh nghiệp mới nhận ra không ai biết chính xác ai đã có quyền gì."
+   },
+   {
+    "type": "h2",
+    "text": "Ba câu hỏi của mọi thiết kế phân quyền"
+   },
+   {
+    "type": "p",
+    "text": "Một thiết kế phân quyền đầy đủ phải trả lời được ba câu hỏi độc lập:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Người này được làm những thao tác nào? Ví dụ xem bảng hàng, tạo giữ chỗ, lập phiếu thu, duyệt chiết khấu. Đây là quyền chức năng, thường gom thành vai trò.",
+     "Trên phạm vi dữ liệu nào? Pháp nhân nào, dự án nào, kênh nào. Một trưởng phòng kinh doanh dự án A không nên duyệt giao dịch dự án B.",
+     "Có thao tác nào cần người thứ hai? Những việc liên quan đến tiền, hợp đồng và quyền hạn nên tách giữa người làm và người xác nhận."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "access-model",
+     "kind": "matrix",
+     "title": "Ví dụ ma trận vai trò và quyền trong kinh doanh bất động sản",
+     "caption": "Ví dụ minh họa: mỗi vai trò chỉ có quyền đủ cho công việc; thao tác liên quan tiền và hợp đồng tách người làm và người xác nhận.",
+     "alt": "Bảng ví dụ phân quyền cho năm vai trò nhân viên kinh doanh, trưởng phòng kinh doanh, kế toán thu, pháp chế và đại lý với các quyền xem bảng hàng, giữ chỗ, xác nhận phiếu thu và duyệt chiết khấu.",
+     "corner": "Vai trò",
+     "columns": [
+      "Xem bảng hàng",
+      "Giữ chỗ",
+      "Xác nhận phiếu thu",
+      "Duyệt chiết khấu"
+     ],
+     "rows": [
+      {
+       "label": "Nhân viên kinh doanh",
+       "cells": [
+        "✓",
+        "✓",
+        "—",
+        "—"
+       ]
+      },
+      {
+       "label": "Trưởng phòng KD",
+       "cells": [
+        "✓",
+        "✓",
+        "—",
+        "Trong hạn mức"
+       ]
+      },
+      {
+       "label": "Kế toán thu",
+       "cells": [
+        "✓",
+        "—",
+        "✓",
+        "—"
+       ]
+      },
+      {
+       "label": "Pháp chế",
+       "cells": [
+        "✓",
+        "—",
+        "—",
+        "—"
+       ]
+      },
+      {
+       "label": "Đại lý",
+       "cells": [
+        "Giỏ được phân",
+        "✓",
+        "—",
+        "—"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Vai trò: gom quyền theo công việc, không theo người"
+   },
+   {
+    "type": "p",
+    "text": "Sai lầm phổ biến là cấp quyền trực tiếp cho từng người theo yêu cầu. Sau một thời gian, mỗi tài khoản là một tập quyền riêng không ai kiểm soát được. Cách làm bền vững:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Định nghĩa vai trò theo công việc: nhân viên kinh doanh, trưởng nhóm, kế toán thu, kế toán tổng hợp, pháp chế, chăm sóc khách hàng, quản trị hệ thống.",
+     "Gán người vào vai trò, kèm phạm vi.",
+     "Khi cần quyền đặc biệt, tạo vai trò mới có tên và mục đích rõ ràng thay vì cấp lẻ.",
+     "Đặt tên vai trò dễ hiểu với người duyệt, không dùng mã kỹ thuật."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Phạm vi: pháp nhân, dự án và kênh"
+   },
+   {
+    "type": "p",
+    "text": "Nhiều tập đoàn bất động sản vận hành qua nhiều pháp nhân – mỗi dự án một công ty dự án. Dữ liệu của pháp nhân này không được lẫn sang pháp nhân khác, kể cả khi cùng một người làm việc cho cả hai. Phạm vi nên được áp ở tầng dữ liệu, để mọi màn hình, báo cáo và cả công cụ AI đều tuân theo, thay vì chỉ ẩn nút trên giao diện."
+   },
+   {
+    "type": "p",
+    "text": "Với đại lý, phạm vi còn hẹp hơn: chỉ thấy giỏ hàng được phân, chỉ thấy giao dịch do mình tạo, không thấy giá vốn hay chính sách của đại lý khác."
+   },
+   {
+    "type": "h2",
+    "text": "Tách nhiệm vụ và quyền trọng yếu"
+   },
+   {
+    "type": "p",
+    "text": "Tách nhiệm vụ (segregation of duties) là nguyên tắc kiểm soát nội bộ cơ bản: người tạo không tự duyệt. Trong kinh doanh bất động sản, các cặp cần tách thường gặp:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Người lập phiếu thu và người xác nhận tiền đã về; người xác nhận không nên là người bán căn đó.",
+     "Người soạn hợp đồng và người duyệt hợp đồng.",
+     "Người đề xuất chiết khấu và người duyệt chiết khấu vượt hạn mức.",
+     "Người đề nghị thay đổi vai trò và người duyệt gán vai trò trọng yếu."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Các quyền trọng yếu – như sửa quy tắc nghiệp vụ, gán vai trò có quyền duyệt tiền – nên yêu cầu xác thực lại (step-up) và đi qua quy trình duyệt."
+   },
+   {
+    "type": "h2",
+    "text": "Rà soát quyền định kỳ"
+   },
+   {
+    "type": "p",
+    "text": "Phân quyền không phải việc làm một lần. Nên có lịch rà soát:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Hằng tháng: tài khoản của người đã nghỉ việc, đã chuyển phòng ban.",
+     "Hằng quý: danh sách người có quyền trọng yếu theo từng pháp nhân.",
+     "Sau mỗi đợt mở bán: tài khoản đại lý, giỏ hàng và quyền tạm thời."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Một nguyên tắc đơn giản: thu hồi quyền phải có hiệu lực ngay, không đợi người dùng đăng xuất."
+   },
+   {
+    "type": "h2",
+    "text": "Quy trình cấp quyền cho một nhân viên mới"
+   },
+   {
+    "type": "p",
+    "text": "Để phân quyền không bị “trôi” theo thời gian, doanh nghiệp nên chuẩn hóa quy trình cấp quyền thay vì xử lý từng yêu cầu qua tin nhắn:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Trưởng bộ phận gửi yêu cầu nêu rõ vị trí, phòng ban, pháp nhân và dự án mà nhân viên phụ trách.",
+     "Quản trị hệ thống tạo tài khoản và gán vai trò có sẵn tương ứng với vị trí, kèm phạm vi.",
+     "Nếu vị trí cần quyền trọng yếu, yêu cầu gán vai trò được chuyển sang người duyệt có thẩm quyền.",
+     "Nhân viên đăng nhập lần đầu, bật xác thực hai bước nếu vai trò bắt buộc.",
+     "Sau ba mươi ngày, trưởng bộ phận xác nhận quyền vẫn phù hợp với công việc thực tế."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Quy trình ngược lại – khi nhân viên nghỉ việc hoặc chuyển công tác – quan trọng không kém: khóa tài khoản trong ngày, chuyển giao lead và việc đang xử lý cho người khác, giữ nguyên nhật ký để tra cứu sau này."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ phân quyền như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Phân quyền theo vai trò kết hợp loại người dùng (nội bộ, khách hàng, đại lý), pháp nhân ngữ cảnh và phạm vi dự án; dữ liệu được cách ly ở tầng cơ sở dữ liệu bằng row-level security.",
+     "Tách nhiệm vụ được kiểm tra trong hệ thống: phiếu thu cần người thứ hai xác nhận, bút toán cần người thứ hai ghi sổ, người tạo không tự duyệt quy trình.",
+     "Gán vai trò trọng yếu chạy qua quy trình phê duyệt; không thể thêm quyền trọng yếu vào vai trò đang được gán để bỏ qua duyệt hai người.",
+     "Quyền và pháp nhân được đọc lại ở mỗi yêu cầu nên thu hồi có hiệu lực ngay; mọi thay đổi được ghi nhật ký kiểm toán.",
+     "Xác thực hai bước có thể bắt buộc theo vai trò."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Nên có bao nhiêu vai trò trong hệ thống?",
+    "a": "Đủ để mỗi vai trò tương ứng một công việc rõ ràng. Doanh nghiệp vừa thường có 10–25 vai trò; nhiều hơn thường là dấu hiệu cấp quyền lẻ cho từng người."
+   },
+   {
+    "q": "Đại lý có nên dùng chung hệ thống với nội bộ không?",
+    "a": "Có thể, nếu đại lý dùng cổng riêng với phạm vi rất hẹp: chỉ giỏ hàng được phân và giao dịch của chính họ."
+   },
+   {
+    "q": "Quản trị viên hệ thống có được xem mọi dữ liệu không?",
+    "a": "Không nên. Quản trị viên cấu hình hệ thống nhưng không nhất thiết có quyền nghiệp vụ; các thao tác của họ cũng phải được ghi nhật ký."
+   }
+  ]
+ },
+ "en": {
+  "slug": "role-based-access-real-estate",
+  "title": "Role-based access control in real estate companies",
+  "description": "Access control for real estate companies: roles, scope by legal entity and project, segregation of duties, critical permissions and access reviews.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "In a real estate company sensitive data is everywhere: internal price lists before release, customer personal data, commission terms per agency, receivables per contract, project legal files. When everyone works in one system, “who may see what, and who may do what” becomes the foundation of internal control."
+   },
+   {
+    "type": "p",
+    "text": "Poor access design rarely causes an immediate incident. It accumulates: someone who changed department keeps old permissions, an agency account sees another agency’s allocation, the same person records and confirms a receipt. Only when a dispute or loss occurs does the company discover that nobody knows exactly who had which rights."
+   },
+   {
+    "type": "h2",
+    "text": "Three questions every access design must answer"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Which actions may this person perform? View inventory, create holds, record receipts, approve discounts. These functional permissions are usually grouped into roles.",
+     "On which data scope? Which legal entity, project and channel. A sales manager for project A should not approve deals in project B.",
+     "Which actions need a second person? Anything touching money, contracts and permissions should separate the doer from the confirmer."
+    ]
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "access-model",
+     "kind": "matrix",
+     "title": "Example role and permission matrix for real estate sales",
+     "caption": "Illustrative example: each role has just enough rights for the job; money and contract actions separate the doer from the confirmer.",
+     "alt": "Example permission table for five roles – salesperson, sales manager, receivables accountant, legal and agency – against viewing inventory, creating holds, confirming receipts and approving discounts.",
+     "corner": "Role",
+     "columns": [
+      "View inventory",
+      "Create hold",
+      "Confirm receipt",
+      "Approve discount"
+     ],
+     "rows": [
+      {
+       "label": "Salesperson",
+       "cells": [
+        "✓",
+        "✓",
+        "—",
+        "—"
+       ]
+      },
+      {
+       "label": "Sales manager",
+       "cells": [
+        "✓",
+        "✓",
+        "—",
+        "Within limit"
+       ]
+      },
+      {
+       "label": "Receivables accountant",
+       "cells": [
+        "✓",
+        "—",
+        "✓",
+        "—"
+       ]
+      },
+      {
+       "label": "Legal",
+       "cells": [
+        "✓",
+        "—",
+        "—",
+        "—"
+       ]
+      },
+      {
+       "label": "Agency",
+       "cells": [
+        "Own allocation",
+        "✓",
+        "—",
+        "—"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Roles: group permissions by job, not by person"
+   },
+   {
+    "type": "p",
+    "text": "A common mistake is granting permissions directly to individuals on request. After a while every account is a unique set nobody can control. A sustainable approach:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Define roles by job: salesperson, team lead, receivables accountant, general accountant, legal, customer service, system administrator.",
+     "Assign people to roles together with a scope.",
+     "When special rights are needed, create a named role with a clear purpose instead of one-off grants.",
+     "Name roles so approvers understand them – no technical codes."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Scope: legal entity, project and channel"
+   },
+   {
+    "type": "p",
+    "text": "Many real estate groups operate through several legal entities – often one project company per project. One entity’s data must never leak into another’s, even when the same person works for both. Enforce scope at the data layer so every screen, report and AI tool follows it, rather than merely hiding buttons."
+   },
+   {
+    "type": "p",
+    "text": "For agencies the scope is narrower still: only their allocation, only the transactions they created, never cost prices or other agencies’ terms."
+   },
+   {
+    "type": "h2",
+    "text": "Segregation of duties and critical permissions"
+   },
+   {
+    "type": "p",
+    "text": "Segregation of duties – the creator does not approve – is a basic internal-control principle. Typical pairs in real estate sales:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The person who records a receipt and the person who confirms the money arrived; the confirmer should not be the seller of that unit.",
+     "The person who drafts a contract and the person who approves it.",
+     "The person who proposes a discount and the person who approves discounts above the limit.",
+     "The person who requests a role change and the person who approves critical role assignments."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Critical permissions – editing business rules, assigning roles that approve money – should require re-authentication (step-up) and go through approval."
+   },
+   {
+    "type": "h2",
+    "text": "Periodic access reviews"
+   },
+   {
+    "type": "p",
+    "text": "Access control is not a one-off task:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Monthly: accounts of leavers and people who changed department.",
+     "Quarterly: holders of critical permissions per legal entity.",
+     "After each launch: agency accounts, allocations and temporary rights."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "One simple rule: revoking access must take effect immediately, not at the next login."
+   },
+   {
+    "type": "h2",
+    "text": "Onboarding a new employee"
+   },
+   {
+    "type": "p",
+    "text": "Standardise access requests instead of handling them by chat: the department head states position, department, legal entity and projects; the administrator assigns the matching existing role with its scope; critical roles go to an authorised approver; the employee enables two-factor authentication where the role requires it; after thirty days the head confirms the access still fits. The reverse – leavers and transfers – matters as much: lock the account the same day, hand over leads and open work, and keep the logs."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports access control"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Role-based permissions combined with user type (internal, customer, agency), a legal-entity context and project scope; data is isolated in the database with row-level security.",
+     "Segregation of duties is enforced: receipts need a second person’s confirmation, journal entries a second person to post, and creators cannot approve their own workflow.",
+     "Critical role assignments run through an approval workflow; critical permissions cannot be added to a role that is already assigned to bypass two-person approval.",
+     "Permissions and legal entity are re-read on every request, so revocation is immediate; every change is written to the audit log.",
+     "Two-factor authentication can be made mandatory per role."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many roles should a system have?",
+    "a": "Enough that each role matches a clear job. Mid-sized companies typically have 10–25; many more usually signals one-off grants to individuals."
+   },
+   {
+    "q": "Should agencies use the same system as internal staff?",
+    "a": "They can, through a separate portal with a very narrow scope: only their allocation and their own transactions."
+   },
+   {
+    "q": "May system administrators see all data?",
+    "a": "They should not. Administrators configure the system but do not need business permissions, and their actions must be logged too."
+   }
+  ]
+ }
+}

@@ -1,10 +1,9 @@
+import { BadgeDollarSign, BookOpenCheck, Building2, Calculator, Crown, FileSignature, Headset, KeyRound, Landmark, LayoutGrid, Scale, ShoppingCart, TrendingUp, UsersRound, type LucideIcon } from 'lucide-react';
 import type { AgentIcon } from '../content/vi/agents';
-import { BrandGlyph } from './brandGlyphs';
 
-/** One brand glyph per AI agent (menu, agent pages). Lives outside pages/Agents.tsx so the header does not pull that page in. */
-type GlyphIcon = (p: { className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }) => JSX.Element;
-const glyph = (n: AgentIcon): GlyphIcon => function AgentGlyph({ className }) { return <BrandGlyph name={n} className={className} />; };
-export const agentIcons: Record<AgentIcon, GlyphIcon> = {
-  intel: glyph('intel'), profit: glyph('profit'), field: glyph('field'), bim: glyph('bim'), benchmark: glyph('benchmark'), carbon: glyph('carbon'), tender: glyph('tender'),
-  contract: glyph('contract'), material: glyph('material'), budget: glyph('budget'), purchase: glyph('purchase'), supplier: glyph('supplier'), cash: glyph('cash'),
+/** One icon per AI agent (menu, AI pages). Lives outside pages/Agents.tsx so the header does not pull that page in. */
+export const agentIcons: Record<AgentIcon, LucideIcon> = {
+  executive: Crown, investment: Landmark, legal: Scale, project: Building2, property: LayoutGrid, crm: UsersRound,
+  sales: TrendingUp, contract: FileSignature, collection: BadgeDollarSign, cfo: Calculator, accounting: BookOpenCheck, service: Headset,
+  procurement: ShoppingCart, handover: KeyRound,
 };

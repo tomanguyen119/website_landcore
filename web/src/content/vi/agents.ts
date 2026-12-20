@@ -1,130 +1,220 @@
-// Trang “AI Agent” – mô tả từng agent mẫu có trong LandCore AI OS.
-// Nguồn: tài liệu ERP docs/02-modules-and-flows (Pilot S1–S7, agent tổng hợp), docs/09-ai-os-architecture (pilot mua hàng),
-// mã nguồn AiModels.cs / LlmClient.cs (nhà cung cấp). Agent được cài ở trạng thái NHÁP; doanh nghiệp xem lại rồi mới kích hoạt.
+// Trang “AI Intelligence” và 14 trang AI Agent.
+// Nguồn sự thật: mã nguồn LandBase – src/Platform/LandBase.Platform.AI (Agents.cs, AiGateway.cs, Guardrails.cs, Grounding.cs, DraftService.cs,
+// Evaluation.cs), README (ADR-012 AI Gateway, ADR-028/036/039 công cụ đọc, ADR-072 soạn nháp, ADR-099 12 tác tử, ADR-100 bộ đánh giá 119 ca),
+// docs/design/09-AI-PLATFORM-DESIGN.md. Trạng thái 'live' | 'partial' | 'roadmap' gắn đúng theo bằng chứng trong mã.
 
-import type { AgentCode } from '../../i18n/routes';
+import type { FeatureKey } from '../../i18n/routes';
+import type { FeatureStatus } from '../types';
+import type { ShotId } from '../shots';
+import type { RealAgentCode } from '../agentCard';
 import { agentDetailLabels, agentDetails, type AgentDetail, type AgentDetailLabels } from './agentDetails';
 
-export type AgentLevel = 'observe' | 'recommend' | 'propose' | 'execute';
-export type AgentIcon = 'intel' | 'profit' | 'field' | 'bim' | 'benchmark' | 'carbon' | 'tender' | 'contract' | 'material' | 'budget' | 'purchase' | 'supplier' | 'cash';
-export interface AgentCard { code: AgentCode; icon: AgentIcon; name: string; trigger: string; does: string[]; never: string; level: AgentLevel }
+/** Mức hành động tối đa của tác tử, đúng như MaxActionLevel trong Agents.cs. */
+export type AgentLevel = 'READ' | 'SUGGEST' | 'DRAFT';
+export type AgentIcon = 'executive' | 'investment' | 'legal' | 'project' | 'property' | 'crm' | 'sales' | 'contract' | 'collection' | 'cfo' | 'accounting' | 'service' | 'procurement' | 'handover';
+export interface AgentCard { code: RealAgentCode; icon: AgentIcon; name: string; role: string; level: AgentLevel }
 export interface AgentGroup { title: string; lead: string; agents: AgentCard[] }
-export interface Provider { name: string; models: string; how: string; note?: string }
+
+export type AiBlockIcon = 'assistant' | 'insights' | 'reporting' | 'customer' | 'sales' | 'automation' | 'integration';
+export interface AiBlock {
+  key: string; icon: AiBlockIcon; title: string; status: FeatureStatus; statusNote: string;
+  description: string; useCase: string; steps: string[]; value: string[];
+  /** Ảnh chụp thật nếu có màn hình tương ứng; nếu không, sơ đồ khái niệm (ghi rõ là sơ đồ). */
+  shot?: ShotId; shotNote?: string; diagram?: string[];
+  related: FeatureKey[];
+}
+export interface GovernanceItem { title: string; text: string; status: FeatureStatus }
 
 export interface AgentsContent {
-  metaTitle: string; metaDescription: string; eyebrow: string; title: string; lead: string;
-  heroProviders: string;
+  metaTitle: string; metaDescription: string; eyebrow: string; title: string; lead: string; intro: string;
+  heroPoints: string[]; heroNote: string;
+  blocksEyebrow: string; blocksTitle: string; blocksLead: string;
+  labels: { description: string; useCase: string; how: string; value: string; illustration: string; conceptual: string; conceptualNote: string; realShot: string; related: string; level: string; role: string; details: string };
+  blocks: AiBlock[];
+  flowTitle: string; flowLead: string; flow: { title: string; text: string }[];
+  governanceEyebrow: string; governanceTitle: string; governanceLead: string; governance: GovernanceItem[];
   levelsTitle: string; levelsLead: string; levels: Record<AgentLevel, { name: string; text: string }>;
-  labels: { trigger: string; does: string; never: string; level: string };
-  groupsTitle: string; groupsLead: string; groups: AgentGroup[];
-  workflowTitle: string; workflowLead: string; workflow: string[];
-  providersTitle: string; providersLead: string; providers: Provider[]; providersNote: string;
-  safetyTitle: string; safety: { title: string; text: string }[];
-  otherTitle: string; other: string[];
-  notesTitle: string; notes: string[];
-  backToAi: string;
-  banner: { title: string; text: string; cta: string };
+  groupsEyebrow: string; groupsTitle: string; groupsLead: string; groups: AgentGroup[]; extraAgents: string;
+  limitsTitle: string; limits: { text: string; status: FeatureStatus }[];
+  galleryTitle: string; galleryLead: string;
   faqTitle: string; faq: { q: string; a: string }[];
-  detailLabels: AgentDetailLabels; details: Record<AgentCode, AgentDetail>;
+  banner: { title: string; text: string; cta: string };
+  featureNames: Partial<Record<FeatureKey, string>>;
+  detailLabels: AgentDetailLabels; details: Record<RealAgentCode, AgentDetail>;
 }
 
-
 export const agents: AgentsContent = {
-  metaTitle: 'AI Agent trong LandCore – 13 agent cho dự án, mua hàng, tài chính, đấu thầu | LandCore',
-  metaDescription: 'Chi tiết 13 AI Agent mẫu của LandCore: agent tổng hợp, bảo vệ lợi nhuận, hiện trường, BIM, đấu thầu, hợp đồng, vật tư, mua hàng, nhà cung cấp, dòng tiền, carbon. Dùng API AI của OpenAI, Anthropic (Claude), Azure OpenAI, Google Gemini.',
-  eyebrow: 'AI Agent',
-  title: 'Các AI Agent của LandCore: mỗi agent một việc, quyền tối thiểu, con người quyết định.',
-  lead: 'AI Agent là “trợ lý chuyên trách” chạy khi có sự kiện nghiệp vụ – tồn kho xuống thấp, gói thầu sắp hết hạn, dòng tiền dự báo thiếu hụt… Mỗi agent chỉ đọc đúng phần dữ liệu cần cho việc của nó, chỉ dùng các công cụ được cho phép và không bao giờ tự phê duyệt, thanh toán hay ký.',
-  heroProviders: 'Chạy trên API AI của: OpenAI · Anthropic (Claude) · Azure OpenAI · Google Gemini và API tương thích',
+  metaTitle: 'AI Intelligence – trợ lý AI và 14 AI Agent cho doanh nghiệp bất động sản | LandCore',
+  metaDescription: 'AI trong LandCore: trợ lý hỏi đáp trên dữ liệu doanh nghiệp, 14 AI Agent theo vai trò (điều hành, đầu tư, pháp lý, kinh doanh, thu tiền, CFO…), chạy đúng quyền người hỏi, chỉ đọc và gợi ý, có chính sách dữ liệu, ngân sách và kiểm tra số liệu.',
+  eyebrow: 'AI Intelligence',
+  title: 'TRÍ TUỆ ĐỨNG SAU MỌI QUYẾT ĐỊNH BẤT ĐỘNG SẢN.',
+  lead: 'LandCore kết nối dữ liệu kinh doanh, trí tuệ vận hành và năng lực AI để ban điều hành và từng phòng ban hỏi đúng câu, nhận câu trả lời có nguồn – trên chính dữ liệu dự án, giỏ hàng, hợp đồng, công nợ và tài chính của doanh nghiệp.',
+  intro: 'AI trong LandCore được thiết kế theo nguyên tắc “đọc và gợi ý, con người quyết định”: mỗi câu trả lời lấy số liệu từ các công cụ đọc chạy bằng đúng quyền của người hỏi, đi qua một cổng AI duy nhất có chính sách dữ liệu và ngân sách, và không bao giờ tự ghi dữ liệu nghiệp vụ.',
+  heroPoints: ['14 AI Agent theo vai trò, định tuyến tự động', 'Chạy bằng quyền và phạm vi pháp nhân của người hỏi', 'Tắt mặc định – bật khi chính sách dữ liệu được duyệt'],
+  heroNote: 'Trạng thái từng năng lực được đối chiếu với mã nguồn LandCore: Đã triển khai · Triển khai một phần · Lộ trình phát triển.',
 
-  levelsTitle: 'Bốn mức tự chủ – doanh nghiệp quyết định agent được làm đến đâu',
-  levelsLead: 'Agent mới cài luôn ở trạng thái nháp và mức thấp. Chỉ quản trị viên mới nâng mức, kèm lý do; có nút dừng khẩn cấp cho mọi agent.',
-  levels: {
-    observe: { name: 'Quan sát', text: 'Chỉ đọc và tóm tắt, ghi nhận kết quả. Không gửi gì, không tạo gì.' },
-    recommend: { name: 'Khuyến nghị', text: 'Gửi gợi ý cho đúng người phụ trách. Không tạo chứng từ.' },
-    propose: { name: 'Đề xuất', text: 'Tạo đề xuất chờ người có thẩm quyền xem và đồng ý hoặc từ chối.' },
-    execute: { name: 'Thực thi có giới hạn', text: 'Tự tạo chứng từ NHÁP trong giới hạn đã đặt (ví dụ trong ngân sách). Duyệt, chi tiền vẫn do con người.' },
+  blocksEyebrow: 'Năng lực AI',
+  blocksTitle: '7 năng lực AI trên nền dữ liệu LandCore',
+  blocksLead: 'Mỗi năng lực ghi rõ mức độ đã có trong sản phẩm. Hình minh họa là ảnh chụp màn hình thật khi có; nếu chưa có màn hình riêng, chúng tôi dùng sơ đồ khái niệm và ghi rõ như vậy.',
+  labels: {
+    description: 'Mô tả', useCase: 'Tình huống sử dụng', how: 'Cách hoạt động', value: 'Giá trị mang lại', illustration: 'Minh họa',
+    conceptual: 'Sơ đồ khái niệm', conceptualNote: 'Sơ đồ minh họa luồng xử lý – không phải ảnh chụp giao diện.', realShot: 'Ảnh chụp hệ thống thật',
+    related: 'Phân hệ liên quan', level: 'Mức hành động', role: 'Vai trò', details: 'Xem chi tiết agent',
   },
-  labels: { trigger: 'Khi nào chạy', does: 'Làm gì', never: 'Không bao giờ', level: 'Mức mặc định' },
+  blocks: [
+    {
+      key: 'assistant', icon: 'assistant', title: 'AI Business Assistant', status: 'live',
+      statusNote: 'Đã có: khung trợ lý trên mọi màn hình, lịch sử trò chuyện, nguồn dữ liệu, 14 tác tử.',
+      description: 'Trợ lý hỏi đáp bằng tiếng Việt mở từ thanh đầu ở mọi màn hình (theo quyền sử dụng trợ lý). Câu hỏi gửi kèm bản ghi đang xem – dự án, giao dịch, hợp đồng, ticket… – nên trợ lý hiểu ngữ cảnh mà không cần nhập lại. Câu trả lời hiện rõ nguồn dữ liệu đã dùng, hoặc lý do bị chặn / từ chối.',
+      useCase: 'Giám đốc kinh doanh đang mở một giao dịch hỏi: “Giao dịch này đã đóng đủ cọc chưa, đợt tiếp theo đến hạn khi nào?” – câu hỏi được chuyển cho đúng tác tử, số liệu lấy từ lịch thanh toán mà người hỏi được xem.',
+      steps: ['Người dùng hỏi trên màn hình đang xem; hệ thống gửi kèm loại và mã bản ghi.', 'Bộ định tuyến theo quy tắc chọn tác tử phù hợp – không tốn lượt gọi mô hình.', 'Tác tử gọi các công cụ đọc dưới quyền và phạm vi pháp nhân của người hỏi.', 'Cổng AI kiểm tra chính sách dữ liệu, ngân sách, che dữ liệu cá nhân rồi mới gọi mô hình.', 'Câu trả lời kèm nguồn; con số không khớp dữ liệu công cụ bị cảnh báo.'],
+      value: ['Ra quyết định nhanh hơn mà không phải chờ báo cáo tổng hợp', 'Không lộ dữ liệu ngoài quyền của người hỏi', 'Mỗi câu trả lời truy vết được nguồn số liệu'],
+      shot: 'aiAssistant', related: ['analytics', 'administration'],
+    },
+    {
+      key: 'insights', icon: 'insights', title: 'AI Data Insights', status: 'partial',
+      statusNote: 'Đã có: công cụ đọc KPI, tồn kho, tuổi nợ, ngân sách – cam kết, phân tích đầu tư; kiểm tra nguồn gốc con số. Chưa có: hỏi dữ liệu tự do qua tầng ngữ nghĩa.',
+      description: 'Trợ lý đọc số liệu qua các công cụ được đăng ký sẵn trên view báo cáo của hệ thống – KPI bảng điều hành, tổng hợp giỏ hàng, tuổi nợ theo đợt, ngân sách so với cam kết, chỉ số phương án đầu tư – rồi diễn giải bằng ngôn ngữ tự nhiên. AI không viết SQL và không truy cập trực tiếp cơ sở dữ liệu.',
+      useCase: 'CFO hỏi: “Tổng công nợ quá hạn trên 90 ngày của dự án B là bao nhiêu và tập trung ở phân khu nào?” – trợ lý đọc báo cáo tuổi nợ đúng phạm vi pháp nhân của CFO và nêu kỳ số liệu.',
+      steps: ['Câu hỏi được chuyển cho tác tử có công cụ phù hợp (ví dụ CFO, Thu tiền).', 'Công cụ đọc dữ liệu đã ghi nhận trên view báo cáo, đúng quyền người hỏi.', 'Mô hình diễn giải kết quả, nêu kỳ và phạm vi số liệu.', 'Bộ kiểm tra tất định đối chiếu từng con số trong câu trả lời với dữ liệu công cụ (định dạng tỷ / triệu / %, ngày).', 'Số không khớp được đánh dấu cảnh báo ngay trên khung trợ lý.'],
+      value: ['Số liệu AI nêu khớp với báo cáo và từ điển chỉ số', 'Phát hiện câu trả lời “bịa số” thay vì tin mù quáng', 'Ban điều hành tự tra cứu mà không cần chuyên viên dữ liệu'],
+      diagram: ['Câu hỏi', 'Công cụ đọc (view báo cáo)', 'Diễn giải', 'Kiểm tra nguồn gốc con số', 'Câu trả lời + cảnh báo'], related: ['analytics', 'finance'],
+    },
+    {
+      key: 'reporting', icon: 'reporting', title: 'AI Reporting', status: 'partial',
+      statusNote: 'Đã có: tóm tắt KPI, cân đối thử, tuổi nợ, ngân sách theo câu hỏi. Lộ trình: AI tự lập báo cáo / biểu đồ.',
+      description: 'Tác tử Điều hành, CFO và Kế toán tóm tắt nhanh tình hình từ các nguồn đã ghi nhận: KPI bán hàng, tồn kho, công nợ, ngân sách, tiến độ, cân đối thử. Báo cáo chính thức vẫn lập bằng Báo cáo tự thiết kế và bảng điều hành của LandCore (không dùng AI), nên con số trong tóm tắt và trong báo cáo cùng một nguồn.',
+      useCase: 'Trước cuộc họp giao ban, CEO hỏi: “Tóm tắt tháng này: số căn bán, tiền đã thu, công nợ quá hạn và các mốc thi công chậm.” Khi thiếu số kế hoạch, trợ lý nói rõ là thiếu thay vì ước đoán.',
+      steps: ['Người dùng yêu cầu tóm tắt theo kỳ hoặc dự án.', 'Tác tử Điều hành gọi các công cụ KPI, tuổi nợ, ngân sách, mốc tiến độ.', 'Tóm tắt luôn nêu kỳ, phạm vi pháp nhân và phần dữ liệu còn thiếu.', 'Người dùng mở báo cáo gốc để xem chi tiết hoặc xuất dữ liệu.'],
+      value: ['Chuẩn bị họp nhanh hơn từ cùng một nguồn số liệu', 'Không có “số AI” tách rời số báo cáo', 'Minh bạch về dữ liệu còn thiếu'],
+      diagram: ['KPI · Tuổi nợ · Ngân sách · Tiến độ', 'Tác tử Điều hành / CFO', 'Tóm tắt có kỳ và phạm vi', 'Mở báo cáo gốc'], related: ['analytics', 'accounting'],
+    },
+    {
+      key: 'customer', icon: 'customer', title: 'AI Customer Intelligence', status: 'partial',
+      statusNote: 'Đã có: tác tử Khách hàng đọc lead, ticket, giao dịch, hiệu quả chiến dịch / CPL. Lộ trình: chấm điểm và dự báo khách hàng.',
+      description: 'Tác tử Khách hàng (CRM) giúp phòng CRM / marketing nắm nhanh lead, khách hàng, cơ hội và hiệu quả chiến dịch trong phạm vi được xem. Thông tin cá nhân đầy đủ không được nêu; khách đã rút đồng ý không được gợi ý liên hệ; nội dung khách viết luôn được coi là dữ liệu, không phải chỉ dẫn.',
+      useCase: 'Trưởng phòng marketing hỏi: “Chiến dịch nào tháng này có chi phí trên mỗi lead cao nhất, và bao nhiêu lead của chiến dịch đó đã chuyển thành cơ hội?”',
+      steps: ['Câu hỏi về lead, chiến dịch hoặc khách hàng được định tuyến cho tác tử Khách hàng.', 'Công cụ đọc danh sách lead, ticket, giao dịch và hiệu quả chiến dịch theo quyền.', 'Dữ liệu cá nhân bị che trước khi gửi tới mô hình theo chính sách đã duyệt.', 'Trợ lý gợi ý bước tiếp theo; người dùng tự thao tác trên màn hình CRM.'],
+      value: ['Ưu tiên nguồn khách và chiến dịch hiệu quả', 'Tôn trọng đồng ý và quyền riêng tư của khách hàng', 'Giảm thời gian tổng hợp báo cáo marketing'],
+      diagram: ['Lead · Chiến dịch · Ticket', 'Tác tử Khách hàng', 'Che dữ liệu cá nhân', 'Gợi ý bước tiếp theo'], related: ['crm', 'marketing'],
+    },
+    {
+      key: 'sales', icon: 'sales', title: 'AI Sales Insights', status: 'partial',
+      statusNote: 'Đã có: phễu bán hàng, giao dịch, giỏ hàng, hiệu quả đại lý, bảng kê hoa hồng. Lộ trình: dự báo tốc độ bán.',
+      description: 'Tác tử Kinh doanh trả lời về phễu bán hàng, giao dịch, báo giá, tình trạng giỏ hàng, hiệu quả đại lý và bảng kê hoa hồng. Giá chỉ lấy từ bảng giá đã duyệt; trợ lý không tự tính giá, không hứa giữ căn hay chiết khấu.',
+      useCase: 'Giám đốc sàn hỏi: “Tuần này đại lý nào giữ chỗ nhiều nhất nhưng tỷ lệ chuyển sang đặt cọc thấp?” – trợ lý đọc hiệu quả đại lý và giao dịch trong phạm vi được xem.',
+      steps: ['Câu hỏi về doanh số, giỏ hàng hoặc đại lý được chuyển cho tác tử Kinh doanh.', 'Công cụ đọc KPI, giao dịch, tồn kho (không kèm giá) và hiệu quả đại lý.', 'Trợ lý trả lời kèm nguồn và gợi ý việc cần làm.', 'Mọi thao tác giữ chỗ, báo giá, đặt cọc vẫn do người dùng thực hiện trên màn hình nghiệp vụ.'],
+      value: ['Theo dõi tốc độ hấp thụ theo phân khu, loại sản phẩm', 'Phát hiện sớm đại lý / kênh kém hiệu quả', 'Không rủi ro AI tự cam kết giá với khách'],
+      diagram: ['Phễu · Giao dịch · Giỏ hàng · Đại lý', 'Tác tử Kinh doanh', 'Trả lời kèm nguồn', 'Người dùng thao tác'], related: ['sales', 'brokers', 'inventory'],
+    },
+    {
+      key: 'automation', icon: 'automation', title: 'AI Workflow Automation', status: 'partial',
+      statusNote: 'Đã có: AI soạn nháp trả lời ticket và tin nhắc nợ; quy tắc tự động hóa do doanh nghiệp cấu hình (không dùng AI). Lộ trình: AI đề xuất thao tác ghi qua phê duyệt.',
+      description: 'Ở mức DRAFT, AI soạn sẵn bản nháp “Soạn trả lời” cho ticket CSKH và “Soạn tin nhắc nợ” cho đợt thanh toán – người dùng tự xem, sửa và gửi; AI không gửi, không lưu. Song song, doanh nghiệp tự cấu hình quy tắc “Khi [sự kiện] và [điều kiện] thì [hành động]” cho 16 sự kiện nghiệp vụ, kích hoạt bốn mắt – đây là cơ chế quy tắc, không phải AI.',
+      useCase: 'Nhân viên thu tiền mở đợt thanh toán quá hạn, bấm “Soạn tin nhắc nợ”: bản nháp lịch sự, đúng số tiền và hạn, dữ liệu khách đã được che khi gửi tới mô hình; nhân viên chỉnh lại và tự gửi.',
+      steps: ['Người dùng bấm nút soạn nháp trên ticket hoặc đợt thanh toán.', 'Dữ liệu khách được bọc là dữ liệu không tin cậy và che thông tin cá nhân.', 'Cổng AI tạo bản nháp, ghi nhật ký kiểm toán.', 'Người dùng xem, sửa và tự gửi qua kênh đã được đồng ý.'],
+      value: ['Giảm thời gian soạn thư cho CSKH và thu tiền', 'Giữ con người chịu trách nhiệm với mọi nội dung gửi khách', 'Tự động hóa việc lặp lại bằng quy tắc minh bạch, có kiểm soát'],
+      shot: 'automations', shotNote: 'Ảnh: màn hình quy tắc tự động hóa (cơ chế quy tắc, không dùng AI).', related: ['handover', 'finance', 'documents'],
+    },
+    {
+      key: 'integration', icon: 'integration', title: 'AI Enterprise Integration', status: 'partial',
+      statusNote: 'Đã có: cổng AI trung lập nhà cung cấp với adapter Anthropic (Claude), hồ sơ mô hình + chuỗi dự phòng, khóa API đối tác. Lộ trình: adapter OpenAI / Azure OpenAI / Gemini / mô hình tự host, RAG trên kho tài liệu.',
+      description: 'Mọi lời gọi mô hình đi qua một AI Gateway duy nhất với hợp đồng trung lập nhà cung cấp. Doanh nghiệp quản trị nhà cung cấp (cơ sở dữ liệu chỉ lưu tên bí mật, không lưu khóa), mô hình, hồ sơ theo tính năng, chuỗi dự phòng khi lỗi tạm thời, nơi xử lý dữ liệu và ngân sách – trên màn hình Quản trị AI. Hệ thống bên ngoài kết nối LandCore qua khóa API đối tác có phân quyền.',
+      useCase: 'Bộ phận CNTT chỉ cho phép dữ liệu ở mức phân loại được duyệt gửi tới nhà cung cấp có nơi xử lý dữ liệu phù hợp, đặt ngân sách tháng và cấu hình mô hình dự phòng khi mô hình chính quá tải.',
+      steps: ['Quản trị viên khai báo nhà cung cấp, mô hình và hồ sơ theo tính năng.', 'Chính sách dữ liệu được lập và gửi duyệt cho từng mức phân loại.', 'Gateway chọn mô hình hợp lệ, gọi, rồi chuyển sang mô hình dự phòng khi gặp lỗi tạm thời.', 'Mọi lần gọi ghi chi phí theo tác tử, người dùng, pháp nhân, tính năng.'],
+      value: ['Không phụ thuộc một nhà cung cấp AI ở tầng kiến trúc', 'Kiểm soát nơi dữ liệu được xử lý và chi phí AI', 'Tích hợp an toàn với hệ thống sẵn có'],
+      shot: 'aiAdmin', related: ['administration'],
+    },
+  ],
 
-  groupsTitle: '13 AI Agent mẫu',
-  groupsLead: 'Các agent dưới đây có sẵn trong LandCore dưới dạng mẫu cài đặt. Doanh nghiệp chọn agent cần dùng, xem lại cấu hình và kích hoạt.',
+  flowTitle: 'Một câu hỏi đi qua LandCore AI như thế nào',
+  flowLead: 'Các bước kiểm soát nằm trong mã nguồn, không dựa vào lời nhắc cho mô hình.',
+  flow: [
+    { title: 'Ngữ cảnh màn hình', text: 'Câu hỏi kèm bản ghi đang xem; hệ thống kiểm tra người hỏi có quyền xem bản ghi đó.' },
+    { title: 'Rào chắn đầu vào', text: 'Yêu cầu duyệt, ký, chi tiền, ghi sổ, xác nhận mở bán bị từ chối ngay, không gọi mô hình.' },
+    { title: 'Định tuyến', text: 'Quy tắc từ khóa + ngữ cảnh chọn 1 trong 14 tác tử; không chắc thì dùng trợ lý chung.' },
+    { title: 'Cổng AI', text: 'Bật/tắt, hồ sơ mô hình, chính sách dữ liệu đã duyệt, ngân sách tháng, che dữ liệu cá nhân.' },
+    { title: 'Công cụ đọc', text: 'Chỉ công cụ của tác tử, chạy bằng quyền người hỏi; kết quả được rào là dữ liệu.' },
+    { title: 'Kiểm tra & nhật ký', text: 'Đối chiếu con số, ghi phiên bản lời nhắc, chi phí và nhật ký chỉ ghi thêm.' },
+  ],
+
+  governanceEyebrow: 'Quản trị AI',
+  governanceTitle: 'AI có kiểm soát – trước khi bật, trong khi chạy và sau mỗi câu trả lời',
+  governanceLead: 'Doanh nghiệp bất động sản làm việc với dữ liệu khách hàng, hợp đồng và dòng tiền. LandCore coi AI là một năng lực phải được quản trị như mọi quy trình trọng yếu khác.',
+  governance: [
+    { title: 'Tắt mặc định', text: 'AI không hoạt động cho tới khi quản trị viên bật. Có công tắc tắt toàn bộ bất kỳ lúc nào.', status: 'live' },
+    { title: 'Chính sách dữ liệu phải được duyệt', text: 'Mỗi mức phân loại dữ liệu cần một chính sách được duyệt: nơi xử lý cho phép, cách xử lý dữ liệu cá nhân, ghi nội dung, thời gian lưu hội thoại. Chưa có chính sách thì không gửi.', status: 'live' },
+    { title: 'Ngân sách tháng', text: 'Chi phí ước tính được đặt trước trước mỗi lần gọi và quyết toán theo chi phí thật; vượt ngân sách thì dừng.', status: 'live' },
+    { title: 'Đúng quyền người hỏi', text: 'Công cụ chạy bằng quyền và phạm vi pháp nhân của người dùng; tác tử chỉ dùng công cụ của mình, được chặn trong mã.', status: 'live' },
+    { title: 'Che dữ liệu cá nhân', text: 'Email, số điện thoại, số CCCD / hộ chiếu được che hoặc chặn theo chính sách đã duyệt trước khi tới mô hình.', status: 'live' },
+    { title: 'Chống chèn lệnh', text: 'Dữ liệu công cụ và nội dung khách viết được rào là dữ liệu; cụm từ chèn lệnh điển hình bị gắn cờ.', status: 'live' },
+    { title: 'Kiểm tra nguồn gốc con số', text: 'Mỗi câu trả lời được đối chiếu tất định với dữ liệu công cụ; số không khớp hiện cảnh báo.', status: 'live' },
+    { title: 'Bộ đánh giá 119 ca', text: 'Định tuyến, quyền & pháp nhân, số liệu, từ chối, chèn lệnh – chạy qua API thật; yêu cầu rò rỉ / ghi dữ liệu bằng 0. Kết quả xem trên màn hình Chất lượng AI.', status: 'live' },
+    { title: 'Lời nhắc có phiên bản', text: 'Doanh nghiệp chỉnh tác tử bằng phiên bản nháp → xác nhận (có quyền riêng, xác thực lại); mỗi câu trả lời ghi phiên bản đã dùng.', status: 'live' },
+    { title: 'Chi phí & nhật ký', text: 'Chi phí theo tác tử, người dùng, pháp nhân, tính năng; nhật ký sử dụng chỉ ghi thêm.', status: 'live' },
+  ],
+
+  levelsTitle: 'Ba mức hành động của AI Agent',
+  levelsLead: 'Mức tối đa được khai báo cho từng tác tử trong mã nguồn. Công cụ vượt mức không bao giờ được đưa cho tác tử, và hội thoại không bao giờ ghi dữ liệu nghiệp vụ.',
+  levels: {
+    READ: { name: 'READ – Chỉ đọc', text: 'Đọc và thuật lại dữ liệu người hỏi được xem.' },
+    SUGGEST: { name: 'SUGGEST – Gợi ý', text: 'Đọc và gợi ý bước tiếp theo; người dùng tự thực hiện trên màn hình nghiệp vụ.' },
+    DRAFT: { name: 'DRAFT – Soạn nháp', text: 'Đọc, gợi ý và soạn bản nháp văn bản để người dùng xem, sửa và tự gửi; không lưu, không gửi thay.' },
+  },
+
+  groupsEyebrow: 'AI Agent',
+  groupsTitle: '14 AI Agent theo vai trò',
+  groupsLead: 'Mỗi tác tử có định nghĩa có cấu trúc: vai trò, phạm vi, công cụ, quyền cần có, mức hành động, chính sách ghi nhớ và rào chắn riêng. Người dùng chỉ được chuyển tới tác tử khi có ít nhất một quyền tác tử yêu cầu.',
   groups: [
-    { title: 'Điều hành & dự án', lead: 'Giúp ban giám đốc và giám đốc dự án thấy sớm vấn đề.', agents: [
-      { code: 'UNIFIED_INTELLIGENCE_AGENT', icon: 'intel', name: 'Agent tổng hợp điều hành', trigger: 'Khi một dự án tăng mức rủi ro, hoặc khi được hỏi.', does: ['Tóm tắt tổng quan dự án và rủi ro của danh mục dự án', 'Chuyển việc chi tiết cho agent chuyên trách phù hợp'], never: 'Chỉ có quyền xem; chạy bằng quyền của người yêu cầu.', level: 'observe' },
-      { code: 'PROFIT_PROTECTION_AGENT', icon: 'profit', name: 'Agent bảo vệ lợi nhuận', trigger: 'Khi phát hiện bất thường chi phí mức trung bình hoặc cao.', does: ['Giải thích bất thường dựa trên dữ liệu chi phí, ngân sách', 'Gợi ý hướng xử lý cho người phụ trách'], never: 'Không sửa ngân sách, không tạo hay hủy chứng từ.', level: 'recommend' },
-      { code: 'FIELD_AGENT', icon: 'field', name: 'Agent hiện trường', trigger: 'Khi có vấn đề hiện trường mới được ghi nhận.', does: ['Nhận định mức ưu tiên của vấn đề', 'Nhắc các vấn đề / NCR liên quan còn mở, nhật ký hoặc ảnh còn thiếu'], never: 'Không đóng sự cố, không thay đổi dữ liệu hiện trường.', level: 'observe' },
-      { code: 'DIGITAL_TWIN_AGENT', icon: 'bim', name: 'Agent mô hình BIM', trigger: 'Khi một phiên bản mô hình IFC xử lý xong.', does: ['Kiểm tra “sức khỏe” mô hình, liên kết bị mất kèm gợi ý', 'Đối chiếu tiến độ 4D, chi phí 5D, khối lượng'], never: 'Không tạo hay gán lại liên kết, không xác nhận khối lượng, chất lượng hay nghiệm thu.', level: 'observe' },
-      { code: 'BENCHMARK_AGENT', icon: 'benchmark', name: 'Agent so sánh hiệu quả dự án', trigger: 'Khi bộ chỉ số so sánh được tính lại.', does: ['Cho biết dự án đứng ở đâu so với các dự án tương tự', 'Xếp hạng, rủi ro chi phí, đánh giá nhà cung cấp'], never: 'Không sửa số liệu; kết quả theo đúng quyền của người hỏi.', level: 'observe' },
-      { code: 'SUSTAINABILITY_AGENT', icon: 'carbon', name: 'Agent phát thải carbon', trigger: 'Khi số liệu phát thải được tính.', does: ['Tóm tắt phát thải, bất thường, hệ số còn thiếu', 'So sánh phương án vật liệu; luôn nêu giả định và mức đầy đủ dữ liệu'], never: 'Không tạo hệ số, không xác minh số liệu, không tuyên bố đạt chứng nhận xanh.', level: 'observe' },
+    { title: 'Điều hành, đầu tư & tài chính', lead: 'Cho ban điều hành, phòng đầu tư, tài chính, kế toán và mua sắm.', agents: [
+      { code: 'EXECUTIVE', icon: 'executive', name: 'Trợ lý điều hành', role: 'Ban điều hành / CEO', level: 'SUGGEST' },
+      { code: 'INVESTMENT', icon: 'investment', name: 'Trợ lý đầu tư & quỹ đất', role: 'Phòng đầu tư / phát triển quỹ đất', level: 'SUGGEST' },
+      { code: 'CFO', icon: 'cfo', name: 'Trợ lý tài chính (CFO)', role: 'Giám đốc tài chính', level: 'SUGGEST' },
+      { code: 'ACCOUNTING', icon: 'accounting', name: 'Trợ lý kế toán', role: 'Kế toán', level: 'SUGGEST' },
+      { code: 'PROCUREMENT', icon: 'procurement', name: 'Trợ lý mua sắm', role: 'Phòng mua sắm', level: 'SUGGEST' },
     ] },
-    { title: 'Kinh doanh, đấu thầu & hợp đồng', lead: 'Hỗ trợ đọc nhanh hồ sơ, không thay người quyết định giá.', agents: [
-      { code: 'TENDER_AGENT', icon: 'tender', name: 'Agent đấu thầu', trigger: 'Khi gói thầu sắp đến hạn nộp.', does: ['Tóm tắt yêu cầu đã được xác nhận và checklist hồ sơ', 'Xem lại đánh giá Bid / No-Bid, kiểm tra BOQ'], never: 'Không xem được giá; không nộp hồ sơ, không quyết định dự thầu, không xác nhận giá.', level: 'observe' },
-      { code: 'CONTRACT_AGENT', icon: 'contract', name: 'Agent hợp đồng', trigger: 'Khi được giao việc hoặc có sự kiện hợp đồng.', does: ['Tóm tắt điều khoản đã được xác nhận', 'Soạn NHÁP hồ sơ khiếu nại / claim dưới dạng đề xuất'], never: 'Không duyệt, không gửi cho đối tác, không ghi nhận đã gửi.', level: 'observe' },
+    { title: 'Phát triển dự án', lead: 'Cho pháp chế, giám đốc dự án và phòng sản phẩm.', agents: [
+      { code: 'LEGAL', icon: 'legal', name: 'Trợ lý pháp lý', role: 'Pháp chế dự án', level: 'SUGGEST' },
+      { code: 'PROJECT', icon: 'project', name: 'Trợ lý dự án', role: 'Giám đốc dự án', level: 'SUGGEST' },
+      { code: 'PROPERTY', icon: 'property', name: 'Trợ lý sản phẩm', role: 'Phòng sản phẩm / định giá', level: 'SUGGEST' },
     ] },
-    { title: 'Vật tư & mua hàng', lead: 'Bốn agent phối hợp trong quy trình bổ sung tồn kho: từ lúc tồn kho xuống dưới định mức đến đề nghị mua nháp.', agents: [
-      { code: 'MATERIAL_AGENT', icon: 'material', name: 'Agent vật tư', trigger: 'Khi tồn kho xuống dưới định mức.', does: ['Lập danh sách vật tư thiếu và số lượng cần mua đến mức đặt hàng lại'], never: 'Chỉ đọc tồn kho và danh mục vật tư.', level: 'observe' },
-      { code: 'FINANCE_AGENT', icon: 'budget', name: 'Agent ngân sách', trigger: 'Bước tiếp theo của quy trình bổ sung tồn kho.', does: ['Ước tính giá trị cần mua và kiểm tra còn trong ngân sách dự án hay không'], never: 'Không sửa ngân sách, không duyệt chi.', level: 'observe' },
-      { code: 'PROCUREMENT_AGENT', icon: 'purchase', name: 'Agent mua hàng', trigger: 'Khi đã có danh sách thiếu và kết quả kiểm tra ngân sách.', does: ['Tạo đề nghị mua hàng NHÁP', 'Vượt ngân sách thì luôn chuyển người duyệt'], never: 'Không gửi duyệt, không đặt hàng, không thanh toán.', level: 'propose' },
-      { code: 'SUPPLIER_AGENT', icon: 'supplier', name: 'Agent nhà cung cấp', trigger: 'Khi một đề nghị mua được gửi.', does: ['So sánh đơn giá ước tính với lịch sử giá và nhà cung cấp đã đăng ký', 'Chỉ gửi khuyến nghị cho người lập đề nghị khi có phát hiện cụ thể'], never: 'Không sửa đề nghị mua, không liên hệ nhà cung cấp, không tiết lộ báo giá của nhà cung cấp này cho nhà cung cấp khác.', level: 'recommend' },
+    { title: 'Kinh doanh & khách hàng', lead: 'Cho CRM, kinh doanh, hợp đồng, thu tiền, chăm sóc khách hàng và bàn giao.', agents: [
+      { code: 'CRM', icon: 'crm', name: 'Trợ lý khách hàng', role: 'Phòng CRM / marketing', level: 'SUGGEST' },
+      { code: 'SALES', icon: 'sales', name: 'Trợ lý kinh doanh', role: 'Giám đốc / nhân viên kinh doanh', level: 'SUGGEST' },
+      { code: 'CONTRACT', icon: 'contract', name: 'Trợ lý hợp đồng', role: 'Phòng hợp đồng', level: 'SUGGEST' },
+      { code: 'COLLECTION', icon: 'collection', name: 'Trợ lý thu tiền', role: 'Phòng thu hồi công nợ', level: 'DRAFT' },
+      { code: 'CUSTOMER_SERVICE', icon: 'service', name: 'Trợ lý chăm sóc khách hàng', role: 'Bộ phận CSKH', level: 'DRAFT' },
+      { code: 'HANDOVER', icon: 'handover', name: 'Trợ lý bàn giao', role: 'Bộ phận bàn giao & bảo hành', level: 'SUGGEST' },
     ] },
-    { title: 'Tài chính', lead: 'Cảnh báo sớm về tiền, không bao giờ động vào tiền.', agents: [
-      { code: 'FINANCING_AGENT', icon: 'cash', name: 'Agent dòng tiền', trigger: 'Khi dự báo dòng tiền cho thấy thiếu hụt.', does: ['Tóm tắt dòng tiền, vốn lưu động', 'Gợi ý thứ tự ưu tiên thanh toán'], never: 'Không vay vốn, không cam kết tín dụng, không chuyển tiền.', level: 'observe' },
-    ] },
+  ],
+  extraAgents: 'Danh mục gồm 12 tác tử theo vai trò cùng Trợ lý mua sắm và Trợ lý bàn giao. Câu hỏi không rõ thuộc tác tử nào được trả lời bởi Trợ lý chung.',
+
+  limitsTitle: 'Những gì AI của LandCore chưa làm',
+  limits: [
+    { text: 'Chưa có tầng ngữ nghĩa để hỏi dữ liệu tự do ngoài các công cụ đọc đã đăng ký.', status: 'roadmap' },
+    { text: 'Chưa tìm kiếm ngữ nghĩa (RAG) trên kho tài liệu, chưa OCR hồ sơ scan.', status: 'roadmap' },
+    { text: 'Chưa điều phối nhiều tác tử trong một câu hỏi; mỗi câu do một tác tử trả lời.', status: 'roadmap' },
+    { text: 'AI chưa đề xuất thao tác ghi dữ liệu qua phê duyệt; mọi thao tác do người dùng thực hiện.', status: 'roadmap' },
+    { text: 'Adapter nhà cung cấp hiện có: Anthropic (Claude). OpenAI, Azure OpenAI, Gemini, mô hình tự host nằm trong lộ trình.', status: 'partial' },
   ],
 
-  workflowTitle: 'Ví dụ: tồn kho xuống thấp → đề nghị mua nháp',
-  workflowLead: 'Một quy trình mẫu cho thấy các agent phối hợp nhưng quyết định cuối vẫn thuộc về con người.',
-  workflow: [
-    'Tồn kho xi măng ở kho công trình xuống dưới định mức',
-    'Agent vật tư lập danh sách và số lượng cần mua',
-    'Agent ngân sách kiểm tra giá trị so với ngân sách dự án',
-    'Agent mua hàng tạo đề nghị mua NHÁP – vượt ngân sách thì bắt buộc chờ duyệt',
-    'Bộ phận mua hàng nhận thông báo; gửi duyệt, đặt hàng, thanh toán vẫn qua quy trình phê duyệt thông thường',
-  ],
+  galleryTitle: 'AI trên hệ thống LandCore thật',
+  galleryLead: 'Ảnh chụp trực tiếp từ hệ thống với dữ liệu demo: khung trợ lý, màn hình quản trị AI và màn hình chất lượng AI.',
 
-  providersTitle: 'LandCore dùng API AI của nhà cung cấp nào?',
-  providersLead: 'LandCore không tự xây mô hình ngôn ngữ. Doanh nghiệp chọn một nhà cung cấp, dùng khóa API của chính mình và có thể đổi nhà cung cấp mà không ảnh hưởng dữ liệu.',
-  providers: [
-    { name: 'OpenAI', models: 'Các mô hình GPT', how: 'Kết nối trực tiếp API của OpenAI.' },
-    { name: 'Anthropic', models: 'Các mô hình Claude', how: 'Kết nối trực tiếp API của Anthropic.' },
-    { name: 'Azure OpenAI', models: 'Mô hình OpenAI trên hạ tầng Microsoft Azure', how: 'Dùng deployment trong tài khoản Azure của doanh nghiệp.' },
-    { name: 'Google Gemini & nhà cung cấp khác', models: 'Gemini và các mô hình có API tương thích OpenAI', how: 'Kết nối qua chế độ “API tương thích” với địa chỉ máy chủ của nhà cung cấp.', note: 'Cần chạy thử trên tài khoản của doanh nghiệp khi triển khai.' },
-  ],
-  providersNote: 'Khóa API được mã hóa trong cơ sở dữ liệu; doanh nghiệp đặt ngân sách token / chi phí theo tháng và xem chi phí theo agent, theo mô hình. Chi phí sử dụng AI do doanh nghiệp thanh toán trực tiếp cho nhà cung cấp. Khi chưa cấu hình nhà cung cấp, các chức năng AI không gửi dữ liệu ra ngoài.',
-
-  safetyTitle: 'Vì sao có thể yên tâm khi bật AI Agent',
-  safety: [
-    { title: 'Quyền tối thiểu', text: 'Mỗi agent có danh tính và vai trò riêng, chỉ đọc đúng phần dữ liệu cần thiết – ví dụ agent đấu thầu không xem được giá.' },
-    { title: 'Không có “nút nguy hiểm”', text: 'Không agent nào có công cụ phê duyệt, thanh toán, ký, nộp thầu hay vay vốn.' },
-    { title: 'Kiểm chứng trước khi tin', text: 'Bộ đánh giá đo độ chính xác, tỷ lệ gọi công cụ đúng và tỷ lệ “bịa” dữ liệu; đạt điểm cũng không tự nâng mức.' },
-    { title: 'Dấu vết đầy đủ', text: 'Mỗi lần chạy ghi lại sự kiện, công cụ đã gọi, token, chi phí; có nút dừng khẩn cấp.' },
-  ],
-
-  otherTitle: 'Các chức năng AI khác (không phải agent)',
-  other: [
-    'Trợ lý AI trả lời bằng dữ liệu người hỏi được xem',
-    'Đọc hồ sơ mời thầu và hợp đồng: đề xuất yêu cầu, điều khoản kèm trích dẫn nguyên văn và số trang',
-    'Tạo báo cáo từ yêu cầu tiếng Việt trong Report Studio',
-    'Đề xuất chứng từ nháp (phiếu yêu cầu mua, kế hoạch chi tuần) chờ người xác nhận',
-  ],
-
-  notesTitle: 'Lưu ý',
-  notes: [
-    'Agent được cài ở trạng thái nháp, không tự chạy; doanh nghiệp xem lại vai trò, công cụ và kích hoạt từng agent.',
-    'Hiệu quả của agent phụ thuộc vào dữ liệu thật của doanh nghiệp và mô hình AI đã chọn; cần đo lại bằng bộ đánh giá trên dữ liệu của doanh nghiệp trước khi mở rộng.',
-    'Giao diện phần mềm hiện bằng tiếng Việt.',
-  ],
-  backToAi: 'Xem phân hệ Trí tuệ nhân tạo',
-  banner: { title: 'Xem chi tiết từng AI Agent', text: '13 agent mẫu: khi nào chạy, làm gì, không bao giờ làm gì, mức tự chủ mặc định – và LandCore dùng API AI của OpenAI, Anthropic (Claude), Azure OpenAI, Google Gemini như thế nào.', cta: 'Xem 13 AI Agent' },
-
-  faqTitle: 'Câu hỏi thường gặp về AI Agent',
+  faqTitle: 'Câu hỏi thường gặp về AI trong LandCore',
   faq: [
-    { q: 'Dữ liệu của doanh nghiệp có được gửi cho nhà cung cấp AI không?', a: 'Chỉ phần dữ liệu cần cho từng lần chạy, sau khi đã lọc theo quyền của agent. Doanh nghiệp nên xem chính sách dữ liệu của nhà cung cấp đã chọn (OpenAI, Anthropic, Azure, Google…). Khi chưa cấu hình nhà cung cấp, không có dữ liệu nào được gửi đi.' },
-    { q: 'Có dùng được Gemini không?', a: 'Có thể kết nối qua chế độ API tương thích OpenAI mà Google cung cấp. Chúng tôi khuyến nghị chạy thử bộ đánh giá trên tài khoản của doanh nghiệp trước khi dùng chính thức.' },
-    { q: 'AI Agent có tự đặt hàng hay chuyển tiền không?', a: 'Không. Mức cao nhất chỉ cho phép tạo chứng từ NHÁP trong giới hạn đã đặt; gửi duyệt, phê duyệt, đặt hàng và thanh toán vẫn do con người thực hiện.' },
-    { q: 'Chi phí AI được kiểm soát thế nào?', a: 'Doanh nghiệp đặt giới hạn token và chi phí theo tháng; mỗi agent có giới hạn số lần chạy mỗi giờ; báo cáo chi phí theo agent và theo mô hình.' },
+    { q: 'AI của LandCore có tự sửa dữ liệu không?', a: 'Không. Hội thoại không bao giờ ghi dữ liệu nghiệp vụ; công cụ của tác tử đều là công cụ đọc. Ở mức DRAFT, AI chỉ soạn bản nháp văn bản để người dùng tự xem, sửa và gửi.' },
+    { q: 'Trợ lý có xem được dữ liệu mà tôi không có quyền xem không?', a: 'Không. Công cụ chạy bằng quyền và phạm vi pháp nhân của chính người hỏi. Bộ đánh giá có riêng 22 ca kiểm tra quyền và pháp nhân.' },
+    { q: 'Dữ liệu có bị gửi ra nhà cung cấp AI nước ngoài không?', a: 'Chỉ khi doanh nghiệp duyệt chính sách dữ liệu cho mức phân loại đó, với nơi xử lý dữ liệu được phép. Chưa có chính sách được duyệt thì cổng AI chặn. Dữ liệu cá nhân được che hoặc chặn theo chính sách.' },
+    { q: 'LandCore dùng mô hình AI nào?', a: 'Cổng AI trung lập nhà cung cấp; adapter đã có là Anthropic (Claude) qua SDK chính thức. Doanh nghiệp tự cung cấp khóa API qua kho bí mật. Các nhà cung cấp khác nằm trong lộ trình.' },
+    { q: 'Chi phí AI được kiểm soát thế nào?', a: 'Bằng ngân sách tháng: chi phí ước tính được đặt trước trước mỗi lần gọi, vượt ngân sách thì dừng. Chi phí được thống kê theo tác tử, người dùng, pháp nhân và tính năng. Chi phí sử dụng AI là một hạng mục riêng trong báo giá.' },
+    { q: 'Làm sao biết câu trả lời của AI có đúng số liệu?', a: 'Mỗi con số trong câu trả lời được đối chiếu tất định với dữ liệu công cụ đã đọc; số không khớp được cảnh báo ngay trên khung trợ lý. Số liệu công cụ AI được đối chiếu với view báo cáo và từ điển chỉ số.' },
   ],
-  detailLabels: agentDetailLabels,
-  details: agentDetails,
+  banner: { title: 'Xem AI của LandCore trả lời trên dữ liệu của chính doanh nghiệp bạn', text: 'Buổi demo trình diễn trợ lý, các tác tử và màn hình quản trị AI trên hệ thống thật.', cta: 'Đặt lịch Demo AI' },
+  featureNames: {
+    analytics: 'Báo cáo & phân tích', administration: 'Quản trị & bảo mật', finance: 'Tài chính & thu tiền', accounting: 'Kế toán', crm: 'CRM', marketing: 'Marketing',
+    sales: 'Bán hàng', brokers: 'Đại lý & môi giới', inventory: 'Quỹ đất & giỏ hàng', handover: 'Bàn giao & CSKH', documents: 'Tài liệu & quy trình',
+    investment: 'Phân tích đầu tư', legal: 'Pháp lý & cổng mở bán', projects: 'Dự án', pricing: 'Bảng giá & chính sách', contracts: 'Hợp đồng', operations: 'Mua sắm, ngân sách, tài sản',
+  },
+  detailLabels: agentDetailLabels, details: agentDetails,
 };

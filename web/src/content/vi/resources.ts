@@ -1,184 +1,285 @@
-// Trang “Tài liệu miễn phí”: nội dung các checklist tải về (được dựng thành PDF có thương hiệu).
-// Nội dung mang tính thực hành, không quảng cáo; dòng nhắc đến LandCore trong `note` chỉ nêu chức năng có trong LANDCORE_FEATURE_INVENTORY.md.
-export const resources = {
-  metaTitle: 'Tài liệu miễn phí cho doanh nghiệp xây dựng | LandCore',
-  metaDescription: 'Tải miễn phí checklist kiểm soát chi phí dự án xây dựng theo WBS – CBS và checklist chuẩn bị triển khai ERP, viết riêng cho doanh nghiệp xây dựng Việt Nam.',
-  eyebrow: 'Tài liệu',
-  title: 'Tài liệu miễn phí cho doanh nghiệp xây dựng',
-  lead: 'Các checklist thực hành, đúc kết từ nghiệp vụ quản lý chi phí và triển khai hệ thống tại doanh nghiệp xây dựng. Dùng được ngay, dù bạn đang quản lý bằng Excel hay bằng phần mềm.',
+// Trung tâm tài nguyên LandCore: trang tổng, blog, trang chủ đề, trang bài viết và tài liệu tải về (checklist PDF).
+// Nội dung thực hành, không quảng cáo; mọi câu nhắc đến LandCore chỉ nêu chức năng có trong mã nguồn LandBase.
+import type { FeatureKey, TopicKey } from '../../i18n/routes';
 
-  items: {
-    'cost-control-checklist': {
-      title: 'Checklist kiểm soát chi phí dự án xây dựng theo WBS – CBS',
-      summary: '42 đầu việc trong 7 nhóm, từ dựng cấu trúc WBS – CBS, lập ngân sách, ghi nhận cam kết đến dự báo và quyết toán – để biết dự án lãi lỗ trước khi quá muộn.',
-      intro: 'Phần lớn chi phí vượt dự kiến không đến từ một sai lầm lớn, mà từ nhiều khoản nhỏ không được gắn đúng chỗ hoặc ghi nhận quá muộn. Checklist này giúp ban điều hành, QS và kế toán rà lại cách đang kiểm soát chi phí từng dự án. Đánh dấu những mục đã làm và ưu tiên xử lý các mục còn trống.',
-      sections: [
-        {
-          title: '1. Cấu trúc WBS – CBS',
-          items: [
-            'Mỗi dự án có một WBS thống nhất, chia đến cấp đủ để giao trách nhiệm và đo được khối lượng.',
-            'Có bộ mã chi phí (CBS) dùng chung toàn công ty, tách vật liệu, nhân công, máy, thầu phụ, chi phí chung.',
-            'Mỗi khoản chi đều gắn được với một mục WBS và một mã chi phí; không còn nhóm “chi khác” không rõ nguồn.',
-            'Đã quy định ai được tạo, sửa mã WBS / CBS và quy tắc đặt mã.',
-            'Đã thống nhất cách phân bổ chi phí chung công trường (lán trại, điện nước, bộ máy chỉ huy) cho các hạng mục.',
-            'Có bảng liên kết giữa BOQ hợp đồng với chủ đầu tư và WBS thi công nội bộ.',
-          ],
-        },
-        {
-          title: '2. Ngân sách',
-          items: [
-            'Ngân sách được lập từ dự toán thi công nội bộ, không lấy nguyên giá trị hợp đồng làm ngân sách.',
-            'Mỗi dòng ngân sách nằm ở giao điểm WBS × mã chi phí, có khối lượng và đơn giá.',
-            'Ngân sách gốc đã được duyệt và khóa; mọi điều chỉnh tạo phiên bản mới, ghi rõ lý do.',
-            'Có lãi kế hoạch hoặc chi phí mục tiêu, và ban giám đốc biết rõ con số này.',
-            'Ngân sách được phân kỳ theo tháng để so với tiến độ và dòng tiền.',
-            'Có khoản dự phòng riêng, không “giấu” dự phòng trong đơn giá của từng dòng.',
-          ],
-        },
-        {
-          title: '3. Cam kết (hợp đồng, đơn hàng)',
-          items: [
-            'Hợp đồng thầu phụ, đơn hàng vật tư, hợp đồng thuê máy được ghi nhận là cam kết ngay khi ký, không đợi hóa đơn.',
-            'Trước khi ký, người duyệt thấy ngân sách còn lại của mục WBS / mã chi phí liên quan.',
-            'Có ngưỡng phê duyệt theo giá trị, và người duyệt không trùng với người đề xuất.',
-            'Phụ lục, phát sinh với thầu phụ và nhà cung cấp được cập nhật ngay vào giá trị cam kết.',
-            'Các gói mua lớn có so sánh báo giá từ nhiều nhà cung cấp và lưu lại lý do chọn.',
-            'Đơn hàng, phiếu nhập kho và hóa đơn được đối chiếu với nhau trước khi thanh toán.',
-          ],
-        },
-        {
-          title: '4. Chi phí thực tế',
-          items: [
-            'Vật tư được tính vào chi phí dự án khi xuất cho công trình, đúng mục WBS – không phải lúc mua về kho tổng.',
-            'Chi phí nhân công và máy thi công được tập hợp theo dự án và theo kỳ.',
-            'Tạm ứng cho đội thi công, thầu phụ được theo dõi riêng và hoàn ứng đúng hạn.',
-            'Chi phí chung công trường được phân bổ định kỳ theo quy tắc đã thống nhất.',
-            'Hóa đơn được kiểm tra trùng (cùng nhà cung cấp, cùng số tiền, ngày gần nhau) trước khi ghi nhận.',
-            'Chi phí được khóa theo kỳ; sửa số sau khi khóa phải có phê duyệt và lý do.',
-          ],
-        },
-        {
-          title: '5. Đối chiếu tiến độ và chi phí',
-          items: [
-            'Khối lượng hoàn thành được người thứ hai xác nhận, không chỉ dựa vào báo cáo tự khai.',
-            'Hằng tháng so % chi phí đã dùng với % khối lượng hoàn thành của từng hạng mục chính.',
-            'Vật tư tiêu hao thực tế được so với định mức trong dự toán đã duyệt.',
-            'Khối lượng phát sinh được ghi nhận tách riêng, kèm căn cứ (chỉ thị, biên bản hiện trường).',
-            'Hồ sơ nghiệm thu với chủ đầu tư được lập kịp thời theo khối lượng đã xác nhận.',
-            'Hạng mục lệch lớn đều có ghi nguyên nhân và người chịu trách nhiệm xử lý.',
-          ],
-        },
-        {
-          title: '6. Dự báo và cảnh báo',
-          items: [
-            'Mỗi tháng cập nhật dự báo chi phí khi hoàn thành (EAC) cho từng hạng mục chính.',
-            'Dự báo ghi rõ phương pháp: theo cam kết, theo ngân sách còn lại hay theo hiệu suất chi phí.',
-            'Đã định ngưỡng cảnh báo vượt ngân sách và người nhận cảnh báo.',
-            'Có ước tính tác động của chậm tiến độ lên chi phí gián tiếp (bộ máy, máy móc, lán trại).',
-            'Lợi nhuận dự án được trình bày tách bạch: số thực tế, số kế hoạch và số dự báo.',
-            'Dự báo dòng tiền dự án được cập nhật cùng lúc với dự báo chi phí.',
-          ],
-        },
-        {
-          title: '7. Báo cáo và quyết toán',
-          items: [
-            'Báo cáo chi phí dự án hằng tháng có đủ: ngân sách, cam kết, thực tế, dự báo và chênh lệch.',
-            'Bộ phận dự án và kế toán dùng chung một nguồn số liệu, không mỗi bên một bảng.',
-            'Có buổi rà soát chi phí định kỳ giữa chỉ huy trưởng, QS và kế toán.',
-            'Hạng mục hoàn thành được quyết toán chi phí và khóa, không cho ghi nhận thêm.',
-            'Công nợ thầu phụ, nhà cung cấp được đối chiếu, xác nhận trước khi quyết toán hợp đồng.',
-            'Đơn giá thực tế, tỷ lệ hao hụt được lưu lại để dùng cho dự toán các dự án sau.',
-          ],
-        },
-      ],
-      note: 'Checklist dùng được với Excel lẫn phần mềm. Nếu còn nhiều mục trống, hãy bắt đầu từ cấu trúc WBS – CBS và việc ghi nhận cam kết. Một hệ thống ERP như LandCore có thể giữ ngân sách, cam kết, thực tế và dự báo trên cùng ma trận WBS × mã chi phí.',
-    },
-    'erp-readiness-checklist': {
-      title: 'Checklist chuẩn bị triển khai ERP cho doanh nghiệp xây dựng',
-      summary: '42 đầu việc trong 7 nhóm: mục tiêu, đội dự án, quy trình, dữ liệu danh mục, số dư đầu kỳ, hạ tầng – bảo mật và đào tạo – để triển khai ERP không bị bỏ dở giữa chừng.',
-      intro: 'Dự án ERP thường gặp khó không phải vì phần mềm, mà vì thiếu người chủ trì, dữ liệu chưa sạch và quy trình chưa thống nhất. Checklist này giúp doanh nghiệp xây dựng tự đánh giá mức độ sẵn sàng trước khi chọn và triển khai hệ thống. Mục nào còn trống nên có người phụ trách và hạn hoàn thành.',
-      sections: [
-        {
-          title: '1. Mục tiêu và phạm vi',
-          items: [
-            'Đã viết ra 3–5 vấn đề cụ thể cần giải quyết (ví dụ: chỉ biết dự án lãi lỗ khi quyết toán).',
-            'Mỗi mục tiêu có thước đo kiểm chứng được (thời gian lập báo cáo tháng, số khoản chi chưa gắn mã…).',
-            'Đã chọn các phân hệ cho giai đoạn 1 và ghi rõ những gì để giai đoạn sau.',
-            'Đã xác định công ty, chi nhánh, dự án nào đưa vào hệ thống trước.',
-            'Đã liệt kê phần mềm đang dùng (kế toán, nhân sự, chấm công…) và quyết định giữ, thay hay kết nối.',
-            'Ngân sách triển khai tính cả hạ tầng, đào tạo, chuyển đổi dữ liệu và thời gian của nhân sự nội bộ.',
-          ],
-        },
-        {
-          title: '2. Người chủ trì và đội dự án',
-          items: [
-            'Có một thành viên ban giám đốc bảo trợ, đủ thẩm quyền quyết khi các phòng bất đồng.',
-            'Có trưởng dự án nội bộ được dành thời gian thực sự, không chỉ “kiêm nhiệm khi rảnh”.',
-            'Mỗi bộ phận (dự toán, mua hàng, kho, kế toán, công trường) cử một đầu mối am hiểu nghiệp vụ.',
-            'Kế toán trưởng tham gia từ đầu, nhất là phần hệ thống tài khoản và hạch toán tự động.',
-            'Đã thống nhất lịch họp, cách ra quyết định và nơi ghi nhận yêu cầu thay đổi.',
-            'Lịch triển khai đã tránh các giai đoạn cao điểm như quyết toán năm, bàn giao công trình lớn.',
-          ],
-        },
-        {
-          title: '3. Quy trình',
-          items: [
-            'Đã vẽ quy trình hiện tại cho luồng chính: đề nghị mua → duyệt → đặt hàng → nhập kho → thanh toán.',
-            'Đã thống nhất quy trình mới, bỏ bước trùng lặp thay vì đưa nguyên thói quen cũ lên phần mềm.',
-            'Có ma trận phê duyệt: loại chứng từ, ngưỡng giá trị, người duyệt, người được ủy quyền.',
-            'Đã xác định ai được xem giá vốn, lãi dự án và số liệu tài chính.',
-            'Đã có quy tắc ghi nhận chi phí vào WBS và mã chi phí, áp dụng cho mọi dự án.',
-            'Đã gom các mẫu biểu bắt buộc theo hợp đồng và theo yêu cầu chủ đầu tư để đối chiếu.',
-          ],
-        },
-        {
-          title: '4. Dữ liệu danh mục',
-          items: [
-            'Danh mục đối tác (chủ đầu tư, nhà cung cấp, thầu phụ) đã gộp trùng, có mã số thuế và tài khoản ngân hàng.',
-            'Danh mục vật tư có mã thống nhất, đơn vị tính chuẩn và hệ số quy đổi đơn vị.',
-            'Bộ mã chi phí (CBS) và mẫu WBS đã được duyệt.',
-            'Danh sách kho (kho tổng, kho công trường) và người phụ trách từng kho đã chốt.',
-            'Bộ định mức, đơn giá dùng cho dự toán có file nguồn chính thức và đã kiểm tra còn hiệu lực.',
-            'Danh sách người dùng, vai trò, phòng ban, chi nhánh đã sẵn sàng.',
-          ],
-        },
-        {
-          title: '5. Số dư đầu kỳ',
-          items: [
-            'Đã chọn ngày chuyển đổi, thường là đầu tháng hoặc đầu quý.',
-            'Công nợ phải thu, phải trả theo từng đối tác và hợp đồng đã được đối chiếu.',
-            'Tồn kho từng kho đã được kiểm kê thực tế tại ngày chuyển đổi.',
-            'Hợp đồng đang thực hiện có đủ giá trị, phần đã nghiệm thu, đã thanh toán, tạm ứng và bảo lãnh còn hiệu lực.',
-            'Ngân sách còn lại và chi phí lũy kế của từng dự án đang thi công đã được chốt.',
-            'Số dư tài khoản kế toán đầu kỳ đã được kế toán trưởng xác nhận.',
-          ],
-        },
-        {
-          title: '6. Hạ tầng và bảo mật',
-          items: [
-            'Máy chủ đáp ứng cấu hình khuyến nghị (hệ điều hành, cơ sở dữ liệu) và có người quản trị rõ ràng.',
-            'Có lịch sao lưu tự động, bản sao lưu đặt ở vị trí khác, và đã thử khôi phục thành công.',
-            'Truy cập từ công trường hoặc khi đi công tác đi qua kênh an toàn, có mã hóa HTTPS.',
-            'Bật xác thực nhiều lớp cho tài khoản quản trị và tài khoản duyệt chi.',
-            'Có quy trình cấp và thu hồi tài khoản khi nhân sự vào làm, chuyển bộ phận hoặc nghỉ việc.',
-            'Đã rà soát yêu cầu bảo vệ dữ liệu cá nhân theo quy định hiện hành, có tư vấn chuyên môn khi cần.',
-          ],
-        },
-        {
-          title: '7. Đào tạo và vận hành chính thức',
-          items: [
-            'Đào tạo theo vai trò, trên dữ liệu thật của doanh nghiệp thay vì chỉ dữ liệu mẫu.',
-            'Có hướng dẫn ngắn cho từng nghiệp vụ dùng hằng ngày.',
-            'Đã chạy thử một dự án đủ một vòng nghiệp vụ trước khi mở rộng.',
-            'Thời gian chạy song song với cách làm cũ có giới hạn và tiêu chí đối chiếu rõ ràng.',
-            'Đã chốt ngày ngừng cập nhật file cũ và thông báo tới toàn công ty.',
-            'Có đầu mối hỗ trợ và cách xử lý vướng mắc trong những tuần đầu vận hành.',
-          ],
-        },
-      ],
-      note: 'Không cần hoàn tất mọi mục trước khi bắt đầu, nhưng người chủ trì, dữ liệu danh mục và sao lưu nên được xử lý sớm. Với hệ thống cài trên máy chủ của doanh nghiệp như LandCore, hạ tầng và sao lưu do doanh nghiệp chủ động.',
-    },
+export interface TopicText { name: string; short: string; metaTitle: string; metaDescription: string; intro: string[]; empty?: string }
+export interface ChecklistText { title: string; summary: string; pages: string; intro: string; sections: { title: string; items: string[] }[]; note: string }
+
+const topics: Record<TopicKey, TopicText> = {
+  'real-estate-management': {
+    name: 'Quản trị doanh nghiệp bất động sản',
+    short: 'Quỹ hàng, giá bán, giữ chỗ, hợp đồng, thu tiền, bàn giao – vận hành kinh doanh dự án hằng ngày.',
+    metaTitle: 'Quản trị kinh doanh bất động sản: quỹ hàng đến bàn giao | LandCore',
+    metaDescription: 'Bài viết thực hành về quản lý quỹ hàng, bảng giá, giữ chỗ, đặt cọc, hợp đồng mua bán, thu tiền theo đợt và bàn giao cho chủ đầu tư bất động sản Việt Nam.',
+    intro: [
+      'Kinh doanh một dự án bất động sản là chuỗi nghiệp vụ nối tiếp: mở bán khi đủ điều kiện pháp lý, giữ chỗ và đặt cọc, ký hợp đồng, thu tiền theo tiến độ rồi bàn giao. Mỗi mắt xích sai lệch đều để lại dấu vết trong công nợ, hoa hồng và trải nghiệm khách hàng.',
+      'Các bài viết trong chủ đề này đi vào từng nghiệp vụ: nên kiểm soát điều gì, ai chịu trách nhiệm, dữ liệu nào cần ghi lại – áp dụng được dù doanh nghiệp đang dùng Excel hay một hệ thống ERP.',
+    ],
+  },
+  'real-estate-technology': {
+    name: 'Công nghệ bất động sản',
+    short: 'ERP, phân quyền, quy trình duyệt, tích hợp, bảo mật, tài liệu và pháp lý số cho doanh nghiệp BĐS.',
+    metaTitle: 'Công nghệ & ERP cho doanh nghiệp bất động sản | LandCore',
+    metaDescription: 'Hướng dẫn chọn và triển khai ERP bất động sản: phân quyền, nhật ký, phê duyệt, quy tắc nghiệp vụ, tích hợp API, lưu trữ tài liệu và cập nhật pháp luật mới.',
+    intro: [
+      'Phần mềm chỉ tạo ra giá trị khi phản ánh đúng cách doanh nghiệp ra quyết định: ai được xem gì, ai duyệt gì, quy tắc nào áp dụng từ ngày nào và mọi thay đổi để lại dấu vết ra sao.',
+      'Chủ đề này dành cho ban điều hành, IT và chủ sở hữu quy trình đang chọn, triển khai hoặc mở rộng hệ thống quản trị bất động sản – kèm các cập nhật pháp luật ảnh hưởng trực tiếp đến dữ liệu và quy trình.',
+    ],
+  },
+  'business-intelligence': {
+    name: 'Phân tích kinh doanh',
+    short: 'Dashboard, KPI, báo cáo tự thiết kế, hiệu quả đầu tư, dòng tiền và chất lượng dữ liệu.',
+    metaTitle: 'Dashboard, KPI và phân tích đầu tư bất động sản | LandCore',
+    metaDescription: 'Bài viết về dashboard điều hành, bộ KPI kinh doanh bất động sản, từ điển chỉ số, phân tích NPV – IRR, độ nhạy giá × tốc độ bán và kế hoạch dòng tiền dự án.',
+    intro: [
+      'Ban điều hành không thiếu báo cáo, mà thiếu những con số thống nhất: cùng một chỉ tiêu “doanh số” nhưng phòng kinh doanh, kế toán và đại lý mỗi bên tính một kiểu.',
+      'Các bài viết ở đây giúp xây bộ chỉ số có định nghĩa rõ ràng, dựng dashboard theo vai trò, đọc hiệu quả đầu tư và dòng tiền theo kịch bản – từ dữ liệu giao dịch gốc thay vì bảng tổng hợp chép tay.',
+    ],
+  },
+  'ai-in-real-estate': {
+    name: 'AI trong bất động sản',
+    short: 'Dùng AI để đọc, tóm tắt và gợi ý trên dữ liệu thật – con người vẫn là người quyết định.',
+    metaTitle: 'AI trong doanh nghiệp bất động sản: dùng an toàn, có kiểm soát | LandCore',
+    metaDescription: 'AI cho doanh nghiệp bất động sản: trợ lý theo vai trò, phân tích kinh doanh, quản trị dữ liệu và kiểm chứng số liệu. AI chỉ đọc và gợi ý, con người quyết định.',
+    intro: [
+      'AI hữu ích nhất khi trả lời nhanh những câu hỏi vốn tốn nhiều giờ tổng hợp: căn nào giữ chỗ quá hạn, đợt thu nào sắp đến hạn, đại lý nào chậm chuyển đổi. Nhưng AI cũng có thể sai một cách rất thuyết phục.',
+      'Các bài viết trong chủ đề này đi theo một nguyên tắc: AI chỉ đọc và gợi ý trong phạm vi quyền của người hỏi, mặc định tắt cho đến khi chính sách dữ liệu được duyệt, và con người luôn là người ra quyết định.',
+    ],
+  },
+  'case-studies': {
+    name: 'Câu chuyện khách hàng',
+    short: 'Kết quả triển khai thực tế – chỉ đăng khi khách hàng đồng ý công bố.',
+    metaTitle: 'Câu chuyện khách hàng LandCore | LandCore',
+    metaDescription: 'Câu chuyện triển khai LandCore tại doanh nghiệp bất động sản. Chúng tôi chỉ công bố case study khi khách hàng đồng ý, không dùng số liệu hay logo minh họa.',
+    intro: [
+      'Chúng tôi không đăng câu chuyện khách hàng dựng sẵn, logo minh họa hay số liệu ước đoán. Mỗi case study sẽ do chính khách hàng xác nhận nội dung và số liệu trước khi công bố.',
+    ],
+    empty: 'Case study sẽ được công bố khi khách hàng đồng ý. Trong lúc chờ, bạn có thể xem hệ thống thật qua buổi demo với dữ liệu mẫu.',
+  },
+  guides: {
+    name: 'Hướng dẫn thực hành',
+    short: 'Từng bước cho các việc định kỳ: mở bán, thiết lập công ty, họp kinh doanh, khóa sổ thu tiền, bàn giao.',
+    metaTitle: 'Hướng dẫn thực hành vận hành doanh nghiệp bất động sản | LandCore',
+    metaDescription: 'Hướng dẫn từng bước: chuẩn bị mở bán dự án, thiết lập công ty trên hệ thống, họp kinh doanh tháng, khóa sổ thu tiền cuối tháng, chuẩn bị đợt bàn giao và báo cáo nhà đầu tư.',
+    intro: [
+      'Những việc lặp lại hằng tháng, hằng đợt thường dựa vào kinh nghiệm của vài người. Khi họ vắng mặt, chất lượng giảm ngay.',
+      'Mỗi hướng dẫn trong chủ đề này là một quy trình có thứ tự, người chịu trách nhiệm và đầu ra rõ ràng – để đội ngũ làm đúng ngay từ lần đầu và cải tiến ở những lần sau.',
+    ],
   },
 };
 
-export type ResourcesContent = typeof resources;
+const features: Record<FeatureKey, string> = {
+  projects: 'Quản lý dự án', inventory: 'Quỹ đất & bảng hàng', planning: 'Quy hoạch & phân khu', legal: 'Pháp lý & cổng mở bán',
+  pricing: 'Bảng giá & chính sách', crm: 'CRM khách hàng', sales: 'Quản lý bán hàng', brokers: 'Đại lý & môi giới', marketing: 'Marketing',
+  contracts: 'Hợp đồng', finance: 'Thu chi & dòng tiền', accounting: 'Kế toán', investment: 'Phân tích đầu tư',
+  handover: 'Bàn giao & CSKH', documents: 'Tài liệu & phê duyệt', analytics: 'Báo cáo & phân tích',
+  operations: 'Mua sắm, ngân sách, tài sản', portals: 'Cổng khách hàng & đại lý', administration: 'Quản trị & bảo mật',
+};
+
+export const resources = {
+  nav: { hub: 'Tài nguyên', blog: 'Blog', downloads: 'Tài liệu tải về' },
+  topics,
+  features,
+  hub: {
+    metaTitle: 'Tài nguyên quản trị bất động sản: blog, hướng dẫn, checklist | LandCore',
+    metaDescription: 'Trung tâm tài nguyên LandCore: bài viết về quản trị kinh doanh bất động sản, ERP, dashboard và AI, hướng dẫn từng bước và checklist PDF miễn phí.',
+    eyebrow: 'Tài nguyên',
+    title: 'Kiến thức vận hành doanh nghiệp bất động sản',
+    lead: 'Bài viết chuyên môn, hướng dẫn từng bước và checklist tải về – viết cho chủ đầu tư, sàn phân phối và đội môi giới tại Việt Nam.',
+    topicsTitle: 'Chủ đề',
+    articlesCount: '{n} bài viết',
+    featuredTitle: 'Bài viết nổi bật',
+    latestTitle: 'Bài viết mới nhất',
+    allArticles: 'Xem tất cả bài viết',
+    downloadsTitle: 'Checklist tải về miễn phí',
+    downloadsText: 'Các checklist PDF dùng được ngay cho buổi họp nội bộ – từ mở bán dự án đến chuyển dữ liệu sang ERP và bộ KPI điều hành.',
+    downloadsCta: 'Xem tài liệu tải về',
+  },
+  featured: ['ai-in-real-estate-business', 'real-estate-kpi-framework', 'guide-launching-a-project-for-sale'],
+  blog: {
+    metaTitle: 'Blog LandCore: quản trị, công nghệ, dữ liệu và AI cho BĐS | LandCore',
+    metaDescription: 'Tất cả bài viết của LandCore về quản trị kinh doanh bất động sản, công nghệ và ERP, dashboard – KPI, AI trong bất động sản và hướng dẫn thực hành.',
+    eyebrow: 'Blog',
+    title: 'Tất cả bài viết',
+    lead: 'Lọc theo chủ đề để tìm nhanh nội dung bạn cần.',
+    filter: 'Lọc theo chủ đề',
+    all: 'Tất cả',
+    showing: '{n} bài viết',
+  },
+  topicPage: { eyebrow: 'Chủ đề', otherTopics: 'Chủ đề khác', articles: 'Bài viết trong chủ đề', demo: 'Đặt lịch demo' },
+  article: {
+    by: 'Tác giả', published: 'Ngày xuất bản', updated: 'Cập nhật', minutes: 'phút đọc', toc: 'Nội dung bài viết',
+    faq: 'Câu hỏi thường gặp', modules: 'Tính năng LandCore liên quan', related: 'Bài viết liên quan', moduleLink: 'Xem tính năng',
+    coverNote: 'Ảnh chụp màn hình LandCore với dữ liệu mẫu',
+    cta: {
+      eyebrow: 'Áp dụng trên LandCore',
+      text: 'Xem cách tính năng “{module}” hỗ trợ nội dung trong bài viết này trên hệ thống thật, với dữ liệu mẫu.',
+      module: 'Xem tính năng', demo: 'Đặt lịch demo', quote: 'Nhận báo giá',
+    },
+  },
+  downloads: {
+    metaTitle: 'Checklist miễn phí cho doanh nghiệp bất động sản | LandCore',
+    metaDescription: 'Tải miễn phí checklist mở bán dự án, checklist chuyển từ Excel sang ERP bất động sản và bộ KPI điều hành kinh doanh bất động sản (PDF, tiếng Việt và tiếng Anh).',
+    eyebrow: 'Tài liệu tải về',
+    title: 'Checklist miễn phí cho doanh nghiệp bất động sản',
+    lead: 'Các checklist thực hành để rà soát nhanh trước những thời điểm quan trọng. Dùng được ngay, dù bạn đang quản lý bằng Excel hay bằng phần mềm.',
+  },
+  items: {
+    'sales-launch-checklist': {
+      title: 'Checklist mở bán dự án bất động sản',
+      summary: '36 đầu việc trong 6 nhóm – từ pháp lý đủ điều kiện, bảng hàng, bảng giá đến quy trình giữ chỗ, đặt cọc và báo cáo ngày mở bán.',
+      pages: 'PDF · 4 trang',
+      intro: 'Ngày mở bán là lúc mọi sai sót trong chuẩn bị lộ ra cùng lúc: căn bị bán trùng, giá áp sai, đại lý không biết giỏ hàng của mình. Checklist này giúp ban kinh doanh, pháp chế và tài chính rà lại từng điều kiện trước khi mở cổng bán hàng.',
+      sections: [
+        { title: '1. Pháp lý và điều kiện mở bán', items: [
+          'Đã lập danh mục hồ sơ bắt buộc cho đợt mở bán và người chịu trách nhiệm từng hồ sơ.',
+          'Từng giấy tờ đã được người thứ hai đối chiếu với bản gốc và còn hiệu lực.',
+          'Đã có văn bản xác nhận đủ điều kiện kinh doanh nhà ở hình thành trong tương lai (nếu bán theo hình thức này).',
+          'Quyết định mở cổng bán hàng được phê duyệt bằng văn bản, ghi rõ phạm vi phân khu / tòa.',
+          'Đã thống nhất mức thu cọc và tiến độ thu tiền trong giới hạn luật cho phép.',
+          'Pháp chế đã duyệt mẫu thỏa thuận đặt cọc và hợp đồng mua bán áp dụng cho đợt này.',
+        ] },
+        { title: '2. Bảng hàng', items: [
+          'Mỗi căn có mã duy nhất, diện tích, hướng, tầng / lô, loại sản phẩm thống nhất.',
+          'Căn chưa đủ điều kiện (vướng pháp lý, giữ lại cho chủ đầu tư) đã được khóa có lý do.',
+          'Đã xác định giỏ hàng cho từng đại lý; không có căn nằm trong hai giỏ.',
+          'Trạng thái căn chỉ được đổi qua một quy trình, có lịch sử thay đổi.',
+          'Có người chịu trách nhiệm đối soát bảng hàng cuối mỗi ngày mở bán.',
+          'Bảng hàng trực tuyến cho đại lý chỉ hiển thị căn trong giỏ của họ.',
+        ] },
+        { title: '3. Bảng giá và chính sách', items: [
+          'Bảng giá có phiên bản, ngày hiệu lực và đã được phê duyệt.',
+          'Cách tính VAT, phí bảo trì và làm tròn đã được kế toán xác nhận.',
+          'Chính sách chiết khấu, khuyến mãi có điều kiện áp dụng và trần cộng dồn rõ ràng.',
+          'Ngân sách khuyến mãi (số suất, giá trị) đã được giới hạn.',
+          'Chiết khấu vượt hạn mức phải qua phê duyệt, không sửa tay trên báo giá.',
+          'Đã thử tính báo giá cho vài căn đại diện và đối chiếu với bảng tính của tài chính.',
+        ] },
+        { title: '4. Giữ chỗ và đặt cọc', items: [
+          'Thời hạn giữ chỗ và số căn tối đa mỗi nhân viên / đại lý được giữ đã được quy định.',
+          'Giữ chỗ hết hạn tự trả căn về trạng thái sẵn sàng.',
+          'Phiếu thu cọc do một người lập và người thứ hai (không phải người bán) xác nhận.',
+          'Có quy trình hủy cọc, đổi căn và hoàn tiền với người duyệt cụ thể.',
+          'Thông tin cá nhân khách hàng chỉ được xem đầy đủ khi có quyền và lý do.',
+          'Đã kiểm tra trùng khách hàng giữa các đại lý theo quy tắc đã công bố.',
+        ] },
+        { title: '5. Đại lý và đội bán hàng', items: [
+          'Hợp đồng phân phối với từng đại lý đã được duyệt trước ngày mở bán.',
+          'Chính sách hoa hồng có phiên bản, thời điểm ghi nhận và điều kiện thu hồi khi hủy.',
+          'Đại lý đã được đào tạo quy trình giữ chỗ, đặt cọc và chứng từ cần nộp.',
+          'Có đầu mối trực ngày mở bán để xử lý tranh chấp căn và khách.',
+          'Kênh thông báo cập nhật bảng hàng / bảng giá cho đại lý đã được thống nhất.',
+          'Chỉ tiêu theo đại lý và theo nhân viên đã được giao bằng văn bản.',
+        ] },
+        { title: '6. Báo cáo ngày mở bán', items: [
+          'Có báo cáo số căn giữ chỗ, đặt cọc, hủy theo giờ hoặc cuối ngày.',
+          'Tiền cọc đã thu được đối chiếu với sao kê ngân hàng trong ngày.',
+          'Danh sách giữ chỗ sắp hết hạn được gửi cho người phụ trách.',
+          'Doanh số theo đại lý được tính theo cùng một định nghĩa với kế toán.',
+          'Ghi nhận các sự cố trong ngày và người xử lý.',
+          'Họp rút kinh nghiệm sau đợt mở bán trong vòng một tuần.',
+        ] },
+      ],
+      note: 'Trên LandCore, danh mục hồ sơ mở bán lấy từ quy tắc đã duyệt và quyết định mở / đóng cổng chạy qua quy trình phê duyệt; bảng giá có phiên bản, giữ chỗ có thời hạn, phiếu thu cọc cần người thứ hai xác nhận, đại lý chỉ thấy giỏ hàng được phân.',
+    },
+    'erp-migration-checklist': {
+      title: 'Checklist chuyển từ Excel sang ERP bất động sản',
+      summary: '30 đầu việc trong 5 nhóm để chuyển bảng hàng, khách hàng, giao dịch và công nợ từ Excel sang hệ thống mà không mất dấu số liệu.',
+      pages: 'PDF · 3 trang',
+      intro: 'Chuyển dữ liệu là phần rủi ro nhất của một dự án ERP: nếu số dư công nợ hay trạng thái căn sai ngay từ ngày đầu, người dùng sẽ quay lại Excel. Checklist này giúp ban dự án chuẩn bị, làm sạch, nhập thử, đối chiếu và chốt số trước khi chạy thật.',
+      sections: [
+        { title: '1. Phạm vi và người chịu trách nhiệm', items: [
+          'Đã liệt kê các nhóm dữ liệu sẽ chuyển: dự án, sản phẩm, khách hàng, giao dịch, hợp đồng, lịch thanh toán, phiếu thu.',
+          'Mỗi nhóm dữ liệu có một chủ sở hữu nghiệp vụ chịu trách nhiệm xác nhận.',
+          'Đã chọn ngày chốt số liệu và thống nhất cách xử lý giao dịch phát sinh sau ngày chốt.',
+          'Đã quyết định dữ liệu lịch sử nào chuyển chi tiết, dữ liệu nào chỉ chuyển số dư.',
+          'Có kế hoạch chạy song song (nếu cần) với thời hạn kết thúc rõ ràng.',
+          'Ban điều hành đã duyệt kế hoạch chuyển đổi.',
+        ] },
+        { title: '2. Danh mục và quy tắc', items: [
+          'Danh mục loại sản phẩm, giai đoạn, phân khu đã thống nhất mã trước khi nhập.',
+          'Địa chỉ dự án được chuẩn hóa theo danh mục đơn vị hành chính hiện hành.',
+          'Các quy tắc nghiệp vụ (thu cọc, phạt chậm trả, hoa hồng) đã được người có thẩm quyền xác nhận.',
+          'Vai trò và quyền người dùng đã được thiết kế theo phòng ban và dự án.',
+          'Đã định nghĩa trạng thái căn và cách quy đổi từ trạng thái trong Excel.',
+          'Đã có danh mục loại giấy tờ pháp lý dùng cho cổng mở bán.',
+        ] },
+        { title: '3. Làm sạch dữ liệu', items: [
+          'Đã loại bỏ khách hàng trùng (cùng số giấy tờ, cùng số điện thoại).',
+          'Mỗi căn chỉ có một trạng thái và một giao dịch hiệu lực.',
+          'Số tiền đã thu theo từng hợp đồng khớp với sổ kế toán.',
+          'Ngày đến hạn từng đợt thanh toán đầy đủ và đúng định dạng.',
+          'Các ô ghi chú tự do đã được tách thành trường dữ liệu khi cần.',
+          'Dữ liệu cá nhân không cần thiết đã được loại bỏ trước khi nhập.',
+        ] },
+        { title: '4. Nhập thử và đối chiếu', items: [
+          'Nhập thử trên môi trường kiểm thử với một dự án đại diện.',
+          'Dùng chức năng xem trước để phát hiện dòng lỗi trước khi xác nhận nhập.',
+          'Đối chiếu tổng số căn theo trạng thái giữa Excel và hệ thống.',
+          'Đối chiếu tổng công nợ theo khách hàng và theo đợt.',
+          'Người dùng chính kiểm tra ngẫu nhiên hồ sơ của 20–30 căn.',
+          'Ghi biên bản các chênh lệch và cách xử lý.',
+        ] },
+        { title: '5. Chạy thật', items: [
+          'Khóa file Excel cũ ở chế độ chỉ đọc sau ngày chốt.',
+          'Thông báo cho đại lý và các phòng ban về ngày chuyển hệ thống.',
+          'Có đầu mối hỗ trợ người dùng trong hai tuần đầu.',
+          'Báo cáo điều hành đầu tiên được đối chiếu với báo cáo cũ.',
+          'Đánh giá sau 30 ngày: dữ liệu nào còn nhập ngoài hệ thống.',
+          'Lưu trữ toàn bộ file nguồn và biên bản đối chiếu.',
+        ] },
+      ],
+      note: 'LandCore hỗ trợ nhập sản phẩm hàng loạt với bước xem trước trước khi xác nhận, nhập kế hoạch / chỉ tiêu và lịch dòng tiền đầu tư từ Excel, danh mục đơn vị hành chính hai cấp và nhật ký kiểm toán cho mọi thay đổi quan trọng.',
+    },
+    'kpi-framework': {
+      title: 'Bộ KPI điều hành kinh doanh bất động sản',
+      summary: '30 chỉ số trong 5 nhóm – quỹ hàng, bán hàng, kênh phân phối, thu tiền, dòng tiền – kèm định nghĩa, nguồn dữ liệu và người sở hữu.',
+      pages: 'PDF · 3 trang',
+      intro: 'Một chỉ số chỉ có ích khi mọi phòng ban tính nó theo cùng một cách. Bộ KPI này đưa ra định nghĩa gợi ý cho các chỉ số điều hành phổ biến; hãy điều chỉnh cho phù hợp với chính sách của doanh nghiệp và ghi lại trong từ điển chỉ số.',
+      sections: [
+        { title: '1. Quỹ hàng', items: [
+          'Số căn theo trạng thái (sẵn sàng, giữ chỗ, đã cọc, đã ký, đã bàn giao, khóa).',
+          'Giá trị quỹ hàng còn lại theo bảng giá hiệu lực.',
+          'Tỷ lệ hấp thụ: số căn bán ra trên số căn mở bán trong kỳ.',
+          'Số căn bị khóa và lý do khóa.',
+          'Thời gian trung bình từ mở bán đến đặt cọc theo loại sản phẩm.',
+          'Số căn giữ chỗ quá hạn chưa xử lý.',
+        ] },
+        { title: '2. Bán hàng', items: [
+          'Số giao dịch và giá trị theo giai đoạn: giữ chỗ, đặt cọc, ký hợp đồng.',
+          'Tỷ lệ chuyển đổi từ giữ chỗ sang đặt cọc và từ đặt cọc sang ký hợp đồng.',
+          'Tỷ lệ hủy theo giai đoạn và theo lý do.',
+          'Chiết khấu bình quân so với giá niêm yết.',
+          'Doanh số so với chỉ tiêu (% đạt, chênh lệch).',
+          'Số lead mới, tỷ lệ lead được xử lý đúng SLA.',
+        ] },
+        { title: '3. Kênh phân phối', items: [
+          'Doanh số theo đại lý và theo nhân viên.',
+          'Tỷ lệ chuyển đổi theo đại lý.',
+          'Hoa hồng phải trả và đã chi theo kỳ.',
+          'Số khách trùng giữa các đại lý và cách xử lý.',
+          'Chi phí trên mỗi lead theo chiến dịch.',
+          'Số giao dịch bị hủy theo đại lý.',
+        ] },
+        { title: '4. Thu tiền', items: [
+          'Số tiền đến hạn, đã thu, quá hạn trong kỳ.',
+          'Tuổi nợ quá hạn theo nhóm ngày.',
+          'Tỷ lệ thu đúng hạn theo đợt thanh toán.',
+          'Số phiếu thu chờ xác nhận.',
+          'Tiền phạt chậm trả đã tính và đã miễn giảm.',
+          'Số khoản hoàn tiền đang xử lý.',
+        ] },
+        { title: '5. Dòng tiền và hiệu quả', items: [
+          'Dòng tiền dự kiến thu theo lịch thanh toán còn phải thu.',
+          'Dòng tiền dự kiến chi theo đơn mua và nghĩa vụ thanh toán.',
+          'Chênh lệch kế hoạch – thực tế theo tháng.',
+          'Ngân sách dự án so với cam kết và thực chi theo mã chi phí.',
+          'NPV, IRR của phương án đầu tư theo kịch bản đã duyệt.',
+          'Biên lợi nhuận dự kiến theo dự án.',
+        ] },
+      ],
+      note: 'Trên LandCore, dashboard điều hành lấy KPI từ dữ liệu giao dịch gốc theo quyền người xem; kế hoạch / chỉ tiêu có phiên bản và hiện “so với kế hoạch”; Report Studio cho phép tự dựng báo cáo trên các bộ dữ liệu đã khai báo.',
+    },
+  } as Record<string, ChecklistText>,
+  form: { pages: 'PDF · miễn phí' },
+};

@@ -1,0 +1,436 @@
+{
+  "key": "contract-template-governance",
+  "published": "2026-10-06",
+  "topic": "real-estate-management",
+  "cover": "contractTemplates",
+  "modules": [
+    "contracts",
+    "documents",
+    "legal"
+  ],
+  "related": [
+    "sale-purchase-contract-management",
+    "contract-document-archiving",
+    "approval-workflow-design"
+  ],
+  "vi": {
+    "slug": "quan-tri-mau-hop-dong-bat-dong-san",
+    "title": "Quản trị mẫu hợp đồng bất động sản: phiên bản, duyệt, trộn",
+    "description": "Cách quản trị mẫu hợp đồng mua bán, thỏa thuận đặt cọc, phiếu báo thanh toán: phiên bản, phê duyệt bốn mắt, trường trộn dữ liệu và kiểm soát văn bản sinh ra.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Mỗi dự án bất động sản dùng hàng chục loại văn bản gửi khách hàng: thỏa thuận đặt cọc, hợp đồng mua bán, phụ lục, phiếu báo thanh toán, thông báo bàn giao, biên bản bàn giao, thông báo phạt chậm trả. Phần lớn được tạo từ một số mẫu Word do pháp chế soạn. Vấn đề không nằm ở việc soạn mẫu mà ở việc quản trị mẫu: ai được sửa mẫu, bản nào đang dùng, văn bản đã gửi khách được tạo từ phiên bản mẫu nào. Khi một điều khoản bị sửa sai trong mẫu và được dùng cho hàng trăm hợp đồng trước khi ai đó phát hiện, chi phí khắc phục là rất lớn."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này trình bày nguyên tắc quản trị mẫu hợp đồng và văn bản giao dịch cho chủ đầu tư bất động sản."
+      },
+      {
+        "type": "h2",
+        "text": "Những loại mẫu cần quản trị"
+      },
+      {
+        "type": "p",
+        "text": "Không chỉ hợp đồng mua bán mới cần quản trị. Bất kỳ văn bản nào gửi khách hàng và có giá trị pháp lý hoặc tài chính đều nên được tạo từ mẫu đã duyệt:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Thỏa thuận đặt cọc, với giá bán, số tiền cọc, điều khoản xử lý cọc.",
+          "Hợp đồng mua bán và các phụ lục, với lịch thanh toán, chính sách phạt, điều khoản bàn giao.",
+          "Phiếu báo thanh toán, với số tiền đến hạn, hạn nộp, tài khoản nhận tiền.",
+          "Thông báo bàn giao và biên bản bàn giao.",
+          "Thông báo phạt chậm thanh toán."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Vòng đời của một mẫu"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "template-lifecycle",
+          "kind": "flow",
+          "title": "Vòng đời một phiên bản mẫu văn bản",
+          "caption": "Mẫu đã duyệt là bất biến; muốn thay đổi phải tạo phiên bản mới và duyệt lại. Văn bản đã sinh luôn ghi nhận phiên bản mẫu đã dùng.",
+          "alt": "Lưu đồ năm bước: soạn mẫu Word với trường trộn, tải lên và kiểm tra trường, duyệt bởi người khác người tải lên, mẫu có hiệu lực và bất biến, ngừng dùng khi có phiên bản mới.",
+          "steps": [
+            {
+              "label": "Soạn mẫu Word",
+              "detail": "Điều khoản và trường trộn"
+            },
+            {
+              "label": "Tải lên, kiểm tra",
+              "detail": "Trường phải có trong danh mục"
+            },
+            {
+              "label": "Duyệt",
+              "detail": "Không phải người tải lên"
+            },
+            {
+              "label": "Hiệu lực, bất biến",
+              "detail": "Dùng để sinh văn bản"
+            },
+            {
+              "label": "Ngừng dùng",
+              "detail": "Khi có phiên bản mới"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Soạn và kiểm tra trường trộn"
+      },
+      {
+        "type": "p",
+        "text": "Mẫu là tệp Word với các trường trộn như tên khách, mã căn, giá, số tiền bằng chữ, và các vùng lặp như bảng các đợt thanh toán. Trường trộn nên lấy từ một danh mục cố định do hệ thống định nghĩa. Khi tải mẫu lên, hệ thống kiểm tra mọi trường đều tồn tại trong danh mục; một trường gõ sai tên sẽ bị phát hiện ngay thay vì in ra chỗ trống trên hợp đồng của khách."
+      },
+      {
+        "type": "h3",
+        "text": "Phê duyệt bốn mắt"
+      },
+      {
+        "type": "p",
+        "text": "Người tải mẫu lên không được tự duyệt. Người duyệt, thường là trưởng pháp chế, nên được so sánh với phiên bản đang hiệu lực để thấy điều khoản nào thay đổi. Sau khi duyệt, mẫu trở thành bất biến: không ai sửa được nội dung, kể cả quản trị viên."
+      },
+      {
+        "type": "h3",
+        "text": "Phiên bản và ngừng dùng"
+      },
+      {
+        "type": "p",
+        "text": "Khi luật thay đổi hoặc doanh nghiệp điều chỉnh điều khoản, tạo phiên bản mẫu mới, duyệt lại, rồi ngừng phiên bản cũ. Văn bản đã sinh từ phiên bản cũ giữ nguyên, không bị ảnh hưởng."
+      },
+      {
+        "type": "h2",
+        "text": "Trộn dữ liệu và dữ liệu cá nhân"
+      },
+      {
+        "type": "p",
+        "text": "Khi văn bản được sinh ra, dữ liệu được lấy từ giao dịch, hợp đồng, lịch thanh toán tại thời điểm tạo. Một số trường chứa dữ liệu cá nhân như số giấy tờ tùy thân, địa chỉ thường trú. Theo các quy định về bảo vệ dữ liệu cá nhân, việc hiển thị và xuất các thông tin này nên được giới hạn cho người có quyền. Hệ thống chỉ nên trộn dữ liệu cá nhân đầy đủ khi người tạo văn bản có quyền xem tại thời điểm tạo."
+      },
+      {
+        "type": "p",
+        "text": "Số tiền bằng chữ là chi tiết nhỏ nhưng gây nhiều rắc rối. Gõ tay số tiền bằng chữ dễ sai lệch với số; sinh tự động từ số tiền loại bỏ hoàn toàn lỗi này."
+      },
+      {
+        "type": "h2",
+        "text": "Truy vết văn bản đã sinh"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi văn bản sinh ra cần trả lời được: sinh từ mẫu nào, phiên bản nào, dữ liệu tại thời điểm nào, ai tạo. Một cách hiệu quả là lưu văn bản vào kho tài liệu kèm mã phiên bản mẫu và dấu vân tay số (giá trị băm) của dữ liệu và tệp. Khi có tranh chấp, doanh nghiệp chứng minh được văn bản không bị sửa sau khi sinh. Tạo lại văn bản tạo phiên bản tài liệu mới, không ghi đè."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "template-governance",
+          "kind": "matrix",
+          "title": "Ai được làm gì với mẫu văn bản",
+          "caption": "Ví dụ phân quyền tham khảo. Tách quyền tải lên, duyệt và sinh văn bản giúp không ai một mình thay đổi được điều khoản gửi khách hàng.",
+          "alt": "Bảng phân quyền ví dụ: chuyên viên pháp chế tải lên mẫu; trưởng pháp chế duyệt; bộ phận hợp đồng sinh văn bản; quản trị viên không sửa được mẫu đã duyệt.",
+          "corner": "Vai trò",
+          "columns": [
+            "Tải mẫu lên",
+            "Duyệt mẫu",
+            "Sinh văn bản"
+          ],
+          "rows": [
+            {
+              "label": "Chuyên viên pháp chế",
+              "cells": [
+                "Có",
+                "Không",
+                "Không"
+              ]
+            },
+            {
+              "label": "Trưởng pháp chế",
+              "cells": [
+                "Có",
+                "Có, trừ mẫu mình tải",
+                "Không"
+              ]
+            },
+            {
+              "label": "Bộ phận hợp đồng",
+              "cells": [
+                "Không",
+                "Không",
+                "Có"
+              ]
+            },
+            {
+              "label": "Quản trị hệ thống",
+              "cells": [
+                "Không",
+                "Không",
+                "Không"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Ví dụ: cập nhật mẫu khi luật thay đổi"
+      },
+      {
+        "type": "p",
+        "text": "Giả sử một quy định mới yêu cầu bổ sung điều khoản về thông tin dự án trong hợp đồng mua bán. Pháp chế soạn mẫu mới dựa trên mẫu hiện hành, thêm điều khoản và tải lên như một phiên bản mới. Trưởng pháp chế so sánh với phiên bản cũ, xác nhận chỉ có điều khoản bổ sung, rồi duyệt. Từ ngày hiệu lực, mọi hợp đồng mới sinh từ phiên bản mới. Các hợp đồng đã ký giữ nguyên; nếu cần bổ sung cho hợp đồng đã ký, doanh nghiệp dùng phụ lục với mẫu phụ lục được duyệt riêng. Toàn bộ quá trình có dấu vết, không cần gửi email cho từng người soạn để dặn đổi mẫu."
+      },
+      {
+        "type": "h2",
+        "text": "Sai lầm thường gặp"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Mỗi chuyên viên hợp đồng giữ một bản mẫu riêng trên máy, tự sửa theo thói quen.",
+          "Sửa trực tiếp văn bản đã sinh để “cho nhanh” mà không cập nhật dữ liệu gốc.",
+          "Không lưu phiên bản mẫu đã dùng, không chứng minh được điều khoản nào áp dụng cho khách.",
+          "Trộn đầy đủ dữ liệu cá nhân vào mọi văn bản, kể cả văn bản nội bộ không cần thiết."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "LandCore quản trị mẫu văn bản như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "LandCore cho phép tạo tài liệu từ mẫu Word (.docx) với trường trộn và dòng lặp các đợt thanh toán cho hợp đồng mua bán, thỏa thuận đặt cọc, phiếu báo thanh toán, thông báo và biên bản bàn giao, thông báo phạt chậm trả. Mẫu được duyệt qua quy trình phê duyệt mẫu, người tải lên không tự duyệt, mẫu đã duyệt là bất biến. Danh mục trường được định nghĩa trong hệ thống, số tiền bằng chữ sinh tự động, dữ liệu cá nhân chỉ trộn khi người tạo có quyền. Văn bản được lưu vào kho tài liệu kèm phiên bản mẫu và giá trị băm SHA-256 của dữ liệu và tệp; tạo lại tạo phiên bản mới. Hiện hệ thống sinh tệp .docx, chưa xuất PDF trực tiếp."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên cho quản trị viên sửa mẫu đã duyệt?",
+        "a": "Không. Mẫu đã duyệt nên bất biến với mọi người; muốn thay đổi phải tạo phiên bản mới và duyệt lại."
+      },
+      {
+        "q": "Văn bản đã sinh có bị ảnh hưởng khi mẫu đổi phiên bản?",
+        "a": "Không. Văn bản đã sinh giữ nguyên nội dung và ghi nhận phiên bản mẫu đã dùng; phiên bản mới chỉ áp dụng cho văn bản sinh sau đó."
+      },
+      {
+        "q": "Làm sao chứng minh văn bản không bị sửa sau khi sinh?",
+        "a": "Lưu văn bản kèm giá trị băm của dữ liệu và tệp tại thời điểm sinh; so sánh giá trị băm cho biết tệp có bị thay đổi hay không."
+      }
+    ]
+  },
+  "en": {
+    "slug": "contract-template-governance-real-estate",
+    "title": "Contract Template Governance: Versions, Approval and Merging",
+    "description": "Govern templates for sale contracts, deposit agreements and payment notices: versioning, four-eyes approval, merge fields and control of generated documents.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "Every real estate project sends dozens of document types to buyers: deposit agreements, sale and purchase contracts, addenda, payment notices, handover notices and minutes, late-payment penalty notices. Most are produced from a handful of Word templates written by legal. The challenge is not drafting templates but governing them: who may change a template, which version is in use, and which template version produced the document a buyer received. When a clause is altered by mistake and used in hundreds of contracts before anyone notices, the cost of fixing it is huge."
+      },
+      {
+        "type": "p",
+        "text": "This article sets out principles for governing contract and transaction templates for developers."
+      },
+      {
+        "type": "h2",
+        "text": "Which templates need governance"
+      },
+      {
+        "type": "p",
+        "text": "It is not only the sale contract. Any document sent to buyers with legal or financial weight should come from an approved template:"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Deposit agreements, with the sale price, deposit amount and deposit terms.",
+          "Sale and purchase contracts and addenda, with schedule, penalty policy and handover terms.",
+          "Payment notices, with amount due, due date and receiving account.",
+          "Handover notices and handover minutes.",
+          "Late-payment penalty notices."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "The lifecycle of a template"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "template-lifecycle",
+          "kind": "flow",
+          "title": "The life of a template version",
+          "caption": "Approved templates are immutable; changes require a new version and fresh approval. Every generated document records the template version used.",
+          "alt": "Five-step flow: draft a Word template with merge fields, upload and check fields, approval by someone other than the uploader, template in force and immutable, retired when a new version arrives.",
+          "steps": [
+            {
+              "label": "Draft Word template",
+              "detail": "Clauses and merge fields"
+            },
+            {
+              "label": "Upload, check",
+              "detail": "Fields must exist in catalogue"
+            },
+            {
+              "label": "Approve",
+              "detail": "Not the uploader"
+            },
+            {
+              "label": "In force, immutable",
+              "detail": "Used to generate documents"
+            },
+            {
+              "label": "Retire",
+              "detail": "When a new version exists"
+            }
+          ],
+          "highlight": 2
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Drafting and checking merge fields"
+      },
+      {
+        "type": "p",
+        "text": "A template is a Word file with merge fields such as buyer name, unit code, price and amount in words, and repeating regions such as the installment table. Fields should come from a fixed catalogue defined by the system. On upload, the system checks that every field exists in the catalogue; a misspelled field is caught immediately instead of printing a blank on a buyer's contract."
+      },
+      {
+        "type": "h3",
+        "text": "Four-eyes approval"
+      },
+      {
+        "type": "p",
+        "text": "The uploader cannot approve. The approver, usually the head of legal, should be able to compare with the version in force to see which clauses changed. Once approved, the template is immutable: nobody can edit it, administrators included."
+      },
+      {
+        "type": "h3",
+        "text": "Versions and retirement"
+      },
+      {
+        "type": "p",
+        "text": "When the law changes or the company adjusts terms, create a new template version, approve it and retire the old one. Documents already generated from the old version are unaffected."
+      },
+      {
+        "type": "h2",
+        "text": "Merging data and personal data"
+      },
+      {
+        "type": "p",
+        "text": "When a document is generated, data is taken from the transaction, contract and schedule at that moment. Some fields contain personal data such as ID numbers and permanent addresses. Under personal data protection rules, displaying and exporting such data should be limited to authorised users, so the system should merge full personal data only when the person generating the document is allowed to see it at that time."
+      },
+      {
+        "type": "p",
+        "text": "Amounts in words are a small detail that causes big trouble. Typing them by hand invites mismatches with the figures; generating them from the amount removes the problem entirely."
+      },
+      {
+        "type": "h2",
+        "text": "Tracing generated documents"
+      },
+      {
+        "type": "p",
+        "text": "Each generated document should tell you which template and version it came from, what data it used and when, and who created it. An effective approach is to store it in the document repository with the template version and a digital fingerprint (hash) of the data and file. In a dispute, the company can show the document has not been altered since it was generated. Regenerating creates a new document version rather than overwriting."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "template-governance",
+          "kind": "matrix",
+          "title": "Who may do what with templates",
+          "caption": "Reference permission split. Separating upload, approval and generation means nobody can single-handedly change the terms buyers receive.",
+          "alt": "Example permission table: legal officer uploads templates; head of legal approves; contracts team generates documents; system administrator cannot edit approved templates.",
+          "corner": "Role",
+          "columns": [
+            "Upload",
+            "Approve",
+            "Generate"
+          ],
+          "rows": [
+            {
+              "label": "Legal officer",
+              "cells": [
+                "Yes",
+                "No",
+                "No"
+              ]
+            },
+            {
+              "label": "Head of legal",
+              "cells": [
+                "Yes",
+                "Yes, not own uploads",
+                "No"
+              ]
+            },
+            {
+              "label": "Contracts team",
+              "cells": [
+                "No",
+                "No",
+                "Yes"
+              ]
+            },
+            {
+              "label": "System administrator",
+              "cells": [
+                "No",
+                "No",
+                "No"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h2",
+        "text": "Example: updating a template after a legal change"
+      },
+      {
+        "type": "p",
+        "text": "Suppose a new regulation requires an additional clause on project information in sale contracts. Legal drafts a new template from the current one, adds the clause and uploads it as a new version. The head of legal compares it with the old version, confirms only the new clause differs and approves it. From the effective date, every new contract is generated from the new version. Signed contracts stay as they are; if they need the clause, the company uses an addendum based on a separately approved addendum template. The whole process leaves a trail, with no need to email every drafter to switch templates."
+      },
+      {
+        "type": "h2",
+        "text": "Common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Each contracts officer keeps a private copy of the template and edits it by habit.",
+          "Editing generated documents directly \"to save time\" without updating the source data.",
+          "Not recording which template version was used, so you cannot prove which terms applied.",
+          "Merging full personal data into every document, including internal ones that do not need it."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore governs templates"
+      },
+      {
+        "type": "p",
+        "text": "LandCore generates documents from Word (.docx) templates with merge fields and repeating installment rows for sale contracts, deposit agreements, payment notices, handover notices and minutes, and late-payment penalty notices. Templates are approved through a template workflow, the uploader cannot approve, and approved templates are immutable. The field catalogue is defined in the system, amounts in words are generated automatically, and personal data is merged only when the creator has permission. Documents are stored in the repository with the template version and a SHA-256 hash of the data and file; regeneration creates a new version. The system currently produces .docx files and does not export PDF directly."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should administrators be able to edit approved templates?",
+        "a": "No. Approved templates should be immutable for everyone; changes require a new version and new approval."
+      },
+      {
+        "q": "Are generated documents affected when a template version changes?",
+        "a": "No. They keep their content and record the template version used; the new version only applies to documents generated afterwards."
+      },
+      {
+        "q": "How do we prove a document has not been altered?",
+        "a": "Store it with a hash of the data and file at generation time; comparing hashes shows whether the file has changed."
+      }
+    ]
+  }
+}

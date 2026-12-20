@@ -1,0 +1,424 @@
+{
+ "key": "choosing-real-estate-software",
+ "published": "2026-09-20",
+ "topic": "real-estate-technology",
+ "cover": "home",
+ "modules": [
+  "projects",
+  "sales",
+  "administration"
+ ],
+ "related": [
+  "real-estate-erp-vs-spreadsheets",
+  "erp-implementation-roadmap-real-estate",
+  "real-estate-erp-guide"
+ ],
+ "vi": {
+  "slug": "cach-chon-phan-mem-quan-ly-bat-dong-san",
+  "title": "Cách chọn phần mềm quản lý bất động sản: 8 tiêu chí thực tế",
+  "description": "Tám tiêu chí chọn phần mềm quản lý bất động sản cho chủ đầu tư và sàn phân phối: nghiệp vụ, kiểm soát, phân quyền, dữ liệu, tích hợp, triển khai, AI và chi phí.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Thị trường phần mềm cho doanh nghiệp bất động sản tại Việt Nam khá đa dạng: CRM cho sàn môi giới, công cụ quản lý bảng hàng trực tuyến, phần mềm kế toán có thêm phân hệ bán hàng, và các hệ thống ERP chuyên ngành. Buổi demo nào cũng đẹp, danh sách tính năng nào cũng dài. Khó khăn thực sự là phân biệt phần mềm phù hợp với cách doanh nghiệp vận hành với phần mềm chỉ trông giống như vậy."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết đưa ra tám tiêu chí đánh giá, kèm câu hỏi cụ thể nên đặt cho nhà cung cấp trong buổi demo. Mục tiêu không phải tìm phần mềm “nhiều tính năng nhất”, mà tìm hệ thống kiểm soát tốt nhất những rủi ro lớn nhất của doanh nghiệp bạn."
+   },
+   {
+    "type": "h2",
+    "text": "Trước khi xem demo: viết ra ba rủi ro lớn nhất"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi doanh nghiệp có điểm đau riêng. Một chủ đầu tư đang mở bán thường lo bán trùng căn và chiết khấu vượt quyền. Một doanh nghiệp đang xây dựng lo thu tiền chậm và dòng tiền. Một sàn phân phối lo trùng khách giữa các đội và tính hoa hồng. Hãy viết ra ba rủi ro lớn nhất và yêu cầu nhà cung cấp trình diễn cách hệ thống xử lý chính những tình huống đó trên dữ liệu gần với thực tế, thay vì xem kịch bản demo chuẩn."
+   },
+   {
+    "type": "h2",
+    "text": "Tám tiêu chí đánh giá"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "criteria",
+     "kind": "matrix",
+     "title": "Tám tiêu chí và câu hỏi nên đặt trong buổi demo",
+     "caption": "Mỗi tiêu chí gắn với một câu hỏi kiểm chứng được ngay trong buổi demo, thay vì chỉ đọc danh sách tính năng.",
+     "alt": "Bảng tám tiêu chí chọn phần mềm quản lý bất động sản gồm nghiệp vụ, kiểm soát, phân quyền, dữ liệu, tích hợp, triển khai, AI và chi phí, mỗi tiêu chí kèm câu hỏi nên đặt cho nhà cung cấp.",
+     "corner": "Tiêu chí",
+     "columns": [
+      "Câu hỏi nên đặt",
+      "Mức ưu tiên"
+     ],
+     "rows": [
+      {
+       "label": "Nghiệp vụ BĐS",
+       "cells": [
+        "Trạng thái căn đổi thế nào?",
+        "Cao"
+       ]
+      },
+      {
+       "label": "Kiểm soát",
+       "cells": [
+        "Ai xác nhận phiếu thu?",
+        "Cao"
+       ]
+      },
+      {
+       "label": "Phân quyền",
+       "cells": [
+        "Đại lý thấy những gì?",
+        "Cao"
+       ]
+      },
+      {
+       "label": "Dữ liệu, báo cáo",
+       "cells": [
+        "KPI lấy từ đâu?",
+        "Trung bình"
+       ]
+      },
+      {
+       "label": "Tích hợp",
+       "cells": [
+        "Có API, khóa riêng?",
+        "Trung bình"
+       ]
+      },
+      {
+       "label": "Triển khai",
+       "cells": [
+        "Cloud hay máy chủ riêng?",
+        "Tùy doanh nghiệp"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "1. Phù hợp nghiệp vụ bất động sản"
+   },
+   {
+    "type": "p",
+    "text": "Hệ thống có hiểu cấu trúc dự án – giai đoạn, phân khu, tòa, tầng, căn – hay chỉ là danh sách sản phẩm phẳng? Trạng thái căn có vòng đời rõ ràng (sẵn sàng, giữ chỗ, đặt cọc, ký hợp đồng, bàn giao) và lịch sử chỉ ghi thêm không? Lịch thanh toán có theo từng hợp đồng, với đợt theo mốc tiến độ xây dựng không?"
+   },
+   {
+    "type": "h3",
+    "text": "2. Kiểm soát nội bộ"
+   },
+   {
+    "type": "p",
+    "text": "Yêu cầu nhà cung cấp chỉ ra các điểm “bốn mắt”: ai lập, ai xác nhận phiếu thu; ai soạn, ai duyệt hợp đồng; chiết khấu vượt hạn mức đi qua quy trình nào. Hệ thống tốt chặn người tạo tự duyệt ngay trong phần mềm, không chỉ dựa vào quy định giấy."
+   },
+   {
+    "type": "h3",
+    "text": "3. Phân quyền và cách ly dữ liệu"
+   },
+   {
+    "type": "p",
+    "text": "Hỏi cụ thể: một đại lý đăng nhập thấy những gì? Một nhân viên dự án A có xem được dự án B không? Nếu tập đoàn có nhiều pháp nhân, dữ liệu được cách ly ở đâu – giao diện hay cơ sở dữ liệu?"
+   },
+   {
+    "type": "h3",
+    "text": "4. Dữ liệu và báo cáo"
+   },
+   {
+    "type": "p",
+    "text": "KPI trên dashboard lấy trực tiếp từ dữ liệu giao dịch hay từ bảng tổng hợp nhập tay? Người dùng có tự dựng báo cáo được không, và báo cáo đó có tôn trọng quyền của người xem không?"
+   },
+   {
+    "type": "h3",
+    "text": "5. Tích hợp"
+   },
+   {
+    "type": "p",
+    "text": "Hệ thống có API cho đối tác, khóa API theo pháp nhân, giới hạn tần suất không? Có kết nối SMS, Zalo, email cho thông báo không? Có nhập, xuất Excel cho các danh mục lớn không?"
+   },
+   {
+    "type": "h3",
+    "text": "6. Triển khai và vận hành"
+   },
+   {
+    "type": "p",
+    "text": "Cloud, máy chủ riêng hay cả hai? Sao lưu, giám sát, cập nhật phiên bản do ai chịu trách nhiệm? Doanh nghiệp có quyền xuất toàn bộ dữ liệu của mình khi cần không?"
+   },
+   {
+    "type": "h3",
+    "text": "7. AI"
+   },
+   {
+    "type": "p",
+    "text": "Nếu nhà cung cấp quảng bá AI, hỏi: AI đọc dữ liệu theo quyền của ai? AI có ghi dữ liệu hay duyệt gì không? Có tắt được không? Chi phí AI tính thế nào? Câu trả lời “AI tự động hóa mọi thứ” nên được xem là tín hiệu cần thận trọng."
+   },
+   {
+    "type": "h3",
+    "text": "8. Chi phí tổng thể"
+   },
+   {
+    "type": "p",
+    "text": "Ngoài giá bản quyền, tính cả chi phí triển khai, chuyển dữ liệu, đào tạo, hạ tầng, tùy biến và nhân sự vận hành nội bộ trong ba năm."
+   },
+   {
+    "type": "h2",
+    "text": "Cách tổ chức một buổi demo hiệu quả"
+   },
+   {
+    "type": "p",
+    "text": "Một buổi demo có cấu trúc giúp so sánh công bằng giữa các nhà cung cấp:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Gửi trước cho nhà cung cấp ba kịch bản nghiệp vụ của doanh nghiệp, kèm dữ liệu mẫu đã che thông tin thật.",
+     "Mời đủ người dùng chính: kinh doanh, kế toán thu, pháp chế, IT.",
+     "Yêu cầu thao tác trực tiếp trên hệ thống, không dùng slide.",
+     "Chấm điểm theo bảng tiêu chí ngay sau buổi demo, khi ấn tượng còn rõ.",
+     "Xin tài khoản dùng thử hoặc buổi làm việc thứ hai với kịch bản ngoại lệ: hủy cọc, đổi căn, đổi phương thức thanh toán."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Những tín hiệu nên thận trọng"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Nhà cung cấp né tránh câu hỏi về phân quyền và nhật ký.",
+     "Mọi tùy biến đều “làm được ngay”, không cần phân tích.",
+     "Không có cách xuất dữ liệu đầy đủ khi chấm dứt hợp đồng.",
+     "Số liệu trình diễn trông quá hoàn hảo, không có trường hợp ngoại lệ nào."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "LandCore đáp ứng các tiêu chí ra sao"
+   },
+   {
+    "type": "p",
+    "text": "LandCore là hệ thống ERP AI-first cho chủ đầu tư, sàn phân phối và môi giới. Một số điểm có thể kiểm chứng trong buổi demo với dữ liệu mẫu: cấu trúc dự án nhiều cấp và vòng đời trạng thái căn có lịch sử; phiếu thu, bút toán, hợp đồng có người thứ hai xác nhận; phân quyền theo vai trò, pháp nhân và dự án với cách ly dữ liệu ở tầng cơ sở dữ liệu; dashboard và Report Studio lấy số từ dữ liệu giao dịch; khóa API cho đối tác; triển khai cloud hoặc máy chủ riêng; AI chỉ đọc và gợi ý, tắt mặc định."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Nên so sánh bao nhiêu nhà cung cấp?",
+    "a": "Thường ba đến bốn nhà cung cấp là đủ để có góc nhìn, nhiều hơn sẽ khó đánh giá sâu."
+   },
+   {
+    "q": "Có nên chọn phần mềm có nhiều tính năng nhất?",
+    "a": "Không nhất thiết. Nên chọn hệ thống kiểm soát tốt nhất các rủi ro lớn nhất của doanh nghiệp và có lộ trình phát triển phù hợp."
+   },
+   {
+    "q": "Buổi demo nên có những ai tham gia?",
+    "a": "Đại diện kinh doanh, kế toán thu, pháp chế và IT, cùng người ra quyết định cuối cùng."
+   }
+  ]
+ },
+ "en": {
+  "slug": "choosing-real-estate-software",
+  "title": "Choosing real estate management software: 8 practical criteria",
+  "description": "Eight criteria for choosing real estate management software: business fit, controls, access, data, integration, deployment, AI and total cost.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Vietnam’s market for real estate software is diverse: CRMs for brokerages, online inventory tools, accounting packages with a sales add-on and industry ERPs. Every demo looks good and every feature list is long. The real challenge is telling software that fits how you operate from software that only looks like it."
+   },
+   {
+    "type": "p",
+    "text": "This article gives eight evaluation criteria with concrete questions to ask in a demo. The goal is not the software with the most features, but the system that best controls your biggest risks."
+   },
+   {
+    "type": "h2",
+    "text": "Before the demo: write down your three biggest risks"
+   },
+   {
+    "type": "p",
+    "text": "Each company has its own pain points. A developer in launch mode fears double-selling and unauthorised discounts. One in construction fears slow collections and cash shortfalls. A distributor fears duplicate customers across teams and commission disputes. Write down your three biggest risks and ask vendors to show how the system handles exactly those situations on realistic data, instead of their standard script."
+   },
+   {
+    "type": "h2",
+    "text": "Eight criteria"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "criteria",
+     "kind": "matrix",
+     "title": "Eight criteria and the question to ask in a demo",
+     "caption": "Each criterion maps to a question you can verify during the demo instead of reading a feature list.",
+     "alt": "Table of criteria for choosing real estate management software – business fit, controls, access, data and reporting, integration, deployment – each with a question to ask the vendor and a priority.",
+     "corner": "Criterion",
+     "columns": [
+      "Question to ask",
+      "Priority"
+     ],
+     "rows": [
+      {
+       "label": "Real estate fit",
+       "cells": [
+        "How does unit status change?",
+        "High"
+       ]
+      },
+      {
+       "label": "Internal control",
+       "cells": [
+        "Who confirms receipts?",
+        "High"
+       ]
+      },
+      {
+       "label": "Access control",
+       "cells": [
+        "What does an agency see?",
+        "High"
+       ]
+      },
+      {
+       "label": "Data, reporting",
+       "cells": [
+        "Where do KPIs come from?",
+        "Medium"
+       ]
+      },
+      {
+       "label": "Integration",
+       "cells": [
+        "API with separate keys?",
+        "Medium"
+       ]
+      },
+      {
+       "label": "Deployment",
+       "cells": [
+        "Cloud or own servers?",
+        "Depends"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "1. Real estate business fit"
+   },
+   {
+    "type": "p",
+    "text": "Does the system understand project structure – phase, subdivision, block, floor, unit – or is it a flat product list? Does unit status follow a clear lifecycle (available, on hold, deposited, signed, handed over) with append-only history? Are payment schedules per contract, with instalments tied to construction milestones?"
+   },
+   {
+    "type": "h3",
+    "text": "2. Internal control"
+   },
+   {
+    "type": "p",
+    "text": "Ask the vendor to show the four-eyes points: who records and who confirms receipts; who drafts and who approves contracts; which workflow handles discounts above the limit. A good system blocks self-approval in the software, not just on paper."
+   },
+   {
+    "type": "h3",
+    "text": "3. Access control and data isolation"
+   },
+   {
+    "type": "p",
+    "text": "Be specific: what does an agency see when it logs in? Can a project A employee view project B? With several legal entities, where is data isolated – in the interface or in the database?"
+   },
+   {
+    "type": "h3",
+    "text": "4. Data and reporting"
+   },
+   {
+    "type": "p",
+    "text": "Do dashboard KPIs come straight from transactions or from manually entered summaries? Can users build their own reports, and do those reports respect the viewer’s permissions?"
+   },
+   {
+    "type": "h3",
+    "text": "5. Integration"
+   },
+   {
+    "type": "p",
+    "text": "Is there a partner API with per-entity keys and rate limits? SMS, Zalo and email connections for notifications? Excel import and export for large lists?"
+   },
+   {
+    "type": "h3",
+    "text": "6. Deployment and operations"
+   },
+   {
+    "type": "p",
+    "text": "Cloud, own servers or both? Who is responsible for backup, monitoring and upgrades? Can you export all your data whenever you need to?"
+   },
+   {
+    "type": "h3",
+    "text": "7. AI"
+   },
+   {
+    "type": "p",
+    "text": "If AI is promoted, ask: whose permissions does AI read under? Does it write or approve anything? Can it be switched off? How is AI cost charged? “AI automates everything” is a reason for caution."
+   },
+   {
+    "type": "h3",
+    "text": "8. Total cost"
+   },
+   {
+    "type": "p",
+    "text": "Beyond licences, count implementation, data migration, training, infrastructure, customisation and internal operating staff over three years."
+   },
+   {
+    "type": "h2",
+    "text": "Running an effective demo"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Send vendors three of your business scenarios in advance, with anonymised sample data.",
+     "Invite key users: sales, receivables, legal and IT.",
+     "Ask for live operation in the system, not slides.",
+     "Score against your criteria right after the demo.",
+     "Ask for a trial account or a second session on exceptions: deposit cancellation, unit swap, payment-method change."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Warning signs"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The vendor avoids questions about permissions and logs.",
+     "Every customisation is “easy, right away” without analysis.",
+     "There is no full data export when the contract ends.",
+     "Demo data looks too perfect, with no exceptions at all."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore meets these criteria"
+   },
+   {
+    "type": "p",
+    "text": "LandCore is an AI-first ERP for developers, distributors and brokerages. Points you can verify in a demo with sample data: multi-level project structure and a unit status lifecycle with history; receipts, journal entries and contracts confirmed by a second person; access by role, legal entity and project with database-level isolation; dashboards and Report Studio fed by transactions; partner API keys; cloud or on-premise deployment; and AI that only reads and suggests, off by default."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How many vendors should we compare?",
+    "a": "Three or four is usually enough for perspective; more makes deep evaluation hard."
+   },
+   {
+    "q": "Should we pick the software with the most features?",
+    "a": "Not necessarily. Pick the system that best controls your biggest risks and has a suitable roadmap."
+   },
+   {
+    "q": "Who should attend the demo?",
+    "a": "Representatives of sales, receivables, legal and IT, plus the final decision-maker."
+   }
+  ]
+ }
+}

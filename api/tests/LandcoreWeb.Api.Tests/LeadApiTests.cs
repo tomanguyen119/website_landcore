@@ -12,11 +12,11 @@ public sealed class LeadApiTests(ApiFactory f)
 {
     public static Dictionary<string, object?> ValidLead(string? marker = null) => new()
     {
-        ["type"] = "CONSULTATION", ["fullName"] = marker ?? "Nguyễn Văn Kiểm Thử", ["companyName"] = "Công ty Demo Xây dựng", ["jobTitle"] = "Giám đốc",
-        ["phone"] = "0901 234 567", ["email"] = "Test.User@Example.test", ["industry"] = "GENERAL_CONTRACTOR", ["companySize"] = "51-200",
-        ["activeProjects"] = "6-20", ["modules"] = new[] { "COST", "ESTIMATION" }, ["requirements"] = "Cần kiểm soát chi phí theo WBS.",
-        ["contactTime"] = "MORNING", ["consent"] = true, ["consentVersion"] = "2026-12-v2", ["locale"] = "vi", ["sourcePage"] = "/vi/dang-ky-tu-van",
-        ["website"] = "", ["elapsedMs"] = 15000, ["utmSource"] = "google", ["utmCampaign"] = "erp-q4", ["landingPage"] = "/vi/giai-phap/du-toan",
+        ["type"] = "DEMO", ["fullName"] = marker ?? "Nguyễn Văn Kiểm Thử", ["companyName"] = "Công ty Demo Địa ốc", ["jobTitle"] = "DIRECTOR",
+        ["phone"] = "0901 234 567", ["email"] = "Test.User@Example.test", ["industry"] = "DEVELOPER", ["companySize"] = "51-200",
+        ["projectCount"] = "3-5", ["modules"] = new[] { "INVENTORY", "SALES" }, ["deploymentMode"] = "CLOUD", ["requirements"] = "Cần quản lý giỏ hàng và giữ chỗ theo phân khu.",
+        ["consent"] = true, ["consentVersion"] = "2026-12-v2", ["locale"] = "vi", ["sourcePage"] = "/vi/demo",
+        ["website"] = "", ["elapsedMs"] = 15000, ["utmSource"] = "google", ["utmCampaign"] = "landcore-q4", ["landingPage"] = "/vi/features/land-inventory",
     };
 
     private static async Task<JsonElement> Json(HttpResponseMessage r) => (await r.Content.ReadFromJsonAsync<JsonElement>())!;
@@ -34,9 +34,12 @@ public sealed class LeadApiTests(ApiFactory f)
         var lead = await c.QuerySingleAsync("SELECT * FROM web.Lead WHERE Code = @code", new { code });
         Assert.Equal("NEW", (string)lead.Status);
         Assert.Equal("test.user@example.test", (string)lead.Email);
-        Assert.Equal("COST,ESTIMATION", (string)lead.Modules);
+        Assert.Equal("INVENTORY,SALES", (string)lead.Modules);
+        Assert.Equal("CLOUD", (string)lead.DeploymentMode);
+        Assert.Equal("3-5", (string)lead.ProjectCount);
+        Assert.Equal("DIRECTOR", (string)lead.JobTitle);
         Assert.Equal("google", (string)lead.UtmSource);
-        Assert.Equal("/vi/giai-phap/du-toan", (string)lead.LandingPage);
+        Assert.Equal("/vi/features/land-inventory", (string)lead.LandingPage);
         Assert.Equal("2026-12-v2", (string)lead.ConsentVersion);
         Assert.NotNull(lead.ConsentAt);
         Assert.Equal(64, ((string)lead.IpHash).Length); // hashed, never the raw IP
@@ -66,19 +69,19 @@ public sealed class LeadApiTests(ApiFactory f)
     }
 
     [Fact]
-    public async Task Quote_lead_from_pricing_page_stores_package_legal_entities_and_source()
+    public async Task Quote_lead_from_pricing_page_stores_package_deployment_and_source()
     {
-        var body = ValidLead("Báo giá Enterprise");
-        body["type"] = "QUOTE"; body["package"] = "ENTERPRISE"; body["legalEntities"] = "2-3"; body["leadSource"] = "PRICING_PAGE";
-        body["sourcePage"] = "/vi/bang-gia/nhan-bao-gia";
+        var body = ValidLead("Báo giá On-premise");
+        body["type"] = "QUOTE"; body["package"] = "ON_PREMISE"; body["deploymentMode"] = "ON_PREMISE"; body["leadSource"] = "PRICING_PAGE";
+        body["sourcePage"] = "/vi/pricing/request-a-quote";
         var res = await f.Https().PostAsJsonAsync("/api/leads", body);
         Assert.Equal(HttpStatusCode.OK, res.StatusCode);
         var code = (await Json(res)).GetProperty("data").GetProperty("code").GetString()!;
         await using var c = f.Sql();
-        var lead = await c.QuerySingleAsync("SELECT Type, Package, LegalEntities, LeadSource FROM web.Lead WHERE Code = @code", new { code });
+        var lead = await c.QuerySingleAsync("SELECT Type, Package, DeploymentMode, LeadSource FROM web.Lead WHERE Code = @code", new { code });
         Assert.Equal("QUOTE", (string)lead.Type);
-        Assert.Equal("ENTERPRISE", (string)lead.Package);
-        Assert.Equal("2-3", (string)lead.LegalEntities);
+        Assert.Equal("ON_PREMISE", (string)lead.Package);
+        Assert.Equal("ON_PREMISE", (string)lead.DeploymentMode);
         Assert.Equal("PRICING_PAGE", (string)lead.LeadSource);
     }
 
@@ -109,7 +112,10 @@ public sealed class LeadApiTests(ApiFactory f)
     [InlineData("industry", "HACKER", "invalid")]
     [InlineData("type", "OTHER", "invalid")]
     [InlineData("leadSource", "ADS", "invalid")]
-    [InlineData("legalEntities", "many", "invalid")]
+    [InlineData("deploymentMode", "MAINFRAME", "invalid")]
+    [InlineData("jobTitle", "Giám đốc", "invalid")]
+    [InlineData("projectCount", "6-20", "invalid")]
+    [InlineData("companySize", "huge", "invalid")]
     public async Task Invalid_fields_are_rejected(string field, string value, string error)
     {
         var body = ValidLead(); body[field] = value;
@@ -119,29 +125,36 @@ public sealed class LeadApiTests(ApiFactory f)
     }
 
     [Fact]
-    public async Task Work_and_assets_modules_are_accepted_and_unknown_modules_are_rejected()
+    public async Task All_landcore_modules_are_accepted_and_unknown_modules_are_rejected()
     {
-        var body = ValidLead(); body["modules"] = new[] { "WORK", "PROJECT", "ASSETS" };
+        var body = ValidLead(); body["modules"] = new[] { "CRM", "PROJECTS", "AI" };
         var ok = await f.Https().PostAsJsonAsync("/api/leads", body);
         Assert.Equal(HttpStatusCode.OK, ok.StatusCode);
         var code = (await Json(ok)).GetProperty("data").GetProperty("code").GetString()!;
         await using var c = f.Sql();
-        Assert.Equal("WORK,PROJECT,ASSETS", await c.ExecuteScalarAsync<string>("SELECT Modules FROM web.Lead WHERE Code = @code", new { code }));
+        Assert.Equal("CRM,PROJECTS,AI", await c.ExecuteScalarAsync<string>("SELECT Modules FROM web.Lead WHERE Code = @code", new { code }));
 
-        // the modules added later (quality & safety, BIM, documents, subcontracts, approvals, accounting, portals, carbon) – all 21 codes fit the column
-        body = ValidLead(); body["modules"] = new[] { "BIDDING", "ESTIMATION", "PROJECT", "WORK", "CONSTRUCTION", "QUALITY", "BIM", "DOCUMENTS", "ASSETS", "PROCUREMENT", "SUBCONTRACTS", "MATERIALS",
-            "CONTRACTS", "APPROVALS", "COST", "FINANCE", "ACCOUNTING", "PORTALS", "CARBON", "REPORTING", "AI" };
+        // every module code fits the column
+        body = ValidLead(); body["modules"] = LandcoreWeb.Api.Leads.LeadRules.Modules;
         var all = await f.Https().PostAsJsonAsync("/api/leads", body);
         Assert.Equal(HttpStatusCode.OK, all.StatusCode);
         var allCode = (await Json(all)).GetProperty("data").GetProperty("code").GetString()!;
         var stored = await c.ExecuteScalarAsync<string>("SELECT Modules FROM web.Lead WHERE Code = @code", new { code = allCode });
-        Assert.Equal(21, stored!.Split(',').Length);
-        Assert.Contains("ACCOUNTING", stored); Assert.Contains("PORTALS", stored); Assert.Contains("SUBCONTRACTS", stored); Assert.Contains("DOCUMENTS", stored);
+        Assert.Equal(LandcoreWeb.Api.Leads.LeadRules.Modules.Length, stored!.Split(',').Length);
 
-        body = ValidLead(); body["modules"] = new[] { "TASKS" };
+        // ConBase construction modules are not LandCore modules
+        body = ValidLead(); body["modules"] = new[] { "ESTIMATION" };
         var bad = await f.Https().PostAsJsonAsync("/api/leads", body);
         Assert.Equal(HttpStatusCode.BadRequest, bad.StatusCode);
         Assert.Equal("invalid", (await Json(bad)).GetProperty("errors").GetProperty("modules").GetString());
+    }
+
+    [Fact]
+    public async Task Contact_form_does_not_require_modules()
+    {
+        var body = ValidLead("Liên hệ chung"); body["type"] = "CONTACT"; body["modules"] = Array.Empty<string>(); body["deploymentMode"] = null;
+        var res = await f.Https().PostAsJsonAsync("/api/leads", body);
+        Assert.Equal(HttpStatusCode.OK, res.StatusCode);
     }
 
     [Fact]

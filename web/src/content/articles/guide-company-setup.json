@@ -1,0 +1,388 @@
+{
+ "key": "guide-company-setup",
+ "published": "2026-09-26",
+ "topic": "guides",
+ "cover": "orgChart",
+ "modules": [
+  "administration",
+  "projects",
+  "documents"
+ ],
+ "related": [
+  "role-based-access-real-estate",
+  "business-rules-configuration",
+  "multi-entity-real-estate-group"
+ ],
+ "vi": {
+  "slug": "huong-dan-thiet-lap-cong-ty-tren-he-thong",
+  "title": "Hướng dẫn thiết lập công ty mới trên hệ thống quản trị BĐS",
+  "description": "Thứ tự thiết lập một doanh nghiệp bất động sản trên hệ thống quản trị: pháp nhân, tổ chức, người dùng, vai trò, quy tắc, danh mục, dự án, sản phẩm và bảng giá.",
+  "category": "Hướng dẫn thực hành",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 4,
+  "body": [
+   {
+    "type": "p",
+    "text": "Ngày đầu triển khai một hệ thống quản trị, câu hỏi phổ biến nhất không phải “tính năng này dùng thế nào” mà là “bắt đầu từ đâu”. Thiết lập sai thứ tự – ví dụ nhập sản phẩm trước khi có danh mục loại sản phẩm, hay tạo bảng giá trước khi quy tắc tính VAT được duyệt – dẫn tới phải làm lại nhiều lần và dữ liệu không nhất quán."
+   },
+   {
+    "type": "p",
+    "text": "Hướng dẫn này đưa ra thứ tự thiết lập một doanh nghiệp bất động sản mới trên hệ thống, chia thành bảy giai đoạn. Mỗi giai đoạn có đầu ra rõ ràng và người chịu trách nhiệm, để ban dự án triển khai theo dõi được tiến độ."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "setup-order",
+     "kind": "flow",
+     "title": "Thứ tự thiết lập doanh nghiệp trên hệ thống",
+     "caption": "Nền tảng tổ chức và quyền đi trước, quy tắc và danh mục tiếp theo, dữ liệu dự án và bán hàng sau cùng.",
+     "alt": "Sơ đồ sáu bước thiết lập doanh nghiệp bất động sản trên hệ thống: pháp nhân và tổ chức, người dùng và vai trò, quy tắc nghiệp vụ, danh mục, dự án và sản phẩm, bảng giá và chính sách.",
+     "steps": [
+      {
+       "label": "Pháp nhân, tổ chức",
+       "detail": "Công ty, phòng ban, chức danh"
+      },
+      {
+       "label": "Người dùng, vai trò",
+       "detail": "Quyền, phạm vi, 2FA"
+      },
+      {
+       "label": "Quy tắc nghiệp vụ",
+       "detail": "Lập, duyệt, ngày hiệu lực"
+      },
+      {
+       "label": "Danh mục",
+       "detail": "Loại SP, giấy tờ, nguồn lead"
+      },
+      {
+       "label": "Dự án, sản phẩm",
+       "detail": "Giai đoạn, phân khu, căn"
+      },
+      {
+       "label": "Bảng giá, chính sách",
+       "detail": "Thanh toán, khuyến mãi, phạt"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Nền tảng: tổ chức, người dùng và bảo mật"
+   },
+   {
+    "type": "p",
+    "text": "Hai giai đoạn đầu tạo khung cho mọi thứ phía sau. Sai sót ở đây – một pháp nhân khai báo thiếu, một vai trò cấp quá rộng – sẽ lan sang toàn bộ dữ liệu và quy trình, nên cần người có thẩm quyền xác nhận trước khi đi tiếp."
+   },
+   {
+    "type": "h3",
+    "text": "Giai đoạn 1: Pháp nhân và cơ cấu tổ chức"
+   },
+   {
+    "type": "p",
+    "text": "Người chịu trách nhiệm: quản trị hệ thống cùng phòng hành chính – nhân sự."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Khai báo các pháp nhân: công ty mẹ, công ty dự án, công ty phân phối nếu có. Mỗi pháp nhân là một ranh giới dữ liệu.",
+     "Dựng cây phòng ban theo pháp nhân, trưởng phòng, chức danh.",
+     "Tạo hồ sơ nhân viên gắn với người dùng nội bộ và quản lý trực tiếp – thông tin này được dùng để xác định người duyệt theo tổ chức."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Giai đoạn 2: Người dùng, vai trò và bảo mật"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Thiết kế danh sách vai trò theo công việc trước, sau đó mới tạo người dùng.",
+     "Gán người dùng vào vai trò kèm phạm vi pháp nhân và dự án.",
+     "Quyết định vai trò nào bắt buộc xác thực hai bước, ví dụ kế toán, quản trị hệ thống, người duyệt thanh toán.",
+     "Gán vai trò trọng yếu qua quy trình duyệt."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Giai đoạn 3: Quy tắc nghiệp vụ và quy trình phê duyệt"
+   },
+   {
+    "type": "p",
+    "text": "Đây là giai đoạn cần nhiều quyết định nhất từ ban điều hành, pháp chế và kế toán trưởng:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Quy tắc thu cọc và trần thu tiền theo luật, quy tắc tính VAT, phí bảo trì và làm tròn.",
+     "Chính sách phạt chậm thanh toán – không có mức mặc định, doanh nghiệp phải tự quyết.",
+     "Danh mục hồ sơ bắt buộc để mở cổng bán hàng.",
+     "Quy trình phê duyệt cho từng loại chứng từ: bước, ngưỡng, người duyệt."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Mỗi quy tắc được lập, gửi duyệt và có ngày hiệu lực. Nếu một quy tắc chưa cấu hình, hệ thống nên chặn nghiệp vụ liên quan thay vì tự giả định."
+   },
+   {
+    "type": "h2",
+    "text": "Giai đoạn 4: Danh mục dùng chung"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Loại sản phẩm (căn hộ, nhà phố, biệt thự, đất nền, shophouse…).",
+     "Loại giấy tờ pháp lý.",
+     "Nguồn lead, kênh chiến dịch, loại hoạt động chăm sóc, lý do mất lead.",
+     "Phân loại yêu cầu hỗ trợ khách hàng.",
+     "Hệ thống tài khoản kế toán và kỳ kế toán, do kế toán khai báo theo chế độ doanh nghiệp áp dụng."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Giai đoạn 5: Dự án và sản phẩm"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tạo dự án với địa chỉ theo danh mục đơn vị hành chính hai cấp hiện hành (tỉnh – xã).",
+     "Dựng giai đoạn, cây phân khu hoặc tòa.",
+     "Nhập sản phẩm hàng loạt từ file, dùng bước xem trước để sửa dòng lỗi trước khi xác nhận.",
+     "Ghi nhận thửa đất và hồ sơ pháp lý, để người thứ hai xác minh."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Giai đoạn 6: Bảng giá, phương thức thanh toán và chính sách"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Tạo bảng giá phiên bản đầu, gửi duyệt và đặt ngày hiệu lực.",
+     "Khai báo phương thức thanh toán: các đợt, điều kiện đến hạn, thời hạn bằng chữ in trên hợp đồng.",
+     "Khai báo chính sách bán hàng, khuyến mãi và ngân sách.",
+     "Hợp đồng phân phối và chính sách hoa hồng cho từng đại lý."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Giai đoạn 7: Kiểm tra, đào tạo và chạy thật"
+   },
+   {
+    "type": "p",
+    "text": "Trước khi mở cho người dùng, chạy thử một giao dịch hoàn chỉnh trên môi trường kiểm thử: giữ chỗ, đặt cọc, phiếu thu có người thứ hai xác nhận, hợp đồng, lịch thanh toán. Kiểm tra báo cáo đầu tiên có đúng số liệu. Đồng thời rà lại danh sách người dùng và vai trò một lần cuối, vì sai sót về quyền rất khó phát hiện khi hệ thống đã chạy thật."
+   },
+   {
+    "type": "p",
+    "text": "Đào tạo nên chia theo vai trò thay vì một buổi chung cho tất cả: nhân viên kinh doanh tập trung vào bảng hàng, giữ chỗ, báo giá; kế toán thu tập trung vào phiếu thu, xác nhận và công nợ; trưởng phòng tập trung vào hộp duyệt và dashboard. Mỗi nhóm nên thực hành trên dữ liệu kiểm thử với chính các tình huống họ gặp hằng ngày. Sau khi chạy thật, duy trì một kênh hỗ trợ trong hai tuần đầu và ghi lại câu hỏi thường gặp để bổ sung vào tài liệu hướng dẫn nội bộ."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ thiết lập như thế nào"
+   },
+   {
+    "type": "p",
+    "text": "LandCore có bộ hướng dẫn sử dụng tiếng Việt theo phân hệ, kèm mục lục và thứ tự thiết lập doanh nghiệp mới; nút “Hướng dẫn” ở đầu mỗi trang mở đúng hướng dẫn liên quan. Các màn hình quản trị gồm pháp nhân, sơ đồ tổ chức, người dùng, vai trò và quyền, quy tắc nghiệp vụ lập – duyệt có căn cứ, quy trình phê duyệt, danh mục động, loại sản phẩm, loại giấy tờ pháp lý và danh mục đơn vị hành chính. Sản phẩm nhập hàng loạt có xem trước; bảng giá, phương thức thanh toán, chính sách phạt và hoa hồng đều có phiên bản và quy trình duyệt."
+   }
+  ],
+  "faq": [
+   {
+    "q": "Thiết lập một công ty mới mất bao lâu?",
+    "a": "Phụ thuộc chủ yếu vào thời gian ra quyết định cho quy tắc nghiệp vụ và chất lượng dữ liệu sản phẩm. Phần cấu hình kỹ thuật thường nhanh hơn phần thống nhất nghiệp vụ."
+   },
+   {
+    "q": "Có thể thiết lập dự án trước khi có đủ quy tắc không?",
+    "a": "Có thể tạo dự án và nhập sản phẩm, nhưng các nghiệp vụ phụ thuộc quy tắc như báo giá, thu cọc sẽ bị chặn cho đến khi quy tắc được duyệt."
+   },
+   {
+    "q": "Ai nên là người duyệt quy tắc nghiệp vụ?",
+    "a": "Người có thẩm quyền theo từng loại quy tắc: pháp chế cho quy tắc pháp lý, kế toán trưởng cho quy tắc kế toán, giám đốc kinh doanh cho chính sách bán hàng."
+   }
+  ]
+ },
+ "en": {
+  "slug": "guide-setting-up-a-company",
+  "title": "Guide: setting up a new company in a real estate ERP",
+  "description": "The order for setting up a real estate company in a management system: legal entities, organisation, users, roles, rules, lists, projects, units and prices.",
+  "category": "Guides",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "On day one of a new system, the most common question is not “how does this feature work” but “where do we start?” Setting up in the wrong order – importing units before product types exist, or creating price lists before the VAT rule is approved – means rework and inconsistent data."
+   },
+   {
+    "type": "p",
+    "text": "This guide gives the order for setting up a new real estate company in seven stages, each with a clear output and owner so the project team can track progress."
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "setup-order",
+     "kind": "flow",
+     "title": "Setup order for a company in the system",
+     "caption": "Organisation and permissions first, then rules and lists, then project and sales data.",
+     "alt": "Six-step setup flow for a real estate company: legal entities and organisation, users and roles, business rules, master lists, projects and units, price lists and policies.",
+     "steps": [
+      {
+       "label": "Entities, organisation",
+       "detail": "Companies, departments, titles"
+      },
+      {
+       "label": "Users, roles",
+       "detail": "Permissions, scope, 2FA"
+      },
+      {
+       "label": "Business rules",
+       "detail": "Draft, approve, effective date"
+      },
+      {
+       "label": "Master lists",
+       "detail": "Product types, documents, lead sources"
+      },
+      {
+       "label": "Projects, units",
+       "detail": "Phases, subdivisions, units"
+      },
+      {
+       "label": "Prices, policies",
+       "detail": "Payment, promotions, penalties"
+      }
+     ]
+    }
+   },
+   {
+    "type": "h2",
+    "text": "Foundation: organisation, users and security"
+   },
+   {
+    "type": "p",
+    "text": "The first two stages frame everything that follows. Mistakes here – a missing legal entity, an over-broad role – spread into all data and processes, so have them confirmed before moving on."
+   },
+   {
+    "type": "h3",
+    "text": "Stage 1: Legal entities and organisation"
+   },
+   {
+    "type": "p",
+    "text": "Owner: system administrator with HR and administration."
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Declare legal entities: parent company, project companies, distribution company if any. Each entity is a data boundary.",
+     "Build the department tree per entity, with heads and job titles.",
+     "Create employee profiles linked to internal users and line managers – used to route approvals by organisation."
+    ]
+   },
+   {
+    "type": "h3",
+    "text": "Stage 2: Users, roles and security"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Design job-based roles first, then create users.",
+     "Assign users to roles with legal-entity and project scope.",
+     "Decide which roles require two-factor authentication – for example accounting, administrators and payment approvers.",
+     "Assign critical roles through approval."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Stage 3: Business rules and approval workflows"
+   },
+   {
+    "type": "p",
+    "text": "This stage needs the most decisions from management, legal and the chief accountant:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Deposit and statutory collection-cap rules; VAT, maintenance fee and rounding rules.",
+     "The late-payment penalty policy – there is no default; the company decides.",
+     "The required document list for opening the sales gate.",
+     "Approval workflows per document type: steps, thresholds, approvers."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Each rule is drafted, approved and given an effective date. If a rule is not configured, the system should block the dependent process instead of assuming a value."
+   },
+   {
+    "type": "h2",
+    "text": "Stage 4: Shared master lists"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Product types (apartment, townhouse, villa, land plot, shophouse…).",
+     "Legal document types.",
+     "Lead sources, campaign channels, activity types, lost-lead reasons.",
+     "Customer-service ticket categories.",
+     "Chart of accounts and accounting periods, declared by accounting under the company’s applicable regime."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Stage 5: Projects and units"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Create projects with addresses from the current two-level administrative unit list (province – commune).",
+     "Build phases and the subdivision or block tree.",
+     "Bulk-import units from a file, using the preview step to fix faulty rows before confirming.",
+     "Record land parcels and legal documents for verification by a second person."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Stage 6: Prices, payment methods and policies"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Create the first price-list version, submit it and set its effective date.",
+     "Declare payment methods: instalments, due conditions and the written due terms printed on contracts.",
+     "Declare sales policies, promotions and budgets.",
+     "Distribution contracts and commission policies per agency."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Stage 7: Test, train and go live"
+   },
+   {
+    "type": "p",
+    "text": "Before opening to users, run one complete transaction in a test environment: hold, deposit, receipt confirmed by a second person, contract, payment schedule. Check that the first report shows the right numbers, and review users and roles one last time – permission mistakes are hard to spot once the system is live."
+   },
+   {
+    "type": "p",
+    "text": "Train by role rather than in one session for everyone: sales on inventory, holds and quotes; receivables on receipts, confirmation and ageing; managers on the approval inbox and dashboards. Let each group practise their daily situations on test data, keep a support channel open for the first two weeks and turn recurring questions into internal guidance."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports setup"
+   },
+   {
+    "type": "p",
+    "text": "LandCore ships Vietnamese user guides per module, with a table of contents and a setup order for new companies; a “Guide” button at the top of each page opens the relevant guide. Administration screens cover legal entities, the org chart, users, roles and permissions, business rules with draft-and-approve, approval workflows, dynamic lists, product types, legal document types and administrative units. Unit import has a preview; price lists, payment methods, penalty and commission policies are versioned and approved."
+   }
+  ],
+  "faq": [
+   {
+    "q": "How long does setting up a new company take?",
+    "a": "Mostly it depends on how quickly business rules are decided and how clean the unit data is. Technical configuration is usually faster than business agreement."
+   },
+   {
+    "q": "Can we set up projects before all rules exist?",
+    "a": "You can create projects and import units, but rule-dependent processes such as quotes and deposits stay blocked until the rules are approved."
+   },
+   {
+    "q": "Who should approve business rules?",
+    "a": "The authority for each rule type: legal for legal rules, the chief accountant for accounting rules, the sales director for sales policies."
+   }
+  ]
+ }
+}

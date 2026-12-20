@@ -1,0 +1,416 @@
+{
+ "key": "delegation-of-authority",
+ "published": "2026-10-12",
+ "topic": "real-estate-technology",
+ "cover": "delegations",
+ "modules": [
+  "documents",
+  "administration",
+  "contracts"
+ ],
+ "related": [
+  "approval-workflow-design",
+  "signing-authority-two-person",
+  "role-based-access-real-estate"
+ ],
+ "vi": {
+  "slug": "uy-quyen-phe-duyet-doanh-nghiep-bat-dong-san",
+  "title": "Ủy quyền phê duyệt: để quy trình không tắc khi lãnh đạo vắng mặt",
+  "description": "Cách thiết kế ủy quyền phê duyệt trong doanh nghiệp bất động sản: phạm vi, thời hạn, người nhận ủy quyền, giới hạn tự duyệt, thẩm quyền ký và lưu vết đầy đủ.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Một tuần đi công tác của giám đốc kinh doanh có thể làm tắc cả chục báo giá chiết khấu, hai hợp đồng mua bán và một đề nghị thanh toán hoa hồng. Khách hàng chờ, đại lý phàn nàn, và cuối cùng ai đó gửi ảnh chụp màn hình qua tin nhắn để “duyệt tạm”. Khi có tranh chấp, không ai chứng minh được người duyệt thật sự là ai."
+   },
+   {
+    "type": "p",
+    "text": "Ủy quyền phê duyệt là cơ chế đơn giản để tránh tình trạng này, nhưng nếu thiết kế lỏng lẻo, nó lại trở thành lỗ hổng kiểm soát: một người nhận ủy quyền rộng có thể tự duyệt chứng từ của chính mình, hoặc ủy quyền không bao giờ hết hạn. Bài viết trình bày cách thiết kế ủy quyền vừa giúp quy trình không tắc, vừa giữ nguyên kiểm soát."
+   },
+   {
+    "type": "h2",
+    "text": "Ủy quyền phê duyệt khác thẩm quyền ký"
+   },
+   {
+    "type": "p",
+    "text": "Cần phân biệt hai khái niệm thường bị gộp:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Ủy quyền phê duyệt: người có quyền duyệt một loại chứng từ trong hệ thống giao việc duyệt cho người khác trong một khoảng thời gian.",
+     "Thẩm quyền ký: người được phép ký hợp đồng, biên bản với khách hàng nhân danh doanh nghiệp, thường gắn với giấy ủy quyền theo quy định pháp luật và điều lệ doanh nghiệp."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Ủy quyền phê duyệt trong hệ thống không thay thế giấy ủy quyền ký theo pháp luật. Hai danh sách này nên được quản lý riêng và đối chiếu với nhau."
+   },
+   {
+    "type": "h2",
+    "text": "Năm yếu tố của một ủy quyền"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "delegation-elements",
+     "kind": "tree",
+     "title": "Năm yếu tố của một ủy quyền phê duyệt",
+     "caption": "Ủy quyền rõ ràng xác định ai giao cho ai, cho loại chứng từ nào, trong bao lâu và với giới hạn gì.",
+     "alt": "Sơ đồ cây năm yếu tố của ủy quyền phê duyệt: người ủy quyền, người nhận ủy quyền, phạm vi chứng từ, thời hạn có ngày kết thúc và các giới hạn như không tự duyệt, không ủy quyền lại.",
+     "root": "Ủy quyền phê duyệt",
+     "children": [
+      {
+       "label": "Người ủy quyền",
+       "children": [
+        "Có quyền duyệt gốc"
+       ]
+      },
+      {
+       "label": "Người nhận",
+       "children": [
+        "Thẩm quyền tương đương"
+       ]
+      },
+      {
+       "label": "Phạm vi",
+       "children": [
+        "Loại chứng từ",
+        "Pháp nhân"
+       ]
+      },
+      {
+       "label": "Thời hạn",
+       "children": [
+        "Ngày bắt đầu",
+        "Ngày kết thúc"
+       ]
+      },
+      {
+       "label": "Giới hạn",
+       "children": [
+        "Không tự duyệt",
+        "Không ủy quyền lại"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "Người nhận ủy quyền"
+   },
+   {
+    "type": "p",
+    "text": "Nên là người có vị trí và hiểu biết tương đương, thường là cấp phó hoặc đồng cấp ở bộ phận liên quan. Tránh ủy quyền cho cấp dưới trực tiếp của người trình chứng từ, vì áp lực quan hệ có thể làm giảm tính độc lập."
+   },
+   {
+    "type": "h3",
+    "text": "Phạm vi"
+   },
+   {
+    "type": "p",
+    "text": "Ủy quyền theo loại chứng từ cụ thể (ví dụ chỉ báo giá chiết khấu, không gồm hợp đồng), theo pháp nhân và nếu cần theo ngưỡng giá trị. Ủy quyền “toàn bộ quyền duyệt” nên là ngoại lệ hiếm, có phê duyệt riêng."
+   },
+   {
+    "type": "h3",
+    "text": "Thời hạn"
+   },
+   {
+    "type": "p",
+    "text": "Mọi ủy quyền phải có ngày bắt đầu và ngày kết thúc. Khi hết hạn, quyền duyệt tự trở về người ủy quyền mà không cần ai nhớ để thu hồi."
+   },
+   {
+    "type": "h3",
+    "text": "Giới hạn"
+   },
+   {
+    "type": "p",
+    "text": "Hai giới hạn nên được hệ thống chặn cứng: người nhận ủy quyền không được duyệt chứng từ do chính họ tạo hoặc trình, và không được ủy quyền tiếp cho người khác."
+   },
+   {
+    "type": "h2",
+    "text": "Tình huống thường gặp"
+   },
+   {
+    "type": "h3",
+    "text": "Lãnh đạo đi công tác ngắn ngày"
+   },
+   {
+    "type": "p",
+    "text": "Ủy quyền cho cấp phó trong ba đến năm ngày cho các loại chứng từ cần xử lý nhanh như báo giá chiết khấu, đề nghị hoàn tiền. Hợp đồng mua bán có thể giữ lại nếu người ủy quyền vẫn duyệt được từ xa qua thiết bị di động."
+   },
+   {
+    "type": "h3",
+    "text": "Nghỉ phép dài hoặc thay đổi nhân sự"
+   },
+   {
+    "type": "p",
+    "text": "Với vắng mặt dài, nên điều chỉnh vai trò hoặc người duyệt trong quy trình thay vì kéo dài ủy quyền. Ủy quyền là giải pháp tạm thời, không phải cách thay đổi cơ cấu."
+   },
+   {
+    "type": "h3",
+    "text": "Chứng từ đang chờ duyệt khi bắt đầu ủy quyền"
+   },
+   {
+    "type": "p",
+    "text": "Cần quyết định rõ: chứng từ đã ở bước duyệt của người ủy quyền có chuyển sang người nhận không? Cách an toàn là áp dụng cho chứng từ đến bước duyệt trong thời gian ủy quyền, và ghi rõ người duyệt thực tế là ai, duyệt thay cho ai."
+   },
+   {
+    "type": "h2",
+    "text": "Ví dụ một chính sách ủy quyền ngắn gọn"
+   },
+   {
+    "type": "p",
+    "text": "Một chủ đầu tư quy mô vừa có thể ban hành chính sách ủy quyền phê duyệt chỉ trong một trang, gồm các điểm sau. Thứ nhất, mọi ủy quyền được tạo trên hệ thống, không chấp nhận ủy quyền qua tin nhắn hay email. Thứ hai, thời hạn tối đa của một ủy quyền là mười bốn ngày; vắng mặt dài hơn phải điều chỉnh quy trình duyệt. Thứ ba, ủy quyền duyệt hợp đồng mua bán và đề nghị thanh toán trên một ngưỡng giá trị cần tổng giám đốc đồng ý. Thứ tư, người nhận ủy quyền phải có cùng cấp hoặc cấp phó của người ủy quyền, không thuộc bộ phận trình chứng từ. Thứ năm, kiểm soát nội bộ rà danh sách ủy quyền mỗi tháng."
+   },
+   {
+    "type": "p",
+    "text": "Chính sách ngắn giúp mọi người nhớ và tuân thủ. Phần còn lại – không tự duyệt, không ủy quyền lại, tự hết hạn – nên được hệ thống thực thi thay vì dựa vào trí nhớ của từng người."
+   },
+   {
+    "type": "h2",
+    "text": "Lưu vết và rà soát"
+   },
+   {
+    "type": "p",
+    "text": "Mỗi lần duyệt theo ủy quyền phải ghi đủ: người duyệt thực tế, duyệt thay cho ai, theo ủy quyền nào. Định kỳ, kiểm soát nội bộ nên rà danh sách ủy quyền đang hiệu lực, ủy quyền kéo dài bất thường và tỷ lệ chứng từ được duyệt theo ủy quyền ở từng bộ phận. Tỷ lệ cao kéo dài có thể là dấu hiệu cơ cấu duyệt không còn phù hợp."
+   },
+   {
+    "type": "h2",
+    "text": "Ủy quyền và quyền riêng tư"
+   },
+   {
+    "type": "p",
+    "text": "Khi chọn người nhận ủy quyền trên hệ thống, người dùng cần tra cứu đồng nghiệp. Việc tra cứu này chỉ nên hiển thị tên và chức danh, không làm lộ thông tin cá nhân khác như số điện thoại hay email riêng. Đây là chi tiết nhỏ nhưng thể hiện nguyên tắc tối thiểu hóa dữ liệu."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore hỗ trợ ủy quyền như thế nào"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Bộ máy phê duyệt hỗ trợ ủy quyền có thời hạn; màn hình ủy quyền duyệt cho phép người dùng tự tạo ủy quyền, tra cứu đồng nghiệp chỉ lộ tên.",
+     "Nguyên tắc bốn mắt được giữ khi duyệt theo ủy quyền: người tạo hoặc trình chứng từ không tự duyệt.",
+     "Lịch sử phê duyệt ghi người duyệt thực tế; chuông thông báo và email báo cho người liên quan.",
+     "Thẩm quyền ký hợp đồng được quản lý riêng; ký hợp đồng ghi nhận bởi một người và người thứ hai xác nhận."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Ủy quyền phê duyệt có thay thế giấy ủy quyền ký hợp đồng không?",
+    "a": "Không. Ủy quyền trong hệ thống chỉ giao việc duyệt chứng từ nội bộ; thẩm quyền ký với khách hàng phải theo giấy ủy quyền hợp lệ theo quy định pháp luật và điều lệ."
+   },
+   {
+    "q": "Có nên cho phép ủy quyền không thời hạn?",
+    "a": "Không nên. Mọi ủy quyền cần ngày kết thúc; vắng mặt dài nên được xử lý bằng điều chỉnh vai trò hoặc quy trình duyệt."
+   },
+   {
+    "q": "Người nhận ủy quyền có duyệt được chứng từ của chính họ không?",
+    "a": "Không. Hệ thống nên chặn cứng trường hợp này để giữ nguyên tắc tách nhiệm vụ."
+   }
+  ]
+ },
+ "en": {
+  "slug": "delegation-of-approval-authority",
+  "title": "Delegating approval authority so work never stalls",
+  "description": "Designing approval delegation in real estate companies: scope, duration, the delegate, no self-approval, signing authority and a complete audit trail.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "One business trip by the sales director can stall a dozen discounted quotes, two sale contracts and a commission payment request. Customers wait, agencies complain, and eventually someone sends a screenshot by chat to “approve for now”. In a dispute, nobody can prove who really approved."
+   },
+   {
+    "type": "p",
+    "text": "Approval delegation is a simple mechanism to avoid this, but designed loosely it becomes a control gap: a broadly empowered delegate approves their own documents, or a delegation never expires. This article shows how to design delegation that keeps work flowing without weakening control."
+   },
+   {
+    "type": "h2",
+    "text": "Approval delegation is not signing authority"
+   },
+   {
+    "type": "p",
+    "text": "Two concepts are often merged:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Approval delegation: a person with approval rights for a document type hands the approval task to someone else for a period, inside the system.",
+     "Signing authority: a person allowed to sign contracts and minutes with customers on behalf of the company, usually backed by a power of attorney under the law and the company charter."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Delegation in the system does not replace a legal power of attorney. Manage the two lists separately and reconcile them."
+   },
+   {
+    "type": "h2",
+    "text": "Five elements of a delegation"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "delegation-elements",
+     "kind": "tree",
+     "title": "Five elements of an approval delegation",
+     "caption": "A clear delegation states who delegates to whom, for which documents, for how long and with which limits.",
+     "alt": "Tree of five elements of approval delegation: delegator, delegate, scope of documents, period with an end date and limits such as no self-approval and no re-delegation.",
+     "root": "Approval delegation",
+     "children": [
+      {
+       "label": "Delegator",
+       "children": [
+        "Holds the original right"
+       ]
+      },
+      {
+       "label": "Delegate",
+       "children": [
+        "Equivalent authority"
+       ]
+      },
+      {
+       "label": "Scope",
+       "children": [
+        "Document types",
+        "Legal entity"
+       ]
+      },
+      {
+       "label": "Period",
+       "children": [
+        "Start date",
+        "End date"
+       ]
+      },
+      {
+       "label": "Limits",
+       "children": [
+        "No self-approval",
+        "No re-delegation"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "type": "h3",
+    "text": "The delegate"
+   },
+   {
+    "type": "p",
+    "text": "A person of equivalent position and knowledge, usually a deputy or peer in the relevant area. Avoid delegating to a direct report of the submitter, as relationship pressure weakens independence."
+   },
+   {
+    "type": "h3",
+    "text": "Scope"
+   },
+   {
+    "type": "p",
+    "text": "Delegate specific document types (say, discounted quotes but not contracts), per legal entity and, if needed, up to a value threshold. “All approval rights” should be a rare exception with its own approval."
+   },
+   {
+    "type": "h3",
+    "text": "Period"
+   },
+   {
+    "type": "p",
+    "text": "Every delegation needs a start and end date. When it expires, rights return automatically – nobody has to remember to revoke them."
+   },
+   {
+    "type": "h3",
+    "text": "Limits"
+   },
+   {
+    "type": "p",
+    "text": "The system should hard-block two things: the delegate approving documents they created or submitted, and re-delegating to someone else."
+   },
+   {
+    "type": "h2",
+    "text": "Typical situations"
+   },
+   {
+    "type": "h3",
+    "text": "Short business trips"
+   },
+   {
+    "type": "p",
+    "text": "Delegate to a deputy for three to five days for urgent document types such as discounted quotes and refund requests. Contracts can stay with the delegator if they can still approve remotely on mobile."
+   },
+   {
+    "type": "h3",
+    "text": "Long leave or staff changes"
+   },
+   {
+    "type": "p",
+    "text": "For long absences, adjust roles or workflow approvers rather than extending a delegation. Delegation is temporary, not a way to restructure."
+   },
+   {
+    "type": "h3",
+    "text": "Documents already pending"
+   },
+   {
+    "type": "p",
+    "text": "Decide whether documents already at the delegator’s step move to the delegate. A safe rule: the delegation applies to documents reaching that step during the period, and the record shows who actually approved on whose behalf."
+   },
+   {
+    "type": "h2",
+    "text": "A one-page delegation policy"
+   },
+   {
+    "type": "p",
+    "text": "A mid-sized developer can issue its delegation policy on one page: all delegations are created in the system, never by chat or email; the maximum period is fourteen days, and longer absences require workflow changes; delegating approval of sale contracts and payment requests above a threshold needs the CEO’s consent; the delegate is a peer or deputy of the delegator and not from the submitting department; internal control reviews delegations monthly. The rest – no self-approval, no re-delegation, automatic expiry – should be enforced by the system rather than by memory."
+   },
+   {
+    "type": "h2",
+    "text": "Traceability and review"
+   },
+   {
+    "type": "p",
+    "text": "Each delegated approval records the actual approver, on whose behalf and under which delegation. Internal control should periodically review active delegations, unusually long ones and the share of documents approved by delegation per department. A persistently high share signals an outdated approval structure."
+   },
+   {
+    "type": "h2",
+    "text": "Delegation and privacy"
+   },
+   {
+    "type": "p",
+    "text": "When choosing a delegate, users search for colleagues. That search should show only names and titles, not personal phone numbers or emails – a small detail that reflects data minimisation."
+   },
+   {
+    "type": "h2",
+    "text": "How LandCore supports delegation"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "The approval engine supports time-bound delegation; an approval delegation screen lets users create delegations, with colleague search showing names only.",
+     "Four eyes still apply under delegation: the creator or submitter cannot approve.",
+     "Approval history records the actual approver; in-app and email notifications inform those involved.",
+     "Contract signing authority is managed separately; contract signing is recorded by one person and confirmed by a second."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Does approval delegation replace a power of attorney to sign?",
+    "a": "No. System delegation only covers internal approvals; signing with customers requires a valid power of attorney under the law and the charter."
+   },
+   {
+    "q": "Should open-ended delegations be allowed?",
+    "a": "No. Every delegation needs an end date; long absences call for role or workflow changes."
+   },
+   {
+    "q": "Can a delegate approve their own documents?",
+    "a": "No. The system should hard-block this to preserve segregation of duties."
+   }
+  ]
+ }
+}

@@ -1,0 +1,418 @@
+{
+ "key": "real-estate-erp-vs-spreadsheets",
+ "published": "2026-09-04",
+ "topic": "real-estate-technology",
+ "cover": "inventoryGrid",
+ "modules": [
+  "inventory",
+  "sales",
+  "finance"
+ ],
+ "related": [
+  "real-estate-erp-guide",
+  "data-migration-excel-to-erp",
+  "choosing-real-estate-software"
+ ],
+ "vi": {
+  "slug": "erp-bat-dong-san-va-excel",
+  "title": "ERP bất động sản hay Excel: khi nào bảng tính không còn đủ",
+  "description": "So sánh ERP bất động sản và Excel trong quản lý bảng hàng, giữ chỗ, công nợ và hoa hồng. Dấu hiệu cho thấy doanh nghiệp đã vượt quá giới hạn của bảng tính.",
+  "category": "Công nghệ bất động sản",
+  "author": "Đội ngũ LandCore",
+  "readingMinutes": 5,
+  "body": [
+   {
+    "type": "p",
+    "text": "Excel là công cụ đầu tiên của hầu hết doanh nghiệp bất động sản, và có lý do chính đáng: linh hoạt, ai cũng biết dùng, không tốn chi phí triển khai. Một dự án vài chục căn, một phòng kinh doanh nhỏ, một kế toán – bảng tính đáp ứng đủ. Vấn đề chỉ xuất hiện khi doanh nghiệp lớn lên: nhiều dự án, nhiều đại lý, hàng trăm hợp đồng với lịch thanh toán khác nhau."
+   },
+   {
+    "type": "p",
+    "text": "Bài viết này không nhằm “loại bỏ Excel”. Bảng tính vẫn là công cụ phân tích tốt. Câu hỏi đúng là: dữ liệu vận hành – trạng thái căn, giao dịch, tiền đã thu – nên nằm ở đâu để mọi người cùng tin vào một con số."
+   },
+   {
+    "type": "h2",
+    "text": "Excel làm tốt điều gì"
+   },
+   {
+    "type": "p",
+    "text": "Trước khi so sánh, cần công bằng với bảng tính. Excel phù hợp khi:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Số lượng sản phẩm ít, ít người cùng cập nhật một lúc.",
+     "Cần mô hình hóa nhanh: dựng phương án giá, thử kịch bản dòng tiền, phân tích một lần.",
+     "Dữ liệu chỉ phục vụ một người hoặc một phòng ban, không cần lịch sử thay đổi.",
+     "Doanh nghiệp đang ở giai đoạn thử nghiệm sản phẩm hoặc chưa ổn định quy trình."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Trong các trường hợp này, đầu tư hệ thống sớm có thể khiến quy trình bị “đóng khung” khi doanh nghiệp còn đang tìm cách làm phù hợp."
+   },
+   {
+    "type": "h2",
+    "text": "Năm dấu hiệu bảng tính đã quá tải"
+   },
+   {
+    "type": "h3",
+    "text": "Bán trùng hoặc suýt bán trùng căn"
+   },
+   {
+    "type": "p",
+    "text": "Khi hai nhân viên cùng mở file, cùng thấy một căn còn trống và cùng báo khách, bảng tính không có cơ chế nào ngăn người thứ hai. Chỉ cần một lần bán trùng trong ngày mở bán là đủ ảnh hưởng uy tín."
+   },
+   {
+    "type": "h3",
+    "text": "Không trả lời được “ai đã sửa, lúc nào”"
+   },
+   {
+    "type": "p",
+    "text": "Trạng thái căn chuyển từ giữ chỗ về trống, giá trên báo giá khác bảng giá, một dòng công nợ bị xóa – bảng tính không lưu lịch sử đủ để truy vết."
+   },
+   {
+    "type": "h3",
+    "text": "Số liệu mỗi phòng một kiểu"
+   },
+   {
+    "type": "p",
+    "text": "Doanh số của phòng kinh doanh, của kế toán và của đại lý không khớp nhau vì mỗi bên giữ một file và một định nghĩa riêng."
+   },
+   {
+    "type": "h3",
+    "text": "Ai có file là thấy tất cả"
+   },
+   {
+    "type": "p",
+    "text": "Bảng giá nội bộ, thông tin cá nhân khách hàng, chính sách hoa hồng – một file gửi nhầm qua tin nhắn là lộ toàn bộ."
+   },
+   {
+    "type": "h3",
+    "text": "Báo cáo tuần mất cả ngày"
+   },
+   {
+    "type": "p",
+    "text": "Khi người giỏi Excel nhất công ty dành phần lớn thời gian để gộp file và dò lỗi công thức, chi phí ẩn đã vượt chi phí một hệ thống."
+   },
+   {
+    "type": "h2",
+    "text": "So sánh trực tiếp trên các nghiệp vụ chính"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "compare",
+     "kind": "compare",
+     "title": "Bảng tính và ERP bất động sản trên nghiệp vụ hằng ngày",
+     "caption": "Khác biệt không nằm ở khả năng tính toán mà ở kiểm soát đồng thời, phân quyền, lịch sử và một nguồn số liệu chung.",
+     "alt": "So sánh hai cột: bảng tính có ghi đè khi sửa cùng lúc, không lịch sử, phân quyền theo file, báo cáo gộp tay; ERP bất động sản có giữ chỗ tuần tự, lịch sử chỉ ghi thêm, phân quyền theo vai trò và dự án, báo cáo từ dữ liệu gốc.",
+     "left": {
+      "title": "Bảng tính Excel",
+      "items": [
+       "Hai người cùng sửa, bản lưu sau ghi đè",
+       "Không rõ ai đổi trạng thái căn, lúc nào",
+       "Ai có file là thấy toàn bộ giá và khách",
+       "Báo cáo gộp tay từ nhiều file"
+      ]
+     },
+     "right": {
+      "title": "ERP bất động sản",
+      "items": [
+       "Giữ chỗ tuần tự, chỉ một người giữ được căn",
+       "Lịch sử trạng thái chỉ ghi thêm",
+       "Phân quyền theo vai trò, pháp nhân, dự án",
+       "Báo cáo lấy thẳng từ dữ liệu giao dịch"
+      ]
+     }
+    }
+   },
+   {
+    "type": "p",
+    "text": "Ngoài bảng hàng, những nghiệp vụ hưởng lợi rõ nhất khi chuyển lên hệ thống là: lịch thanh toán theo hợp đồng (mỗi hợp đồng một lịch, đến hạn tự động), phiếu thu có người thứ hai xác nhận, hoa hồng tính theo chính sách có phiên bản, và cổng mở bán gắn với hồ sơ pháp lý."
+   },
+   {
+    "type": "h2",
+    "text": "Chi phí thật của việc ở lại với Excel"
+   },
+   {
+    "type": "p",
+    "text": "Chi phí của bảng tính hiếm khi xuất hiện trên báo cáo, nhưng nó có thật:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Thời gian tổng hợp: nhiều giờ mỗi tuần của nhân sự có kinh nghiệm.",
+     "Rủi ro sai sót: một công thức sai trong lịch thanh toán có thể khiến khách bị nhắc nợ sai số tiền.",
+     "Rủi ro tuân thủ: dữ liệu cá nhân khách hàng lưu rải rác, khó đáp ứng yêu cầu bảo vệ dữ liệu cá nhân.",
+     "Phụ thuộc con người: khi người giữ file nghỉ việc, logic nằm trong đầu họ cũng đi theo."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "Lộ trình chuyển đổi không gây gián đoạn"
+   },
+   {
+    "type": "p",
+    "text": "Không cần chuyển tất cả cùng lúc. Một lộ trình hợp lý:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Bắt đầu với bảng hàng và trạng thái căn – nơi rủi ro bán trùng cao nhất.",
+     "Tiếp theo là giữ chỗ, đặt cọc và phiếu thu – nơi cần kiểm soát hai người.",
+     "Sau đó là hợp đồng, lịch thanh toán và công nợ theo đợt.",
+     "Cuối cùng là hoa hồng đại lý, báo cáo điều hành và phân tích đầu tư."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Excel vẫn được dùng để phân tích: xuất dữ liệu từ hệ thống ra bảng tính để mô hình hóa, nhưng không dùng bảng tính làm nơi lưu dữ liệu gốc."
+   },
+   {
+    "type": "h3",
+    "text": "Ba sai lầm thường gặp khi chuyển đổi"
+   },
+   {
+    "type": "p",
+    "text": "Sai lầm thứ nhất là sao chép nguyên cấu trúc file Excel vào hệ thống. File Excel thường gộp nhiều loại thông tin trong một dòng – căn, khách, giao dịch, ghi chú thanh toán – trong khi hệ thống cần tách thành các đối tượng riêng có quan hệ với nhau. Sai lầm thứ hai là chạy song song quá lâu: khi cả file và hệ thống cùng được cập nhật, sớm muộn hai bên sẽ lệch nhau và người dùng không biết tin bên nào. Sai lầm thứ ba là bỏ qua bước đối chiếu số dư: tổng số căn theo trạng thái, tổng tiền đã thu theo hợp đồng và tổng công nợ theo đợt phải khớp giữa file cũ và hệ thống trước khi khóa file."
+   },
+   {
+    "type": "p",
+    "text": "Một nguyên tắc đơn giản giúp tránh cả ba: mỗi nhóm dữ liệu có một chủ sở hữu nghiệp vụ, một ngày chốt và một biên bản đối chiếu được ký trước khi chuyển sang nhóm tiếp theo."
+   },
+   {
+    "type": "h2",
+    "text": "LandCore thay thế bảng tính ở những khâu nào"
+   },
+   {
+    "type": "p",
+    "text": "LandCore tập trung vào những điểm bảng tính yếu nhất:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Bảng hàng với trạng thái căn chỉ đổi qua một đường ghi duy nhất, lịch sử chỉ ghi thêm, khóa và mở khóa có lý do.",
+     "Giữ chỗ có thời hạn, phiếu thu do một người ghi và người thứ hai xác nhận.",
+     "Phân quyền theo vai trò, pháp nhân và dự án; đại lý chỉ thấy giỏ hàng được phân.",
+     "Nhập sản phẩm hàng loạt từ file với bước xem trước trước khi xác nhận; xuất báo cáo ra Excel khi cần phân tích.",
+     "Dashboard điều hành và Report Studio lấy số liệu trực tiếp từ dữ liệu giao dịch."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Có nên bỏ hoàn toàn Excel khi dùng ERP?",
+    "a": "Không. Excel vẫn hữu ích để phân tích và mô hình hóa. Điều cần thay đổi là dữ liệu gốc – trạng thái căn, giao dịch, tiền đã thu – phải nằm trong hệ thống."
+   },
+   {
+    "q": "Doanh nghiệp bao nhiêu căn thì nên dùng ERP?",
+    "a": "Không có ngưỡng cố định. Dấu hiệu quan trọng hơn là số người cùng cập nhật, số dự án, số đại lý và việc đã từng bán trùng hay chưa."
+   },
+   {
+    "q": "Chuyển từ Excel sang ERP mất bao lâu?",
+    "a": "Tùy phạm vi và chất lượng dữ liệu. Nên bắt đầu từ bảng hàng và giao dịch, chuyển từng nhóm dữ liệu và đối chiếu số trước khi chạy thật."
+   }
+  ]
+ },
+ "en": {
+  "slug": "real-estate-erp-vs-spreadsheets",
+  "title": "Real estate ERP vs spreadsheets: when Excel is no longer enough",
+  "description": "Real estate ERP versus Excel for inventory, holds, receivables and commissions – and the warning signs that your company has outgrown spreadsheets.",
+  "category": "Real Estate Technology",
+  "author": "LandCore Team",
+  "readingMinutes": 3,
+  "body": [
+   {
+    "type": "p",
+    "text": "Excel is the first tool of most real estate companies, for good reasons: it is flexible, everyone knows it and there is no implementation cost. One project of a few dozen units, a small sales team, one accountant – a spreadsheet is enough. Problems appear as the company grows: several projects, many agencies, hundreds of contracts with different payment schedules."
+   },
+   {
+    "type": "p",
+    "text": "This article is not about getting rid of Excel. Spreadsheets remain a good analysis tool. The real question is where operational data – unit status, transactions, cash collected – should live so that everyone trusts the same number."
+   },
+   {
+    "type": "h2",
+    "text": "What Excel does well"
+   },
+   {
+    "type": "p",
+    "text": "Be fair to spreadsheets first. Excel fits when:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "There are few units and few people updating at the same time.",
+     "You need quick modelling: pricing options, cash-flow scenarios, one-off analysis.",
+     "The data serves one person or one team and needs no change history.",
+     "The business is still testing its product or settling its processes."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "In these cases an early system investment can freeze processes before you have found what works."
+   },
+   {
+    "type": "h2",
+    "text": "Five signs your spreadsheets are overloaded"
+   },
+   {
+    "type": "h3",
+    "text": "Double-sold – or nearly double-sold – units"
+   },
+   {
+    "type": "p",
+    "text": "When two salespeople open the file, both see a unit as available and both tell a customer, nothing stops the second one. One double sale on launch day is enough to hurt your reputation."
+   },
+   {
+    "type": "h3",
+    "text": "Nobody can say who changed what, and when"
+   },
+   {
+    "type": "p",
+    "text": "A unit moves from hold back to available, a quote differs from the price list, a receivable line disappears – spreadsheets do not keep enough history to trace it."
+   },
+   {
+    "type": "h3",
+    "text": "Every department has its own numbers"
+   },
+   {
+    "type": "p",
+    "text": "Sales, accounting and agencies report different sales figures because each keeps its own file and definition."
+   },
+   {
+    "type": "h3",
+    "text": "Whoever has the file sees everything"
+   },
+   {
+    "type": "p",
+    "text": "Internal price lists, customer personal data, commission policies – one file sent to the wrong chat exposes it all."
+   },
+   {
+    "type": "h3",
+    "text": "The weekly report takes a full day"
+   },
+   {
+    "type": "p",
+    "text": "When your best Excel user spends most of their time merging files and hunting formula errors, the hidden cost already exceeds the cost of a system."
+   },
+   {
+    "type": "h2",
+    "text": "Side by side on core processes"
+   },
+   {
+    "type": "figure",
+    "figure": {
+     "id": "compare",
+     "kind": "compare",
+     "title": "Spreadsheets vs a real estate ERP in daily work",
+     "caption": "The difference is not calculation power but concurrency control, permissions, history and one shared source of numbers.",
+     "alt": "Two columns: spreadsheets overwrite on simultaneous edits, keep no history, share by file and need manual consolidation; a real estate ERP serialises holds, keeps append-only history, controls access by role and project and reports from source data.",
+     "left": {
+      "title": "Excel spreadsheets",
+      "items": [
+       "Two people edit; the last save overwrites",
+       "No record of who changed a unit status",
+       "Whoever has the file sees prices and customers",
+       "Reports merged by hand from many files"
+      ]
+     },
+     "right": {
+      "title": "Real estate ERP",
+      "items": [
+       "Holds are serialised; only one person wins",
+       "Append-only status history",
+       "Access by role, legal entity and project",
+       "Reports straight from transaction data"
+      ]
+     }
+    }
+   },
+   {
+    "type": "p",
+    "text": "Beyond inventory, the processes that benefit most are contract-based payment schedules (one schedule per contract, due dates driven by the system), receipts confirmed by a second person, commissions calculated from versioned policies, and a sales gate tied to legal documents."
+   },
+   {
+    "type": "h2",
+    "text": "The real cost of staying on Excel"
+   },
+   {
+    "type": "p",
+    "text": "The cost of spreadsheets rarely appears in a report, but it is real:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Consolidation time: many hours a week of experienced staff.",
+     "Error risk: one wrong formula in a payment schedule can send a customer the wrong reminder amount.",
+     "Compliance risk: customer personal data scattered across files is hard to protect.",
+     "Key-person dependency: when the file owner leaves, the logic in their head leaves too."
+    ]
+   },
+   {
+    "type": "h2",
+    "text": "A migration path without disruption"
+   },
+   {
+    "type": "p",
+    "text": "You do not have to move everything at once. A sensible order:"
+   },
+   {
+    "type": "ol",
+    "items": [
+     "Start with inventory and unit status – where the double-sale risk is highest.",
+     "Then holds, deposits and receipts – where two-person control matters.",
+     "Then contracts, payment schedules and receivables by instalment.",
+     "Finally agency commissions, executive reporting and investment analysis."
+    ]
+   },
+   {
+    "type": "p",
+    "text": "Excel stays for analysis: export from the system to model, but never use a spreadsheet as the source of record."
+   },
+   {
+    "type": "h3",
+    "text": "Three common migration mistakes"
+   },
+   {
+    "type": "p",
+    "text": "The first is copying the spreadsheet layout into the system. A spreadsheet row often mixes unit, customer, transaction and payment notes, while a system needs separate, related records. The second is running in parallel for too long: when both the file and the system are updated, they drift apart and users no longer know which to trust. The third is skipping balance reconciliation: unit counts by status, cash collected per contract and receivables by instalment must match before the old file is locked."
+   },
+   {
+    "type": "p",
+    "text": "One rule avoids all three: each data group has a business owner, a cut-off date and signed reconciliation minutes before the next group moves."
+   },
+   {
+    "type": "h2",
+    "text": "Where LandCore replaces spreadsheets"
+   },
+   {
+    "type": "p",
+    "text": "LandCore focuses on the points where spreadsheets are weakest:"
+   },
+   {
+    "type": "ul",
+    "items": [
+     "Inventory whose unit status changes through a single write path, with append-only history and locks that require a reason.",
+     "Holds with expiry, and receipts recorded by one person and confirmed by a second.",
+     "Access by role, legal entity and project; agencies see only their allocation.",
+     "Bulk unit import with a preview before confirmation, and Excel export when you need to analyse.",
+     "An executive dashboard and Report Studio that read directly from transaction data."
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "q": "Should we drop Excel entirely once we have an ERP?",
+    "a": "No. Excel remains useful for analysis and modelling. What changes is that source data – unit status, transactions, cash collected – lives in the system."
+   },
+   {
+    "q": "How many units justify an ERP?",
+    "a": "There is no fixed threshold. More telling are the number of people updating, projects and agencies, and whether you have ever double-sold a unit."
+   },
+   {
+    "q": "How long does moving from Excel to an ERP take?",
+    "a": "It depends on scope and data quality. Start with inventory and transactions, move one data group at a time and reconcile before going live."
+   }
+  ]
+ }
+}

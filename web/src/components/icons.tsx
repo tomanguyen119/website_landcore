@@ -1,27 +1,47 @@
-import { BrandGlyph, type GlyphName } from './brandGlyphs';
-import type { SolutionKey } from '../i18n/routes';
+import {
+  BarChart3, Boxes, Briefcase, Building, Building2, Calculator, Cpu, Factory, FileSignature, FileStack, FolderKanban, Handshake, Home,
+  KeyRound, Landmark, Layers, LayoutGrid, LineChart, Map as MapIcon, Megaphone, Network, PieChart, ScrollText, ShieldCheck, ShoppingBag, Store, Tags, Users, Wallet,
+  type LucideIcon,
+} from 'lucide-react';
+import type { FeatureKey, IndustryKey, SolutionKey } from '../i18n/routes';
 
 /**
- * Module icons taken from the official LandCore brand board ("Biểu tượng phân hệ").
- * The board has 10 module icons; the website has 21 solutions:
- *  - bidding uses the board's "Thầu phụ & Nhà thầu" icon (estimation keeps "Dự toán & Đấu thầu"),
- *  - finance uses "Kiểm soát Ngân sách",
- *  - ai, work (task management), assets, quality, bim, documents, subcontracts, approvals, accounting, portals and carbon have no board icon: they use website-drawn two-tone glyphs in the same
- *    navy + orange outline style (see brandGlyphs.tsx).
+ * Icon set of the website. Outline icons at stroke 1.6 (brand board "Iconography – platform pillars" style:
+ * thin, geometric, navy on light / gold on navy). Colour comes from the parent (currentColor).
  */
-const brandIcons: Partial<Record<SolutionKey, string>> = {
-  project: 'project', estimation: 'estimation', procurement: 'procurement', construction: 'construction',
-  cost: 'cost', finance: 'finance', contracts: 'contracts', materials: 'materials', bidding: 'bidding', reporting: 'reporting',
+export const featureIcons: Record<FeatureKey, LucideIcon> = {
+  projects: FolderKanban, inventory: LayoutGrid, planning: MapIcon, legal: ShieldCheck, pricing: Tags, crm: Users, sales: ShoppingBag,
+  brokers: Handshake, marketing: Megaphone, contracts: FileSignature, finance: Wallet, accounting: Calculator, investment: LineChart,
+  handover: KeyRound, documents: FileStack, analytics: BarChart3, operations: Boxes, portals: Store, administration: ScrollText,
 };
 
-const glyphFor: Partial<Record<SolutionKey, GlyphName>> = {
-  work: 'work', assets: 'assets', ai: 'ai', quality: 'quality', bim: 'bim', approvals: 'approvals', accounting: 'accounting', portals: 'portals', carbon: 'carbon', subcontracts: 'subcontracts', documents: 'documents',
+export const solutionIcons: Record<SolutionKey, LucideIcon> = {
+  developers: Building2, investment: PieChart, agencies: Store, brokerage: Handshake, 'property-management': Home, enterprise: Landmark,
 };
 
+export const industryIcons: Record<IndustryKey, LucideIcon> = {
+  developers: Building2, 'investment-companies': PieChart, agencies: Store, brokerages: Briefcase, 'property-management': Home,
+  industrial: Factory, commercial: Building, residential: Home,
+};
+
+/** The four platform pillars of the brand board. */
+export type Pillar = 'land' | 'ai' | 'enterprise' | 'development';
+export const pillarIcons: Record<Pillar, LucideIcon> = { land: Layers, ai: Cpu, enterprise: Network, development: Building2 };
+
+const sw = 1.6;
+export function FeatureIcon({ k, className = 'h-5 w-5' }: { k: FeatureKey; className?: string }) {
+  const I = featureIcons[k] ?? LayoutGrid;
+  return <I className={className} strokeWidth={sw} aria-hidden="true" />;
+}
 export function SolutionIcon({ k, className = 'h-6 w-6' }: { k: SolutionKey; className?: string }) {
-  const file = brandIcons[k];
-  if (file) {
-    return <img src={`/images/branding/modules/${file}.webp`} width={48} height={48} alt="" aria-hidden="true" loading="lazy" decoding="async" className={`object-contain ${className}`} />;
-  }
-  return <BrandGlyph name={glyphFor[k] ?? 'ai'} className={className} />;
+  const I = solutionIcons[k] ?? Building2;
+  return <I className={className} strokeWidth={sw} aria-hidden="true" />;
+}
+export function IndustryIcon({ k, className = 'h-6 w-6' }: { k: IndustryKey; className?: string }) {
+  const I = industryIcons[k] ?? Building2;
+  return <I className={className} strokeWidth={sw} aria-hidden="true" />;
+}
+export function PillarIcon({ k, className = 'h-6 w-6' }: { k: Pillar; className?: string }) {
+  const I = pillarIcons[k];
+  return <I className={className} strokeWidth={sw} aria-hidden="true" />;
 }

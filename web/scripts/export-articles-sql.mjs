@@ -1,4 +1,5 @@
-// Generates api/database/seed/articles.sql from src/content/articles/*.json.
+// Generates api/database/seed/articles.sql (LandCore website, table web.Article) from src/content/articles/*.json.
+// Modules = LandCore feature keys; Category = the localized topic name (the topic key itself is not a column yet).
 // The script is idempotent: it upserts web.Article by (ArticleKey, Locale), only rewrites rows whose content changed,
 // and unpublishes (never deletes) rows whose article no longer exists in the code or is scheduled for a later date.
 // Apply with: sqlcmd -S <server> -d <database> -i api/database/seed/articles.sql   (needs migration 0002 applied by the API)
@@ -14,7 +15,9 @@ const out = path.resolve(root, '../api/database/seed/articles.sql');
 const { errors } = validate();
 if (errors.length) { for (const e of errors) console.error(`ERROR ${e}`); process.exit(1); }
 
-const shotFiles = Object.fromEntries([...fs.readFileSync(path.join(root, 'src/content/shots.ts'), 'utf8').matchAll(/(\w+): '([\w-]+\/landcore-[\w-]+)'/g)].map(m => [m[1], m[2]]));
+const shotFiles = Object.fromEntries([...fs.readFileSync(path.join(root, 'src/content/shots.ts'), 'utf8').matchAll(/(\w+): '([\w/-]*landcore-[\w-]+)'/g)].map(m => [m[1], m[2]]));
+// Same paths as shotSrc() in src/content/shots.ts.
+const coverPath = id => (id.startsWith('mobile') ? `/images/mobile/${shotFiles[id]}.webp` : `/images/modules/${shotFiles[id]}.webp`);
 const q = s => (s === null || s === undefined ? 'NULL' : `N'${String(s).replace(/'/g, "''")}'`);
 const words = s => s.split(/\s+/).filter(Boolean).length;
 
@@ -31,7 +34,7 @@ for (const { data: a } of loadArticles()) {
     const wc = l.body.reduce((n, b) => n + words(b.text ?? (b.items ?? []).join(' ')), 0);
     const fields = {
       ArticleKey: a.key, Locale: loc, Slug: l.slug, Title: l.title, Description: l.description, Category: l.category, Author: l.author,
-      CoverImage: `/images/product/${shotFiles[a.cover]}.webp`, Modules: a.modules.join(','), RelatedKeys: a.related.join(','),
+      CoverImage: coverPath(a.cover), Modules: a.modules.join(','), RelatedKeys: a.related.join(','),
       ReadingMinutes: l.readingMinutes, WordCount: wc, BodyJson: body, FaqJson: faq, PublishedOn: a.published, UpdatedOn: a.updated ?? null,
     };
     fields.ContentHash = crypto.createHash('sha256').update(JSON.stringify(fields)).digest('hex');

@@ -1,0 +1,387 @@
+{
+  "key": "collection-by-installment",
+  "published": "2026-10-11",
+  "topic": "real-estate-management",
+  "cover": "receipts",
+  "modules": [
+    "finance",
+    "contracts"
+  ],
+  "related": [
+    "receivables-aging-real-estate",
+    "receipt-confirmation-four-eyes",
+    "guide-month-end-collection-close"
+  ],
+  "vi": {
+    "slug": "thu-tien-theo-dot-bat-dong-san",
+    "title": "Thu tiền theo đợt bất động sản: lịch, phân bổ và công nợ",
+    "description": "Quy trình thu tiền theo đợt cho chủ đầu tư bất động sản: lịch thanh toán, phiếu báo, ghi nhận và xác nhận phiếu thu, quy tắc phân bổ, đảo phân bổ và công nợ.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Với chủ đầu tư bất động sản, thu tiền theo tiến độ là dòng tiền sống còn. Một dự án vài nghìn căn có thể có hàng chục nghìn đợt thanh toán trải dài nhiều năm. Mỗi ngày, bộ phận thu tiền phải trả lời: khoản tiền vừa về tài khoản là của khách nào, thuộc đợt nào, đã đủ chưa, còn thiếu bao nhiêu, khách nào sắp đến hạn, khách nào đã quá hạn. Khi các câu hỏi này được trả lời bằng Excel, sai sót là điều khó tránh: tiền về nhưng chưa phân bổ, phân bổ nhầm đợt, công nợ trên báo cáo khác với số khách nhận được trong phiếu báo."
+      },
+      {
+        "type": "p",
+        "text": "Bài viết này mô tả quy trình thu tiền theo đợt từ lịch thanh toán đến công nợ, cùng các điểm kiểm soát quan trọng."
+      },
+      {
+        "type": "h2",
+        "text": "Từ hợp đồng đến lịch thu"
+      },
+      {
+        "type": "p",
+        "text": "Lịch thu của khách không nên được nhập tay. Nó nên được sinh ra từ hợp đồng: mỗi đợt có số tiền, điều kiện đến hạn và thời hạn bằng chữ theo phương thức thanh toán đã chọn. Trước hợp đồng, khách có lịch cọc; khi hợp đồng được xác nhận ký, lịch theo hợp đồng thay thế lịch cọc và số tiền cọc đã thu được chuyển sang đợt tương ứng."
+      },
+      {
+        "type": "p",
+        "text": "Ngày đến hạn được xác định theo loại đợt: đợt theo ngày có ngày cụ thể ngay khi ký; đợt theo mốc xây dựng đến hạn khi mốc được xác nhận; đợt khi bàn giao đến hạn theo thông báo bàn giao. Một job hằng ngày cập nhật trạng thái đợt từ chưa đến hạn sang đến hạn, quá hạn."
+      },
+      {
+        "type": "h2",
+        "text": "Quy trình thu tiền theo đợt"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "collection-flow",
+          "kind": "flow",
+          "title": "Quy trình thu tiền theo đợt",
+          "caption": "Tiền chỉ được tính là đã thu khi phiếu thu được người thứ hai xác nhận; phân bổ theo quy tắc đã duyệt giúp công nợ luôn khớp với tiền thực tế.",
+          "alt": "Lưu đồ sáu bước: đợt đến hạn, phiếu báo và nhắc hạn, ghi nhận phiếu thu, người thứ hai xác nhận, phân bổ vào đợt theo quy tắc, cập nhật công nợ và trạng thái thanh toán của căn.",
+          "steps": [
+            {
+              "label": "Đợt đến hạn",
+              "detail": "Theo ngày, mốc, bàn giao"
+            },
+            {
+              "label": "Phiếu báo, nhắc hạn",
+              "detail": "Văn bản, SMS, Zalo"
+            },
+            {
+              "label": "Ghi nhận phiếu thu",
+              "detail": "Chuyển khoản, tiền mặt, POS"
+            },
+            {
+              "label": "Xác nhận",
+              "detail": "Người thứ hai, không phải người bán"
+            },
+            {
+              "label": "Phân bổ",
+              "detail": "Theo quy tắc đã duyệt"
+            },
+            {
+              "label": "Cập nhật công nợ",
+              "detail": "Trạng thái thanh toán của căn"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Phiếu báo và nhắc hạn"
+      },
+      {
+        "type": "p",
+        "text": "Trước ngày đến hạn, khách nhận phiếu báo thanh toán ghi rõ số tiền, hạn nộp, tài khoản nhận tiền. Phiếu báo nên được sinh từ mẫu đã duyệt với dữ liệu lấy từ lịch thu. Nhắc hạn qua SMS hoặc Zalo giúp giảm tỷ lệ quá hạn, với điều kiện khách đã đồng ý nhận tin."
+      },
+      {
+        "type": "h3",
+        "text": "Ghi nhận và xác nhận phiếu thu"
+      },
+      {
+        "type": "p",
+        "text": "Khi tiền về, một người ghi nhận phiếu thu với hình thức, số tiền, ngày và chứng từ. Người thứ hai, không phải nhân viên bán hàng của giao dịch, xác nhận sau khi đối chiếu sao kê. Chỉ phiếu thu đã xác nhận mới được phân bổ vào công nợ."
+      },
+      {
+        "type": "h2",
+        "text": "Phân bổ phiếu thu: quy tắc quan trọng nhất"
+      },
+      {
+        "type": "p",
+        "text": "Khi khách nộp một khoản tiền không khớp đúng một đợt, câu hỏi là phân bổ vào đâu. Khách nộp thiếu thì trừ vào đợt nào trước? Khách nộp dư thì dư sang đợt sau hay giữ lại? Khách đang có phạt chậm trả thì tiền trả gốc trước hay phạt trước? Đây là quyết định có ảnh hưởng pháp lý và tài chính, không nên để mỗi kế toán làm một kiểu."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "allocation-order",
+          "kind": "stack",
+          "title": "Ví dụ thứ tự phân bổ phiếu thu",
+          "caption": "Ví dụ giả định. Thứ tự phân bổ là quyết định của doanh nghiệp, cần kế toán trưởng và pháp chế thống nhất, rồi khai báo thành quy tắc được duyệt.",
+          "alt": "Ngăn xếp ví dụ ba lớp thứ tự phân bổ: đợt quá hạn lâu nhất trước, sau đó đợt đến hạn theo thứ tự, cuối cùng phần dư chờ xử lý.",
+          "layers": [
+            {
+              "label": "1. Đợt quá hạn lâu nhất",
+              "detail": "Giảm tuổi nợ và phát sinh phạt"
+            },
+            {
+              "label": "2. Đợt đến hạn theo thứ tự",
+              "detail": "Theo lịch hợp đồng"
+            },
+            {
+              "label": "3. Phần dư",
+              "detail": "Xử lý theo quy định doanh nghiệp"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "Nguyên tắc an toàn là doanh nghiệp khai báo thứ tự phân bổ thành một quy tắc, được kế toán trưởng duyệt, và hệ thống chỉ tự phân bổ khi đã có quy tắc. Nếu chưa có quy tắc, hệ thống không nên tự đoán mà để người có quyền phân bổ tay. Phân bổ tay cũng không nên do người bán thực hiện."
+      },
+      {
+        "type": "h3",
+        "text": "Đảo phân bổ khi có sai sót"
+      },
+      {
+        "type": "p",
+        "text": "Phân bổ nhầm là chuyện có thể xảy ra. Cách sửa đúng không phải xóa bản ghi cũ mà là đảo phân bổ bằng một dòng âm, có lý do, do người khác thực hiện và có xác thực lại. Nhờ vậy, lịch sử công nợ luôn đầy đủ: ai phân bổ, ai đảo, vì sao."
+      },
+      {
+        "type": "h2",
+        "text": "Công nợ theo đợt"
+      },
+      {
+        "type": "p",
+        "text": "Công nợ của khách là tổng các đợt đã đến hạn trừ đi số đã phân bổ. Báo cáo công nợ theo đợt cho biết từng khách, từng căn đang nợ đợt nào, bao nhiêu, quá hạn bao nhiêu ngày. Từ đây có báo cáo tuổi nợ, danh sách nhắc nợ và dự báo dòng tiền thu. Trạng thái thanh toán của căn trên bảng hàng cũng được tính từ công nợ này, không sửa tay."
+      },
+      {
+        "type": "h2",
+        "text": "Đóng sổ thu tiền cuối tháng"
+      },
+      {
+        "type": "p",
+        "text": "Cuối tháng, bộ phận thu tiền nên đối chiếu ba con số: tổng phiếu thu đã xác nhận trong tháng, tổng tiền về tài khoản theo sao kê, và tổng phân bổ vào công nợ. Chênh lệch giữa các con số này chỉ ra phiếu thu chưa xác nhận, tiền về chưa ghi nhận hoặc phiếu thu chưa phân bổ. Làm đều đặn hằng tháng giúp tránh dồn sai sót tới cuối năm."
+      },
+      {
+        "type": "h2",
+        "text": "Những tình huống đặc biệt cần quy định trước"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Khách nộp tiền trước hạn cho nhiều đợt: phân bổ ngay hay giữ chờ đến hạn.",
+          "Khách chuyển khoản không ghi nội dung hoặc ghi sai mã căn: ai tra cứu, trong bao lâu, lưu ở đâu khi chưa xác định được.",
+          "Một người nộp tiền thay cho nhiều căn: tách phiếu thu theo căn trước khi xác nhận.",
+          "Tiền về từ ngân hàng cho vay giải ngân: đối chiếu với hợp đồng tín dụng và cam kết ba bên nếu có."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Viết rõ cách xử lý từng tình huống giúp bộ phận thu tiền làm nhất quán và giúp kiểm toán dễ kiểm tra."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ thu tiền theo đợt ra sao"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, lịch cọc tạo cùng phiếu đặt cọc; lịch theo hợp đồng thay lịch cọc khi hợp đồng được xác nhận ký. Phiếu thu chuyển khoản, tiền mặt, POS do một người ghi và người thứ hai xác nhận (xác thực lại, không phải người bán). Khi xác nhận, hệ thống tự phân bổ chỉ theo quy tắc thứ tự phân bổ đã duyệt, không có mặc định; có phân bổ tay (không phải người bán) và đảo phân bổ bằng dòng âm có lý do, do người khác thực hiện, không đảo cọc. Job hằng ngày cập nhật trạng thái đợt; trang công nợ theo đợt, tuổi nợ, nhắc hạn SMS và Zalo, phiếu báo thanh toán từ mẫu Word. Đợt theo mốc đến hạn khi mốc thi công được xác nhận."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Có nên để hệ thống tự phân bổ phiếu thu?",
+        "a": "Có, nhưng chỉ theo quy tắc thứ tự phân bổ đã được kế toán trưởng duyệt. Khi chưa có quy tắc, nên phân bổ tay bởi người có quyền."
+      },
+      {
+        "q": "Phân bổ nhầm thì sửa thế nào?",
+        "a": "Đảo phân bổ bằng dòng âm kèm lý do, do người khác thực hiện, rồi phân bổ lại. Không xóa bản ghi cũ để giữ lịch sử."
+      },
+      {
+        "q": "Vì sao người bán không được xác nhận phiếu thu?",
+        "a": "Để tách nhiệm vụ giữa người có lợi ích từ giao dịch và người xác nhận tiền thực về, giảm rủi ro ghi nhận sai hoặc gian lận."
+      }
+    ]
+  },
+  "en": {
+    "slug": "installment-collection-real-estate",
+    "title": "Installment Collection in Real Estate: Schedules and Allocation",
+    "description": "Installment collection for developers: payment schedules, payment notices, recording and confirming receipts, allocation rules, reversals and receivables.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "For developers, collecting installments is the lifeblood of cash flow. A project of a few thousand units may have tens of thousands of installments spread over years. Every day the collections team has to answer: whose money just arrived, which installment is it for, is it enough, how much is missing, who is about to fall due and who is already overdue? When these answers come from spreadsheets, errors are hard to avoid: money received but not allocated, allocated to the wrong installment, receivables in the report that differ from what the buyer saw on the notice."
+      },
+      {
+        "type": "p",
+        "text": "This article describes installment collection from schedule to receivables, with the key controls along the way."
+      },
+      {
+        "type": "h2",
+        "text": "From contract to collection schedule"
+      },
+      {
+        "type": "p",
+        "text": "A buyer's schedule should never be typed in. It should be generated from the contract: each installment has an amount, a due condition and a written due term from the chosen payment method. Before the contract, the buyer has a deposit schedule; once signing is confirmed, the contract schedule replaces it and the deposit collected moves to the corresponding installment."
+      },
+      {
+        "type": "p",
+        "text": "Due dates depend on the installment type: date-based ones have a date at signing; milestone ones fall due when the milestone is confirmed; handover ones follow the handover notice. A daily job moves installments from not due to due and overdue."
+      },
+      {
+        "type": "h2",
+        "text": "The installment collection process"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "collection-flow",
+          "kind": "flow",
+          "title": "The installment collection process",
+          "caption": "Money counts as collected only once a second person confirms the receipt; allocation by an approved rule keeps receivables aligned with real cash.",
+          "alt": "Six-step flow: installment falls due, payment notice and reminders, receipt recorded, second person confirms, allocation to installments by rule, receivables and unit payment status updated.",
+          "steps": [
+            {
+              "label": "Installment due",
+              "detail": "By date, milestone, handover"
+            },
+            {
+              "label": "Notice, reminders",
+              "detail": "Letter, SMS, Zalo"
+            },
+            {
+              "label": "Record receipt",
+              "detail": "Transfer, cash, card"
+            },
+            {
+              "label": "Confirm",
+              "detail": "Second person, not the seller"
+            },
+            {
+              "label": "Allocate",
+              "detail": "By the approved rule"
+            },
+            {
+              "label": "Update receivables",
+              "detail": "Unit payment status"
+            }
+          ],
+          "highlight": 4
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Notices and reminders"
+      },
+      {
+        "type": "p",
+        "text": "Before the due date, the buyer receives a payment notice with the amount, due date and receiving account. The notice should be generated from an approved template with data from the schedule. SMS or Zalo reminders reduce overdue rates, provided the buyer has consented to receive them."
+      },
+      {
+        "type": "h3",
+        "text": "Recording and confirming receipts"
+      },
+      {
+        "type": "p",
+        "text": "When money arrives, one person records the receipt with method, amount, date and evidence. A second person, not the deal's salesperson, confirms it after checking the bank statement. Only confirmed receipts are allocated to receivables."
+      },
+      {
+        "type": "h2",
+        "text": "Receipt allocation: the most important rule"
+      },
+      {
+        "type": "p",
+        "text": "When a buyer pays an amount that does not match one installment, where should it go? If they underpay, which installment is reduced first? If they overpay, does the excess roll to the next installment or wait? If there are late-payment penalties, is principal or penalty paid first? These decisions have legal and financial consequences and should not differ from one accountant to another."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "allocation-order",
+          "kind": "stack",
+          "title": "Example receipt allocation order",
+          "caption": "Hypothetical example. The allocation order is a business decision agreed by the chief accountant and legal, then declared as an approved rule.",
+          "alt": "Example three-layer stack of allocation order: oldest overdue installment first, then due installments in order, finally any surplus awaiting treatment.",
+          "layers": [
+            {
+              "label": "1. Oldest overdue installment",
+              "detail": "Reduces aging and penalties"
+            },
+            {
+              "label": "2. Due installments in order",
+              "detail": "Following the contract schedule"
+            },
+            {
+              "label": "3. Surplus",
+              "detail": "Handled per company rules"
+            }
+          ]
+        }
+      },
+      {
+        "type": "p",
+        "text": "The safe principle is that the business declares the allocation order as a rule approved by the chief accountant, and the system allocates automatically only once that rule exists. Without a rule, the system should not guess; an authorised person allocates manually, and never the salesperson."
+      },
+      {
+        "type": "h3",
+        "text": "Reversing allocations"
+      },
+      {
+        "type": "p",
+        "text": "Misallocations happen. The right fix is not deleting the old record but reversing the allocation with a negative line, with a reason, performed by someone else with re-authentication. The receivable history stays complete: who allocated, who reversed and why."
+      },
+      {
+        "type": "h2",
+        "text": "Receivables by installment"
+      },
+      {
+        "type": "p",
+        "text": "A buyer's receivable is the sum of installments due minus amounts allocated. A receivables-by-installment report shows each buyer and unit, which installment is owed, how much and how many days overdue. From it come aging reports, reminder lists and collection forecasts. The unit's payment status on the inventory is derived from these receivables, never edited by hand."
+      },
+      {
+        "type": "h2",
+        "text": "Month-end collection close"
+      },
+      {
+        "type": "p",
+        "text": "At month-end, the collections team should reconcile three figures: total receipts confirmed in the month, total money received per bank statements, and total allocated to receivables. Differences point to unconfirmed receipts, unrecorded money or unallocated receipts. Doing this every month prevents errors piling up until year-end."
+      },
+      {
+        "type": "h2",
+        "text": "Special cases to define in advance"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Buyers paying several installments early: allocate now or hold until due.",
+          "Transfers without a reference or with the wrong unit code: who investigates, how fast, where the money sits meanwhile.",
+          "One payer paying for several units: split the receipt by unit before confirmation.",
+          "Bank loan disbursements: reconcile against the loan agreement and any tripartite agreement."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Writing these down keeps the collections team consistent and makes audits easier."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports installment collection"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, the deposit schedule is created with the deposit, and the contract schedule replaces it when signing is confirmed. Bank, cash and card receipts are recorded by one person and confirmed by a second (re-authenticated, not the seller). On confirmation, the system allocates automatically only by the approved allocation-order rule, which has no default; there is manual allocation (not by the seller) and reversal through negative lines with a reason by another person, with deposits not reversible. A daily job updates installment status; there are receivables by installment, aging, SMS and Zalo reminders and payment notices from Word templates. Milestone installments fall due when construction milestones are confirmed."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Should the system allocate receipts automatically?",
+        "a": "Yes, but only by an allocation-order rule approved by the chief accountant. Without one, an authorised person should allocate manually."
+      },
+      {
+        "q": "How do we fix a misallocation?",
+        "a": "Reverse it with a negative line and a reason, performed by another person, then allocate again. Never delete the old record."
+      },
+      {
+        "q": "Why can't the salesperson confirm receipts?",
+        "a": "To separate the person who benefits from the deal from the person confirming real money, reducing errors and fraud risk."
+      }
+    ]
+  }
+}

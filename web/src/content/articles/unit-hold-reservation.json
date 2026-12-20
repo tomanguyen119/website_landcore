@@ -1,0 +1,408 @@
+{
+  "key": "unit-hold-reservation",
+  "published": "2026-09-25",
+  "topic": "real-estate-management",
+  "cover": "holds",
+  "modules": [
+    "sales",
+    "inventory",
+    "brokers"
+  ],
+  "related": [
+    "sales-inventory-management",
+    "deposit-process-control",
+    "agency-contract-allocation"
+  ],
+  "vi": {
+    "slug": "giu-cho-can-ho-quy-trinh-kiem-soat",
+    "title": "Giữ chỗ căn hộ: quy trình và kiểm soát chống bán trùng",
+    "description": "Quy trình giữ chỗ căn bất động sản an toàn: chống tranh chấp căn, hạn mức theo nhân viên và đại lý, thời hạn, gia hạn, hết hạn tự động và chuyển sang đặt cọc.",
+    "category": "Quản trị doanh nghiệp bất động sản",
+    "author": "Đội ngũ LandCore",
+    "readingMinutes": 5,
+    "body": [
+      {
+        "type": "p",
+        "text": "Giữ chỗ là bước đầu tiên khách hàng và nhân viên kinh doanh thật sự “chạm” vào một căn cụ thể. Trước đó, khách chỉ tìm hiểu; sau đó, căn không còn hiển thị là trống với người khác. Chính vì vậy, giữ chỗ là thời điểm tranh chấp diễn ra gay gắt nhất, đặc biệt trong ngày mở bán khi hàng chục nhân viên và đại lý cùng nhắm vào những căn đẹp nhất."
+      },
+      {
+        "type": "p",
+        "text": "Ở nhiều doanh nghiệp, giữ chỗ vẫn diễn ra qua điện thoại cho thư ký bảng hàng hoặc tin nhắn nhóm. Ai gọi được trước thì giữ được căn. Cách làm này vừa chậm, vừa dễ sai, vừa tạo cảm giác không công bằng giữa các kênh. Bài viết này trình bày cách thiết kế quy trình giữ chỗ trên hệ thống sao cho nhanh, công bằng và kiểm soát được."
+      },
+      {
+        "type": "h2",
+        "text": "Giữ chỗ khác gì đặt cọc?"
+      },
+      {
+        "type": "p",
+        "text": "Cần phân biệt rõ hai khái niệm. Giữ chỗ là việc tạm khóa một căn cho một khách hàng tiềm năng trong thời gian ngắn, để khách cân nhắc và chuẩn bị đặt cọc. Đặt cọc là giao dịch có tiền, gắn với thỏa thuận đặt cọc và chịu sự điều chỉnh của Luật Kinh doanh bất động sản 2023 về điều kiện và mức tối đa. Một số doanh nghiệp thu một khoản phí giữ chỗ, nhưng cần lưu ý rằng mọi khoản thu tiền từ khách hàng với nhà ở hình thành trong tương lai đều phải phù hợp quy định pháp luật; bộ phận pháp chế nên xác nhận mô hình của doanh nghiệp."
+      },
+      {
+        "type": "p",
+        "text": "Trên hệ thống, giữ chỗ nên là một trạng thái tạm thời có thời hạn rõ ràng, không phải một cam kết mở."
+      },
+      {
+        "type": "h2",
+        "text": "Bốn nguyên tắc thiết kế giữ chỗ"
+      },
+      {
+        "type": "p",
+        "text": "Quy trình giữ chỗ tốt phải đồng thời công bằng giữa các kênh, nhanh trong ngày cao điểm và không để quỹ căn bị chiếm dụng. Bốn nguyên tắc sau đây giúp cân bằng các mục tiêu đó; chúng nên được hệ thống thực thi tự động thay vì phụ thuộc vào sự nhắc nhở của quản lý kinh doanh."
+      },
+      {
+        "type": "h3",
+        "text": "Nguyên tắc 1: Chỉ một giữ chỗ thắng"
+      },
+      {
+        "type": "p",
+        "text": "Khi nhiều người cùng giữ một căn trong cùng một khoảnh khắc, hệ thống phải bảo đảm chỉ một yêu cầu thành công. Điều này không thể làm bằng cách kiểm tra trên giao diện rồi mới ghi, vì giữa hai bước đó người khác đã kịp ghi. Cơ chế đúng là tuần tự hóa tranh chấp ở cơ sở dữ liệu: yêu cầu nào được xử lý trước thắng, yêu cầu sau nhận thông báo căn không còn trống ngay lập tức."
+      },
+      {
+        "type": "p",
+        "text": "Đi kèm là tính năng chống gửi trùng. Nhân viên bấm nút hai lần do mạng chậm không được tạo hai phiếu giữ chỗ."
+      },
+      {
+        "type": "h3",
+        "text": "Nguyên tắc 2: Hạn mức giữ chỗ"
+      },
+      {
+        "type": "p",
+        "text": "Không có hạn mức, một nhân viên hoặc đại lý có thể giữ hàng loạt căn đẹp để “đặt chỗ” cho khách chưa xác định, khiến các kênh khác không có hàng bán. Hạn mức nên được đặt theo nhân viên và theo đại lý, có thể khác nhau theo dự án hoặc đợt mở bán."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "hold-limits",
+          "kind": "matrix",
+          "title": "Ví dụ thiết lập hạn mức và thời hạn giữ chỗ",
+          "caption": "Ví dụ giả định; doanh nghiệp tự quyết định con số theo đợt mở bán và kênh. Điều quan trọng là hạn mức được hệ thống kiểm tra, không dựa vào lời nhắc.",
+          "alt": "Bảng ví dụ giả định hạn mức giữ chỗ đồng thời, thời hạn giữ và số lần gia hạn cho nhân viên nội bộ, đại lý cấp một và đại lý cấp hai.",
+          "corner": "Kênh",
+          "columns": [
+            "Giữ đồng thời",
+            "Thời hạn giữ",
+            "Gia hạn"
+          ],
+          "rows": [
+            {
+              "label": "Nhân viên nội bộ",
+              "cells": [
+                "3 căn",
+                "24 giờ",
+                "1 lần, có duyệt"
+              ]
+            },
+            {
+              "label": "Đại lý cấp 1",
+              "cells": [
+                "20 căn",
+                "24 giờ",
+                "1 lần, có duyệt"
+              ]
+            },
+            {
+              "label": "Đại lý cấp 2",
+              "cells": [
+                "8 căn",
+                "12 giờ",
+                "Không"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Nguyên tắc 3: Thời hạn và hết hạn tự động"
+      },
+      {
+        "type": "p",
+        "text": "Mỗi phiếu giữ chỗ có thời hạn. Khi hết hạn mà chưa chuyển sang đặt cọc, căn phải tự động trở về trạng thái đang mở bán, không cần ai nhớ để giải phóng. Gia hạn nên là ngoại lệ có giới hạn số lần và có thể cần duyệt. Một điểm tinh tế: nếu giao dịch đang có đề nghị chờ duyệt, chẳng hạn đề nghị đổi căn, việc hết hạn tự động phải tôn trọng đề nghị đó thay vì giải phóng căn giữa chừng."
+      },
+      {
+        "type": "h3",
+        "text": "Nguyên tắc 4: Giữ chỗ theo kênh và giỏ hàng"
+      },
+      {
+        "type": "p",
+        "text": "Đại lý chỉ được giữ chỗ các căn trong giỏ hàng đã được phân theo hợp đồng phân phối còn hiệu lực. Căn độc quyền của đại lý A không được giữ bởi đại lý B. Giữ chỗ cũng chỉ thực hiện được khi cổng bán hàng của phạm vi đó đã mở. Khi hợp đồng phân phối hết hạn hoặc bị chấm dứt, quyền giữ chỗ của đại lý trên giỏ hàng đó cũng phải dừng theo, còn các giữ chỗ đang mở cần được xử lý theo quy định đã thống nhất trong hợp đồng."
+      },
+      {
+        "type": "h2",
+        "text": "Từ giữ chỗ đến đặt cọc"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "hold-flow",
+          "kind": "flow",
+          "title": "Từ giữ chỗ đến đặt cọc",
+          "caption": "Giữ chỗ là bước tạm thời có thời hạn; chỉ khi báo giá được chấp nhận và đặt cọc được xác nhận, căn mới rời khỏi quỹ đang mở bán một cách chắc chắn.",
+          "alt": "Lưu đồ năm bước: chọn căn đang mở bán, giữ chỗ trong hạn mức, lập báo giá theo chính sách, khách chấp nhận báo giá, đặt cọc và xác nhận tiền cọc; nếu hết hạn căn trở về đang mở bán.",
+          "steps": [
+            {
+              "label": "Chọn căn đang mở bán",
+              "detail": "Trong giỏ hàng, cổng đã mở"
+            },
+            {
+              "label": "Giữ chỗ",
+              "detail": "Kiểm tra hạn mức, tuần tự hóa"
+            },
+            {
+              "label": "Lập báo giá",
+              "detail": "Bảng giá, chính sách, lịch"
+            },
+            {
+              "label": "Khách chấp nhận",
+              "detail": "Giá được chốt vào giao dịch"
+            },
+            {
+              "label": "Đặt cọc",
+              "detail": "Hết hạn giữ: căn tự mở lại"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "p",
+        "text": "Trong thời gian giữ chỗ, nhân viên lập báo giá dựa trên bảng giá, chính sách bán hàng và phương thức thanh toán. Khi khách chấp nhận báo giá, giá được chốt vào giao dịch. Bước tiếp theo là đặt cọc theo quy tắc đã duyệt. Nếu khách không tiếp tục, phiếu giữ chỗ hết hạn hoặc được hủy và căn trở lại quỹ bán."
+      },
+      {
+        "type": "h2",
+        "text": "Các chỉ số nên theo dõi"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Tỷ lệ giữ chỗ chuyển thành đặt cọc, theo nhân viên và đại lý.",
+          "Số giữ chỗ hết hạn không chuyển đổi, đặc biệt những trường hợp lặp lại trên cùng một căn.",
+          "Thời gian trung bình từ giữ chỗ đến đặt cọc.",
+          "Số lần gia hạn và người duyệt gia hạn."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Những chỉ số này giúp phát hiện hành vi giữ chỗ “ảo” và điều chỉnh hạn mức cho đợt sau. Ví dụ, nếu một đại lý thường xuyên giữ đủ hạn mức nhưng tỷ lệ chuyển đổi thấp hơn hẳn mặt bằng chung, doanh nghiệp có căn cứ dữ liệu để trao đổi, giảm hạn mức hoặc rút ngắn thời hạn giữ cho kênh đó ở đợt mở bán tiếp theo, thay vì tranh luận dựa trên cảm nhận."
+      },
+      {
+        "type": "h2",
+        "text": "LandCore hỗ trợ giữ chỗ như thế nào"
+      },
+      {
+        "type": "p",
+        "text": "Trên LandCore, giữ chỗ được tuần tự hóa tranh chấp căn ở cơ sở dữ liệu nên chỉ một yêu cầu thắng. Hệ thống áp dụng hạn mức, gia hạn và tự hết hạn bằng job nền; job hết hạn tôn trọng đề nghị đang chờ như đổi căn. Kênh đại lý mở giữ chỗ với hạn mức theo đại lý trên giỏ hàng được phân. Mọi yêu cầu tạo chứng từ dùng khóa chống gửi trùng nên bấm lại không tạo phiếu thứ hai. Giữ chỗ chuyển tiếp sang báo giá, chấp nhận báo giá và đặt cọc, và trạng thái căn cập nhật tức thời trên bảng hàng."
+      }
+    ],
+    "faq": [
+      {
+        "q": "Thời hạn giữ chỗ bao lâu là hợp lý?",
+        "a": "Tùy đợt mở bán và kênh; thường đủ để khách quyết định và chuẩn bị đặt cọc. Điều quan trọng là hết hạn được xử lý tự động và gia hạn có giới hạn."
+      },
+      {
+        "q": "Có nên cho đại lý giữ chỗ trực tiếp trên hệ thống?",
+        "a": "Có, nếu giữ chỗ giới hạn trong giỏ hàng được phân và có hạn mức theo đại lý. Điều này công bằng hơn và minh bạch hơn so với gọi điện cho thư ký bảng hàng."
+      },
+      {
+        "q": "Hai nhân viên cùng giữ một căn thì xử lý thế nào?",
+        "a": "Hệ thống tuần tự hóa yêu cầu: yêu cầu được ghi nhận trước thắng, yêu cầu sau nhận thông báo căn không còn trống. Không cần phân xử thủ công."
+      }
+    ]
+  },
+  "en": {
+    "slug": "unit-hold-reservation-process-control",
+    "title": "Unit Holds in Real Estate Sales: Process and Double-Sale Control",
+    "description": "A safe unit hold process: resolving contention for units, quotas per salesperson and agency, hold durations, extensions, automatic expiry and moving to deposit.",
+    "category": "Real Estate Management",
+    "author": "LandCore Team",
+    "readingMinutes": 4,
+    "body": [
+      {
+        "type": "p",
+        "text": "A hold is the first moment a buyer and a salesperson actually lay claim to a specific unit. Before it, the buyer is only exploring; after it, the unit no longer shows as available to anyone else. That is why holds are where contention is fiercest, especially on launch day when dozens of salespeople and agents chase the best units."
+      },
+      {
+        "type": "p",
+        "text": "In many companies holds still happen by phone call to the inventory clerk or by chat message. Whoever gets through first gets the unit. It is slow, error-prone and feels unfair between channels. This article explains how to design a hold process in the system that is fast, fair and controlled."
+      },
+      {
+        "type": "h2",
+        "text": "How is a hold different from a deposit?"
+      },
+      {
+        "type": "p",
+        "text": "A hold temporarily locks a unit for a prospective buyer for a short period so they can decide and prepare a deposit. A deposit involves money, a deposit agreement and the conditions and caps of the 2023 Law on Real Estate Business. Some developers charge a hold fee, but any money collected from buyers of off-plan housing must comply with the law; have your legal team confirm your model."
+      },
+      {
+        "type": "p",
+        "text": "In the system, a hold should be a temporary status with a clear expiry, not an open-ended commitment."
+      },
+      {
+        "type": "h2",
+        "text": "Four principles for designing holds"
+      },
+      {
+        "type": "p",
+        "text": "A good hold process must be fair across channels, fast at peak times and keep stock from being parked. These four principles balance those goals; the system should enforce them automatically rather than relying on reminders from sales managers."
+      },
+      {
+        "type": "h3",
+        "text": "Principle 1: Only one hold wins"
+      },
+      {
+        "type": "p",
+        "text": "When several people try to hold the same unit at the same moment, the system must guarantee that exactly one succeeds. Checking in the user interface and then writing is not enough, because someone else can write in between. The right mechanism serialises contention in the database: the first request processed wins and the others are told immediately that the unit is no longer available."
+      },
+      {
+        "type": "p",
+        "text": "Add duplicate-submission protection too. A salesperson who clicks twice on a slow connection must not create two holds."
+      },
+      {
+        "type": "h3",
+        "text": "Principle 2: Hold quotas"
+      },
+      {
+        "type": "p",
+        "text": "Without quotas, a salesperson or agency can park many prime units for undefined buyers, leaving other channels with nothing to sell. Quotas should be set per salesperson and per agency, and may vary by project or release."
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "hold-limits",
+          "kind": "matrix",
+          "title": "Example hold quotas and durations",
+          "caption": "Hypothetical example; set your own figures per release and channel. What matters is that the system enforces them rather than relying on reminders.",
+          "alt": "Hypothetical table of concurrent hold quotas, hold durations and extensions for in-house staff, tier-one agencies and tier-two agencies.",
+          "corner": "Channel",
+          "columns": [
+            "Concurrent holds",
+            "Hold duration",
+            "Extension"
+          ],
+          "rows": [
+            {
+              "label": "In-house salesperson",
+              "cells": [
+                "3 units",
+                "24 hours",
+                "Once, approved"
+              ]
+            },
+            {
+              "label": "Tier-one agency",
+              "cells": [
+                "20 units",
+                "24 hours",
+                "Once, approved"
+              ]
+            },
+            {
+              "label": "Tier-two agency",
+              "cells": [
+                "8 units",
+                "12 hours",
+                "None"
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "type": "h3",
+        "text": "Principle 3: Duration and automatic expiry"
+      },
+      {
+        "type": "p",
+        "text": "Every hold has a duration. When it expires without a deposit, the unit must return to available automatically, without anyone having to remember to release it. Extensions should be exceptions with a limited count and possibly an approval. One subtlety: if the transaction has a pending request, such as a unit swap, automatic expiry must respect it rather than releasing the unit midway."
+      },
+      {
+        "type": "h3",
+        "text": "Principle 4: Holds by channel and allocation"
+      },
+      {
+        "type": "p",
+        "text": "Agencies may hold only units in the allocation granted under an active distribution contract. Agency A's exclusive units cannot be held by agency B. Holds are also only possible once the sales gate for that scope is open. When a distribution contract expires or is terminated, the agency's right to hold units in that allocation must stop as well, and open holds should be handled as agreed in the contract."
+      },
+      {
+        "type": "h2",
+        "text": "From hold to deposit"
+      },
+      {
+        "type": "figure",
+        "figure": {
+          "id": "hold-flow",
+          "kind": "flow",
+          "title": "From hold to deposit",
+          "caption": "A hold is a temporary step with an expiry; only when the quotation is accepted and the deposit confirmed does the unit firmly leave available stock.",
+          "alt": "Five-step flow: pick an available unit, hold within quota, prepare a quotation by policy, buyer accepts the quotation, deposit confirmed; on expiry the unit becomes available again.",
+          "steps": [
+            {
+              "label": "Pick available unit",
+              "detail": "In allocation, gate open"
+            },
+            {
+              "label": "Hold",
+              "detail": "Quota check, serialised"
+            },
+            {
+              "label": "Quotation",
+              "detail": "Price list, policy, schedule"
+            },
+            {
+              "label": "Buyer accepts",
+              "detail": "Price fixed on the deal"
+            },
+            {
+              "label": "Deposit",
+              "detail": "On expiry the unit reopens"
+            }
+          ],
+          "highlight": 1
+        }
+      },
+      {
+        "type": "p",
+        "text": "During the hold, the salesperson prepares a quotation from the price list, sales policies and payment method. When the buyer accepts it, the price is fixed on the transaction. Next comes the deposit under the approved rules. If the buyer walks away, the hold expires or is cancelled and the unit returns to stock."
+      },
+      {
+        "type": "h2",
+        "text": "Metrics worth tracking"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Hold-to-deposit conversion by salesperson and agency.",
+          "Holds that expire without conversion, especially repeated ones on the same unit.",
+          "Average time from hold to deposit.",
+          "Number of extensions and who approved them."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "These help detect phantom holds and tune quotas for the next release. If an agency regularly uses its full quota but converts far below the average, you have data to discuss it, reduce the quota or shorten hold durations for that channel next time, instead of arguing from impressions."
+      },
+      {
+        "type": "h2",
+        "text": "How LandCore supports holds"
+      },
+      {
+        "type": "p",
+        "text": "In LandCore, holds serialise contention for a unit in the database, so only one request wins. The system applies quotas, extensions and automatic expiry through background jobs, and the expiry job respects pending requests such as unit swaps. The agency channel can hold units in its allocation with per-agency quotas. Every document-creating request carries an idempotency key, so a repeated click does not create a second hold. Holds flow into quotations, accepted quotations and deposits, and unit status updates instantly on the inventory grid."
+      }
+    ],
+    "faq": [
+      {
+        "q": "How long should a hold last?",
+        "a": "It depends on the release and channel; usually long enough for the buyer to decide and prepare the deposit. What matters is automatic expiry and limited extensions."
+      },
+      {
+        "q": "Should agencies hold units directly in the system?",
+        "a": "Yes, if holds are limited to their allocation with per-agency quotas. It is fairer and more transparent than phoning the inventory clerk."
+      },
+      {
+        "q": "What if two salespeople hold the same unit?",
+        "a": "The system serialises requests: the first recorded wins and the other is told the unit is no longer available. No manual arbitration is needed."
+      }
+    ]
+  }
+}

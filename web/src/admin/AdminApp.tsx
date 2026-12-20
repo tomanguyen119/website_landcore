@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { AlertTriangle, Download, LogOut, RefreshCw, Search } from 'lucide-react';
 import { LogoMark } from '../components/Logo';
-import { api, ApiError, downloadCsv, PACKAGES, PRIORITIES, priorityOf, STATUSES, statusLabel, TYPES, typeLabel, type LeadDetail, type LeadRow, type Me } from './api';
+import { api, ApiError, deploymentLabel, downloadCsv, industryLabel, jobTitleLabel, modulesLabel, PACKAGES, packageLabel, PRIORITIES, priorityOf, STATUSES, statusLabel, TYPES, typeLabel, type LeadDetail, type LeadRow, type Me } from './api';
 
 const prioCls: Record<string, string> = { HIGH: 'bg-red-50 text-red-800 ring-red-200', MEDIUM: 'bg-amber-50 text-amber-800 ring-amber-200', LOW: 'bg-slate-50 text-slate-600 ring-slate-200' };
 const PriorityBadge = ({ score }: { score?: number }) => { const p = priorityOf(score); return <span title={`Điểm ${score ?? 0}/100`} className={`inline-flex rounded-full px-2 py-0.5 text-[11px] font-semibold ring-1 ${prioCls[p]}`}>{PRIORITIES.find(x => x[0] === p)?.[1]} · {score ?? 0}</span>; };
@@ -45,9 +45,9 @@ function Detail({ id, users, onChanged }: { id: number; users: { id: number; nam
     try { setD(await api<LeadDetail>(`/api/admin/leads/${id}/activities`, { method: 'POST', body: JSON.stringify({ type, note }) })); setNote(''); } catch { setErr('Không lưu được hoạt động.'); }
   };
   const rows: [string, unknown][] = [
-    ['Loại yêu cầu', typeLabel(String(L.type))], ['Điểm ưu tiên', `${L.score ?? 0}/100 (${PRIORITIES.find(x => x[0] === priorityOf(Number(L.score)))?.[1]})`], ['Tài liệu', L.resource], ['Gói quan tâm', L.package], ['Số pháp nhân', L.legalEntities], ['Nguồn lead', L.leadSource === 'PRICING_PAGE' ? 'Pricing Page' : L.leadSource],
-    ['Doanh nghiệp', L.companyName], ['Chức vụ', L.jobTitle], ['Điện thoại', L.phone], ['Email', L.email], ['Ngành', L.industry], ['Quy mô', L.companySize],
-    ['Số dự án', L.activeProjects], ['Phân hệ', L.modules], ['Liên hệ lúc', L.contactTime], ['Ngày demo', L.preferredDate], ['Ngôn ngữ', L.locale],
+    ['Loại yêu cầu', typeLabel(String(L.type))], ['Điểm ưu tiên', `${L.score ?? 0}/100 (${PRIORITIES.find(x => x[0] === priorityOf(Number(L.score)))?.[1]})`], ['Tài liệu', L.resource], ['Gói quan tâm', packageLabel(L.package)], ['Nguồn lead', L.leadSource === 'PRICING_PAGE' ? 'Trang Bảng giá' : L.leadSource],
+    ['Công ty', L.companyName], ['Chức vụ', jobTitleLabel(L.jobTitle)], ['Điện thoại', L.phone], ['Email', L.email], ['Ngành nghề', industryLabel(L.industry)], ['Quy mô', L.companySize],
+    ['Số dự án', L.projectCount], ['Nhu cầu triển khai', modulesLabel(L.modules)], ['Hình thức triển khai', deploymentLabel(L.deploymentMode)], ['Ngày demo', L.preferredDate], ['Ngôn ngữ', L.locale],
     ['Trang gửi', L.sourcePage], ['Landing page', L.landingPage], ['Referrer', L.referrer], ['UTM', [L.utmSource, L.utmMedium, L.utmCampaign, L.utmTerm, L.utmContent].filter(Boolean).join(' / ')],
     ['Đồng ý', `${L.consentVersion} · ${fmt(L.consentAt as string)}`], ['Tạo lúc', fmt(L.createdAt)],
   ];
@@ -71,7 +71,7 @@ function Detail({ id, users, onChanged }: { id: number; users: { id: number; nam
       <dl className="grid grid-cols-[140px_1fr] gap-x-4 gap-y-1.5 text-sm">
         {rows.filter(([, v]) => v).map(([k, v]) => <div key={k} className="contents"><dt className="text-ink-muted">{k}</dt><dd className="break-words">{String(v)}</dd></div>)}
       </dl>
-      {L.requirements && <div><h3 className="text-sm font-semibold">Nhu cầu</h3><p className="mt-1 whitespace-pre-wrap rounded-lg bg-canvas p-3 text-sm">{String(L.requirements)}</p></div>}
+      {L.requirements && <div><h3 className="text-sm font-semibold">Nội dung yêu cầu</h3><p className="mt-1 whitespace-pre-wrap rounded-lg bg-canvas p-3 text-sm">{String(L.requirements)}</p></div>}
       <form onSubmit={addActivity} className="rounded-xl border border-slate-200 p-4">
         <h3 className="text-sm font-semibold">Ghi nhận liên hệ</h3>
         <div className="mt-2 flex gap-2">
@@ -144,7 +144,7 @@ export function AdminApp() {
           </div>
           <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
             <select value={type} onChange={e => { setType(e.target.value); setPage(1); }} className={input} aria-label="Loại yêu cầu"><option value="">Mọi loại yêu cầu</option>{TYPES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
-            <select value={pkg} onChange={e => { setPkg(e.target.value); setPage(1); }} className={input} aria-label="Gói"><option value="">Mọi gói</option>{PACKAGES.map(v => <option key={v} value={v}>{v}</option>)}</select>
+            <select value={pkg} onChange={e => { setPkg(e.target.value); setPage(1); }} className={input} aria-label="Gói"><option value="">Mọi gói</option>{PACKAGES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
             <select value={prio} onChange={e => { setPrio(e.target.value); setPage(1); }} className={input} aria-label="Mức ưu tiên"><option value="">Mọi mức ưu tiên</option>{PRIORITIES.map(([v, l]) => <option key={v} value={v}>{l}</option>)}</select>
             <button type="button" onClick={() => { setOverdue(o => !o); setPage(1); }} aria-pressed={overdue} data-testid="filter-overdue"
               className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-semibold ${overdue ? 'bg-red-600 text-white' : 'bg-white text-red-700 ring-1 ring-red-200'}`}>
@@ -165,7 +165,7 @@ export function AdminApp() {
                   <tr key={l.id} onClick={() => setSel(l.id)} className={`cursor-pointer border-t border-slate-100 hover:bg-brand-50 ${sel === l.id ? 'bg-brand-50' : ''}`}>
                     <td className="px-3 py-2 font-mono text-xs"><button className="text-brand underline-offset-2 hover:underline" onClick={() => setSel(l.id)}>{l.code}</button></td>
                     <td className="px-3 py-2"><span className="font-semibold">{l.fullName}</span><span className="block text-xs text-ink-muted">{l.companyName ?? l.phone}</span></td>
-                    <td className="px-3 py-2 text-xs"><span className={`mb-0.5 block font-semibold ${l.type === 'QUOTE' ? 'text-accent-700' : 'text-ink'}`}>{typeLabel(l.type)}{l.package ? ` · ${l.package}` : ''}{l.resource ? ` · ${l.resource}` : ''}</span>{l.modules}</td>
+                    <td className="px-3 py-2 text-xs"><span className={`mb-0.5 block font-semibold ${l.type === 'QUOTE' ? 'text-accent-700' : 'text-ink'}`}>{typeLabel(l.type)}{l.package ? ` · ${packageLabel(l.package)}` : ''}{l.resource ? ` · ${l.resource}` : ''}</span>{modulesLabel(l.modules)}</td>
                     <td className="px-3 py-2"><PriorityBadge score={l.score} /></td>
                     <td className="px-3 py-2">{statusLabel(l.status)}{l.overdue && <span className="mt-0.5 flex items-center gap-1 text-[11px] font-semibold text-red-700" data-testid="overdue-flag"><AlertTriangle className="h-3 w-3" aria-hidden="true" />Quá 24h</span>}</td>
                     <td className="px-3 py-2 text-xs">{l.assignedToName ?? '—'}</td>
