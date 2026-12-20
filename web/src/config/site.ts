@@ -8,9 +8,11 @@ const clean = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : un
 
 export const site = {
   url: (clean(env.VITE_SITE_URL) ?? 'https://www.landcore.vn').replace(/\/$/, ''),
-  appUrl: clean(env.VITE_APP_URL), // ERP sign-in (e.g. https://app.landcore.vn) – optional
+  appUrl: clean(env.VITE_APP_URL), // LandCore app sign-in (e.g. https://app.landcore.vn) – optional; the link is hidden when unset
+  signupUrl: clean(env.VITE_SIGNUP_URL), // self-service sign-up – only if the product offers it (LandBase currently does not)
   brand: 'LandCore',
-  fullName: 'LandCore Construction ERP',
+  fullName: 'LandCore – The Real Estate Operating System',
+  tagline: 'Plan. Develop. Operate. With AI.',
   developer: 'xFlow AI',
   /** The legal entity behind LandCore / xFlow AI (business registration). */
   legalEntity: { name: 'Công ty TNHH Công nghệ xFlow', nameEn: 'xFlow Technology Company Limited', taxId: '0319263941', addressCountry: 'VN', addressLocality: 'Thành phố Hồ Chí Minh', streetAddress: 'Số 19, Đường số 32, Khu đô thị Rio Vista, Phường Phước Long' },

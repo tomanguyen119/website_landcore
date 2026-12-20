@@ -41,7 +41,7 @@ export function initAnalytics() {
   }
 }
 
-/** Events: page_view, click_consultation, click_demo, click_phone, click_email, click_zalo, view_solution, submit_lead … */
+/** Events: page_view, view_product, view_feature, view_solution, view_pricing, click_pricing, click_demo, click_consultation, click_login, click_phone, click_email, click_zalo, switch_language, submit_lead. Never send personal data in params. */
 export function track(event: string, params: Record<string, unknown> = {}) {
   if (typeof window === 'undefined' || !analyticsEnabled) return;
   const w = window as W;
