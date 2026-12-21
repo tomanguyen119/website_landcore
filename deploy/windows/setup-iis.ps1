@@ -46,7 +46,7 @@ Set-ItemProperty "IIS:\AppPools\$($cfg.ApiSiteName)" -Name startMode -Value 'Alw
 Set-ItemProperty "IIS:\AppPools\$($cfg.ApiSiteName)" -Name processModel.idleTimeout -Value ([TimeSpan]::Zero)
 Set-ItemProperty "IIS:\AppPools\$($cfg.ApiSiteName)" -Name processModel.loadUserProfile -Value $true   # keeps the admin sign-in keys
 
-$apex = $cfg.SiteHost -replace '^www\.', ''
+$apex = if ($cfg.SiteHost -match '^www\.') { $cfg.SiteHost -replace '^www\.', '' } else { "www.$($cfg.SiteHost)" }
 if (-not (Test-Path "IIS:\Sites\$($cfg.SiteName)")) {
     New-Website -Name $cfg.SiteName -ApplicationPool $cfg.SiteName -PhysicalPath $placeholder -Port 80 -HostHeader $cfg.SiteHost | Out-Null
     Write-Log "site $($cfg.SiteName) created"

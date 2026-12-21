@@ -28,8 +28,8 @@ try {
   for (const locale of ['vi', 'en']) {
     const { resources } = await server.ssrLoadModule(`/src/content/${locale}/resources.ts`);
     const L = locale === 'vi'
-      ? { site: 'www.landcore.vn', done: 'Đã làm', page: 'Trang', free: 'Tài liệu miễn phí · được phép chia sẻ nội bộ doanh nghiệp' }
-      : { site: 'www.landcore.vn', done: 'Done', page: 'Page', free: 'Free resource · may be shared within your company' };
+      ? { site: 'landcore.vn', done: 'Đã làm', page: 'Trang', free: 'Tài liệu miễn phí · được phép chia sẻ nội bộ doanh nghiệp' }
+      : { site: 'landcore.vn', done: 'Done', page: 'Page', free: 'Free resource · may be shared within your company' };
     for (const [key, r] of Object.entries(resources.items)) {
       const html = `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><style>${fontCss}
         @page { size: A4; margin: 18mm 16mm 20mm; }

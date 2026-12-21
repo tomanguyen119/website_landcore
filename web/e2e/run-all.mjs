@@ -23,7 +23,7 @@ const out = path.join(root, 'e2e', 'results');
 fs.mkdirSync(path.join(out, 'screens'), { recursive: true });
 const BASE = (process.env.BASE || 'http://localhost:4192').replace(/\/$/, '');
 const SERVE_BASE = process.env.SERVE_BASE?.replace(/\/$/, '');
-const SITE = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://www.landcore.vn').replace(/\/$/, '');
+const SITE = (process.env.SITE_URL || process.env.VITE_SITE_URL || 'https://landcore.vn').replace(/\/$/, '');
 const results = [];
 const record = (suite, name, ok, detail = '') => { results.push({ suite, name, ok, detail }); console.log(`${ok ? 'PASS' : 'FAIL'}  [${suite}] ${name}${detail ? ' — ' + detail : ''}`); };
 const only = process.env.ONLY ? process.env.ONLY.split(',') : null;

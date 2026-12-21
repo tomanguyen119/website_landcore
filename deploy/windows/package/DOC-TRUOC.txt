@@ -78,7 +78,7 @@ Script tự làm các việc sau:
   - bật IIS;
   - chép website vào C:\landcore\site\<phiên bản>;
   - chép API vào C:\landcore\api\current;
-  - tạo site "landcore-web" (www.landcore.vn và landcore.vn, cổng 80);
+  - tạo site "landcore-web" (landcore.vn, kèm www.landcore.vn tự chuyển về landcore.vn; cổng 80);
   - tạo site "landcore-api" (chỉ nội bộ 127.0.0.1:5091);
   - tạo cơ sở dữ liệu LandcoreWebsite;
   - đặt lịch sao lưu hằng ngày lúc 02:15 vào C:\landcore\backup.
@@ -102,15 +102,15 @@ BƯỚC 5. Bật HTTPS (miễn phí, tự gia hạn)
 Tải win-acme (bản x64 "pluggable"), giải nén, chạy wacs.exe bằng quyền Administrator:
   - chọn N;
   - chọn site landcore-web;
-  - giữ cả hai tên www.landcore.vn và landcore.vn;
+  - giữ cả hai tên landcore.vn và www.landcore.vn;
   - nhập email quản trị để nhận cảnh báo hết hạn.
-Xong: mở https://www.landcore.vn
+Xong: mở https://landcore.vn
 
 
 BƯỚC 6. Bật email báo khách hàng mới (khi có tài khoản SMTP)
 ------------------------------------------------------------
 Chưa làm bước này thì website vẫn nhận và lưu thông tin khách hàng.
-Xem tại https://www.landcore.vn/admin
+Xem tại https://landcore.vn/admin
 
 Để bật email báo:
   1. Mở bằng Notepad (Run as administrator): C:\landcore\secrets\appsettings.Production.json

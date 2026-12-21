@@ -9,7 +9,7 @@
 # ASP.NET Core 8 Hosting Bundle, SQL Server Express (instance SQLEXPRESS).
 # This file is ASCII only on purpose (Windows PowerShell 5.1 reads BOM-less files as ANSI).
 param(
-    [string]$SiteHost = 'www.landcore.vn',
+    [string]$SiteHost = 'landcore.vn',
     [string]$Root = 'C:\landcore',
     [string]$SqlInstance = '.\SQLEXPRESS',
     [string]$SqlServiceAccount,
@@ -66,8 +66,8 @@ try {
     & robocopy.exe (Join-Path $pkg 'website') $siteDir /MIR /NFL /NDL /NJH /NJS /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { throw "copying the website failed (robocopy $LASTEXITCODE)" }
     $wc = Join-Path $siteDir 'web.config'
-    if ($SiteHost -ne 'www.landcore.vn') {
-        [IO.File]::WriteAllText($wc, [IO.File]::ReadAllText($wc, [Text.Encoding]::UTF8).Replace('www.landcore.vn', $SiteHost), (New-Object Text.UTF8Encoding $false))
+    if ($SiteHost -ne 'landcore.vn') {
+        [IO.File]::WriteAllText($wc, [IO.File]::ReadAllText($wc, [Text.Encoding]::UTF8).Replace('https://landcore.vn', "https://$SiteHost"), (New-Object Text.UTF8Encoding $false))
     }
     foreach ($f in 'index.html', 'vi\index.html', 'en\index.html', '404.html', 'admin\index.html', 'sitemap.xml', 'web.config') {
         if (-not (Test-Path (Join-Path $siteDir $f))) { throw "package is incomplete: website\$f is missing" }
@@ -94,7 +94,7 @@ try {
     }
     Set-ItemProperty "IIS:\Sites\$apiName" -Name applicationDefaults.preloadEnabled -Value $true
 
-    $apex = $SiteHost -replace '^www\.', ''
+    $apex = if ($SiteHost -match '^www\.') { $SiteHost -replace '^www\.', '' } else { "www.$SiteHost" }   # the other name, redirected to SiteHost
     if (-not (Test-Path "IIS:\Sites\$siteName")) {
         New-Website -Name $siteName -ApplicationPool $siteName -PhysicalPath $siteDir -Port 80 -HostHeader $SiteHost | Out-Null
         Write-Log "site $siteName created (http://$SiteHost)"

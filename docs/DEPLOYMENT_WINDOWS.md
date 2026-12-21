@@ -1,4 +1,4 @@
-# Hướng dẫn triển khai www.landcore.vn trên Windows Server 2016 (IIS)
+# Hướng dẫn triển khai landcore.vn trên Windows Server 2016 (IIS)
 
 > Hiện chưa triển khai production. Người thực hiện phải có quyền quản trị máy chủ Windows, DNS và email của công ty.
 > Website và API nhận form chạy **tách riêng** khỏi LandCore ERP:
@@ -181,7 +181,7 @@ notepad C:\landcore\shared\web.env.production
 ```
 
 **`landcore.config.json`** (cấu hình cho các script). Giá trị mặc định đã đúng cho máy chủ riêng:
-- `SiteHost`: `www.landcore.vn`.
+- `SiteHost`: `landcore.vn` (www.landcore.vn tự chuyển về landcore.vn).
 - `SqlConnection`: `.\SQLEXPRESS`, đăng nhập Windows.
 - `BackupKeepDays`: 14.
 - `OffsiteDir`: để trống hoặc đặt một thư mục mạng (ví dụ `\\nas\backup\landcore-web`) để mỗi bản sao lưu được chép thêm sang đó.
@@ -270,7 +270,7 @@ Mất khoảng 1–3 phút. Script làm các việc:
 Nếu build lỗi, site giữ nguyên bản cũ. Log: `C:\landcore\logs\publish-<ngày>.log`.
 
 `web.config` (trong `deploy/windows/`) đảm nhận các phần mà nginx làm ở bản Linux:
-- chuyển `http://` và `landcore.vn` sang `https://www.landcore.vn`, bỏ dấu `/` cuối URL;
+- chuyển `http://` và `landcore.vn` sang `https://landcore.vn`, bỏ dấu `/` cuối URL;
 - chuyển `/api/*` tới Lead API;
 - trang 404 tiếng Việt / tiếng Anh;
 - header bảo mật (CSP, HSTS, X-Frame-Options…), bỏ `X-Powered-By`;
@@ -317,26 +317,26 @@ rằng ERP, SQL Server, máy in, phần mềm kế toán… vẫn kết nối đ
 Từ một máy bất kỳ (PowerShell 5.1 trở lên có sẵn `curl.exe`):
 
 ```powershell
-curl.exe -sI http://landcore.vn/vi | findstr /i location            # → https://www.landcore.vn/vi
-curl.exe -sI https://landcore.vn/vi | findstr /i location           # → https://www.landcore.vn/vi
-curl.exe -sI https://www.landcore.vn/vi | findstr /i "HTTP/"        # 200
-curl.exe -s  https://www.landcore.vn/api/health                     # {"status":"ok"}
-curl.exe -sI https://www.landcore.vn/api/admin/leads | findstr /i "HTTP/"   # 401
-curl.exe -sI https://www.landcore.vn/admin | findstr /i "content-security x-frame strict-transport x-robots"
-curl.exe -s  https://www.landcore.vn/en/khong-co | findstr /c:"<html lang=\"en\""   # trang 404 tiếng Anh
+curl.exe -sI http://landcore.vn/vi | findstr /i location            # → https://landcore.vn/vi
+curl.exe -sI https://landcore.vn/vi | findstr /i location           # → https://landcore.vn/vi
+curl.exe -sI https://landcore.vn/vi | findstr /i "HTTP/"        # 200
+curl.exe -s  https://landcore.vn/api/health                     # {"status":"ok"}
+curl.exe -sI https://landcore.vn/api/admin/leads | findstr /i "HTTP/"   # 401
+curl.exe -sI https://landcore.vn/admin | findstr /i "content-security x-frame strict-transport x-robots"
+curl.exe -s  https://landcore.vn/en/khong-co | findstr /c:"<html lang=\"en\""   # trang 404 tiếng Anh
 ```
 
 Trên trình duyệt:
-1. Mở `https://www.landcore.vn`, chuyển ngôn ngữ VI/EN, mở menu trên điện thoại.
+1. Mở `https://landcore.vn`, chuyển ngôn ngữ VI/EN, mở menu trên điện thoại.
 2. Gửi **một** form thử, ghi rõ "TEST" trong nội dung, rồi kiểm tra email thông báo.
-3. Đăng nhập `https://www.landcore.vn/admin` và xem lead vừa gửi.
+3. Đăng nhập `https://landcore.vn/admin` và xem lead vừa gửi.
 
 Trang quản trị chưa có nút xóa lead, nên lead thử sẽ ở lại; chữ "TEST" giúp nhận ra nó.
 
 Kiểm tra tự động từ máy của lập trình viên (đã cài Node và Playwright). Chỉ chạy các bộ chỉ đọc, không tạo lead:
 
 ```bash
-cd web && BASE=https://www.landcore.vn ONLY=pages,i18n,a11y,responsive,performance node e2e/run-all.mjs
+cd web && BASE=https://landcore.vn ONLY=pages,i18n,a11y,responsive,performance node e2e/run-all.mjs
 ```
 
 ## Bước 12. Lịch tự động và sao lưu
@@ -370,7 +370,7 @@ Get-Content C:\landcore\logs\publish-*.log -Tail 20
 ## Bước 13. Google Search Console
 
 1. Thêm property dạng **Domain** `landcore.vn`, xác minh bằng bản ghi TXT trong DNS.
-2. Gửi sitemap `https://www.landcore.vn/sitemap.xml`.
+2. Gửi sitemap `https://landcore.vn/sitemap.xml`.
 3. Dùng "Kiểm tra URL" cho trang chủ và vài trang giải pháp.
 
 Xem thêm `docs/GOOGLE_BUSINESS_PROFILE_AND_BACKLINKS.md`.

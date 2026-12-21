@@ -10,7 +10,7 @@
 3. Danh mục chính: "Công ty phần mềm" (Software company). Danh mục phụ: "Dịch vụ tư vấn kinh doanh" nếu đúng thực tế.
 4. Địa chỉ: địa chỉ văn phòng có người làm việc. Nếu không tiếp khách tại văn phòng thì chọn "khu vực phục vụ" và ẩn địa chỉ.
 5. Xác minh theo cách Google yêu cầu (bưu thiếp, video hoặc điện thoại).
-6. Website: `https://www.landcore.vn/vi`. Nút đặt lịch: `https://www.landcore.vn/vi/dat-lich-demo?utm_source=google&utm_medium=gbp&utm_campaign=profile` (UTM giúp trang quản trị lead biết nguồn).
+6. Website: `https://landcore.vn/vi`. Nút đặt lịch: `https://landcore.vn/vi/dat-lich-demo?utm_source=google&utm_medium=gbp&utm_campaign=profile` (UTM giúp trang quản trị lead biết nguồn).
 7. Mô tả (≤ 750 ký tự): nêu LandCore là ERP cho doanh nghiệp xây dựng, các phân hệ **đã triển khai** (đối chiếu `LANDCORE_FEATURE_INVENTORY.md`), triển khai trên máy chủ của doanh nghiệp. Không nêu khách hàng hay số liệu chưa có bằng chứng.
 8. Ảnh: logo chính thức (`web/public/images/branding/landcore-logo.png`), ảnh bìa, 5–10 ảnh giao diện thật (`web/public/images/product/`). Không dùng ảnh mua trên mạng.
 9. Bài đăng GBP: mỗi khi có bài viết mới, đăng 1 bài "Cập nhật" ngắn kèm link bài.

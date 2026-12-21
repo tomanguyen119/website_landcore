@@ -7,7 +7,7 @@ const env = import.meta.env;
 const clean = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : undefined);
 
 export const site = {
-  url: (clean(env.VITE_SITE_URL) ?? 'https://www.landcore.vn').replace(/\/$/, ''),
+  url: (clean(env.VITE_SITE_URL) ?? 'https://landcore.vn').replace(/\/$/, ''),
   appUrl: clean(env.VITE_APP_URL), // LandCore app sign-in (e.g. https://app.landcore.vn) – optional; the link is hidden when unset
   signupUrl: clean(env.VITE_SIGNUP_URL), // self-service sign-up – only if the product offers it (LandBase currently does not)
   brand: 'LandCore',

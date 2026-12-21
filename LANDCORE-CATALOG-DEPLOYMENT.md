@@ -137,7 +137,7 @@ PDF phải được trả với `Content-Type: application/pdf` và **không** m
 
 Kiểm tra trên production:
 ```bash
-curl -sI "https://www.landcore.vn/documents/LandCore-Product-Catalog-VI-Digital.pdf?v=<version>" | grep -iE 'content-type|cache-control|x-frame|content-security|accept-ranges'
+curl -sI "https://landcore.vn/documents/LandCore-Product-Catalog-VI-Digital.pdf?v=<version>" | grep -iE 'content-type|cache-control|x-frame|content-security|accept-ranges'
 ```
 Không gzip PDF (nginx `gzip_types` và IIS static compression không gồm PDF – PDF đã nén sẵn).
 

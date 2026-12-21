@@ -7,7 +7,7 @@
 
 | Biến | Mặc định | Ý nghĩa |
 |---|---|---|
-| `VITE_SITE_URL` | `https://www.landcore.vn` | Domain dùng cho canonical, hreflang, sitemap, OG |
+| `VITE_SITE_URL` | `https://landcore.vn` | Domain dùng cho canonical, hreflang, sitemap, OG |
 | `VITE_APP_URL` | (trống) | Link "Đăng nhập ERP" trên header; trống = ẩn |
 | `VITE_API_BASE` | (trống = cùng domain) | Địa chỉ Lead API nếu đặt ở domain khác (khi đó cần bật CORS – không khuyến nghị) |
 | `VITE_CONTACT_PHONE` | (trống) | Hotline thật, ví dụ `0901 234 567` → nút Gọi, footer, thanh CTA di động |
@@ -43,7 +43,7 @@ Nếu dùng analytics, CSP trong `scripts/serve.mjs` / cấu hình reverse proxy
 | `Email__SmtpHost`, `Email__SmtpPort`, `Email__SmtpSsl`, `Email__SmtpUser`, `Email__SmtpPassword` | khi `Smtp` | thông tin máy chủ SMTP (Microsoft 365, Google Workspace, SES…) |
 | `Email__PickupDirectory` | khi `Pickup` | thư mục ghi file .eml |
 | `Email__CustomerPerAddressPerDay` | | `3` (mặc định) – số email xác nhận tối đa gửi tới một địa chỉ trong 24 giờ, để form không bị lợi dụng gửi thư hàng loạt |
-| `Email__AdminUrl` | | ví dụ `https://www.landcore.vn/admin` – link trong email gửi đội kinh doanh |
+| `Email__AdminUrl` | | ví dụ `https://landcore.vn/admin` – link trong email gửi đội kinh doanh |
 | `RateLimit__LeadPerWindow`, `RateLimit__LeadWindowMinutes`, `RateLimit__LoginPerWindow`, `RateLimit__GlobalPerMinute` | | mặc định 5 / 10 / 10 / 300 |
 
 Khi email chưa cấu hình, lead **vẫn được lưu**; log cảnh báo "E-mail sending is disabled".

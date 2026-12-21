@@ -1,6 +1,6 @@
 # LandCore website – Triển khai (deployment)
 
-Tài liệu tóm tắt cách build, cấu hình, triển khai và rollback website `www.landcore.vn` (web tĩnh SSG + Lead API).
+Tài liệu tóm tắt cách build, cấu hình, triển khai và rollback website `landcore.vn` (web tĩnh SSG + Lead API).
 Hướng dẫn từng bước chi tiết: `docs/DEPLOYMENT.md` (Ubuntu + nginx + systemd) và `docs/DEPLOYMENT_WINDOWS.md` (Windows Server + IIS).
 Tất cả file cấu hình mẫu nằm trong `deploy/`. **Không ghi bí mật (mật khẩu, salt, SMTP) vào tài liệu hay repo** – chỉ để trong `/etc/landcore/*.env` (chmod 600) hoặc `appsettings.Production.json` trên máy chủ.
 
@@ -36,7 +36,7 @@ File: `/srv/landcore/shared/web.env.production` (mẫu `deploy/web.env.productio
 
 | Biến | Mục đích |
 |---|---|
-| `VITE_SITE_URL` | URL gốc production (`https://www.landcore.vn`). Dùng cho canonical, hreflang, sitemap, robots, OG, JSON-LD. **Bắt buộc** đúng domain. |
+| `VITE_SITE_URL` | URL gốc production (`https://landcore.vn`). Dùng cho canonical, hreflang, sitemap, robots, OG, JSON-LD. **Bắt buộc** đúng domain. |
 | `VITE_APP_URL` | URL ứng dụng LandCore (nút "Đăng nhập" ở header). Trống → ẩn nút. |
 | `VITE_SIGNUP_URL` | URL đăng ký dùng thử (đã khai báo trong `config/site.ts`, hiện giao diện chưa dùng). |
 | `VITE_API_BASE` | Tiền tố URL của Lead API. Trống = cùng origin (`/api`) – khuyến nghị. |
@@ -105,7 +105,7 @@ Hành vi (giống nhau trên cả hai):
 
 | Hạng mục | Cấu hình |
 |---|---|
-| HTTPS | HTTP → HTTPS 301; `landcore.vn` → `www.landcore.vn` 301; chứng chỉ Let's Encrypt (`certbot --nginx`) hoặc win-acme trên IIS. |
+| HTTPS | HTTP → HTTPS 301; `www.landcore.vn` → `landcore.vn` 301 (địa chỉ chính là landcore.vn); chứng chỉ Let's Encrypt (`certbot --nginx`) hoặc win-acme trên IIS. |
 | Clean URL | `/vi/pricing` → `/vi/pricing/index.html`; bỏ dấu `/` cuối bằng 301. `/` phục vụ `index.html` gốc (trang chủ tiếng Việt). |
 | 404 | `/en/*` → `en/404/index.html`, còn lại → `vi/404/index.html`, trả mã 404. |
 | Cache | `/assets/*` (tên có hash): `public, max-age=31536000, immutable`. `/images/*`, fonts, PDF: 30 ngày. HTML, `sitemap.xml`, `robots.txt`: `no-cache`. |
@@ -148,8 +148,8 @@ Nếu GTM được cấu hình thêm tag của bên thứ ba khác, phải bổ 
 ## 8. Checklist sau triển khai
 
 ```bash
-D=https://www.landcore.vn
-curl -sI http://landcore.vn | grep -i location                         # → https://www.landcore.vn/
+D=https://landcore.vn
+curl -sI http://landcore.vn | grep -i location                         # → https://landcore.vn/
 curl -sI $D/vi | grep -iE "^HTTP|content-security|strict-transport|x-content-type|referrer"
 curl -sI $D/vi/pricing/ | grep -iE "^HTTP|location"                     # 301 → /vi/pricing
 curl -s  $D/vi/pricing | grep -o '<link rel="canonical"[^>]*>'           # canonical đúng domain
@@ -167,7 +167,7 @@ curl -fsS $D/api/health
 - [ ] Chạy bộ E2E từ máy có Node + Playwright (không gửi form thật lên production – chỉ chạy các suite đọc):
   ```bash
   cd web
-  BASE=https://www.landcore.vn ONLY=pages,links,runtime,i18n,seo,responsive,a11y node e2e/run-all.mjs
-  SERVE_BASE=https://www.landcore.vn BASE=https://www.landcore.vn ONLY=server node e2e/run-all.mjs
+  BASE=https://landcore.vn ONLY=pages,links,runtime,i18n,seo,responsive,a11y node e2e/run-all.mjs
+  SERVE_BASE=https://landcore.vn BASE=https://landcore.vn ONLY=server node e2e/run-all.mjs
   ```
   Kiểm thử đầy đủ (gồm forms/admin) chạy trên staging hoặc local: `npm run build && npm run preview` (PORT=4192) + API local, `BASE=http://localhost:4192 SERVE_BASE=http://localhost:4192 ADMIN_EMAIL=... ADMIN_PASSWORD=... npm run test:e2e`.

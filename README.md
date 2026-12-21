@@ -1,4 +1,4 @@
-# LandCore website (www.landcore.vn)
+# LandCore website (landcore.vn)
 
 Website giới thiệu **LandCore – The Real Estate Operating System**, song ngữ VI/EN.
 

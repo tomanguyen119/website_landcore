@@ -30,7 +30,7 @@ try {
     $null = & robocopy.exe (Join-Path $web 'dist') $rel /E /NFL /NDL /NJH /NJS /NP /R:1 /W:1
     if ($LASTEXITCODE -ge 8) { throw "robocopy failed ($LASTEXITCODE)" }
     $config = [IO.File]::ReadAllText((Join-Path $PSScriptRoot 'web.config'), [Text.Encoding]::UTF8)
-    if ($cfg.SiteHost -ne 'www.landcore.vn') { $config = $config.Replace('www.landcore.vn', $cfg.SiteHost) }
+    if ($cfg.SiteHost -ne 'landcore.vn') { $config = $config.Replace('https://landcore.vn', "https://$($cfg.SiteHost)") }
     [IO.File]::WriteAllText((Join-Path $rel 'web.config'), $config, (New-Object Text.UTF8Encoding $false))
     foreach ($f in 'index.html', 'vi\index.html', 'en\index.html', 'sitemap.xml', 'robots.txt', '404.html', 'en\404.html', 'admin\index.html') {
         $p = Join-Path $rel $f

@@ -82,7 +82,7 @@ Mọi khối JSON-LD được parse trong E2E (`pages`). Nên kiểm tra thêm b
 - **Sitemap** `/sitemap.xml`: 544 URL (gồm `/vi/catalog`, `/en/catalog`), mỗi URL có 3 alternate; `lastmod` của bài = `updated` hoặc `published`, trang khác = ngày build. Trang `noindex` tự bị loại (prerender đọc thẻ robots của từng trang).
 - **robots.txt**: `Allow: /`, chặn `/admin`, `/api/`, `/vi/thank-you`, `/en/thank-you`; dòng `Sitemap:`.
 - Origin của canonical/hreflang/sitemap/OG đều lấy từ `VITE_SITE_URL` (một nguồn, kể cả sitemap/robots từ 21/12/2026).
-- Máy chủ: `http` và `landcore.vn` → 301 `https://www.landcore.vn`; URL có `/` cuối → 301 bản không có; 404 thật (VI/EN) có `noindex`.
+- Máy chủ: `http` và `landcore.vn` → 301 `https://landcore.vn`; URL có `/` cuối → 301 bản không có; 404 thật (VI/EN) có `noindex`.
 
 ## 6. Liên kết nội bộ (internal linking)
 
