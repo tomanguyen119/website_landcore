@@ -277,7 +277,7 @@ export const features: Record<FeatureKey, FeatureContent> & typeof viFeatures = 
     ],
     flowTitle: 'From legal dossier to sales launch',
     flow: ['Enter documents with scans', 'A second person verifies', 'Prepare and confirm the sales dossier', 'Submit the gate decision', 'Sales opens at the approved level'],
-    shots: ['salesGate', 'legalDocuments', 'legalDocTypes'],
+    shots: ['salesGate', 'legalRisk', 'legalDocuments', 'legalDocTypes'],
     notes: [
       'The dossier required for each sales level is a rule your company defines and approves; LandCore ships no default legal conditions.',
       'LandCore does not replace legal counsel and does not provide a legislation database.',
@@ -979,7 +979,7 @@ export const features: Record<FeatureKey, FeatureContent> & typeof viFeatures = 
     ],
     flowTitle: 'A document through approval',
     flow: ['The preparer submits', 'The engine picks approvers by definition', 'Approve / return, with SLA and delegation', 'The document takes effect', 'History and files archived'],
-    shots: ['approvals', 'documents', 'workflows', 'delegations', 'mobileApprovals'],
+    shots: ['approvals', 'businessProcesses', 'documents', 'workflows', 'delegations', 'mobileApprovals'],
     notes: [
       'No approval chains are preconfigured; your company defines workflows per document type during rollout.',
       'AI only finds documents by title / metadata the user may see; it does not read file contents.',

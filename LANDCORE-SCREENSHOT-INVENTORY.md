@@ -1,7 +1,8 @@
 # LandCore – real product screenshot inventory
 
 All images are **real screens of the running LandBase system** with demo data (tenant `DEMO`, fictional people, companies and amounts),
-captured on **2026-12-20/21** from **LandBase branch `claude/ui-polish-for-marketing` @ `42cd10e`** (polished frontend on `:5174`, API `:5132`)
+recaptured on **2026-12-21** from **LandBase `main` @ `0c77519`** (combined UI: navy sidebar with gold active bar, LandCore brand icons, executive home board,
+phone card layouts; audits A01–A10 – frontend on `:5174`, API `:5132`, DB migrated to V171)
 by `web/scripts/capture-screenshots.cjs`. Ids are defined in `web/src/content/shots.ts`; VI/EN alt + caption for every id are in
 `web/src/content/{vi,en}/ui.ts` (`shotText`).
 
@@ -10,7 +11,7 @@ only user-like actions – choosing filters, tabs, rows, scrolling, ticking chec
 larger viewport (1840×1150, 1920×1200 or 2000×1250) and downscaled to 1600×1000 (zoom-out, noted in the table). Personal data
 (phone / ID numbers) is masked by LandBase itself. The browser runs with `locale vi-VN`, timezone Asia/Ho_Chi_Minh.
 
-- Desktop: `public/images/modules/<file>.webp` 1600×1000 (WebP q82) + `<file>-800.webp` 800×500 – **93 ids**
+- Desktop: `public/images/modules/<file>.webp` 1600×1000 (WebP q82) + `<file>-800.webp` 800×500 – **95 ids**
 - Mobile: `public/images/mobile/<file>.webp` 780×1688 (390×844 @2x) – **22 ids**
 - Extras (not referenced by pages yet): `public/images/screenshots/desktop-1920/` 1920×1080 – 20 files; `public/images/screenshots/tablet/` 1024×1366 – 10 files
 
@@ -28,6 +29,7 @@ larger viewport (1840×1150, 1920×1200 or 2000×1250) and downscaled to 1600×1
 | dashCashflow | modules/dashboard/landcore-dashboard-cashflow.webp (+ -800) | `/app/dashboards/22` | giamdoc | Nov 2026 vs Oct 2026; rendered 1840×1150, downscaled | Dòng tiền & ngân sách – kế hoạch thu so với thực thu, cam kết mua sắm theo mã chi phí |
 | dashboardList | modules/dashboard/landcore-dynamic-dashboards.webp (+ -800) | `/app/dashboards` | giamdoc | default view | Dashboard động – tự dựng lưới widget, chia sẻ cho người, vai trò, phòng ban |
 | approvals | modules/dashboard/landcore-approval-inbox.webp (+ -800) | `/app/approvals` | giamdoc | detail of a contract item opened | Hộp phê duyệt – chứng từ chờ duyệt, bước, người trình, hạn xử lý |
+| businessProcesses | modules/dashboard/landcore-business-process-center.webp (+ -800) | `/app/processes/department.sales` | giamdoc | Business Process Center, sales department node | Trung tâm quy trình – doanh nghiệp, phòng ban, phân hệ, giao dịch và sơ đồ từng bước |
 | projects | modules/projects/landcore-projects.webp (+ -800) | `/app/projects` | giamdoc | default view | Danh mục dự án – pháp nhân, loại hình, trạng thái, số sản phẩm |
 | projectDetail | modules/projects/landcore-project-detail.webp (+ -800) | `/app/projects/2` | giamdoc | default view | Chi tiết dự án – giai đoạn, thành viên, phạm vi dữ liệu theo dự án |
 | milestones | modules/projects/landcore-construction-milestones.webp (+ -800) | `/app/ops/milestones` | giamdoc | project SRR | Mốc tiến độ – công trường báo cáo, người thứ hai xác nhận, làm đến hạn đợt thu theo mốc |
@@ -41,6 +43,7 @@ larger viewport (1840×1150, 1920×1200 or 2000×1250) and downscaled to 1600×1
 | adminUnits | modules/land-inventory/landcore-administrative-units.webp (+ -800) | `/app/admin/admin-units` | giamdoc | Thành phố Hà Nội expanded | Đơn vị hành chính – 34 tỉnh, 2 cấp theo danh mục từ 01/07/2025 |
 | legalDocuments | modules/documents/landcore-legal-documents.webp (+ -800) | `/app/legal-documents` | giamdoc | project SRR | Văn bản pháp lý – xác minh bốn mắt, hiệu lực, liên kết dự án |
 | legalDocTypes | modules/documents/landcore-legal-document-types.webp (+ -800) | `/app/legal-document-types` | giamdoc | default view | Loại văn bản pháp lý – danh mục do doanh nghiệp cấu hình |
+| legalRisk | modules/documents/landcore-legal-risk-dashboard.webp (+ -800) | `/app/legal-risk` | giamdoc | all projects, 30-day expiry window | Bảng rủi ro pháp lý – giấy tờ sắp hết hạn, cổng mở bán, mức rủi ro từng dự án |
 | salesGate | modules/documents/landcore-sales-gate.webp (+ -800) | `/app/sales-gate` | giamdoc | project SRR, first block | Cổng mở bán – đủ hồ sơ theo quy tắc đã duyệt mới được mở bán |
 | priceLists | modules/sales/landcore-price-lists.webp (+ -800) | `/app/price-lists` | giamdoc | SRR, list "Bảng giá Riverside Residences" | Bảng giá – phiên bản, VAT, phí bảo trì, hiệu lực theo ngày |
 | priceListVersion | modules/sales/landcore-price-list-version.webp (+ -800) | `/app/price-list-versions/2` | giamdoc | rendered 2000×1250, downscaled | Phiên bản bảng giá – giá từng căn, duyệt và kích hoạt |
@@ -180,11 +183,21 @@ agencyDeals, contractReview, handoverItem, investmentCompare, reportStudioLine, 
 mobileTransaction, mobileContracts, mobileContract, mobileReceivables, mobileReceipts, mobileHandover, mobileReportStudio,
 mobileCustomerPortal, mobileAgencyPortal, mobileAgencyDeals).
 
+### 2026-12-21 – recapture on LandBase main 0c77519
+
+- Added `businessProcesses` (Business Process Center, sales department node – the transaction/module nodes list internal "Chưa có trong hệ thống"
+  gap notes, so the department node is used) and `legalRisk` (A04 legal risk dashboard). Shown in the approvals/workflow and legal feature galleries.
+- The demo CEO role (BAN_DIEU_HANH) was given the four new view permissions from the audits (`sal.report.view`, `lgl.risk.view`,
+  `pur.contract.view`, `core.bizconfig.view`) through the admin API so it still "sees every module".
+- Not added: sales funnel (sellers shown only as #id, sparse), contractor contracts (no demo data), project lifecycle tab (no stages
+  initialised), Security Center (shows 2FA off for all demo users).
+- Script: selects/checkboxes are found by `<label>` as well as `aria-label` (new form fields); audit-log action is now a select ("Duyệt").
+
 ## Known weak spots (product, not capture)
 
 - `transactionDetail` / `mobileTransaction`: the quotation "Chiết khấu" column shows a bare "%" (no value), and the generated-documents card is empty.
 - `receivables` / `mobileReceivables`: rows with status "Chưa đến hạn" are sub-labelled "quá hạn N ngày" (inconsistent date maths).
-- `projects`, `projectDetail`, `workflows`, `crmDuplicates`, `auditLog`, `assets`: some raw codes (e.g. LANDED_HOUSING, APPROVE, wf.WorkflowTask).
+- `projects`, `projectDetail`, `workflows`, `crmDuplicates`, `assets`: some raw codes (e.g. LANDED_HOUSING, wf.WorkflowTask).
 - `salesPolicies` shows JSON blocks; `roles` has long permission chips; `planActual` / `accounts` month pickers render "April 2026" (browser control).
 - `reportStudioStack`: December bar for "Giữ chỗ" is a spike (≈67) from the year-end sales wave.
 

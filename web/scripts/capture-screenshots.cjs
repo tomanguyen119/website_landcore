@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Captures the REAL LandBase screens (demo tenant DEMO, LandBase branch claude/ui-polish-for-marketing) for the LandCore website.
+ * Captures the REAL LandBase screens (demo tenant DEMO, LandBase main 0c77519 – combined UI) for the LandCore website.
  * NO CSS / JS injection that changes how the app looks: only navigation, filters, tabs, scroll and clicks like a user.
  *
  *   LB_WEB=http://127.0.0.1:5174 LB_USER_PASSWORD=... SHARP_DIR=<dir with node_modules/sharp> \
@@ -44,7 +44,8 @@ const selectOpt = async (page, text, nth = 0) => {   // first <select> offering 
   }
   console.log('  ! no select option', text); return false;
 };
-const selectAria = async (page, label, value) => { await page.locator(`select[aria-label="${label}"]`).first().selectOption(value); await settle(page); };
+const byLabel = async (page, label) => { const a = page.locator(`select[aria-label="${label}"]`); return (await a.count()) ? a.first() : page.getByLabel(label, { exact: true }).first(); };   // aria-label or <label>
+const selectAria = async (page, label, value) => { await (await byLabel(page, label)).selectOption(value); await settle(page); };
 const clickText = async (page, text, { role, exact = false, nth = 0 } = {}) => {
   const roles = role ? [role] : ['tab', 'button', 'link', 'radio'];
   for (const r of roles) { const el = page.getByRole(r, { name: text, exact }).nth(nth); if (await el.count()) { await el.click(); await settle(page); return true; } }
@@ -65,8 +66,8 @@ const scrollBy = async (page, px) => {
   }, px);
   await page.waitForTimeout(600);
 };
-const uncheck = async (page, label) => { const c = page.getByLabel(label); if (await c.count() && await c.first().isChecked()) { await c.first().uncheck(); await settle(page); } };
-const check = async (page, label) => { const c = page.getByLabel(label); if (await c.count() && !(await c.first().isChecked())) { await c.first().check(); await settle(page); } };
+const uncheck = async (page, label) => { const c = page.getByRole('checkbox', { name: label, exact: true }); if (await c.count() && await c.first().isChecked()) { await c.first().uncheck(); await settle(page); } };
+const check = async (page, label) => { const c = page.getByRole('checkbox', { name: label, exact: true }); if (await c.count() && !(await c.first().isChecked())) { await c.first().check(); await settle(page); } };
 async function openSaved(page, name, chart) {
   await page.locator('button').filter({ hasText: name }).first().click();
   await settle(page);
@@ -95,6 +96,7 @@ const D = {
   dashCashflow: { path: '/app/dashboards/22', fit: 1.15 },
   dashboardList: { path: '/app/dashboards' },
   approvals: { path: '/app/approvals', act: async (p) => { if (E.APPR !== '0') await clickText(p, E.APPR || 'Hợp đồng HD'); } },
+  businessProcesses: { path: '/app/processes/department.sales' },
   projects: { path: '/app/projects' },
   projectDetail: { path: '/app/projects/2' },
   projectStructure: { path: `/app/projects/${E.PS_ID || 1}`, act: async (p) => { if (E.PS_SCROLL) await scrollTo(p, E.PS_SCROLL); } },
@@ -102,7 +104,7 @@ const D = {
   milestones: { path: '/app/ops/milestones', act: async (p) => { await selectOpt(p, 'Saigon Riverside'); } },
   inventoryGrid: { path: '/app/inventory', act: async (p) => { await selectOpt(p, 'Saigon Riverside'); await selectOpt(p, 'Tháp S1'); if (E.COLOR) await clickText(p, E.COLOR); } },
   inventoryProject: { path: '/app/inventory/2', act: async (p) => { await selectOpt(p, E.TOWER || 'Tháp S2'); } },
-  properties: { path: '/app/properties', act: async (p) => { await selectOpt(p, 'Saigon Riverside'); if (E.PROP_Q !== '') { await p.getByPlaceholder('Mã căn').fill(E.PROP_Q || 'S2'); await settle(p, 1200); } } },
+  properties: { path: '/app/properties', act: async (p) => { await selectOpt(p, 'Saigon Riverside'); if (E.PROP_Q !== '') { await p.locator('input[aria-label="Mã căn"], input[placeholder="Mã căn"]').first().fill(E.PROP_Q || 'S2'); await settle(p, 1200); } } },
   propertyDetail: { path: '/app/properties/88' },
   propertyStatus: { path: `/app/properties/${E.PST_ID || 3}`, act: async (p) => { await scrollTo(p, 'Lịch sử trạng thái', 24); } },
   propertyTypes: { path: '/app/property-types' },
@@ -110,7 +112,8 @@ const D = {
   adminUnits: { path: '/app/admin/admin-units', act: async (p) => { await clickText(p, 'Thành phố Hà Nội'); } },
   legalDocuments: { path: '/app/legal-documents', act: async (p) => selectAria(p, 'Chọn dự án', '2') },
   legalDocTypes: { path: '/app/legal-document-types' },
-  salesGate: { path: '/app/sales-gate', act: async (p) => { await selectAria(p, 'Chọn dự án', '2'); const s = p.locator('select[aria-label="Chọn phân khu / tòa"]').first(); const v = await s.evaluate((el) => el.options[1]?.value); if (v != null) { await s.selectOption(v); await settle(p); } } },
+  legalRisk: { path: '/app/legal-risk' },
+  salesGate: { path: '/app/sales-gate', act: async (p) => { await selectAria(p, 'Chọn dự án', '2'); const s = await byLabel(p, 'Chọn phân khu / tòa'); const v = await s.evaluate((el) => el.options[1]?.value); if (v != null) { await s.selectOption(v); await settle(p); } } },
   priceLists: { path: '/app/price-lists', act: async (p) => { await selectOpt(p, 'Saigon Riverside'); await clickText(p, 'Bảng giá Riverside Residences'); } },
   priceListVersion: { path: '/app/price-list-versions/2', fit: Number(E.PLV_FIT || 1.25) },
   salesPolicies: { path: '/app/sales-policies', act: async (p) => { await selectOpt(p, 'Saigon Riverside'); await clickText(p, 'Ưu đãi đợt mở bán 3%'); } },
@@ -190,7 +193,7 @@ const D = {
   aiAdmin: { path: '/app/admin/ai', act: async (p) => { await clickText(p, 'Tác tử & prompt', { role: 'tab' }); if (E.AGENT !== '0') await p.getByText(E.AGENT || 'Trợ lý điều hành').first().click().catch(() => {}); await settle(p); } },
   users: { path: '/app/admin/users' },
   roles: { path: '/app/admin/roles' },
-  auditLog: { path: '/app/admin/audit-log', act: async (p) => { if (E.AUD_ACT !== '0') { await p.getByPlaceholder('UPDATE').fill(E.AUD_ACT || 'APPROVE'); await p.getByRole('button', { name: 'Lọc', exact: true }).click(); await settle(p, 1200); } } },
+  auditLog: { path: '/app/admin/audit-log', act: async (p) => { if (E.AUD_ACT !== '0') { await (await byLabel(p, 'Thao tác')).selectOption({ label: E.AUD_ACT || 'Duyệt' }); const f = p.getByRole('button', { name: 'Lọc', exact: true }); if (await f.count()) await f.first().click(); await settle(p, 1200); } } },
   rules: { path: '/app/admin/rules', act: async (p) => { await clickText(p, 'Thiết lập tính lãi / phạt chậm thanh toán'); } },
   formulas: { path: '/app/admin/formulas' },
   orgChart: { path: '/app/hr/org' },

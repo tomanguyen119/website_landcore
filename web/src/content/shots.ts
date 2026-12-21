@@ -18,6 +18,7 @@ export const shotFiles = {
   dashCashflow: 'dashboard/landcore-dashboard-cashflow',
   dashboardList: 'dashboard/landcore-dynamic-dashboards',
   approvals: 'dashboard/landcore-approval-inbox',
+  businessProcesses: 'dashboard/landcore-business-process-center',
   // Projects
   projects: 'projects/landcore-projects',
   projectDetail: 'projects/landcore-project-detail',
@@ -35,6 +36,7 @@ export const shotFiles = {
   legalDocuments: 'documents/landcore-legal-documents',
   legalDocTypes: 'documents/landcore-legal-document-types',
   salesGate: 'documents/landcore-sales-gate',
+  legalRisk: 'documents/landcore-legal-risk-dashboard',
   // Pricing & policies
   priceLists: 'sales/landcore-price-lists',
   priceListVersion: 'sales/landcore-price-list-version',

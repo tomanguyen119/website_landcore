@@ -277,7 +277,7 @@ export const features: Record<FeatureKey, FeatureContent> = {
     ],
     flowTitle: 'Từ hồ sơ pháp lý đến mở bán',
     flow: ['Nhập giấy tờ, đính kèm tệp scan', 'Người thứ hai xác minh', 'Chuẩn bị – xác nhận danh mục hồ sơ mở bán', 'Trình quyết định mở cổng', 'Bán hàng mở theo mức đã duyệt'],
-    shots: ['salesGate', 'legalDocuments', 'legalDocTypes'],
+    shots: ['salesGate', 'legalRisk', 'legalDocuments', 'legalDocTypes'],
     notes: [
       'Danh mục hồ sơ cho từng mức mở bán là quy tắc do doanh nghiệp khai báo và duyệt; LandCore không cài sẵn điều kiện pháp lý mặc định.',
       'LandCore không thay thế tư vấn pháp lý và không tra cứu văn bản pháp luật.',
@@ -979,7 +979,7 @@ export const features: Record<FeatureKey, FeatureContent> = {
     ],
     flowTitle: 'Một chứng từ đi qua phê duyệt',
     flow: ['Người lập trình chứng từ', 'Hệ thống chọn người duyệt theo định nghĩa', 'Duyệt / trả lại, có SLA và ủy quyền', 'Chứng từ có hiệu lực', 'Lịch sử và tài liệu lưu trữ'],
-    shots: ['approvals', 'documents', 'workflows', 'delegations', 'mobileApprovals'],
+    shots: ['approvals', 'businessProcesses', 'documents', 'workflows', 'delegations', 'mobileApprovals'],
     notes: [
       'Hệ thống không tạo sẵn chuỗi duyệt nào; doanh nghiệp khai báo quy trình cho từng loại chứng từ khi triển khai.',
       'AI chỉ tìm tài liệu theo tiêu đề / siêu dữ liệu người dùng được xem; không đọc nội dung tệp.',
