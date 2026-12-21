@@ -13,6 +13,21 @@ LƯU Ý: Windows Server 2016 hết hỗ trợ bảo mật ngày 12/01/2027.
        Nên dùng Windows Server 2022/2025 (các bước giống hệt).
 
 
+CÁCH NHANH: MÁY CHỦ ĐÃ CHẠY WEBSITE CONBASE
+--------------------------------------------
+Máy chủ đã cài website ConBase thì đã có đủ phần mềm ở bước 1, bỏ qua bước 1.
+Giải nén gói, mở PowerShell bằng "Run as administrator", vào thư mục vừa giải nén rồi chạy:
+
+    powershell -ExecutionPolicy Bypass -File .\cai-dat.ps1 -SqlInstance "."
+
+LandCore chạy độc lập với ConBase:
+  - site IIS riêng: landcore-web và landcore-api;
+  - API nội bộ ở cổng 127.0.0.1:5091 (không trùng cổng API của website ConBase);
+  - cơ sở dữ liệu riêng LandcoreWebsite, thư mục riêng C:\landcore.
+Sau đó làm tiếp bước 4 (trỏ tên miền) và bước 5 (HTTPS: chạy lại wacs.exe
+đã dùng cho ConBase, chọn site landcore-web).
+
+
 BƯỚC 1. Cài 4 phần mềm (chỉ làm một lần; tải ở trang chính thức của Microsoft)
 ------------------------------------------------------------------------------
   a) IIS URL Rewrite 2.1 (x64)
@@ -64,13 +79,13 @@ Script tự làm các việc sau:
   - chép website vào C:\landcore\site\<phiên bản>;
   - chép API vào C:\landcore\api\current;
   - tạo site "landcore-web" (www.landcore.vn và landcore.vn, cổng 80);
-  - tạo site "landcore-api" (chỉ nội bộ 127.0.0.1:5090);
+  - tạo site "landcore-api" (chỉ nội bộ 127.0.0.1:5091);
   - tạo cơ sở dữ liệu LandcoreWebsite;
   - đặt lịch sao lưu hằng ngày lúc 02:15 vào C:\landcore\backup.
 Thấy dòng "DONE" là xong. Nhật ký cài đặt nằm ở C:\landcore\logs.
 
 Kiểm tra API nhận form, gõ trong PowerShell:
-    Invoke-RestMethod http://127.0.0.1:5090/api/health
+    Invoke-RestMethod http://127.0.0.1:5091/api/health
 Kết quả đúng: status = ok
 
 

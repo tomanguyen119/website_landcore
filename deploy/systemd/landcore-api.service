@@ -1,4 +1,4 @@
-# /etc/systemd/system/landcore-api.service – website Lead API (ASP.NET Core), listens on 127.0.0.1:5090 only.
+# /etc/systemd/system/landcore-api.service – website Lead API (ASP.NET Core), listens on 127.0.0.1:5091 only.
 [Unit]
 Description=LandCore website Lead API
 After=network-online.target docker.service
@@ -8,7 +8,7 @@ Wants=network-online.target
 User=landcore
 Group=landcore
 WorkingDirectory=/srv/landcore/api/current
-ExecStart=/usr/bin/dotnet /srv/landcore/api/current/LandcoreWeb.Api.dll --urls http://127.0.0.1:5090
+ExecStart=/usr/bin/dotnet /srv/landcore/api/current/LandcoreWeb.Api.dll --urls http://127.0.0.1:5091
 EnvironmentFile=/etc/landcore/api.env
 Environment=ASPNETCORE_ENVIRONMENT=Production
 # Keys that sign the admin sign-in cookie are kept here, so admins stay signed in across restarts.

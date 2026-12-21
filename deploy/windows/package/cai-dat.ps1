@@ -89,8 +89,8 @@ try {
     & icacls.exe (Join-Path $Root 'api') /inheritance:r /grant:r "${admins}:(OI)(CI)F" "${system}:(OI)(CI)F" "IIS AppPool\${apiName}:(OI)(CI)RX" | Out-Null
     if (-not (Test-Path "IIS:\Sites\$apiName")) {
         # Only on the loopback address: never reachable from outside; the website proxies /api to it.
-        New-Website -Name $apiName -ApplicationPool $apiName -PhysicalPath $apiDir -IPAddress '127.0.0.1' -Port 5090 | Out-Null
-        Write-Log "site $apiName created on 127.0.0.1:5090"
+        New-Website -Name $apiName -ApplicationPool $apiName -PhysicalPath $apiDir -IPAddress '127.0.0.1' -Port 5091 | Out-Null
+        Write-Log "site $apiName created on 127.0.0.1:5091"
     }
     Set-ItemProperty "IIS:\Sites\$apiName" -Name applicationDefaults.preloadEnabled -Value $true
 
@@ -169,7 +169,7 @@ IF @u <> N'dbo' EXEC sp_addrolemember N'db_owner', @u;
     $healthy = $false
     for ($i = 0; $i -lt 30 -and -not $healthy; $i++) {
         Start-Sleep 2
-        try { $healthy = (Invoke-WebRequest -UseBasicParsing -TimeoutSec 5 'http://127.0.0.1:5090/api/health').StatusCode -eq 200 } catch { }
+        try { $healthy = (Invoke-WebRequest -UseBasicParsing -TimeoutSec 5 'http://127.0.0.1:5091/api/health').StatusCode -eq 200 } catch { }
     }
     if (-not $healthy) {
         if (Test-Path $apiPrev) {

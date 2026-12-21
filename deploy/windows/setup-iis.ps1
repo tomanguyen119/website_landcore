@@ -58,8 +58,8 @@ $apiCurrent = Join-Path $root 'api\current'
 New-Item -ItemType Directory -Force -Path $apiCurrent | Out-Null
 if (-not (Test-Path "IIS:\Sites\$($cfg.ApiSiteName)")) {
     # Only on the loopback address: not reachable from outside, nginx-style "/api" proxy from the website site.
-    New-Website -Name $cfg.ApiSiteName -ApplicationPool $cfg.ApiSiteName -PhysicalPath $apiCurrent -IPAddress '127.0.0.1' -Port 5090 | Out-Null
-    Write-Log "site $($cfg.ApiSiteName) created on 127.0.0.1:5090"
+    New-Website -Name $cfg.ApiSiteName -ApplicationPool $cfg.ApiSiteName -PhysicalPath $apiCurrent -IPAddress '127.0.0.1' -Port 5091 | Out-Null
+    Write-Log "site $($cfg.ApiSiteName) created on 127.0.0.1:5091"
 }
 Set-ItemProperty "IIS:\Sites\$($cfg.ApiSiteName)" -Name applicationDefaults.preloadEnabled -Value $true
 

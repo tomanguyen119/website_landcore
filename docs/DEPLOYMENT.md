@@ -20,7 +20,7 @@ Chưa chạy thử được ở đây:
 
 ```
 Internet ──443──► nginx ──► /srv/landcore/current/        (HTML tĩnh, build từ nhánh main)
-                    └─────► 127.0.0.1:5090 /api/          (Lead API, ASP.NET Core 8, systemd)
+                    └─────► 127.0.0.1:5091 /api/          (Lead API, ASP.NET Core 8, systemd)
                                    └──► 127.0.0.1:1433    (SQL Server 2022 Express, container, CSDL LandcoreWebsite)
 Hằng ngày 06:05 (giờ VN): landcore-publish  → build lại, đăng bài đến ngày, nạp bài vào SQL
 Hằng ngày 02:15:           landcore-backup   → sao lưu CSDL
@@ -183,7 +183,7 @@ sudo systemctl daemon-reload
 sudo systemctl enable landcore-api
 
 sudo /srv/landcore/repo/deploy/update-api.sh          # build API, khởi động, kiểm tra /api/health
-curl http://127.0.0.1:5090/api/health                # {"status":"ok"}
+curl http://127.0.0.1:5091/api/health                # {"status":"ok"}
 ```
 
 Lần khởi động đầu, API tự tạo bảng và tài khoản quản trị từ `Admin__SeedEmail` / `Admin__SeedPassword`. Sau đó:
@@ -198,7 +198,7 @@ journalctl -u landcore-publish -n 20 --no-pager       # dòng cuối: "published
 ls -l /srv/landcore/current
 ```
 
-Script này cũng nạp bài viết vào SQL. Kiểm tra: `curl -s "http://127.0.0.1:5090/api/articles?locale=vi&pageSize=1"`.
+Script này cũng nạp bài viết vào SQL. Kiểm tra: `curl -s "http://127.0.0.1:5091/api/articles?locale=vi&pageSize=1"`.
 
 ## Bước 9. Trỏ tên miền (DNS)
 

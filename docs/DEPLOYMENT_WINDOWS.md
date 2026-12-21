@@ -69,7 +69,7 @@ Chưa kiểm tra được:
 ```
 Internet ──443──► IIS site "landcore-web" ──► C:\landcore\releases\<bản build>\   (HTML tĩnh)
                         │  /api/*  (URL Rewrite + ARR)
-                        └──────────► IIS site "landcore-api" chỉ nghe 127.0.0.1:5090  (Lead API, ASP.NET Core 8)
+                        └──────────► IIS site "landcore-api" chỉ nghe 127.0.0.1:5091  (Lead API, ASP.NET Core 8)
                                               └──► SQL Server 2022 Express .\SQLEXPRESS, CSDL LandcoreWebsite
                                                    (đăng nhập bằng tài khoản Windows của app pool, không có mật khẩu SQL)
 Task Scheduler, 06:05 hằng ngày: "LandCore - publish website"  → build lại, đăng bài đến ngày, nạp bài vào SQL
@@ -106,7 +106,7 @@ Các lệnh chạy trong **Windows PowerShell mở bằng "Run as administrator"
 - Đổi cổng Remote Desktop hoặc chỉ cho phép RDP từ IP văn phòng / VPN. Không để RDP mở cho cả Internet.
 - Tài khoản quản trị dùng mật khẩu mạnh, bật khóa tài khoản sau nhiều lần đăng nhập sai (Local Security Policy → Account Lockout Policy).
 - Windows Firewall chỉ mở 80 và 443 từ Internet. `setup-iis.ps1` (bước 5) bật đúng hai rule này.
-  - **Không** mở cổng 1433 (SQL Server) và 5090 (Lead API).
+  - **Không** mở cổng 1433 (SQL Server) và 5091 (Lead API).
 - Bật Windows Defender và Windows Update tự động tải bản vá.
 
 ## Bước 2. Cài phần mềm
@@ -212,7 +212,7 @@ Script này chạy lại nhiều lần vẫn an toàn. Nó làm các việc sau:
    - IIS chỉ đọc `releases`.
 3. Tạo hai app pool `landcore-web` và `landcore-api` (No Managed Code). App pool API luôn chạy (AlwaysRunning, không tự tắt
    khi rảnh) để hàng đợi email hoạt động.
-4. Tạo site `landcore-web` (cổng 80, tên miền `www.landcore.vn` và `landcore.vn`) và site `landcore-api` **chỉ nghe 127.0.0.1:5090**.
+4. Tạo site `landcore-web` (cổng 80, tên miền `www.landcore.vn` và `landcore.vn`) và site `landcore-api` **chỉ nghe 127.0.0.1:5091**.
 5. Bật proxy của ARR, cho phép biến `HTTP_X_FORWARDED_PROTO`, và mở firewall cho HTTP/HTTPS.
 6. Tạo CSDL `LandcoreWebsite`. Cấp quyền `db_owner` **chỉ trên CSDL này** cho:
    - `IIS APPPOOL\landcore-api` (Lead API);
@@ -239,10 +239,10 @@ C:\landcore\repo\deploy\windows\update-api.ps1 -SkipBackup
 ```
 
 Script build Lead API vào `C:\landcore\api\current`, chép `appsettings.Production.json` vào, khởi động app pool rồi
-kiểm tra `http://127.0.0.1:5090/api/health`. Lần đầu, API tự tạo bảng trong CSDL (migration) và tạo tài khoản quản trị.
+kiểm tra `http://127.0.0.1:5091/api/health`. Lần đầu, API tự tạo bảng trong CSDL (migration) và tạo tài khoản quản trị.
 
 ```powershell
-Invoke-RestMethod http://127.0.0.1:5090/api/health      # status = ok
+Invoke-RestMethod http://127.0.0.1:5091/api/health      # status = ok
 ```
 
 Sau đó **xóa** hai dòng `SeedEmail` và `SeedPassword` khỏi `C:\landcore\secrets\appsettings.Production.json`, rồi chạy
@@ -435,7 +435,7 @@ Nên tránh. Nếu buộc phải dùng chung:
   - site `landcore-web` chỉ nhận tên miền `www.landcore.vn` và `landcore.vn`;
   - binding HTTPS dùng SNI, nên không tranh chấp với chứng chỉ của ERP;
   - nếu ERP đang có binding không tên miền ở cổng 80/443 ("All Unassigned"), binding đó vẫn nhận các tên miền khác như cũ.
-- Lead API chỉ nghe `127.0.0.1:5090`. Kiểm tra cổng 5090 chưa bị chương trình khác dùng: `netstat -ano | findstr :5090`.
+- Lead API chỉ nghe `127.0.0.1:5091`. Kiểm tra cổng 5091 chưa bị chương trình khác dùng: `netstat -ano | findstr :5091`.
 - Cơ sở dữ liệu:
   - CSDL `LandcoreWebsite` riêng; login của website chỉ có quyền trên CSDL này;
   - nếu ERP dùng instance SQL khác, có thể dùng instance đó, nhưng **không** đặt bảng của website vào CSDL ERP.
@@ -454,7 +454,7 @@ Cấu hình lúc thử: tên miền `localhost`, chứng chỉ tự ký.
 
 | Hạng mục | Kết quả |
 |---|---|
-| `setup-iis.ps1` | tạo 2 app pool, 2 site (API chỉ nghe 127.0.0.1:5090), phân quyền thư mục, bật ARR, tạo CSDL và quyền `db_owner` chỉ trên CSDL website, 2 tác vụ lịch |
+| `setup-iis.ps1` | tạo 2 app pool, 2 site (API chỉ nghe 127.0.0.1:5091), phân quyền thư mục, bật ARR, tạo CSDL và quyền `db_owner` chỉ trên CSDL website, 2 tác vụ lịch |
 | `update-api.ps1` | sao lưu, build, khởi động, `/api/health` trả về ok; migration và tài khoản quản trị được tạo bằng tài khoản app pool (không mật khẩu SQL) |
 | `publish.ps1` chạy tay | khoảng 1,5 phút; chuyển site sang bản mới; 206 bài vào SQL; sitemap 320 URL |
 | `publish.ps1` qua Task Scheduler (tài khoản SYSTEM) | thành công (`LastTaskResult` = 0), cùng kết quả |

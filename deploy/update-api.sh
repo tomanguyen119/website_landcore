@@ -22,7 +22,7 @@ rm -rf "$ROOT/api/previous"
 mv "$ROOT/api/new" "$ROOT/api/current"
 systemctl start landcore-api           # new migrations (if any) run here; they only add, never drop data
 
-for i in $(seq 1 30); do curl -fsS http://127.0.0.1:5090/api/health > /dev/null && { echo "API is healthy"; exit 0; }; sleep 2; done
+for i in $(seq 1 30); do curl -fsS http://127.0.0.1:5091/api/health > /dev/null && { echo "API is healthy"; exit 0; }; sleep 2; done
 echo "API did not become healthy – rolling back" >&2
 journalctl -u landcore-api -n 40 --no-pager >&2 || true
 if [ -d "$ROOT/api/previous" ]; then

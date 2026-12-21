@@ -1,4 +1,4 @@
-# Updates the Lead API (IIS site "landcore-api", 127.0.0.1:5090) to the latest commit of the configured branch:
+# Updates the Lead API (IIS site "landcore-api", 127.0.0.1:5091) to the latest commit of the configured branch:
 # backs up the database, publishes, swaps folders, checks /api/health and rolls back if the check fails.
 # Run in an elevated PowerShell:
 #   powershell -NoProfile -ExecutionPolicy Bypass -File C:\landcore\repo\deploy\windows\update-api.ps1
@@ -42,7 +42,7 @@ try {
 
     $ok = $false
     for ($i = 0; $i -lt 30 -and -not $ok; $i++) {
-        try { $r = Invoke-WebRequest 'http://127.0.0.1:5090/api/health' -UseBasicParsing -TimeoutSec 10; $ok = $r.StatusCode -eq 200 } catch { Start-Sleep 2 }
+        try { $r = Invoke-WebRequest 'http://127.0.0.1:5091/api/health' -UseBasicParsing -TimeoutSec 10; $ok = $r.StatusCode -eq 200 } catch { Start-Sleep 2 }
     }
     if ($ok) { Write-Log 'API is healthy'; exit 0 }
 
