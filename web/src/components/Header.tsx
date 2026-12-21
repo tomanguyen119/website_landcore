@@ -79,12 +79,6 @@ export function Header() {
       {isActive(activePrefix) && <span className="absolute inset-x-2.5 -bottom-[15px] h-[2px] rounded-full bg-gold" aria-hidden="true" />}
     </button>
   );
-  const plain = (to: string, label: string, extra?: ReactNode) => (
-    <Link to={to} aria-current={pathname === to ? 'page' : undefined}
-      className={`relative inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 text-[14.5px] font-medium transition-colors hover:text-navy ${isActive(to) ? 'text-navy' : 'text-ink-muted'}`}>
-      {extra}{label}{isActive(to) && <span className="absolute inset-x-2.5 -bottom-[15px] h-[2px] rounded-full bg-gold" aria-hidden="true" />}
-    </Link>
-  );
 
   const panel = (m: MenuId, children: ReactNode) => open === m && (
     <div id={`menu-${m}`} role="region" aria-labelledby={`trigger-${m}`} onMouseEnter={() => window.clearTimeout(hoverTimer.current)} onMouseLeave={hoverClose}
@@ -128,12 +122,10 @@ export function Header() {
 
           <nav aria-label={n.main} className="hidden xl:block">
             <ul className="flex items-center">
-              <li className="hidden 2xl:block">{plain(path('home'), n.home)}</li>
               <li>{trigger('platform', n.platform, path('platform'))}</li>
               <li>{trigger('solutions', n.solutions, path('solutions'))}</li>
               <li>{trigger('industries', n.industries, path('industries'))}</li>
               <li>{trigger('features', n.features, path('features'))}</li>
-              <li>{plain(path('ai'), n.ai, <Sparkles className="h-4 w-4 text-teal-600" aria-hidden="true" />)}</li>
               <li>{trigger('resources', n.resources, path('resources'))}</li>
               <li><Link to={path('pricing')} onClick={() => track('click_pricing', { placement: 'header' })} aria-current={pathname === path('pricing') ? 'page' : undefined}
                 className={`relative inline-flex h-10 items-center whitespace-nowrap rounded-md px-2.5 text-[14.5px] font-medium transition-colors hover:text-navy ${isActive(path('pricing')) ? 'text-navy' : 'text-ink-muted'}`}>
@@ -268,8 +260,8 @@ export function Header() {
             <MobileGroup label={n.features}>
               <MobileLink to={path('features')}>{n.allFeatures}</MobileLink>
               {featureKeys.map(k => <MobileLink key={k} to={path(`feature:${k}`)} icon={<FeatureIcon k={k} className="h-4 w-4" />}>{features[k]?.name ?? c.ui.featureNames[k]}</MobileLink>)}
+              <MobileLink to={path('ai')} icon={<Sparkles className="h-4 w-4 text-teal-600" aria-hidden="true" />}>{n.ai}</MobileLink>
             </MobileGroup>
-            <li><Link to={path('ai')} className="flex items-center gap-2 py-3.5 text-[16px] font-semibold text-navy"><Sparkles className="h-4 w-4 text-teal-600" aria-hidden="true" />{n.ai}</Link></li>
             <MobileGroup label={n.resources}>
               <MobileLink to={path('resources')}>{n.resourcesHub}</MobileLink>
               <MobileLink to={path('blog')}>{n.blog}</MobileLink>
