@@ -38,6 +38,7 @@ Kế hoạch SEO cho landcore.vn, viết theo đúng những gì mã nguồn đa
 | BĐS công nghiệp | `/vi/industries/industrial-real-estate` | quản lý dự án khu công nghiệp, cho thuê đất công nghiệp | industrial real estate software |
 | Thương mại (giá) | `/vi/pricing`, `/vi/pricing/request-a-quote` | bảng giá phần mềm quản lý bất động sản, báo giá ERP BĐS | real estate software pricing |
 | So sánh | `/vi/compare/landcore-vs-spreadsheets` | quản lý bất động sản bằng Excel, thay Excel | real estate software vs spreadsheets |
+| Catalog sản phẩm | `/vi/catalog`, `/en/catalog` | catalog phần mềm quản lý bất động sản, tài liệu giới thiệu LandCore PDF | real estate software brochure, LandCore product catalog |
 | Thông tin (top-funnel) | 200 bài trong 5 chủ đề | xem §6 | |
 
 Mỗi URL nhắm một cụm chính; trang giải pháp (theo mô hình kinh doanh) và trang ngành (theo phân khúc) dùng góc khác nhau để tránh ăn thịt từ khóa (cannibalization) với trang tính năng.
@@ -68,6 +69,7 @@ Bài viết: H2 4–7 mục, mục lục tự sinh, hình đánh số có `alt`,
 | `BreadcrumbList` | mọi trang có thể index | theo `trailFor()` |
 | `SoftwareApplication` (`BusinessApplication`, “Real Estate ERP”) | 45 trang: tính năng, giải pháp… | không có `offers`/`aggregateRating` (không bịa giá, đánh giá) |
 | `FAQPage` | tính năng, giải pháp, ngành, AI, bảng giá, so sánh, bảo mật, kiến trúc, bài viết | câu hỏi lấy từ nội dung hiển thị trên trang |
+| `CollectionPage` + `DigitalDocument` ×2 (PDF VI/EN, `encodingFormat: application/pdf`, `thumbnailUrl` = ảnh bìa) | `/vi/catalog`, `/en/catalog` | og:image = ảnh bìa catalog của đúng ngôn ngữ (1200×1698, `config/catalog.ts`) |
 | `Article` | 400 trang bài viết | `headline`, `datePublished`, `dateModified`, `author` (Organization “Đội ngũ LandCore”), `image` (ảnh OG 1200×630 trước, rồi ảnh chụp, hình minh họa), `wordCount`, `articleSection`, `inLanguage` |
 
 Mọi khối JSON-LD được parse trong E2E (`pages`). Nên kiểm tra thêm bằng Rich Results Test sau khi lên production.
@@ -77,7 +79,7 @@ Mọi khối JSON-LD được parse trong E2E (`pages`). Nên kiểm tra thêm b
 - **Canonical**: tuyệt đối, một thẻ mỗi trang, `= VITE_SITE_URL + path` (không dấu `/` cuối; `/` → `/vi`). Trang `noindex` không có canonical.
 - **hreflang**: `vi`, `en` và `x-default` (= bản VI) trên mọi trang index và trong sitemap (`xhtml:link`). Bài viết trỏ chéo theo slug từng ngôn ngữ.
 - **Nút đổi ngôn ngữ** giữ đúng trang tương đương và query string (`alternatePath`).
-- **Sitemap** `/sitemap.xml`: 542 URL, mỗi URL có 3 alternate; `lastmod` của bài = `updated` hoặc `published`, trang khác = ngày build. Trang `noindex` tự bị loại (prerender đọc thẻ robots của từng trang).
+- **Sitemap** `/sitemap.xml`: 544 URL (gồm `/vi/catalog`, `/en/catalog`), mỗi URL có 3 alternate; `lastmod` của bài = `updated` hoặc `published`, trang khác = ngày build. Trang `noindex` tự bị loại (prerender đọc thẻ robots của từng trang).
 - **robots.txt**: `Allow: /`, chặn `/admin`, `/api/`, `/vi/thank-you`, `/en/thank-you`; dòng `Sitemap:`.
 - Origin của canonical/hreflang/sitemap/OG đều lấy từ `VITE_SITE_URL` (một nguồn, kể cả sitemap/robots từ 21/12/2026).
 - Máy chủ: `http` và `landcore.vn` → 301 `https://www.landcore.vn`; URL có `/` cuối → 301 bản không có; 404 thật (VI/EN) có `noindex`.
@@ -124,8 +126,8 @@ Giữ: HTML prerender + CSS inline, hydrate sau lần vẽ đầu, ảnh có kí
 
 ## 9. Đo lường (measurement)
 
-- **Search Console** (property Domain `landcore.vn`): gửi `sitemap.xml`; theo dõi Coverage (542 URL hợp lệ, trang `noindex` đúng chủ đích), hiệu suất theo cụm từ khóa ở §2, Core Web Vitals, Rich results (FAQ, Breadcrumb, Article).
-- **GA4 / GTM** (bật khi đặt `VITE_GA4_ID` / `VITE_GTM_ID`): sự kiện trong `web/src/lib/analytics.ts` – `page_view` (cả điều hướng SPA), `view_feature`, `view_product`, `view_solution`, `view_pricing`, `click_pricing`, `click_demo`, `click_consultation`, `click_login`, `click_phone`, `click_email`, `click_zalo`, `switch_language`, `play_video`, `download_resource`, `submit_lead` (`form_type`, `modules`, `package`, `industry`, `lead_source` – không gửi dữ liệu cá nhân). Đánh dấu `submit_lead` là conversion.
+- **Search Console** (property Domain `landcore.vn`): gửi `sitemap.xml`; theo dõi Coverage (544 URL hợp lệ, gồm `/vi/catalog` và `/en/catalog`, trang `noindex` đúng chủ đích), hiệu suất theo cụm từ khóa ở §2, Core Web Vitals, Rich results (FAQ, Breadcrumb, Article).
+- **GA4 / GTM** (bật khi đặt `VITE_GA4_ID` / `VITE_GTM_ID`): sự kiện trong `web/src/lib/analytics.ts` – `page_view` (cả điều hướng SPA), `view_feature`, `view_product`, `view_solution`, `view_pricing`, `click_pricing`, `click_demo`, `click_consultation`, `click_login`, `click_phone`, `click_email`, `click_zalo`, `switch_language`, `play_video`, `download_resource`, `click_catalog` (`placement`), `catalog_view` / `catalog_download` (`lang`, `edition`, `placement` – xem `LANDCORE-CATALOG-DEPLOYMENT.md`), `submit_lead` (`form_type`, `modules`, `package`, `industry`, `lead_source` – không gửi dữ liệu cá nhân). Đánh dấu `submit_lead` là conversion.
 - **Lead API**: mỗi lead lưu UTM (`utm_*`), landing page, referrer, nguồn (`WEBSITE` / `PRICING_PAGE`), trang gửi form – xem trong `/admin`, xuất CSV.
 - **KPI hàng tháng**: số URL được index; click/impression organic theo cụm; CTR title; lead organic theo loại (Demo/Liên hệ/Báo giá/Gọi lại/Tài liệu); tỷ lệ chuyển đổi trang tính năng → form; bài có traffic nhưng không chuyển đổi (cần CTA tốt hơn).
 - **Hồi quy kỹ thuật** trước mỗi release: `npm run build` + `node e2e/run-all.mjs` (pages, links, seo, a11y…) – xem `LANDCORE-DEPLOYMENT.md`.

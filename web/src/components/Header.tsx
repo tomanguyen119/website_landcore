@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { ArrowRight, ChevronDown, Globe, LogIn, Menu, Sparkles, X } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronDown, Globe, LogIn, Menu, Sparkles, X } from 'lucide-react';
 import { featureKeys, industryKeys, solutionKeys, topicKeys, alternatePath, matchPath, type FeatureKey } from '../i18n/routes';
 import { useLocale } from '../i18n/context';
 import { loadContent, sectionsFor } from '../content';
@@ -234,6 +234,7 @@ export function Header() {
                 <li>{megaItem(path('resources'), <FeatureIcon k="documents" className="h-[18px] w-[18px]" />, n.resourcesHub, n.resourcesDesc)}</li>
                 <li>{megaItem(path('blog'), <FeatureIcon k="analytics" className="h-[18px] w-[18px]" />, n.blog, n.blogDesc)}</li>
                 <li>{megaItem(path('downloads'), <FeatureIcon k="contracts" className="h-[18px] w-[18px]" />, n.downloads, n.downloadsDesc)}</li>
+                <li>{megaItem(path('catalog'), <BookOpen className="h-[18px] w-[18px]" aria-hidden="true" />, c.ui.catalog.nav, c.ui.catalog.navDesc)}</li>
               </ul>
             </div>
             <div>
@@ -274,6 +275,7 @@ export function Header() {
               <MobileLink to={path('blog')}>{n.blog}</MobileLink>
               {topicKeys.map(k => <MobileLink key={k} to={path(`topic:${k}`)}>{c.ui.topics[k]}</MobileLink>)}
               <MobileLink to={path('downloads')}>{n.downloads}</MobileLink>
+              <MobileLink to={path('catalog')}>{c.ui.catalog.nav}</MobileLink>
             </MobileGroup>
             <li><Link to={path('pricing')} className="block py-3.5 text-[16px] font-semibold text-navy">{n.pricing}</Link></li>
             {site.appUrl && <li><a href={site.appUrl} rel="noopener" onClick={() => track('click_login', { placement: 'header' })} className="flex items-center gap-2 py-3.5 text-[16px] font-semibold text-navy"><LogIn className="h-4 w-4" aria-hidden="true" />{n.signIn}</a></li>}

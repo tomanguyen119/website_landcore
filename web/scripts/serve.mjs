@@ -9,7 +9,7 @@ import zlib from 'node:zlib';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const port = Number(process.argv[process.argv.indexOf('--port') + 1]) || Number(process.env.PORT) || 4173;
 const api = new URL(process.env.API_URL || 'http://localhost:5090');
-const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.json': 'application/json', '.ico': 'image/x-icon', '.mp4': 'video/mp4' };
+const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.json': 'application/json', '.ico': 'image/x-icon', '.mp4': 'video/mp4', '.pdf': 'application/pdf' };
 export const securityHeaders = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'DENY',
@@ -19,10 +19,20 @@ export const securityHeaders = {
   'Content-Security-Policy': "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://connect.facebook.net; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://www.facebook.com; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://www.facebook.com; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
 };
 
+// PDFs in /documents/ (product catalog) and /resources/ open in the browser's own PDF viewer. The page CSP
+// (default-src 'self', object-src 'none', frame-ancestors 'none') is meant for HTML; on a PDF response some browsers apply
+// it to the built-in viewer, so PDFs get a minimal policy instead: same-origin framing only, nothing else loads.
+export const pdfHeaders = {
+  ...Object.fromEntries(Object.entries(securityHeaders).filter(([k]) => k !== 'Content-Security-Policy' && k !== 'X-Frame-Options')),
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Content-Security-Policy': "frame-ancestors 'self'",
+};
+
 function send(req, res, status, file, extra = {}) {
   const ext = path.extname(file);
   const immutable = file.includes(`${path.sep}assets${path.sep}`);
-  const headers = { 'Content-Type': types[ext] || 'application/octet-stream', 'Cache-Control': immutable ? 'public, max-age=31536000, immutable' : ext === '.html' ? 'no-cache' : 'public, max-age=86400', Vary: 'Accept-Encoding', ...securityHeaders, ...extra };
+  // Catalog PDFs keep their file name across releases (links carry ?v=<version>, src/config/catalog.ts): cache for a day.
+  const headers = { 'Content-Type': types[ext] || 'application/octet-stream', 'Cache-Control': immutable ? 'public, max-age=31536000, immutable' : ext === '.html' ? 'no-cache' : 'public, max-age=86400', Vary: 'Accept-Encoding', ...(ext === '.pdf' ? pdfHeaders : securityHeaders), ...extra };
   // gzip text assets (production: let IIS / nginx compress, see docs/DEPLOYMENT.md)
   if (/\.(html|js|css|svg|xml|txt|json)$/.test(ext) && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
     const body = zlib.gzipSync(fs.readFileSync(file));
@@ -30,7 +40,7 @@ function send(req, res, status, file, extra = {}) {
     return res.end(body);
   }
   const size = fs.statSync(file).size;
-  const range = ext === '.mp4' && status === 200 && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+  const range = (ext === '.mp4' || ext === '.pdf') && status === 200 && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
   if (range && (range[1] || range[2])) {
     const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
     const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
@@ -38,7 +48,7 @@ function send(req, res, status, file, extra = {}) {
     res.writeHead(206, { ...headers, 'Accept-Ranges': 'bytes', 'Content-Range': `bytes ${start}-${end}/${size}`, 'Content-Length': end - start + 1 });
     return fs.createReadStream(file, { start, end }).pipe(res);
   }
-  res.writeHead(status, { ...headers, 'Content-Length': size, ...(ext === '.mp4' ? { 'Accept-Ranges': 'bytes' } : {}) });
+  res.writeHead(status, { ...headers, 'Content-Length': size, ...(ext === '.mp4' || ext === '.pdf' ? { 'Accept-Ranges': 'bytes' } : {}) });
   fs.createReadStream(file).pipe(res);
 }
 

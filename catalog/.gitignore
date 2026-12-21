@@ -1,0 +1,3 @@
+# Build output (HTML, prepared images, 100-dpi PNG pages). Regenerate with `node catalog/build.mjs`.
+# Committed results live in web/public/documents, web/public/images/catalog, catalog/previews and review-preview.
+out/

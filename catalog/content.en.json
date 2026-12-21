@@ -1,0 +1,995 @@
+{
+  "lang": "en",
+  "meta": {
+    "title": "LandCore – Product Catalog",
+    "subject": "The Real Estate Operating System. Plan. Develop. Operate. With AI.",
+    "keywords": "LandCore, real estate ERP, real estate operating system, property developer software, inventory, CRM, contracts, collections, AI, xFlow AI"
+  },
+  "common": {
+    "catalog": "Product Catalog",
+    "edition": "Edition 12/2026",
+    "powered": "Powered by xFlow AI",
+    "site": "landcore.vn",
+    "page": "Page",
+    "realShot": "Real product screen · demo data · Vietnamese UI",
+    "illustrative": "Illustrative diagram – not a product screenshot",
+    "status": {
+      "live": "Available",
+      "partial": "Partial",
+      "roadmap": "Roadmap"
+    },
+    "browserLabel": "LandCore"
+  },
+  "cover": {
+    "kicker": "Product Catalog",
+    "title": "The Real Estate Operating System",
+    "tagline": "Plan. Develop. Operate. With AI.",
+    "positioning": "One intelligent platform to plan, develop and operate your real estate business.",
+    "positioningEn": "AI-First Enterprise Platform for Real Estate Developers and Property Businesses",
+    "pills": [
+      "Land & Projects",
+      "Sales & Contracts",
+      "Finance & Operations",
+      "Governed AI"
+    ],
+    "shotNote": "Real product screen with demo data"
+  },
+  "intro": {
+    "section": "Introduction",
+    "eyebrow": "What is LandCore?",
+    "title": "One platform for the entire real estate value chain",
+    "lead": "LandCore is a Real Estate Operating System. It lets developers and property businesses run land, projects, inventory, sales, contracts, collections, accounting and customer care on a single data model – with AI that supports decisions at every level of management.",
+    "quote": "From land parcel to journal entry – every step on record, under control and traceable.",
+    "facts": [
+      [
+        "19",
+        "business feature areas on one data model"
+      ],
+      [
+        "26",
+        "document types sharing one approval engine"
+      ],
+      [
+        "22",
+        "executive KPIs defined in a metric dictionary"
+      ],
+      [
+        "14",
+        "role-based AI agents – read, suggest and draft only"
+      ]
+    ],
+    "factsNote": "These figures describe the product's scope, counted from its source code and design documents – they are not customer statistics.",
+    "audienceTitle": "Built for",
+    "audience": [
+      [
+        "Real estate developers",
+        "Control each project from legal readiness and launch to collections and handover."
+      ],
+      [
+        "Multi-entity groups",
+        "One platform for many companies, with data isolated by legal entity."
+      ],
+      [
+        "Project development companies",
+        "Project structure, inventory and pricing policy on the same data."
+      ],
+      [
+        "Exchanges & agencies",
+        "Allocated inventory, capped holds and transparent commissions."
+      ],
+      [
+        "Brokerage firms",
+        "Leads, follow-ups, transactions and policy-based commissions."
+      ],
+      [
+        "Investment & property managers",
+        "Investment cases, budgets, handover and customer care."
+      ]
+    ]
+  },
+  "toc": {
+    "section": "Contents",
+    "eyebrow": "Contents",
+    "title": "Inside this catalog",
+    "groups": [
+      [
+        "Overview",
+        [
+          "intro",
+          "challenges",
+          "valuechain",
+          "modules"
+        ]
+      ],
+      [
+        "Platform capabilities",
+        [
+          "executive",
+          "land",
+          "inventory",
+          "legal",
+          "sales",
+          "crm",
+          "contracts",
+          "control",
+          "finance",
+          "investment",
+          "handover",
+          "analytics"
+        ]
+      ],
+      [
+        "Intelligence & technology",
+        [
+          "ai",
+          "mobile",
+          "architecture"
+        ]
+      ],
+      [
+        "Working with LandCore",
+        [
+          "deployment",
+          "why",
+          "contact"
+        ]
+      ]
+    ],
+    "note": "Every product screen in this catalog was captured directly from the LandCore system using demo data (all people, companies and amounts are fictitious). The product UI shown is Vietnamese. Diagrams and infographics are labelled as illustrations.",
+    "legendTitle": "How to read this catalog",
+    "legend": {
+      "live": "The capability exists in the product and runs end to end.",
+      "partial": "Available with limits – the limits are stated right next to it.",
+      "roadmap": "Not in the product yet; planned, not a commitment.",
+      "shot": "Browser and phone frames contain real product screens with demo data.",
+      "illus": "Diagrams and infographics are illustrations, not product screens."
+    }
+  },
+  "challenges": {
+    "section": "Challenges",
+    "eyebrow": "Operational challenges",
+    "title": "Six bottlenecks that slow real estate businesses down",
+    "lead": "The more projects, legal entities and sales channels you run, the harder it is to stay in control with spreadsheets and disconnected tools.",
+    "problemLabel": "Bottleneck",
+    "answerLabel": "How LandCore helps",
+    "items": [
+      [
+        "Fragmented data",
+        "Land, inventory, customers and receivables are scattered across files and tools.",
+        "One data model for every module – units, transactions, contracts, receipts and journal entries are linked."
+      ],
+      [
+        "Out-of-sync inventory",
+        "Sales, agencies and accounting work from three versions; units risk being sold twice.",
+        "Unit status changes through a single write path, and holds are serialised per unit."
+      ],
+      [
+        "Hard-to-track legal status",
+        "Project documents and launch conditions are tracked by hand.",
+        "A sales gate per zone: no holds, deposits or contracts until the approved document set is complete."
+      ],
+      [
+        "Opaque pricing & commissions",
+        "Price lists, discounts, promotions and commissions are calculated by hand.",
+        "Versioned price lists, approved policies and formulas; commissions recalculated from policy."
+      ],
+      [
+        "Contracts & collections drift",
+        "Contract values drift from quotations; schedules, reminders and late interest eat hours.",
+        "Contracts copy values from the accepted quotation and are consistency-checked; receivables per installment."
+      ],
+      [
+        "Slow reporting, weak control",
+        "Figures arrive at month end; one person prepares and approves.",
+        "Live dashboards; preparer and approver are always different people; append-only audit trail."
+      ]
+    ]
+  },
+  "valuechain": {
+    "section": "Value chain",
+    "eyebrow": "One platform · One data foundation · Complete business visibility",
+    "title": "From land parcel to journal entry, on one flow of data",
+    "lead": "LandCore follows the life cycle of a real estate project. Data is entered once at the start and flows on to every department – no re-keying, no manual reconciliation.",
+    "phases": [
+      [
+        "Plan",
+        "Land & feasibility"
+      ],
+      [
+        "Develop",
+        "Product & sales"
+      ],
+      [
+        "Operate",
+        "Finance & after-sales"
+      ]
+    ],
+    "steps": [
+      [
+        "Land & investment",
+        "Parcel register, investment cases, NPV / IRR"
+      ],
+      [
+        "Legal & structure",
+        "Documents, sales gate, zones, inventory"
+      ],
+      [
+        "Pricing & policy",
+        "Price lists, promotions, payment plans"
+      ],
+      [
+        "Customers & sales",
+        "Leads, holds, quotations, deposits, agencies"
+      ],
+      [
+        "Contracts",
+        "Drafted from deals, reviewed, approved, signed"
+      ],
+      [
+        "Collections & accounting",
+        "Receipts, receivables, cash, journals"
+      ],
+      [
+        "Handover & care",
+        "Handover checks, defects, service tickets"
+      ]
+    ],
+    "foundationTitle": "One shared foundation for every step",
+    "foundation": [
+      "One database",
+      "One permission system",
+      "One approval engine",
+      "One audit trail",
+      "AI within user permissions"
+    ],
+    "shots": [
+      "Plan – land parcel register and investment cases",
+      "Develop – inventory by floor, coloured by status",
+      "Operate – installment collections and receivables"
+    ]
+  },
+  "modules": {
+    "section": "Platform",
+    "eyebrow": "Four pillars · 19 feature areas",
+    "title": "One platform, four business pillars",
+    "lead": "Each pillar is a group of modules. All of them share one data model, one permission system, one approval engine and one audit trail – and you switch modules on as you need them.",
+    "pillars": [
+      [
+        "Land",
+        "Land & planning",
+        "The data foundation of every deal",
+        [
+          "Land bank & inventory",
+          "Project structure & planning",
+          "Legal & sales gate",
+          "Investment analysis"
+        ]
+      ],
+      [
+        "Development",
+        "Development & sales",
+        "From project to customer",
+        [
+          "Project management",
+          "Pricing & policies",
+          "CRM",
+          "Sales",
+          "Brokers & commissions",
+          "Marketing",
+          "Contracts",
+          "Handover & customer care"
+        ]
+      ],
+      [
+        "Enterprise",
+        "Finance & operations",
+        "Every payment confirmed by a second person",
+        [
+          "Collections & payments",
+          "Accounting",
+          "Procurement, budget, assets",
+          "Documents & approvals",
+          "Customer, agency & vendor portals",
+          "Admin & security"
+        ]
+      ],
+      [
+        "AI",
+        "Operating intelligence",
+        "Unified data turned into decisions",
+        [
+          "Dashboards & Report Studio",
+          "AI assistant & 14 AI agents"
+        ]
+      ]
+    ],
+    "menu": "One application, a 12-group menu filtered by user permissions",
+    "hero": "Executive home"
+  },
+  "executive": {
+    "section": "Executive view",
+    "eyebrow": "Executive Command Center",
+    "title": "The whole business on one screen",
+    "lead": "Executives see contract value, cash in, receivables and inventory by status – compared automatically with the previous period, and limited to the data each person is allowed to see.",
+    "hero": "Executive dashboard – figures from confirmed contracts and receipts",
+    "phone": "Home screen on a phone",
+    "shots": [
+      "Sales dashboard: holds, deposits, signed contracts",
+      "Targets: sales value, units and attainment by period"
+    ],
+    "points": [
+      [
+        "Defined KPIs",
+        "22 KPIs from a metric dictionary, hidden automatically when the viewer lacks access to the source data."
+      ],
+      [
+        "Plan vs. actual",
+        "Versioned targets with four-eyes approval; attainment and variance by period."
+      ],
+      [
+        "Decide on the spot",
+        "One approval inbox for contracts, payment requests and purchase requests."
+      ]
+    ]
+  },
+  "land": {
+    "section": "Land & Planning",
+    "eyebrow": "Land & Master Planning",
+    "title": "Land and project structure – the foundation of every deal",
+    "lead": "From land parcels with their certificates to phases, zones, blocks and individual units: LandCore manages planning as structured data that frames inventory and legal status.",
+    "hero": "Land parcel register – map sheet, parcel number, area, land use, legal verification status",
+    "shots": [
+      "Inventory summary by zone × product type × status",
+      "Administrative units: 34 provinces, two-tier catalog",
+      "Product types: apartments, townhouses, villas, land lots…"
+    ],
+    "points": [
+      [
+        "Parcel register",
+        "Certificates attached; legal verification by a second person, re-verified after any edit."
+      ],
+      [
+        "Project structure",
+        "Phases → zones / blocks → units; bulk unit import with preview."
+      ],
+      [
+        "Current admin catalog",
+        "34 provinces and 3,321 communes under the two-tier structure effective 1 July 2025."
+      ],
+      [
+        "GIS map",
+        "A map workspace is in place (parcel search, measurement, WGS 84 coordinates); spatial data layers are on the roadmap."
+      ]
+    ],
+    "pointStatus": [
+      null,
+      null,
+      null,
+      "partial"
+    ],
+    "note": "LandCore is not a planning design tool: it offers no interactive 1/500 drawings, no CAD / BIM integration and no automatic planning-index calculation."
+  },
+  "inventory": {
+    "section": "Inventory",
+    "eyebrow": "Land Inventory",
+    "title": "Real-time inventory – no unit sold twice",
+    "lead": "A unit grid by block and floor, coloured by status. Every unit carries seven independent status dimensions that change only through a single write path, with history and reasons.",
+    "hero": "Inventory grid – units by floor, coloured by sales status",
+    "phone": "Inventory on a phone",
+    "shots": [
+      "Unit detail: sales, legal, construction, payment, handover",
+      "Holds with quotas, extensions and automatic expiry"
+    ],
+    "points": [
+      [
+        "Seven status dimensions",
+        "Sales, payment, construction, handover, legal, occupancy and warranty."
+      ],
+      [
+        "Safe holds",
+        "The database serialises competing holds on a unit; hold quotas, extensions and expiry."
+      ],
+      [
+        "Single write path",
+        "Append-only history; locking or suspending a unit always requires a reason."
+      ]
+    ]
+  },
+  "legal": {
+    "section": "Legal",
+    "eyebrow": "Legal & Sales Gate",
+    "title": "Launch sales only when the legal file is complete",
+    "lead": "A four-level sales gate per zone – Closed, Hold, Deposit, Contract. Required documents follow rules approved by your company, and the preparer is never the person who confirms.",
+    "hero": "Sales gate – required documents, status per document, decision history",
+    "shots": [
+      "Legal risk board: expiring documents and gate status per project",
+      "Legal documents: four-eyes verification, validity, project links"
+    ],
+    "points": [
+      [
+        "Four-level gate",
+        "Holds, deposits and contracts are blocked until the zone's gate reaches the right level."
+      ],
+      [
+        "Four-eyes verification",
+        "Reference number, issuer, validity, scan and confidentiality; revocation and replacement on record."
+      ],
+      [
+        "Expiry alerts",
+        "Expiring documents and legal risk for every project on a single board."
+      ]
+    ]
+  },
+  "sales": {
+    "section": "Pricing & Sales",
+    "eyebrow": "Pricing & Sales",
+    "title": "The right price, through the right process",
+    "lead": "Versioned price lists, sales policies, promotions and payment plans are configured and approved. Every deal follows the same flow: hold → quotation → deposit → contract.",
+    "hero": "Price list version – unit prices, VAT, maintenance fee, approval and effective date",
+    "shots": [
+      "Transaction detail: accepted quotation, deposit, parties",
+      "Promotions: conditions, quotas and budget used",
+      "Payment plans: milestone installments, statutory caps"
+    ],
+    "points": [
+      [
+        "Versioned price lists",
+        "VAT, maintenance fee and rounding rules; approved before activation."
+      ],
+      [
+        "Configurable promotions",
+        "By unit, floor, launch wave or agency; stackable with caps, with simulation."
+      ],
+      [
+        "Quotation authority",
+        "Discounts above the limit go through an approval workflow."
+      ],
+      [
+        "Statutory caps",
+        "Payment schedules are checked against collection caps when created and when changed."
+      ]
+    ]
+  },
+  "crm": {
+    "section": "Customers & Brokers",
+    "eyebrow": "CRM · Marketing · Brokers",
+    "title": "Customers, campaigns and agencies on the same data",
+    "lead": "Leads from many sources are de-duplicated and tracked against response SLAs; campaign spend is tied to leads; agencies receive allocated inventory and commission statements based on policy.",
+    "hero": "Lead detail – source, owner, first response, follow-up activities",
+    "phone": "Agency portal on a phone",
+    "shots": [
+      "Campaigns: spend, leads, cost per lead, % of budget",
+      "Commissions: percentage, fixed or tiered; four-eyes approval"
+    ],
+    "points": [
+      [
+        "Personal data protected",
+        "AES-GCM encryption; full view needs permission, re-authentication and a reason. Consent recorded per purpose."
+      ],
+      [
+        "Measurable marketing",
+        "Invoice-based spend, CPL and cost per conversion; reminders via SMS brandname and Zalo ZNS."
+      ],
+      [
+        "Transparent agencies",
+        "Inventory allocation, capped holds; agencies confirm or dispute statements on their portal."
+      ]
+    ]
+  },
+  "contracts": {
+    "section": "Contracts",
+    "eyebrow": "Contract Management",
+    "title": "Sale contracts that match the approved quotation",
+    "lead": "Contracts are drafted from deposited transactions, with values copied from the quotation the customer accepted, then consistency-checked, legally reviewed, approved – and signing is recorded by one person and confirmed by another.",
+    "hero": "Contract detail – payment schedule, approvals, two-person signing confirmation",
+    "shots": [
+      "Legal review: consistency checks pass / warn",
+      ".docx templates with merge fields",
+      "Signing authority by legal entity and document type"
+    ],
+    "points": [
+      [
+        "10 consistency checks",
+        "Value, buyers and payment schedule are reconciled before submission."
+      ],
+      [
+        "Documents from Word templates",
+        "Merge fields, repeating installment rows, amounts in words, stored with SHA-256."
+      ],
+      [
+        "Controlled addenda",
+        "Price or plan changes after signing go through an addendum; collected amounts stay untouched."
+      ]
+    ],
+    "note": "Digital signatures / e-contracts are not available in the current version; documents are generated as .docx."
+  },
+  "control": {
+    "section": "Internal control",
+    "eyebrow": "Workflow & Governance",
+    "title": "The preparer is never the approver – for every payment",
+    "lead": "One approval engine serves 26 document types: multi-step, value thresholds, SLAs, delegation, return and withdrawal. The Business Process Center maps processes from company level down to each transaction.",
+    "hero": "Business Process Center – departments, modules, transactions and step-by-step diagrams",
+    "phone": "Approval inbox on a phone",
+    "shots": [
+      "Versioned approval workflows: steps, thresholds, SLAs",
+      "Activity log: view-only, personal data masked"
+    ],
+    "points": [
+      [
+        "Four eyes by design",
+        "Receipts, contracts, journal entries, legal documents and purchase orders all need a second person."
+      ],
+      [
+        "Rules you define",
+        "No built-in legal or accounting defaults; if a rule is missing, the system stops and says so."
+      ],
+      [
+        "Every change on record",
+        "Append-only audit trail; critical actions require re-authentication."
+      ]
+    ]
+  },
+  "finance": {
+    "section": "Finance",
+    "eyebrow": "Finance & Accounting",
+    "title": "Collections, receivables and accounting in one closed loop",
+    "lead": "Receipts are recorded by one person, confirmed by another and allocated by approved rules. Installment receivables, reminders, late interest, payables, cash and bank, and journal entries share one flow of data.",
+    "hero": "Collections dashboard – cash in by month, aging, due vs. collected",
+    "shots": [
+      "Receivables per installment: outstanding and overdue",
+      "Receipts: recorded and confirmed by two people",
+      "Journal entries: prepared, submitted, posted by a second person"
+    ],
+    "points": [
+      [
+        "Installment collections",
+        "Rule-based allocation; SMS / Zalo reminders for customers who have consented."
+      ],
+      [
+        "Compliant late interest",
+        "Versioned policies, statutory cap held as system data, grace periods, four-eyes waivers."
+      ],
+      [
+        "Payables & cash",
+        "Three-way match, payment requests, CSV / XLSX bank statement import with match suggestions."
+      ],
+      [
+        "Automatic posting",
+        "Draft journal entries from receipts, goods receipts, depreciation and commissions using your posting rules."
+      ]
+    ],
+    "note": "Direct bank API connections, e-invoicing and ready-made statutory financial statements (VAS Circular 200 / 133) are not included yet."
+  },
+  "investment": {
+    "section": "Investment & Budget",
+    "eyebrow": "Investment Analysis",
+    "title": "Investment decisions based on scenario cash flows",
+    "lead": "Investment cases are analysed from cash-flow schedules under base, optimistic and pessimistic scenarios: NPV, IRR, MIRR, payback, break-even and peak funding – frozen once the case is approved.",
+    "hero": "Investment analytics – scenario cash flows with NPV, IRR, MIRR and payback",
+    "shots": [
+      "Case comparison: NPV, IRR, payback, break-even, peak funding",
+      "Budget by cost code vs. purchase commitments"
+    ],
+    "points": [
+      [
+        "Scenarios & sensitivity",
+        "Price × sales-velocity sensitivity; compare scenarios and cases."
+      ],
+      [
+        "Transparent maths",
+        "Flags IRR with no or multiple solutions; snapshot tied to the approved revision."
+      ],
+      [
+        "Controlled budgets",
+        "Versioned project budgets with over- and off-budget warnings against commitments."
+      ]
+    ]
+  },
+  "handover": {
+    "section": "Handover & Care",
+    "eyebrow": "Handover & Customer Care",
+    "title": "Hand over only when ready, respond on time",
+    "lead": "Approved handover plans, eligibility checks across contract, finance, technical and documents, versioned checklists and defects with photos. Service tickets follow SLAs and close only when the customer confirms.",
+    "hero": "Handover plan detail – progress, status per unit, approval history",
+    "phone": "Customer portal on a phone",
+    "shots": [
+      "Unit handover: eligibility, appointment, progress",
+      "Service tickets: channel, type, priority, SLA"
+    ],
+    "points": [
+      [
+        "Handover eligibility",
+        "Eight conditions checked by two people; financial conditions follow your rules."
+      ],
+      [
+        "Checklists & defects",
+        "Versioned checklists, before / after photos, acceptance confirmed by a second person."
+      ],
+      [
+        "Customer portal",
+        "Customers see their unit, schedule, confirmed payments and can raise support requests."
+      ]
+    ],
+    "note": "A dedicated warranty-claims module and building operations (service fees, residents) are on the roadmap."
+  },
+  "analytics": {
+    "section": "Analytics & BI",
+    "eyebrow": "Analytics & Reporting",
+    "title": "Self-service reports on governed data",
+    "lead": "Report Studio lets you pick a dataset, dimensions, measures and a chart; dynamic dashboards are shared with people, roles or departments – and everyone sees only the data they are allowed to see.",
+    "hero": "Report Studio – contract value by project, chart with data table",
+    "shots": [
+      "Inventory by project and zone",
+      "Agencies & commissions by distribution channel",
+      "Marketing & leads by source and campaign"
+    ],
+    "points": [
+      [
+        "16 governed datasets",
+        "Inventory, sales events, contracts, installments, receipts, leads, tickets, purchase orders…"
+      ],
+      [
+        "Dynamic dashboards",
+        "KPI cards vs. prior period, sparklines, bar, line, pie and tables; set as home page."
+      ],
+      [
+        "Export & schedules",
+        "Audited Excel / CSV export; scheduled email delivery."
+      ],
+      [
+        "Plan vs. actual",
+        "Versioned targets; attainment by period."
+      ]
+    ]
+  },
+  "ai": {
+    "section": "AI Intelligence",
+    "eyebrow": "xFlow AI · Intelligence behind every real estate decision",
+    "title": "AI reads and suggests – people decide",
+    "lead": "The AI assistant answers from your own business data, using the permissions and legal-entity scope of the person asking. AI is off by default and is switched on only after you approve a data policy and a budget.",
+    "hero": "AI administration – agents per business area, maximum action level, prompt versions",
+    "flowTitle": "Every question passes six control layers",
+    "flow": [
+      "Screen context",
+      "Input guardrails",
+      "Agent routing",
+      "AI gateway & policy",
+      "Read tools within permissions",
+      "Number check & audit log"
+    ],
+    "levelsTitle": "Three action levels",
+    "levels": [
+      [
+        "READ",
+        "Reads back data the user may see"
+      ],
+      [
+        "SUGGEST",
+        "Suggests next steps; the user acts"
+      ],
+      [
+        "DRAFT",
+        "Drafts text for the user to review, edit and send"
+      ]
+    ],
+    "statusTitle": "AI capabilities – actual status",
+    "capabilities": [
+      [
+        "live",
+        "In-context assistant",
+        "Ask in Vietnamese on the record you are viewing; answers show their data sources."
+      ],
+      [
+        "live",
+        "14 AI agents",
+        "12 role-based agents and 2 specialist assistants; each uses only its own tools."
+      ],
+      [
+        "live",
+        "Controlled drafting",
+        "Drafts replies to service tickets and payment reminders; never sends or saves on its own."
+      ],
+      [
+        "live",
+        "Number provenance check",
+        "Figures in answers are checked against tool data; 119-case evaluation suite."
+      ],
+      [
+        "live",
+        "Central AI governance",
+        "On / off switch, fallback models, monthly budget, personal-data masking."
+      ],
+      [
+        "partial",
+        "AI analysis & reporting",
+        "Summaries of KPIs, aging and budgets; AI-built reports and charts are in development."
+      ],
+      [
+        "roadmap",
+        "Action proposals via approval",
+        "AI proposes actions for an authorised person to approve – AI never approves."
+      ],
+      [
+        "roadmap",
+        "Document reading (RAG / OCR) & forecasting",
+        "Semantic search over documents, OCR of scanned files, scoring and forecasting."
+      ]
+    ],
+    "note": "Model provider supported today: Anthropic (Claude), with your own API key. Other providers are on the roadmap."
+  },
+  "mobile": {
+    "section": "Mobile & Portals",
+    "eyebrow": "Mobile & Portals",
+    "title": "Work anywhere, on any device",
+    "lead": "LandCore's responsive web interface works on phones and tablets: check inventory, approve documents, follow leads and receivables. Customers and agencies get their own portals and see only what is theirs.",
+    "phones": [
+      "Executive overview",
+      "Inventory by floor",
+      "Lead detail",
+      "Installment receivables",
+      "Customer portal"
+    ],
+    "portalsTitle": "Three external portals",
+    "portals": [
+      [
+        "Customer portal",
+        "Units, transactions, payment schedule, confirmed payments, support requests."
+      ],
+      [
+        "Agency portal",
+        "Distribution contracts, allocated inventory, deals and commission statements."
+      ],
+      [
+        "Vendor portal",
+        "Purchase orders, accept / reject orders, submit PDF / XML invoices."
+      ]
+    ],
+    "note": "LandCore runs in the phone's browser; there is no native mobile app yet. All portals support two-factor authentication.",
+    "tablet": "Tablet – executive dashboard"
+  },
+  "architecture": {
+    "section": "Architecture & Security",
+    "eyebrow": "Architecture & Security",
+    "title": "Control at every stage of your data",
+    "lead": "Every module shares one database and one permission layer. Each action passes through four stages, and each stage has its own controls.",
+    "diagramTitle": "One action, four stages",
+    "blocks": [
+      [
+        "Users",
+        "Desktop, tablet and phone browsers",
+        "React · TypeScript"
+      ],
+      [
+        "Access gateway",
+        "TLS, rate limiting, security headers",
+        "Nginx / IIS"
+      ],
+      [
+        "LandCore server",
+        "Permissions, business rules, audit log",
+        "ASP.NET Core 8"
+      ],
+      [
+        "Database",
+        "Row-Level Security by tenant and legal entity",
+        "SQL Server 2014+"
+      ]
+    ],
+    "shield": [
+      "Append-only audit trail",
+      "Monitoring: Prometheus · Loki · Grafana",
+      "Full / diff / log backups with restore drills",
+      "Automated tests on real SQL Server"
+    ],
+    "connects": [
+      "Partner API (API keys)",
+      "SMS brandname · Zalo ZNS · Email",
+      "S3 file storage · malware scan",
+      "AI Gateway"
+    ],
+    "layersTitle": "Eight layers of protection",
+    "layers": [
+      [
+        "Identity",
+        "TOTP two-factor, short sessions, lockout"
+      ],
+      [
+        "Personal-data encryption",
+        "AES-256-GCM; 5-minute signed download links"
+      ],
+      [
+        "Business controls",
+        "Four eyes, approval thresholds, idempotency"
+      ],
+      [
+        "Access & isolation",
+        "Roles, entity / project scope, RLS"
+      ],
+      [
+        "Application & API",
+        "Parameterised queries, CSP, hashed API keys"
+      ],
+      [
+        "Logging & monitoring",
+        "Audit log, structured logs, X-Request-Id"
+      ],
+      [
+        "AI limits",
+        "Off by default, read-only, user permissions"
+      ],
+      [
+        "Operations",
+        "Non-root containers, TLS 1.2+, tested backups"
+      ]
+    ],
+    "note": "Security is mapped internally against OWASP ASVS 4.0.3 Level 2 – this is not a third-party certification. LandCore holds no ISO 27001 / SOC 2 certification and does not yet support SSO / SAML.",
+    "shotsTitle": "Security in the live system",
+    "shots": [
+      "Account security: two-factor authentication, recovery codes",
+      "Roles & permissions by scope",
+      "Partner API keys: stored hashed, revocable"
+    ]
+  },
+  "deployment": {
+    "section": "Deployment",
+    "eyebrow": "Deployment & Onboarding",
+    "title": "Deployed the way your business needs",
+    "lead": "The LandCore team reviews your processes, legal-entity structure and infrastructure requirements, then recommends the deployment model that fits.",
+    "modelsTitle": "Deployment models",
+    "models": [
+      [
+        "Cloud",
+        "Focus on the business; infrastructure, backup and monitoring are agreed in the implementation proposal."
+      ],
+      [
+        "Your own infrastructure",
+        "Docker on Linux or Windows Server + IIS, SQL Server 2014 or later; you manage data and backups."
+      ],
+      [
+        "Hybrid",
+        "Designed around each group's data and integration requirements – we advise on the model case by case."
+      ]
+    ],
+    "journeyTitle": "Implementation journey",
+    "journey": [
+      [
+        "Discovery",
+        "Current processes, data and bottlenecks"
+      ],
+      [
+        "Demo on sample data",
+        "Modelled on your own project type"
+      ],
+      [
+        "Configuration",
+        "Legal entities, roles, business rules, approval flows"
+      ],
+      [
+        "Data migration",
+        "Import units, customers and contracts with preview"
+      ],
+      [
+        "Training",
+        "By role, backed by 28 in-app user guides"
+      ],
+      [
+        "Run & expand",
+        "Switch on more modules as the business grows"
+      ]
+    ],
+    "stackTitle": "Technology stack",
+    "stack": [
+      [
+        "Front end",
+        "React 18, TypeScript – desktop and mobile browsers"
+      ],
+      [
+        "Server",
+        "ASP.NET Core 8 (modular monolith), background jobs"
+      ],
+      [
+        "Database",
+        "Microsoft SQL Server 2014+, Row-Level Security"
+      ],
+      [
+        "File storage",
+        "S3-compatible storage, ClamAV malware scanning"
+      ],
+      [
+        "Operations",
+        "Docker / Nginx or Windows Server + IIS; Prometheus, Loki, Grafana"
+      ]
+    ],
+    "note": "Pricing is quoted item by item – users, projects, modules, implementation, integration, AI and support. There is no public price list.",
+    "shotsTitle": "Configured per company – no code changes",
+    "shots": [
+      "Business rules: drafted, approved, effective by date",
+      "Org chart: departments, titles, line managers",
+      "Users: create, lock, assign roles by scope"
+    ]
+  },
+  "why": {
+    "section": "Why LandCore",
+    "eyebrow": "Why LandCore",
+    "title": "One operating system instead of many disconnected tools",
+    "lead": "From land parcel to journal entry, every step of the real estate value chain runs on one data foundation – controlled, traceable and AI-ready.",
+    "reasons": [
+      [
+        "Built for Vietnamese real estate",
+        "Collection caps, late-interest caps, the two-tier admin catalog, sale and deposit contracts – built into the workflows."
+      ],
+      [
+        "One end-to-end data model",
+        "Units, deals, contracts, receipts and journal entries are linked – no re-keying between departments."
+      ],
+      [
+        "Internal control by design",
+        "Preparer ≠ approver, re-authentication for critical actions, append-only audit trail."
+      ],
+      [
+        "Configured, not hard-coded",
+        "Business rules, pricing formulas, approval flows and automations are defined by you."
+      ],
+      [
+        "AI that respects permissions",
+        "AI reads only what the user may see and cites its sources; you decide when to switch it on."
+      ],
+      [
+        "Open to integration",
+        "Partner API keys, SMS brandname, Zalo ZNS, email, customer and agency portals."
+      ]
+    ],
+    "solutionsTitle": "Solutions by business model",
+    "solutions": [
+      [
+        "Developers",
+        "Legal · Inventory · Contracts · Collections · Handover"
+      ],
+      [
+        "Multi-entity groups",
+        "Entity isolation · Approvals · Dashboards filtered by entity"
+      ],
+      [
+        "Project development companies",
+        "Land bank · Investment · Budget · Milestones"
+      ],
+      [
+        "Exchanges & agencies",
+        "Allocated inventory · Holds · Commissions · Agency portal"
+      ],
+      [
+        "Brokerage firms",
+        "Leads · Activities · Deals · Internal commissions"
+      ],
+      [
+        "Investment & property managers",
+        "Investment cases · Assets · Customer care · Customer portal"
+      ]
+    ],
+    "pioneerTitle": "Validate on your own data",
+    "pioneer": "LandCore does not publish customer logos or figures without permission. Instead, we invite you to validate the platform on sample data modelled on your own project."
+  },
+  "contact": {
+    "section": "Contact",
+    "eyebrow": "Let's build the future of real estate together",
+    "title": "See LandCore on data shaped like your own projects",
+    "lead": "Book a 60-minute demo: we walk through sample data modelled on your project type and sales process, and propose an implementation roadmap.",
+    "steps": [
+      "Discuss your needs and bottlenecks",
+      "Demo on the live system",
+      "Scope and roadmap proposal"
+    ],
+    "demoLabel": "Book a personalized demo",
+    "demoUrl": "https://landcore.vn/en/demo",
+    "demoText": "landcore.vn/en/demo",
+    "contactTitle": "Contact",
+    "founderLabel": "Founder",
+    "founder": "Nguyễn Thành Danh",
+    "phoneLabel": "Phone",
+    "emailLabel": "Email",
+    "webLabel": "Website",
+    "qrLabel": "Scan to visit landcore.vn",
+    "disclaimer": "Product screens in this catalog were captured from the LandCore system using demo data; all names of people, companies and projects and all amounts are fictitious. Features are described as of publication (December 2026) and may change. The scope delivered to each customer is defined in the proposal and contract.",
+    "shotNote": "Real product screens · demo data"
+  }
+}

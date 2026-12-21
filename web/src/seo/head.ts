@@ -1,4 +1,5 @@
 import { site } from '../config/site';
+import { catalog } from '../config/catalog';
 import { content } from '../content';
 import type { ShotId } from '../content/shots';
 import { shotSrc } from '../content/shots';
@@ -40,6 +41,7 @@ function nameOf(page: PageDef, locale: Locale): string {
     case 'topic': return c.resources.topics[page.param as TopicKey].name;
     case 'article': return c.articles[page.param as ArticleKey].title;
     case 'downloads': return c.resources.nav.downloads;
+    case 'catalog': return c.pages.catalog.eyebrow;
     case 'about': return n.about;
     case 'contact': return c.pricing.leadPages.contact.eyebrow;
     case 'demo': return c.pricing.leadPages.demo.eyebrow;
@@ -51,7 +53,7 @@ function nameOf(page: PageDef, locale: Locale): string {
 
 const parentOf: Partial<Record<PageDef['kind'], string>> = {
   security: 'platform', architecture: 'platform', feature: 'features', solution: 'solutions', industry: 'industries', agent: 'ai',
-  quote: 'pricing', blog: 'resources', topic: 'resources', downloads: 'resources', article: 'blog',
+  quote: 'pricing', blog: 'resources', topic: 'resources', downloads: 'resources', catalog: 'resources', article: 'blog',
 };
 
 export function trailFor(page: PageDef, locale: Locale): Crumb[] {
@@ -91,6 +93,7 @@ function meta(page: PageDef, locale: Locale): { title: string; description: stri
     case 'blog': return d(c.resources.blog);
     case 'topic': return d(c.resources.topics[page.param as TopicKey]);
     case 'downloads': return d(c.resources.downloads);
+    case 'catalog': return d(c.pages.catalog);
     case 'article': { const a = c.articles[page.param as ArticleKey]; return { title: `${a.title} | LandCore`, description: a.description, shot: a.cover }; }
     case 'privacy': return d(c.legal.privacy);
     case 'terms': return d(c.legal.terms);
@@ -148,6 +151,15 @@ export function headFor(pathname: string): HeadData {
     case 'industry': faq(c.industries[page.param as IndustryKey].faq); break;
     default: break;
   }
+  if (page.kind === 'catalog') {
+    jsonLd.push({
+      '@type': 'CollectionPage', name: title, description, url: canonical, inLanguage: locale, publisher: { '@id': `${site.url}/#organization` },
+      hasPart: locales.map(l => ({
+        '@type': 'DigitalDocument', name: `${c.pages.catalog.cards[l].title} – LandCore`, inLanguage: l, encodingFormat: 'application/pdf',
+        url: abs(catalog.editions[l].digital.file), thumbnailUrl: abs(catalog.editions[l].coverSmall), dateModified: catalog.updated,
+      })),
+    });
+  }
   if (page.kind === 'article') {
     const a = c.articles[page.param as ArticleKey];
     const body = getArticleBody(a.key, locale);
@@ -173,7 +185,10 @@ export function headFor(pathname: string): HeadData {
     // Articles get their own 1200×630 card (scripts/render-og.mjs); other pages use a real screenshot.
     ...(page.kind === 'article'
       ? { ogImage: abs(`/images/og/${page.param}-${locale}.jpg`), ogImageAlt: title, ogImageSize: [1200, 630] as [number, number] }
-      : { ogImage: abs(shotSrc(shot)), ogImageAlt: c.shots[shot].alt }),
+      // The catalog page shares the cover of its own language's catalog (config/catalog.ts).
+      : page.kind === 'catalog'
+        ? { ogImage: abs(catalog.editions[locale].cover), ogImageAlt: c.pages.catalog.coverAlt, ogImageSize: catalog.editions[locale].coverSize }
+        : { ogImage: abs(shotSrc(shot)), ogImageAlt: c.shots[shot].alt }),
   };
 }
 

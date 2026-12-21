@@ -9,6 +9,7 @@ import { BrowserFrame, PhoneFrame, ShotFrame, ShotImage, useLightbox, useShotSta
 import { FeatureIcon, IndustryIcon, PillarIcon } from '../components/icons';
 import { ArticleCard, featuresOf } from '../components/cards';
 import { CtaBand } from '../components/CtaBand';
+import { CatalogLink } from '../components/CatalogLink';
 import { LandGrid, ParcelModules } from '../components/motifs';
 import { AerialScene } from '../components/brandVisuals';
 import { stagger, useScrollReveal } from '../components/Reveal';
@@ -293,6 +294,7 @@ export function Home() {
                 <LinkButton to={path('demo')} variant="primary" size="lg" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>
                 <LinkButton to={path('platform')} variant="white" size="lg" event="click_explore_platform">{c.ui.cta.explore}</LinkButton>
               </div>
+              <CatalogLink placement="home_hero" light className="mt-6" />
               <ul className="mt-9 grid gap-2.5 text-[14.5px] text-white/80">
                 {h.heroPoints.map(p => <li key={p} className="flex items-center gap-2.5"><span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-gold/15 text-gold-300 ring-1 ring-inset ring-gold/30"><Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" /></span>{p}</li>)}
               </ul>

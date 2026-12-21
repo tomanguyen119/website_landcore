@@ -110,6 +110,10 @@ export const ui: UiStrings = {
     contactFallback: 'Send a request through the contact form – the LandCore team will get back to you.',
   },
   notFound: { title: 'Page not found', text: 'The page you are looking for does not exist or has moved. Try one of the shortcuts below.', meta: 'Page not found – LandCore', code: 'Error 404' },
+  catalog: {
+    cta: 'Download product catalog', hint: 'PDF · English & Vietnamese',
+    nav: 'Product catalog', navDesc: 'The LandCore platform brochure (PDF in English / Vietnamese)',
+  },
   mobileBar: { consult: 'Talk to an Expert', demo: 'Request a Demo', call: 'Call' },
   dates: { locale: 'en-GB' },
 };

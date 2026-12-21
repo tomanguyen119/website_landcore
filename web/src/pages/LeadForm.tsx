@@ -11,6 +11,7 @@ import { track } from '../lib/analytics';
 import { packageCode, packageFromParam } from '../content/pricing-keys';
 import { Container } from '../components/ui';
 import { PageHero } from '../components/PageHero';
+import { CatalogLink } from '../components/CatalogLink';
 import { ContactPanel, ScreenWithPhone } from '../components/HeroVisuals';
 
 type Values = {
@@ -301,6 +302,7 @@ export function LeadForm({ page }: { page: PageDef }) {
                 <ul className="mt-4 space-y-3">{t.aside.map(a => <li key={a} className="flex gap-2.5 text-[14.5px] leading-relaxed text-ink"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-teal-700" aria-hidden="true" />{a}</li>)}</ul>
                 <p className="mt-6 flex gap-2.5 border-t border-line pt-5 text-[13.5px] leading-relaxed text-ink-muted"><Lock className="mt-0.5 h-4 w-4 shrink-0 text-navy" aria-hidden="true" />{f.privacyNote}</p>
               </div>
+              {kind === 'CONTACT' && <div className="rounded-2xl bg-white p-5 ring-1 ring-line sm:px-7"><CatalogLink placement="contact_aside" /></div>}
             </aside>
           </div>
         </Container>

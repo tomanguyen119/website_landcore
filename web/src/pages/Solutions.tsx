@@ -11,6 +11,7 @@ import { LandGrid, ParcelModules } from '../components/motifs';
 import { PageHero } from '../components/PageHero';
 import { DashboardCollage } from '../components/HeroVisuals';
 import { CtaBand } from '../components/CtaBand';
+import { CatalogLink } from '../components/CatalogLink';
 import { FeatureIcon, IndustryIcon, SolutionIcon } from '../components/icons';
 
 /** Page chrome for the solution pages (the page bodies live in content/{vi,en}/solutions.ts). */
@@ -93,6 +94,7 @@ export function SolutionsIndexPage({ page }: { page: PageDef }) {
           <LinkButton to={path('demo')} size="lg" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>
           <LinkButton to={path('contact')} size="lg" variant="white" event="click_consultation">{c.ui.cta.consult}</LinkButton>
         </div>
+        <CatalogLink placement="solutions_hero" light className="mt-6" />
       </PageHero>
       <Section tone="offwhite" labelledBy="h-solution-cards">
         <SectionHead title={t.indexCards} id="h-solution-cards" />

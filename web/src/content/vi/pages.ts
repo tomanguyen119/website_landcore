@@ -254,6 +254,44 @@ export const pages = {
     ],
   },
 
+  /** /vi/catalog – catalog sản phẩm (PDF). Tệp, số trang, dung lượng: src/config/catalog.ts. */
+  catalog: {
+    metaTitle: 'Catalog sản phẩm LandCore – Tải PDF tiếng Việt và tiếng Anh',
+    metaDescription: 'Tải catalog giới thiệu LandCore: nền tảng quản trị doanh nghiệp bất động sản hợp nhất quỹ đất, dự án, bán hàng, hợp đồng, tài chính và AI. Bản PDF tiếng Việt và tiếng Anh.',
+    eyebrow: 'Catalog sản phẩm',
+    title: 'Khám phá nền tảng LandCore',
+    lead: 'Tìm hiểu cách LandCore giúp doanh nghiệp bất động sản hợp nhất dữ liệu, chuẩn hóa vận hành và nâng cao hiệu quả kinh doanh.',
+    heroPoints: ['Khổ A4 · PDF', 'Ảnh chụp hệ thống thật, dữ liệu demo', 'Bản tiếng Việt và tiếng Anh'],
+    cardsTitle: 'Chọn phiên bản catalog',
+    coverAlt: 'Bìa catalog sản phẩm LandCore',
+    cards: {
+      vi: { title: 'Catalog tiếng Việt', badge: 'Tiếng Việt', text: 'Bản dành cho ban lãnh đạo, chủ đầu tư và đội ngũ vận hành tại Việt Nam: bài toán của doanh nghiệp bất động sản, kiến trúc nền tảng, các phân hệ nghiệp vụ, AI và mô hình triển khai.' },
+      en: { title: 'Catalog tiếng Anh', badge: 'English', text: 'Bản tiếng Anh cùng nội dung và hình ảnh, biên tập riêng cho đối tác, nhà đầu tư và tập đoàn có thành viên nước ngoài.' },
+    },
+    pages: '{n} trang',
+    format: 'PDF · A4',
+    view: 'Xem trực tuyến',
+    download: 'Tải PDF',
+    print: 'Bản in chất lượng cao',
+    printHint: 'dành cho in ấn',
+    newTab: '(mở trong thẻ mới)',
+    updated: 'Cập nhật',
+    insideEyebrow: 'Nội dung',
+    insideTitle: 'Bên trong catalog',
+    insideLead: 'Catalog trả lời những câu hỏi ban lãnh đạo thường đặt ra khi đánh giá một nền tảng quản trị: LandCore là gì, giải quyết bài toán nào, có những năng lực gì và triển khai ra sao.',
+    inside: [
+      { title: 'Tổng quan & bài toán ngành', text: 'LandCore là gì và những điểm nghẽn mà doanh nghiệp bất động sản gặp khi dữ liệu, giỏ hàng và đại lý nằm rải rác.' },
+      { title: 'Kiến trúc bốn trụ cột', text: 'Đất đai & Quy hoạch, Phát triển dự án & Tài sản, Nền tảng doanh nghiệp, AI & Trí tuệ dữ liệu – trên một mô hình dữ liệu.' },
+      { title: 'Các phân hệ nghiệp vụ', text: 'Dashboard điều hành, dự án, quỹ hàng, CRM, bán hàng, đại lý, hợp đồng, tài chính, tài liệu – minh họa bằng ảnh chụp thật.' },
+      { title: 'Phân tích dữ liệu & AI', text: 'Report Studio, KPI điều hành và trợ lý AI; tính năng đã có và tính năng trong lộ trình được ghi rõ.' },
+      { title: 'Công nghệ & triển khai', text: 'Phân quyền, kiểm soát bốn mắt, nhật ký kiểm toán, tích hợp API và các phương án Cloud hoặc On-Premise.' },
+      { title: 'Giá trị & liên hệ', text: 'Giá trị mang lại cho doanh nghiệp, lý do chọn LandCore và cách đăng ký tư vấn, trải nghiệm hệ thống.' },
+    ],
+    note: 'Mọi ảnh giao diện trong catalog được chụp trực tiếp từ hệ thống LandCore với dữ liệu demo – không dùng dữ liệu khách hàng thật.',
+    ctaTitle: 'Muốn xem LandCore vận hành trên quy trình của doanh nghiệp bạn?',
+    ctaText: 'Catalog cho bức tranh tổng quan. Buổi demo trên dữ liệu mẫu cùng chuyên gia LandCore sẽ cho thấy cụ thể từng bước – từ quỹ đất, bảng hàng đến hợp đồng và thu tiền.',
+  },
+
   legal: { updated: 'Cập nhật', contents: 'Nội dung', back: 'Về trang chủ' },
 };
 export type PagesContent = typeof pages;

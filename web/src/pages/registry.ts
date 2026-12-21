@@ -19,6 +19,7 @@ const loaders = {
   Resources: () => import('./Resources'),
   Technology: () => import('./Technology'),
   Agents: () => import('./Agents'),
+  Catalog: () => import('./Catalog'),
 };
 export type PageModuleName = keyof typeof loaders;
 type Modules = { [K in PageModuleName]: Awaited<ReturnType<(typeof loaders)[K]>> };
@@ -28,7 +29,7 @@ const byKind: Record<PageKind, PageModuleName> = {
   security: 'Technology', architecture: 'Technology', features: 'Features', feature: 'Features',
   solutions: 'Solutions', solution: 'Solutions', industries: 'Industries', industry: 'Industries', ai: 'Agents', agent: 'Agents',
   pricing: 'Pricing', compare: 'Compare', contact: 'LeadForm', demo: 'LeadForm', quote: 'LeadForm', thanks: 'Thanks',
-  resources: 'Resources', downloads: 'Resources', blog: 'Insights', topic: 'Insights', article: 'Insights',
+  resources: 'Resources', downloads: 'Resources', catalog: 'Catalog', blog: 'Insights', topic: 'Insights', article: 'Insights',
 };
 /** No route matched: the 404 page lives in Company. */
 export const pageModuleFor = (kind?: PageKind): PageModuleName => (kind ? byKind[kind] : 'Company');

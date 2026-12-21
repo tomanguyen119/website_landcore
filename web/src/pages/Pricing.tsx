@@ -7,6 +7,7 @@ import { trailFor } from '../seo/head';
 import { track } from '../lib/analytics';
 import { packageKeys, type Cell, type PackageContent, type PackageKey, type ScopeNote } from '../content/pricing-keys';
 import { PageHero } from '../components/PageHero';
+import { CatalogLink } from '../components/CatalogLink';
 import { Container, Eyebrow, LinkButton, Section, SectionHead } from '../components/ui';
 import { PackageQuiz } from '../components/PackageQuiz';
 import { CallbackForm } from '../components/CallbackForm';
@@ -162,6 +163,7 @@ export function Pricing({ page }: { page: PageDef }) {
           <LinkButton to={quoteUrl()} variant="primary" size="lg" event="click_pricing" arrow>{p.ctaQuote}</LinkButton>
           <LinkButton to={demoUrl} variant="white" size="lg" event="click_demo">{c.ui.cta.demo}</LinkButton>
         </div>
+        <CatalogLink placement="pricing_hero" light className="mt-6" />
       </PageHero>
 
       <Section tone="offwhite" labelledBy="h-packages">

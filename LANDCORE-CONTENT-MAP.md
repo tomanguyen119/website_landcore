@@ -44,6 +44,7 @@ Nội dung được tách theo trang lúc build (`web/src/content/split.ts`, `pa
 | `topic` ×6 | `/{vi,en}/resources/<topic>` | `resources.ts` → `topics[key]` | `resources` | `pages/Insights.tsx` (`TopicPage`) |
 | `article` ×200 | `/vi/resources/blog/<slug-vi>` · `/en/resources/blog/<slug-en>` | `content/articles/<key>.json` | `resources` | `pages/Insights.tsx` (`ArticlePage`) |
 | `downloads` | `/{vi,en}/resources/downloads` | `resources.ts` → `downloads`, `items` | `resources` | `pages/Resources.tsx` (`DownloadsPage`) |
+| `catalog` | `/{vi,en}/catalog` | `pages.ts` → `pages.catalog` (+ `ui.ts` → `ui.catalog` cho CTA); tệp PDF, số trang, dung lượng: `web/src/config/catalog.ts` | core | `pages/Catalog.tsx` (`CatalogPage`); CTA `components/CatalogLink.tsx` – xem `LANDCORE-CATALOG-DEPLOYMENT.md` |
 | `about` | `/{vi,en}/about` | `pages.ts` → `pages.about` | core | `pages/Company.tsx` |
 | `contact` | `/{vi,en}/contact` | `pricing.ts` → `leadPages.contact` + `leadForm.ts` | `pricing` | `pages/LeadForm.tsx` |
 | `demo` | `/{vi,en}/demo` | `pricing.ts` → `leadPages.demo` + `leadForm.ts` | `pricing` | `pages/LeadForm.tsx` |

@@ -11,6 +11,7 @@ import { FeatureGallery, ShotFrame, useLightbox } from '../components/Shot';
 import { AerialScene, BrandPanel } from '../components/brandVisuals';
 import { MobileShowcase } from '../components/MobileShowcase';
 import { CtaBand } from '../components/CtaBand';
+import { CatalogLink } from '../components/CatalogLink';
 import { FeatureIcon } from '../components/icons';
 import { LogoMark } from '../components/Logo';
 import { LandGrid, MasterPlanLines, ParcelBullet } from '../components/motifs';
@@ -42,6 +43,7 @@ export function Platform({ page }: { page: PageDef }) {
           <LinkButton to={path('demo')} variant="primary" size="lg" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>
           <LinkButton to={path('features')} variant="white" size="lg">{c.ui.cta.allFeatures}</LinkButton>
         </div>
+        <CatalogLink placement="platform_hero" light className="mt-6" />
       </PageHero>
 
       <section className="border-b border-line bg-white" aria-label={p.eyebrow}>

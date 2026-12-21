@@ -34,6 +34,7 @@ function PageView({ page }: { page?: PageDef }) {
     case 'thanks': { const { Thanks } = mod('Thanks'); return <Thanks />; }
     case 'resources': { const { ResourcesPage } = mod('Resources'); return <ResourcesPage page={page} />; }
     case 'downloads': { const { DownloadsPage } = mod('Resources'); return <DownloadsPage page={page} />; }
+    case 'catalog': { const { CatalogPage } = mod('Catalog'); return <CatalogPage page={page} />; }
     case 'blog': { const { BlogPage } = mod('Insights'); return <BlogPage page={page} />; }
     case 'topic': { const { TopicPage } = mod('Insights'); return <TopicPage page={page} />; }
     case 'article': { const { ArticlePage } = mod('Insights'); return <ArticlePage page={page} />; }

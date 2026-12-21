@@ -112,6 +112,10 @@ export const ui = {
     contactFallback: 'Gửi yêu cầu qua biểu mẫu đăng ký tư vấn – đội ngũ LandCore sẽ liên hệ lại.',
   },
   notFound: { title: 'Không tìm thấy trang', text: 'Trang bạn tìm không tồn tại hoặc đã được chuyển. Hãy thử một trong các lối tắt dưới đây.', meta: 'Không tìm thấy trang – LandCore', code: 'Lỗi 404' },
+  catalog: {
+    cta: 'Tải catalog sản phẩm', hint: 'PDF · Tiếng Việt & English',
+    nav: 'Catalog sản phẩm', navDesc: 'Giới thiệu nền tảng LandCore (PDF tiếng Việt / English)',
+  },
   mobileBar: { consult: 'Đăng ký tư vấn', demo: 'Đặt lịch Demo', call: 'Gọi' },
   dates: { locale: 'vi-VN' },
 };

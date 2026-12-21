@@ -38,7 +38,7 @@ export const featuredArticleKeys: ArticleKey[] = ['real-estate-erp-guide', 'sale
 
 export type PageKind = 'home' | 'platform' | 'security' | 'architecture' | 'features' | 'feature' | 'solutions' | 'solution'
   | 'industries' | 'industry' | 'ai' | 'agent' | 'pricing' | 'quote' | 'compare' | 'resources' | 'topic' | 'blog' | 'article'
-  | 'downloads' | 'about' | 'contact' | 'demo' | 'thanks' | 'privacy' | 'terms';
+  | 'downloads' | 'catalog' | 'about' | 'contact' | 'demo' | 'thanks' | 'privacy' | 'terms';
 
 export interface PageDef { id: string; kind: PageKind; param?: string; paths: Record<Locale, string>; noindex?: boolean }
 
@@ -84,6 +84,7 @@ export const pages: PageDef[] = [
   ...topicKeys.map(k => ({ id: `topic:${k}`, kind: 'topic' as const, param: k, paths: both(`/resources/${k}`) })),
   ...articleKeys.map(k => ({ id: `article:${k}`, kind: 'article' as const, param: k, paths: { vi: `/vi/resources/blog/${articleSlugs.get(k)![0]}`, en: `/en/resources/blog/${articleSlugs.get(k)![1]}` } })),
   { id: 'downloads', kind: 'downloads', paths: both('/resources/downloads') },
+  { id: 'catalog', kind: 'catalog', paths: both('/catalog') },
   { id: 'about', kind: 'about', paths: both('/about') },
   { id: 'contact', kind: 'contact', paths: both('/contact') },
   { id: 'demo', kind: 'demo', paths: both('/demo') },

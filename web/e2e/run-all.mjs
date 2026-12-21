@@ -4,7 +4,7 @@
 //   (optional) the lead API on :5090 – vite preview and serve.mjs proxy /api to it; without it the lead POST is mocked
 //   BASE=http://localhost:4192 [SERVE_BASE=http://localhost:4191] [ADMIN_EMAIL=… ADMIN_PASSWORD=…] node e2e/run-all.mjs
 //
-// Suites (ONLY=pages,links,… runs a subset): pages · links · runtime · i18n · forms · admin · analytics · responsive · a11y · server · seo
+// Suites (ONLY=pages,links,… runs a subset): pages · links · runtime · i18n · forms · catalog · admin · analytics · responsive · a11y · server · seo
 // - analytics runs only when the build was made with VITE_GTM_ID (e.g. VITE_GTM_ID=GTM-E2ETEST npm run build); otherwise skipped.
 // - server runs only with SERVE_BASE (scripts/serve.mjs: headers, 404, redirects).
 // Writes e2e/results/results.json + screenshots. Exit code 1 when any check fails.
@@ -45,7 +45,7 @@ const key = {
   blog: '/en/resources/blog', article: firstArticle.vi, contact: '/vi/contact', demo: '/en/demo', about: '/vi/about',
 };
 const keyPages = [...key.home, ...Object.entries(key).filter(([k]) => k !== 'home').map(([, v]) => v),
-  '/en/platform/security', '/vi/platform/architecture', '/vi/pricing/request-a-quote', '/en/resources/downloads', '/vi/privacy-policy', '/en/industries/commercial-real-estate'];
+  '/en/platform/security', '/vi/platform/architecture', '/vi/pricing/request-a-quote', '/en/resources/downloads', '/vi/privacy-policy', '/en/industries/commercial-real-estate', '/vi/catalog', '/en/catalog'];
 const hydrated = page => page.waitForFunction(() => performance.getEntriesByName('landcore:hydrated').length > 0, null, { timeout: 15000 });
 
 const browser = await chromium.launch();
@@ -316,6 +316,57 @@ await run('forms', async () => {
   await ctx.close();
 });
 
+// 5b. Product catalog (/vi/catalog, /en/catalog): two editions, view online in a new tab, download attribute, PDFs served,
+//     nothing downloaded on page load, and the catalog CTA on home, footer, platform, solutions, pricing and contact.
+await run('catalog', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  const page = await ctx.newPage();
+  for (const l of ['vi', 'en']) {
+    const downloads = [];
+    page.on('download', d => downloads.push(d.suggestedFilename()));
+    await page.goto(`${BASE}/${l}/catalog`, { waitUntil: 'networkidle' });
+    await hydrated(page);
+    await page.waitForTimeout(500);
+    const pageDownloads = downloads.length;
+    const problems = [];
+    for (const ed of ['vi', 'en']) {
+      const card = page.getByTestId(`catalog-${ed}`);
+      const view = card.getByTestId(`catalog-${ed}-view`);
+      const dl = card.getByTestId(`catalog-${ed}-download`);
+      const pr = card.getByTestId(`catalog-${ed}-download-print`);
+      const [vHref, vTarget, dHref, dName, pHref, pName, pages] = [await view.getAttribute('href'), await view.getAttribute('target'), await dl.getAttribute('href'),
+        await dl.getAttribute('download'), await pr.getAttribute('href'), await pr.getAttribute('download'), await card.getByTestId(`catalog-${ed}-pages`).innerText()];
+      const up = ed.toUpperCase();
+      if (!vHref?.startsWith(`/documents/LandCore-Product-Catalog-${up}-Digital.pdf`) || vTarget !== '_blank') problems.push(`${ed} view ${vHref} ${vTarget}`);
+      if (!dHref?.startsWith(`/documents/LandCore-Product-Catalog-${up}-Digital.pdf`) || dName !== `LandCore-Product-Catalog-${up}-Digital.pdf`) problems.push(`${ed} download ${dHref} ${dName}`);
+      if (!pHref?.startsWith(`/documents/LandCore-Product-Catalog-${up}.pdf`) || pName !== `LandCore-Product-Catalog-${up}.pdf`) problems.push(`${ed} print ${pHref} ${pName}`);
+      if (!/\d+/.test(pages)) problems.push(`${ed} no page count`);
+      for (const h of [vHref, pHref]) {
+        const r = await page.request.get(BASE + h);
+        if (r.status() !== 200 || !/^application\/pdf/.test(r.headers()['content-type'] || '') || (await r.body()).subarray(0, 4).toString() !== '%PDF') problems.push(`${h}: ${r.status()} ${r.headers()['content-type']}`);
+      }
+    }
+    const first = await page.locator('article[data-testid^="catalog-"]').first().getAttribute('data-testid');
+    if (first !== `catalog-${l}`) problems.push(`first card ${first}`);
+    // The download button really downloads (download attribute), with the expected file name.
+    const [d] = await Promise.all([page.waitForEvent('download', { timeout: 10000 }), page.getByTestId(`catalog-${l}-download`).click()]);
+    if (d.suggestedFilename() !== `LandCore-Product-Catalog-${l.toUpperCase()}-Digital.pdf`) problems.push(`downloaded ${d.suggestedFilename()}`);
+    record('catalog', `/${l}/catalog: 2 editions (own language first), view online in a new tab, Digital + Print downloads with file names, PDFs served as application/pdf, nothing downloaded on load`,
+      problems.length === 0 && pageDownloads === 0, [...problems, pageDownloads ? `${pageDownloads} download(s) on load` : ''].filter(Boolean).join('; '));
+    page.removeAllListeners('download');
+  }
+  const ctas = [['/vi', 'home_hero'], ['/en/platform', 'platform_hero'], ['/vi/solutions', 'solutions_hero'], ['/en/pricing', 'pricing_hero'], ['/vi/contact', 'contact_aside'], ['/en/about', 'footer']];
+  const missing = [];
+  for (const [p, placement] of ctas) {
+    const html = await (await fetch(BASE + p)).text();
+    const l = p.startsWith('/en') ? 'en' : 'vi';
+    const a = html.match(new RegExp(`<a[^>]*data-testid="catalog-cta-${placement}"[^>]*>`))?.[0] ?? '';
+    if (!a.includes(`href="/${l}/catalog"`)) missing.push(`${p} ${placement}`);
+  }
+  record('catalog', `catalog CTA links to /{lang}/catalog on ${ctas.map(c => c[1]).join(', ')}`, missing.length === 0, missing.join(', '));
+  await ctx.close();
+});
+
 // 6. Admin (needs the API + seeded admin): leads stored with attribution, noindex, auth required.
 await run('admin', async () => {
   if (!apiUp) { record('admin', 'skipped – lead API not reachable', true); return; }
@@ -457,6 +508,11 @@ await run('server', async () => {
   const locs = [];
   for (const u of ['/vi/', '//evil.example/', '/%2F%2Fevil.example/']) { const x = await fetch(SERVE_BASE + u, { redirect: 'manual' }); locs.push(x.headers.get('location') || ''); }
   record('server', 'trailing-slash redirect stays on this site (no //host open redirect)', locs.every(l => !l || (l.startsWith('/') && !l.startsWith('//'))) && locs[0] === '/vi', locs.join(' '));
+  const pdf = await fetch(SERVE_BASE + '/documents/LandCore-Product-Catalog-VI-Digital.pdf?v=1');
+  const ph = Object.fromEntries(pdf.headers);
+  record('server', 'catalog PDF: application/pdf, cached, no X-Frame-Options DENY / object-src none that could block the browser PDF viewer',
+    pdf.status === 200 && ph['content-type'] === 'application/pdf' && /max-age=\d+/.test(ph['cache-control'] || '') && ph['x-frame-options'] !== 'DENY'
+      && !/object-src 'none'/.test(ph['content-security-policy'] || '') && ph['x-content-type-options'] === 'nosniff' && ph['accept-ranges'] === 'bytes', JSON.stringify(ph).slice(0, 300));
   const bad = await fetch(SERVE_BASE + '/%E0%A4%A');
   record('server', 'malformed URL → 400, server stays up', bad.status === 400 && (await fetch(SERVE_BASE + '/vi')).status === 200);
 });

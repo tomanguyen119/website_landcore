@@ -246,5 +246,43 @@ export const pages: PagesContent = {
     ],
   },
 
+  /** /en/catalog – product catalog (PDF). Files, page counts and sizes: src/config/catalog.ts. */
+  catalog: {
+    metaTitle: 'LandCore product catalog – Download the PDF in English or Vietnamese',
+    metaDescription: 'Download the LandCore product catalog: the enterprise platform that unifies land, projects, sales, contracts, finance and AI for real estate businesses. PDF in English and Vietnamese.',
+    eyebrow: 'Product catalog',
+    title: 'Explore the LandCore platform',
+    lead: 'See how LandCore helps real estate businesses unify their data, standardise operations and improve business performance.',
+    heroPoints: ['A4 · PDF', 'Real product screenshots, demo data', 'English and Vietnamese editions'],
+    cardsTitle: 'Choose your edition',
+    coverAlt: 'Cover of the LandCore product catalog',
+    cards: {
+      vi: { title: 'Vietnamese catalog', badge: 'Tiếng Việt', text: 'The Vietnamese edition, with the same content and visuals – ideal for sharing with management teams and operational staff in Vietnam.' },
+      en: { title: 'English catalog', badge: 'English', text: 'For executives, investors and partners: the challenges real estate businesses face, the platform architecture, business modules, AI and deployment options.' },
+    },
+    pages: '{n} pages',
+    format: 'PDF · A4',
+    view: 'View online',
+    download: 'Download PDF',
+    print: 'High-quality print edition',
+    printHint: 'for professional printing',
+    newTab: '(opens in a new tab)',
+    updated: 'Updated',
+    insideEyebrow: 'Contents',
+    insideTitle: 'Inside the catalog',
+    insideLead: 'The catalog answers the questions leadership teams ask when they evaluate a management platform: what LandCore is, which problems it solves, what it can do and how it is deployed.',
+    inside: [
+      { title: 'Overview and industry challenges', text: 'What LandCore is, and the bottlenecks real estate businesses hit when data, inventory and agency channels are scattered.' },
+      { title: 'A four-pillar architecture', text: 'Land & Planning, Development & Assets, Enterprise Platform, AI & Intelligence – all on one data model.' },
+      { title: 'Business modules', text: 'Executive dashboard, projects, inventory, CRM, sales, agencies, contracts, finance and documents – shown with real screenshots.' },
+      { title: 'Analytics and AI', text: 'Report Studio, executive KPIs and the AI assistant, with live capabilities clearly separated from the roadmap.' },
+      { title: 'Technology and deployment', text: 'Role-based access, four-eyes control, audit trails, API integration, and cloud or on-premise deployment.' },
+      { title: 'Value and next steps', text: 'The business value LandCore delivers, why companies choose it, and how to book a consultation and demo.' },
+    ],
+    note: 'Every interface image in the catalog is a real screenshot of the LandCore system with demo data – no real customer data is used.',
+    ctaTitle: 'Want to see LandCore run on your own processes?',
+    ctaText: 'The catalog gives you the big picture. A demo on sample data with a LandCore specialist shows each step in detail – from land bank and inventory to contracts and collections.',
+  },
+
   legal: { updated: 'Updated', contents: 'Contents', back: 'Back to home' },
 };

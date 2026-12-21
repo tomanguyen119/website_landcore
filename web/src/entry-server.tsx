@@ -23,12 +23,13 @@ import * as Compare from './pages/Compare';
 import * as Resources from './pages/Resources';
 import * as Technology from './pages/Technology';
 import * as Agents from './pages/Agents';
+import * as Catalog from './pages/Catalog';
 import vi from './content/vi';
 import en from './content/en';
 
 registerContent('vi', vi);
 registerContent('en', en);
-registerPageModules({ Home, Features, Solutions, Industries, Insights, Company, LeadForm, Thanks, Pricing, Compare, Resources, Technology, Agents });
+registerPageModules({ Home, Features, Solutions, Industries, Insights, Company, LeadForm, Thanks, Pricing, Compare, Resources, Technology, Agents, Catalog });
 
 // The prerender has every article body available synchronously (the browser loads them per article).
 registerArticleBodies(Object.values(import.meta.glob<ArticleRecord>('./content/articles/*.json', { eager: true, import: 'default' })));
