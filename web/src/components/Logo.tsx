@@ -63,7 +63,7 @@ export function Logo({ variant = 'color', size = 'md', tagline = true, inverted,
     <span className={`inline-flex items-center ${s.gap} ${className}`} lang="en">
       <LogoMark className={`${s.mark} w-auto shrink-0`} variant={v} />
       <span className="flex flex-col leading-none" aria-hidden="true">
-        <span className={`font-sora font-semibold tracking-[-0.02em] ${s.word} ${word}`}>LandCore</span>
+        <span className={`font-sora font-semibold tracking-[-0.02em] ${s.word} ${word}`}>LandCore</span>{' '}
         {tagline && <span className={`mt-[3px] whitespace-nowrap font-sora font-semibold uppercase ${s.tag} ${tag}`}>Real Estate Operating System</span>}
       </span>
       <span className="sr-only">LandCore – Real Estate Operating System</span>

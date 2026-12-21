@@ -368,11 +368,8 @@ Migration chạy tự động khi API khởi động (`Database:RunMigrations=tr
 
 | File | Nội dung |
 |---|---|
-| `0001_initial.sql` | bảng lead, tài khoản quản trị |
+| `0001_initial.sql` | schema `web`: `AdminUser`, `Lead`, `LeadActivity`, `EmailOutbox` (mọi loại lead: liên hệ, demo, báo giá, gọi lại, tài liệu) |
 | `0002_articles.sql` | bảng `web.Article` |
-| `0003_pricing_quote.sql` | yêu cầu báo giá |
-| `0004_callback_resource.sql` | gọi lại, tải tài liệu |
-| `0005_security.sql` | phiên quản trị, giới hạn email xác nhận |
 
 Ảnh OG bài viết và PDF tài liệu là tệp tĩnh đã commit trong `web/public/`. Khi thêm hoặc sửa bài, chạy
 `npm run articles:og -- <key>` trên máy phát triển rồi commit.

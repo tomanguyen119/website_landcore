@@ -156,7 +156,7 @@ function CapabilityNav({ active, onPick }: { active: string; onPick: (key: strin
   return (
     <nav aria-label={a.labels.onPage} className="sticky top-[72px] z-30 border-y border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
       <Container>
-        <ul className="-mx-1 flex gap-0.5 overflow-x-auto py-2 xl:justify-between [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <ul className="relative -mx-1 flex gap-0.5 overflow-x-auto py-2 xl:justify-between [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {a.blocks.map(b => {
             const I = blockIcons[b.icon];
             const on = active === b.key;

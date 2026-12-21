@@ -251,7 +251,7 @@ function Story() {
                 {l.items.map((it, j) => (
                   <li key={it.title} className={`${snapItem} rounded-xl p-5 ring-1 ring-inset ring-line sm:rounded-none sm:border-t sm:border-line sm:px-0 sm:py-5 sm:ring-0`}>
                     <div className="flex items-baseline gap-3">
-                      <span className={`font-display text-[15px] font-semibold tabular ${i === 0 ? 'text-gold-600' : 'text-teal-700'}`} aria-hidden="true">{String(j + 1).padStart(2, '0')}</span>
+                      <span className={`font-display text-[15px] font-semibold tabular ${i === 0 ? 'text-gold-700' : 'text-teal-700'}`} aria-hidden="true">{String(j + 1).padStart(2, '0')}</span>
                       <h4 className="font-display text-[16.5px] font-semibold leading-snug text-navy">{it.title}</h4>
                     </div>
                     <p className="mt-1.5 text-[14.5px] leading-relaxed text-ink-muted sm:pl-8">{it.text}</p>

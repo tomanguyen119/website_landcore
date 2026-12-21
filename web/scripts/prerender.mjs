@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
-const { render, pages, locales, sectionsOf, pageModuleOf } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
+const { render, pages, locales, sectionsOf, pageModuleOf, siteUrl: compiledSiteUrl, lastmodOf } = await import(pathToFileURL(path.join(root, 'dist-ssr', 'entry-server.js')).href);
 // Inline the (small, ~8 KB gzip) stylesheet so the prerendered HTML paints without a render-blocking request.
 let template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8').replace(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g,
   (_, href) => `<style>${fs.readFileSync(path.join(dist, href), 'utf8')}</style>`);
@@ -58,11 +58,14 @@ function pageChunks(name) {
 }
 fs.rmSync(path.join(dist, '.vite'), { recursive: true, force: true });
 if (!textChunk('vi', 'core') || !textChunk('en', 'core')) throw new Error('content chunks not found in dist/assets (vite.config.ts manualChunks)');
-const siteUrl = (process.env.VITE_SITE_URL || 'https://www.landcore.vn').replace(/\/$/, '');
+// Same origin as the canonical / hreflang tags in the pages (VITE_SITE_URL is read by Vite from .env.production, not from process.env).
+const siteUrl = compiledSiteUrl.replace(/\/$/, '');
 
 const partialErrors = [];
+const noindexed = new Set(); // pages whose head says noindex (e.g. a topic with no articles yet): not listed in the sitemap
 function write(url, file) {
   const { html, head, lang, partialError } = render(url);
+  if (/name="robots" content="noindex/.test(head)) noindexed.add(url);
   // Each page must render the same with only the texts the browser loads for it (src/content/split.ts).
   if (partialError) partialErrors.push(`${url}: ${partialError}`);
   // The page's texts (core + its sections, src/content/split.ts) and page code, preloaded by the boot script.
@@ -86,11 +89,11 @@ if (partialErrors.length) {
 }
 
 const today = new Date().toISOString().slice(0, 10);
-const urls = pages.filter(p => !p.noindex).flatMap(p => locales.map(l => {
+const urls = pages.filter(p => !p.noindex && !locales.some(l => noindexed.has(p.paths[l]))).flatMap(p => locales.map(l => {
   const alts = locales.map(a => `    <xhtml:link rel="alternate" hreflang="${a}" href="${siteUrl}${p.paths[a]}"/>`).join('\n');
-  return `  <url>\n    <loc>${siteUrl}${p.paths[l]}</loc>\n    <lastmod>${today}</lastmod>\n${alts}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${p.paths.vi}"/>\n  </url>`;
+  return `  <url>\n    <loc>${siteUrl}${p.paths[l]}</loc>\n    <lastmod>${lastmodOf(p) || today}</lastmod>\n${alts}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${p.paths.vi}"/>\n  </url>`;
 }));
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
-fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /vi/cam-on\nDisallow: /en/thank-you\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
+fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /vi/thank-you\nDisallow: /en/thank-you\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
 fs.rmSync(path.join(root, 'dist-ssr'), { recursive: true, force: true });
 console.log(`prerendered ${n} pages, sitemap with ${urls.length} URLs`);

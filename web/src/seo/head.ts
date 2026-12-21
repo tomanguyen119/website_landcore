@@ -154,7 +154,7 @@ export function headFor(pathname: string): HeadData {
     jsonLd.push({
       '@type': 'Article', headline: a.title, description: a.description, inLanguage: locale, datePublished: a.published, dateModified: a.updated ?? a.published,
       author: { '@type': 'Organization', name: a.author }, publisher: { '@id': `${site.url}/#organization` },
-      image: [abs(shotSrc(a.cover)), ...(body?.body ?? []).filter(b => b.type === 'figure' && b.figure).map(b => abs(figureImagePath(a.key, b.figure!.id, locale)))],
+      image: [abs(`/images/og/${a.key}-${locale}.jpg`), abs(shotSrc(a.cover)), ...(body?.body ?? []).filter(b => b.type === 'figure' && b.figure).map(b => abs(figureImagePath(a.key, b.figure!.id, locale)))],
       mainEntityOfPage: canonical, articleSection: a.category,
       ...(body && { wordCount: body.body.reduce((n, b) => n + (b.text ?? b.items?.join(' ') ?? '').split(/\s+/).filter(Boolean).length, 0) }),
     });
@@ -164,7 +164,11 @@ export function headFor(pathname: string): HeadData {
   }
   return {
     lang: locale, title, description, canonical: page.noindex ? undefined : canonical,
-    robots: page.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large',
+    // A topic without published articles (e.g. customer stories before the first one) is a thin "coming soon" page:
+    // kept for navigation, but not indexed and left out of the sitemap (scripts/prerender.mjs reads this tag).
+    robots: page.noindex ? 'noindex, nofollow'
+      : page.kind === 'topic' && !Object.values(c.articles).some(a => a.topic === page.param) ? 'noindex, follow'
+      : 'index, follow, max-image-preview:large',
     alternates, ogType: page.kind === 'article' ? 'article' : 'website', jsonLd,
     // Articles get their own 1200×630 card (scripts/render-og.mjs); other pages use a real screenshot.
     ...(page.kind === 'article'

@@ -122,7 +122,7 @@ export function Header() {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-[60] focus:rounded-md focus:bg-navy focus:px-4 focus:py-2 focus:text-white">{c.ui.skip}</a>
       <div ref={navRef} className="relative h-full">
         <div className="mx-auto flex h-full max-w-site items-center justify-between gap-4 px-5 sm:px-8">
-          <Link to={path('home')} aria-label={`LandCore – ${n.home}`} className={`shrink-0 origin-left rounded-md transition-transform duration-300 ${scrolled ? 'scale-[0.94]' : ''}`}>
+          <Link to={path('home')} aria-label={`LandCore – Real Estate Operating System – ${n.home}`} className={`shrink-0 origin-left rounded-md transition-transform duration-300 ${scrolled ? 'scale-[0.94]' : ''}`}>
             <Logo size="md" />
           </Link>
 
@@ -143,7 +143,7 @@ export function Header() {
 
           <div className="hidden shrink-0 items-center gap-1.5 xl:flex">
             {langLink()}
-            {site.appUrl && <a href={site.appUrl} rel="noopener" className="inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-[13.5px] font-semibold text-ink-muted hover:bg-navy-50 hover:text-navy"><LogIn className="h-4 w-4" aria-hidden="true" />{n.signIn}</a>}
+            {site.appUrl && <a href={site.appUrl} rel="noopener" onClick={() => track('click_login', { placement: 'header' })} className="inline-flex h-9 items-center gap-1.5 rounded-md px-2.5 text-[13.5px] font-semibold text-ink-muted hover:bg-navy-50 hover:text-navy"><LogIn className="h-4 w-4" aria-hidden="true" />{n.signIn}</a>}
             <LinkButton to={path('contact')} variant="ghost" size="sm" event="click_consultation" className="hidden whitespace-nowrap 2xl:inline-flex">{c.ui.cta.consult}</LinkButton>
             <LinkButton to={path('demo')} variant="primary" size="sm" event="click_demo" className="whitespace-nowrap">{c.ui.cta.demo}</LinkButton>
           </div>
@@ -276,7 +276,7 @@ export function Header() {
               <MobileLink to={path('downloads')}>{n.downloads}</MobileLink>
             </MobileGroup>
             <li><Link to={path('pricing')} className="block py-3.5 text-[16px] font-semibold text-navy">{n.pricing}</Link></li>
-            {site.appUrl && <li><a href={site.appUrl} rel="noopener" className="flex items-center gap-2 py-3.5 text-[16px] font-semibold text-navy"><LogIn className="h-4 w-4" aria-hidden="true" />{n.signIn}</a></li>}
+            {site.appUrl && <li><a href={site.appUrl} rel="noopener" onClick={() => track('click_login', { placement: 'header' })} className="flex items-center gap-2 py-3.5 text-[16px] font-semibold text-navy"><LogIn className="h-4 w-4" aria-hidden="true" />{n.signIn}</a></li>}
           </ul>
           <div className="mt-6 grid gap-3">
             <LinkButton to={path('demo')} variant="primary" size="lg" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>

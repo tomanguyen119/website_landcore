@@ -85,10 +85,12 @@ export function ArticleCover({ k, sizes, priority = false, className = '', fill 
   const a = c.articles[k];
   return (
     <span className={`relative block overflow-hidden bg-navy ${fill ? '' : 'aspect-[1200/630]'} ${className}`}>
-      <CoverMotif seed={k} accent={topicAccent[a.topic] ?? '#D4AF6B'} />
+      {/* The 66-cell motif only when there is no cover to show: under a loaded cover it is invisible, and on the blog page
+          (every card is prerendered for crawlers) it made up ~13,700 of ~16,700 DOM nodes. Plain navy while the cover loads. */}
+      {(missing || motifOnly) && <CoverMotif seed={k} accent={topicAccent[a.topic] ?? '#D4AF6B'} />}
       {!missing && !motifOnly && (
         <img ref={ref} src={articleCover(k, locale)} width={articleCoverSize.width} height={articleCoverSize.height} sizes={sizes} alt=""
-          loading={priority ? 'eager' : 'lazy'} decoding="async" onError={() => setMissing(true)}
+          loading={priority ? 'eager' : 'lazy'} decoding="async" {...(priority ? { fetchpriority: 'high' } : {})} onError={() => setMissing(true)}
           className={`${fill ? 'absolute inset-0' : 'relative'} h-full w-full object-cover transition duration-500 ease-brand group-hover:scale-[1.025] ${imgClass}`} />
       )}
     </span>
@@ -146,7 +148,7 @@ export function TopicCoverMosaic() {
           return (
             <li key={k} className={i % 2 ? 'translate-y-8' : ''}>
               <Link to={path(`article:${k}`)} className="on-light group block overflow-hidden rounded-xl bg-white shadow-shot ring-1 ring-white/10 transition hover:-translate-y-0.5">
-                <ArticleCover k={k} priority={i < 2} sizes="290px" />
+                <ArticleCover k={k} sizes="290px" />{/* lazy: this collage is display:none below lg, where eager images would still download */}
                 <span className="block px-3.5 pb-3.5 pt-3">
                   <TopicLabel topic={a.topic} className="!text-[10.5px]" />
                   <span className="mt-1 line-clamp-2 font-display text-[13.5px] font-semibold leading-snug text-navy">{a.title}</span>
@@ -261,7 +263,7 @@ export function BlogPage({ page }: { page: PageDef }) {
       <div className="relative z-30 border-b border-line bg-white/95 backdrop-blur-md md:sticky" style={{ top: 'var(--lc-header-h, 72px)' }}>
         <Container className="flex flex-col gap-3 py-3 md:flex-row md:items-center md:justify-between">
           <div role="group" aria-label={r.blog.filter} data-testid="topic-filter"
-            className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-0.5 [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:flex-wrap md:px-0">
+            className="relative -mx-5 flex gap-2 overflow-x-auto px-5 pb-0.5 [scrollbar-width:none] sm:-mx-8 sm:px-8 md:mx-0 md:flex-wrap md:px-0">
             <button type="button" aria-pressed={topic === null} onClick={() => pick(null)} className={chip(topic === null)}>
               {r.blog.all} <span className={topic === null ? 'text-white/60' : 'text-ink-soft'}>{all.length}</span>
             </button>

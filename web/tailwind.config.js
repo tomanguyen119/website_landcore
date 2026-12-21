@@ -29,7 +29,7 @@ export default {
         sans: ['"Inter Variable"', 'Inter', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'sans-serif'],
         // Sora; on Vietnamese pages the variable switches to Lexend (Sora has no Vietnamese glyphs) – see index.css.
         display: ['var(--font-display)'],
-        sora: ['"Sora Variable"', 'Sora', '"Inter Variable"', 'system-ui', 'sans-serif'],
+        sora: ['"Sora Variable"', 'Sora', '"Sora Fallback"', '"Inter Variable"', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         // Type scale (display sizes; body uses Tailwind defaults). [size, { lineHeight, letterSpacing }]

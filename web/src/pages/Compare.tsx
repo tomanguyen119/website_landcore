@@ -42,7 +42,7 @@ export function Compare({ page }: { page: PageDef }) {
 
       <Section labelledBy="h-cmp-table">
         <SectionHead title={p.tableTitle} id="h-cmp-table" />
-        <div className="hidden min-w-0 max-w-full overflow-x-auto rounded-2xl shadow-card ring-1 ring-line md:block">
+        <div className="relative hidden min-w-0 max-w-full overflow-x-auto rounded-2xl shadow-card ring-1 ring-line md:block">
           <table className="w-full min-w-[720px] border-collapse text-left text-[14.5px]" data-testid="compare-table">
             <caption className="sr-only">{p.tableTitle}</caption>
             <thead>

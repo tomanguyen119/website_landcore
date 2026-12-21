@@ -1,17 +1,18 @@
 // Cross-browser smoke test (Firefox / WebKit) for the static build – no API needed.
-//   BROWSER=firefox|webkit BASE=http://localhost:4173 node e2e/smoke-browsers.mjs
+//   BROWSER=firefox|webkit BASE=http://localhost:4192 node e2e/smoke-browsers.mjs   (BROWSER=chromium also works)
 // Checks: key pages render (one h1, no page errors), desktop + mobile menu, form validation, quiz, compare table.
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const pw = require('playwright');
 const name = process.env.BROWSER || 'firefox';
-const BASE = process.env.BASE || 'http://localhost:4173';
+const BASE = process.env.BASE || 'http://localhost:4192';
 const browser = await pw[name].launch();
 let failed = 0;
 const record = (label, ok, detail = '') => { if (!ok) failed++; console.log(`${ok ? 'PASS' : 'FAIL'}  [${name}] ${label}${detail ? ' — ' + detail : ''}`); };
 
-const pages = ['/vi', '/en', '/vi/giai-phap/quan-ly-chi-phi', '/en/industries/mep-contractors', '/vi/bang-gia', '/en/pricing', '/vi/dang-ky-tu-van',
-  '/vi/kien-thuc', '/en/insights/construction-cost-control-wbs-cbs', '/vi/so-sanh/landcore-va-excel', '/en/resources', '/vi/chinh-sach-bao-mat', '/vi/giai-phap/quan-ly-cong-viec', '/vi/nen-tang/bao-mat-he-thong', '/en/platform/technology-architecture', '/vi/giai-phap/ai/ai-agent', '/en/solutions/assets-equipment', '/vi/giai-phap/mo-hinh-bim', '/en/solutions/accounting', '/vi/giai-phap/phat-trien-ben-vung-carbon', '/vi/giai-phap/quan-ly-thau-phu', '/en/solutions/document-drawing-management'];
+const pages = ['/vi', '/en', '/vi/platform', '/en/features', '/vi/features/crm', '/en/features/land-inventory', '/vi/solutions/real-estate-developers',
+  '/en/industries/commercial-real-estate', '/vi/ai-intelligence', '/en/ai-intelligence/cfo-agent', '/vi/pricing', '/en/pricing', '/vi/contact', '/en/demo',
+  '/vi/resources/blog', '/en/resources', '/vi/compare/landcore-vs-spreadsheets', '/en/platform/security', '/vi/about', '/vi/privacy-policy'];
 for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   const ctx = await browser.newContext({ viewport: vp });
   const page = await ctx.newPage();
@@ -26,25 +27,29 @@ for (const vp of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
   }
   if (vp.width < 768) {
     await page.goto(BASE + '/vi', { waitUntil: 'networkidle' });
-    await page.getByRole('button', { name: /menu/i }).first().click();
-    const link = page.locator('#mobile-menu a', { hasText: 'Bảng giá' }).first();
+    await page.waitForFunction(() => performance.getEntriesByName('landcore:hydrated').length > 0, null, { timeout: 15000 });
+    await page.getByRole('button', { name: 'Mở menu' }).first().click();
+    const link = page.locator('#mobile-menu').getByRole('link', { name: 'Bảng giá', exact: true });
     const visible = await link.isVisible().catch(() => false);
-    if (visible) { await link.click(); await page.waitForURL(BASE + '/vi/bang-gia'); }
-    record('mobile menu opens and navigates', visible && page.url().endsWith('/vi/bang-gia'));
+    if (visible) { await link.click(); await page.waitForURL(BASE + '/vi/pricing'); }
+    record('mobile menu opens and navigates', visible && page.url().endsWith('/vi/pricing'));
   }
   await ctx.close();
 }
 
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
 const page = await ctx.newPage();
-await page.goto(BASE + '/vi/dang-ky-tu-van', { waitUntil: 'networkidle' });
-await page.locator('form button[type=submit]').first().click();
+await page.goto(BASE + '/vi/contact', { waitUntil: 'networkidle' });
+await page.waitForFunction(() => performance.getEntriesByName('landcore:hydrated').length > 0, null, { timeout: 15000 });
+await page.locator('[data-testid=lead-form] button[type=submit]').click();
 record('lead form: empty submit shows validation', (await page.locator('[aria-invalid=true]').count()) >= 3);
 await page.goto(BASE + '/en/pricing', { waitUntil: 'networkidle' });
-for (const q of ['size', 'projects', 'entities', 'scope']) await page.locator(`input[name="quiz-${q}"][value="s"]`).check();
-record('pricing quiz suggests a package', (await page.getByTestId('quiz-package').innerText()).includes('Standard'));
-await page.goto(BASE + '/vi/so-sanh/landcore-va-excel', { waitUntil: 'networkidle' });
-record('compare table renders', (await page.locator('[data-testid=compare-table] tbody tr').count()) >= 9);
+await page.waitForFunction(() => performance.getEntriesByName('landcore:hydrated').length > 0, null, { timeout: 15000 });
+for (const q of ['projects', 'scope', 'users']) await page.locator(`input[name="quiz-${q}"][value="s"]`).check();
+await page.locator('input[name="quiz-deploy"][value="cloud"]').check();
+record('pricing quiz suggests a package', (await page.getByTestId('quiz-package').innerText()).includes('Starter'));
+await page.goto(BASE + '/vi/compare/landcore-vs-spreadsheets', { waitUntil: 'networkidle' });
+record('compare table renders', (await page.locator('[data-testid=compare-table] tr').count()) >= 6);
 await browser.close();
 console.log(failed ? `${failed} check(s) failed` : 'all smoke checks passed');
 process.exit(failed ? 1 : 0);

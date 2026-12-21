@@ -79,7 +79,7 @@ function Matrix() {
   const rowLink = (row: FeatureKey | 'ai') => (row === 'ai' ? path('ai') : path(`feature:${row}`));
   return (
     <>
-      <div className="hidden min-w-0 max-w-full overflow-x-auto rounded-2xl bg-white shadow-card ring-1 ring-line md:block" role="region" aria-labelledby="h-compare" tabIndex={0}>
+      <div className="relative hidden min-w-0 max-w-full overflow-x-auto rounded-2xl bg-white shadow-card ring-1 ring-line md:block" role="region" aria-labelledby="h-compare" tabIndex={0}>
         <table className="w-full min-w-[720px] border-collapse text-left text-[14.5px]">
           <caption className="sr-only">{p.tableTitle}</caption>
           <thead>
@@ -108,7 +108,7 @@ function Matrix() {
 
       <div className="md:hidden">
         <p className="mb-2 text-[13.5px] font-semibold text-ink-soft">{p.tablePick}</p>
-        <div className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]" role="group" aria-label={p.tablePick}>
+        <div className="relative -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none]" role="group" aria-label={p.tablePick}>
           {packageKeys.map((k, i) => (
             <button key={k} type="button" aria-pressed={pick === i} onClick={() => setPick(i)}
               className={`inline-flex h-10 shrink-0 items-center rounded-full px-4 text-[14px] font-semibold ring-1 ring-inset transition ${pick === i ? 'bg-navy text-white ring-navy' : 'bg-white text-ink-muted ring-line'}`}>{p.packages[k].name}</button>

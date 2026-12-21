@@ -53,3 +53,25 @@ Bộ nhận diện: `docs/brand/landcore-brand-identity-board.png`.
 - [F3 → F1/A3] `components/cards.tsx` `ArticleCard` (trang chủ): dùng ảnh bìa biên tập `articleCover(k, locale)` + `articleCoverSize` (1200×630) từ `content/articles` thay cho ảnh module (`a.cover` vẫn là ShotId cho SEO). Hoặc import thẳng `ArticleTile` từ `pages/Insights.tsx` (đã có nền motif + ẩn ảnh lỗi kể cả trước hydrate). `liveTopics(c)` (Insights.tsx) trả về chủ đề có ≥1 bài – mega menu/footer nên ẩn "Câu chuyện khách hàng" khi 0 bài.
 - [F2 → F1] `index.css` on-dark guards: the production CSS minifier rewrites `:where(..., .bg-white, ...) *` (`.bg-white` disappears / becomes `body` in `dist/assets/*.css`), so text inside white cards in dark heroes turns white (seen on the AI agent hero card). F2 worked around it with `on-light` on that card; please check the built CSS (maybe escape or split the selector).
 - [F3 → tất cả] Đã sửa UX khu Features/Solutions/Industries/Resources/bài viết: ảnh bìa bài = OG (`articleCover`), nền motif khi thiếu ảnh (không còn icon ảnh lỗi, kể cả trước hydrate); blog có bài nổi bật, chip chủ đề + tìm kiếm (sticky ≥md), "Xem thêm" 12 bài/lượt (focus bài mới); chủ đề 0 bài bị ẩn (Câu chuyện khách hàng chỉ còn trang riêng với ghi chú "Sắp ra mắt"); trang bài: header navy, cột chữ 720px/18px, mục lục sticky có highlight, hình có số thứ tự, FAQ accordion. Features index: mỗi trụ cột 1 module nổi bật (split + ảnh thật) + danh sách gọn, màu nhấn theo trụ cột; trang module: tiêu đề mục theo lợi ích, gallery ảnh lớn + điện thoại, ≤5 mục/nhóm chức năng. Solutions: thẻ có header navy, bỏ danh sách trùng (thay bằng "Bắt đầu từ đâu"), lời giải xen ảnh chụp, bỏ band CTA giữa trang (CtaBand có `?segment=`). H1 VI/EN dài đã rút gọn (features/solutions/industries).
+
+## Q1 – Kiểm thử phát hành (trạng thái cuối)
+
+| Hạng mục | Kết quả | Số liệu |
+|---|---|---|
+| `tsc -b` | ✅ Đạt | 0 lỗi |
+| `validate-articles` | ✅ Đạt | 200 bài, 0 lỗi, 34 cảnh báo (độ dài/số H2) |
+| `npm run build` | ✅ Đạt | 549 trang HTML, sitemap 542 URL (chủ đề 0 bài → noindex), chunk client lớn nhất ~278 kB |
+| `dotnet test` (Lead API) | ✅ Đạt | 60/60 trên SQL Server 2022 |
+| E2E `npm run test:e2e` (viết lại cho LandCore) | ✅ Đạt | 130/130 (pages 547 route, links, runtime, i18n, forms, admin, responsive, a11y, server, seo) + analytics 6/6 với build có `VITE_GTM_ID` |
+| Smoke Chromium `npm run test:smoke` | ✅ Đạt | Firefox/WebKit chưa cài – chưa chạy |
+| axe (wcag2a/aa/21a/aa) 25 trang × 1440/390 | ✅ Đạt | trước: serious trên mọi trang (label-content-name-mismatch, color-contrast); sau: 0 serious/critical |
+| Lighthouse desktop (home, crm, pricing, blog, bài viết) | ✅ Đạt | 100/100/100/100 cả 5 trang |
+| Lighthouse mobile Perf ≥ 80 | ✅ Đạt | home 89 (CLS 0.118→0), crm 95, pricing 95, blog 84, bài 96; A11y/BP/SEO 100 |
+| SEO (canonical, hreflang, JSON-LD, OG, robots, sitemap lastmod) | ✅ Đạt | sửa robots `/vi/thank-you`, sitemap dùng `VITE_SITE_URL` từ `.env.production`, `lastmod` theo ngày bài |
+| Bảo mật (header, CSP, bí mật, "LandBase") | ✅ Đạt | CSP + COOP đồng bộ nginx/IIS/serve.mjs; không có bí mật/LandBase trong `dist` |
+| Tài liệu | ✅ Xong | `LANDCORE-CONTENT-MAP.md`, `LANDCORE-SEO-PLAN.md`, `LANDCORE-DEPLOYMENT.md`; sửa bảng migration trong `docs/DEPLOYMENT.md` |
+
+Còn tồn đọng:
+- Blog mobile LCP ~3.9 s (Perf 84): ảnh bìa là OG JPG ~77 KB; nên sinh biến thể WebP 600px cho 400 ảnh bìa.
+- Trang `/demo`: ảnh hero trong khối `hidden lg:block` vẫn tải eager trên mobile.
+- `docs/CONFIGURATION.md`, `docs/CONTENT_CALENDAR.md` còn nội dung thời ConBase (logo, font, lịch nội dung).

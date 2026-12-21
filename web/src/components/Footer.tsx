@@ -85,13 +85,13 @@ export function Footer() {
         <div className="mt-14 flex flex-col gap-4 border-t border-white/10 pt-6 text-[13px] text-white/55 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <p>© {new Date().getFullYear()} LandCore. {f.rights}</p>
-            <p className="mt-1 text-white/45" data-testid="footer-legal">{f.legal}</p>
+            <p className="mt-1 text-white/55" data-testid="footer-legal">{f.legal}</p>
           </div>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link to={path('privacy')} className="hover:text-white">{f.privacy}</Link>
             <Link to={path('terms')} className="hover:text-white">{f.terms}</Link>
             <span className="inline-flex items-center gap-2" lang="en">
-              <span className="text-white/45">Powered by</span>
+              <span className="text-white/55">Powered by</span>
               <span className="font-sora font-semibold tracking-tight text-white">xFlow <span className="text-teal-300">AI</span></span>
             </span>
           </div>

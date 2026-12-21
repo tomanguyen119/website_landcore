@@ -277,7 +277,7 @@ export function FeaturePage({ page }: { page: PageDef }) {
 
       {/* Sticky in-page navigation */}
       <nav aria-label={L.onThisPage} className="sticky z-40 border-b border-line bg-white/95 backdrop-blur-md" style={{ top: 'var(--lc-header-h, 72px)' }}>
-        <div className="mx-auto flex w-full max-w-site items-center gap-6 overflow-x-auto px-5 sm:px-8">
+        <div className="relative mx-auto flex w-full max-w-site items-center gap-6 overflow-x-auto px-5 sm:px-8">
           <span className="hidden shrink-0 py-3.5 text-[12px] font-semibold uppercase tracking-[0.14em] text-ink-soft lg:inline">{f.product}</span>
           <ul className="flex gap-1">
             {shown.map(a => (

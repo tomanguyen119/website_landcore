@@ -3,7 +3,8 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import { App } from './App';
 import { headFor, renderHeadHtml } from './seo/head';
-import { registerArticleBodies, type ArticleRecord } from './content/articles';
+import { articleRecords, registerArticleBodies, type ArticleRecord } from './content/articles';
+import { site } from './config/site';
 import { registerContent, sectionsFor, withContent, type Content } from './content';
 import { assemble } from './content/split';
 import { localeOfPath, matchPath } from './i18n/routes';
@@ -32,6 +33,11 @@ registerPageModules({ Home, Features, Solutions, Industries, Insights, Company, 
 // The prerender has every article body available synchronously (the browser loads them per article).
 registerArticleBodies(Object.values(import.meta.glob<ArticleRecord>('./content/articles/*.json', { eager: true, import: 'default' })));
 export { pages, locales } from './i18n/routes';
+/** Canonical origin compiled into the pages (VITE_SITE_URL from .env.production): the sitemap and robots.txt must use the same. */
+export const siteUrl = site.url;
+/** Last-modified date (yyyy-mm-dd) of an article page for the sitemap; undefined for other pages. */
+const articleDates = new Map(articleRecords.map(a => [a.key, a.updated || a.published]));
+export const lastmodOf = (page: { kind: string; param?: string }) => (page.kind === 'article' && page.param ? articleDates.get(page.param) : undefined);
 /** The text sections the browser loads for a URL beyond the core (used by the prerender for modulepreload). */
 export const sectionsOf = (url: string) => sectionsFor(matchPath(url)?.page.kind);
 /** The page code module the browser loads for a URL (used by the prerender for modulepreload). */

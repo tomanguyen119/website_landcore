@@ -114,10 +114,11 @@ export function ShotFrame({ id, priority = false, sizes = '(min-width: 1280px) 1
   return (
     <figure className={className}>
       {onOpen && !status.missing ? (
-        <button type="button" onClick={onOpen} className="group relative block w-full rounded-xl text-left" aria-label={`${c.ui.gallery.open}: ${t?.alt ?? ''}`}>
-          {frame}
+        // Name from content ("Phóng to ảnh: <alt>"); the frame (URL bar text, image) is decorative inside the button.
+        <button type="button" onClick={onOpen} className="group relative block w-full rounded-xl text-left">
+          <span className="block" aria-hidden="true">{frame}</span>
           <span className="pointer-events-none absolute right-3 top-11 inline-flex items-center gap-1 rounded-md bg-navy/85 px-2 py-1 text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-            <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />{c.ui.gallery.open}
+            <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />{c.ui.gallery.open}<span className="sr-only">: {t?.alt ?? ''}</span>
           </span>
         </button>
       ) : frame}
@@ -125,6 +126,9 @@ export function ShotFrame({ id, priority = false, sizes = '(min-width: 1280px) 1
     </figure>
   );
 }
+
+/** Thumbnail label: the caption without the demo-data note and the detail after the dash. */
+const shortCaption = (caption = '') => caption.replace(/ \((dữ liệu demo|demo data)\)$/, '').split(' – ')[0];
 
 /** Full-screen viewer with keyboard navigation; focus is trapped and restored. */
 export function Lightbox({ ids, index, onClose, onIndex }: { ids: ShotId[]; index: number; onClose: () => void; onIndex: (i: number) => void }) {
@@ -203,10 +207,10 @@ export function FeatureGallery({ ids, dark = false }: { ids: ShotId[]; dark?: bo
         <ul className="lc-scroll-x -mx-5 flex gap-3 px-5 sm:mx-0 sm:grid sm:grid-cols-3 sm:px-0 lg:grid-cols-6" aria-label={c.ui.gallery.viewer}>
           {ids.map((id, i) => (
             <li key={id} className="w-44 shrink-0 sm:w-auto">
-              <button type="button" onClick={() => setActive(i)} aria-pressed={i === active} aria-label={c.shots[id]?.alt}
+              <button type="button" onClick={() => setActive(i)} aria-pressed={i === active} aria-label={`${shortCaption(c.shots[id]?.caption)}: ${c.shots[id]?.alt ?? ''}`}
                 className={`group block w-full overflow-hidden rounded-lg text-left ring-1 transition ${i === active ? (dark ? 'ring-2 ring-gold' : 'ring-2 ring-gold shadow-card') : (dark ? 'ring-white/15 hover:ring-white/40' : 'ring-line hover:ring-navy/30')}`}>
                 <ShotImage id={id} sizes="240px" className={`transition ${i === active ? '' : 'opacity-80 group-hover:opacity-100'}`} />
-                <span className={`block truncate px-3 py-2 text-[12.5px] font-medium ${dark ? 'bg-navy-900 text-white/80' : 'bg-white text-ink-muted'}`}>{c.shots[id]?.caption.replace(/ \((dữ liệu demo|demo data)\)$/, '').split(' – ')[0]}</span>
+                <span className={`block truncate px-3 py-2 text-[12.5px] font-medium ${dark ? 'bg-navy-900 text-white/80' : 'bg-white text-ink-muted'}`}>{shortCaption(c.shots[id]?.caption)}</span>
               </button>
             </li>
           ))}
