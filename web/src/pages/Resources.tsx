@@ -9,7 +9,7 @@ import { readAttribution } from '../lib/attribution';
 import { track } from '../lib/analytics';
 import { PageHero } from '../components/PageHero';
 import { LinkButton, Section, SectionHead } from '../components/ui';
-import { ArticleRow, ArticleTile, FeaturedArticle, TopicGrid, articlesOf, liveTopics, resourceTrail } from './Insights';
+import { ArticleRow, ArticleTile, FeaturedArticle, TopicCoverMosaic, TopicGrid, articlesOf, liveTopics, resourceTrail } from './Insights';
 import { CtaBand } from '../components/CtaBand';
 
 /** Gated PDF checklists (keys must match api LeadModels.Resources). */
@@ -157,7 +157,7 @@ export function ResourcesPage({ page }: { page: PageDef }) {
   const topics = liveTopics(c);
   return (
     <>
-      <PageHero size="md" trail={resourceTrail(page, locale, c)} eyebrow={h.eyebrow} title={h.title} lead={h.lead}>
+      <PageHero size="md" trail={resourceTrail(page, locale, c)} eyebrow={h.eyebrow} title={h.title} lead={h.lead} aside={<TopicCoverMosaic />}>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <LinkButton to={path('blog')} size="lg" arrow>{h.allArticles}</LinkButton>
           <LinkButton to={path('downloads')} size="lg" variant="white">{h.downloadsCta}</LinkButton>

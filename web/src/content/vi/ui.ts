@@ -9,6 +9,14 @@ export const ui = {
   switchLabel: 'Chuyển sang tiếng Anh',
   skip: 'Bỏ qua, tới nội dung chính',
   shotPending: 'Ảnh giao diện đang được cập nhật',
+  /** Ảnh hero của các trang chỉ mục: chỉ dùng ảnh chụp thật (content/shots.ts) hoặc ảnh bìa bài viết thật. */
+  heroVisual: {
+    demoCaption: 'Buổi demo chạy trên chính các màn hình này – dữ liệu demo theo loại hình dự án của bạn.',
+    webAndMobile: 'Web & di động',
+    contactTitle: 'Đơn vị phát triển LandCore',
+    company: 'Pháp nhân', taxId: 'Mã số thuế', address: 'Trụ sở', channels: 'Kênh liên hệ',
+    latest: 'Bài mới nhất', covers: 'Ảnh bìa bài viết',
+  },
   mobileShowcase: {
     eyebrow: 'LandCore trên di động',
     title: 'Duyệt chứng từ, xem bảng hàng ngay trên điện thoại',

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Mail, MessageCircle, Phone } from 'lucide-react';
 import { useLocale } from '../i18n/context';
 import { site, telHref, zaloHref } from '../config/site';
@@ -8,7 +9,8 @@ import { MasterPlanLines, ParcelModules } from './motifs';
 
 /** Closing call-to-action used at the end of content pages (Deep Navy, parcel modules + contour lines). */
 /** `query` (e.g. "?module=crm" or "?segment=developer") is appended to the Demo / Contact links so the lead form can preselect. */
-export function CtaBand({ title, text, eyebrow, callback = true, query = '' }: { title?: string; text?: string; eyebrow?: string; callback?: boolean; query?: string }) {
+/** `aside` (desktop: right column, mobile: below) merges a closing offer into the one CTA band instead of a second CTA section. */
+export function CtaBand({ title, text, eyebrow, callback = true, query = '', aside }: { title?: string; text?: string; eyebrow?: string; callback?: boolean; query?: string; aside?: ReactNode }) {
   const { c, path } = useLocale();
   const q = query && !query.startsWith('?') ? `?${query}` : query;
   const { phone, email, zalo } = site.contact;
@@ -18,7 +20,8 @@ export function CtaBand({ title, text, eyebrow, callback = true, query = '' }: {
       <div className="lc-grid-dark lc-fade-mask pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
       <MasterPlanLines className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-70" />
       <ParcelModules className="pointer-events-none absolute -right-24 bottom-[-60px] -z-10 hidden w-[620px] opacity-70 lg:block" />
-      <Container>
+      <Container className={aside ? 'grid items-start gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-16' : ''}>
+        <div>
         <div className="max-w-3xl">
           <Eyebrow light>{eyebrow ?? c.ui.ctaBand.eyebrow}</Eyebrow>
           <h2 id="cta-band-title" className="font-display text-display-md font-semibold">{title ?? c.ui.ctaBand.title}</h2>
@@ -35,7 +38,9 @@ export function CtaBand({ title, text, eyebrow, callback = true, query = '' }: {
             </div>
           )}
         </div>
-        {callback && <div className="mt-12 max-w-4xl"><CallbackForm placement="cta_band" /></div>}
+        {callback && <div className={`max-w-4xl ${aside ? 'mt-10' : 'mt-12'}`}><CallbackForm placement="cta_band" /></div>}
+        </div>
+        {aside}
       </Container>
     </section>
   );

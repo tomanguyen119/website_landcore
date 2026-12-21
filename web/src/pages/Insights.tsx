@@ -128,6 +128,66 @@ export function ArticleTile({ k, headingLevel = 3 }: { k: ArticleKey; headingLev
   );
 }
 
+/* ------------------------------------------------------------- hero visuals ------------------------------------------------------------- */
+
+const HeroGlow = () => <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[80%] w-[80%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-teal/15 blur-[90px]" aria-hidden="true" />;
+
+/** Resources hub hero: one REAL article cover per live topic, offset 2 × 2 like parcels on a plan (each links to its article). */
+export function TopicCoverMosaic() {
+  const { c, path } = useLocale();
+  const picks = liveTopics(c).slice(0, 4).map(t => articlesOf(c, t)[0]).filter(Boolean) as ArticleKey[];
+  if (picks.length < 2) return null;
+  return (
+    <div className="relative mx-auto hidden w-full max-w-[600px] pb-8 lg:mr-0 lg:block" data-testid="hero-visual-covers">
+      <HeroGlow />
+      <ul className="grid grid-cols-2 gap-4">
+        {picks.map((k, i) => {
+          const a = c.articles[k];
+          return (
+            <li key={k} className={i % 2 ? 'translate-y-8' : ''}>
+              <Link to={path(`article:${k}`)} className="on-light group block overflow-hidden rounded-xl bg-white shadow-shot ring-1 ring-white/10 transition hover:-translate-y-0.5">
+                <ArticleCover k={k} priority={i < 2} sizes="290px" />
+                <span className="block px-3.5 pb-3.5 pt-3">
+                  <TopicLabel topic={a.topic} className="!text-[10.5px]" />
+                  <span className="mt-1 line-clamp-2 font-display text-[13.5px] font-semibold leading-snug text-navy">{a.title}</span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+/** Blog hero: the three newest articles (other than the lead) as a fanned stack of their REAL covers; the front one is the newest. */
+export function LatestCoverStack({ keys }: { keys: ArticleKey[] }) {
+  const { c, path, locale } = useLocale();
+  const [front, left, right] = keys;
+  if (!front) return null;
+  const card = (k: ArticleKey, cls: string, main = false) => {
+    const a = c.articles[k];
+    return (
+      <Link key={k} to={path(`article:${k}`)} className={`on-light group absolute block overflow-hidden rounded-xl bg-white shadow-shot ring-1 ring-white/10 transition duration-300 hover:z-30 hover:-translate-y-1 ${cls}`}>
+        <ArticleCover k={k} priority={main} sizes={main ? '400px' : '320px'} />
+        <span className={`block ${main ? 'px-4 pb-4 pt-3.5' : 'px-3.5 py-3'}`}>
+          {main && <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-gold/15 px-2.5 py-0.5 text-[11px] font-semibold text-gold-700 ring-1 ring-inset ring-gold/40">{c.ui.heroVisual.latest}</span>}
+          <span className={`line-clamp-2 font-display font-semibold leading-snug text-navy ${main ? 'text-[15.5px]' : 'text-[13px]'}`}>{a.title}</span>
+          {main && <span className="mt-1.5 block text-[12.5px] text-ink-soft"><time dateTime={a.published}>{formatDate(a.published, locale)}</time> · {a.readingMinutes} {c.resources.article.minutes}</span>}
+        </span>
+      </Link>
+    );
+  };
+  return (
+    <div className="relative mx-auto hidden aspect-[16/11.5] w-full max-w-[600px] lg:mr-0 lg:block" data-testid="hero-visual-stack">
+      <HeroGlow />
+      {left && card(left, 'left-0 top-[4%] z-0 w-[54%] -rotate-[6deg] opacity-90')}
+      {right && card(right, 'right-0 top-0 z-10 w-[54%] rotate-[5deg] opacity-95')}
+      {card(front, 'bottom-0 left-1/2 z-20 w-[64%] -translate-x-1/2', true)}
+    </div>
+  );
+}
+
 /** Large lead article (blog / hub hero): cover left, text right. */
 export function FeaturedArticle({ k, eyebrow }: { k: ArticleKey; eyebrow?: string }) {
   const { c, path } = useLocale();
@@ -196,7 +256,8 @@ export function BlogPage({ page }: { page: PageDef }) {
   const pick = (t: TopicKey | null) => { setTopic(t); setShown(PAGE_SIZE); };
   return (
     <>
-      <PageHero size="md" trail={resourceTrail(page, locale, c)} eyebrow={r.blog.eyebrow} title={r.blog.title} lead={r.blog.lead} />
+      <PageHero size="md" trail={resourceTrail(page, locale, c)} eyebrow={r.blog.eyebrow} title={r.blog.title} lead={r.blog.lead}
+        aside={<LatestCoverStack keys={all.filter(k => k !== lead).slice(0, 3)} />} />
       <div className="relative z-30 border-b border-line bg-white/95 backdrop-blur-md md:sticky" style={{ top: 'var(--lc-header-h, 72px)' }}>
         <Container className="flex flex-col gap-3 py-3 md:flex-row md:items-center md:justify-between">
           <div role="group" aria-label={r.blog.filter} data-testid="topic-filter"

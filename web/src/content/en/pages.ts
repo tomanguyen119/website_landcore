@@ -12,6 +12,10 @@ export const pages: PagesContent = {
     heroNote: 'Real screenshot · demo data',
     heroOverlay: 'Inventory by status',
     heroMobileLabel: 'Responsive web on a phone',
+    storyTitle: 'From six bottlenecks to one operating system',
+    storyTabs: ['Today’s bottlenecks', 'Why LandCore'],
+    viewerGroups: ['Executive dashboards', 'Business screens'],
+    swipeHint: 'Swipe sideways to see more',
     proof: [
       { value: '19', label: 'business feature areas on one data model' },
       { value: '20+', label: 'document types sharing one approval engine' },

@@ -9,6 +9,7 @@ import { LinkButton, Section, SectionHead, StatusBadge } from '../components/ui'
 import { ShotFrame, useLightbox } from '../components/Shot';
 import { LandGrid, ParcelModules } from '../components/motifs';
 import { PageHero } from '../components/PageHero';
+import { DashboardCollage } from '../components/HeroVisuals';
 import { CtaBand } from '../components/CtaBand';
 import { FeatureIcon, IndustryIcon, SolutionIcon } from '../components/icons';
 
@@ -86,7 +87,8 @@ export function SolutionsIndexPage({ page }: { page: PageDef }) {
   const t = L[locale];
   return (
     <>
-      <PageHero trail={trailFor(page, locale)} eyebrow={t.indexEyebrow} title={t.indexTitle} lead={t.indexLead}>
+      <PageHero trail={trailFor(page, locale)} eyebrow={t.indexEyebrow} title={t.indexTitle} lead={t.indexLead}
+        aside={<DashboardCollage ids={['dashAgency', 'dashSales', 'dashCollection']} />}>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <LinkButton to={path('demo')} size="lg" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>
           <LinkButton to={path('contact')} size="lg" variant="white" event="click_consultation">{c.ui.cta.consult}</LinkButton>

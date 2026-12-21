@@ -31,7 +31,7 @@ export interface AgentsContent {
   heroPoints: string[]; heroNote: string;
   blocksEyebrow: string; blocksTitle: string; blocksLead: string;
   labels: { description: string; useCase: string; how: string; value: string; illustration: string; conceptual: string; conceptualNote: string; realShot: string; related: string; level: string; role: string; details: string;
-    onPage: string; allGroups: string; agentCount: string; evalCaption: string };
+    onPage: string; allGroups: string; agentCount: string; evalCaption: string; showAll: string; showLess: string; prev: string; next: string };
   blocks: AiBlock[];
   flowTitle: string; flowLead: string; flow: { title: string; text: string }[];
   governanceEyebrow: string; governanceTitle: string; governanceLead: string; governance: GovernanceItem[];
@@ -64,6 +64,7 @@ export const agents: AgentsContent = {
     conceptual: 'Sơ đồ khái niệm', conceptualNote: 'Sơ đồ minh họa luồng xử lý – không phải ảnh chụp giao diện.', realShot: 'Ảnh chụp hệ thống thật',
     related: 'Phân hệ liên quan', level: 'Mức hành động', role: 'Vai trò', details: 'Xem chi tiết agent',
     onPage: 'Năng lực AI', allGroups: 'Tất cả', agentCount: 'tác tử', evalCaption: 'Màn hình Chất lượng AI: kết quả bộ đánh giá 119 ca chạy qua API thật.',
+    showAll: 'Xem tất cả', showLess: 'Thu gọn', prev: 'Năng lực trước', next: 'Năng lực tiếp theo',
   },
   blocks: [
     {

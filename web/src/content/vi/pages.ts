@@ -20,6 +20,10 @@ export const pages = {
     heroNote: 'Ảnh chụp thật · dữ liệu demo',
     heroOverlay: 'Giỏ hàng theo trạng thái',
     heroMobileLabel: 'Giao diện web trên điện thoại',
+    storyTitle: 'Từ sáu điểm nghẽn đến một hệ điều hành',
+    storyTabs: ['Điểm nghẽn hiện nay', 'Vì sao chọn LandCore'] as [string, string],
+    viewerGroups: ['Dashboard điều hành', 'Màn hình nghiệp vụ'] as [string, string],
+    swipeHint: 'Vuốt ngang để xem thêm',
     proof: [
       { value: '19', label: 'nhóm tính năng nghiệp vụ trên một mô hình dữ liệu' },
       { value: '20+', label: 'loại chứng từ dùng chung bộ máy phê duyệt' },

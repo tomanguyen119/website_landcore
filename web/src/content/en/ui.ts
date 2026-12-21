@@ -9,6 +9,13 @@ export const ui: UiStrings = {
   switchLabel: 'Switch to Vietnamese',
   skip: 'Skip to main content',
   shotPending: 'Screenshot being updated',
+  heroVisual: {
+    demoCaption: 'The demo runs on these very screens – with demo data modelled on your project type.',
+    webAndMobile: 'Web & mobile',
+    contactTitle: 'The company behind LandCore',
+    company: 'Legal entity', taxId: 'Tax ID', address: 'Head office', channels: 'Contact channels',
+    latest: 'Latest articles', covers: 'Article covers',
+  },
   mobileShowcase: {
     eyebrow: 'LandCore on mobile',
     title: 'Approve, check inventory and customers from your phone',

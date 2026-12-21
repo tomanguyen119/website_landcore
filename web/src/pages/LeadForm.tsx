@@ -11,6 +11,7 @@ import { track } from '../lib/analytics';
 import { packageCode, packageFromParam } from '../content/pricing-keys';
 import { Container } from '../components/ui';
 import { PageHero } from '../components/PageHero';
+import { ContactPanel, ScreenWithPhone } from '../components/HeroVisuals';
 
 type Values = {
   fullName: string; companyName: string; jobTitle: string; phone: string; email: string; industry: string; companySize: string;
@@ -172,7 +173,9 @@ export function LeadForm({ page }: { page: PageDef }) {
 
   return (
     <>
-      <PageHero trail={trailFor(page, locale)} eyebrow={t.eyebrow} title={t.title} lead={t.lead} />
+      <PageHero trail={trailFor(page, locale)} eyebrow={t.eyebrow} title={t.title} lead={t.lead}
+        aside={kind === 'DEMO' ? <div className="hidden lg:block"><ScreenWithPhone shot="dashCashflow" phone="mobileDashSales" label={c.ui.heroVisual.webAndMobile} caption={c.ui.heroVisual.demoCaption} testId="hero-visual-demo" /></div>
+          : kind === 'CONTACT' ? <div className="hidden lg:block"><ContactPanel /></div> : undefined} />
 
       <section className="bg-offwhite pb-20 pt-10 sm:pb-24 sm:pt-14">
         <Container>

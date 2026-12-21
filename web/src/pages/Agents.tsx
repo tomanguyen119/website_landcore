@@ -55,19 +55,20 @@ function ConceptDiagram({ steps, title, note }: { steps: string[]; title: string
 }
 
 /** One AI capability: split layout (text | real screenshot or labelled diagram); the "how it works" steps are collapsed. */
-function Block({ b, i }: { b: AiBlock; i: number }) {
+function Block({ b, i, active, onPick }: { b: AiBlock; i: number; active: boolean; onPick: (key: string) => void }) {
   const { c, path } = useLocale();
   const a = c.agents;
   const L = a.labels;
   const Icon = blockIcons[b.icon];
+  const prev = a.blocks[i - 1], next = a.blocks[i + 1];
   const visual = b.shot
     ? <div><ShotFrame id={b.shot} caption sizes="(min-width: 1024px) 640px, 100vw" />{b.shotNote && <p className="mt-1 text-[13px] text-ink-soft">{b.shotNote}</p>}</div>
     : b.diagram ? <ConceptDiagram steps={b.diagram} title={L.conceptual} note={L.conceptualNote} /> : null;
   return (
-    <section id={`ai-${b.key}`} className={`scroll-mt-[136px] py-12 sm:py-20 ${i % 2 ? 'bg-offwhite' : 'bg-white'}`} aria-labelledby={`h-ai-${b.key}`} data-testid="ai-block">
+    <section id={`ai-${b.key}`} hidden={!active} className="scroll-mt-[136px] py-10 sm:py-14" aria-labelledby={`h-ai-${b.key}`} data-testid="ai-block">
       <Container>
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <div className={i % 2 ? 'lg:order-2' : ''}>
+          <div>
             <div className="flex flex-wrap items-center gap-3">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy text-gold-300"><Icon className="h-5 w-5" aria-hidden="true" /></span>
               <span className="font-display text-[13px] font-semibold tracking-wide text-gold-700">{pad2(i + 1)} / {pad2(a.blocks.length)}</span>
@@ -107,40 +108,65 @@ function Block({ b, i }: { b: AiBlock; i: number }) {
               ))}
             </div>
           </div>
-          <div className={i % 2 ? 'lg:order-1' : ''}>{visual}</div>
+          <div>{visual}</div>
+        </div>
+        <div className="mt-10 flex items-center justify-between gap-4 border-t border-line pt-5 text-[14px] font-semibold">
+          {prev ? <a href={`#ai-${prev.key}`} onClick={e => { e.preventDefault(); onPick(prev.key); }} className="group inline-flex min-h-11 items-center gap-2 text-ink-muted hover:text-navy">
+            <ArrowLeft className="h-4 w-4 transition group-hover:-translate-x-0.5" aria-hidden="true" /><span className="sr-only sm:not-sr-only">{L.prev}:</span> <span className="hidden text-navy md:inline">{prev.title}</span>
+          </a> : <span />}
+          {next && <a href={`#ai-${next.key}`} onClick={e => { e.preventDefault(); onPick(next.key); }} className="group inline-flex min-h-11 items-center gap-2 text-right text-ink-muted hover:text-navy">
+            <span>{L.next}:</span> <span className="text-navy">{next.title}</span><ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
+          </a>}
         </div>
       </Container>
     </section>
   );
 }
 
-/** Sticky in-page navigation for the 7 capabilities, with the section in view highlighted. */
-function CapabilityNav() {
+/**
+ * The 7 capabilities as one explorer: the sticky sub-nav selects the capability shown below (all 7 stay in the prerendered
+ * HTML; the others are `hidden`). Links keep their #ai-<key> hash, so deep links and no-JS still work.
+ */
+function useCapability() {
+  const { c } = useLocale();
+  const keys = c.agents.blocks.map(b => b.key);
+  const [active, setActive] = useState<string>(keys[0]);
+  useEffect(() => {
+    const fromHash = () => {
+      const k = window.location.hash.replace(/^#ai-/, '');
+      if (keys.includes(k)) { setActive(k); requestAnimationFrame(() => document.getElementById('ai-explorer')?.scrollIntoView({ block: 'start' })); }
+    };
+    fromHash();
+    window.addEventListener('hashchange', fromHash);
+    return () => window.removeEventListener('hashchange', fromHash);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [keys.join(',')]);
+  const pick = (k: string) => {
+    setActive(k);
+    history.replaceState(history.state, '', `#ai-${k}`);
+    const top = document.getElementById('ai-explorer')?.getBoundingClientRect().top ?? 0;
+    if (top < 0) document.getElementById('ai-explorer')?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+  return { active, pick };
+}
+
+function CapabilityNav({ active, onPick }: { active: string; onPick: (key: string) => void }) {
   const { c } = useLocale();
   const a = c.agents;
-  const [active, setActive] = useState<string>(a.blocks[0].key);
-  useEffect(() => {
-    const els = a.blocks.map(b => document.getElementById(`ai-${b.key}`)).filter(Boolean) as HTMLElement[];
-    const io = new IntersectionObserver(entries => {
-      const vis = entries.filter(e => e.isIntersecting).sort((x, y) => x.boundingClientRect.top - y.boundingClientRect.top);
-      if (vis[0]) setActive(vis[0].target.id.slice(3));
-    }, { rootMargin: '-140px 0px -55% 0px' });
-    els.forEach(el => io.observe(el));
-    return () => io.disconnect();
-  }, [a.blocks]);
   return (
     <nav aria-label={a.labels.onPage} className="sticky top-[72px] z-30 border-y border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
       <Container>
-        <ul className="-mx-1 flex gap-1 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <ul className="-mx-1 flex gap-0.5 overflow-x-auto py-2 xl:justify-between [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {a.blocks.map(b => {
             const I = blockIcons[b.icon];
             const on = active === b.key;
             return (
               <li key={b.key} className="shrink-0">
-                <a href={`#ai-${b.key}`} aria-current={on ? 'true' : undefined}
-                  className={`inline-flex h-10 items-center gap-2 rounded-lg px-3 text-[13.5px] xl:px-3.5 xl:text-[14px] font-semibold transition ${on ? 'bg-navy text-white' : 'text-ink-muted hover:bg-offwhite hover:text-navy'}`}>
+                <a href={`#ai-${b.key}`} aria-current={on ? 'true' : undefined} aria-controls={`ai-${b.key}`} onClick={e => { e.preventDefault(); onPick(b.key); }}
+                  className={`inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-[13.5px] font-semibold transition ${on ? 'bg-navy text-white' : 'text-ink-muted hover:bg-offwhite hover:text-navy'}`}>
                   <I className={`h-4 w-4 ${on ? 'text-gold-300' : 'text-navy/60'}`} aria-hidden="true" />
                   {b.title.replace(/^AI /, '')}
+                  <StatusDot status={b.status} />
                 </a>
               </li>
             );
@@ -149,6 +175,13 @@ function CapabilityNav() {
       </Container>
     </nav>
   );
+}
+
+/** Tiny status marker in the sub-nav (the full badge is in the panel); text for screen readers. */
+function StatusDot({ status }: { status: AiBlock['status'] }) {
+  const { c } = useLocale();
+  const cls = status === 'live' ? 'bg-success-600' : status === 'partial' ? 'bg-caution-600' : 'border border-navy-400';
+  return <><span className={`h-1.5 w-1.5 rounded-full ${cls}`} aria-hidden="true" /><span className="sr-only">({c.ui.status[status]})</span></>;
 }
 
 function AgentRow({ ag }: { ag: AgentCardT }) {
@@ -179,30 +212,44 @@ function AgentDirectory({ exclude, tabs = true }: { exclude?: string; tabs?: boo
   const groups = a.groups.map((g, gi) => ({ ...g, gi, agents: g.agents.filter(x => x.code !== exclude) })).filter(g => g.agents.length);
   const shown = sel < 0 ? groups : groups.filter(g => g.gi === sel);
   const total = groups.reduce((n, g) => n + g.agents.length, 0);
+  // Mobile: the full list is long, so only the first cards show until "show all" (every card stays in the HTML).
+  const [more, setMore] = useState(false);
+  const LIMIT = 6;
+  let seen = 0;
   const tab = (on: boolean) => `inline-flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-semibold ring-1 ring-inset transition ${on ? 'bg-navy text-white ring-navy' : 'bg-white text-ink-muted ring-line hover:text-navy hover:ring-navy/30'}`;
   return (
     <div>
       {tabs && (
-        <div className="mb-8 flex flex-wrap gap-2" role="group" aria-label={a.groupsTitle}>
-          <button type="button" className={tab(sel < 0)} aria-pressed={sel < 0} onClick={() => setSel(-1)}>{a.labels.allGroups}<span className="tabular text-[12.5px] opacity-70">{total}</span></button>
+        <div className="lc-scroll-x -mx-5 mb-8 flex gap-2 px-5 sm:mx-0 sm:flex-wrap sm:px-0" role="group" aria-label={a.groupsTitle}>
+          <button type="button" className={`${tab(sel < 0)} shrink-0`} aria-pressed={sel < 0} onClick={() => setSel(-1)}>{a.labels.allGroups}<span className="tabular text-[12.5px] opacity-70">{total}</span></button>
           {groups.map(g => (
-            <button key={g.title} type="button" className={tab(sel === g.gi)} aria-pressed={sel === g.gi} onClick={() => setSel(g.gi)}>{g.title}<span className="tabular text-[12.5px] opacity-70">{g.agents.length}</span></button>
+            <button key={g.title} type="button" className={`${tab(sel === g.gi)} shrink-0 whitespace-nowrap`} aria-pressed={sel === g.gi} onClick={() => setSel(g.gi)}>{g.title}<span className="tabular text-[12.5px] opacity-70">{g.agents.length}</span></button>
           ))}
         </div>
       )}
       <div className="space-y-10">
-        {shown.map(g => (
-          <div key={g.title}>
+        {shown.map(g => {
+          const collapsed = tabs && !more && sel < 0 && seen >= LIMIT;
+          const startAt = seen; seen += g.agents.length;
+          return (
+          <div key={g.title} className={collapsed ? 'max-sm:hidden' : ''}>
             <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <h3 className="font-display text-[18px] font-semibold text-navy">{g.title}</h3>
               <p className="text-[14px] text-ink-soft">{g.lead}</p>
             </div>
             <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {g.agents.map(ag => <li key={ag.code}><AgentRow ag={ag} /></li>)}
+              {g.agents.map((ag, j) => <li key={ag.code} className={tabs && !more && sel < 0 && startAt + j >= LIMIT ? 'max-sm:hidden' : ''}><AgentRow ag={ag} /></li>)}
             </ul>
           </div>
-        ))}
+          );
+        })}
       </div>
+      {tabs && sel < 0 && total > LIMIT && (
+        <button type="button" onClick={() => setMore(m => !m)} aria-expanded={more}
+          className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-white text-[14.5px] font-semibold text-navy ring-1 ring-inset ring-line sm:hidden">
+          {more ? a.labels.showLess : `${a.labels.showAll} · ${total} ${a.labels.agentCount}`}<ChevronDown className={`h-4 w-4 transition ${more ? 'rotate-180' : ''}`} aria-hidden="true" />
+        </button>
+      )}
     </div>
   );
 }
@@ -227,6 +274,7 @@ function Faq({ items, title, id }: { items: { q: string; a: string }[]; title: s
 export function AiPage({ page }: { page: PageDef }) {
   const { c, locale, path } = useLocale();
   const a = c.agents;
+  const cap = useCapability();
   return (
     <>
       <PageHero trail={trailFor(page, locale)} eyebrow={a.eyebrow} title={a.title} lead={a.lead} aside={<ShotFrame id="aiAdmin" priority caption dark />}>
@@ -237,7 +285,7 @@ export function AiPage({ page }: { page: PageDef }) {
         </div>
       </PageHero>
 
-      <section className="bg-white pb-12 pt-14 sm:pt-20" aria-labelledby="h-ai-blocks">
+      <section className="bg-white pb-10 pt-12 sm:pb-12 sm:pt-16" aria-labelledby="h-ai-blocks">
         <Container>
           <div className="grid gap-10 lg:grid-cols-[1.25fr_1fr] lg:items-end">
             <div>
@@ -253,18 +301,18 @@ export function AiPage({ page }: { page: PageDef }) {
         </Container>
       </section>
 
-      <div className="relative">
-        <CapabilityNav />
-        {a.blocks.map((b, i) => <Block key={b.key} b={b} i={i} />)}
+      <div className="relative" id="ai-explorer" style={{ scrollMarginTop: 72 }}>
+        <CapabilityNav active={cap.active} onPick={cap.pick} />
+        {a.blocks.map((b, i) => <Block key={b.key} b={b} i={i} active={cap.active === b.key} onPick={cap.pick} />)}
       </div>
 
-      <Section labelledBy="h-ai-flow" className="border-t border-line">
+      <Section labelledBy="h-ai-flow" tone="offwhite" size="sm">
         <SectionHead title={a.flowTitle} lead={a.flowLead} id="h-ai-flow" />
         <ol className="relative grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-6 lg:gap-4">
           <span className="absolute left-5 right-[15%] top-5 hidden h-px bg-gradient-to-r from-navy/10 via-navy/30 to-gold lg:block" aria-hidden="true" />
           {a.flow.map((f, i) => (
             <li key={f.title} className="relative grid grid-cols-[2.5rem_1fr] gap-x-4 sm:block">
-              <span className={`relative z-10 row-span-2 flex h-10 w-10 items-center justify-center rounded-full text-[14px] font-semibold ring-4 ring-white ${i === a.flow.length - 1 ? 'bg-gold text-navy' : 'bg-navy text-white'}`}>{i + 1}</span>
+              <span className={`relative z-10 row-span-2 flex h-10 w-10 items-center justify-center rounded-full text-[14px] font-semibold ring-4 ring-offwhite ${i === a.flow.length - 1 ? 'bg-gold text-navy' : 'bg-navy text-white'}`}>{i + 1}</span>
               <h3 className="font-display text-[16px] font-semibold text-navy sm:mt-4">{f.title}</h3>
               <p className="mt-1.5 text-[14px] leading-relaxed text-ink-muted">{f.text}</p>
             </li>
@@ -274,9 +322,9 @@ export function AiPage({ page }: { page: PageDef }) {
 
       <Section tone="navy" labelledBy="h-ai-gov">
         <SectionHead eyebrow={a.governanceEyebrow} title={a.governanceTitle} lead={a.governanceLead} id="h-ai-gov" light />
-        <ol className="grid gap-5 lg:grid-cols-3" data-testid="ai-governance">
+        <ol className="lc-scroll-x -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 px-5 lg:mx-0 lg:grid lg:snap-none lg:grid-cols-3 lg:gap-5 lg:overflow-visible lg:px-0" data-testid="ai-governance" tabIndex={0} aria-label={a.governanceTitle}>
           {phases.map((ph, pi) => (
-            <li key={ph} className="relative flex flex-col rounded-2xl bg-white/[0.05] p-6 ring-1 ring-white/10">
+            <li key={ph} className="relative flex w-[86%] shrink-0 snap-start flex-col rounded-2xl bg-white/[0.05] p-6 ring-1 ring-white/10 sm:w-[60%] lg:w-auto">
               {pi < phases.length - 1 && <ArrowRight className="absolute -right-[18px] top-9 z-10 hidden h-5 w-5 text-gold-300 lg:block" aria-hidden="true" />}
               <div className="flex items-center gap-3">
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gold text-[14px] font-semibold text-navy">{pi + 1}</span>
@@ -298,7 +346,7 @@ export function AiPage({ page }: { page: PageDef }) {
           ))}
         </ol>
 
-        <div className="mt-14 grid items-center gap-10 border-t border-white/10 pt-14 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
+        <div className="mt-12 grid items-center gap-10 border-t border-white/10 pt-12 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
           <div>
             <h3 id="h-ai-levels" className="font-display text-display-sm font-semibold text-white">{a.levelsTitle}</h3>
             <p className="mt-3 text-[15.5px] leading-relaxed text-white/75">{a.levelsLead}</p>

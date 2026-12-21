@@ -7,6 +7,7 @@ import type { ModuleUse, ScopeItem } from '../content/types';
 import { Container, LinkButton, Section, SectionHead, StatusBadge } from '../components/ui';
 import { ShotFrame, useLightbox } from '../components/Shot';
 import { PageHero } from '../components/PageHero';
+import { ScreenWithPhone } from '../components/HeroVisuals';
 import { CtaBand } from '../components/CtaBand';
 import { FeatureIcon, IndustryIcon } from '../components/icons';
 
@@ -66,7 +67,8 @@ export function IndustriesIndexPage({ page }: { page: PageDef }) {
   const columns = featureKeys.filter(m => (counts.get(m) ?? 0) >= 2).sort((a, b) => (counts.get(b) ?? 0) - (counts.get(a) ?? 0));
   return (
     <>
-      <PageHero trail={trailFor(page, locale)} eyebrow={t.indexEyebrow} title={t.indexTitle} lead={t.indexLead}>
+      <PageHero trail={trailFor(page, locale)} eyebrow={t.indexEyebrow} title={t.indexTitle} lead={t.indexLead}
+        aside={<ScreenWithPhone shot="inventoryGrid" phone="mobileInventory" label={c.ui.heroVisual.webAndMobile} testId="hero-visual-industries" />}>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <LinkButton to={path('demo')} size="lg" event="click_demo" arrow>{c.ui.cta.demo}</LinkButton>
           <LinkButton to={path('contact')} size="lg" variant="white" event="click_consultation">{c.ui.cta.consult}</LinkButton>

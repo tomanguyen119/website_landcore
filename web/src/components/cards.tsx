@@ -80,7 +80,7 @@ export function IndustryCard({ k, index, dark = false }: { k: IndustryKey; index
 
 /** Article card. Cover = the editorial OG cover rendered for every article (`/images/og/<key>-<locale>.jpg`), falling back to
  * the article's own cover; a missing file leaves the branded navy panel (error checked after hydration too). */
-export function ArticleCard({ k }: { k: ArticleKey }) {
+export function ArticleCard({ k, compact = false }: { k: ArticleKey; compact?: boolean }) {
   const { c, locale, path } = useLocale();
   const a = (c.articles as unknown as Record<string, ArticleLite | undefined>)[k];
   const status = useShotStatus();
@@ -88,20 +88,37 @@ export function ArticleCard({ k }: { k: ArticleKey }) {
   const cover = { src: `/images/og/${k}-${locale}.jpg`, width: 1200, height: 630 } as { src: string; srcSet?: string; width: number; height: number };
   const fallback = coverOf(a.cover);
   const topicLabel = (a.topic && (c.ui.topics as Record<string, string>)[a.topic]) || a.category;
+  const date = `${formatDate(a.published, locale)}${a.readingMinutes ? ` · ${a.readingMinutes} ${c.ui.article.minutes}` : ''}`;
+  const img = (
+    <span className="on-dark relative isolate block aspect-[1200/630] overflow-hidden bg-navy-deep">
+      <span className="lc-grid-dark absolute inset-0 -z-10" aria-hidden="true" />
+      <MasterPlanLines className="absolute inset-0 -z-10 h-full w-full opacity-60" />
+      {!status.missing
+        ? <img ref={status.ref} onError={status.onError} src={cover.src} width={cover.width} height={cover.height} alt="" loading="lazy" decoding="async" className="relative h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]" />
+        : fallback && <img src={fallback.src} srcSet={fallback.srcSet} sizes="(min-width: 768px) 400px, 100vw" width={fallback.width} height={fallback.height} alt="" loading="lazy" decoding="async" onError={e => { e.currentTarget.style.display = 'none'; }} className="relative h-full w-full object-cover object-left-top" />}
+    </span>
+  );
+  if (compact) {
+    // Dense variant (Home): full cover (the OG covers carry their own typography, so they are never cropped), topic, title, date.
+    return (
+      <Link to={path(`article:${k}`)} className="lc-card lc-card-hover group flex h-full flex-col overflow-hidden">
+        {img}
+        <span className="flex flex-1 flex-col px-5 pb-5 pt-4">
+          {topicLabel && <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-700">{topicLabel}</span>}
+          <span className="mt-1.5 line-clamp-2 font-display text-[16px] font-semibold leading-snug text-navy group-hover:text-navy-700">{a.title}</span>
+          <span className="mt-auto pt-3 text-[12.5px] text-ink-soft">{date}</span>
+        </span>
+      </Link>
+    );
+  }
   return (
     <Link to={path(`article:${k}`)} className="lc-card lc-card-hover group flex h-full flex-col overflow-hidden">
-      <span className="on-dark relative isolate block aspect-[1200/630] overflow-hidden bg-navy-deep">
-        <span className="lc-grid-dark absolute inset-0 -z-10" aria-hidden="true" />
-        <MasterPlanLines className="absolute inset-0 -z-10 h-full w-full opacity-60" />
-        {!status.missing
-          ? <img ref={status.ref} onError={status.onError} src={cover.src} width={cover.width} height={cover.height} alt="" loading="lazy" decoding="async" className="relative h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]" />
-          : fallback && <img src={fallback.src} srcSet={fallback.srcSet} sizes="(min-width: 768px) 400px, 100vw" width={fallback.width} height={fallback.height} alt="" loading="lazy" decoding="async" onError={e => { e.currentTarget.style.display = 'none'; }} className="relative h-full w-full object-cover object-left-top" />}
-      </span>
+      {img}
       <span className="flex flex-1 flex-col p-6">
         {topicLabel && <span className="text-[11.5px] font-semibold uppercase tracking-[0.14em] text-gold-700">{topicLabel}</span>}
         <span className="mt-2 font-display text-[17px] font-semibold leading-snug text-navy group-hover:text-navy-700">{a.title}</span>
         <span className="mt-2 line-clamp-3 flex-1 text-[14.5px] leading-relaxed text-ink-muted">{a.description}</span>
-        <span className="mt-4 text-[13px] text-ink-soft">{formatDate(a.published, locale)}{a.readingMinutes ? ` · ${a.readingMinutes} ${c.ui.article.minutes}` : ''}</span>
+        <span className="mt-4 text-[13px] text-ink-soft">{date}</span>
       </span>
     </Link>
   );

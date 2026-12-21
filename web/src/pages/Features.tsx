@@ -9,6 +9,7 @@ import type { FeatureContent, FeaturePillar, FeaturesIndexContent, FeatureStatus
 import { ArrowLink, Eyebrow, LinkButton, Section, SectionHead, StatusBadge } from '../components/ui';
 import { BrowserFrame, ShotFrame, ShotImage, useLightbox } from '../components/Shot';
 import { PageHero } from '../components/PageHero';
+import { PillarMosaic } from '../components/HeroVisuals';
 import { CtaBand } from '../components/CtaBand';
 import { FeatureCard } from '../components/cards';
 import { FeatureIcon, PillarIcon } from '../components/icons';
@@ -28,6 +29,9 @@ const itemOf = (it: string | { text: string; status: FeatureStatus }) => (typeof
 const cardShot = (f: FeatureContent) => f.shots.find(id => !isMobileShot(id)) ?? f.shots[0];
 
 /* ---------------------------------------------------------------- index ---------------------------------------------------------------- */
+
+/** One real screen per pillar for the index hero mosaic (different from the Home / Solutions / Industries hero screens). */
+const pillarShot: Record<FeaturePillar, ShotId> = { land: 'parcels', development: 'transactions', enterprise: 'receivables', ai: 'aiAdmin' };
 
 /** Accent per brand pillar (rules, icon tiles, chips) – colour is never the only carrier of meaning. */
 export const pillarAccent: Record<FeaturePillar, { color: string; tile: string; text: string }> = {
@@ -97,7 +101,8 @@ export function FeaturesIndexPage({ page }: { page: PageDef }) {
   const byPillar = (p: FeaturePillar) => featureKeys.filter(k => ft.features[k].pillar === p);
   return (
     <>
-      <PageHero trail={trailFor(page, locale)} eyebrow={ix.eyebrow} title={ix.title} lead={ix.lead}>
+      <PageHero trail={trailFor(page, locale)} eyebrow={ix.eyebrow} title={ix.title} lead={ix.lead}
+        aside={<PillarMosaic items={ix.pillarOrder.map(p => ({ key: p, shot: pillarShot[p], label: ix.pillars[p].name, color: pillarAccent[p].color, href: `#pillar-${p}` }))} />}>
         <nav aria-label={ix.labels.onThisPage} className="mt-8 grid grid-cols-2 gap-2.5 lg:flex lg:flex-wrap">
           {ix.pillarOrder.map(p => (
             <a key={p} href={`#pillar-${p}`} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-white/[0.06] px-3.5 py-2 text-[13px] font-medium sm:gap-2.5 sm:px-4 sm:text-[14px] text-white/85 ring-1 ring-inset ring-white/15 transition hover:bg-white/10 hover:text-white">

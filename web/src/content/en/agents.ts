@@ -20,6 +20,7 @@ export const agents: AgentsContent = {
     conceptual: 'Conceptual diagram', conceptualNote: 'A diagram of the processing flow – not a screenshot of the product.', realShot: 'Real product screenshot',
     related: 'Related modules', level: 'Action level', role: 'Role', details: 'View agent details',
     onPage: 'AI capabilities', allGroups: 'All', agentCount: 'agents', evalCaption: 'The AI Quality screen: results of the 119-case evaluation suite run through the real API.',
+    showAll: 'Show all', showLess: 'Show less', prev: 'Previous capability', next: 'Next capability',
   },
   blocks: [
     {
