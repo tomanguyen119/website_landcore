@@ -4,12 +4,12 @@ import { agentDetailLabels, agentDetails } from './agentDetails';
 
 export const agents: AgentsContent = {
   metaTitle: 'AI Intelligence – AI assistant and 14 AI Agents for real estate businesses | LandCore',
-  metaDescription: 'AI in LandCore: a business assistant that answers from your own data and 14 role-based AI Agents (executive, investment, legal, sales, collection, CFO…). Runs with the asker’s permissions, reads and suggests only, governed by data policies, budgets and number checks.',
+  metaDescription: 'AI in LandCore: a business assistant that answers from your own data and 12 role-based agents plus 2 specialist assistants (executive, investment, legal, sales, collection, CFO…). Runs with the asker’s permissions, reads and suggests only, governed by data policies, budgets and number checks.',
   eyebrow: 'AI Intelligence',
   title: 'Intelligence behind every real estate decision',
   lead: 'LandCore brings business data, operational intelligence and AI capabilities together, so leadership and every department can ask the right question and get a sourced answer – from your own projects, inventory, contracts, receivables and finance data.',
   intro: 'AI in LandCore follows one rule: “read and suggest, people decide”. Every answer takes its figures from read-only tools that run with the asker’s own permissions, goes through a single AI gateway with data policies and budgets, and never writes business data.',
-  heroPoints: ['14 role-based AI Agents with automatic routing', 'Runs with the asker’s permissions and legal-entity scope', 'Off by default – enabled once a data policy is approved'],
+  heroPoints: ['12 role-based agents + 2 specialist assistants, routed automatically', 'Runs with the asker’s permissions and legal-entity scope', 'Off by default – enabled once a data policy is approved'],
   heroNote: 'The status of each capability is checked against the LandCore source code: Available · Partially available · On the roadmap.',
 
   blocksEyebrow: 'AI capabilities',
@@ -129,7 +129,7 @@ export const agents: AgentsContent = {
   },
 
   groupsEyebrow: 'AI Agents',
-  groupsTitle: '14 role-based AI Agents',
+  groupsTitle: '14 AI Agents: 12 role-based, 2 specialist assistants',
   groupsLead: 'Each agent has a structured definition: role, scope, tools, required permissions, action level, memory policy and its own guardrails. A user is only routed to an agent when they hold at least one of the permissions it requires.',
   groups: [
     { title: 'Leadership, investment & finance', lead: 'For the executive board, investment, finance, accounting and procurement teams.', agents: [

@@ -48,12 +48,12 @@ export interface AgentsContent {
 
 export const agents: AgentsContent = {
   metaTitle: 'AI Intelligence – trợ lý AI và 14 AI Agent cho doanh nghiệp bất động sản | LandCore',
-  metaDescription: 'AI trong LandCore: trợ lý hỏi đáp trên dữ liệu doanh nghiệp, 14 AI Agent theo vai trò (điều hành, đầu tư, pháp lý, kinh doanh, thu tiền, CFO…), chạy đúng quyền người hỏi, chỉ đọc và gợi ý, có chính sách dữ liệu, ngân sách và kiểm tra số liệu.',
+  metaDescription: 'AI trong LandCore: trợ lý hỏi đáp trên dữ liệu doanh nghiệp, 12 tác tử theo vai trò và 2 trợ lý chuyên trách (điều hành, đầu tư, pháp lý, kinh doanh, thu tiền, CFO…), chạy đúng quyền người hỏi, chỉ đọc và gợi ý, có chính sách dữ liệu, ngân sách và kiểm tra số liệu.',
   eyebrow: 'AI Intelligence',
   title: 'Trí tuệ đứng sau mọi quyết định bất động sản',
   lead: 'LandCore kết nối dữ liệu kinh doanh, trí tuệ vận hành và năng lực AI để ban điều hành và từng phòng ban hỏi đúng câu, nhận câu trả lời có nguồn – trên chính dữ liệu dự án, giỏ hàng, hợp đồng, công nợ và tài chính của doanh nghiệp.',
   intro: 'AI trong LandCore được thiết kế theo nguyên tắc “đọc và gợi ý, con người quyết định”: mỗi câu trả lời lấy số liệu từ các công cụ đọc chạy bằng đúng quyền của người hỏi, đi qua một cổng AI duy nhất có chính sách dữ liệu và ngân sách, và không bao giờ tự ghi dữ liệu nghiệp vụ.',
-  heroPoints: ['14 AI Agent theo vai trò, định tuyến tự động', 'Chạy bằng quyền và phạm vi pháp nhân của người hỏi', 'Tắt mặc định – bật khi chính sách dữ liệu được duyệt'],
+  heroPoints: ['12 tác tử theo vai trò + 2 trợ lý chuyên trách, định tuyến tự động', 'Chạy bằng quyền và phạm vi pháp nhân của người hỏi', 'Tắt mặc định – bật khi chính sách dữ liệu được duyệt'],
   heroNote: 'Trạng thái từng năng lực được đối chiếu với mã nguồn LandCore: Đã triển khai · Triển khai một phần · Lộ trình phát triển.',
 
   blocksEyebrow: 'Năng lực AI',
@@ -173,7 +173,7 @@ export const agents: AgentsContent = {
   },
 
   groupsEyebrow: 'AI Agent',
-  groupsTitle: '14 AI Agent theo vai trò',
+  groupsTitle: '14 AI Agent: 12 theo vai trò, 2 trợ lý chuyên trách',
   groupsLead: 'Mỗi tác tử có định nghĩa có cấu trúc: vai trò, phạm vi, công cụ, quyền cần có, mức hành động, chính sách ghi nhớ và rào chắn riêng. Người dùng chỉ được chuyển tới tác tử khi có ít nhất một quyền tác tử yêu cầu.',
   groups: [
     { title: 'Điều hành, đầu tư & tài chính', lead: 'Cho ban điều hành, phòng đầu tư, tài chính, kế toán và mua sắm.', agents: [
