@@ -146,7 +146,7 @@ IF @u <> N'dbo' EXEC sp_addrolemember N'db_owner', @u;
             Database = [ordered]@{ ConnectionString = "$sqlDb;Encrypt=True;TrustServerCertificate=True" }
             Security = [ordered]@{ IpHashSalt = [Convert]::ToBase64String($bytes) }
             Admin    = [ordered]@{ SeedEmail = $AdminEmail; SeedPassword = $AdminPassword }
-            Email    = [ordered]@{ Mode = 'Disabled'; From = ''; FromName = 'LandCore'; SmtpHost = ''; SmtpPort = 587; SmtpSsl = $true; SmtpUser = ''; SmtpPassword = ''; SalesRecipients = @(); AdminUrl = "https://$SiteHost/admin" }
+            Email    = [ordered]@{ Mode = 'Disabled'; From = ''; FromName = 'LandCore'; SmtpHost = ''; SmtpPort = 587; SmtpSsl = $true; SmtpUser = ''; SmtpPassword = ''; SalesRecipients = @('danh.nguyen@hronline.vn'); AdminUrl = "https://$SiteHost/admin" }
         }
         [IO.File]::WriteAllText($secretSettings, ($settings | ConvertTo-Json -Depth 5), (New-Object Text.UTF8Encoding $false))
         Write-Log "API settings created in $secretSettings (e-mail notifications off until SMTP is filled in)"
