@@ -63,7 +63,7 @@ Biến chỉ dành cho script: `PORT`, `API_URL` (serve.mjs), `PUBLISH_DATE` (pr
 | `Admin__SeedEmail` / `Admin__SeedPassword` / `Admin__SeedName` | – | Tạo admin đầu tiên khi chưa có admin nào. Xóa sau lần chạy đầu. |
 | `Email__Mode` | `Disabled` | `Disabled` \| `Pickup` (ghi file .eml, dùng cho dev/test) \| `Smtp`. |
 | `Email__From` / `Email__FromName` | – / `LandCore` | Người gửi. |
-| `Email__SalesRecipients__0..n` | – | Hộp thư phòng kinh doanh nhận thông báo lead. |
+| `Email__SalesRecipients__0..n` | `danh.nguyen@hronline.vn` | Hộp thư phòng kinh doanh nhận thông báo lead (mặc định trong appsettings.json; đặt biến này để thay). Email chỉ gửi khi `Email__Mode=Smtp` và đã cấu hình `Email__From` + SMTP. |
 | `Email__SmtpHost/Port/Ssl/User/Password` | – | Máy chủ SMTP. Mật khẩu là **bí mật**. |
 | `Email__PickupDirectory` | `.mail-pickup` | Thư mục khi `Mode=Pickup`. |
 | `Email__AdminUrl` | – | Link `/admin` chèn vào email gửi sales. |
